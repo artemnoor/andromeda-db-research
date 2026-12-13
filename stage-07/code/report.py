@@ -1,7 +1,9 @@
 from metrics import *
 from collections import Counter
 import gzip
-def write(name,s):Path(name).write_text(s,encoding='utf8')
+def write(name,s):
+ title,rest=s.split('\n',1)
+ Path(name).write_bytes((title+'\n\n> Первая серия, этап 7.1. [Повторные проверки и изменения выводов](retest.md) · [Актуальные 48 статусов](current.csv)\n'+rest).encode('utf8'))
 def lines(n):return Path('notes/'+n+'.txt').read_text(encoding='utf8').splitlines()
 def table(head,rows):
  def row(r):return '| '+' | '.join(str(v).replace('|','&#124;').replace('\n',' ') for v in r)+' |\n'

@@ -1,0 +1,110 @@
+[
+ [
+  2,
+  {
+   "roots": 1,
+   "values": [
+    460
+   ],
+   "winner": 460
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ [
+  2,
+  {
+   "roots": 1,
+   "values": [
+    450
+   ],
+   "winner": 450
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ [
+  10,
+  {
+   "roots": 1,
+   "values": [
+    460
+   ],
+   "winner": 460
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ [
+  10,
+  {
+   "roots": 1,
+   "values": [
+    450
+   ],
+   "winner": 450
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ [
+  100,
+  {
+   "roots": 1,
+   "values": [
+    460
+   ],
+   "winner": 460
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ [
+  100,
+  {
+   "roots": 1,
+   "values": [
+    450
+   ],
+   "winner": 450
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ]
+]

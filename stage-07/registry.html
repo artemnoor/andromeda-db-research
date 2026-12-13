@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Андромеда · Реестр типов</title>
+<style>body{font:17px/1.5 system-ui;color:#142e42;background:#eff4f7;margin:5vh auto;padding:0 18px;max-width:760px}form,section{background:white;border:1px solid #d5e0e8;border-radius:12px;padding:24px;margin:12px 0}h1{font:36px Georgia}h2{font-size:20px;margin-top:0}label{display:block;margin:10px 0}input,select,button{box-sizing:border-box;font:inherit;border:1px solid #8199ae;padding:8px 12px;border-radius:5px;width:100%}button{background:#145b88;color:white;cursor:pointer}output{color:#006458;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#415b70}</style>
+<small>АНДРОМЕДА · S10 · ЛОКАЛЬНЫЙ СТЕНД</small><h1>Реестр типов и связей</h1>
+<form id="spec"><h2>1. Добавьте определение</h2><label>Новый вид объекта<input required id="kind" placeholder="Пункт обмена"></label><label>Целочисленное поле<input id="num" required placeholder="Свободные места"></label><label>Логическое поле<input id="bool" required placeholder="Платно"></label><label>Связь от совета к новому объекту<input id="edge" required placeholder="Курирует"></label><button>Зарегистрировать</button></form>
+<form id="item" hidden><h2 id="title"></h2><label><span id="n"></span><input id="count" type="number" step="1" min="0" placeholder="Неизвестно"></label><label><span id="b"></span><select id="paid"><option value="">Неизвестно</option><option value="false">Нет</option><option value="true">Да</option></select></label><label>Откуда<select id="a"></select></label><label>Куда<select id="z"></select></label><button id="submit">Сохранить</button></form>
+<output id="status" role="status"></output><section><h2>Сохранённые данные</h2><pre id="view"></pre><small>Данные хранятся в текущем браузере. Стенд рассчитан на одно определение за сессию.</small></section>
+<button id="clear">Очистить тестовую сессию</button>
+<script>
+const e=x=>document.getElementById(x),storageName="andromeda7registry";let state=JSON.parse(localStorage.getItem(storageName)||'null');
+function display(){if(!state)return;let [kind,num,bool,edge]=state.def;e("item").hidden=false;e("spec").hidden=true;e("title").textContent=kind;e("n").textContent=num;e("b").textContent=bool;
+for(let x of ["a","z"]){e(x).replaceChildren();for(let name of ["Совет",kind,"Подразделение"])e(x).add(new Option(name,name))}e("z").value=kind;e("submit").textContent="Сохранить связь «"+edge+"»";save()}
+function save(){localStorage.setItem(storageName,JSON.stringify(state));e('view').textContent=JSON.stringify(state,null,2)}
+e("spec").onsubmit=evt=>{evt.preventDefault();const def=["kind","num","bool","edge"].map(x=>e(x).value.trim());if(def.includes("")||new Set(def).size!==4||["Совет","Подразделение"].includes(def[0])){e("status").textContent="Проверьте названия";return}state={def,entries:[]};display()}
+e("item").onsubmit=evt=>{evt.preventDefault();let [kind,num,bool,edge]=state.def;
+if(e("a").value!=="Совет"||e("z").value!==kind){e("status").textContent="Связь запрещена";return}
+state.entries.push({from:"Совет",edge,to:kind,[num]:e("count").value===""?null:+e("count").value,[bool]:JSON.parse(e("paid").value||"null")});save();e("status").textContent="Сохранено"}
+e('clear').onclick=()=>{localStorage.removeItem(storageName);location.reload()};display()
+</script></html>

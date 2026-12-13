@@ -1,0 +1,2526 @@
+{
+ "hits": 150,
+ "cases": [
+  {
+   "family": 0,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 0,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 0,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 0,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 0,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 0,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 0,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 1,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 1,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 1,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 1,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 1,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 1,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 1,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 2,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 2,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 2,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 2,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 2,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 2,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 2,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 3,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 3,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 3,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 3,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 3,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 3,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 3,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 4,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 4,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 4,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 4,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 4,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 4,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 4,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 5,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 5,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 5,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 5,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 5,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 5,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 5,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 6,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 6,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 6,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 6,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 6,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 6,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 6,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 7,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 7,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 7,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 7,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 7,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 7,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 7,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 8,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 8,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 8,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 8,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 8,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 8,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 8,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 9,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 9,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 9,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 9,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 9,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 9,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 9,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 10,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 10,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 10,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 10,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 10,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 10,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 10,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 11,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 11,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 11,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 11,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 11,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 11,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 11,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 12,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 12,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 12,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 12,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 12,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 12,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 12,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 13,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 13,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 13,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 13,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 13,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 13,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 13,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 14,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 14,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 14,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 14,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 14,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 14,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 14,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 15,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 15,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 15,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 15,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 15,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 15,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 15,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 16,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 16,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 16,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 16,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 16,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 16,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 16,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 17,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 17,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 17,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 17,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 17,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 17,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 17,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 18,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 18,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 18,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 18,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 18,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 18,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 18,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 19,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 19,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 19,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 19,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 19,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 19,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 19,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 20,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 20,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 20,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 20,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 20,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 20,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 20,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 21,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 21,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 21,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 21,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 21,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 21,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 21,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 22,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 22,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 22,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 22,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 22,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 22,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 22,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 23,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 23,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 23,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 23,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 23,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 23,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 23,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 24,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 24,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 24,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 24,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 24,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 24,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 24,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 25,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 25,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 25,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 25,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 25,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 25,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 25,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 26,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 26,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 26,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 26,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 26,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 26,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 26,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 27,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 27,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 27,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 27,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 27,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 27,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 27,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 28,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 28,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 28,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 28,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 28,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 28,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 28,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 29,
+   "truth": 0,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 29,
+   "truth": 1,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 29,
+   "truth": 2,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 29,
+   "truth": 3,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 29,
+   "truth": 4,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": true
+  },
+  {
+   "family": 29,
+   "truth": 5,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  },
+  {
+   "family": 29,
+   "truth": 6,
+   "top": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hit": false
+  }
+ ],
+ "weak_id_hits": 1204
+}
