@@ -1,0 +1,422 @@
+{
+  "version": "1.0",
+  "archive_sha256": "0e6cb1fc130494a30a5c34999b5d8dcae3ae6cf19f0f8c3697d22c776ff7c427",
+  "observations": [
+  {
+    "key": "U01",
+    "name": "МГУ",
+    "source": "https://cpk.msu.ru/entrance/2026",
+    "locator": "ЦПК, задания 2026, раздел творческих испытаний",
+    "kind": "exam",
+    "value": {
+      "subject": "Журналистика",
+      "format": "creative"
+    },
+    "observation": "Для журналистики есть задания творческого испытания.",
+    "boundary": "Из примера задания нельзя вывести проходной балл.",
+    "snapshot_sha256": "8ec162dda073666cbe3d691adfa1c2d815993c855e4d1e30d4602df4cc6069e7",
+    "anchor": "творческой направленности Журналистика",
+    "text_offset": 1769
+  },
+  {
+    "key": "U02",
+    "name": "СПбГУ",
+    "source": "https://pureportal.spbu.ru/ru/activities/----------030402--------------%2836e2865f-751e-463f-af20-df3b8ab87c0e%29.html",
+    "locator": "Карточка рабочей группы, 03.04.02",
+    "kind": "development",
+    "value": {
+      "code": "03.04.02",
+      "partner": "ЧелГУ",
+      "role": "development"
+    },
+    "observation": "СПбГУ и ЧелГУ работали над сетевой магистратурой по физике.",
+    "boundary": "Разработка программы не подтверждает текущий приём и выдачу двух дипломов каждому."
+  },
+  {
+    "key": "U03",
+    "name": "УрФУ",
+    "source": "https://priem-rtf.urfu.ru/level/specvo/",
+    "locator": "ИРИТ-РТФ, индивидуальные траектории",
+    "kind": "choice",
+    "value": {
+      "options": [
+        "profile",
+        "optional"
+      ]
+    },
+    "observation": "Профильный выбор и дополнительные факультативы описаны отдельно.",
+    "boundary": "Нельзя считать все факультативы обязательной нагрузкой."
+  },
+  {
+    "key": "U04",
+    "name": "КФУ",
+    "source": "https://kpfu.ru/elabuga/abitur/n/440305rl/pp",
+    "locator": "Елабужский институт, сноска под карточкой профиля",
+    "kind": "scope",
+    "value": {
+      "scope": "profiles",
+      "site": "Елабуга",
+      "status": "possible"
+    },
+    "observation": "Указана возможность распределения общего объёма между профилями. На странице встречается цена 2023 года.",
+    "boundary": "Без документа кампании нельзя разнести места по профилям и перенести цену в новый год."
+  },
+  {
+    "key": "U05",
+    "name": "Сеченовский университет",
+    "source": "https://www.sechenov.ru/univers/structure/institute/institut-klinicheskoy-meditsiny/obrazovanie/osnovnye-svedeniya-o-spetsialnosti-lechebnoe-delo/",
+    "locator": "Лечебное дело, поле языка",
+    "kind": "languages",
+    "value": {
+      "code": "31.05.01",
+      "languages": [
+        "ru",
+        "en"
+      ]
+    },
+    "observation": "У программы перечислены два языка преподавания.",
+    "boundary": "Из этого не следует существование двух конкурсов."
+  },
+  {
+    "key": "U06",
+    "name": "Томский государственный университет",
+    "source": "https://tsu.ru/upload/uf/069/pq8s0vhqr6h5e3j3bv1a7jc73o7ks2k0/OS-TGU-Bazovoe-VO-2026.pdf#page=8",
+    "locator": "Стандарт ТГУ 2026, с. 8, п. 2.2",
+    "kind": "range",
+    "value": {
+      "min": 4,
+      "max": 6,
+      "unit": "year"
+    },
+    "observation": "Для базового высшего образования приведён диапазон 4–6 лет с условиями.",
+    "boundary": "Нельзя записать среднее как срок любой программы."
+  },
+  {
+    "key": "U07",
+    "name": "Томский политехнический университет",
+    "source": "https://news.tpu.ru/upload/medialibrary/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%202024_25.pdf#page=91",
+    "locator": "Сборник 2024/25, с. 91, сетевые программы",
+    "kind": "network",
+    "value": {
+      "partner": "Шэньянский политехнический университет",
+      "role": "network",
+      "period": "2024/25"
+    },
+    "observation": "Зарубежный партнёр указан в перечне сетевых магистратур.",
+    "boundary": "Нельзя считать его подразделением ТПУ или переносить партнёрство на все программы.",
+    "snapshot_sha256": "768a5092937d943294210334ca77426129ef6e3a766d09a107d1d9e70089211a",
+    "anchor": "Шэньянский политехнический университет",
+    "text_offset": 80187
+  },
+  {
+    "key": "U08",
+    "name": "Новосибирский государственный университет",
+    "source": "https://education.nsu.ru/fundamental_physics",
+    "locator": "Физический факультет, фрагмент об ИХКГ СО РАН",
+    "kind": "research",
+    "value": {
+      "partner": "ИХКГ СО РАН",
+      "role": "research"
+    },
+    "observation": "Указаны научные организации, в которых работают студенты кафедры.",
+    "boundary": "Научная база не становится административным родителем кафедры.",
+    "snapshot_sha256": "3883b55d27b328fe6a26cd63e10143ab35966a98b201b6576fcbd4575247cef1",
+    "anchor": "ИХКГ СО РАН",
+    "text_offset": 9898
+  },
+  {
+    "key": "U09",
+    "name": "Дальневосточный федеральный университет",
+    "source": "https://dpo.dvfu.ru/dd-new",
+    "locator": "Цифровые кафедры, результат обучения",
+    "kind": "credential",
+    "value": {
+      "award": "retraining"
+    },
+    "observation": "Результатом дополнительного обучения может быть диплом о переподготовке.",
+    "boundary": "Его нельзя записать как вторую основную степень.",
+    "snapshot_sha256": "ec538c0dfd1b2492da8e8e11b561fa6998eceff463435e508f45ed9f6a2b19e6",
+    "anchor": "диплом о профессиональной переподготовке",
+    "text_offset": 1762
+  },
+  {
+    "key": "U10",
+    "name": "Северо-Восточный федеральный университет",
+    "source": "https://nti.s-vfu.ru/abitur/files/ait/Pravila-priema-BSM-2026-19.01.2026.pdf#page=73",
+    "locator": "Правила 2026, с. 73, Мирный",
+    "kind": "branch",
+    "value": {
+      "site": "Мирный",
+      "code": "01.03.02",
+      "year": 2026
+    },
+    "observation": "В таблице филиала в Мирном найден тот же код, что в главе 03.",
+    "boundary": "Без контекста филиала нельзя переносить строку на головной вуз.",
+    "snapshot_sha256": "112629d3b44517f9e9ad645ac9ae15eee296e3045f4ad48f4f8de1cdf26db80e",
+    "anchor": "МИРНОМ 01.03.02",
+    "text_offset": 162913
+  },
+  {
+    "key": "U11",
+    "name": "Южный федеральный университет",
+    "source": "https://geo.sfedu.ru/wp-content/uploads/2024/06/%D0%9F%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%B0%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F-%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D0%B0-%D0%BD%D0%B0%D1%83%D0%BA-%D0%BE-%D0%97%D0%B5%D0%BC%D0%BB%D0%B5-%D0%AE%D0%A4%D0%A3-2024.pdf#page=6",
+    "locator": "Институт наук о Земле, кампания 2024, с. 6",
+    "kind": "subject_choice",
+    "value": {
+      "code": "05.03.02",
+      "options": [
+        "математика",
+        "информатика",
+        "биология",
+        "иностранный язык"
+      ],
+      "year": 2024
+    },
+    "observation": "В строке географии вторая позиция допускает альтернативы.",
+    "boundary": "Нельзя требовать все предметы одновременно или переносить правило на другой год."
+  },
+  {
+    "key": "U12",
+    "name": "Северо-Кавказский федеральный университет",
+    "source": "https://ncfu.ru/upload/medialibrary/b82/d8hogo68zj9gofi486q05sdw2c2fpt6y/KTSP-BAK_SPETS-2025_2026-uch.god.pdf#page=5",
+    "locator": "КЦП 2025/26, с. 5, Пятигорский институт",
+    "kind": "hierarchy",
+    "value": {
+      "parent": "07.00.00",
+      "child": "07.03.03",
+      "site": "Пятигорск",
+      "values": [
+        18,
+        18
+      ]
+    },
+    "observation": "По одной колонке в строках группы и направления повторяется 18.",
+    "boundary": "Сумма 36 по этим двум уровням не обоснована. Для общего итога нужен подтверждённый разрез."
+  },
+  {
+    "key": "U13",
+    "name": "Кубанский ГАУ",
+    "source": "https://www.kubsau.ru/entrant/tselevoe-obuchenie/?special_version=Y",
+    "locator": "Целевое обучение, детализация 2026/27 и шаг 3",
+    "kind": "customer_scope",
+    "value": {
+      "scope": "customer",
+      "period": "2026/27"
+    },
+    "observation": "Для целевого приёма вуз выделяет предложения заказчиков.",
+    "boundary": "Нельзя подменять заказчика кафедрой или выводить число мест из описания процедуры.",
+    "snapshot_sha256": "735218be42330afb135ca70fb6266fb3a574f1552d5ab53ccd1b4c4147ed429b",
+    "anchor": "заказчиков целевого обучения на 2026/2027",
+    "text_offset": 1228
+  },
+  {
+    "key": "U14",
+    "name": "СПбГАСУ",
+    "source": "https://www.spbgasu.ru/applicants/bakalavriat-i-spetsialitet/vstupitelnye-ispytaniya-bakalavriat-i-spetsialitet/",
+    "locator": "Вступительные испытания 2026, раздел расписаний",
+    "kind": "event",
+    "value": {
+      "events": [
+        "exam",
+        "consultation",
+        "appeal"
+      ],
+      "year": 2026
+    },
+    "observation": "Консультации, испытания и апелляции присутствуют в одном расписании.",
+    "boundary": "Дата консультации не является сроком апелляции.",
+    "snapshot_sha256": "d627d4318df178beff4a0797d63d9746f35420d9770a47b941b15e8fb423e73e",
+    "anchor": "испытаний, консультаций и апелляций",
+    "text_offset": 3553
+  },
+  {
+    "key": "U15",
+    "name": "Санкт-Петербургский горный университет",
+    "source": "https://spmi.ru/sites/default/files/imci_images/student/grafiki/vesna_2026/bazovoe_2026/26s-op-bvo.pdf#page=1",
+    "locator": "График ОП-25, с. 1",
+    "kind": "schedule",
+    "value": {
+      "group": "ОП-25",
+      "term": "spring",
+      "basis": "week"
+    },
+    "observation": "График самостоятельных работ привязан к группе и неделям весеннего семестра.",
+    "boundary": "Шифр группы нельзя применять как постоянный ID программы."
+  },
+  {
+    "key": "U16",
+    "name": "БФУ им. И. Канта",
+    "source": "https://kantiana.ru/enrollee/programs/matematika-informatika-fizika-s-dvumya-profilyami-podgotovki/",
+    "locator": "Карточка 44.03.05, название и уровень",
+    "kind": "profile",
+    "value": {
+      "code": "44.03.05",
+      "count": 2,
+      "label": "Математика / Информатика / физика"
+    },
+    "observation": "В заголовке три наименования через косую черту, при этом обозначены два профиля.",
+    "boundary": "Нельзя разрезать заголовок на три самостоятельных предложения."
+  },
+  {
+    "key": "U17",
+    "name": "Сибирский федеральный университет",
+    "source": "https://pay.sfu-kras.ru/services/hostels",
+    "locator": "Сервис оплаты, общежитие",
+    "kind": "service",
+    "value": {
+      "service": "housing",
+      "unit": "hostel"
+    },
+    "observation": "Для оплаты проживания выбирают общежитие. Данные жильцов для опыта не нужны.",
+    "boundary": "Плата за жильё не входит автоматически в стоимость обучения."
+  },
+  {
+    "key": "U18",
+    "name": "ГУАП",
+    "source": "https://guap.ru/sveden/grants",
+    "locator": "Стипендии, отдельные приказы о размерах выплат",
+    "kind": "benefit",
+    "value": {
+      "kind": "scholarship",
+      "basis": "order"
+    },
+    "observation": "Размеры повышенных академических стипендий привязаны к приказам.",
+    "boundary": "Выплата студенту не равна скидке на обучение или льготе при поступлении.",
+    "snapshot_sha256": "3da946aae13ac4f0b537cdfa86abc322bd94dbfb8ce68946cfef035af8ebe702",
+    "anchor": "повышенных академических стипендий",
+    "text_offset": 1807
+  },
+  {
+    "key": "U19",
+    "name": "РАМ им. Гнесиных",
+    "source": "https://gnesin-academy.ru/upload/iblock/cde/3f3nx5g12sg77fem3l0gg779u99g3d8v/53.04.01-Organ-2026.pdf#page=2",
+    "locator": "Орган, 53.04.01, 2026, с. 2",
+    "kind": "performance",
+    "value": {
+      "subject": "Орган",
+      "format": "performance",
+      "parts": [
+        "solo",
+        "interview"
+      ]
+    },
+    "observation": "В перечне есть сольное исполнение и коллоквиум.",
+    "boundary": "Текстовое название программы не заменяет состав испытаний.",
+    "snapshot_sha256": "b7b042c380f3879610011e1955483eb7df9d726f6a9f45a683c4f34348b5cbeb",
+    "anchor": "Собеседование (коллоквиум)",
+    "text_offset": 1535
+  },
+  {
+    "key": "U20",
+    "name": "Оренбургский государственный университет",
+    "source": "https://kf.osu.ru/studentam/zaochnaya-forma-obucheniya",
+    "locator": "Кумертауский филиал, график практик 2026/27",
+    "kind": "practice",
+    "value": {
+      "group": "заочная форма",
+      "term": "2026/27",
+      "basis": "practice",
+      "site": "Кумертау"
+    },
+    "observation": "У заочников филиала отдельно опубликован график практики.",
+    "boundary": "Отдельный график не задаёт календарь всего вуза."
+  },
+  {
+    "key": "U21",
+    "name": "РУДН",
+    "source": "https://www.rudn.ru/sveden/education/programs/lechebnoe-delo---general-medicine-31.05.01.html",
+    "locator": "General Medicine, форма и срок обучения",
+    "kind": "range",
+    "value": {
+      "min": 6,
+      "max": 6,
+      "unit": "year"
+    },
+    "observation": "У очного варианта указан срок шесть лет. В опыте сохраняем только интервал длительности с равными границами.",
+    "boundary": "Для этого варианта контекст задаёт карточка. Шесть лет нельзя распространить на одноимённые программы."
+  },
+  {
+    "key": "U22",
+    "name": "РГГУ",
+    "source": "https://www.rsuh.ru/upload/main/education/2023/magistratura/47.04.03/%D0%AD%D0%B8%D0%9C/%D0%9E%D0%9F.pdf#page=15",
+    "locator": "ОП 47.04.03, раздел о языке реализации перед п. 3.7",
+    "kind": "languages",
+    "value": {
+      "code": "47.04.03",
+      "languages": [
+        "ru"
+      ]
+    },
+    "observation": "Для программы религиоведения в документе указан русский язык.",
+    "boundary": "Признак относится к данной редакции программы, а не ко всему университету."
+  },
+  {
+    "key": "U23",
+    "name": "ВолгГМУ",
+    "source": "https://abiturient.volgmed.ru/upload/constructor/4d4/9h6ah0tykyhvgfbiswwkm07yeeanfq0q.pdf#page=60",
+    "locator": "Правила приёма, с. 60, 31.05.01, позиция 2",
+    "kind": "conditional_exam",
+    "value": {
+      "code": "31.05.01",
+      "position": 2,
+      "by_language": {
+        "ru": [
+          "русский",
+          "русский для иностранных граждан"
+        ],
+        "en": [
+          "английский"
+        ],
+        "fr": [
+          "французский"
+        ]
+      }
+    },
+    "observation": "Выбор языкового испытания привязан к языку обучения. Это фрагмент конкретной таблицы.",
+    "boundary": "Нельзя дать свободный выбор любого языка. Для решения нужны аудитория и полный комплект правил."
+  }
+],
+  "queries_by_target": {
+  "U01": "МГУ журналистика",
+  "U04": "Елабужский институт места",
+  "U05": "Сеченовский университет язык",
+  "U07": "сетевые магистратуры",
+  "U10": "Мирный правила 2026",
+  "U12": "Пятигорский институт КЦП",
+  "U14": "консультации и апелляции",
+  "U16": "44.03.05 два профиля",
+  "U17": "оплата общежитие",
+  "U19": "сольное исполнение",
+  "U21": "General Medicine",
+  "U23": "языкового испытания",
+  "U03": "какие курсы по желанию",
+  "U08": "база исследований студентов",
+  "U09": "вторая квалификация",
+  "U18": "денежная поддержка отличникам"
+},
+  "paraphrase_targets": ["U03","U08","U09","U18"],
+  "S13": {
+    "header": "Вуз А / 2026 / группа Г1 / бюджет / всего",
+    "text": "01.03.02 | 60",
+    "candidate": {
+  "fragment": "f1",
+  "evidence": "01.03.02 | 60",
+  "context_hash": "f2bc561ffd7e0320e97464fa77adea821b7006d8ac9ba021a10c99e5356fec4e",
+  "year": "2026",
+  "group": "Г1",
+  "metric": "budget_total",
+  "amount": 60,
+  "status": "observed"
+},
+    "reject_patches": [{"amount":61},{"amount":false},{"year":"2025"},{"group":"Г2"},{"fragment":"f0"},{"metric":"quota"}]
+  },
+  "synthetic": {
+    "T28": {"group":"G1","offers":["A","B","C"],"document_totals":[60,60],"included_quota":12,"expected_total":60},
+    "T09": {"independent_groups":{"G1":60,"G2":60},"expected_total":120},
+    "T29": {"offers":["A","B","C"],"budget":{"offers":["A","B"],"total":60},"paid_only_evidence":["C"],"expected":{"covered":2,"partial":60,"total":null}},
+    "T30": {"totals":[60,40],"overlap":null,"expected_total":null},
+    "S04": {"cohort":2026,"rub_before":450000,"rub_after":460000,"document_date":"2026-06-01","effective":"2026-06-03","seen":"2026-06-05","imported":"2026-06-06","published":"2026-06-07","query_date":"2026-06-04","expected":{"revised":460000,"known_then":450000,"visible_then":450000,"visible_after_publication":460000}},
+    "S05": {"claims":[{"id":"a","root":"R1","value":450},{"id":"b","root":"R1","value":450},{"id":"c","root":"R2","value":460}],"expected":{"roots":2,"values":[450,460],"winner":null}},
+    "S18": {"start":"E","targets":["V1","V2"],"directed_edges":[["E","C1"],["E","C2"],["C1","V1"],["C2","V2"],["C1","C2"],["C2","C1"]],"expected_paths":[["E","C1","V1"],["E","C2","V2"]],"hide":["C2"],"expected_paths_after":[["E","C1","V1"]]}
+  }
+}

@@ -1,0 +1,654 @@
+{
+ "copies": [
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  },
+  {
+   "roots": 2,
+   "values": [
+    450,
+    460
+   ],
+   "winner": null
+  }
+ ],
+ "replacements": [
+  [
+   {
+    "id": 0,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 1,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 0
+   },
+   1
+  ],
+  [
+   {
+    "id": 2,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 3,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 2
+   },
+   3
+  ],
+  [
+   {
+    "id": 4,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 5,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 4
+   },
+   5
+  ],
+  [
+   {
+    "id": 6,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 7,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 6
+   },
+   7
+  ],
+  [
+   {
+    "id": 8,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 9,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 8
+   },
+   9
+  ],
+  [
+   {
+    "id": 10,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 11,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 10
+   },
+   11
+  ],
+  [
+   {
+    "id": 12,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 13,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 12
+   },
+   13
+  ],
+  [
+   {
+    "id": 14,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 15,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 14
+   },
+   15
+  ],
+  [
+   {
+    "id": 16,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 17,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 16
+   },
+   17
+  ],
+  [
+   {
+    "id": 18,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 19,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 18
+   },
+   19
+  ],
+  [
+   {
+    "id": 20,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 21,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 20
+   },
+   21
+  ],
+  [
+   {
+    "id": 22,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 23,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 22
+   },
+   23
+  ],
+  [
+   {
+    "id": 24,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 25,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 24
+   },
+   25
+  ],
+  [
+   {
+    "id": 26,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 27,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 26
+   },
+   27
+  ],
+  [
+   {
+    "id": 28,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 29,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 28
+   },
+   29
+  ],
+  [
+   {
+    "id": 30,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 31,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 30
+   },
+   31
+  ],
+  [
+   {
+    "id": 32,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 33,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 32
+   },
+   33
+  ],
+  [
+   {
+    "id": 34,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 35,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 34
+   },
+   35
+  ],
+  [
+   {
+    "id": 36,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 37,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 36
+   },
+   37
+  ],
+  [
+   {
+    "id": 38,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 39,
+    "day": 2,
+    "scope": 2026,
+    "replaces": 38
+   },
+   39
+  ],
+  [
+   {
+    "id": 40,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 41,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 42,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 43,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 44,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 45,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 46,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 47,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 48,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 49,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 50,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 51,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 52,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 53,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 54,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 55,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 56,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 57,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 58,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 59,
+    "day": 2,
+    "scope": 2026,
+    "replaces": null
+   },
+   null
+  ],
+  [
+   {
+    "id": 60,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 61,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 60
+   },
+   null
+  ],
+  [
+   {
+    "id": 62,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 63,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 62
+   },
+   null
+  ],
+  [
+   {
+    "id": 64,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 65,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 64
+   },
+   null
+  ],
+  [
+   {
+    "id": 66,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 67,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 66
+   },
+   null
+  ],
+  [
+   {
+    "id": 68,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 69,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 68
+   },
+   null
+  ],
+  [
+   {
+    "id": 70,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 71,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 70
+   },
+   null
+  ],
+  [
+   {
+    "id": 72,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 73,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 72
+   },
+   null
+  ],
+  [
+   {
+    "id": 74,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 75,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 74
+   },
+   null
+  ],
+  [
+   {
+    "id": 76,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 77,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 76
+   },
+   null
+  ],
+  [
+   {
+    "id": 78,
+    "day": 1,
+    "scope": 2026,
+    "replaces": null
+   },
+   {
+    "id": 79,
+    "day": 2,
+    "scope": 2025,
+    "replaces": 78
+   },
+   null
+  ]
+ ]
+}

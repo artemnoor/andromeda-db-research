@@ -1,0 +1,12 @@
+**/lab/
+**/db/
+**/pg/
+**/pw
+**/key
+**/*.log
+**/.env*
+**/__pycache__/
+**/.venv/
+**/node_modules/
+**/.playwright-cli/
+**/node-compile-cache/

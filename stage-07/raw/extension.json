@@ -1,0 +1,123 @@
+{
+ "observations": 23,
+ "sha": "728e9324cd0c34ed9227933e6ee0679e449ea2bf12044ce2752bd14d1c5353fa",
+ "schema": {
+  "type": "object",
+  "required": [
+   "slots",
+   "paid"
+  ],
+  "properties": {
+   "paid": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "slots": {
+    "type": [
+     "integer",
+     "null"
+    ],
+    "minimum": 0
+   }
+  },
+  "additionalProperties": false
+ },
+ "types": [
+  {
+   "paid": false,
+   "slots": 0
+  },
+  {
+   "paid": null,
+   "slots": null
+  },
+  {
+   "paid": true,
+   "slots": 1
+  }
+ ],
+ "invalid": [
+  {
+   "slots": -1,
+   "paid": true
+  },
+  {
+   "slots": false,
+   "paid": null
+  },
+  {
+   "slots": 2,
+   "paid": 0
+  },
+  {}
+ ],
+ "edges": [
+  [
+   "Совет",
+   "Совет",
+   false
+  ],
+  [
+   "Совет",
+   "Пункт обмена",
+   true
+  ],
+  [
+   "Совет",
+   "Подразделение",
+   false
+  ],
+  [
+   "Пункт обмена",
+   "Совет",
+   false
+  ],
+  [
+   "Пункт обмена",
+   "Пункт обмена",
+   false
+  ],
+  [
+   "Пункт обмена",
+   "Подразделение",
+   false
+  ],
+  [
+   "Подразделение",
+   "Совет",
+   false
+  ],
+  [
+   "Подразделение",
+   "Пункт обмена",
+   false
+  ],
+  [
+   "Подразделение",
+   "Подразделение",
+   false
+  ]
+ ],
+ "adapters": [
+  [
+   "A",
+   "М",
+   "Совет",
+   true
+  ],
+  [
+   "B",
+   "М",
+   "Совет",
+   true
+  ],
+  [
+   "B",
+   null,
+   "Совет",
+   false
+  ]
+ ]
+}

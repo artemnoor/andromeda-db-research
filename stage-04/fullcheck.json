@@ -1,0 +1,5 @@
+{
+  "compared": 1416500,
+  "different": 0,
+  "sql": "with a as (select i.external_key,p.external_key plan,i.ordinal,i.discipline_name,i.semester,i.hours,i.credits\n from public.curriculum_items i join public.study_plans p on i.study_plan_id=p.id),\n b as (select i.external_key,p.external_key plan,i.ordinal,i.discipline_name,i.semester,i.hours,i.credits\n from catalog.line i join catalog.plan p on i.plan_id=p.id)\n select count(*),count(*) filter(where a.external_key is null or b.external_key is null or\n (a.plan,a.ordinal,a.discipline_name,a.semester,a.hours,a.credits) is distinct from\n (b.plan,b.ordinal,b.discipline_name,b.semester,b.hours,b.credits))\n from a full join b using(external_key)"
+}

@@ -1,0 +1,223 @@
+{
+  "revision": "0daa30e69a2937a597560fd74d1e9d792d3fbe02",
+  "migrations": {
+    "0001_initial_service_metadata.py": "a478ad19edfce7134e295810a7e659e44e74bab3a19f78a601ad037262d27c2e",
+    "a0337fe46f54_add_temporal_facts_and_typed_evidence.py": "5c4f03959f046b3b718656e91ecf35865f6caf92a890ffd2bb64a3905c136305",
+    "a7d2c91e4f60_guard_active_release.py": "cc28333007f64e3ad7617131bfdf11ff1c9c0d390c578b942eae6f36614629f7",
+    "bb3f647a29c1_archive_imported_release_bundles.py": "e7147e1f436db6b0238f2d13b622d4868d3a54f2128d220abf833c154fbd4d3e",
+    "c81b2907f4a1_allow_duplicate_profile_codes.py": "0ce6e7eb95e1406c562e282a5808653dd10f06a0f2be14e758a9de48b632f7ff",
+    "db957c691c30_add_lookup_evidence_bridges.py": "a8e50475ff8ed59a8a0f9f6809dd0fc1e209b781ce8754a5d0e0e02fb6a3ac00",
+    "de41afbb52c8_add_subject_classification.py": "27d5d6803b8137838bfd653326bc7d735d9bb9671e58801ac1ab889ddcc141f9",
+    "e0784a907d45_add_academic_data_records.py": "d1b3753e96d3b382586809359f65553826d03739f2d49108eaee9328a89e0562",
+    "e91532f013ac_record_release_activation_history.py": "d62be1e30121d4ffa422b13d1581db457b8dd16ec7e557671a30f8a7000989a4",
+    "f3090f70ec32_preserve_unresolved_official_codes.py": "55d5d12d83e991c506f78eaf6606e94a1662235f00807796e95609309992ffea",
+    "f4b19a7c2d61_add_readonly_runtime_roles_and_views.py": "54ea7ef880e66f520853205a47e86a193c837e92cb6edbdff0bada80890a986c"
+  },
+  "files": {
+    "source_artifacts.jsonl": {
+      "sha256": "e2f35c9b78648d11043bd7a27a3f83e225223c34bfee01a8871e0a1ddf20810a",
+      "rows": 498
+    },
+    "data/admission_campaigns.jsonl": {
+      "sha256": "27d3332913b51f5aed2743a29c2ea56d05772ae8ac8f04abb4ee136779f70ebb",
+      "rows": 1
+    },
+    "data/admission_documents.jsonl": {
+      "sha256": "c213398b659c6df9322d4bf4dbd45c8ca5edd92f6095267d904faa541fafddef",
+      "rows": 17
+    },
+    "data/admission_document_pages.jsonl": {
+      "sha256": "673852af149c15855d261ecb06b2d976bf59240d049aafb81f81b77feb11b98b",
+      "rows": 74
+    },
+    "data/admission_exam_requirements.jsonl": {
+      "sha256": "9666fc33c670104ee391dc306aa757446ec93c42555b0649ec990c90bb7e58d6",
+      "rows": 81
+    },
+    "data/admission_exam_source_rows.jsonl": {
+      "sha256": "ddb1c71ba0723f3d38e6a99883a33658cb7e1ff911e35e0d8c9df53d2ffb27c4",
+      "rows": 118
+    },
+    "data/admission_information_page_facts.jsonl": {
+      "sha256": "532cc96c0402faac3ac99eda30c6e1c3e92b6f49e7dfca8dfc9f4bdcfc675bc0",
+      "rows": 1
+    },
+    "data/admission_information_source_tables.jsonl": {
+      "sha256": "72c8ed071736bf3136f1c666f3d2169e0aa9e23af981a613c5e43401dbb06c94",
+      "rows": 4
+    },
+    "data/admission_plan_source_rows.jsonl": {
+      "sha256": "420f0934fa73f691cd86f584b7c9a31d4981b9adf0a224db7bd95bc1394d70ce",
+      "rows": 165
+    },
+    "data/admission_result_sources.jsonl": {
+      "sha256": "332331e9902a002ef5d35096adde89e42badd1027aecb1df6980820c8a4687d5",
+      "rows": 24
+    },
+    "data/admission_statistics.jsonl": {
+      "sha256": "7dfbe49fe97db2c84c50eb3b04902428b1e3153f0781f84bb9b055974b9fbca2",
+      "rows": 311
+    },
+    "data/campaign_dates.jsonl": {
+      "sha256": "90622ef0424273d4dde2d5d917c8af4edc62fa324cc0a407dad77de4a0995047",
+      "rows": 37
+    },
+    "data/competition_pools.jsonl": {
+      "sha256": "00339c84cb7c2af1db70d67c0b0b92ce7011c2dd59af0469608d18a131b5f899",
+      "rows": 940
+    },
+    "data/courses.jsonl": {
+      "sha256": "4f03ff2d36cc679f19524dfa7e29bb1fc6e66cd5cb601608db31a592d2b34dab",
+      "rows": 750
+    },
+    "data/curriculum_items.jsonl": {
+      "sha256": "b0623544a046eca06b0c1d374258f5f0d886c201ecb63c11cc1be0d2dc965649",
+      "rows": 14165
+    },
+    "data/departments.jsonl": {
+      "sha256": "a17dd4ac8b3869c58b5560610f2393b355b6b8764a0bad178ebf711bdf3e80a6",
+      "rows": 77
+    },
+    "data/directions.jsonl": {
+      "sha256": "29c3205771bec279f5e52768d0b875c1902b868daaf4eb291fb589edeebd4a6e",
+      "rows": 53
+    },
+    "data/educational_programs.jsonl": {
+      "sha256": "3b065c92ffd0b638a16b38b102195584d93a34d1fff595a859ab38a064d3f150",
+      "rows": 152
+    },
+    "data/exams.jsonl": {
+      "sha256": "8fd611dba9ef7c8c769df66829c8c5526ade584559eedc469218da4af378d640",
+      "rows": 11
+    },
+    "data/funding_types.jsonl": {
+      "sha256": "c72c56c90f04268d2fbd85965a41b8f3c8bb99af9c0fd218ac2392ce37dfcde7",
+      "rows": 2
+    },
+    "data/historical_admission_statistics.jsonl": {
+      "sha256": "7d77e47a143f39207fced57213001aa501e5ba7424a2dcd21a92455b4d496e44",
+      "rows": 783
+    },
+    "data/individual_achievement_policies.jsonl": {
+      "sha256": "055f96c42b61abdc1c221449ee1c64cc37c377769469e00808e0515dbe02be2a",
+      "rows": 31
+    },
+    "data/program_offerings.jsonl": {
+      "sha256": "51708f4ae1cad253caa13657140ce34f072377a6542a539d737d4e2a80b84bf2",
+      "rows": 127
+    },
+    "data/quota_types.jsonl": {
+      "sha256": "a2e8d210420316b4e14384a70bf7308a73543b13837f309165f8541f5c6630ab",
+      "rows": 5
+    },
+    "data/relationships.jsonl": {
+      "sha256": "569541ae0bea357dd949c76c11c83f62d12ca3feec51f11a153dd01a0eda590c",
+      "rows": 3478
+    },
+    "data/study_plans.jsonl": {
+      "sha256": "bd5ba551726417fdd1646f37269b9d66ef57d9c7e05434d5e5bd3927ac24f21f",
+      "rows": 152
+    },
+    "data/tuition.jsonl": {
+      "sha256": "5cbc20cc31d56ac07ba153514469a0c0fb6ca8d6ea13005bf8301e8ad6d8f949",
+      "rows": 340
+    },
+    "data/tuition_source_tables.jsonl": {
+      "sha256": "ef61596ef189e10729c7a1c975a258dca9b02737a30339177f13181ade3cb9ab",
+      "rows": 11
+    },
+    "data/universities.jsonl": {
+      "sha256": "62fad525dd8298c4c9926835f6e04789fcb38d3721f579b1ddf0ddc55f007324",
+      "rows": 1
+    }
+  },
+  "counts": {
+    "direction_departments": 110,
+    "offering_evidence": 127,
+    "calendar_event_evidence": 37,
+    "competition_pools": 940,
+    "admission_exams": 11,
+    "admission_requirement_nodes": 405,
+    "rule_scopes": 0,
+    "historical_statistic_evidence": 783,
+    "rule_pack_versions": 0,
+    "program_offerings": 127,
+    "subject_classification_runs": 0,
+    "admission_statistics": 311,
+    "competition_pool_offerings": 2571,
+    "quota_type_evidence": 5,
+    "individual_achievement_policies": 31,
+    "offering_requirement_links": 206,
+    "study_plan_evidence": 406,
+    "direction_department_evidence": 110,
+    "funding_types": 2,
+    "admission_requirement_sets": 81,
+    "educational_programs": 152,
+    "source_relationship_evidence": 566,
+    "place_quota_evidence": 0,
+    "competition_pool_evidence": 836,
+    "subject_taxonomy_categories": 16,
+    "departments": 77,
+    "active_data_release": 1,
+    "educational_program_departments": 152,
+    "admission_result_sources": 24,
+    "funding_type_evidence": 2,
+    "tuition_evidence": 340,
+    "campaign_evidence": 1,
+    "program_department_evidence": 152,
+    "service_metadata": 1,
+    "offering_requirement_evidence": 0,
+    "migration_audit": 0,
+    "campaign_calendar_events": 37,
+    "import_batches": 1,
+    "subject_classifications": 0,
+    "source_relationships": 3478,
+    "quota_types": 5,
+    "admission_campaigns": 1,
+    "rule_packs": 0,
+    "subject_taxonomies": 1,
+    "admission_documents": 17,
+    "manual_review_items": 560,
+    "curriculum_items": 14165,
+    "department_evidence": 77,
+    "universities": 1,
+    "place_quota_assertions": 0,
+    "historical_admission_statistics": 783,
+    "data_releases": 1,
+    "admission_document_evidence": 17,
+    "requirement_set_evidence": 81,
+    "data_release_bundle_artifacts": 1,
+    "requirement_node_evidence": 405,
+    "pool_offering_evidence": 0,
+    "achievement_evidence": 31,
+    "manual_review_evidence": 4,
+    "catalog_courses": 750,
+    "admission_statistic_evidence": 311,
+    "release_activation_events": 1,
+    "university_evidence": 1,
+    "source_observations": 23020,
+    "source_artifacts": 498,
+    "exam_evidence": 11,
+    "catalog_course_evidence": 750,
+    "tuition_assertions": 340,
+    "admission_document_pages": 74,
+    "direction_evidence": 53,
+    "curriculum_evidence": 14165,
+    "admission_result_source_evidence": 24,
+    "study_plans": 152,
+    "academic_data_alembic_version": 1,
+    "admission_document_page_evidence": 74,
+    "program_evidence": 152,
+    "directions": 53,
+    "source_evidence": 19153
+  },
+  "bytes": 172465175,
+  "hash_matches": {
+    "data/program_offerings.jsonl": "51708f4ae1cad253caa13657140ce34f072377a6542a539d737d4e2a80b84bf2",
+    "data/educational_programs.jsonl": "3b065c92ffd0b638a16b38b102195584d93a34d1fff595a859ab38a064d3f150",
+    "data/curriculum_items.jsonl": "b0623544a046eca06b0c1d374258f5f0d886c201ecb63c11cc1be0d2dc965649",
+    "data/study_plans.jsonl": "bd5ba551726417fdd1646f37269b9d66ef57d9c7e05434d5e5bd3927ac24f21f",
+    "source_artifacts.jsonl": "e2f35c9b78648d11043bd7a27a3f83e225223c34bfee01a8871e0a1ddf20810a"
+  },
+  "db_version": "PostgreSQL 16.14, compiled by Visual C++ build 1944, 64-bit"
+}

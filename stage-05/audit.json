@@ -1,0 +1,30 @@
+{
+  "2024": {
+    "rows": 1234,
+    "field_changed": 1234
+  },
+  "2025": {
+    "rows": 1257,
+    "field_changed": 1257
+  },
+  "shared": 1207,
+  "only2024": 27,
+  "only2025": 50,
+  "old_diff": 518,
+  "title_diff": 408,
+  "norm_diff": 90,
+  "region_diff": [
+    "110317"
+  ],
+  "catalog": {
+    "rows": 466,
+    "profiles": 457,
+    "repeated": 8,
+    "urls": 466,
+    "example": [
+      "https://open.bmstu.ru/courses/by_direction/375",
+      "https://open.bmstu.ru/courses/by_direction/376",
+      "https://open.bmstu.ru/courses/by_direction/466"
+    ]
+  }
+}

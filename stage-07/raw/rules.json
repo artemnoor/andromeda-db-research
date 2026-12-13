@@ -1,0 +1,367 @@
+{
+ "aggregates": [
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ],
+  [
+   {
+    "covered": 3,
+    "partial": 60,
+    "total": 60
+   },
+   {
+    "covered": 2,
+    "partial": 120,
+    "total": 120
+   },
+   {
+    "covered": 2,
+    "partial": 60,
+    "total": null
+   },
+   {
+    "covered": 2,
+    "partial": null,
+    "total": null
+   }
+  ]
+ ],
+ "decisions": [
+  [
+   false,
+   true,
+   true,
+   true,
+   null
+  ],
+  [
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   true,
+   true,
+   true,
+   null
+  ]
+ ],
+ "hours": 432,
+ "tiers": {
+  "parent": "07.00.00",
+  "child": "07.03.03",
+  "site": "Пятигорск",
+  "values": [
+   18,
+   18
+  ]
+ }
+}

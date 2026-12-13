@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Андромеда · Учебная карточка вуза</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e42;background:#f0f4f6;font:17px/1.53 "Segoe UI",sans-serif}header{background:#102e47;color:white}header div,main{max-width:920px;margin:auto;padding:21px 24px}header div,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:21px}main{padding-top:32px}h1{font:normal clamp(30px,5vw,44px)/1.16 Georgia;margin:12px 0 16px}h2{font-size:22px;margin:0 0 12px}section{background:white;border:1px solid #d2dfe5;border-radius:12px;padding:24px;margin:18px 0}article{background:#dfefec;padding:16px 21px;border-left:4px solid #167463}button,select,input{font:inherit;border:1px solid #8da7b7;padding:9px 14px;border-radius:6px;max-width:100%;margin:5px 0}button{background:#125ea0;color:white;border:1px solid transparent;cursor:pointer;font-weight:600}button:hover{background:#074478}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd821c;outline-offset:3px}button.alt{color:#143650;background:white;border-color:#94abba}label{display:block;margin:10px 0}small,aside,details{color:#465f72;font-size:15px}aside{font-weight:bold;letter-spacing:1px}p{margin:8px 0 16px}#msg{color:#9e321c;font-weight:600}ul{padding-left:22px}summary{cursor:pointer}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#timer{font-variant-numeric:tabular-nums}a{color:#155988}
+</style><header><div><b>Андромеда</b><span>Учебная сессия · S19</span><strong id="timer">00:00</strong></div></header>
+<main><aside id="mode"></aside><h1 id="h"></h1><article id="goal"></article><section id="pane"></section><div id="msg" role="alert"></div><nav id="nav"></nav><p><small>Данные хранятся только в этом браузере. Не вводите личные данные.</small></p><details><summary>Инструменты наблюдателя</summary><button class="alt" onclick="revoke()">Отозвать право</button> <button class="alt" onclick="log('help');save()">Отметить помощь</button> <button class="alt" onclick="reset()">Новая сессия</button><p><a id="download" href="#" download="session.json" onclick="downloadLog(this)">Скачать журнал JSON</a></p></details></main>
+<script>
+const key="andromeda7-v1", el=id=>document.getElementById(id), names=['Северный','Восточный','Западный','Южный','Центральный'],events=['Форум','Школа','Семинар','Круглый стол','Конференция'];
+let s=JSON.parse(localStorage.getItem(key)||'null');
+function save(){localStorage.setItem(key,JSON.stringify(s))}
+function reset(){localStorage.removeItem(key);s=null;render()}
+function downloadLog(a){a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(s,null,2))}
+function log(x){if(s&&!s.end)s.actions.push({at:Date.now()-s.start,action:x})}
+function begin(){
+ let id=+el('id').value,arm=el('group').value,i=(id-1+['A','B','C'].indexOf(arm))%5;
+ s={id,arm,uni:names[i]+' университет',event:events[i],start:Date.now(),stage:1,actions:[],records:[],current:['Клуб','Библиотека'],allowed:true,errors:0,version:1};save();render()
+}
+function revoke(){if(s){s.allowed=false;s.version++;log('revoke');save()}}
+function fail(text){s.errors++;log('error');save();el('msg').textContent=text}
+function next(step){s.stage=step;save();render()}
+function button(title,action){return '<button onclick="'+action+'">'+title+'</button>'}
+function render(){
+ el('msg').textContent='';el('nav').innerHTML='';let page='';
+ if(!s){
+ el('mode').textContent='ФАКУЛЬТЕТ НАУК · КАРТОЧКА ВУЗА';el('h').textContent='Организаторы события';
+ el('goal').textContent='Создайте совет факультета, исправьте состав организаторов и проверьте результат после повторного открытия карточки.';
+ page='<h2>Подготовка сессии</h2><label>Номер участника <select id="id">'+[1,2,3,4,5].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Вариант <select id="group"><option>A</option><option>B</option><option>C</option></select></label>'+button('Начать задание','begin()')
+ }else{
+ el('mode').textContent='ВАРИАНТ '+s.arm+' · ФАКУЛЬТЕТ НАУК';el('h').textContent=s.uni;
+ el('goal').textContent='Создайте «Совет факультета» при факультете наук. В событии «'+s.event+'» замените Клуб этим советом. Библиотека должна остаться организатором. Откройте карточку повторно и проверьте состав.';
+ if(s.stage===1)page='<h2>Факультет наук</h2><p>Советов пока нет.</p>'+button('Добавить совет','next(2)');
+ if(s.stage===2)page='<h2>Новый совет</h2>'+(s.arm==='A'?'<label>Подразделение <select id="unit"><option>Выберите</option><option>Институт</option><option>Факультет наук</option></select></label>':'<p>Подразделение · Факультет наук</p>')+'<label>Название<br><input id="name" autocomplete="off"></label>'+button('Сохранить совет','createCouncil()');
+ if(s.stage===3)page='<h2>Совет факультета</h2>'+button('Перейти к списку событий','next(4)');
+ if(s.stage===4)page='<h2>События факультета</h2>'+button(s.event,'next(5)');
+ if(s.stage===5)page='<h2>'+s.event+'</h2><p>Сейчас организуют Клуб и Библиотека. Выберите новый состав.</p>'+['Клуб','Библиотека','Совет факультета'].map((a,i)=>'<label><input id="member'+i+'" type="checkbox" '+((s.draft||s.current).includes(a)?'checked':'')+'> '+a+'</label>').join('')+button(s.arm==='C'?'Проверить изменения':'Применить','prepare()');
+ if(s.stage===6)page='<h2>Какие карточки изменятся</h2><p>Событие «'+s.event+'» и карточки его организаторов</p><p>Добавить · '+s.draft.filter(a=>!s.current.includes(a)).join(', ')+'</p><p>Удалить · '+s.current.filter(a=>!s.draft.includes(a)).join(', ')+'</p>'+button('Исправить состав','next(5)')+' '+button('Подтвердить','commit()');
+ if(s.stage===7)page='<h2>Состав сохранён</h2>'+button('Открыть карточку повторно','reopen()');
+ if(s.stage===8)page='<h2>'+s.event+'</h2><p>Организаторы · '+s.current.join(', ')+'</p><p>Задание завершено. Журнал можно скачать в инструментах наблюдателя.</p>';
+ }
+ el('pane').innerHTML=page; tick()
+}
+function createCouncil(){
+ if(s.stage!==2)return;
+ log('name');if(el('name').value.trim()!=='Совет факультета'||(el('unit')&&el('unit').value!=='Факультет наук'))return fail('Проверьте название и подразделение по заданию.');
+ if(!s.allowed)return fail('Нет права на запись.');
+ s.records=['Совет факультета'];next(s.arm==='A'?3:5)
+}
+function prepare(){
+ s.draft=['Клуб','Библиотека','Совет факультета'].filter((a,i)=>el('member'+i).checked);
+ if(s.arm==='C'&&!s.seeded){s.draft=s.draft.filter(x=>x!=='Библиотека');s.seeded=true;log('injected')}
+ s.approved=s.version;if(s.arm==='C')next(6);else commit()
+}
+function commit(){
+ if(!s.allowed||s.approved!==s.version)return fail('Право изменилось. Обновите согласование.');
+ if(s.draft.join('|')!=='Библиотека|Совет факультета')return fail('Состав расходится с заданием. Проверьте организаторов.');
+ s.current=s.draft;next(7)
+}
+function reopen(){s=JSON.parse(localStorage.getItem(key));s.end=Date.now();next(8)}
+function tick(){let t=s?Math.floor(((s.end||Date.now())-s.start)/1000):0;el('timer').textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
+document.addEventListener('click',e=>{if(s&&e.target.matches('#pane button')){log('button '+e.target.textContent);save()}},true);
+document.addEventListener('change',e=>{if(s&&e.target.matches('#pane select,#pane input[type=checkbox]')){log(e.target.id);save()}});
+setInterval(tick,500);render()
+</script></html>

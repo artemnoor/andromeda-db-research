@@ -1,0 +1,1073 @@
+{
+ "pages": [
+  {
+   "file": "raw\\2024_10501.html",
+   "sha256": "0d5bf176f9a8ef3fe252b6709f3ef0804653fdf9d3680c6e2f2479e4b35dcbcd",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2024_10303.html",
+   "sha256": "cebcb5ec95451a668a1a8e573dd7a7a25fbefe809ae389ef87ce468efc2bb1fd",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2024_10304.html",
+   "sha256": "da99605462b7c680c9a46e2c9753dbfd86843dd3349ef070bcbf7a08cff694e7",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10502.html",
+   "sha256": "49f045ef5bd567b011012d82586c026a6618bfda64a62299020a829ae996d527",
+   "rows": 26,
+   "rejected": 26
+  },
+  {
+   "file": "raw\\2024_10301.html",
+   "sha256": "56e89a5cc076d30632cd4e83d114605abb55b920ff7f6444d75fe7d0129e1887",
+   "rows": 139,
+   "rejected": 139
+  },
+  {
+   "file": "raw\\2024_10305.html",
+   "sha256": "fc2a61f1b8495f239cfb542f5b9c099206b505b48b2ede7fa505431c7216e818",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2024_10307.html",
+   "sha256": "52712a4c13f3014ca8432adba762526301cb6f269258c666c98b402b00c3201d",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2024_10308.html",
+   "sha256": "100df354581590223c400f6aeb0de7137bb82ddc038e975c598c0fd1e02ec76e",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_10503.html",
+   "sha256": "1929a1e654b2e0cf5b59062afb8384ecc400a3dad87f754f4ae8f40eb5170811",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2024_10504.html",
+   "sha256": "a1f1b5f1b7b02552bf4db4fd143aee432a233edfc5c9c6ea6bb034ab21895c37",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2024_10302.html",
+   "sha256": "64b9214046e886ff703a9e6b81d3a2067c0e16efb0883cd52d947bf6fd7a05f7",
+   "rows": 55,
+   "rejected": 55
+  },
+  {
+   "file": "raw\\2024_10309.html",
+   "sha256": "8476ef2a79f1778f7b5089cd573275ba5309d60fc9d79e4382d0886dc2c28a67",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10310.html",
+   "sha256": "f70d094b4864ed9e3af6e8228ef6ac1bab82dccef0b53fe77ae761697b73e8cd",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2024_10311.html",
+   "sha256": "41625b345a0c403f4bdff3648b518238355af44e5260b635cc874251ab5a4330",
+   "rows": 16,
+   "rejected": 16
+  },
+  {
+   "file": "raw\\2024_10505.html",
+   "sha256": "cb717ddd0247be8b32dee3ade0bbe44db1f20ae7bc328fdd9f9afba4f00fc6df",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2024_10306.html",
+   "sha256": "4539e944e92963cfa1cbd314ed8c3355e3dd8c0df6e6e205ae74b78ee3028133",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10312.html",
+   "sha256": "2becc3edea143a9b5afdd0b7f93939a481d17ee656ae147cd999a640454109a7",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2024_10313.html",
+   "sha256": "b1f3b243a38198215b7c9564779a12c11ff4d61e28e96085b5e764e168fdbeb3",
+   "rows": 13,
+   "rejected": 13
+  },
+  {
+   "file": "raw\\2024_10101.html",
+   "sha256": "a00792630e7af2d9ca9a1cea5b243829b7d6218613e7bbbf16a37642ca90ac6a",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10102.html",
+   "sha256": "a757c935cf94438d2d7a8ce46ca555772d68e85deaeebcbee233b42701047a2f",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10201.html",
+   "sha256": "93cd06c0b4726676db40c113822c607ca5a00d6e5277f98c77ca5ca37f8bab67",
+   "rows": 63,
+   "rejected": 63
+  },
+  {
+   "file": "raw\\2024_11200.html",
+   "sha256": "5a8c2c6ed75d79ddec5412212eab52611bbaef7f037fa94b6aad6a3abbdbae8b",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10202.html",
+   "sha256": "f97d540c0e58c9e12e1a871e15c3708dae24d13e3f44c59fe264f2b7d2439236",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2024_10105.html",
+   "sha256": "0cfbe151ca85e23643df9bc76db74796f68ccc89eb6fa77ddb386f4a3ef07f6c",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_10106.html",
+   "sha256": "a6aafa76e1cb7944590f410b6b6dccb1f4cbec7112409626ab54ce7927171cf8",
+   "rows": 0,
+   "rejected": 0
+  },
+  {
+   "file": "raw\\2024_10204.html",
+   "sha256": "56b45efb02583266c22956bf8f61507c4e1d29f35cdb9cfa0358c42e39a6f950",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_10205.html",
+   "sha256": "a737e3acd00006e457d11f224d13d497d066ffa4c8f5b8afa27e393d686c8f34",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10103.html",
+   "sha256": "c6e24591895b9258f2cf7b41409d818c6f788a6ee318dab7150bc04a36eab563",
+   "rows": 4,
+   "rejected": 4
+  },
+  {
+   "file": "raw\\2024_10104.html",
+   "sha256": "cbd9277b43e6b25afe067d39212b101f52e92440d53443578ab104a8711a167a",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10402.html",
+   "sha256": "602f4eb194331629bd1c510da2125628ead2aa1cb2a5acad8f94f4eff73f2831",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10401.html",
+   "sha256": "24c7df3813ab449d53c0a450dbbe9a5064ecc61e3109c80b19e2fcad565ab598",
+   "rows": 29,
+   "rejected": 29
+  },
+  {
+   "file": "raw\\2024_10802.html",
+   "sha256": "9bfa406bdf9b17138272e167b0036836a686e1fc6252700e1f9d6ef15eecc1c0",
+   "rows": 17,
+   "rejected": 17
+  },
+  {
+   "file": "raw\\2024_10604.html",
+   "sha256": "686efabe804d4cccfccd20d6667edff8d149f3013ba8db079996e76615463053",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2024_10803.html",
+   "sha256": "745d785f52f95cf0bc10526c2bd921b670c836ee9502c5d160fadb08a6905f81",
+   "rows": 20,
+   "rejected": 20
+  },
+  {
+   "file": "raw\\2024_10806.html",
+   "sha256": "c7a17ecf34c8751f0ecb9d03716e5627e803c4869ae329c770d2e4d4fc7c38ea",
+   "rows": 26,
+   "rejected": 26
+  },
+  {
+   "file": "raw\\2024_10403.html",
+   "sha256": "7040bb3641f6c82548d322e7d091ec92b930c175eb49345ab6ebc0fe088132b0",
+   "rows": 4,
+   "rejected": 4
+  },
+  {
+   "file": "raw\\2024_10404.html",
+   "sha256": "4c1d7c1ef1010ac77c76c33c0175727e4e5772c6869879f00972bd03579cb391",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_10608.html",
+   "sha256": "34d2dcd39780dc57330c1662c02ecb09617bd0a0c618c48a51bc6d0883c4fb1e",
+   "rows": 45,
+   "rejected": 45
+  },
+  {
+   "file": "raw\\2024_10603.html",
+   "sha256": "2b89bb2bc140b4b7db727ffc65ccef496fbaac8226520a596268d1eccae3bcd3",
+   "rows": 22,
+   "rejected": 22
+  },
+  {
+   "file": "raw\\2024_10605.html",
+   "sha256": "3e4a1a2dad8173a2668de24acd92c97210753ed2a9d76f2e5514ce82fea5af58",
+   "rows": 17,
+   "rejected": 17
+  },
+  {
+   "file": "raw\\2024_10807.html",
+   "sha256": "9e21d8d768e56e3c0395a60addf28b45fe9bc5fc8d6b73cd54a10e147af997f2",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2024_10606.html",
+   "sha256": "04bb5f73f0d291c55a03643b1dc14ab9560417d9424506a2f9179059529eda3f",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2024_10405.html",
+   "sha256": "0b6937d35506c948ed5db27a216256f6244d17058e1404841fc2954f25264ff4",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2024_10601.html",
+   "sha256": "eb9a0fb07cbbc13bd2983c36eb6ac61e5347f1af610730c994c3908f2e6b1bb4",
+   "rows": 13,
+   "rejected": 13
+  },
+  {
+   "file": "raw\\2024_10602.html",
+   "sha256": "a13f0d620b486e784b41101e9103ba2b56287a90a988e3961a76021b5c90eadc",
+   "rows": 22,
+   "rejected": 22
+  },
+  {
+   "file": "raw\\2024_11302.html",
+   "sha256": "a5fafa12480918b272d5bfb6d46d7548e74820f8e381d77e35ff606a0fbda33a",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10701.html",
+   "sha256": "6e24585f022d80be5a870fe322cb5a44dad49f5b9fa6f04405619e8c1c67f8d8",
+   "rows": 42,
+   "rejected": 42
+  },
+  {
+   "file": "raw\\2024_10711.html",
+   "sha256": "12c6010154d2a17f4a6e4bd1f0fda1bb005f788a95da503e03c7c14ae5902f48",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2024_10607.html",
+   "sha256": "113ff4e9d627465c7c24dba2865518afe577bb920e4d4354a05e81f16f790b5f",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_11301.html",
+   "sha256": "cee320fc25a280213eada5bacdea6151b666250adadf3cc81db2479ae500508a",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2024_10703.html",
+   "sha256": "b30ce5d1a8813b8f374ef0bcfb382d73645fe0ef9432a22019c5a3d016cc6b14",
+   "rows": 37,
+   "rejected": 37
+  },
+  {
+   "file": "raw\\2024_10708.html",
+   "sha256": "78ec0fe4bdb9002b0397904d0d1645f773e1f90adfed15d033198bc0684300f9",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_10705.html",
+   "sha256": "23793858ee3f1ad2c81c498f5e1bf56aa3f4aa49672d96a58058449700e35f4f",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2024_10710.html",
+   "sha256": "46bf2e0c8a832980ebccb30e70630d3852f20df8062e092ad855e2cc85917cf7",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_10704.html",
+   "sha256": "d9e1f53e022ea49fa0a9237db6116cf2b2e8d872a693288fa154895f8f1a065c",
+   "rows": 28,
+   "rejected": 28
+  },
+  {
+   "file": "raw\\2024_10706.html",
+   "sha256": "39f2b0e1bf884e86fc3de0700cd5e832984dd3d06d5c4840042712c082198518",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10702.html",
+   "sha256": "a4d562a84313f926b1bc93f5cfbd89724f6ee497e0e5e7ecb7f8cbca136d6a39",
+   "rows": 32,
+   "rejected": 32
+  },
+  {
+   "file": "raw\\2024_10709.html",
+   "sha256": "1832872c6fb16edafd4427d1af0f5dc1f6864df7c5693c59299d520cce06d9eb",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_10801.html",
+   "sha256": "0786aaba5bc45e836fde88e3f1284e0801f57f303e03d249649413d42dbdb0db",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_10804.html",
+   "sha256": "a87ed825b082d201c48ce01b93854b707c25abc2982fc917dc5b0313fddc5fee",
+   "rows": 34,
+   "rejected": 34
+  },
+  {
+   "file": "raw\\2024_10906.html",
+   "sha256": "2deb49c35ec6be5786f6be3cba283234e2eb2304145afa7e03e956895026437d",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2024_10908.html",
+   "sha256": "f67872db4c8f4d65689c212a9d7ea520530ce839649abacd84d2ad27a23efbfc",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2024_10805.html",
+   "sha256": "13e79d760500caa52c9d0d26d19af9bdfa6d6e71e3712a3bf624751d4ca511e9",
+   "rows": 27,
+   "rejected": 27
+  },
+  {
+   "file": "raw\\2024_10909.html",
+   "sha256": "f5e52f92b5d7a7124f7c7b8ed6e981c4683591db0c4ceddb30bf2e3ddd3068d9",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_10901.html",
+   "sha256": "ef7611fa46635e971ce64aa30519de754ec249292e1f6af30b94ea40a9b9f998",
+   "rows": 17,
+   "rejected": 17
+  },
+  {
+   "file": "raw\\2024_11002.html",
+   "sha256": "c38f180222624b202652610f538d7022b09573a1347d15d0b8fed30dd6edc764",
+   "rows": 17,
+   "rejected": 17
+  },
+  {
+   "file": "raw\\2024_10902.html",
+   "sha256": "d4423213719b74b47d6614b0c7b08641264bc7f9e97522dfbc3a1d88dffed6cb",
+   "rows": 15,
+   "rejected": 15
+  },
+  {
+   "file": "raw\\2024_11001.html",
+   "sha256": "52d0968f2a580c6acf451fdad8f19c22cddb1df9d28bb5b0768738a19c00d42c",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2024_10903.html",
+   "sha256": "9f2403c8b5408e9a7c53e332a0f28690ff52511e1631604aea492975aadc2d36",
+   "rows": 20,
+   "rejected": 20
+  },
+  {
+   "file": "raw\\2024_10904.html",
+   "sha256": "2b4ba2c1da39cadfba5cb071f0439eb5aa37f06489bb6c31af37d14b486b4273",
+   "rows": 19,
+   "rejected": 19
+  },
+  {
+   "file": "raw\\2024_10907.html",
+   "sha256": "41389a4ce13be19988d9cd9afe672bf200fb74861d46a3e954a63daf2dd35d46",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_11005.html",
+   "sha256": "2cdfdf13cddf62e3e81b53d04dc6d6f70f41da090f8961d3aaf6ea2580285c24",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_11006.html",
+   "sha256": "638066a725790ad6cd099b6bc12347f674c0f102047d3892ebe4194920baae87",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2024_10905.html",
+   "sha256": "697302ffa1594ff2c2e717c691fb19b790088f5c0218dc5cdfd62a182f4775f0",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2024_11103.html",
+   "sha256": "73015eac3ee6fc5110447fb64b046a636348f441342b6e24501be4a4c4217f51",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2024_11109.html",
+   "sha256": "3587bebc2a6a775f59bfa340f038fb4d0db561be1b0f1755d3d8d47daa3a1a78",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_11003.html",
+   "sha256": "46537cfcf1a3318cb96a464981baed0148291127bad7c6c996baafdcc9555246",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_11104.html",
+   "sha256": "51bfbc97d3b385a3c9544d409f03db33c346cdb1a8dce662a838aa4450895b7f",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2024_11105.html",
+   "sha256": "48d7bb44b9e233864108c0e9ea8374e9ae9e78e4080367afb7af3535306af5e9",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_11101.html",
+   "sha256": "0374c24ac19d4b1ea16d30791eb8f14c8d4fc3cb4484bba19bfd2d8fa319b64b",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2024_11004.html",
+   "sha256": "40c235bacd549ef906797c6518d73bc36c95a99873a197a52c3184babfe0d5d2",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2024_11107.html",
+   "sha256": "a1dc15ad84b60c793a082957d732cb1d2dbfee15fe1f1e9fad3bb854cf80dbde",
+   "rows": 13,
+   "rejected": 13
+  },
+  {
+   "file": "raw\\2024_11106.html",
+   "sha256": "71eac11018ae91237d6c27264d5381ed4ad4480cd10479139c1bab9b0cb84649",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_11102.html",
+   "sha256": "2c2e5ed746b76cfde37dda293d3faf53a56aa8d455cb582ecb011696b28531f8",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2024_11108.html",
+   "sha256": "fc5ff7087dcee39ff63443f287f6e14f8ccf15e3fb695c8a12e769fb63cf3cd3",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2024_11303.html",
+   "sha256": "c5f6c9aed04af930a01c4e35ddb253f754cb19a140f3cd174d5a654326dab2bb",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2024_11304.html",
+   "sha256": "a0fc5a52078afbfc695a044bc7f8c42d43f84d3362e3b1fe2e8a1c2976f97e7f",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2024_11305.html",
+   "sha256": "a159635432c286f1650cad35e6e401de0c64becadfacd6701b1b8130c5fe1324",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2024_11306.html",
+   "sha256": "c9a26c77e1270e1359a19d0721c48228ad175d697dd5a95c4c8b5f9c2f4c6d45",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2025_10501.html",
+   "sha256": "e4ca05f3c0ccfebb2366c7c2b4265bef9337b2db07b2c4b3ca53c7b2bc333aab",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2025_10303.html",
+   "sha256": "40f275deb5afd8fed2832c71ab6e4316f9980653a66261ee5d1e1c452887f3d3",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2025_10304.html",
+   "sha256": "45fc3174ad6c75e8feb5f1cfc42a187374196dd7939f51c5a15bc5c2f8ab07d8",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2025_10502.html",
+   "sha256": "9bc1a661f9872cbbf37843650c506674b960c6bec29e810cdb4e89ac71213ba7",
+   "rows": 26,
+   "rejected": 26
+  },
+  {
+   "file": "raw\\2025_10301.html",
+   "sha256": "6eb63a564b491b2dfd8d6bbfa3f4b49b3213bd0c29b83f9a6d2f333ccaf9ca4e",
+   "rows": 151,
+   "rejected": 151
+  },
+  {
+   "file": "raw\\2025_10305.html",
+   "sha256": "dc516f5906248ffd32ef895d840a14a1519120722b867db5118a99bf11e01f00",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2025_10307.html",
+   "sha256": "ad09908f00d07980765aacc3f5adeebceed75a689de56ff6749acd59d5446954",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2025_10308.html",
+   "sha256": "d91a4b506d8c6e7a93d8b6db1b57f2bcd5f5c2debcc8a14bb42c556e435d8c7c",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_10503.html",
+   "sha256": "8497fa7ad74f465f24e1cc64fa6b9e7281c39d3cb45ae26f637cfd6f1deabc95",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2025_10504.html",
+   "sha256": "95bb07636799a3b7aed3be822a39f668d3aa0401e0442ed787eddb5fe775d080",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_10302.html",
+   "sha256": "16a4886f3ced22a343ce450d977edec4bdc06cf4a4393b311499d023c079addb",
+   "rows": 55,
+   "rejected": 55
+  },
+  {
+   "file": "raw\\2025_10309.html",
+   "sha256": "ffdda29ddeb20e6c6785342784ac85c94cf255cbe29d31e026683ede9a905f3d",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10310.html",
+   "sha256": "3cf26a79a4012e7031f2b4b4b5663c3acef1c5925d42f71a925dde786a5b6099",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10311.html",
+   "sha256": "4ed796728b8fae17fe37d275ca06766b8994338b87ba05a3478616a7aecee56f",
+   "rows": 15,
+   "rejected": 15
+  },
+  {
+   "file": "raw\\2025_10505.html",
+   "sha256": "11aecba5d33f8279538aed15e743ce041d18da7016dc6889121405bca8a16bfe",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10306.html",
+   "sha256": "2cee19a32f4473902f4f67c1899ca0610e7683157f2315a29df6f9d1c36c362e",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10312.html",
+   "sha256": "23b55b92b58f7bfb135588009a2a76552aa1db021591da648cee51dd98380547",
+   "rows": 13,
+   "rejected": 13
+  },
+  {
+   "file": "raw\\2025_10313.html",
+   "sha256": "2f7eacbdee9ba891fef7a3d3dd288284534281ae6b9596d8b34b225bd0a9aafa",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2025_10101.html",
+   "sha256": "3ad213f605a0d6fd1b79646e1e7446dd7ca2dc85a8968937f1b4061cc1973315",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10102.html",
+   "sha256": "5f905f0837a01b310fc748b6d54a15ac46edf66f1713ffff3b80a4961a08f19e",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10201.html",
+   "sha256": "6a586764b2e86b0f17127496be15a0066a171aa97c3798b9a7cfc6c2e1bd0f81",
+   "rows": 64,
+   "rejected": 64
+  },
+  {
+   "file": "raw\\2025_11200.html",
+   "sha256": "96bba002871ba27da8f0e7ad9230dc4bb8bf0c8a0acd06c7f8333c0470eed730",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_10202.html",
+   "sha256": "e9ba9dd894095e8f1c98dcc5b5537b1c286d467393fc469302f7873d0374934c",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2025_10105.html",
+   "sha256": "14a865489e48862dfc54f3f022026f46a3d3cc4fb8001e96e6fb40e14e740cb4",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2025_10106.html",
+   "sha256": "eb99cf79c9903590c0f37b760294f68aaaa2ce30ef57740b44f344af2abecd70",
+   "rows": 0,
+   "rejected": 0
+  },
+  {
+   "file": "raw\\2025_10204.html",
+   "sha256": "a02f9c752ced2b534ddb9d63ee57c17d35063c71d2bb3794a39ff22022798213",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_10205.html",
+   "sha256": "195093281803f71d967d48f106e2945351f2d917e2a95a443cf50a0c15169634",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2025_10103.html",
+   "sha256": "364a5eee5f0f2d5b3a9e20d4ef3b7282e51a64565aa302dc59c01bd41c750917",
+   "rows": 4,
+   "rejected": 4
+  },
+  {
+   "file": "raw\\2025_10104.html",
+   "sha256": "f0dec6b0c140503a5406b588928ec7668649301e18e1bfc15400cd5bd12da737",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10402.html",
+   "sha256": "ae158c91eb4b9bf4c726bab1caf86026d2e612fcd52a01420e9b8096f7873f06",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10401.html",
+   "sha256": "1b20cee0156e9b898ddbbf2566842ed8daa250730a6eea954a865a4ade229836",
+   "rows": 30,
+   "rejected": 30
+  },
+  {
+   "file": "raw\\2025_10802.html",
+   "sha256": "b2b1cc43c372e7793b70df928983310886a27dd9d1d93aaa34e1aeb55e4766cd",
+   "rows": 18,
+   "rejected": 18
+  },
+  {
+   "file": "raw\\2025_10604.html",
+   "sha256": "b5e5702428bd283e884325bb0616902aca3f723b5ac0458fd708332f8eeee1af",
+   "rows": 8,
+   "rejected": 8
+  },
+  {
+   "file": "raw\\2025_10803.html",
+   "sha256": "c680f7fa098667c73ba020d77f5f02f4e9e4f13dba92c9d5d0cf7dd899a0beda",
+   "rows": 21,
+   "rejected": 21
+  },
+  {
+   "file": "raw\\2025_10806.html",
+   "sha256": "3f7933bb10b0fbc1b8fbe7787351384ccbb6e70f4c8b340004e7ef41b7346362",
+   "rows": 27,
+   "rejected": 27
+  },
+  {
+   "file": "raw\\2025_10403.html",
+   "sha256": "1e9213e4fc5a177d6f0500d5af6a7bb70905809e3df582b3bb8256cfa3f52001",
+   "rows": 4,
+   "rejected": 4
+  },
+  {
+   "file": "raw\\2025_10404.html",
+   "sha256": "d2fb7204d1323d4b486722adf465cb14b955e3ec03810e39db4a66301d68f5ec",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10608.html",
+   "sha256": "5e8a7689ed452bb127a1955422be2235158041c9b2b0c7c1c091817044c8d75a",
+   "rows": 40,
+   "rejected": 40
+  },
+  {
+   "file": "raw\\2025_10603.html",
+   "sha256": "d1d2d99539875f5d583d10d416e2d1ec565192e46392c1f1832e9dc031d0b8b0",
+   "rows": 22,
+   "rejected": 22
+  },
+  {
+   "file": "raw\\2025_10605.html",
+   "sha256": "89abd956295e103fba7c734f62d082cebca8c3c8fb70f66583488ec9d3e81e23",
+   "rows": 18,
+   "rejected": 18
+  },
+  {
+   "file": "raw\\2025_10807.html",
+   "sha256": "c2a2c45b6fd0c1512e6d6529fecb17af89bc29ad63f3f4426a735f42c3772405",
+   "rows": 15,
+   "rejected": 15
+  },
+  {
+   "file": "raw\\2025_10606.html",
+   "sha256": "a02a1de9c5038b9f8b2e54b55a698bab59527fbf49190db9740d5fcf9c0bb1bf",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_10405.html",
+   "sha256": "a0435f7de6a78ab790437e8dd9c675280fe7ab649012a1ddab6e667aa0185b1c",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_10601.html",
+   "sha256": "df3cbe18f72bb1bcdb018bf094acacfe096499128b1fc9d555f0166ebfa53be5",
+   "rows": 11,
+   "rejected": 11
+  },
+  {
+   "file": "raw\\2025_10602.html",
+   "sha256": "da55670ddb031e5e97d5c02b26caf4ea1e0b5b757f05e610ec66310ccab34d50",
+   "rows": 22,
+   "rejected": 22
+  },
+  {
+   "file": "raw\\2025_11302.html",
+   "sha256": "ff8b6f824b2c0cd329e6101e00ae4d0c0ac3fc7408fd49cde9a10ae9e23d9897",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10701.html",
+   "sha256": "aa4fe6823d57594a577f08d1e0b93b8c87a6d8d5dbd8c75427ad8b681e6e8adf",
+   "rows": 46,
+   "rejected": 46
+  },
+  {
+   "file": "raw\\2025_10711.html",
+   "sha256": "b1a21ab464f7d4aded0109571c2fffa22ac0562cb5d99241cb34b1c89900ed64",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2025_10607.html",
+   "sha256": "b5776f57ba4f85354ae7dfee93942389765d03162017f3db13f65ecf3de80208",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_11301.html",
+   "sha256": "0883b98054cdf709a90522b565ddfcb152e96b78b52727be413908aec71e3766",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2025_10703.html",
+   "sha256": "05a38b44fb2e5d3099fea32d07bc220c10109014846d44d7cc69e6963c44b8d7",
+   "rows": 38,
+   "rejected": 38
+  },
+  {
+   "file": "raw\\2025_10708.html",
+   "sha256": "80879b6c99c3e03361707f632547156fe4b4221938653fcca758796be9252f57",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_10705.html",
+   "sha256": "eb8f3e494a51e97cd5793bb608c2dbe33fb5b559c2a3666ef056cb7b9ff71dce",
+   "rows": 4,
+   "rejected": 4
+  },
+  {
+   "file": "raw\\2025_10710.html",
+   "sha256": "bca4c8ab162371c9919db872f92d68a73354e9ac5d951a407b7f9714c6e881fc",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2025_10704.html",
+   "sha256": "107f235b21639b407bd85ae0c34edc3b8ed4c99606dccfda6042a511d56c2092",
+   "rows": 27,
+   "rejected": 27
+  },
+  {
+   "file": "raw\\2025_10706.html",
+   "sha256": "53930f881aae6e7446d86f35717c2a8a9a68b9419dbc8e37fb58e32559184039",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10702.html",
+   "sha256": "3ed41fa72c3413639ba8a44abd27cafe3b2fa296f0c8324678a22a6419d42985",
+   "rows": 33,
+   "rejected": 33
+  },
+  {
+   "file": "raw\\2025_10709.html",
+   "sha256": "78b3d0744e3543c65544b86549a6f2cb08c1d9eb817677bb264ebc1cd1bb5e92",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2025_10801.html",
+   "sha256": "b25a33f91630ac019b47e7990409832ac5576ffff9ba050c2d666ff5705d8d03",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_10804.html",
+   "sha256": "69ace5fc7016bdb373ef36031973a9799c2ca4bdf271bf311f648aedd991d149",
+   "rows": 34,
+   "rejected": 34
+  },
+  {
+   "file": "raw\\2025_10906.html",
+   "sha256": "387d3fe4672b6eb8b7688db3b433fbfd137c38594b8adb9131e0d8e46507fe4a",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_10908.html",
+   "sha256": "74f42778521772129c63201e7bfa7f5cd610c66fd7d43c8eb9a85cc374e47030",
+   "rows": 9,
+   "rejected": 9
+  },
+  {
+   "file": "raw\\2025_10805.html",
+   "sha256": "2f51a6712e59cec9babc39028d48a517e5c3fddcf7cba932c45d1d4ee07dc18e",
+   "rows": 27,
+   "rejected": 27
+  },
+  {
+   "file": "raw\\2025_10909.html",
+   "sha256": "125ca7c01865a0f910455319730df94305a847cea70587db74bd75f89cc686dd",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_10901.html",
+   "sha256": "c7d5175788ce96b4249c25e9c5f6f7527782ab7852b3ba0dedd3947727b6195a",
+   "rows": 17,
+   "rejected": 17
+  },
+  {
+   "file": "raw\\2025_11002.html",
+   "sha256": "ca5354f6215bd0e3496dbc6de0a7f4ea0dc23c8c25d248d6684aa78c661bf779",
+   "rows": 16,
+   "rejected": 16
+  },
+  {
+   "file": "raw\\2025_10902.html",
+   "sha256": "21ccdd42b794c26ccd530d5019e08861227ad52948ebc8d96366eab367435c0c",
+   "rows": 16,
+   "rejected": 16
+  },
+  {
+   "file": "raw\\2025_11001.html",
+   "sha256": "db7ac97eda12bc656ef45af45536d2af90b5ec84e8a231bb8e8541f0a91ba0d6",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2025_10903.html",
+   "sha256": "79d6ebe7b41743d95ea1cf8a1de015afb5e7ced185a259bb4beb8d74f0d01659",
+   "rows": 20,
+   "rejected": 20
+  },
+  {
+   "file": "raw\\2025_10904.html",
+   "sha256": "1263007890908b4b939467650e11242c776375098bb0c2af9543fce89f8579b8",
+   "rows": 18,
+   "rejected": 18
+  },
+  {
+   "file": "raw\\2025_10907.html",
+   "sha256": "f68b06bfb44191661a040cbee83363f5b6cadea10e21c2f02e8fe643fdebe7a4",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_11005.html",
+   "sha256": "23c21efe30abca3f7e9caaa053706d9a716b35955b7725e6529c7d402ba059b3",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_11006.html",
+   "sha256": "3aa823e1f4eeff5b1e8c6bcff8e3b7883c11f0822f5c362cbc9775a65a1dc13c",
+   "rows": 3,
+   "rejected": 3
+  },
+  {
+   "file": "raw\\2025_10905.html",
+   "sha256": "cdc67f9c7f135cc0de3b687e4321fc69713dec406d30da3334988def561dae58",
+   "rows": 10,
+   "rejected": 10
+  },
+  {
+   "file": "raw\\2025_11103.html",
+   "sha256": "13a96c17563a223083328ae55bfd5a1ec3e3caefe40cff241f7a374bcfff83f3",
+   "rows": 6,
+   "rejected": 6
+  },
+  {
+   "file": "raw\\2025_11109.html",
+   "sha256": "a2acf7a20ad25f555d3ab320ed1a5acddcce6433e331f7ae4a9e052c3f57df52",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_11003.html",
+   "sha256": "46cf62a49d1991bde6ef9f9eb2c6c6942dd3be5616e8145f2565e784efa87b44",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2025_11104.html",
+   "sha256": "c76dced6a08285eed3a0da095ce1f9d1a9ffb631ad0837d860fd3273e22097a6",
+   "rows": 5,
+   "rejected": 5
+  },
+  {
+   "file": "raw\\2025_11105.html",
+   "sha256": "16b2a17a1e15986c834fa693a7071c3e602f324a7bac9a4ecbd899877714f441",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_11101.html",
+   "sha256": "27489d295cfa7ed8fb3476eec3b2a0e73e1051ae91fc76ed69ef3a52fbeee9e3",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2025_11004.html",
+   "sha256": "d189fc8209476c25e411fdcf1a8a6759e58e0fa571d650dcbc70358d9708432d",
+   "rows": 7,
+   "rejected": 7
+  },
+  {
+   "file": "raw\\2025_11107.html",
+   "sha256": "dce2cd8a24963b9452cdc0b344560ecd970545ed6378b5483b6ff5632a49d293",
+   "rows": 13,
+   "rejected": 13
+  },
+  {
+   "file": "raw\\2025_11106.html",
+   "sha256": "8810a680e1fb6f5dda7e89dfd82bae66f93835231df3e9f9d1d63e7c2c813184",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_11102.html",
+   "sha256": "c52a125f5904abdac346909502533f02cebfd3fc855ec1106daaabae86d36fe8",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2025_11108.html",
+   "sha256": "09532e07a643a327306ac9b53679dab249bd7042c8e025a6e69d8eff68e45eac",
+   "rows": 1,
+   "rejected": 1
+  },
+  {
+   "file": "raw\\2025_11303.html",
+   "sha256": "1028d30114d0a239285bf46e2db81091caae36a92aaa6b917eb258db3754217e",
+   "rows": 14,
+   "rejected": 14
+  },
+  {
+   "file": "raw\\2025_11304.html",
+   "sha256": "a184cb9939503f8a98bb06fb300f93254e62da11f77ce8e3fa8e3c53dfd9054b",
+   "rows": 12,
+   "rejected": 12
+  },
+  {
+   "file": "raw\\2025_11305.html",
+   "sha256": "f4bd444fec3e5f87b58a245ea904534300684c7b3c000860dd48efca5494c159",
+   "rows": 2,
+   "rejected": 2
+  },
+  {
+   "file": "raw\\2025_11306.html",
+   "sha256": "ee1db72809735590a9120cfe3a0a7c12950593f595fc11e53a1f60643f4f9a8a",
+   "rows": 4,
+   "rejected": 4
+  }
+ ],
+ "n": 2491
+}

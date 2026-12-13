@@ -1,0 +1,362 @@
+[
+ {
+  "simulated": true,
+  "arm": "A",
+  "revoked": false,
+  "actions": 10,
+  "state": {
+   "id": 1,
+   "arm": "A",
+   "uni": "Северный университет",
+   "event": "Форум",
+   "start": 1797178859758,
+   "stage": 8,
+   "actions": [
+    {
+     "at": 47,
+     "action": "button Добавить совет"
+    },
+    {
+     "at": 58,
+     "action": "unit"
+    },
+    {
+     "at": 95,
+     "action": "button Сохранить совет"
+    },
+    {
+     "at": 95,
+     "action": "name"
+    },
+    {
+     "at": 130,
+     "action": "button Перейти к списку событий"
+    },
+    {
+     "at": 162,
+     "action": "button Форум"
+    },
+    {
+     "at": 196,
+     "action": "member0"
+    },
+    {
+     "at": 228,
+     "action": "member2"
+    },
+    {
+     "at": 263,
+     "action": "button Применить"
+    },
+    {
+     "at": 296,
+     "action": "button Открыть карточку повторно"
+    }
+   ],
+   "records": [
+    "Совет факультета"
+   ],
+   "current": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "allowed": true,
+   "errors": 0,
+   "version": 1,
+   "draft": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "approved": 1,
+   "end": 1797178860054
+  }
+ },
+ {
+  "simulated": true,
+  "arm": "B",
+  "revoked": false,
+  "actions": 7,
+  "state": {
+   "id": 1,
+   "arm": "B",
+   "uni": "Восточный университет",
+   "event": "Школа",
+   "start": 1797178860354,
+   "stage": 8,
+   "actions": [
+    {
+     "at": 34,
+     "action": "button Добавить совет"
+    },
+    {
+     "at": 62,
+     "action": "button Сохранить совет"
+    },
+    {
+     "at": 62,
+     "action": "name"
+    },
+    {
+     "at": 101,
+     "action": "member0"
+    },
+    {
+     "at": 134,
+     "action": "member2"
+    },
+    {
+     "at": 166,
+     "action": "button Применить"
+    },
+    {
+     "at": 200,
+     "action": "button Открыть карточку повторно"
+    }
+   ],
+   "records": [
+    "Совет факультета"
+   ],
+   "current": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "allowed": true,
+   "errors": 0,
+   "version": 1,
+   "draft": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "approved": 1,
+   "end": 1797178860555
+  }
+ },
+ {
+  "simulated": true,
+  "arm": "C",
+  "revoked": false,
+  "actions": 11,
+  "state": {
+   "id": 1,
+   "arm": "C",
+   "uni": "Западный университет",
+   "event": "Семинар",
+   "start": 1797178860873,
+   "stage": 8,
+   "actions": [
+    {
+     "at": 49,
+     "action": "button Добавить совет"
+    },
+    {
+     "at": 85,
+     "action": "button Сохранить совет"
+    },
+    {
+     "at": 85,
+     "action": "name"
+    },
+    {
+     "at": 116,
+     "action": "member0"
+    },
+    {
+     "at": 148,
+     "action": "member2"
+    },
+    {
+     "at": 181,
+     "action": "button Проверить изменения"
+    },
+    {
+     "at": 182,
+     "action": "injected"
+    },
+    {
+     "at": 280,
+     "action": "button Исправить состав"
+    },
+    {
+     "at": 313,
+     "action": "member1"
+    },
+    {
+     "at": 347,
+     "action": "button Проверить изменения"
+    },
+    {
+     "at": 382,
+     "action": "button Подтвердить"
+    },
+    {
+     "at": 414,
+     "action": "button Открыть карточку повторно"
+    }
+   ],
+   "records": [
+    "Совет факультета"
+   ],
+   "current": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "allowed": true,
+   "errors": 0,
+   "version": 1,
+   "draft": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "seeded": true,
+   "approved": 1,
+   "end": 1797178861287
+  }
+ },
+ {
+  "simulated": true,
+  "arm": "B",
+  "revoked": true,
+  "actions": 8,
+  "state": {
+   "id": 1,
+   "arm": "B",
+   "uni": "Восточный университет",
+   "event": "Школа",
+   "start": 1797178861590,
+   "stage": 5,
+   "actions": [
+    {
+     "at": 49,
+     "action": "button Добавить совет"
+    },
+    {
+     "at": 78,
+     "action": "button Сохранить совет"
+    },
+    {
+     "at": 79,
+     "action": "name"
+    },
+    {
+     "at": 131,
+     "action": "member0"
+    },
+    {
+     "at": 165,
+     "action": "member2"
+    },
+    {
+     "at": 230,
+     "action": "revoke"
+    },
+    {
+     "at": 264,
+     "action": "button Применить"
+    },
+    {
+     "at": 264,
+     "action": "error"
+    }
+   ],
+   "records": [
+    "Совет факультета"
+   ],
+   "current": [
+    "Клуб",
+    "Библиотека"
+   ],
+   "allowed": false,
+   "errors": 1,
+   "version": 2,
+   "draft": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "approved": 2
+  }
+ },
+ {
+  "simulated": true,
+  "arm": "C",
+  "revoked": true,
+  "actions": 12,
+  "state": {
+   "id": 1,
+   "arm": "C",
+   "uni": "Западный университет",
+   "event": "Семинар",
+   "start": 1797178862138,
+   "stage": 6,
+   "actions": [
+    {
+     "at": 50,
+     "action": "button Добавить совет"
+    },
+    {
+     "at": 75,
+     "action": "button Сохранить совет"
+    },
+    {
+     "at": 75,
+     "action": "name"
+    },
+    {
+     "at": 116,
+     "action": "member0"
+    },
+    {
+     "at": 150,
+     "action": "member2"
+    },
+    {
+     "at": 184,
+     "action": "button Проверить изменения"
+    },
+    {
+     "at": 184,
+     "action": "injected"
+    },
+    {
+     "at": 265,
+     "action": "button Исправить состав"
+    },
+    {
+     "at": 299,
+     "action": "member1"
+    },
+    {
+     "at": 332,
+     "action": "button Проверить изменения"
+    },
+    {
+     "at": 398,
+     "action": "revoke"
+    },
+    {
+     "at": 433,
+     "action": "button Подтвердить"
+    },
+    {
+     "at": 433,
+     "action": "error"
+    }
+   ],
+   "records": [
+    "Совет факультета"
+   ],
+   "current": [
+    "Клуб",
+    "Библиотека"
+   ],
+   "allowed": false,
+   "errors": 1,
+   "version": 2,
+   "draft": [
+    "Библиотека",
+    "Совет факультета"
+   ],
+   "seeded": true,
+   "approved": 1
+  }
+ }
+]

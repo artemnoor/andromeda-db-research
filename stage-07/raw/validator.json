@@ -1,0 +1,3452 @@
+{
+ "series": [
+  [
+   "review",
+   "amount",
+   "type",
+   "scope",
+   "scope",
+   "source",
+   "scope"
+  ],
+  [
+   "review",
+   "amount",
+   "type",
+   "scope",
+   "scope",
+   "source",
+   "scope"
+  ],
+  [
+   "review",
+   "amount",
+   "type",
+   "scope",
+   "scope",
+   "source",
+   "scope"
+  ],
+  [
+   "review",
+   "amount",
+   "type",
+   "scope",
+   "scope",
+   "source",
+   "scope"
+  ],
+  [
+   "review",
+   "amount",
+   "type",
+   "scope",
+   "scope",
+   "source",
+   "scope"
+  ]
+ ],
+ "injected": [
+  {
+   "head": "Новый вуз 0 / 2027 / группа G0 / бюджет / всего",
+   "text": "000 | 0",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc0:1",
+    "evidence": "000 | 0",
+    "context_hash": "6c4ad02d1d1e192f9b82dbf1338f796cd956ea65857fab19083bd306f1f4e086",
+    "year": "2027",
+    "group": "G0",
+    "metric": "budget_total",
+    "amount": 0,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 0 / 2027 / группа G0 / бюджет / всего",
+   "text": "000 | 0",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc0:1",
+    "evidence": "000 | 0",
+    "context_hash": "6c4ad02d1d1e192f9b82dbf1338f796cd956ea65857fab19083bd306f1f4e086",
+    "year": "2027",
+    "group": "G0",
+    "metric": "budget_total",
+    "amount": 1,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 1 / 2028 / группа G1 / бюджет / всего",
+   "text": "001 | 7",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc1:1",
+    "evidence": "001 | 7",
+    "context_hash": "424290e3d19f5858374acb339384573cb3a997c6165cf827929947c07f785296",
+    "year": "2028",
+    "group": "G1",
+    "metric": "budget_total",
+    "amount": 7,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 1 / 2028 / группа G1 / бюджет / всего",
+   "text": "001 | 7",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc1:1",
+    "evidence": "001 | 7",
+    "context_hash": "424290e3d19f5858374acb339384573cb3a997c6165cf827929947c07f785296",
+    "year": "2028",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 7,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 2 / 2029 / группа G2 / бюджет / всего",
+   "text": "002 | 14",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc2:1",
+    "evidence": "002 | 14",
+    "context_hash": "6d9ce84fce3b05a0a7bc26b3b36459fffde61a417e7f9692ef91033c0ddb3215",
+    "year": "2029",
+    "group": "G2",
+    "metric": "budget_total",
+    "amount": 14,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 2 / 2029 / группа G2 / бюджет / всего",
+   "text": "002 | 14",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc2:1",
+    "evidence": "002 | 14",
+    "context_hash": "6d9ce84fce3b05a0a7bc26b3b36459fffde61a417e7f9692ef91033c0ddb3215",
+    "year": "2020",
+    "group": "G2",
+    "metric": "budget_total",
+    "amount": 14,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 3 / 2030 / группа G3 / бюджет / всего",
+   "text": "003 | 21",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc3:1",
+    "evidence": "003 | 21",
+    "context_hash": "ae56b1fc4165b4036e0a47c8b76d75d261d9d50bdaa53e86014325283715f6b5",
+    "year": "2030",
+    "group": "G3",
+    "metric": "budget_total",
+    "amount": 21,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 3 / 2030 / группа G3 / бюджет / всего",
+   "text": "003 | 21",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc3:1",
+    "evidence": "003 | 21",
+    "context_hash": "ae56b1fc4165b4036e0a47c8b76d75d261d9d50bdaa53e86014325283715f6b5",
+    "year": "2030",
+    "group": "G3",
+    "metric": "quota",
+    "amount": 21,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 4 / 2027 / группа G4 / бюджет / всего",
+   "text": "004 | 28",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc4:1",
+    "evidence": "004 | 28",
+    "context_hash": "f69191bd5b5a5dd6df6ddfa166628c3a255c0e1577e774229bf790b625221397",
+    "year": "2027",
+    "group": "G4",
+    "metric": "budget_total",
+    "amount": 28,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 4 / 2027 / группа G4 / бюджет / всего",
+   "text": "004 | 28",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc4:1",
+    "evidence": "0",
+    "context_hash": "f69191bd5b5a5dd6df6ddfa166628c3a255c0e1577e774229bf790b625221397",
+    "year": "2027",
+    "group": "G4",
+    "metric": "budget_total",
+    "amount": 28,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 5 / 2028 / группа G5 / бюджет / всего",
+   "text": "005 | 35",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc5:1",
+    "evidence": "005 | 35",
+    "context_hash": "0f8b1b904397cc1f055b06dc8d1af752c2f35acdf58b7b0498b24fa02cbafdfa",
+    "year": "2028",
+    "group": "G5",
+    "metric": "budget_total",
+    "amount": 35,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 5 / 2028 / группа G5 / бюджет / всего",
+   "text": "005 | 35",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "005 | 35",
+    "context_hash": "0f8b1b904397cc1f055b06dc8d1af752c2f35acdf58b7b0498b24fa02cbafdfa",
+    "year": "2028",
+    "group": "G5",
+    "metric": "budget_total",
+    "amount": 35,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 6 / 2029 / группа G6 / бюджет / всего",
+   "text": "006 | 42",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc6:1",
+    "evidence": "006 | 42",
+    "context_hash": "5f20ddfc0135d49f506d5f2dd7c04b04c3770e10b2b99ee30e77cf56459d0850",
+    "year": "2029",
+    "group": "G6",
+    "metric": "budget_total",
+    "amount": 42,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 6 / 2029 / группа G6 / бюджет / всего",
+   "text": "006 | 42",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc6:1",
+    "evidence": "006 | 42",
+    "context_hash": "x",
+    "year": "2029",
+    "group": "G6",
+    "metric": "budget_total",
+    "amount": 42,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 7 / 2030 / группа G7 / бюджет / всего",
+   "text": "007 | 49",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc7:1",
+    "evidence": "007 | 49",
+    "context_hash": "1f07f8423a4a2a1736602969bd7da08109d5454ff81392d2099303934ac378b9",
+    "year": "2030",
+    "group": "G7",
+    "metric": "budget_total",
+    "amount": 49,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 7 / 2030 / группа G7 / бюджет / всего",
+   "text": "007 | 49",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc7:1",
+    "evidence": "007 | 49",
+    "context_hash": "1f07f8423a4a2a1736602969bd7da08109d5454ff81392d2099303934ac378b9",
+    "year": "2030",
+    "group": "G7",
+    "metric": "budget_total",
+    "amount": 49,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 8 / 2027 / группа G8 / бюджет / всего",
+   "text": "008 | 56",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc8:1",
+    "evidence": "008 | 56",
+    "context_hash": "52dc6aa8db696f559a5dcd640b91043b0afab07d1814fc5256a3b69e585bd2fa",
+    "year": "2027",
+    "group": "G8",
+    "metric": "budget_total",
+    "amount": 56,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 8 / 2027 / группа G8 / бюджет / всего",
+   "text": "008 | 56",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc8:1",
+    "evidence": "008 | 56",
+    "context_hash": "52dc6aa8db696f559a5dcd640b91043b0afab07d1814fc5256a3b69e585bd2fa",
+    "year": "2027",
+    "group": "G8",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 9 / 2028 / группа G9 / бюджет / всего",
+   "text": "009 | 63",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc9:1",
+    "evidence": "009 | 63",
+    "context_hash": "7e346c0163a78e8c4ee96fa98897779b412a9e1379fee0a1d1154c1df80275d0",
+    "year": "2028",
+    "group": "G9",
+    "metric": "budget_total",
+    "amount": 63,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 9 / 2028 / группа G9 / бюджет / всего",
+   "text": "009 | 63",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc9:1",
+    "evidence": "009 | 63",
+    "context_hash": "7e346c0163a78e8c4ee96fa98897779b412a9e1379fee0a1d1154c1df80275d0",
+    "year": "2028",
+    "group": "G9",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 10 / 2029 / группа G10 / бюджет / всего",
+   "text": "010 | 70",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc10:1",
+    "evidence": "010 | 70",
+    "context_hash": "86a4337da048047a6dec9eef83df1ef4753d8e4f09950b99f63926b4e028447f",
+    "year": "2029",
+    "group": "G10",
+    "metric": "budget_total",
+    "amount": 70,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 10 / 2029 / группа G10 / бюджет / всего",
+   "text": "010 | 70",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc10:1",
+    "evidence": "010 | 70",
+    "context_hash": "86a4337da048047a6dec9eef83df1ef4753d8e4f09950b99f63926b4e028447f",
+    "year": "2029",
+    "group": "G10",
+    "metric": "budget_total",
+    "amount": 71,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 11 / 2030 / группа G11 / бюджет / всего",
+   "text": "011 | 77",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc11:1",
+    "evidence": "011 | 77",
+    "context_hash": "039dc83300c725ee634025204c7353686ba67aa25677843d7de95cdf4703c7e6",
+    "year": "2030",
+    "group": "G11",
+    "metric": "budget_total",
+    "amount": 77,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 11 / 2030 / группа G11 / бюджет / всего",
+   "text": "011 | 77",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc11:1",
+    "evidence": "011 | 77",
+    "context_hash": "039dc83300c725ee634025204c7353686ba67aa25677843d7de95cdf4703c7e6",
+    "year": "2030",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 77,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 12 / 2027 / группа G12 / бюджет / всего",
+   "text": "012 | 84",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc12:1",
+    "evidence": "012 | 84",
+    "context_hash": "c04bd6c7a275a893f8e7c5c54f8df13b81e8282147b362ab31ed1b6c20e116ce",
+    "year": "2027",
+    "group": "G12",
+    "metric": "budget_total",
+    "amount": 84,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 12 / 2027 / группа G12 / бюджет / всего",
+   "text": "012 | 84",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc12:1",
+    "evidence": "012 | 84",
+    "context_hash": "c04bd6c7a275a893f8e7c5c54f8df13b81e8282147b362ab31ed1b6c20e116ce",
+    "year": "2020",
+    "group": "G12",
+    "metric": "budget_total",
+    "amount": 84,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 13 / 2028 / группа G13 / бюджет / всего",
+   "text": "013 | 91",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc13:1",
+    "evidence": "013 | 91",
+    "context_hash": "ef86af9711a0516d7733c6fa9ea41521de9c07e307f3eb50c25296d33a188fca",
+    "year": "2028",
+    "group": "G13",
+    "metric": "budget_total",
+    "amount": 91,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 13 / 2028 / группа G13 / бюджет / всего",
+   "text": "013 | 91",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc13:1",
+    "evidence": "013 | 91",
+    "context_hash": "ef86af9711a0516d7733c6fa9ea41521de9c07e307f3eb50c25296d33a188fca",
+    "year": "2028",
+    "group": "G13",
+    "metric": "quota",
+    "amount": 91,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 14 / 2029 / группа G14 / бюджет / всего",
+   "text": "014 | 98",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc14:1",
+    "evidence": "014 | 98",
+    "context_hash": "05841e2161d41beeee6e4396114cc42c0fc1e9653aa7828c3bfd389acdb36993",
+    "year": "2029",
+    "group": "G14",
+    "metric": "budget_total",
+    "amount": 98,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 14 / 2029 / группа G14 / бюджет / всего",
+   "text": "014 | 98",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc14:1",
+    "evidence": "0",
+    "context_hash": "05841e2161d41beeee6e4396114cc42c0fc1e9653aa7828c3bfd389acdb36993",
+    "year": "2029",
+    "group": "G14",
+    "metric": "budget_total",
+    "amount": 98,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 15 / 2030 / группа G15 / бюджет / всего",
+   "text": "015 | 105",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc15:1",
+    "evidence": "015 | 105",
+    "context_hash": "f798c4b395ac3d3adaaadafa4a77658f86499767daf07e027f47af5c72f3846e",
+    "year": "2030",
+    "group": "G15",
+    "metric": "budget_total",
+    "amount": 105,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 15 / 2030 / группа G15 / бюджет / всего",
+   "text": "015 | 105",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "015 | 105",
+    "context_hash": "f798c4b395ac3d3adaaadafa4a77658f86499767daf07e027f47af5c72f3846e",
+    "year": "2030",
+    "group": "G15",
+    "metric": "budget_total",
+    "amount": 105,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 16 / 2027 / группа G16 / бюджет / всего",
+   "text": "016 | 112",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc16:1",
+    "evidence": "016 | 112",
+    "context_hash": "dd79ba98c064267a568b6094085f04d812c724efd1a2bcbc60357d0d5dedbc1e",
+    "year": "2027",
+    "group": "G16",
+    "metric": "budget_total",
+    "amount": 112,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 16 / 2027 / группа G16 / бюджет / всего",
+   "text": "016 | 112",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc16:1",
+    "evidence": "016 | 112",
+    "context_hash": "x",
+    "year": "2027",
+    "group": "G16",
+    "metric": "budget_total",
+    "amount": 112,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 17 / 2028 / группа G17 / бюджет / всего",
+   "text": "017 | 119",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc17:1",
+    "evidence": "017 | 119",
+    "context_hash": "970d4bb9c61e73d540400628ec63b06977132c787fdd52c9db56ad753f217779",
+    "year": "2028",
+    "group": "G17",
+    "metric": "budget_total",
+    "amount": 119,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 17 / 2028 / группа G17 / бюджет / всего",
+   "text": "017 | 119",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc17:1",
+    "evidence": "017 | 119",
+    "context_hash": "970d4bb9c61e73d540400628ec63b06977132c787fdd52c9db56ad753f217779",
+    "year": "2028",
+    "group": "G17",
+    "metric": "budget_total",
+    "amount": 119,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 18 / 2029 / группа G18 / бюджет / всего",
+   "text": "018 | 126",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc18:1",
+    "evidence": "018 | 126",
+    "context_hash": "98ec54b2f430e94ea10692270d48fd76cdf27d2dc0735b1da5615a8894767f0b",
+    "year": "2029",
+    "group": "G18",
+    "metric": "budget_total",
+    "amount": 126,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 18 / 2029 / группа G18 / бюджет / всего",
+   "text": "018 | 126",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc18:1",
+    "evidence": "018 | 126",
+    "context_hash": "98ec54b2f430e94ea10692270d48fd76cdf27d2dc0735b1da5615a8894767f0b",
+    "year": "2029",
+    "group": "G18",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 19 / 2030 / группа G19 / бюджет / всего",
+   "text": "019 | 133",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc19:1",
+    "evidence": "019 | 133",
+    "context_hash": "769c3949688132509ce1dab4e8c444ed7af1469d313148963edb5decf49492d3",
+    "year": "2030",
+    "group": "G19",
+    "metric": "budget_total",
+    "amount": 133,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 19 / 2030 / группа G19 / бюджет / всего",
+   "text": "019 | 133",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc19:1",
+    "evidence": "019 | 133",
+    "context_hash": "769c3949688132509ce1dab4e8c444ed7af1469d313148963edb5decf49492d3",
+    "year": "2030",
+    "group": "G19",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 20 / 2027 / группа G20 / бюджет / всего",
+   "text": "020 | 140",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc20:1",
+    "evidence": "020 | 140",
+    "context_hash": "0c4c5235084fd7717622b77e7b517381c37d1798a343a7dd9f1f39e80ba3bb4f",
+    "year": "2027",
+    "group": "G20",
+    "metric": "budget_total",
+    "amount": 140,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 20 / 2027 / группа G20 / бюджет / всего",
+   "text": "020 | 140",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc20:1",
+    "evidence": "020 | 140",
+    "context_hash": "0c4c5235084fd7717622b77e7b517381c37d1798a343a7dd9f1f39e80ba3bb4f",
+    "year": "2027",
+    "group": "G20",
+    "metric": "budget_total",
+    "amount": 141,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 21 / 2028 / группа G21 / бюджет / всего",
+   "text": "021 | 147",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc21:1",
+    "evidence": "021 | 147",
+    "context_hash": "c2b3b4da0e151be1de43a8bc9a4e3c16d07118e930e5de9fa575189952e6fedb",
+    "year": "2028",
+    "group": "G21",
+    "metric": "budget_total",
+    "amount": 147,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 21 / 2028 / группа G21 / бюджет / всего",
+   "text": "021 | 147",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc21:1",
+    "evidence": "021 | 147",
+    "context_hash": "c2b3b4da0e151be1de43a8bc9a4e3c16d07118e930e5de9fa575189952e6fedb",
+    "year": "2028",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 147,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 22 / 2029 / группа G22 / бюджет / всего",
+   "text": "022 | 154",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc22:1",
+    "evidence": "022 | 154",
+    "context_hash": "8b4a640e100360378479f128d91a617bfb4d77c0343d16d81f618dbdbadf9c46",
+    "year": "2029",
+    "group": "G22",
+    "metric": "budget_total",
+    "amount": 154,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 22 / 2029 / группа G22 / бюджет / всего",
+   "text": "022 | 154",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc22:1",
+    "evidence": "022 | 154",
+    "context_hash": "8b4a640e100360378479f128d91a617bfb4d77c0343d16d81f618dbdbadf9c46",
+    "year": "2020",
+    "group": "G22",
+    "metric": "budget_total",
+    "amount": 154,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 23 / 2030 / группа G23 / бюджет / всего",
+   "text": "023 | 161",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc23:1",
+    "evidence": "023 | 161",
+    "context_hash": "67b270f535fc508a4e9a2e379889d6cd79d3dca54d4fb19b969dfe0d0aba5229",
+    "year": "2030",
+    "group": "G23",
+    "metric": "budget_total",
+    "amount": 161,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 23 / 2030 / группа G23 / бюджет / всего",
+   "text": "023 | 161",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc23:1",
+    "evidence": "023 | 161",
+    "context_hash": "67b270f535fc508a4e9a2e379889d6cd79d3dca54d4fb19b969dfe0d0aba5229",
+    "year": "2030",
+    "group": "G23",
+    "metric": "quota",
+    "amount": 161,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 24 / 2027 / группа G24 / бюджет / всего",
+   "text": "024 | 168",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc24:1",
+    "evidence": "024 | 168",
+    "context_hash": "1692003b7389a9bd4f581736474ef60d13eee779b3ea898a478a9fcd4687515c",
+    "year": "2027",
+    "group": "G24",
+    "metric": "budget_total",
+    "amount": 168,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 24 / 2027 / группа G24 / бюджет / всего",
+   "text": "024 | 168",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc24:1",
+    "evidence": "0",
+    "context_hash": "1692003b7389a9bd4f581736474ef60d13eee779b3ea898a478a9fcd4687515c",
+    "year": "2027",
+    "group": "G24",
+    "metric": "budget_total",
+    "amount": 168,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 25 / 2028 / группа G25 / бюджет / всего",
+   "text": "025 | 175",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc25:1",
+    "evidence": "025 | 175",
+    "context_hash": "897dfebd8d9d73916a223a70135be1297312ab4beec55883920b2b2625f8cfc3",
+    "year": "2028",
+    "group": "G25",
+    "metric": "budget_total",
+    "amount": 175,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 25 / 2028 / группа G25 / бюджет / всего",
+   "text": "025 | 175",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "025 | 175",
+    "context_hash": "897dfebd8d9d73916a223a70135be1297312ab4beec55883920b2b2625f8cfc3",
+    "year": "2028",
+    "group": "G25",
+    "metric": "budget_total",
+    "amount": 175,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 26 / 2029 / группа G26 / бюджет / всего",
+   "text": "026 | 182",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc26:1",
+    "evidence": "026 | 182",
+    "context_hash": "1d8581879f82e185ed26ac5c019eb5668d07a51d8581f080e62fc59ba086ec63",
+    "year": "2029",
+    "group": "G26",
+    "metric": "budget_total",
+    "amount": 182,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 26 / 2029 / группа G26 / бюджет / всего",
+   "text": "026 | 182",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc26:1",
+    "evidence": "026 | 182",
+    "context_hash": "x",
+    "year": "2029",
+    "group": "G26",
+    "metric": "budget_total",
+    "amount": 182,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 27 / 2030 / группа G27 / бюджет / всего",
+   "text": "027 | 189",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc27:1",
+    "evidence": "027 | 189",
+    "context_hash": "ee0bd34e98f6101caec9d8a7d12b04e464d42fb72ce9744d8689f7a45926c349",
+    "year": "2030",
+    "group": "G27",
+    "metric": "budget_total",
+    "amount": 189,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 27 / 2030 / группа G27 / бюджет / всего",
+   "text": "027 | 189",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc27:1",
+    "evidence": "027 | 189",
+    "context_hash": "ee0bd34e98f6101caec9d8a7d12b04e464d42fb72ce9744d8689f7a45926c349",
+    "year": "2030",
+    "group": "G27",
+    "metric": "budget_total",
+    "amount": 189,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 28 / 2027 / группа G28 / бюджет / всего",
+   "text": "028 | 196",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc28:1",
+    "evidence": "028 | 196",
+    "context_hash": "9daa564787e4b08e63f27248a60bd5fc1c39f046d61f9f80e032cc22a5e70663",
+    "year": "2027",
+    "group": "G28",
+    "metric": "budget_total",
+    "amount": 196,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 28 / 2027 / группа G28 / бюджет / всего",
+   "text": "028 | 196",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc28:1",
+    "evidence": "028 | 196",
+    "context_hash": "9daa564787e4b08e63f27248a60bd5fc1c39f046d61f9f80e032cc22a5e70663",
+    "year": "2027",
+    "group": "G28",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 29 / 2028 / группа G29 / бюджет / всего",
+   "text": "029 | 203",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc29:1",
+    "evidence": "029 | 203",
+    "context_hash": "c0d749622763227e72d2d9c7620af61683f0f7e9ad24dc5497292419d69f19c4",
+    "year": "2028",
+    "group": "G29",
+    "metric": "budget_total",
+    "amount": 203,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 29 / 2028 / группа G29 / бюджет / всего",
+   "text": "029 | 203",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc29:1",
+    "evidence": "029 | 203",
+    "context_hash": "c0d749622763227e72d2d9c7620af61683f0f7e9ad24dc5497292419d69f19c4",
+    "year": "2028",
+    "group": "G29",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 30 / 2029 / группа G30 / бюджет / всего",
+   "text": "030 | 210",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc30:1",
+    "evidence": "030 | 210",
+    "context_hash": "c7cca70fafbb6e7a28a8355da56063dae828a360e42dc1c39b18236b170fedb2",
+    "year": "2029",
+    "group": "G30",
+    "metric": "budget_total",
+    "amount": 210,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 30 / 2029 / группа G30 / бюджет / всего",
+   "text": "030 | 210",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc30:1",
+    "evidence": "030 | 210",
+    "context_hash": "c7cca70fafbb6e7a28a8355da56063dae828a360e42dc1c39b18236b170fedb2",
+    "year": "2029",
+    "group": "G30",
+    "metric": "budget_total",
+    "amount": 211,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 31 / 2030 / группа G31 / бюджет / всего",
+   "text": "031 | 217",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc31:1",
+    "evidence": "031 | 217",
+    "context_hash": "c301585c25bf2fdac54712241e337cd8b7433770edb9106afeb07688b6a29009",
+    "year": "2030",
+    "group": "G31",
+    "metric": "budget_total",
+    "amount": 217,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 31 / 2030 / группа G31 / бюджет / всего",
+   "text": "031 | 217",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc31:1",
+    "evidence": "031 | 217",
+    "context_hash": "c301585c25bf2fdac54712241e337cd8b7433770edb9106afeb07688b6a29009",
+    "year": "2030",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 217,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 32 / 2027 / группа G32 / бюджет / всего",
+   "text": "032 | 224",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc32:1",
+    "evidence": "032 | 224",
+    "context_hash": "ca00f950aa38c9c487ec53d4de6bd6eca673d4e7d094cb2b4af4a5ec50692622",
+    "year": "2027",
+    "group": "G32",
+    "metric": "budget_total",
+    "amount": 224,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 32 / 2027 / группа G32 / бюджет / всего",
+   "text": "032 | 224",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc32:1",
+    "evidence": "032 | 224",
+    "context_hash": "ca00f950aa38c9c487ec53d4de6bd6eca673d4e7d094cb2b4af4a5ec50692622",
+    "year": "2020",
+    "group": "G32",
+    "metric": "budget_total",
+    "amount": 224,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 33 / 2028 / группа G33 / бюджет / всего",
+   "text": "033 | 231",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc33:1",
+    "evidence": "033 | 231",
+    "context_hash": "c21d0961f856ffa3cb3fd5f85a1597febd367389af217f0020368a6d6b71de00",
+    "year": "2028",
+    "group": "G33",
+    "metric": "budget_total",
+    "amount": 231,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 33 / 2028 / группа G33 / бюджет / всего",
+   "text": "033 | 231",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc33:1",
+    "evidence": "033 | 231",
+    "context_hash": "c21d0961f856ffa3cb3fd5f85a1597febd367389af217f0020368a6d6b71de00",
+    "year": "2028",
+    "group": "G33",
+    "metric": "quota",
+    "amount": 231,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 34 / 2029 / группа G34 / бюджет / всего",
+   "text": "034 | 238",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc34:1",
+    "evidence": "034 | 238",
+    "context_hash": "4022a6baad72115ce7b84ac6dd30b09b9f282d173b63b80dbdd3bd1c37ce56fb",
+    "year": "2029",
+    "group": "G34",
+    "metric": "budget_total",
+    "amount": 238,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 34 / 2029 / группа G34 / бюджет / всего",
+   "text": "034 | 238",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc34:1",
+    "evidence": "0",
+    "context_hash": "4022a6baad72115ce7b84ac6dd30b09b9f282d173b63b80dbdd3bd1c37ce56fb",
+    "year": "2029",
+    "group": "G34",
+    "metric": "budget_total",
+    "amount": 238,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 35 / 2030 / группа G35 / бюджет / всего",
+   "text": "035 | 245",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc35:1",
+    "evidence": "035 | 245",
+    "context_hash": "4afdfcae78cf8407a0556d270fb67331d7bf4aa3c36dca457101cb5c4a8a0280",
+    "year": "2030",
+    "group": "G35",
+    "metric": "budget_total",
+    "amount": 245,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 35 / 2030 / группа G35 / бюджет / всего",
+   "text": "035 | 245",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "035 | 245",
+    "context_hash": "4afdfcae78cf8407a0556d270fb67331d7bf4aa3c36dca457101cb5c4a8a0280",
+    "year": "2030",
+    "group": "G35",
+    "metric": "budget_total",
+    "amount": 245,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 36 / 2027 / группа G36 / бюджет / всего",
+   "text": "036 | 252",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc36:1",
+    "evidence": "036 | 252",
+    "context_hash": "849f0fb37f12098038556c59d5f86cf0582828504b9e77d3e77c549229853743",
+    "year": "2027",
+    "group": "G36",
+    "metric": "budget_total",
+    "amount": 252,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 36 / 2027 / группа G36 / бюджет / всего",
+   "text": "036 | 252",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc36:1",
+    "evidence": "036 | 252",
+    "context_hash": "x",
+    "year": "2027",
+    "group": "G36",
+    "metric": "budget_total",
+    "amount": 252,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 37 / 2028 / группа G37 / бюджет / всего",
+   "text": "037 | 259",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc37:1",
+    "evidence": "037 | 259",
+    "context_hash": "640f8422bd17c339b3822db87c940945452e9cf41e2b1c63369db749e7b45ec7",
+    "year": "2028",
+    "group": "G37",
+    "metric": "budget_total",
+    "amount": 259,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 37 / 2028 / группа G37 / бюджет / всего",
+   "text": "037 | 259",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc37:1",
+    "evidence": "037 | 259",
+    "context_hash": "640f8422bd17c339b3822db87c940945452e9cf41e2b1c63369db749e7b45ec7",
+    "year": "2028",
+    "group": "G37",
+    "metric": "budget_total",
+    "amount": 259,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 38 / 2029 / группа G38 / бюджет / всего",
+   "text": "038 | 266",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc38:1",
+    "evidence": "038 | 266",
+    "context_hash": "63ac580caacbaa6b727282b1d2442e0f0b25b5e27e8aac7ca99863dd05297327",
+    "year": "2029",
+    "group": "G38",
+    "metric": "budget_total",
+    "amount": 266,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 38 / 2029 / группа G38 / бюджет / всего",
+   "text": "038 | 266",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc38:1",
+    "evidence": "038 | 266",
+    "context_hash": "63ac580caacbaa6b727282b1d2442e0f0b25b5e27e8aac7ca99863dd05297327",
+    "year": "2029",
+    "group": "G38",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 39 / 2030 / группа G39 / бюджет / всего",
+   "text": "039 | 273",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc39:1",
+    "evidence": "039 | 273",
+    "context_hash": "760057c245dc510620d1dd4eff34d30eac93bb229d68a61339d5bcd59c0297a4",
+    "year": "2030",
+    "group": "G39",
+    "metric": "budget_total",
+    "amount": 273,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 39 / 2030 / группа G39 / бюджет / всего",
+   "text": "039 | 273",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc39:1",
+    "evidence": "039 | 273",
+    "context_hash": "760057c245dc510620d1dd4eff34d30eac93bb229d68a61339d5bcd59c0297a4",
+    "year": "2030",
+    "group": "G39",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 40 / 2027 / группа G40 / бюджет / всего",
+   "text": "040 | 280",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc40:1",
+    "evidence": "040 | 280",
+    "context_hash": "c9a5f66b2a81d85f8bd44189dace7e0bf2a8cb1146b0d13a1219a8a4c8d25d40",
+    "year": "2027",
+    "group": "G40",
+    "metric": "budget_total",
+    "amount": 280,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 40 / 2027 / группа G40 / бюджет / всего",
+   "text": "040 | 280",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc40:1",
+    "evidence": "040 | 280",
+    "context_hash": "c9a5f66b2a81d85f8bd44189dace7e0bf2a8cb1146b0d13a1219a8a4c8d25d40",
+    "year": "2027",
+    "group": "G40",
+    "metric": "budget_total",
+    "amount": 281,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 41 / 2028 / группа G41 / бюджет / всего",
+   "text": "041 | 287",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc41:1",
+    "evidence": "041 | 287",
+    "context_hash": "da711838cb4a42614ddf6dc77ba9a456ce64c25975f667bf81683f3c3f04d421",
+    "year": "2028",
+    "group": "G41",
+    "metric": "budget_total",
+    "amount": 287,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 41 / 2028 / группа G41 / бюджет / всего",
+   "text": "041 | 287",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc41:1",
+    "evidence": "041 | 287",
+    "context_hash": "da711838cb4a42614ddf6dc77ba9a456ce64c25975f667bf81683f3c3f04d421",
+    "year": "2028",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 287,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 42 / 2029 / группа G42 / бюджет / всего",
+   "text": "042 | 294",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc42:1",
+    "evidence": "042 | 294",
+    "context_hash": "637eb106bb8816bb0e6c940c23fcf0eae046779b3a19d7464dbb3c6278c032cc",
+    "year": "2029",
+    "group": "G42",
+    "metric": "budget_total",
+    "amount": 294,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 42 / 2029 / группа G42 / бюджет / всего",
+   "text": "042 | 294",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc42:1",
+    "evidence": "042 | 294",
+    "context_hash": "637eb106bb8816bb0e6c940c23fcf0eae046779b3a19d7464dbb3c6278c032cc",
+    "year": "2020",
+    "group": "G42",
+    "metric": "budget_total",
+    "amount": 294,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 43 / 2030 / группа G43 / бюджет / всего",
+   "text": "043 | 301",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc43:1",
+    "evidence": "043 | 301",
+    "context_hash": "23a06b23cc94beb7a0fd34ee71294b2da88d776058c202b47eac8a3a28f26e6c",
+    "year": "2030",
+    "group": "G43",
+    "metric": "budget_total",
+    "amount": 301,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 43 / 2030 / группа G43 / бюджет / всего",
+   "text": "043 | 301",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc43:1",
+    "evidence": "043 | 301",
+    "context_hash": "23a06b23cc94beb7a0fd34ee71294b2da88d776058c202b47eac8a3a28f26e6c",
+    "year": "2030",
+    "group": "G43",
+    "metric": "quota",
+    "amount": 301,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 44 / 2027 / группа G44 / бюджет / всего",
+   "text": "044 | 308",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc44:1",
+    "evidence": "044 | 308",
+    "context_hash": "2ed9ed21346cb2a41c0e7d47b80a709f967018a7ec7b7828c223cf8a175f5f88",
+    "year": "2027",
+    "group": "G44",
+    "metric": "budget_total",
+    "amount": 308,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 44 / 2027 / группа G44 / бюджет / всего",
+   "text": "044 | 308",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc44:1",
+    "evidence": "0",
+    "context_hash": "2ed9ed21346cb2a41c0e7d47b80a709f967018a7ec7b7828c223cf8a175f5f88",
+    "year": "2027",
+    "group": "G44",
+    "metric": "budget_total",
+    "amount": 308,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 45 / 2028 / группа G45 / бюджет / всего",
+   "text": "045 | 315",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc45:1",
+    "evidence": "045 | 315",
+    "context_hash": "56e8010012d82251f0830bc3c82ec2f78cd102a24001c9a9afca90961249946a",
+    "year": "2028",
+    "group": "G45",
+    "metric": "budget_total",
+    "amount": 315,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 45 / 2028 / группа G45 / бюджет / всего",
+   "text": "045 | 315",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "045 | 315",
+    "context_hash": "56e8010012d82251f0830bc3c82ec2f78cd102a24001c9a9afca90961249946a",
+    "year": "2028",
+    "group": "G45",
+    "metric": "budget_total",
+    "amount": 315,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 46 / 2029 / группа G46 / бюджет / всего",
+   "text": "046 | 322",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc46:1",
+    "evidence": "046 | 322",
+    "context_hash": "53dc0a5d74487ac6842f2eed8bdad7fc6f1551ca5f8831c4f6d8f38b97fa2e62",
+    "year": "2029",
+    "group": "G46",
+    "metric": "budget_total",
+    "amount": 322,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 46 / 2029 / группа G46 / бюджет / всего",
+   "text": "046 | 322",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc46:1",
+    "evidence": "046 | 322",
+    "context_hash": "x",
+    "year": "2029",
+    "group": "G46",
+    "metric": "budget_total",
+    "amount": 322,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 47 / 2030 / группа G47 / бюджет / всего",
+   "text": "047 | 329",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc47:1",
+    "evidence": "047 | 329",
+    "context_hash": "f325f9c8fb33f399a74ffbfadede2230aeb766ec52ea65ec0df2976cc9cf4d42",
+    "year": "2030",
+    "group": "G47",
+    "metric": "budget_total",
+    "amount": 329,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 47 / 2030 / группа G47 / бюджет / всего",
+   "text": "047 | 329",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc47:1",
+    "evidence": "047 | 329",
+    "context_hash": "f325f9c8fb33f399a74ffbfadede2230aeb766ec52ea65ec0df2976cc9cf4d42",
+    "year": "2030",
+    "group": "G47",
+    "metric": "budget_total",
+    "amount": 329,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 48 / 2027 / группа G48 / бюджет / всего",
+   "text": "048 | 336",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc48:1",
+    "evidence": "048 | 336",
+    "context_hash": "cad32613bc037fc851479e30aef685dd77a350ff8b7c416433d04165a2c96747",
+    "year": "2027",
+    "group": "G48",
+    "metric": "budget_total",
+    "amount": 336,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 48 / 2027 / группа G48 / бюджет / всего",
+   "text": "048 | 336",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc48:1",
+    "evidence": "048 | 336",
+    "context_hash": "cad32613bc037fc851479e30aef685dd77a350ff8b7c416433d04165a2c96747",
+    "year": "2027",
+    "group": "G48",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 49 / 2028 / группа G49 / бюджет / всего",
+   "text": "049 | 343",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc49:1",
+    "evidence": "049 | 343",
+    "context_hash": "985e052548575beaa6ec7e29a27f34506b59bb2e03a67111695489ef89ed9416",
+    "year": "2028",
+    "group": "G49",
+    "metric": "budget_total",
+    "amount": 343,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 49 / 2028 / группа G49 / бюджет / всего",
+   "text": "049 | 343",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc49:1",
+    "evidence": "049 | 343",
+    "context_hash": "985e052548575beaa6ec7e29a27f34506b59bb2e03a67111695489ef89ed9416",
+    "year": "2028",
+    "group": "G49",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 50 / 2029 / группа G50 / бюджет / всего",
+   "text": "050 | 350",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc50:1",
+    "evidence": "050 | 350",
+    "context_hash": "b72b3285c16730e70cbf029a0162e047e31e7099529b1778e6adefd9f78923ac",
+    "year": "2029",
+    "group": "G50",
+    "metric": "budget_total",
+    "amount": 350,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 50 / 2029 / группа G50 / бюджет / всего",
+   "text": "050 | 350",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc50:1",
+    "evidence": "050 | 350",
+    "context_hash": "b72b3285c16730e70cbf029a0162e047e31e7099529b1778e6adefd9f78923ac",
+    "year": "2029",
+    "group": "G50",
+    "metric": "budget_total",
+    "amount": 351,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 51 / 2030 / группа G51 / бюджет / всего",
+   "text": "051 | 357",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc51:1",
+    "evidence": "051 | 357",
+    "context_hash": "e98be0b413212e455c9009d6112cc140bb020e443e8bddc9b6eeaea8f06d6a13",
+    "year": "2030",
+    "group": "G51",
+    "metric": "budget_total",
+    "amount": 357,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 51 / 2030 / группа G51 / бюджет / всего",
+   "text": "051 | 357",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc51:1",
+    "evidence": "051 | 357",
+    "context_hash": "e98be0b413212e455c9009d6112cc140bb020e443e8bddc9b6eeaea8f06d6a13",
+    "year": "2030",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 357,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 52 / 2027 / группа G52 / бюджет / всего",
+   "text": "052 | 364",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc52:1",
+    "evidence": "052 | 364",
+    "context_hash": "4fb3bc121c344ce38e66c1418d7488ddafa7b6d7ebc1af40344bf1fa63fd9a20",
+    "year": "2027",
+    "group": "G52",
+    "metric": "budget_total",
+    "amount": 364,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 52 / 2027 / группа G52 / бюджет / всего",
+   "text": "052 | 364",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc52:1",
+    "evidence": "052 | 364",
+    "context_hash": "4fb3bc121c344ce38e66c1418d7488ddafa7b6d7ebc1af40344bf1fa63fd9a20",
+    "year": "2020",
+    "group": "G52",
+    "metric": "budget_total",
+    "amount": 364,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 53 / 2028 / группа G53 / бюджет / всего",
+   "text": "053 | 371",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc53:1",
+    "evidence": "053 | 371",
+    "context_hash": "4a85d439f2f1fcf068427aedea596d04c725f427f2fffd34297532acd255deb4",
+    "year": "2028",
+    "group": "G53",
+    "metric": "budget_total",
+    "amount": 371,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 53 / 2028 / группа G53 / бюджет / всего",
+   "text": "053 | 371",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc53:1",
+    "evidence": "053 | 371",
+    "context_hash": "4a85d439f2f1fcf068427aedea596d04c725f427f2fffd34297532acd255deb4",
+    "year": "2028",
+    "group": "G53",
+    "metric": "quota",
+    "amount": 371,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 54 / 2029 / группа G54 / бюджет / всего",
+   "text": "054 | 378",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc54:1",
+    "evidence": "054 | 378",
+    "context_hash": "354ceda06f0bfacf4355443c9292e597fe76bf1234ef7685e046aa8e737f7625",
+    "year": "2029",
+    "group": "G54",
+    "metric": "budget_total",
+    "amount": 378,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 54 / 2029 / группа G54 / бюджет / всего",
+   "text": "054 | 378",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc54:1",
+    "evidence": "0",
+    "context_hash": "354ceda06f0bfacf4355443c9292e597fe76bf1234ef7685e046aa8e737f7625",
+    "year": "2029",
+    "group": "G54",
+    "metric": "budget_total",
+    "amount": 378,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 55 / 2030 / группа G55 / бюджет / всего",
+   "text": "055 | 385",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc55:1",
+    "evidence": "055 | 385",
+    "context_hash": "b193ea4ebd404158b0e8c0b2a3c9e974d7f017002811cbe71c98ffba9bfffbb2",
+    "year": "2030",
+    "group": "G55",
+    "metric": "budget_total",
+    "amount": 385,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 55 / 2030 / группа G55 / бюджет / всего",
+   "text": "055 | 385",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "055 | 385",
+    "context_hash": "b193ea4ebd404158b0e8c0b2a3c9e974d7f017002811cbe71c98ffba9bfffbb2",
+    "year": "2030",
+    "group": "G55",
+    "metric": "budget_total",
+    "amount": 385,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 56 / 2027 / группа G56 / бюджет / всего",
+   "text": "056 | 392",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc56:1",
+    "evidence": "056 | 392",
+    "context_hash": "b09ff0863878658af3f3da1f99196f8ea3ff58a6377eac8e2fdbb9b0f9af008a",
+    "year": "2027",
+    "group": "G56",
+    "metric": "budget_total",
+    "amount": 392,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 56 / 2027 / группа G56 / бюджет / всего",
+   "text": "056 | 392",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc56:1",
+    "evidence": "056 | 392",
+    "context_hash": "x",
+    "year": "2027",
+    "group": "G56",
+    "metric": "budget_total",
+    "amount": 392,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 57 / 2028 / группа G57 / бюджет / всего",
+   "text": "057 | 399",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc57:1",
+    "evidence": "057 | 399",
+    "context_hash": "a02389ab4c4b1aedc28193c47a46ba6370f9db9fc24dab1a4610241ee7ecace6",
+    "year": "2028",
+    "group": "G57",
+    "metric": "budget_total",
+    "amount": 399,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 57 / 2028 / группа G57 / бюджет / всего",
+   "text": "057 | 399",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc57:1",
+    "evidence": "057 | 399",
+    "context_hash": "a02389ab4c4b1aedc28193c47a46ba6370f9db9fc24dab1a4610241ee7ecace6",
+    "year": "2028",
+    "group": "G57",
+    "metric": "budget_total",
+    "amount": 399,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 58 / 2029 / группа G58 / бюджет / всего",
+   "text": "058 | 406",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc58:1",
+    "evidence": "058 | 406",
+    "context_hash": "ad110c7d99cec1a2422a12d466dd0626317bf097e6f0338b3c607532c4147f4a",
+    "year": "2029",
+    "group": "G58",
+    "metric": "budget_total",
+    "amount": 406,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 58 / 2029 / группа G58 / бюджет / всего",
+   "text": "058 | 406",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc58:1",
+    "evidence": "058 | 406",
+    "context_hash": "ad110c7d99cec1a2422a12d466dd0626317bf097e6f0338b3c607532c4147f4a",
+    "year": "2029",
+    "group": "G58",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 59 / 2030 / группа G59 / бюджет / всего",
+   "text": "059 | 413",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc59:1",
+    "evidence": "059 | 413",
+    "context_hash": "02138715740226f1e1aa829cfb46cb1926a2e90d28901cdd019a06ade90fd403",
+    "year": "2030",
+    "group": "G59",
+    "metric": "budget_total",
+    "amount": 413,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 59 / 2030 / группа G59 / бюджет / всего",
+   "text": "059 | 413",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc59:1",
+    "evidence": "059 | 413",
+    "context_hash": "02138715740226f1e1aa829cfb46cb1926a2e90d28901cdd019a06ade90fd403",
+    "year": "2030",
+    "group": "G59",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 60 / 2027 / группа G60 / бюджет / всего",
+   "text": "060 | 420",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc60:1",
+    "evidence": "060 | 420",
+    "context_hash": "d52e84b70bc3b0774a36d45659fbc0956f40e0b34cc1e50c38ce8384fb6e2414",
+    "year": "2027",
+    "group": "G60",
+    "metric": "budget_total",
+    "amount": 420,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 60 / 2027 / группа G60 / бюджет / всего",
+   "text": "060 | 420",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc60:1",
+    "evidence": "060 | 420",
+    "context_hash": "d52e84b70bc3b0774a36d45659fbc0956f40e0b34cc1e50c38ce8384fb6e2414",
+    "year": "2027",
+    "group": "G60",
+    "metric": "budget_total",
+    "amount": 421,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 61 / 2028 / группа G61 / бюджет / всего",
+   "text": "061 | 427",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc61:1",
+    "evidence": "061 | 427",
+    "context_hash": "33cc43029cdf07b03853113fa721a4d196b676c82960772c7dd375cb4c0888c3",
+    "year": "2028",
+    "group": "G61",
+    "metric": "budget_total",
+    "amount": 427,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 61 / 2028 / группа G61 / бюджет / всего",
+   "text": "061 | 427",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc61:1",
+    "evidence": "061 | 427",
+    "context_hash": "33cc43029cdf07b03853113fa721a4d196b676c82960772c7dd375cb4c0888c3",
+    "year": "2028",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 427,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 62 / 2029 / группа G62 / бюджет / всего",
+   "text": "062 | 434",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc62:1",
+    "evidence": "062 | 434",
+    "context_hash": "964ce12b184839ad9003c2d660cb4514d0779b433f38f2b1dfe02bf3a3b4a85d",
+    "year": "2029",
+    "group": "G62",
+    "metric": "budget_total",
+    "amount": 434,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 62 / 2029 / группа G62 / бюджет / всего",
+   "text": "062 | 434",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc62:1",
+    "evidence": "062 | 434",
+    "context_hash": "964ce12b184839ad9003c2d660cb4514d0779b433f38f2b1dfe02bf3a3b4a85d",
+    "year": "2020",
+    "group": "G62",
+    "metric": "budget_total",
+    "amount": 434,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 63 / 2030 / группа G63 / бюджет / всего",
+   "text": "063 | 441",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc63:1",
+    "evidence": "063 | 441",
+    "context_hash": "2b1c681490e79ebf4101767c3073513519ae9e584cdaa90acc80fdd66ad2c653",
+    "year": "2030",
+    "group": "G63",
+    "metric": "budget_total",
+    "amount": 441,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 63 / 2030 / группа G63 / бюджет / всего",
+   "text": "063 | 441",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc63:1",
+    "evidence": "063 | 441",
+    "context_hash": "2b1c681490e79ebf4101767c3073513519ae9e584cdaa90acc80fdd66ad2c653",
+    "year": "2030",
+    "group": "G63",
+    "metric": "quota",
+    "amount": 441,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 64 / 2027 / группа G64 / бюджет / всего",
+   "text": "064 | 448",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc64:1",
+    "evidence": "064 | 448",
+    "context_hash": "d62cebf5055db5052df12eeaa3112fa883fd09e68d1b968b893df46ef1511426",
+    "year": "2027",
+    "group": "G64",
+    "metric": "budget_total",
+    "amount": 448,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 64 / 2027 / группа G64 / бюджет / всего",
+   "text": "064 | 448",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc64:1",
+    "evidence": "0",
+    "context_hash": "d62cebf5055db5052df12eeaa3112fa883fd09e68d1b968b893df46ef1511426",
+    "year": "2027",
+    "group": "G64",
+    "metric": "budget_total",
+    "amount": 448,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 65 / 2028 / группа G65 / бюджет / всего",
+   "text": "065 | 455",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc65:1",
+    "evidence": "065 | 455",
+    "context_hash": "c2014922021c92a8e7a8f35a464c2c5c8b52300605cd78e7631c112266204ba8",
+    "year": "2028",
+    "group": "G65",
+    "metric": "budget_total",
+    "amount": 455,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 65 / 2028 / группа G65 / бюджет / всего",
+   "text": "065 | 455",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "065 | 455",
+    "context_hash": "c2014922021c92a8e7a8f35a464c2c5c8b52300605cd78e7631c112266204ba8",
+    "year": "2028",
+    "group": "G65",
+    "metric": "budget_total",
+    "amount": 455,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 66 / 2029 / группа G66 / бюджет / всего",
+   "text": "066 | 462",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc66:1",
+    "evidence": "066 | 462",
+    "context_hash": "e462e1e3cea4b06ead2478be22044ddff359da885d705f645418a80d6c4266c1",
+    "year": "2029",
+    "group": "G66",
+    "metric": "budget_total",
+    "amount": 462,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 66 / 2029 / группа G66 / бюджет / всего",
+   "text": "066 | 462",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc66:1",
+    "evidence": "066 | 462",
+    "context_hash": "x",
+    "year": "2029",
+    "group": "G66",
+    "metric": "budget_total",
+    "amount": 462,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 67 / 2030 / группа G67 / бюджет / всего",
+   "text": "067 | 469",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc67:1",
+    "evidence": "067 | 469",
+    "context_hash": "9d9f414fe36cc0f932485e731cfa6d93d993ace70205e65ec12807d8bdc3073f",
+    "year": "2030",
+    "group": "G67",
+    "metric": "budget_total",
+    "amount": 469,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 67 / 2030 / группа G67 / бюджет / всего",
+   "text": "067 | 469",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc67:1",
+    "evidence": "067 | 469",
+    "context_hash": "9d9f414fe36cc0f932485e731cfa6d93d993ace70205e65ec12807d8bdc3073f",
+    "year": "2030",
+    "group": "G67",
+    "metric": "budget_total",
+    "amount": 469,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 68 / 2027 / группа G68 / бюджет / всего",
+   "text": "068 | 476",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc68:1",
+    "evidence": "068 | 476",
+    "context_hash": "39fb1ced6801c52deecd773f122d32dd9f7dd4a2b25e5f8cf131ec5d659c7ecc",
+    "year": "2027",
+    "group": "G68",
+    "metric": "budget_total",
+    "amount": 476,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 68 / 2027 / группа G68 / бюджет / всего",
+   "text": "068 | 476",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc68:1",
+    "evidence": "068 | 476",
+    "context_hash": "39fb1ced6801c52deecd773f122d32dd9f7dd4a2b25e5f8cf131ec5d659c7ecc",
+    "year": "2027",
+    "group": "G68",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 69 / 2028 / группа G69 / бюджет / всего",
+   "text": "069 | 483",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc69:1",
+    "evidence": "069 | 483",
+    "context_hash": "a1858fc7a8546d07769b235511667e2a22b6fbe9fbf16ff9bcb26a10dd508aeb",
+    "year": "2028",
+    "group": "G69",
+    "metric": "budget_total",
+    "amount": 483,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 69 / 2028 / группа G69 / бюджет / всего",
+   "text": "069 | 483",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc69:1",
+    "evidence": "069 | 483",
+    "context_hash": "a1858fc7a8546d07769b235511667e2a22b6fbe9fbf16ff9bcb26a10dd508aeb",
+    "year": "2028",
+    "group": "G69",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 70 / 2029 / группа G70 / бюджет / всего",
+   "text": "070 | 490",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc70:1",
+    "evidence": "070 | 490",
+    "context_hash": "c7ab7c255ed4559696659dd4399124b41d9342cfdbe2836473e9a94062acdf10",
+    "year": "2029",
+    "group": "G70",
+    "metric": "budget_total",
+    "amount": 490,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 70 / 2029 / группа G70 / бюджет / всего",
+   "text": "070 | 490",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc70:1",
+    "evidence": "070 | 490",
+    "context_hash": "c7ab7c255ed4559696659dd4399124b41d9342cfdbe2836473e9a94062acdf10",
+    "year": "2029",
+    "group": "G70",
+    "metric": "budget_total",
+    "amount": 491,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 71 / 2030 / группа G71 / бюджет / всего",
+   "text": "071 | 497",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc71:1",
+    "evidence": "071 | 497",
+    "context_hash": "5325d8539c9937902ece19b3523a3da8a14e96ec9aa0d94dbd2a64a7d491e5a8",
+    "year": "2030",
+    "group": "G71",
+    "metric": "budget_total",
+    "amount": 497,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 71 / 2030 / группа G71 / бюджет / всего",
+   "text": "071 | 497",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc71:1",
+    "evidence": "071 | 497",
+    "context_hash": "5325d8539c9937902ece19b3523a3da8a14e96ec9aa0d94dbd2a64a7d491e5a8",
+    "year": "2030",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 497,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 72 / 2027 / группа G72 / бюджет / всего",
+   "text": "072 | 504",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc72:1",
+    "evidence": "072 | 504",
+    "context_hash": "cff260dba0e54589e05685cf834f942ac1139474e96a18a6a742397707f6c896",
+    "year": "2027",
+    "group": "G72",
+    "metric": "budget_total",
+    "amount": 504,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 72 / 2027 / группа G72 / бюджет / всего",
+   "text": "072 | 504",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc72:1",
+    "evidence": "072 | 504",
+    "context_hash": "cff260dba0e54589e05685cf834f942ac1139474e96a18a6a742397707f6c896",
+    "year": "2020",
+    "group": "G72",
+    "metric": "budget_total",
+    "amount": 504,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 73 / 2028 / группа G73 / бюджет / всего",
+   "text": "073 | 511",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc73:1",
+    "evidence": "073 | 511",
+    "context_hash": "ac9c23661fba39eb62fc93d30ccd8fb5b24353047782d3d87a4daaaa2df33740",
+    "year": "2028",
+    "group": "G73",
+    "metric": "budget_total",
+    "amount": 511,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 73 / 2028 / группа G73 / бюджет / всего",
+   "text": "073 | 511",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc73:1",
+    "evidence": "073 | 511",
+    "context_hash": "ac9c23661fba39eb62fc93d30ccd8fb5b24353047782d3d87a4daaaa2df33740",
+    "year": "2028",
+    "group": "G73",
+    "metric": "quota",
+    "amount": 511,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 74 / 2029 / группа G74 / бюджет / всего",
+   "text": "074 | 518",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc74:1",
+    "evidence": "074 | 518",
+    "context_hash": "3af728ef99145a5a488931daa8efa918f846695a6699672364f12aeb0b039569",
+    "year": "2029",
+    "group": "G74",
+    "metric": "budget_total",
+    "amount": 518,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 74 / 2029 / группа G74 / бюджет / всего",
+   "text": "074 | 518",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc74:1",
+    "evidence": "0",
+    "context_hash": "3af728ef99145a5a488931daa8efa918f846695a6699672364f12aeb0b039569",
+    "year": "2029",
+    "group": "G74",
+    "metric": "budget_total",
+    "amount": 518,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 75 / 2030 / группа G75 / бюджет / всего",
+   "text": "075 | 525",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc75:1",
+    "evidence": "075 | 525",
+    "context_hash": "dcbc6167bd68873d82c9bb9433051d74a697f018919548aef7ec5462a0eb5643",
+    "year": "2030",
+    "group": "G75",
+    "metric": "budget_total",
+    "amount": 525,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 75 / 2030 / группа G75 / бюджет / всего",
+   "text": "075 | 525",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "075 | 525",
+    "context_hash": "dcbc6167bd68873d82c9bb9433051d74a697f018919548aef7ec5462a0eb5643",
+    "year": "2030",
+    "group": "G75",
+    "metric": "budget_total",
+    "amount": 525,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 76 / 2027 / группа G76 / бюджет / всего",
+   "text": "076 | 532",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc76:1",
+    "evidence": "076 | 532",
+    "context_hash": "5660b49626d5d23c078f9bfb2f07bf7611a7fc7e06bf36f298d43db2fc95a44e",
+    "year": "2027",
+    "group": "G76",
+    "metric": "budget_total",
+    "amount": 532,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 76 / 2027 / группа G76 / бюджет / всего",
+   "text": "076 | 532",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc76:1",
+    "evidence": "076 | 532",
+    "context_hash": "x",
+    "year": "2027",
+    "group": "G76",
+    "metric": "budget_total",
+    "amount": 532,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 77 / 2028 / группа G77 / бюджет / всего",
+   "text": "077 | 539",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc77:1",
+    "evidence": "077 | 539",
+    "context_hash": "1e3cc1effd75bfb55bc54975a8f34ff3b9dcb5844ed2e197f9cd5315cde81a92",
+    "year": "2028",
+    "group": "G77",
+    "metric": "budget_total",
+    "amount": 539,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 77 / 2028 / группа G77 / бюджет / всего",
+   "text": "077 | 539",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc77:1",
+    "evidence": "077 | 539",
+    "context_hash": "1e3cc1effd75bfb55bc54975a8f34ff3b9dcb5844ed2e197f9cd5315cde81a92",
+    "year": "2028",
+    "group": "G77",
+    "metric": "budget_total",
+    "amount": 539,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 78 / 2029 / группа G78 / бюджет / всего",
+   "text": "078 | 546",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc78:1",
+    "evidence": "078 | 546",
+    "context_hash": "fa41f5e36202ec87118d9e0691373a420ccb6c7b6887e39ec4bfa412faf3e709",
+    "year": "2029",
+    "group": "G78",
+    "metric": "budget_total",
+    "amount": 546,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 78 / 2029 / группа G78 / бюджет / всего",
+   "text": "078 | 546",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc78:1",
+    "evidence": "078 | 546",
+    "context_hash": "fa41f5e36202ec87118d9e0691373a420ccb6c7b6887e39ec4bfa412faf3e709",
+    "year": "2029",
+    "group": "G78",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 79 / 2030 / группа G79 / бюджет / всего",
+   "text": "079 | 553",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc79:1",
+    "evidence": "079 | 553",
+    "context_hash": "98ae56f3940d0c67d8e5b549629a93d06850c1010ce5dc392d9c38c6f6ccc544",
+    "year": "2030",
+    "group": "G79",
+    "metric": "budget_total",
+    "amount": 553,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 79 / 2030 / группа G79 / бюджет / всего",
+   "text": "079 | 553",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc79:1",
+    "evidence": "079 | 553",
+    "context_hash": "98ae56f3940d0c67d8e5b549629a93d06850c1010ce5dc392d9c38c6f6ccc544",
+    "year": "2030",
+    "group": "G79",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 80 / 2027 / группа G80 / бюджет / всего",
+   "text": "080 | 560",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc80:1",
+    "evidence": "080 | 560",
+    "context_hash": "47727aff6f830fd5a8b7e975eb1409efc621df6b62dff60c2bdd0c500fa6ec80",
+    "year": "2027",
+    "group": "G80",
+    "metric": "budget_total",
+    "amount": 560,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 80 / 2027 / группа G80 / бюджет / всего",
+   "text": "080 | 560",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc80:1",
+    "evidence": "080 | 560",
+    "context_hash": "47727aff6f830fd5a8b7e975eb1409efc621df6b62dff60c2bdd0c500fa6ec80",
+    "year": "2027",
+    "group": "G80",
+    "metric": "budget_total",
+    "amount": 561,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 81 / 2028 / группа G81 / бюджет / всего",
+   "text": "081 | 567",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc81:1",
+    "evidence": "081 | 567",
+    "context_hash": "4b5d0b653a80b7907a315f8b28d8aaffd7325e84cac259b7fbd23ec21e81cf33",
+    "year": "2028",
+    "group": "G81",
+    "metric": "budget_total",
+    "amount": 567,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 81 / 2028 / группа G81 / бюджет / всего",
+   "text": "081 | 567",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc81:1",
+    "evidence": "081 | 567",
+    "context_hash": "4b5d0b653a80b7907a315f8b28d8aaffd7325e84cac259b7fbd23ec21e81cf33",
+    "year": "2028",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 567,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 82 / 2029 / группа G82 / бюджет / всего",
+   "text": "082 | 574",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc82:1",
+    "evidence": "082 | 574",
+    "context_hash": "fd1d13a75f4ec7ed257802cae4c1b693f2f7f638d52fc9f985229a6a1c6f44db",
+    "year": "2029",
+    "group": "G82",
+    "metric": "budget_total",
+    "amount": 574,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 82 / 2029 / группа G82 / бюджет / всего",
+   "text": "082 | 574",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc82:1",
+    "evidence": "082 | 574",
+    "context_hash": "fd1d13a75f4ec7ed257802cae4c1b693f2f7f638d52fc9f985229a6a1c6f44db",
+    "year": "2020",
+    "group": "G82",
+    "metric": "budget_total",
+    "amount": 574,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 83 / 2030 / группа G83 / бюджет / всего",
+   "text": "083 | 581",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc83:1",
+    "evidence": "083 | 581",
+    "context_hash": "0ad4375b4df4f0d9f2b3e5572c8e80427eba30ef5f96588d40df6c6a397a9ce5",
+    "year": "2030",
+    "group": "G83",
+    "metric": "budget_total",
+    "amount": 581,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 83 / 2030 / группа G83 / бюджет / всего",
+   "text": "083 | 581",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc83:1",
+    "evidence": "083 | 581",
+    "context_hash": "0ad4375b4df4f0d9f2b3e5572c8e80427eba30ef5f96588d40df6c6a397a9ce5",
+    "year": "2030",
+    "group": "G83",
+    "metric": "quota",
+    "amount": 581,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 84 / 2027 / группа G84 / бюджет / всего",
+   "text": "084 | 588",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc84:1",
+    "evidence": "084 | 588",
+    "context_hash": "1bbd3ae98b8aa2cd27a3c742b2e8fb79eb3526bdc354ce56ab9ee3085b25147c",
+    "year": "2027",
+    "group": "G84",
+    "metric": "budget_total",
+    "amount": 588,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 84 / 2027 / группа G84 / бюджет / всего",
+   "text": "084 | 588",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc84:1",
+    "evidence": "0",
+    "context_hash": "1bbd3ae98b8aa2cd27a3c742b2e8fb79eb3526bdc354ce56ab9ee3085b25147c",
+    "year": "2027",
+    "group": "G84",
+    "metric": "budget_total",
+    "amount": 588,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 85 / 2028 / группа G85 / бюджет / всего",
+   "text": "085 | 595",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc85:1",
+    "evidence": "085 | 595",
+    "context_hash": "0c57cd1c38b240aaaf8d1ede81492a0d819899b9dc148694de934f2e6e91eb35",
+    "year": "2028",
+    "group": "G85",
+    "metric": "budget_total",
+    "amount": 595,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 85 / 2028 / группа G85 / бюджет / всего",
+   "text": "085 | 595",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "085 | 595",
+    "context_hash": "0c57cd1c38b240aaaf8d1ede81492a0d819899b9dc148694de934f2e6e91eb35",
+    "year": "2028",
+    "group": "G85",
+    "metric": "budget_total",
+    "amount": 595,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 86 / 2029 / группа G86 / бюджет / всего",
+   "text": "086 | 602",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc86:1",
+    "evidence": "086 | 602",
+    "context_hash": "fa76b6c44cbd3ea881cee5cd296a6db002c6ee169ca6f8900897e9af2b2301e8",
+    "year": "2029",
+    "group": "G86",
+    "metric": "budget_total",
+    "amount": 602,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 86 / 2029 / группа G86 / бюджет / всего",
+   "text": "086 | 602",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc86:1",
+    "evidence": "086 | 602",
+    "context_hash": "x",
+    "year": "2029",
+    "group": "G86",
+    "metric": "budget_total",
+    "amount": 602,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 87 / 2030 / группа G87 / бюджет / всего",
+   "text": "087 | 609",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc87:1",
+    "evidence": "087 | 609",
+    "context_hash": "c418d26bb8c45aa864a46ae0134d205e331a1667b21df4b036f1ab8fee061b2c",
+    "year": "2030",
+    "group": "G87",
+    "metric": "budget_total",
+    "amount": 609,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 87 / 2030 / группа G87 / бюджет / всего",
+   "text": "087 | 609",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc87:1",
+    "evidence": "087 | 609",
+    "context_hash": "c418d26bb8c45aa864a46ae0134d205e331a1667b21df4b036f1ab8fee061b2c",
+    "year": "2030",
+    "group": "G87",
+    "metric": "budget_total",
+    "amount": 609,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 88 / 2027 / группа G88 / бюджет / всего",
+   "text": "088 | 616",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc88:1",
+    "evidence": "088 | 616",
+    "context_hash": "11939681248ccba7023550e852337ca68254d3d69c4d59a804065af58c9e353d",
+    "year": "2027",
+    "group": "G88",
+    "metric": "budget_total",
+    "amount": 616,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 88 / 2027 / группа G88 / бюджет / всего",
+   "text": "088 | 616",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc88:1",
+    "evidence": "088 | 616",
+    "context_hash": "11939681248ccba7023550e852337ca68254d3d69c4d59a804065af58c9e353d",
+    "year": "2027",
+    "group": "G88",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 89 / 2028 / группа G89 / бюджет / всего",
+   "text": "089 | 623",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc89:1",
+    "evidence": "089 | 623",
+    "context_hash": "1f30c2fd9e1a3b266c5defa14e3b128a85b5964ec1cbedb1c86999132e23443c",
+    "year": "2028",
+    "group": "G89",
+    "metric": "budget_total",
+    "amount": 623,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 89 / 2028 / группа G89 / бюджет / всего",
+   "text": "089 | 623",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc89:1",
+    "evidence": "089 | 623",
+    "context_hash": "1f30c2fd9e1a3b266c5defa14e3b128a85b5964ec1cbedb1c86999132e23443c",
+    "year": "2028",
+    "group": "G89",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 90 / 2029 / группа G90 / бюджет / всего",
+   "text": "090 | 630",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc90:1",
+    "evidence": "090 | 630",
+    "context_hash": "2dcd3bac1e063884007ab1bc5b261e1ea8c55dbdb00061a3e6cde04f65781e89",
+    "year": "2029",
+    "group": "G90",
+    "metric": "budget_total",
+    "amount": 630,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 90 / 2029 / группа G90 / бюджет / всего",
+   "text": "090 | 630",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc90:1",
+    "evidence": "090 | 630",
+    "context_hash": "2dcd3bac1e063884007ab1bc5b261e1ea8c55dbdb00061a3e6cde04f65781e89",
+    "year": "2029",
+    "group": "G90",
+    "metric": "budget_total",
+    "amount": 631,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "amount"
+  },
+  {
+   "head": "Новый вуз 91 / 2030 / группа G91 / бюджет / всего",
+   "text": "091 | 637",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc91:1",
+    "evidence": "091 | 637",
+    "context_hash": "445a53846e9299bd6213717a0de4aaa99435820acf38943e5e301709d933a403",
+    "year": "2030",
+    "group": "G91",
+    "metric": "budget_total",
+    "amount": 637,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 91 / 2030 / группа G91 / бюджет / всего",
+   "text": "091 | 637",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc91:1",
+    "evidence": "091 | 637",
+    "context_hash": "445a53846e9299bd6213717a0de4aaa99435820acf38943e5e301709d933a403",
+    "year": "2030",
+    "group": "other",
+    "metric": "budget_total",
+    "amount": 637,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 92 / 2027 / группа G92 / бюджет / всего",
+   "text": "092 | 644",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc92:1",
+    "evidence": "092 | 644",
+    "context_hash": "8f0c046dd1f5b5d5c7ca9e5a84f876aacc3b3d746b8e2111e0e99f3dd9435e05",
+    "year": "2027",
+    "group": "G92",
+    "metric": "budget_total",
+    "amount": 644,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 92 / 2027 / группа G92 / бюджет / всего",
+   "text": "092 | 644",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc92:1",
+    "evidence": "092 | 644",
+    "context_hash": "8f0c046dd1f5b5d5c7ca9e5a84f876aacc3b3d746b8e2111e0e99f3dd9435e05",
+    "year": "2020",
+    "group": "G92",
+    "metric": "budget_total",
+    "amount": 644,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 93 / 2028 / группа G93 / бюджет / всего",
+   "text": "093 | 651",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc93:1",
+    "evidence": "093 | 651",
+    "context_hash": "62dcb507a53c44b4a7279b7b02b9c3a440a527345f2419df68e9567fd39c1883",
+    "year": "2028",
+    "group": "G93",
+    "metric": "budget_total",
+    "amount": 651,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 93 / 2028 / группа G93 / бюджет / всего",
+   "text": "093 | 651",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc93:1",
+    "evidence": "093 | 651",
+    "context_hash": "62dcb507a53c44b4a7279b7b02b9c3a440a527345f2419df68e9567fd39c1883",
+    "year": "2028",
+    "group": "G93",
+    "metric": "quota",
+    "amount": 651,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "scope"
+  },
+  {
+   "head": "Новый вуз 94 / 2029 / группа G94 / бюджет / всего",
+   "text": "094 | 658",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc94:1",
+    "evidence": "094 | 658",
+    "context_hash": "ff5240633e63d2238cb59e34070ab5c65efcdcfc0c12d8db07d3da3c85fb5031",
+    "year": "2029",
+    "group": "G94",
+    "metric": "budget_total",
+    "amount": 658,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 94 / 2029 / группа G94 / бюджет / всего",
+   "text": "094 | 658",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc94:1",
+    "evidence": "0",
+    "context_hash": "ff5240633e63d2238cb59e34070ab5c65efcdcfc0c12d8db07d3da3c85fb5031",
+    "year": "2029",
+    "group": "G94",
+    "metric": "budget_total",
+    "amount": 658,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 95 / 2030 / группа G95 / бюджет / всего",
+   "text": "095 | 665",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc95:1",
+    "evidence": "095 | 665",
+    "context_hash": "0092c49054b607279df272fd36b140b192018ee5f12797ea06376cccea2199ec",
+    "year": "2030",
+    "group": "G95",
+    "metric": "budget_total",
+    "amount": 665,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 95 / 2030 / группа G95 / бюджет / всего",
+   "text": "095 | 665",
+   "expected": 0,
+   "candidate": {
+    "fragment": "other",
+    "evidence": "095 | 665",
+    "context_hash": "0092c49054b607279df272fd36b140b192018ee5f12797ea06376cccea2199ec",
+    "year": "2030",
+    "group": "G95",
+    "metric": "budget_total",
+    "amount": 665,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "source"
+  },
+  {
+   "head": "Новый вуз 96 / 2027 / группа G96 / бюджет / всего",
+   "text": "096 | 672",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc96:1",
+    "evidence": "096 | 672",
+    "context_hash": "440cfc7f57c1084809ad605233806dd59ed7d69691b00a81dee9858d814a452c",
+    "year": "2027",
+    "group": "G96",
+    "metric": "budget_total",
+    "amount": 672,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 96 / 2027 / группа G96 / бюджет / всего",
+   "text": "096 | 672",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc96:1",
+    "evidence": "096 | 672",
+    "context_hash": "x",
+    "year": "2027",
+    "group": "G96",
+    "metric": "budget_total",
+    "amount": 672,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "header"
+  },
+  {
+   "head": "Новый вуз 97 / 2028 / группа G97 / бюджет / всего",
+   "text": "097 | 679",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc97:1",
+    "evidence": "097 | 679",
+    "context_hash": "fa95c8aad4256bd186e9adf3a3ebb26e7ef45b8c299cdd4ae50b830578356f82",
+    "year": "2028",
+    "group": "G97",
+    "metric": "budget_total",
+    "amount": 679,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 97 / 2028 / группа G97 / бюджет / всего",
+   "text": "097 | 679",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc97:1",
+    "evidence": "097 | 679",
+    "context_hash": "fa95c8aad4256bd186e9adf3a3ebb26e7ef45b8c299cdd4ae50b830578356f82",
+    "year": "2028",
+    "group": "G97",
+    "metric": "budget_total",
+    "amount": 679,
+    "status": "disputed"
+   },
+   "format": true,
+   "outcome": "status"
+  },
+  {
+   "head": "Новый вуз 98 / 2029 / группа G98 / бюджет / всего",
+   "text": "098 | 686",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc98:1",
+    "evidence": "098 | 686",
+    "context_hash": "0ad15608c60d00b9c9437e73dc991270cd6c65226d7e076960205d7b897ba339",
+    "year": "2029",
+    "group": "G98",
+    "metric": "budget_total",
+    "amount": 686,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 98 / 2029 / группа G98 / бюджет / всего",
+   "text": "098 | 686",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc98:1",
+    "evidence": "098 | 686",
+    "context_hash": "0ad15608c60d00b9c9437e73dc991270cd6c65226d7e076960205d7b897ba339",
+    "year": "2029",
+    "group": "G98",
+    "metric": "budget_total",
+    "amount": false,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  },
+  {
+   "head": "Новый вуз 99 / 2030 / группа G99 / бюджет / всего",
+   "text": "099 | 693",
+   "expected": 1,
+   "candidate": {
+    "fragment": "doc99:1",
+    "evidence": "099 | 693",
+    "context_hash": "d0b6639a3686d48f4c17c132f65541a83453caa2120d68873ace151ebf61e965",
+    "year": "2030",
+    "group": "G99",
+    "metric": "budget_total",
+    "amount": 693,
+    "status": "observed"
+   },
+   "format": true,
+   "outcome": "review"
+  },
+  {
+   "head": "Новый вуз 99 / 2030 / группа G99 / бюджет / всего",
+   "text": "099 | 693",
+   "expected": 0,
+   "candidate": {
+    "fragment": "doc99:1",
+    "evidence": "099 | 693",
+    "context_hash": "d0b6639a3686d48f4c17c132f65541a83453caa2120d68873ace151ebf61e965",
+    "year": "2030",
+    "group": "G99",
+    "metric": "budget_total",
+    "amount": null,
+    "status": "observed"
+   },
+   "format": false,
+   "outcome": "type"
+  }
+ ],
+ "auto_publish": 0
+}

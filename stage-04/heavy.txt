@@ -1,0 +1,24 @@
+replicated universities 100 0.033
+replicated directions 100 0.286
+replicated educational_programs 100 0.864
+replicated study_plans 100 0.605
+replicated curriculum_items 100 64.405
+projection 25.415418000076897
+2024 A first 1234 1234 0.2141
+2024 A repeat 1234 0 0.054
+2024 B first 1234 1234 0.0719
+2024 B repeat 1234 0 0.0279
+2025 A first 1257 1257 0.1686
+2025 A repeat 1257 0 0.0555
+2025 B first 1257 1257 0.0568
+2025 B repeat 1257 0 0.0275
+3000 A first 466 466 0.0881
+3000 A repeat 466 0 0.0256
+3000 B first 466 466 0.0279
+3000 B repeat 466 0 0.0125
+4000 A first 10278 10278 1.2312
+4000 A repeat 10278 0 0.3025
+4000 B first 10278 10278 0.3071
+4000 B repeat 10278 0 0.111
+matched external 13235
+size 2599920143

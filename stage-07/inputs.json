@@ -1,0 +1,21 @@
+{
+ "input/bench.py": "037ac4f32ce77ab3f53caec1d1edffef5becd31d3921ab9a0133a19a669c8fb3",
+ "input/checks.csv": "7f4958adfa3caf71bc5f82a74af4fbbc63c6fc12b679f8532697ce801ba18216",
+ "input/cost.py": "1999ceedb915d87fb2344a6cf4607bd76261adc322a4d2ad0ad911191b67d5ce",
+ "input/criteria.md": "623369d24340335ff192b2e51599df1c71083b79ee3c7b62638d68407282d998",
+ "input/examples.txt": "d863abeebc0439d5b7490263d977111430ff92c11ef6d828f4d4028768777ac8",
+ "input/experiments.csv": "d7b7afa7745333651627fe314da6f6b671240fe0ec53f8b4a3a3758051b8261b",
+ "input/fixture.json": "27477e26541961f467cfa6bb3c5927cf2e3d3425159fd5e4772b9a524944e2e7",
+ "input/heavy.py": "5bc1067eef21526a30b22f9e2189cbdbdd9143286b33a12ca18df412b2faf73b",
+ "input/hypotheses.csv": "7e06cccf455b227e0b0ae59628b6c82c789e838cb6239b7447d7e0d26e4f95d2",
+ "input/monitor2024_titles.jsonl": "39da4fe3dcfb86e39d87a9004900c1429d81487b522a50f387e183b5f17af59c",
+ "input/monitor2025_titles.jsonl": "aaa7eb920b936e4eeb30e1d73e48ecdbaea40c34f659aa5e43995cc12251bc9d",
+ "input/multilingual-e5-small.json": "7d6d2f1fd3ac0235a8f5fe7852bfd7b4545f6bc760c6d947d1c3dcc6d0db20d6",
+ "input/pilot.py": "dcb65891c04711a89e4bb371a75f2392cce7a73680ac028cb0aa55b217bff5a7",
+ "input/pilot.sql": "dd4a6e160f9fa9425b96af910bad70dbf0f026e697d0348229f1258f94e7d2f6",
+ "input/questions.txt": "8ce1ee8831c9279f291d4224e1edf0134ea8c46c8a3ce41080213e35221682c1",
+ "input/Qwen2.5-0.5B-Instruct.json": "c03f455db8b1e5c6887cce06d9e2a84e88b7dc9d833a0f0104ece2e69ef89d6d",
+ "input/sources.csv": "179e1faa0baf8949aeb88652f3ab54cd70ab52a795a30110494c8dacf3cc2135",
+ "input/stress.py": "81c25b2be2d590dd7346d93d339e4c61d082b05e2b3872e28165b5c433a99bb7",
+ "input/title_review.csv": "1c57aac88f0d186169a959a80d9a11102d86878e31ec005a08b4f2cd8bbaeec3"
+}

@@ -1,0 +1,418 @@
+{
+ "results": [
+  {
+   "kind": "control",
+   "i": 0,
+   "duration": 3.2501540000084788,
+   "correct": false,
+   "missing_detected": false,
+   "lost": 1,
+   "sha": "90f3ca3e8dfaf38ce4ef124972539f0ad62aa16ad7375bd124f2298ab13ec69f"
+  },
+  {
+   "kind": "wal",
+   "i": 0,
+   "duration": 3.334535700036213,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  },
+  {
+   "kind": "events",
+   "i": 0,
+   "duration": 5.113261899910867,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  },
+  {
+   "kind": "events",
+   "i": 1,
+   "duration": 5.132301199948415,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  },
+  {
+   "kind": "wal",
+   "i": 1,
+   "duration": 3.184300099965185,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  },
+  {
+   "kind": "control",
+   "i": 1,
+   "duration": 3.0709467999404296,
+   "correct": false,
+   "missing_detected": false,
+   "lost": 1,
+   "sha": "90f3ca3e8dfaf38ce4ef124972539f0ad62aa16ad7375bd124f2298ab13ec69f"
+  },
+  {
+   "kind": "control",
+   "i": 2,
+   "duration": 3.030300399987027,
+   "correct": false,
+   "missing_detected": false,
+   "lost": 1,
+   "sha": "90f3ca3e8dfaf38ce4ef124972539f0ad62aa16ad7375bd124f2298ab13ec69f"
+  },
+  {
+   "kind": "wal",
+   "i": 2,
+   "duration": 2.9538253999780864,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  },
+  {
+   "kind": "events",
+   "i": 2,
+   "duration": 4.998678400064819,
+   "correct": true,
+   "missing_detected": true,
+   "lost": 0,
+   "sha": "8db889b018ce3806d4c915ec9e3fdb089b8e27727d09c2ff32b639305291f5d1"
+  }
+ ],
+ "gold": {
+  "rows": [
+   [
+    1,
+    450000,
+    1,
+    1,
+    1,
+    "approve-v1",
+    "3e91f4eb74039cad04e106212a5cd314e48c1677874d0b6b2fda614ce09d50d2"
+   ],
+   [
+    2,
+    460000,
+    3,
+    6,
+    7,
+    "approve-v2",
+    "582ccc7f73230af508efd1464f5f499aaa5423d52d3e44a647d5bc16e6469f59"
+   ]
+  ],
+  "S01": [
+   [
+    "ВШЭ СПб",
+    "программа"
+   ],
+   [
+    "МГТУ",
+    "ресурсы"
+   ],
+   [
+    "МФТИ",
+    "план"
+   ],
+   [
+    "Мирный",
+    "филиал"
+   ]
+  ],
+  "S04": [
+   460000,
+   450000,
+   450000,
+   460000
+  ],
+  "S08": [
+   {
+    "z7_guest": {
+     "card": [
+      "mixed",
+      "open"
+     ],
+     "search": [],
+     "suggest": [
+      "public"
+     ],
+     "count": [
+      2
+     ],
+     "graph": [
+      "V1",
+      "V3"
+     ],
+     "export": [
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "open",
+       "public"
+      ]
+     ],
+     "history": [],
+     "cache": [
+      "mixed",
+      "open"
+     ]
+    },
+    "z7_a": {
+     "card": [
+      "mixed",
+      "open"
+     ],
+     "search": [],
+     "suggest": [
+      "public"
+     ],
+     "count": [
+      2
+     ],
+     "graph": [
+      "V1",
+      "V3"
+     ],
+     "export": [
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "open",
+       "public"
+      ]
+     ],
+     "history": [],
+     "cache": [
+      "mixed",
+      "open"
+     ]
+    },
+    "z7_b": {
+     "card": [
+      "mixed",
+      "open"
+     ],
+     "search": [],
+     "suggest": [
+      "public"
+     ],
+     "count": [
+      2
+     ],
+     "graph": [
+      "V1",
+      "V3"
+     ],
+     "export": [
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "open",
+       "public"
+      ]
+     ],
+     "history": [],
+     "cache": [
+      "mixed",
+      "open"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   [
+    "z7_a",
+    false
+   ]
+  ]
+ },
+ "control": {
+  "rows": [
+   [
+    1,
+    450000,
+    1,
+    1,
+    1,
+    "approve-v1",
+    "3e91f4eb74039cad04e106212a5cd314e48c1677874d0b6b2fda614ce09d50d2"
+   ]
+  ],
+  "S01": [
+   [
+    "ВШЭ СПб",
+    "программа"
+   ],
+   [
+    "МГТУ",
+    "ресурсы"
+   ],
+   [
+    "МФТИ",
+    "план"
+   ],
+   [
+    "Мирный",
+    "филиал"
+   ]
+  ],
+  "S04": [
+   450000,
+   450000,
+   450000,
+   450000
+  ],
+  "S08": [
+   {
+    "z7_guest": {
+     "card": [
+      "mixed",
+      "open"
+     ],
+     "search": [],
+     "suggest": [
+      "public"
+     ],
+     "count": [
+      2
+     ],
+     "graph": [
+      "V1",
+      "V3"
+     ],
+     "export": [
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "open",
+       "public"
+      ]
+     ],
+     "history": [],
+     "cache": [
+      "mixed",
+      "open"
+     ]
+    },
+    "z7_a": {
+     "card": [
+      "derived",
+      "fee",
+      "mixed",
+      "mixed2",
+      "open",
+      "total"
+     ],
+     "search": [
+      "fee"
+     ],
+     "suggest": [
+      "private",
+      "public"
+     ],
+     "count": [
+      6
+     ],
+     "graph": [
+      "V1",
+      "V2",
+      "V3"
+     ],
+     "export": [
+      [
+       "derived",
+       "private"
+      ],
+      [
+       "fee",
+       "private"
+      ],
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "mixed2",
+       "private"
+      ],
+      [
+       "open",
+       "public"
+      ],
+      [
+       "total",
+       "private"
+      ]
+     ],
+     "history": [
+      "derived",
+      "total"
+     ],
+     "cache": [
+      "derived",
+      "fee",
+      "mixed",
+      "mixed2",
+      "open",
+      "total"
+     ]
+    },
+    "z7_b": {
+     "card": [
+      "mixed",
+      "open"
+     ],
+     "search": [],
+     "suggest": [
+      "public"
+     ],
+     "count": [
+      2
+     ],
+     "graph": [
+      "V1",
+      "V3"
+     ],
+     "export": [
+      [
+       "mixed",
+       "public"
+      ],
+      [
+       "open",
+       "public"
+      ]
+     ],
+     "history": [],
+     "cache": [
+      "mixed",
+      "open"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   [
+    "z7_a",
+    true
+   ]
+  ]
+ },
+ "archive": [
+  "000000010000000000000001",
+  "000000010000000000000002",
+  "000000010000000000000003",
+  "000000010000000000000004"
+ ],
+ "base_verified": true
+}
