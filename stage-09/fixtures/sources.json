@@ -1,0 +1,9 @@
+{
+  "first": [
+    {"publisher":"Учебный университет Б", "number":"42", "format":"html","body":"<table><tr data-offer='main' data-section='бюджетные места'><td>60</td></tr><tr data-offer='extra' data-section='бюджет'><td>3</td></tr></table>"},
+    {"publisher":"Учебный университет В", "number":"42", "format":"csv","body":"programme;category;quantity\nextra;бюджет;9\n"}
+  ],
+  "second": [
+    {"publisher":"Учебный университет Б", "number":"43", "format":"csv","body":"programme;category;quantity\nmain;бюджет;62\nextra;бюджет кроме филиала;9\n"}
+  ]
+}

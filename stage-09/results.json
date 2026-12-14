@@ -1,0 +1,404 @@
+{
+  "postgres": "17.4",
+  "control": {
+    "common": {
+      "history": [
+        450000,
+        460000,
+        460000,
+        450000
+      ],
+      "after_revocation": {
+        "facts": 100,
+        "graph": 100,
+        "aggregate": 100
+      },
+      "manifest": "826026155147c72a5c2713ff81d24f805b393dd9ef2533ddfcc41b73a34540b2",
+      "measurements": {
+        "common_checks_ms": 739.812
+      },
+      "fixture_sha": "8d15659e2276916668e0d0a5564959616c11c3c2c0f35629c867d6b3f658864e",
+      "public_total": 8909
+    },
+    "restore": {
+      "edition": 4,
+      "manifest": "e2ed280bf36cbf5111b57c06673a7576677202dc771492d5b1a179c9d56d3365",
+      "replayed_after_backup": true,
+      "documents_verified": true
+    }
+  },
+  "incremental": {
+    "common": {
+      "history": [
+        450000,
+        460000,
+        460000,
+        450000
+      ],
+      "after_revocation": {
+        "facts": 100,
+        "graph": 100,
+        "aggregate": 100
+      },
+      "manifest": "826026155147c72a5c2713ff81d24f805b393dd9ef2533ddfcc41b73a34540b2",
+      "measurements": {
+        "common_checks_ms": 612.078
+      },
+      "fixture_sha": "8d15659e2276916668e0d0a5564959616c11c3c2c0f35629c867d6b3f658864e",
+      "public_total": 8909
+    },
+    "additional": {
+      "releases": [
+        {
+          "edition": 4,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 5,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 6,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 7,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 8,
+          "changed": 1,
+          "universities": 100,
+          "pause": true
+        },
+        {
+          "edition": 9,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 10,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 11,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 12,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 13,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 14,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 15,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 16,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 17,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 18,
+          "changed": 1,
+          "universities": 100,
+          "pause": true
+        },
+        {
+          "edition": 19,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 20,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 21,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 22,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 23,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 24,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 25,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 26,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 27,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 28,
+          "changed": 1,
+          "universities": 100,
+          "pause": true
+        },
+        {
+          "edition": 29,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 30,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 31,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 32,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        },
+        {
+          "edition": 33,
+          "changed": 1,
+          "universities": 100,
+          "pause": false
+        }
+      ],
+      "concurrent_accepted": 1,
+      "manifest": "62b000f3780987f724f76f4198b387f9f3f8dc18ecbd793ee5f559779937a9ab"
+    },
+    "restore": {
+      "edition": 35,
+      "manifest": "4ed11ae8412f8956ea680b3c6a746468e460ea35c35280fcf3b1af4ac1c300bf",
+      "replayed_after_backup": true,
+      "documents_verified": true
+    }
+  },
+  "intake": {
+    "common": {
+      "history": [
+        450000,
+        460000,
+        460000,
+        450000
+      ],
+      "after_revocation": {
+        "facts": 100,
+        "graph": 100,
+        "aggregate": 100
+      },
+      "manifest": "826026155147c72a5c2713ff81d24f805b393dd9ef2533ddfcc41b73a34540b2",
+      "measurements": {
+        "common_checks_ms": 721.256
+      },
+      "fixture_sha": "8d15659e2276916668e0d0a5564959616c11c3c2c0f35629c867d6b3f658864e",
+      "public_total": 8909
+    },
+    "additional": {
+      "receipts": [
+        {
+          "edition": 4,
+          "published": [
+            {
+              "university": "Вуз Б",
+              "key": "seats",
+              "value": 60,
+              "title": "Бюджетные места main",
+              "locator": "row 1",
+              "sha": "a991ad2068a3f80c0f681ae292bc3da85485d96fd8f7930452fcd9359106d30a",
+              "publisher": "Учебный университет Б",
+              "document_no": "42"
+            }
+          ],
+          "disputes": {
+            "extra": [
+              {
+                "publisher": "Учебный университет Б",
+                "document_no": "42",
+                "locator": "row 2",
+                "document": "<table><tr data-offer='main' data-section='бюджетные места'><td>60</td></tr><tr data-offer='extra' data-section='бюджет'><td>3</td></tr></table>",
+                "valid": [
+                  "2026-01-01",
+                  "2027-01-01"
+                ],
+                "value": 3
+              },
+              {
+                "publisher": "Учебный университет В",
+                "document_no": "42",
+                "locator": "row 1",
+                "document": "programme;category;quantity\nextra;бюджет;9\n",
+                "valid": [
+                  "2026-01-01",
+                  "2027-01-01"
+                ],
+                "value": 9
+              }
+            ]
+          },
+          "quarantine": []
+        },
+        {
+          "edition": 5,
+          "published": [
+            {
+              "university": "Вуз Б",
+              "key": "seats",
+              "value": 62,
+              "title": "Бюджетные места main",
+              "locator": "row 1",
+              "sha": "7fdf8a651ccdc0edd42c6faec47b7d75b9267def0ad9e0b4be3392f12544b11e",
+              "publisher": "Учебный университет Б",
+              "document_no": "43"
+            }
+          ],
+          "disputes": {},
+          "quarantine": [
+            {
+              "publisher": "Учебный университет Б",
+              "document_no": "43",
+              "locator": "row 2",
+              "document": "programme;category;quantity\nmain;бюджет;62\nextra;бюджет кроме филиала;9\n",
+              "valid": [
+                "2026-01-01",
+                "2027-01-01"
+              ],
+              "reason": "unrecognized offer, heading or quantity",
+              "observed": "9"
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "candidates",
+        "candidates": [
+          {
+            "score": 0.882197,
+            "university": "Вуз 000",
+            "key": "seats",
+            "value": 40,
+            "title": "Бюджетные места",
+            "locator": "строка 1",
+            "sha": "329d35a90cdc93bcb205188c71102f7219ea6bbaf120f3f732b1d9f680fadaad",
+            "publisher": "Учебный источник",
+            "document_no": "seats"
+          },
+          {
+            "score": 0.869612,
+            "university": "Вуз 060",
+            "key": "seats",
+            "value": 100,
+            "title": "Бюджетные места",
+            "locator": "строка 1",
+            "sha": "c51e1de8875e3d4cf9a7436645c2694f6b57df466cfa664a0225286500d5f3bf",
+            "publisher": "Учебный источник",
+            "document_no": "seats"
+          },
+          {
+            "score": 0.866714,
+            "university": "Вуз 027",
+            "key": "seats",
+            "value": 67,
+            "title": "Бюджетные места",
+            "locator": "строка 1",
+            "sha": "e86de90db07920a9a5bf8c4fa24fd74739b8794fade73d139c0c499cdbdf2271",
+            "publisher": "Учебный источник",
+            "document_no": "seats"
+          }
+        ]
+      },
+      "targeted": {
+        "status": "candidates",
+        "candidates": [
+          {
+            "score": 0.849,
+            "university": "Вуз Б",
+            "key": "seats",
+            "value": 62,
+            "title": "Бюджетные места main",
+            "locator": "row 1",
+            "sha": "7fdf8a651ccdc0edd42c6faec47b7d75b9267def0ad9e0b4be3392f12544b11e",
+            "publisher": "Учебный университет Б",
+            "document_no": "43"
+          }
+        ]
+      },
+      "manifest": "43425af1c5349510d083897fea6fee114cfb3fa083ec11fa3c0228965db3a7f9"
+    },
+    "restore": {
+      "edition": 6,
+      "manifest": "60a3df4ffb906d1b46edd4005cae7e541ff9959bd12dfb93360a3d1afa4f0a25",
+      "replayed_after_backup": true,
+      "documents_verified": true
+    }
+  },
+  "physical_recovery_ms": 1271.997,
+  "universities": 100,
+  "measured_at": "2026-12-14T12:59:42.939470+03:00"
+}
