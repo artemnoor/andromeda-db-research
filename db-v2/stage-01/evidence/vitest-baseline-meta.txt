@@ -1,0 +1,5 @@
+React frontend unit tests baseline
+Audited source snapshot commit: 1183cfcdee9e6673824702daddf6d68b12d897a8
+Command: npm test (vitest run --config vitest.config.ts)
+Result: 22 test files passed, 180 tests passed; EXIT=0
+Note: local paths redacted from log.

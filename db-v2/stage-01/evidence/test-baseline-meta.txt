@@ -1,0 +1,5 @@
+Baseline Python test run
+Audited source snapshot commit: 1183cfcdee9e6673824702daddf6d68b12d897a8 (2026-10-27)
+Command: python -m pytest -q (ACADEMIC_DATA_DATABASE_URL empty)
+Result: 181 passed, 29 skipped, 1 warning; EXIT=0
+Note: local paths redacted from log.

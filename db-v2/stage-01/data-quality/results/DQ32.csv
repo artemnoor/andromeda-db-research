@@ -1,0 +1,5 @@
+tbl,null_valid_from,null_valid_to,null_observed_at,inverted_period,distinct_ingested_at
+tuition_assertions,340,340,0,0,1
+competition_pools,940,940,104,0,1
+admission_statistics,311,311,0,0,1
+historical_admission_statistics,783,783,0,0,1

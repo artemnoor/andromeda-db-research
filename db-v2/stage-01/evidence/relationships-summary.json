@@ -1,0 +1,7 @@
+{
+  "andromeda-academic@1183cfc": {
+    "total": 211,
+    "explicit_fk": 192,
+    "implicit_or_logical": 19
+  }
+}

@@ -1,0 +1,2 @@
+check,table,column,detail
+table_only_in_db,academic_data_alembic_version,,Служебная таблица версии Alembic; не входит в ORM metadata.

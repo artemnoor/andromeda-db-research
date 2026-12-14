@@ -1,0 +1,19 @@
+s...ssssssssssssssssssssssssssss........................................ [ 34%]
+........................................................................ [ 68%]
+..................................................................       [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <audited-repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_api_read_profile.py:299: requires the isolated PostgreSQL 16 academic-data fixture
+SKIPPED [2] tests\integration\test_directus_permissions.py:24: set ACADEMIC_DATA_DATABASE_URL to the dedicated local PostgreSQL 16 test DB
+SKIPPED [1] tests\integration\test_directus_runtime.py:36: set DIRECTUS_TEST_URL and local Directus admin credentials to run Directus smoke
+SKIPPED [5] tests\integration\test_postgres_import.py:98: set ACADEMIC_DATA_DATABASE_URL to the dedicated local PostgreSQL test DB
+SKIPPED [15] tests\integration\test_proposals_postgres.py:69: set ACADEMIC_DATA_DATABASE_URL to the dedicated local PostgreSQL 16 test DB
+SKIPPED [1] tests\integration\test_runtime_admission_permissions.py:47: requires an already seeded, dedicated local PostgreSQL 16 test DB
+SKIPPED [4] tests\integration\test_runtime_admission_permissions.py:77: requires an already seeded, dedicated local PostgreSQL 16 test DB
+181 passed, 29 skipped, 1 warning in 383.48s (0:06:23)
+EXIT=0

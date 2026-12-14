@@ -1,0 +1,9 @@
+{
+  "db_public_tables": 82,
+  "orm_tables": 81,
+  "db_only": [
+    "academic_data_alembic_version"
+  ],
+  "orm_only": [],
+  "diffs": []
+}

@@ -1,0 +1,7 @@
+[2026-12-15T01:09:40.7038884+03:00] === local safe copy academic_data_2026_dev (PG 17.4) ===
+[2026-12-15T01:09:42.7517684+03:00] starting PostgreSQL cluster at <local-db-cluster> on 127.0.0.1:55432
+[2026-12-15T01:09:42.7743778+03:00] pg_ctl start launcher pid=81816
+[2026-12-15T01:10:58.9237131+03:00] pg_isready=False
+[2026-12-15T01:10:58.9250010+03:00] === temporary head schema probe audit_schema_dev (PG 17.4) ===
+[2026-12-15T01:11:00.9541255+03:00] starting PostgreSQL cluster at <temp-head-cluster> on 127.0.0.1:55435
+[2026-12-15T01:11:00.9659970+03:00] pg_ctl start launcher pid=84132

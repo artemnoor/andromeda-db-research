@@ -1,0 +1,18 @@
+
+> andromeda-web-react-poc@0.1.0 test
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.0.3 <audited-repo>/apps/web-react-poc
+
+
+ Test Files  22 passed (22)
+      Tests  180 passed (180)
+   Start at  00:00:50
+   Duration  20.16s (environment 68%, import 21%, tests 6%, transform 5%)
+
+Environment  jsdom was created 22 times · 105.64s total, 68% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+EXIT=0

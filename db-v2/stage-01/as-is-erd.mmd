@@ -1,0 +1,518 @@
+%% ANDROMEDA DB 2.0 · Stage 01 · AS-IS physical ERD
+%% System: andromeda-academic@1183cfc (HEAD a419d3e81b7c), PostgreSQL public schema
+%% Только физические FK/CHECK-связи. Логические связи без FK — в implicit-relationships.mmd.
+%% Полная инвентаризация: schema-inventory.csv, schema-columns.csv, relationships.csv.
+erDiagram
+    DATA_RELEASES {
+        uuid id PK
+        text release_key UK
+        varchar source_bundle_sha256
+        varchar mapper_version
+        varchar status
+        varchar reconciliation_status
+        varchar schema_revision
+    }
+    ACTIVE_DATA_RELEASE {
+        text slot_key PK
+        uuid release_id FK
+    }
+    DATA_RELEASE_BUNDLE_ARTIFACTS {
+        uuid release_id PK,FK
+        varchar archive_format
+        varchar archive_sha256
+        bytea archive_bytes
+    }
+    RELEASE_ACTIVATION_EVENTS {
+        uuid id PK
+        uuid previous_release_id FK
+        uuid active_release_id FK
+        varchar operation
+    }
+    IMPORT_BATCHES {
+        uuid id PK
+        varchar status
+        varchar publication_idempotency_key UK
+        varchar publication_request_hash
+    }
+    PROPOSALS {
+        uuid id PK
+        bigint version
+        bigint current_revision
+        varchar status
+        varchar author
+        uuid published_release_id FK
+        varchar review_event_id
+    }
+    PROPOSAL_REVISIONS {
+        uuid proposal_id PK,FK
+        bigint revision PK
+        varchar change_type
+        varchar target_dataset
+        varchar target_key
+        jsonb payload
+        varchar payload_sha256
+        uuid expected_release_id
+    }
+    PROPOSAL_EVIDENCE_REFS {
+        uuid id PK
+        uuid proposal_id FK
+        bigint revision FK
+        varchar source_artifact_key
+        jsonb locator
+        varchar source_document_sha256
+    }
+    PROPOSAL_EVENTS {
+        uuid id PK
+        uuid proposal_id FK
+        bigint aggregate_version
+        varchar previous_status
+        varchar next_status
+        varchar event_type
+        varchar idempotency_key UK
+        uuid resulting_release_id FK
+    }
+
+    UNIVERSITIES {
+        uuid id PK
+        uuid release_id FK
+        varchar external_key UK
+        varchar official_code
+        text name
+        varchar city
+        text official_site
+    }
+    DIRECTIONS {
+        uuid id PK
+        uuid release_id FK
+        uuid university_id FK
+        varchar external_key UK
+        varchar code
+        text name
+        text description
+        varchar degree_label
+        varchar duration_label
+        int duration_months
+        varchar qualification_label
+        jsonb catalog_course_names
+    }
+    DEPARTMENTS {
+        uuid id PK
+        uuid release_id FK
+        uuid university_id FK
+        varchar external_key UK
+        varchar official_code
+        text name
+        text faculty_name
+        text address
+        varchar campus_scope
+    }
+    DIRECTION_DEPARTMENTS {
+        uuid id PK
+        uuid release_id FK
+        uuid direction_id FK
+        uuid department_id FK
+        varchar relation_type
+        varchar source_relation_type
+    }
+    EDUCATIONAL_PROGRAMS {
+        uuid id PK
+        uuid release_id FK
+        uuid direction_id FK
+        varchar external_key UK
+        varchar code
+        varchar source_code
+        text name
+        text description
+        varchar campus_scope
+        jsonb catalog_course_names
+        text study_plan_url
+    }
+    EDUCATIONAL_PROGRAM_DEPARTMENTS {
+        uuid id PK
+        uuid release_id FK
+        uuid program_id FK
+        uuid department_id FK
+        varchar relation_type
+        varchar verification_status
+        varchar source_relation_type
+    }
+    CATALOG_COURSES {
+        uuid id PK
+        uuid release_id FK
+        uuid program_id FK
+        varchar external_key UK
+        text name
+        text description
+    }
+    STUDY_PLANS {
+        uuid id PK
+        uuid release_id FK
+        uuid program_id FK
+        varchar external_key UK
+        varchar profile_link_status
+        varchar status
+        int education_year
+        varchar profile_code
+        varchar header_profile_code
+        varchar study_form
+        int semester_count
+        int total_academic_hours
+        text document_url
+    }
+    CURRICULUM_ITEMS {
+        uuid id PK
+        uuid release_id FK
+        uuid study_plan_id FK
+        varchar external_key UK
+        int ordinal
+        text discipline_name
+        int semester
+        numeric credits
+        int hours
+        varchar assessment_type
+        text chair_name
+        jsonb source_row
+    }
+    ADMISSION_CAMPAIGNS {
+        uuid id PK
+        uuid release_id FK
+        uuid university_id FK
+        varchar external_key UK
+        int year
+        varchar education_level
+        varchar campaign_kind
+        text title
+    }
+    CAMPAIGN_CALENDAR_EVENTS {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        varchar external_key UK
+        varchar event_kind
+        text title
+        date starts_on
+        date ends_on
+    }
+    FUNDING_TYPES {
+        uuid id PK
+        uuid release_id FK
+        varchar code
+        text name
+    }
+    QUOTA_TYPES {
+        uuid id PK
+        uuid release_id FK
+        varchar code
+        text name
+    }
+    PROGRAM_OFFERINGS {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        uuid direction_id FK
+        uuid program_id FK
+        uuid department_id FK
+        varchar external_key UK
+        int year
+        varchar study_form
+        varchar campus_scope
+        varchar catalog_join_status
+        varchar direction_code
+        varchar department_code
+    }
+    COMPETITION_POOLS {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        uuid direction_id FK
+        uuid department_id FK
+        uuid funding_type_id FK
+        uuid quota_type_id FK
+        varchar external_key UK
+        varchar scope_level
+        int places
+        varchar funding_type_code
+        varchar quota_type_code
+        date valid_from
+        date valid_to
+        timestamptz observed_at
+        text target_organization
+        text target_region
+        text campus_label_in_document
+    }
+    COMPETITION_POOL_OFFERINGS {
+        uuid id PK
+        uuid release_id FK
+        uuid pool_id FK
+        uuid offering_id FK
+        varchar external_key UK
+    }
+    PLACE_QUOTA_ASSERTIONS {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        uuid pool_id FK
+        uuid funding_type_id FK
+        uuid quota_type_id FK
+        varchar external_key UK
+        int places
+        varchar scope_level
+        date valid_from
+        date valid_to
+    }
+    ADMISSION_EXAMS {
+        uuid id PK
+        uuid release_id FK
+        varchar external_key UK
+        varchar code
+        text name
+    }
+    ADMISSION_REQUIREMENT_SETS {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        uuid direction_id FK
+        varchar external_key UK
+        text applicant_category_text
+        jsonb raw_requirement_tree
+    }
+    ADMISSION_REQUIREMENT_NODES {
+        uuid id PK
+        uuid release_id FK
+        uuid requirement_set_id FK
+        uuid parent_id FK
+        uuid exam_id FK
+        varchar external_key UK
+        int ordinal
+        varchar path_key
+        varchar node_kind
+        varchar operator
+        int min_count
+        numeric minimum_score
+    }
+    OFFERING_REQUIREMENT_LINKS {
+        uuid id PK
+        uuid release_id FK
+        uuid offering_id FK
+        uuid requirement_set_id FK
+        varchar relation_type
+    }
+    TUITION_ASSERTIONS {
+        uuid id PK
+        uuid release_id FK
+        uuid direction_id FK
+        varchar external_key UK
+        numeric amount
+        varchar currency
+        varchar academic_year_label
+        varchar table_category
+        varchar campus_scope
+        date valid_from
+        date valid_to
+    }
+    HISTORICAL_ADMISSION_STATISTICS {
+        uuid id PK
+        uuid release_id FK
+        uuid direction_id FK
+        uuid department_id FK
+        uuid funding_type_id FK
+        varchar external_key UK
+        int admission_year
+        varchar outcome_type
+        varchar scope_type
+        numeric minimum_score
+        numeric maximum_score
+        numeric average_score
+        int admitted_count
+    }
+    ADMISSION_STATISTICS {
+        uuid id PK
+        uuid release_id FK
+        uuid direction_id FK
+        uuid funding_type_id FK
+        varchar external_key UK
+        int admission_year
+        varchar admission_stage
+        varchar competition_type
+        numeric score
+        varchar status
+        int admitted_count
+    }
+    INDIVIDUAL_ACHIEVEMENT_POLICIES {
+        uuid id PK
+        uuid release_id FK
+        uuid campaign_id FK
+        varchar external_key UK
+        text achievement_name
+        numeric additional_points
+        text required_document
+    }
+    ADMISSION_DOCUMENTS {
+        uuid id PK
+        uuid release_id FK
+        varchar external_key UK
+        text url
+        varchar sha256
+        varchar document_type
+        varchar scope_tag
+    }
+    ADMISSION_DOCUMENT_PAGES {
+        uuid id PK
+        uuid release_id FK
+        uuid document_id_fk FK
+        varchar external_key UK
+        int page_number
+    }
+    SOURCE_ARTIFACTS {
+        uuid id PK
+        uuid release_id FK
+        varchar external_key UK
+        text requested_url
+        text final_url
+        timestamptz fetched_at
+        varchar sha256
+        varchar storage_status
+    }
+    SOURCE_OBSERVATIONS {
+        uuid id PK
+        uuid release_id FK
+        uuid source_artifact_id FK
+        varchar external_key UK
+        varchar dataset_name
+        jsonb payload
+    }
+    SOURCE_EVIDENCE {
+        uuid id PK
+        uuid release_id FK
+        uuid source_artifact_id FK
+        varchar external_key UK
+        varchar field_path
+        jsonb locator
+        text claim
+        varchar verification_status
+    }
+    SOURCE_RELATIONSHIPS {
+        uuid id PK
+        uuid release_id FK
+        uuid source_artifact_id FK
+        varchar external_key UK
+        varchar relation_type
+        varchar source_key
+        varchar target_key
+        jsonb source_locator
+    }
+    MANUAL_REVIEW_ITEMS {
+        uuid id PK
+        uuid release_id FK
+        uuid source_artifact_id FK
+        varchar external_key UK
+        varchar status
+        varchar issue_code
+        varchar subject_type
+        varchar subject_key
+        jsonb candidate_keys
+        text summary
+    }
+    SUBJECT_TAXONOMIES {
+        varchar taxonomy_key PK
+        varchar taxonomy_version PK
+        text name
+    }
+    SUBJECT_TAXONOMY_CATEGORIES {
+        varchar taxonomy_key PK,FK
+        varchar taxonomy_version PK,FK
+        varchar category_code PK
+        text name
+        int ordinal
+    }
+    SUBJECT_CLASSIFICATION_RUNS {
+        uuid id PK
+        uuid release_id FK
+        varchar external_key UK
+        varchar taxonomy_key
+        varchar taxonomy_version
+        varchar provider
+        varchar status
+        int expected_count
+        int classified_count
+        numeric cost_rub
+    }
+    SUBJECT_CLASSIFICATIONS {
+        uuid id PK
+        uuid release_id FK
+        uuid run_id FK
+        uuid catalog_course_id FK
+        uuid curriculum_item_id FK
+        varchar category_code FK
+        numeric confidence
+        jsonb probabilities
+        varchar review_status
+    }
+    EVIDENCE_BRIDGES {
+        varchar bridge_table
+        uuid release_id FK
+        uuid target_id FK
+        uuid evidence_id FK
+    }
+
+    DATA_RELEASES ||--|| ACTIVE_DATA_RELEASE : "active slot"
+    DATA_RELEASES ||--o| DATA_RELEASE_BUNDLE_ARTIFACTS : "archive"
+    DATA_RELEASES ||--o{ RELEASE_ACTIVATION_EVENTS : "activation history"
+    DATA_RELEASES ||--o{ IMPORT_BATCHES : "import_batch_id"
+    DATA_RELEASES ||--o{ PROPOSALS : "published_release_id"
+    PROPOSALS ||--o{ PROPOSAL_REVISIONS : "revisions"
+    PROPOSAL_REVISIONS ||--o{ PROPOSAL_EVIDENCE_REFS : "evidence refs"
+    PROPOSALS ||--o{ PROPOSAL_EVENTS : "events"
+
+    DATA_RELEASES ||--o{ UNIVERSITIES : "release_id CASCADE"
+    UNIVERSITIES ||--o{ DIRECTIONS : "university_id"
+    UNIVERSITIES ||--o{ DEPARTMENTS : "university_id"
+    DIRECTIONS ||--o{ DIRECTION_DEPARTMENTS : "direction_id"
+    DEPARTMENTS ||--o{ DIRECTION_DEPARTMENTS : "department_id"
+    DIRECTIONS ||--o{ EDUCATIONAL_PROGRAMS : "direction_id"
+    EDUCATIONAL_PROGRAMS ||--o{ EDUCATIONAL_PROGRAM_DEPARTMENTS : "program_id"
+    DEPARTMENTS ||--o{ EDUCATIONAL_PROGRAM_DEPARTMENTS : "department_id"
+    EDUCATIONAL_PROGRAMS ||--o{ CATALOG_COURSES : "program_id"
+    EDUCATIONAL_PROGRAMS ||--o{ STUDY_PLANS : "program_id"
+    STUDY_PLANS ||--o{ CURRICULUM_ITEMS : "study_plan_id"
+    UNIVERSITIES ||--o{ ADMISSION_CAMPAIGNS : "university_id"
+    ADMISSION_CAMPAIGNS ||--o{ CAMPAIGN_CALENDAR_EVENTS : "campaign_id"
+    ADMISSION_CAMPAIGNS ||--o{ PROGRAM_OFFERINGS : "campaign_id"
+    DIRECTIONS ||--o{ PROGRAM_OFFERINGS : "direction_id"
+    EDUCATIONAL_PROGRAMS ||--o{ PROGRAM_OFFERINGS : "program_id"
+    DEPARTMENTS ||--o{ PROGRAM_OFFERINGS : "department_id"
+    ADMISSION_CAMPAIGNS ||--o{ COMPETITION_POOLS : "campaign_id"
+    DIRECTIONS ||--o{ COMPETITION_POOLS : "direction_id"
+    DEPARTMENTS ||--o{ COMPETITION_POOLS : "department_id"
+    FUNDING_TYPES ||--o{ COMPETITION_POOLS : "funding_type_id"
+    QUOTA_TYPES ||--o{ COMPETITION_POOLS : "quota_type_id"
+    COMPETITION_POOLS ||--o{ COMPETITION_POOL_OFFERINGS : "pool_id"
+    PROGRAM_OFFERINGS ||--o{ COMPETITION_POOL_OFFERINGS : "offering_id"
+    ADMISSION_CAMPAIGNS ||--o{ PLACE_QUOTA_ASSERTIONS : "campaign_id"
+    COMPETITION_POOLS ||--o{ PLACE_QUOTA_ASSERTIONS : "pool_id"
+    ADMISSION_CAMPAIGNS ||--o{ ADMISSION_REQUIREMENT_SETS : "campaign_id"
+    DIRECTIONS ||--o{ ADMISSION_REQUIREMENT_SETS : "direction_id"
+    ADMISSION_REQUIREMENT_SETS ||--o{ ADMISSION_REQUIREMENT_NODES : "requirement_set_id"
+    ADMISSION_REQUIREMENT_NODES ||--o{ ADMISSION_REQUIREMENT_NODES : "parent_id"
+    ADMISSION_EXAMS ||--o{ ADMISSION_REQUIREMENT_NODES : "exam_id"
+    PROGRAM_OFFERINGS ||--o{ OFFERING_REQUIREMENT_LINKS : "offering_id"
+    ADMISSION_REQUIREMENT_SETS ||--o{ OFFERING_REQUIREMENT_LINKS : "requirement_set_id"
+    DIRECTIONS ||--o{ TUITION_ASSERTIONS : "direction_id"
+    DIRECTIONS ||--o{ HISTORICAL_ADMISSION_STATISTICS : "direction_id"
+    DEPARTMENTS ||--o{ HISTORICAL_ADMISSION_STATISTICS : "department_id"
+    DIRECTIONS ||--o{ ADMISSION_STATISTICS : "direction_id"
+    ADMISSION_CAMPAIGNS ||--o{ INDIVIDUAL_ACHIEVEMENT_POLICIES : "campaign_id"
+    DATA_RELEASES ||--o{ ADMISSION_DOCUMENTS : "release_id"
+    ADMISSION_DOCUMENTS ||--o{ ADMISSION_DOCUMENT_PAGES : "document_id_fk"
+    DATA_RELEASES ||--o{ SOURCE_ARTIFACTS : "release_id"
+    SOURCE_ARTIFACTS ||--o{ SOURCE_OBSERVATIONS : "source_artifact_id"
+    SOURCE_ARTIFACTS ||--o{ SOURCE_EVIDENCE : "source_artifact_id"
+    SOURCE_ARTIFACTS ||--o{ SOURCE_RELATIONSHIPS : "source_artifact_id"
+    SOURCE_ARTIFACTS ||--o{ MANUAL_REVIEW_ITEMS : "source_artifact_id"
+    SOURCE_EVIDENCE ||--o{ EVIDENCE_BRIDGES : "evidence_id (29 bridge tables)"
+    SUBJECT_TAXONOMIES ||--o{ SUBJECT_TAXONOMY_CATEGORIES : "taxonomy"
+    DATA_RELEASES ||--o{ SUBJECT_CLASSIFICATION_RUNS : "release_id"
+    SUBJECT_CLASSIFICATION_RUNS ||--o{ SUBJECT_CLASSIFICATIONS : "run_id"
+    SUBJECT_TAXONOMY_CATEGORIES ||--o{ SUBJECT_CLASSIFICATIONS : "category FK"
+    CATALOG_COURSES |o--o{ SUBJECT_CLASSIFICATIONS : "XOR (course)"
+    CURRICULUM_ITEMS |o--o{ SUBJECT_CLASSIFICATIONS : "XOR (curriculum item)"

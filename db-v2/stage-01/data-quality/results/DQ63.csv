@@ -1,0 +1,2 @@
+release_key,source_bundle_sha256,mapper_version,committed_at,status,reconciliation_status,schema_revision
+bmstu-2026:1340be05f838a3f6d4cce155ba89fbef2cfa112bbddf337123aca347386695c3:bmstu-2026-bundle-v3,1340be05f838a3f6d4cce155ba89fbef2cfa112bbddf337123aca347386695c3,bmstu-2026-bundle-v3,2026-10-03 17:58:41.843782+03:00,committed,passed_with_gaps,a7d2c91e4f60

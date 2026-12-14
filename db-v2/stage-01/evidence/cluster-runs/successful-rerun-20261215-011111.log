@@ -1,0 +1,29 @@
+[2026-12-15T01:11:11.7915693+03:00] === local safe copy academic_data_2026_dev (PG 17.4) ===
+[2026-12-15T01:11:13.8496755+03:00] starting PostgreSQL cluster at <local-db-cluster> on 127.0.0.1:55432
+[2026-12-15T01:11:13.8779505+03:00] pg_ctl start launcher pid=12896
+[2026-12-15T01:11:18.0167775+03:00] pg_isready=True
+[2026-12-15T01:11:18.0187428+03:00] read-only SELECT: select current_database(), current_user, current_setting('server_version'); select version_num from academic_data_alembic_version; select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE';
+[2026-12-15T01:11:18.1687202+03:00] psql exit=0 output=SET
+academic_data_2026_dev|academic_data_local_reader|17.4
+de41afbb52c8
+76
+[2026-12-15T01:11:18.1708257+03:00] stopping cluster (pg_ctl stop -m fast)
+[2026-12-15T01:11:18.3840325+03:00] pg_ctl stop exit=0
+[2026-12-15T01:11:18.3853731+03:00] === temporary head schema probe audit_schema_dev (PG 17.4) ===
+[2026-12-15T01:11:20.4263684+03:00] starting PostgreSQL cluster at <temp-head-cluster> on 127.0.0.1:55435
+[2026-12-15T01:11:20.4375287+03:00] pg_ctl start launcher pid=7928
+[2026-12-15T01:11:20.9889846+03:00] pg_isready=True
+[2026-12-15T01:11:20.9899646+03:00] read-only SELECT: select current_database(), current_user, current_setting('server_version'); select version_num from academic_data_alembic_version; select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE';
+[2026-12-15T01:11:21.1129650+03:00] psql exit=0 output=SET
+audit_schema_dev|postgres|17.4
+a419d3e81b7c
+82
+[2026-12-15T01:11:21.1138880+03:00] stopping cluster (pg_ctl stop -m fast)
+[2026-12-15T01:11:21.3097377+03:00] pg_ctl stop exit=0
+[2026-12-15T01:11:21.3117133+03:00] FINAL_EXIT local=[2026-12-15T01:11:11.7915693+03:00] === local safe copy academic_data_2026_dev (PG 17.4) === [2026-12-15T01:11:13.8496755+03:00] starting PostgreSQL cluster at <local-db-cluster> on 127.0.0.1:55432 [2026-12-15T01:11:13.8779505+03:00] pg_ctl start launcher pid=12896 [2026-12-15T01:11:18.0167775+03:00] pg_isready=True [2026-12-15T01:11:18.0187428+03:00] read-only SELECT: select current_database(), current_user, current_setting('server_version'); select version_num from academic_data_alembic_version; select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'; [2026-12-15T01:11:18.1687202+03:00] psql exit=0 output=SET
+academic_data_2026_dev|academic_data_local_reader|17.4
+de41afbb52c8
+76 [2026-12-15T01:11:18.1708257+03:00] stopping cluster (pg_ctl stop -m fast) [2026-12-15T01:11:18.3840325+03:00] pg_ctl stop exit=0 0 temp=[2026-12-15T01:11:18.3853731+03:00] === temporary head schema probe audit_schema_dev (PG 17.4) === [2026-12-15T01:11:20.4263684+03:00] starting PostgreSQL cluster at <temp-head-cluster> on 127.0.0.1:55435 [2026-12-15T01:11:20.4375287+03:00] pg_ctl start launcher pid=7928 [2026-12-15T01:11:20.9889846+03:00] pg_isready=True [2026-12-15T01:11:20.9899646+03:00] read-only SELECT: select current_database(), current_user, current_setting('server_version'); select version_num from academic_data_alembic_version; select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'; [2026-12-15T01:11:21.1129650+03:00] psql exit=0 output=SET
+audit_schema_dev|postgres|17.4
+a419d3e81b7c
+82 [2026-12-15T01:11:21.1138880+03:00] stopping cluster (pg_ctl stop -m fast) [2026-12-15T01:11:21.3097377+03:00] pg_ctl stop exit=0 0

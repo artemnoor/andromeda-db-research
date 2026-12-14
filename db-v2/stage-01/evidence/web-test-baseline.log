@@ -1,0 +1,130 @@
+
+> andromeda-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: live program department mapping uses only verified relationships
+ok 1 - live program department mapping uses only verified relationships
+  ---
+  duration_ms: 4.5973
+  ...
+# Subtest: live curriculum loader does not fetch parsed plans without a verified program link
+ok 2 - live curriculum loader does not fetch parsed plans without a verified program link
+  ---
+  duration_ms: 5.7731
+  ...
+# Subtest: comparison selects one uniquely latest verified study plan per program
+ok 3 - comparison selects one uniquely latest verified study plan per program
+  ---
+  duration_ms: 4.2611
+  ...
+# Subtest: comparison refuses to merge equal-year verified curriculum versions
+ok 4 - comparison refuses to merge equal-year verified curriculum versions
+  ---
+  duration_ms: 1.4975
+  ...
+# Subtest: comparison does not fall back to an older verified plan when a newer version needs review
+ok 5 - comparison does not fall back to an older verified plan when a newer version needs review
+  ---
+  duration_ms: 4.047
+  ...
+# Subtest: comparison admission loader scopes large facts to selected program directions
+ok 6 - comparison admission loader scopes large facts to selected program directions
+  ---
+  duration_ms: 3.0561
+  ...
+# Subtest: catalog admission loader omits campaign statistics when only card facts are needed
+ok 7 - catalog admission loader omits campaign statistics when only card facts are needed
+  ---
+  duration_ms: 1.4377
+  ...
+# Subtest: profile achievements loader requests only the campaign and achievement facts
+ok 8 - profile achievements loader requests only the campaign and achievement facts
+  ---
+  duration_ms: 2.6229
+  ...
+# Subtest: direction admission loader keeps page details while scoping pools, tuition, and statistics
+ok 9 - direction admission loader keeps page details while scoping pools, tuition, and statistics
+  ---
+  duration_ms: 2.3136
+  ...
+# Subtest: subject categories with review_status=needs_review are not reported as confirmed
+ok 10 - subject categories with review_status=needs_review are not reported as confirmed
+  ---
+  duration_ms: 1.5437
+  ...
+# Subtest: legacy favorites and comparison migrate once and persist across page contexts
+ok 11 - legacy favorites and comparison migrate once and persist across page contexts
+  ---
+  duration_ms: 8.2868
+  ...
+# Subtest: conflicting canonical and legacy profile data merges once, preserves recovery copy, and does not resurrect deletions
+ok 12 - conflicting canonical and legacy profile data merges once, preserves recovery copy, and does not resurrect deletions
+  ---
+  duration_ms: 4.6582
+  ...
+# Subtest: storage failures are contained and failed migration does not erase legacy values
+ok 13 - storage failures are contained and failed migration does not erase legacy values
+  ---
+  duration_ms: 8.9248
+  ...
+# Subtest: program scores and ordering match an independent formula across interests, activity, comparisons, and avoids
+ok 14 - program scores and ordering match an independent formula across interests, activity, comparisons, and avoids
+  ---
+  duration_ms: 8.999
+  ...
+# Subtest: adaptive question selection matches an independent variance oracle and excludes already-used categories
+ok 15 - adaptive question selection matches an independent variance oracle and excludes already-used categories
+  ---
+  duration_ms: 25.0586
+  ...
+# Subtest: prof-test recommendations exclude subject classifications awaiting review
+ok 16 - prof-test recommendations exclude subject classifications awaiting review
+  ---
+  duration_ms: 1.7342
+  ...
+# Subtest: API proxy contains a broken upstream response stream and keeps serving requests
+ok 17 - API proxy contains a broken upstream response stream and keeps serving requests
+  ---
+  duration_ms: 351.6091
+  ...
+# Subtest: the original nine HTML pages and their local references are present
+ok 18 - the original nine HTML pages and their local references are present
+  ---
+  duration_ms: 34.035
+  ...
+# Subtest: runtime JavaScript and inline page scripts parse without execution
+ok 19 - runtime JavaScript and inline page scripts parse without execution
+  ---
+  duration_ms: 25.8828
+  ...
+# Subtest: live mode uses same-origin API and demo snapshots require explicit opt-in
+ok 20 - live mode uses same-origin API and demo snapshots require explicit opt-in
+  ---
+  duration_ms: 1.508
+  ...
+# Subtest: all retained local JSON demo snapshots remain valid JSON
+ok 21 - all retained local JSON demo snapshots remain valid JSON
+  ---
+  duration_ms: 160.7079
+  ...
+# Subtest: workspace and standalone pages share canonical storage and reconcile legacy values
+ok 22 - workspace and standalone pages share canonical storage and reconcile legacy values
+  ---
+  duration_ms: 10.1844
+  ...
+# Subtest: demo and current requirement trees normalize nested exam leaves
+ok 23 - demo and current requirement trees normalize nested exam leaves
+  ---
+  duration_ms: 21.5608
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 613.5952
+EXIT=0

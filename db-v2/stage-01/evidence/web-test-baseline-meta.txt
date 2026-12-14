@@ -1,0 +1,5 @@
+Legacy vanilla frontend unit tests baseline
+Audited source snapshot commit: 1183cfcdee9e6673824702daddf6d68b12d897a8
+Command: npm test (node --test)
+Result: 23 passed; EXIT=0
+Note: local paths redacted from log.
