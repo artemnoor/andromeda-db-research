@@ -1,0 +1,13 @@
+{
+  "url": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?type=2&id=10501",
+  "archive_rows": 12,
+  "fresh_rows": 12,
+  "archive_sha256": "e4ca05f3c0ccfebb2366c7c2b4265bef9337b2db07b2c4b3ca53c7b2bc333aab",
+  "fresh_sha256": "6f13eb8a009c7bac3eb30a4dbc42763f56acd48c18b73982a2307f6526e261f1",
+  "labels_equal": true,
+  "removed": [],
+  "added": [],
+  "changed": [],
+  "normalized_archive_sha256": "63126bd3f9dfb94823b605f7c356fc87865d6eeccc5b259f97eecaed86980eed",
+  "normalized_fresh_sha256": "63126bd3f9dfb94823b605f7c356fc87865d6eeccc5b259f97eecaed86980eed"
+}
