@@ -1,0 +1,407 @@
+﻿Решение А;Решение Б;Статус;Условие;Опыт;Свидетельство А в stage-07;Свидетельство Б в stage-07
+F02;H02.2;совместимы по контракту;Запретить NULL в опубликованном слое. Черновики хранить отдельно от опубликованных связей.;Прогнать исходные 12 отрицательных попыток и пакет с неполным черновиком.;raw/retest/edges.json;raw/links.json
+F02;H03.1;не оценена;;;raw/retest/edges.json;raw/context.json
+F02;H03.2;не оценена;;;raw/retest/edges.json;raw/context.json
+F02;H04.1;не оценена;;;raw/retest/edges.json;raw/retest/history.json
+F02;H04.2;не оценена;;;raw/retest/edges.json;raw/history.json
+F02;F06;не оценена;;;raw/retest/edges.json;raw/retest/namespaces.json
+F02;H06.2;не оценена;;;raw/retest/edges.json;raw/truth.json
+F02;H07.1;не оценена;;;raw/retest/edges.json;raw/rules.json
+F02;H07.2;не оценена;;;raw/retest/edges.json;raw/rules.json
+F02;H08.1;не оценена;;;raw/retest/edges.json;raw/tx.json
+F02;H09.1;не оценена;;;raw/retest/edges.json;raw/updates0.json
+F02;H09.2;не оценена;;;raw/retest/edges.json;raw/updates1.json
+F02;H09.3;не оценена;;;raw/retest/edges.json;raw/retest/aggregate.json
+F02;H10.1;не оценена;;;raw/retest/edges.json;raw/rights0.json
+F02;H10.2;не оценена;;;raw/retest/edges.json;raw/rights1.json
+F02;H11.1;не оценена;;;raw/retest/edges.json;raw/restore.json
+F02;H11.2;не оценена;;;raw/retest/edges.json;raw/restore.json
+F02;H12.2;условно;Реестр определяет допустимые типы. Обязательные поля и принадлежность выпуску обеспечиваются при публикации.;Отклонить NULL и недопустимые концы при массовой загрузке.;raw/retest/edges.json;raw/retest/registry.json
+F02;H12.3;не оценена;;;raw/retest/edges.json;raw/retest/adapters.json
+F02;H13.1;не оценена;;;raw/retest/edges.json;raw/terms.json
+F02;H14.1;не оценена;;;raw/retest/edges.json;raw/parse.json
+F02;F15;не оценена;;;raw/retest/edges.json;raw/retest/exceptions.json
+F02;H16.2;не оценена;;;raw/retest/edges.json;raw/retest/clean.json
+F02;F17;не оценена;;;raw/retest/edges.json;raw/retest/sync.json
+F02;H18.1;условно;До включения обязательности заполнить и проверить старые строки.;Отрепетировать откат после миграции с незаполненными данными.;raw/retest/edges.json;raw/evolve.json
+F02;H18.2;не оценена;;;raw/retest/edges.json;raw/evolve.json
+F02;H20.1;не оценена;;;raw/retest/edges.json;raw/paths.json
+F02;H20.2;не оценена;;;raw/retest/edges.json;raw/retest/precomputed.json
+H02.2;H03.1;условно;Ребро ссылается на версию контекста. Неизвестный контекст оставляет запись в черновике.;Импортировать связь без кампании и проверить отсутствие в выдаче.;raw/links.json;raw/context.json
+H02.2;H03.2;не оценена;;;raw/links.json;raw/context.json
+H02.2;H04.1;не оценена;;;raw/links.json;raw/retest/history.json
+H02.2;H04.2;не оценена;;;raw/links.json;raw/history.json
+H02.2;F06;не оценена;;;raw/links.json;raw/retest/namespaces.json
+H02.2;H06.2;не оценена;;;raw/links.json;raw/truth.json
+H02.2;H07.1;не оценена;;;raw/links.json;raw/rules.json
+H02.2;H07.2;не оценена;;;raw/links.json;raw/rules.json
+H02.2;H08.1;не оценена;;;raw/links.json;raw/tx.json
+H02.2;H09.1;не оценена;;;raw/links.json;raw/updates0.json
+H02.2;H09.2;не оценена;;;raw/links.json;raw/updates1.json
+H02.2;H09.3;условно;Проверять межвузовские рёбра по полному составу будущего манифеста.;Убрать целевой вуз в одном пакете и добавить входящую связь в другом.;raw/links.json;raw/retest/aggregate.json
+H02.2;H10.1;не оценена;;;raw/links.json;raw/rights0.json
+H02.2;H10.2;не оценена;;;raw/links.json;raw/rights1.json
+H02.2;H11.1;не оценена;;;raw/links.json;raw/restore.json
+H02.2;H11.2;не оценена;;;raw/links.json;raw/restore.json
+H02.2;H12.2;зависимость;Валидатор читает зафиксированную версию реестра допустимых типов.;Переименовать тип и добавить запрещённое ребро в промежутке между проверкой и выпуском.;raw/links.json;raw/retest/registry.json
+H02.2;H12.3;не оценена;;;raw/links.json;raw/retest/adapters.json
+H02.2;H13.1;не оценена;;;raw/links.json;raw/terms.json
+H02.2;H14.1;не оценена;;;raw/links.json;raw/parse.json
+H02.2;F15;не оценена;;;raw/links.json;raw/retest/exceptions.json
+H02.2;H16.2;не оценена;;;raw/links.json;raw/retest/clean.json
+H02.2;F17;не оценена;;;raw/links.json;raw/retest/sync.json
+H02.2;H18.1;условно;В переходный период проверять совместимость обеих схем записи.;Записать одно запрещённое ребро старым и новым клиентом.;raw/links.json;raw/evolve.json
+H02.2;H18.2;не оценена;;;raw/links.json;raw/evolve.json
+H02.2;H20.1;совместимы по контракту;Граф выдачи получает рёбра принятого выпуска. Обход учитывает права отдельно.;Проверить синтетическую иерархию с циклом и допустимый цикл сотрудничества.;raw/links.json;raw/paths.json
+H02.2;H20.2;не оценена;;;raw/links.json;raw/retest/precomputed.json
+H03.1;H03.2;зависимость;Проверка применимости получает тот же контекст по версии, что и факт.;Воспроизвести 12 уточнений до и после изменения заголовка.;raw/context.json;raw/context.json
+H03.1;H04.1;совместимы по контракту;Версия контекста и версия факта живут в одной временной модели.;Задним числом уточнить филиал и сохранить прежнюю выдачу.;raw/context.json;raw/retest/history.json
+H03.1;H04.2;не оценена;;;raw/context.json;raw/history.json
+H03.1;F06;не оценена;;;raw/context.json;raw/retest/namespaces.json
+H03.1;H06.2;зависимость;Приоритет документов вычислять в сопоставимом контексте.;Подать новую редакцию для другой территории с более поздней датой.;raw/context.json;raw/truth.json
+H03.1;H07.1;не оценена;;;raw/context.json;raw/rules.json
+H03.1;H07.2;не оценена;;;raw/context.json;raw/rules.json
+H03.1;H08.1;не оценена;;;raw/context.json;raw/tx.json
+H03.1;H09.1;не оценена;;;raw/context.json;raw/updates0.json
+H03.1;H09.2;не оценена;;;raw/context.json;raw/updates1.json
+H03.1;H09.3;не оценена;;;raw/context.json;raw/retest/aggregate.json
+H03.1;H10.1;не оценена;;;raw/context.json;raw/rights0.json
+H03.1;H10.2;не оценена;;;raw/context.json;raw/rights1.json
+H03.1;H11.1;не оценена;;;raw/context.json;raw/restore.json
+H03.1;H11.2;не оценена;;;raw/context.json;raw/restore.json
+H03.1;H12.2;не оценена;;;raw/context.json;raw/retest/registry.json
+H03.1;H12.3;не оценена;;;raw/context.json;raw/retest/adapters.json
+H03.1;H13.1;не оценена;;;raw/context.json;raw/terms.json
+H03.1;H14.1;не оценена;;;raw/context.json;raw/parse.json
+H03.1;F15;не оценена;;;raw/context.json;raw/retest/exceptions.json
+H03.1;H16.2;не оценена;;;raw/context.json;raw/retest/clean.json
+H03.1;F17;не оценена;;;raw/context.json;raw/retest/sync.json
+H03.1;H18.1;не оценена;;;raw/context.json;raw/evolve.json
+H03.1;H18.2;не оценена;;;raw/context.json;raw/evolve.json
+H03.1;H20.1;не оценена;;;raw/context.json;raw/paths.json
+H03.1;H20.2;не оценена;;;raw/context.json;raw/retest/precomputed.json
+H03.2;H04.1;не оценена;;;raw/context.json;raw/retest/history.json
+H03.2;H04.2;не оценена;;;raw/context.json;raw/history.json
+H03.2;F06;не оценена;;;raw/context.json;raw/retest/namespaces.json
+H03.2;H06.2;не оценена;;;raw/context.json;raw/truth.json
+H03.2;H07.1;не оценена;;;raw/context.json;raw/rules.json
+H03.2;H07.2;не оценена;;;raw/context.json;raw/rules.json
+H03.2;H08.1;не оценена;;;raw/context.json;raw/tx.json
+H03.2;H09.1;не оценена;;;raw/context.json;raw/updates0.json
+H03.2;H09.2;не оценена;;;raw/context.json;raw/updates1.json
+H03.2;H09.3;не оценена;;;raw/context.json;raw/retest/aggregate.json
+H03.2;H10.1;не оценена;;;raw/context.json;raw/rights0.json
+H03.2;H10.2;не оценена;;;raw/context.json;raw/rights1.json
+H03.2;H11.1;не оценена;;;raw/context.json;raw/restore.json
+H03.2;H11.2;не оценена;;;raw/context.json;raw/restore.json
+H03.2;H12.2;не оценена;;;raw/context.json;raw/retest/registry.json
+H03.2;H12.3;не оценена;;;raw/context.json;raw/retest/adapters.json
+H03.2;H13.1;не оценена;;;raw/context.json;raw/terms.json
+H03.2;H14.1;не оценена;;;raw/context.json;raw/parse.json
+H03.2;F15;зависимость;Решение о применимости использует явный результат разбора оговорок.;Проверить заголовок «группа Г2 кроме Г1» и заголовок с областью «филиал».;raw/context.json;raw/retest/exceptions.json
+H03.2;H16.2;условно;Жёсткие условия кампании и учреждения применяются до выдачи результатов. Неизвестные поля требуют уточнения.;Повторить 690 исключений и 25 вопросов без ответа. У закрытого результата нет подсказок.;raw/context.json;raw/retest/clean.json
+H03.2;F17;не оценена;;;raw/context.json;raw/retest/sync.json
+H03.2;H18.1;не оценена;;;raw/context.json;raw/evolve.json
+H03.2;H18.2;не оценена;;;raw/context.json;raw/evolve.json
+H03.2;H20.1;не оценена;;;raw/context.json;raw/paths.json
+H03.2;H20.2;не оценена;;;raw/context.json;raw/retest/precomputed.json
+H04.1;H04.2;условно;Одно место подтверждает изменение. Второе хранит его историю или пересобираемое представление.;Перезапустить систему между подтверждением команды и проекцией, затем сравнить историю.;raw/retest/history.json;raw/history.json
+H04.1;F06;не оценена;;;raw/retest/history.json;raw/retest/namespaces.json
+H04.1;H06.2;не оценена;;;raw/retest/history.json;raw/truth.json
+H04.1;H07.1;не оценена;;;raw/retest/history.json;raw/rules.json
+H04.1;H07.2;зависимость;Выпуск хранит версии правил и трактовок.;Сменить порог с 75 на 76 и повторить запрос по старому манифесту.;raw/retest/history.json;raw/rules.json
+H04.1;H08.1;не оценена;;;raw/retest/history.json;raw/tx.json
+H04.1;H09.1;не оценена;;;raw/retest/history.json;raw/updates0.json
+H04.1;H09.2;не оценена;;;raw/retest/history.json;raw/updates1.json
+H04.1;H09.3;условно;Опубликованный манифест хранит версию каждого вуза и общих результатов.;Исправить вуз задним числом и воспроизвести два старых манифеста.;raw/retest/history.json;raw/retest/aggregate.json
+H04.1;H10.1;не оценена;;;raw/retest/history.json;raw/rights0.json
+H04.1;H10.2;не оценена;;;raw/retest/history.json;raw/rights1.json
+H04.1;H11.1;совместимы по контракту;Архив содержит историю, манифест и соответствующие версии документов.;Восстановить выпуск после базовой копии и сверить границы периодов.;raw/retest/history.json;raw/restore.json
+H04.1;H11.2;не оценена;;;raw/retest/history.json;raw/restore.json
+H04.1;H12.2;не оценена;;;raw/retest/history.json;raw/retest/registry.json
+H04.1;H12.3;не оценена;;;raw/retest/history.json;raw/retest/adapters.json
+H04.1;H13.1;не оценена;;;raw/retest/history.json;raw/terms.json
+H04.1;H14.1;не оценена;;;raw/retest/history.json;raw/parse.json
+H04.1;F15;не оценена;;;raw/retest/history.json;raw/retest/exceptions.json
+H04.1;H16.2;не оценена;;;raw/retest/history.json;raw/retest/clean.json
+H04.1;F17;не оценена;;;raw/retest/history.json;raw/retest/sync.json
+H04.1;H18.1;не оценена;;;raw/retest/history.json;raw/evolve.json
+H04.1;H18.2;не оценена;;;raw/retest/history.json;raw/evolve.json
+H04.1;H20.1;не оценена;;;raw/retest/history.json;raw/paths.json
+H04.1;H20.2;не оценена;;;raw/retest/history.json;raw/retest/precomputed.json
+H04.2;F06;не оценена;;;raw/history.json;raw/retest/namespaces.json
+H04.2;H06.2;не оценена;;;raw/history.json;raw/truth.json
+H04.2;H07.1;не оценена;;;raw/history.json;raw/rules.json
+H04.2;H07.2;не оценена;;;raw/history.json;raw/rules.json
+H04.2;H08.1;не оценена;;;raw/history.json;raw/tx.json
+H04.2;H09.1;не оценена;;;raw/history.json;raw/updates0.json
+H04.2;H09.2;условно;Доменное событие имеет постоянный ID. Очередь доставляет его по своей политике повторов.;Восстановить контрольный снимок и повторить запоздалое событие трижды.;raw/history.json;raw/updates1.json
+H04.2;H09.3;не оценена;;;raw/history.json;raw/retest/aggregate.json
+H04.2;H10.1;не оценена;;;raw/history.json;raw/rights0.json
+H04.2;H10.2;не оценена;;;raw/history.json;raw/rights1.json
+H04.2;H11.1;не оценена;;;raw/history.json;raw/restore.json
+H04.2;H11.2;совместимы по контракту;Пакет хранит команды или результаты, нужные для повторения решений.;В чистой БД дважды собрать выпуск и сверить документы и значения.;raw/history.json;raw/restore.json
+H04.2;H12.2;не оценена;;;raw/history.json;raw/retest/registry.json
+H04.2;H12.3;не оценена;;;raw/history.json;raw/retest/adapters.json
+H04.2;H13.1;не оценена;;;raw/history.json;raw/terms.json
+H04.2;H14.1;не оценена;;;raw/history.json;raw/parse.json
+H04.2;F15;не оценена;;;raw/history.json;raw/retest/exceptions.json
+H04.2;H16.2;не оценена;;;raw/history.json;raw/retest/clean.json
+H04.2;F17;не оценена;;;raw/history.json;raw/retest/sync.json
+H04.2;H18.1;условно;Обработчики понимают старые версии событий во время переноса.;Повторить сохранённое событие после переключения и отката.;raw/history.json;raw/evolve.json
+H04.2;H18.2;не оценена;;;raw/history.json;raw/evolve.json
+H04.2;H20.1;не оценена;;;raw/history.json;raw/paths.json
+H04.2;H20.2;не оценена;;;raw/history.json;raw/retest/precomputed.json
+F06;H06.2;совместимы по контракту;Происхождение учитывает издателя. Правило проверяет область и факт замещения редакции.;Переставить 100 копий и документы двух издателей с одинаковым номером.;raw/retest/namespaces.json;raw/truth.json
+F06;H07.1;не оценена;;;raw/retest/namespaces.json;raw/rules.json
+F06;H07.2;не оценена;;;raw/retest/namespaces.json;raw/rules.json
+F06;H08.1;не оценена;;;raw/retest/namespaces.json;raw/tx.json
+F06;H09.1;не оценена;;;raw/retest/namespaces.json;raw/updates0.json
+F06;H09.2;не оценена;;;raw/retest/namespaces.json;raw/updates1.json
+F06;H09.3;не оценена;;;raw/retest/namespaces.json;raw/retest/aggregate.json
+F06;H10.1;не оценена;;;raw/retest/namespaces.json;raw/rights0.json
+F06;H10.2;не оценена;;;raw/retest/namespaces.json;raw/rights1.json
+F06;H11.1;не оценена;;;raw/retest/namespaces.json;raw/restore.json
+F06;H11.2;не оценена;;;raw/retest/namespaces.json;raw/restore.json
+F06;H12.2;не оценена;;;raw/retest/namespaces.json;raw/retest/registry.json
+F06;H12.3;не оценена;;;raw/retest/namespaces.json;raw/retest/adapters.json
+F06;H13.1;не оценена;;;raw/retest/namespaces.json;raw/terms.json
+F06;H14.1;условно;Парсер переносит идентификатор издателя, документа и редакции.;Разобрать одинаковый номер приказа из двух источников и затем доставить повтор.;raw/retest/namespaces.json;raw/parse.json
+F06;F15;не оценена;;;raw/retest/namespaces.json;raw/retest/exceptions.json
+F06;H16.2;не оценена;;;raw/retest/namespaces.json;raw/retest/clean.json
+F06;F17;не оценена;;;raw/retest/namespaces.json;raw/retest/sync.json
+F06;H18.1;не оценена;;;raw/retest/namespaces.json;raw/evolve.json
+F06;H18.2;не оценена;;;raw/retest/namespaces.json;raw/evolve.json
+F06;H20.1;не оценена;;;raw/retest/namespaces.json;raw/paths.json
+F06;H20.2;не оценена;;;raw/retest/namespaces.json;raw/retest/precomputed.json
+H06.2;H07.1;не оценена;;;raw/truth.json;raw/rules.json
+H06.2;H07.2;не оценена;;;raw/truth.json;raw/rules.json
+H06.2;H08.1;не оценена;;;raw/truth.json;raw/tx.json
+H06.2;H09.1;не оценена;;;raw/truth.json;raw/updates0.json
+H06.2;H09.2;не оценена;;;raw/truth.json;raw/updates1.json
+H06.2;H09.3;не оценена;;;raw/truth.json;raw/retest/aggregate.json
+H06.2;H10.1;не оценена;;;raw/truth.json;raw/rights0.json
+H06.2;H10.2;не оценена;;;raw/truth.json;raw/rights1.json
+H06.2;H11.1;не оценена;;;raw/truth.json;raw/restore.json
+H06.2;H11.2;не оценена;;;raw/truth.json;raw/restore.json
+H06.2;H12.2;не оценена;;;raw/truth.json;raw/retest/registry.json
+H06.2;H12.3;не оценена;;;raw/truth.json;raw/retest/adapters.json
+H06.2;H13.1;не оценена;;;raw/truth.json;raw/terms.json
+H06.2;H14.1;не оценена;;;raw/truth.json;raw/parse.json
+H06.2;F15;не оценена;;;raw/truth.json;raw/retest/exceptions.json
+H06.2;H16.2;не оценена;;;raw/truth.json;raw/retest/clean.json
+H06.2;F17;не оценена;;;raw/truth.json;raw/retest/sync.json
+H06.2;H18.1;не оценена;;;raw/truth.json;raw/evolve.json
+H06.2;H18.2;не оценена;;;raw/truth.json;raw/evolve.json
+H06.2;H20.1;не оценена;;;raw/truth.json;raw/paths.json
+H06.2;H20.2;не оценена;;;raw/truth.json;raw/retest/precomputed.json
+H07.1;H07.2;совместимы по контракту;Версия правил описывает покрытие, включённые квоты и явные пропуски.;Сверить общие 60, две независимые группы 120 и неизвестный итог.;raw/rules.json;raw/rules.json
+H07.1;H08.1;не оценена;;;raw/rules.json;raw/tx.json
+H07.1;H09.1;не оценена;;;raw/rules.json;raw/updates0.json
+H07.1;H09.2;не оценена;;;raw/rules.json;raw/updates1.json
+H07.1;H09.3;условно;Общие расчёты группируют по устойчивому ID распределения, а манифест фиксирует версию правил.;Исправить одно подтверждение общего конкурса без двойного подсчёта.;raw/rules.json;raw/retest/aggregate.json
+H07.1;H10.1;не оценена;;;raw/rules.json;raw/rights0.json
+H07.1;H10.2;не оценена;;;raw/rules.json;raw/rights1.json
+H07.1;H11.1;не оценена;;;raw/rules.json;raw/restore.json
+H07.1;H11.2;не оценена;;;raw/rules.json;raw/restore.json
+H07.1;H12.2;не оценена;;;raw/rules.json;raw/retest/registry.json
+H07.1;H12.3;не оценена;;;raw/rules.json;raw/retest/adapters.json
+H07.1;H13.1;не оценена;;;raw/rules.json;raw/terms.json
+H07.1;H14.1;не оценена;;;raw/rules.json;raw/parse.json
+H07.1;F15;не оценена;;;raw/rules.json;raw/retest/exceptions.json
+H07.1;H16.2;не оценена;;;raw/rules.json;raw/retest/clean.json
+H07.1;F17;не оценена;;;raw/rules.json;raw/retest/sync.json
+H07.1;H18.1;не оценена;;;raw/rules.json;raw/evolve.json
+H07.1;H18.2;не оценена;;;raw/rules.json;raw/evolve.json
+H07.1;H20.1;не оценена;;;raw/rules.json;raw/paths.json
+H07.1;H20.2;не оценена;;;raw/rules.json;raw/retest/precomputed.json
+H07.2;H08.1;не оценена;;;raw/rules.json;raw/tx.json
+H07.2;H09.1;не оценена;;;raw/rules.json;raw/updates0.json
+H07.2;H09.2;не оценена;;;raw/rules.json;raw/updates1.json
+H07.2;H09.3;не оценена;;;raw/rules.json;raw/retest/aggregate.json
+H07.2;H10.1;не оценена;;;raw/rules.json;raw/rights0.json
+H07.2;H10.2;не оценена;;;raw/rules.json;raw/rights1.json
+H07.2;H11.1;не оценена;;;raw/rules.json;raw/restore.json
+H07.2;H11.2;не оценена;;;raw/rules.json;raw/restore.json
+H07.2;H12.2;не оценена;;;raw/rules.json;raw/retest/registry.json
+H07.2;H12.3;не оценена;;;raw/rules.json;raw/retest/adapters.json
+H07.2;H13.1;не оценена;;;raw/rules.json;raw/terms.json
+H07.2;H14.1;не оценена;;;raw/rules.json;raw/parse.json
+H07.2;F15;не оценена;;;raw/rules.json;raw/retest/exceptions.json
+H07.2;H16.2;не оценена;;;raw/rules.json;raw/retest/clean.json
+H07.2;F17;не оценена;;;raw/rules.json;raw/retest/sync.json
+H07.2;H18.1;не оценена;;;raw/rules.json;raw/evolve.json
+H07.2;H18.2;не оценена;;;raw/rules.json;raw/evolve.json
+H07.2;H20.1;не оценена;;;raw/rules.json;raw/paths.json
+H07.2;H20.2;не оценена;;;raw/rules.json;raw/retest/precomputed.json
+H08.1;H09.1;не оценена;;;raw/tx.json;raw/updates0.json
+H08.1;H09.2;совместимы по контракту;Событие пишется только для принятой команды, в той же транзакции.;Повторить команду и остановить обработчик между записью и чтением.;raw/tx.json;raw/updates1.json
+H08.1;H09.3;не оценена;;;raw/tx.json;raw/retest/aggregate.json
+H08.1;H10.1;не оценена;;;raw/tx.json;raw/rights0.json
+H08.1;H10.2;не оценена;;;raw/tx.json;raw/rights1.json
+H08.1;H11.1;не оценена;;;raw/tx.json;raw/restore.json
+H08.1;H11.2;не оценена;;;raw/tx.json;raw/restore.json
+H08.1;H12.2;не оценена;;;raw/tx.json;raw/retest/registry.json
+H08.1;H12.3;не оценена;;;raw/tx.json;raw/retest/adapters.json
+H08.1;H13.1;не оценена;;;raw/tx.json;raw/terms.json
+H08.1;H14.1;не оценена;;;raw/tx.json;raw/parse.json
+H08.1;F15;не оценена;;;raw/tx.json;raw/retest/exceptions.json
+H08.1;H16.2;не оценена;;;raw/tx.json;raw/retest/clean.json
+H08.1;F17;не оценена;;;raw/tx.json;raw/retest/sync.json
+H08.1;H18.1;не оценена;;;raw/tx.json;raw/evolve.json
+H08.1;H18.2;условно;Старый клиент передаёт версию объекта и команду с устойчивым ID.;Открыть старую карточку, изменить её другим клиентом и сохранить первую.;raw/tx.json;raw/evolve.json
+H08.1;H20.1;не оценена;;;raw/tx.json;raw/paths.json
+H08.1;H20.2;не оценена;;;raw/tx.json;raw/retest/precomputed.json
+H09.1;H09.2;совместимы по контракту;Зависимости пересчитываются по событию с ID и версией.;Подать новое событие и затем три копии старого, сверить четыре выдачи.;raw/updates0.json;raw/updates1.json
+H09.1;H09.3;условно;Граф зависимостей учитывает общие агрегаты и отзываемые основания.;Поправить вуз и сверить общий итог с независимым полным расчётом.;raw/updates0.json;raw/retest/aggregate.json
+H09.1;H10.1;не оценена;;;raw/updates0.json;raw/rights0.json
+H09.1;H10.2;условно;Отзыв блокирует выдачу синхронно. Пересчёт может завершиться позже.;Задержать обработчик на 60 секунд и сделать 100 запросов после отзыва.;raw/updates0.json;raw/rights1.json
+H09.1;H11.1;не оценена;;;raw/updates0.json;raw/restore.json
+H09.1;H11.2;не оценена;;;raw/updates0.json;raw/restore.json
+H09.1;H12.2;не оценена;;;raw/updates0.json;raw/retest/registry.json
+H09.1;H12.3;не оценена;;;raw/updates0.json;raw/retest/adapters.json
+H09.1;H13.1;не оценена;;;raw/updates0.json;raw/terms.json
+H09.1;H14.1;не оценена;;;raw/updates0.json;raw/parse.json
+H09.1;F15;не оценена;;;raw/updates0.json;raw/retest/exceptions.json
+H09.1;H16.2;не оценена;;;raw/updates0.json;raw/retest/clean.json
+H09.1;F17;зависимость;У проекции есть привязка к версии. Обновление выполняется в транзакции либо проверяется перед выдачей.;Изменить 100 строк, остановить обработчик и проверить свежесть при параллельном чтении.;raw/updates0.json;raw/retest/sync.json
+H09.1;H18.1;не оценена;;;raw/updates0.json;raw/evolve.json
+H09.1;H18.2;не оценена;;;raw/updates0.json;raw/evolve.json
+H09.1;H20.1;не оценена;;;raw/updates0.json;raw/paths.json
+H09.1;H20.2;не оценена;;;raw/updates0.json;raw/retest/precomputed.json
+H09.2;H09.3;условно;Указатель переключается после готовности всех частей. Публикация идемпотентна.;Остановить обработчик между готовностью двух вузов и возобновить.;raw/updates1.json;raw/retest/aggregate.json
+H09.2;H10.1;не оценена;;;raw/updates1.json;raw/rights0.json
+H09.2;H10.2;не оценена;;;raw/updates1.json;raw/rights1.json
+H09.2;H11.1;условно;Архив восстанавливает очередь и позицию обработки вместе с данными.;Восстановить подтверждённое событие, доставленное до сбоя.;raw/updates1.json;raw/restore.json
+H09.2;H11.2;не оценена;;;raw/updates1.json;raw/restore.json
+H09.2;H12.2;не оценена;;;raw/updates1.json;raw/retest/registry.json
+H09.2;H12.3;не оценена;;;raw/updates1.json;raw/retest/adapters.json
+H09.2;H13.1;не оценена;;;raw/updates1.json;raw/terms.json
+H09.2;H14.1;не оценена;;;raw/updates1.json;raw/parse.json
+H09.2;F15;не оценена;;;raw/updates1.json;raw/retest/exceptions.json
+H09.2;H16.2;не оценена;;;raw/updates1.json;raw/retest/clean.json
+H09.2;F17;не оценена;;;raw/updates1.json;raw/retest/sync.json
+H09.2;H18.1;не оценена;;;raw/updates1.json;raw/evolve.json
+H09.2;H18.2;не оценена;;;raw/updates1.json;raw/evolve.json
+H09.2;H20.1;не оценена;;;raw/updates1.json;raw/paths.json
+H09.2;H20.2;не оценена;;;raw/updates1.json;raw/retest/precomputed.json
+H09.3;H10.1;не оценена;;;raw/retest/aggregate.json;raw/rights0.json
+H09.3;H10.2;не оценена;;;raw/retest/aggregate.json;raw/rights1.json
+H09.3;H11.1;не оценена;;;raw/retest/aggregate.json;raw/restore.json
+H09.3;H11.2;зависимость;Пакет сборки включает точный состав вузов и общие правила.;Воссоздать манифест из двух версий каждого вуза и сверить хеши.;raw/retest/aggregate.json;raw/restore.json
+H09.3;H12.2;не оценена;;;raw/retest/aggregate.json;raw/retest/registry.json
+H09.3;H12.3;не оценена;;;raw/retest/aggregate.json;raw/retest/adapters.json
+H09.3;H13.1;не оценена;;;raw/retest/aggregate.json;raw/terms.json
+H09.3;H14.1;не оценена;;;raw/retest/aggregate.json;raw/parse.json
+H09.3;F15;не оценена;;;raw/retest/aggregate.json;raw/retest/exceptions.json
+H09.3;H16.2;не оценена;;;raw/retest/aggregate.json;raw/retest/clean.json
+H09.3;F17;конфликт реализаций;Статическая проекция без проверки версии может смешать состав нового выпуска со старыми строками.;Воспроизвести 100 устаревших строк, затем проверить исправленную реализацию.;raw/retest/aggregate.json;raw/retest/sync.json
+H09.3;H18.1;не оценена;;;raw/retest/aggregate.json;raw/evolve.json
+H09.3;H18.2;не оценена;;;raw/retest/aggregate.json;raw/evolve.json
+H09.3;H20.1;не оценена;;;raw/retest/aggregate.json;raw/paths.json
+H09.3;H20.2;не оценена;;;raw/retest/aggregate.json;raw/retest/precomputed.json
+H10.1;H10.2;совместимы по контракту;Версия полномочий распространяется на все производные ответы. Эталон доступа задаёт защищённый слой.;Прогреть восемь каналов, отозвать право и сравнить с контрольной копией.;raw/rights0.json;raw/rights1.json
+H10.1;H11.1;не оценена;;;raw/rights0.json;raw/restore.json
+H10.1;H11.2;не оценена;;;raw/rights0.json;raw/restore.json
+H10.1;H12.2;не оценена;;;raw/rights0.json;raw/retest/registry.json
+H10.1;H12.3;не оценена;;;raw/rights0.json;raw/retest/adapters.json
+H10.1;H13.1;не оценена;;;raw/rights0.json;raw/terms.json
+H10.1;H14.1;не оценена;;;raw/rights0.json;raw/parse.json
+H10.1;F15;не оценена;;;raw/rights0.json;raw/retest/exceptions.json
+H10.1;H16.2;условно;Права применяются к каждому фрагменту и источнику до подсказок, счётчиков и выдачи.;Сравнить выдачу до и после отзыва в том числе по пустым ответам.;raw/rights0.json;raw/retest/clean.json
+H10.1;F17;не оценена;;;raw/rights0.json;raw/retest/sync.json
+H10.1;H18.1;не оценена;;;raw/rights0.json;raw/evolve.json
+H10.1;H18.2;не оценена;;;raw/rights0.json;raw/evolve.json
+H10.1;H20.1;зависимость;Проверять каждый узел и ребро пути от лица запрашивающего.;Скрыть C2 при доступном конце V2 и проверить отсутствие пути через C2.;raw/rights0.json;raw/paths.json
+H10.1;H20.2;не оценена;;;raw/rights0.json;raw/retest/precomputed.json
+H10.2;H11.1;не оценена;;;raw/rights1.json;raw/restore.json
+H10.2;H11.2;не оценена;;;raw/rights1.json;raw/restore.json
+H10.2;H12.2;не оценена;;;raw/rights1.json;raw/retest/registry.json
+H10.2;H12.3;не оценена;;;raw/rights1.json;raw/retest/adapters.json
+H10.2;H13.1;не оценена;;;raw/rights1.json;raw/terms.json
+H10.2;H14.1;не оценена;;;raw/rights1.json;raw/parse.json
+H10.2;F15;не оценена;;;raw/rights1.json;raw/retest/exceptions.json
+H10.2;H16.2;условно;У результатов поиска есть версия прав. При несовпадении следует заново проверить доступ.;Остановить переиндексацию, отозвать доступ и проверить прогретый поиск.;raw/rights1.json;raw/retest/clean.json
+H10.2;F17;условно;Проекция проверяет версию данных и прав независимо.;Совместить исправление цены с отзывом доступа к её основанию.;raw/rights1.json;raw/retest/sync.json
+H10.2;H18.1;не оценена;;;raw/rights1.json;raw/evolve.json
+H10.2;H18.2;не оценена;;;raw/rights1.json;raw/evolve.json
+H10.2;H20.1;не оценена;;;raw/rights1.json;raw/paths.json
+H10.2;H20.2;зависимость;Ключ достижимости учитывает версию выпуска и полномочий. При несовпадении используется актуальный обход.;Проверить 90% повторов и немедленный отзыв до перестроения графа.;raw/rights1.json;raw/retest/precomputed.json
+H11.1;H11.2;совместимы по контракту;Физическое восстановление и повторная сборка сверяются по одному манифесту.;Убрать PDF в каждой ветке восстановления и проверить блокировку выдачи.;raw/restore.json;raw/restore.json
+H11.1;H12.2;не оценена;;;raw/restore.json;raw/retest/registry.json
+H11.1;H12.3;не оценена;;;raw/restore.json;raw/retest/adapters.json
+H11.1;H13.1;не оценена;;;raw/restore.json;raw/terms.json
+H11.1;H14.1;не оценена;;;raw/restore.json;raw/parse.json
+H11.1;F15;не оценена;;;raw/restore.json;raw/retest/exceptions.json
+H11.1;H16.2;не оценена;;;raw/restore.json;raw/retest/clean.json
+H11.1;F17;не оценена;;;raw/restore.json;raw/retest/sync.json
+H11.1;H18.1;не оценена;;;raw/restore.json;raw/evolve.json
+H11.1;H18.2;не оценена;;;raw/restore.json;raw/evolve.json
+H11.1;H20.1;не оценена;;;raw/restore.json;raw/paths.json
+H11.1;H20.2;не оценена;;;raw/restore.json;raw/retest/precomputed.json
+H11.2;H12.2;не оценена;;;raw/restore.json;raw/retest/registry.json
+H11.2;H12.3;не оценена;;;raw/restore.json;raw/retest/adapters.json
+H11.2;H13.1;не оценена;;;raw/restore.json;raw/terms.json
+H11.2;H14.1;условно;Для разбора сохранены байты, настройки и версия парсера.;Собрать один выпуск после смены селектора HTML.;raw/restore.json;raw/parse.json
+H11.2;F15;не оценена;;;raw/restore.json;raw/retest/exceptions.json
+H11.2;H16.2;не оценена;;;raw/restore.json;raw/retest/clean.json
+H11.2;F17;не оценена;;;raw/restore.json;raw/retest/sync.json
+H11.2;H18.1;не оценена;;;raw/restore.json;raw/evolve.json
+H11.2;H18.2;не оценена;;;raw/restore.json;raw/evolve.json
+H11.2;H20.1;не оценена;;;raw/restore.json;raw/paths.json
+H11.2;H20.2;не оценена;;;raw/restore.json;raw/retest/precomputed.json
+H12.2;H12.3;совместимы по контракту;Реестр задаёт общие типы. Модули вузов приводят локальные поля к этому контракту.;Подключить два выпуска нового вуза и проверить старого клиента.;raw/retest/registry.json;raw/retest/adapters.json
+H12.2;H13.1;условно;Идентификаторы типов устойчивы, названия ограничены областью применения.;Добавить одноимённые свойства разных вузов и переименовать подпись.;raw/retest/registry.json;raw/terms.json
+H12.2;H14.1;не оценена;;;raw/retest/registry.json;raw/parse.json
+H12.2;F15;не оценена;;;raw/retest/registry.json;raw/retest/exceptions.json
+H12.2;H16.2;не оценена;;;raw/retest/registry.json;raw/retest/clean.json
+H12.2;F17;не оценена;;;raw/retest/registry.json;raw/retest/sync.json
+H12.2;H18.1;не оценена;;;raw/retest/registry.json;raw/evolve.json
+H12.2;H18.2;условно;Новый обязательный тип или связь проверяется у прежнего клиента.;Открыть, отредактировать и повторно импортировать новый вид старой версией формы.;raw/retest/registry.json;raw/evolve.json
+H12.2;H20.1;не оценена;;;raw/retest/registry.json;raw/paths.json
+H12.2;H20.2;не оценена;;;raw/retest/registry.json;raw/retest/precomputed.json
+H12.3;H13.1;не оценена;;;raw/retest/adapters.json;raw/terms.json
+H12.3;H14.1;совместимы по контракту;Парсер извлекает наблюдения. Модуль вуза переводит их в общий формат.;На втором выпуске сменить заголовок и проверить сохранение значения неизвестно.;raw/retest/adapters.json;raw/parse.json
+H12.3;F15;не оценена;;;raw/retest/adapters.json;raw/retest/exceptions.json
+H12.3;H16.2;не оценена;;;raw/retest/adapters.json;raw/retest/clean.json
+H12.3;F17;не оценена;;;raw/retest/adapters.json;raw/retest/sync.json
+H12.3;H18.1;не оценена;;;raw/retest/adapters.json;raw/evolve.json
+H12.3;H18.2;не оценена;;;raw/retest/adapters.json;raw/evolve.json
+H12.3;H20.1;не оценена;;;raw/retest/adapters.json;raw/paths.json
+H12.3;H20.2;не оценена;;;raw/retest/adapters.json;raw/retest/precomputed.json
+H13.1;H14.1;не оценена;;;raw/terms.json;raw/parse.json
+H13.1;F15;не оценена;;;raw/terms.json;raw/retest/exceptions.json
+H13.1;H16.2;условно;Словарь уточняет области и идентификаторы до поиска. Обновление словаря версионируется.;Найти одноимённые типы и воспроизвести выдачу прошлого выпуска.;raw/terms.json;raw/retest/clean.json
+H13.1;F17;не оценена;;;raw/terms.json;raw/retest/sync.json
+H13.1;H18.1;не оценена;;;raw/terms.json;raw/evolve.json
+H13.1;H18.2;не оценена;;;raw/terms.json;raw/evolve.json
+H13.1;H20.1;не оценена;;;raw/terms.json;raw/paths.json
+H13.1;H20.2;не оценена;;;raw/terms.json;raw/retest/precomputed.json
+H14.1;F15;совместимы по контракту;Результат разбора содержит локатор, заголовок и область. Сверка допускает разбор неоднозначности вручную.;Повторить S13 и 100 вариантов исключённой группы.;raw/parse.json;raw/retest/exceptions.json
+H14.1;H16.2;не оценена;;;raw/parse.json;raw/retest/clean.json
+H14.1;F17;не оценена;;;raw/parse.json;raw/retest/sync.json
+H14.1;H18.1;не оценена;;;raw/parse.json;raw/evolve.json
+H14.1;H18.2;не оценена;;;raw/parse.json;raw/evolve.json
+H14.1;H20.1;не оценена;;;raw/parse.json;raw/paths.json
+H14.1;H20.2;не оценена;;;raw/parse.json;raw/retest/precomputed.json
+F15;H16.2;не оценена;;;raw/retest/exceptions.json;raw/retest/clean.json
+F15;F17;не оценена;;;raw/retest/exceptions.json;raw/retest/sync.json
+F15;H18.1;не оценена;;;raw/retest/exceptions.json;raw/evolve.json
+F15;H18.2;не оценена;;;raw/retest/exceptions.json;raw/evolve.json
+F15;H20.1;не оценена;;;raw/retest/exceptions.json;raw/paths.json
+F15;H20.2;не оценена;;;raw/retest/exceptions.json;raw/retest/precomputed.json
+H16.2;F17;не оценена;;;raw/retest/clean.json;raw/retest/sync.json
+H16.2;H18.1;не оценена;;;raw/retest/clean.json;raw/evolve.json
+H16.2;H18.2;не оценена;;;raw/retest/clean.json;raw/evolve.json
+H16.2;H20.1;не оценена;;;raw/retest/clean.json;raw/paths.json
+H16.2;H20.2;не оценена;;;raw/retest/clean.json;raw/retest/precomputed.json
+F17;H18.1;не оценена;;;raw/retest/sync.json;raw/evolve.json
+F17;H18.2;не оценена;;;raw/retest/sync.json;raw/evolve.json
+F17;H20.1;не оценена;;;raw/retest/sync.json;raw/paths.json
+F17;H20.2;не оценена;;;raw/retest/sync.json;raw/retest/precomputed.json
+H18.1;H18.2;совместимы по контракту;Старое представление читает актуальную версию данных на каждом шаге миграции.;Повторить перенос и откат после новой правки текста под нагрузкой.;raw/evolve.json;raw/evolve.json
+H18.1;H20.1;не оценена;;;raw/evolve.json;raw/paths.json
+H18.1;H20.2;не оценена;;;raw/evolve.json;raw/retest/precomputed.json
+H18.2;H20.1;не оценена;;;raw/evolve.json;raw/paths.json
+H18.2;H20.2;не оценена;;;raw/evolve.json;raw/retest/precomputed.json
+H20.1;H20.2;совместимы по контракту;Обход служит исходным расчётом и запасным способом чтения.;Сравнить пути на 100 связанных копиях графа до и после закрытия ребра.;raw/paths.json;raw/retest/precomputed.json
