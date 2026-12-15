@@ -837,7 +837,7 @@ for inv_id, inv in INVARIANTS.items():
     level, canonical, secondary, limits, bypass, verify, negative, stage04, residual = enc
     # map invariants to components
     comps = [c["logical_id"] for c in COMPONENT_OBJS if inv_id in c["invariants"]]
-    cls = "executable_reference" if inv.get("executable") == "true" else "conceptual_or_partial"
+    cls = "executable_reference" if (inv.get("executable") is True or str(inv.get("executable")).lower() == "true") else "conceptual_or_partial"
     IE_ROWS.append(dict(
         invariant_id=inv_id, name=inv["name"], classification=cls,
         canonical_mechanism=canonical, secondary_safety=secondary,

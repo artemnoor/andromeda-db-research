@@ -551,7 +551,8 @@ def validate(stage_dir: Path, stage02_dir: Path, repo_dir: Path, check_contracts
             iid = r.get("invariant_id")
             inv = invariants.get(iid)
             if inv is not None:
-                expected_cls = "executable_reference" if inv.get("executable") == "true" else "conceptual_or_partial"
+                is_exec = inv.get("executable") is True or str(inv.get("executable")).lower() == "true"
+                expected_cls = "executable_reference" if is_exec else "conceptual_or_partial"
                 if r.get("classification") != expected_cls:
                     issues.append(issue("INVARIANT_CLASSIFICATION_MISMATCH", f"invariant {iid} classification {r.get('classification')} != {expected_cls}", "invariant-enforcement.csv"))
             for fld in ("canonical_mechanism","secondary_safety","enforcement_level","verification_method","negative_scenario","stage04_required","residual_status"):

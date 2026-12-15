@@ -28,7 +28,7 @@
 | 9 | Права доступа | PASS (design + PG RLS smoke; Stage04 negative обязательны) | `access-control.md`, `gov.*`, contract `access-revocation`, PG T08 |
 | 10 | Масштабирование и восстановление | PASS (design/параметры; измерения Stage04/05 открыты) | `scalability-model.md`, `recovery-model.md`, `preliminary-cost-model.md`, contract `recovery` |
 | 11 | Проверка архитектуры | PASS | validator 0 issues; negative tests 22 passed; guard/regression tests 22 passed; mutation 20/20 killed; full pytest и preflight/checksums — см. `raw-results/` |
-| 12 | Независимое ревью (8 ролей) | PASS (замечания исправлены) | `architecture-review.md`, `defects-and-fixes.csv` (D-01…D-14) |
+| 12 | Независимое ревью (8 ролей) | PASS (замечания исправлены) | `architecture-review.md`, `defects-and-fixes.csv` (D-01…D-15) |
 | 13 | Трассировка | PASS | `requirements-traceability.csv` 66, `invariant-enforcement.csv` 50, `problem-traceability.csv` 29, `hypothesis-adoption.csv` 48, `research-scenario-mapping.csv` 87, `compatibility-matrix.csv` 20, `open-obligations.csv` 24, `stage04-scenarios.csv` 30 |
 | 14 | Подготовка Stage 04 | PASS (программа готова, не выполнена) | `stage04-test-plan.md`, `stage04-scenarios.csv`, `open-obligations.csv` |
 | 15 | Публикация/обновление общих файлов | PASS | ветка `db-v2/stage-03-logical-architecture`; обновлены `PROJECT_STATE.md`, `DECISIONS.md`, `OPEN_QUESTIONS.md`; `main`/Stage01/02/исследование не изменялись |

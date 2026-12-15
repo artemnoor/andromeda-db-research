@@ -86,12 +86,12 @@
         {
           "path": "raw-results/stage03-full-pytest-raw.txt",
           "size": 712,
-          "sha256": "00c9a0193d484d5d8ac5391d624d623ecf7446b7d1e0b667fba0659817b3bd8f"
+          "sha256": "ac2db52213bae94e073e117807c5e7b972141998b36244b9cba931a6d42d44b6"
         },
         {
           "path": "raw-results/stage03-full-pytest.xml",
           "size": 5158,
-          "sha256": "870a61d93989f11357e2d09b8d6ccd60a13f9fef907a05b4e369b6600057b3b9"
+          "sha256": "8415767b1c4bc2391e7c2bb951f0cef388a31c26f95e90d22cc10d676a678abc"
         }
       ],
       "checks": [
@@ -202,8 +202,8 @@
         },
         {
           "path": "invariant-enforcement.csv",
-          "size": 56700,
-          "sha256": "6a7fe87884a401a813d95046074889fdc9a29358388642f21b7f1fead59cc63f"
+          "size": 56668,
+          "sha256": "24cf0d4f469233816a467ba667c9d8e4e95069d399ac176fa354775a5fec3a08"
         },
         {
           "path": "problem-traceability.csv",
@@ -246,18 +246,18 @@
       "artifacts": [
         {
           "path": "architecture-review.md",
-          "size": 16339,
-          "sha256": "5b0b8295185a35a70a32b54ac8b3b6f37157d48166775cb1038ce0765b2500a4"
+          "size": 16524,
+          "sha256": "80235f5cdd8a7e12fd69fc10381a13d9289265892c7f568f814b236f4030cec7"
         },
         {
           "path": "defects-and-fixes.csv",
-          "size": 11072,
-          "sha256": "1679eaae3c8fd93f89b756ae6c0e7c6400d3e9ae87cdae85f6328a58d05560ce"
+          "size": 11930,
+          "sha256": "2585b1ec6af735d6a1f5bae894ed5aca011ef460a2d960a3e7771433933f4731"
         },
         {
           "path": "FINAL_REVIEW.md",
           "size": 13242,
-          "sha256": "e4f46eac32c0988dcc849560a33f9dd95aa8c66d3e36c39da18fc83b89cf3978"
+          "sha256": "8d8bf77220d6eed323506b59fb6fb8dc3096cf1ec9e82b56bef4756ad1b08155"
         }
       ],
       "checks": [
