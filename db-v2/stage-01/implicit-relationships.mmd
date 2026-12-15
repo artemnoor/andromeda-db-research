@@ -55,7 +55,7 @@ erDiagram
     SOURCE_EVIDENCE {
         varchar field_path
         jsonb locator
-        text quoted_fragment "NULL во всех 13886 строках снимка"
+        text quoted_fragment "NULL во всех 19266 строках текущего импорта; locator заполнен"
     }
     PROPOSAL_REVISIONS {
         varchar target_dataset
@@ -69,7 +69,19 @@ erDiagram
         varchar schema_revision
     }
     PROF_TEST_SNAPSHOT {
-        varchar release_key "4a9048…:v5"
+        varchar release_key "8431e244… vs bundle 296d966d…"
+    }
+    PROF_TEST_SAVED_RESULTS {
+        text token_sha256 PK
+        text release_key
+        jsonb payload "releaseKey/programKey/code без FK"
+    }
+    SITE_CONTENT_SQLITE {
+        int id "singleton id=1"
+        int revision
+        text draft
+        text published
+        text previous
     }
     BROWSER_STORAGE {
         varchar localStorage
@@ -94,3 +106,7 @@ erDiagram
     DATA_RELEASES ||..o| PROF_TEST_SNAPSHOT : "release_key (разные digest: 4a9048 vs 1b44c9)"
     BROWSER_STORAGE }o..|| ANY_CANONICAL_RECORD : "external_key/release_key в localStorage/sessionStorage"
     EXTERNAL_ANALYTICS ||..o| BROWSER_STORAGE : "anonymous_id из localStorage"
+    PROF_TEST_SAVED_RESULTS }o..|| DATA_RELEASES : "release_key текст, без FK"
+    PROF_TEST_SAVED_RESULTS }o..o{ EDUCATIONAL_PROGRAMS : "payload programKey/code, без FK"
+    PROF_TEST_SAVED_RESULTS ||..|| BROWSER_STORAGE : "token (URL fragment/sessionStorage), SHA-256 в БД"
+    SITE_CONTENT_SQLITE ||..|| EXTERNAL_ANALYTICS : "site-editor контент вне academic DB; /data/site-content.json"

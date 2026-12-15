@@ -1,0 +1,213 @@
+{
+  "script": "evidence/tools/reproduce_cluster_check.ps1",
+  "scenarios": [
+    {
+      "scenario": "S01_positive",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "expect_text": "FINAL overall=PASS",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55445": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:37:25.1135890+03:00] PASS local: pg=16.12 major=16 identity=7719322036618104924 revision=rev_local_1 tables=3",
+        "[2026-12-15T03:37:28.1511884+03:00] PASS temp: pg=16.12 major=16 identity=7719322036618104924 revision=rev_temp_1 tables=4",
+        "[2026-12-15T03:37:30.8996363+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:37:33.6252900+03:00] STOP temp port=55445 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:37:33.6272906+03:00] FINAL overall=PASS exit=0 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S02_no_clusters",
+      "exit_code": 2,
+      "expected_exit": 2,
+      "passed": true,
+      "expect_text": "FINAL overall=SKIP",
+      "ports_stopped_ok": {},
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:37:38.0322595+03:00] SKIP: no clusters configured (set AUDIT_LOCAL_CLUSTER_DIR / AUDIT_TEMP_CLUSTER_DIR); SKIP is not PASS",
+        "[2026-12-15T03:37:38.0382572+03:00] FINAL overall=SKIP exit=2 started_count=0"
+      ]
+    },
+    {
+      "scenario": "S03_missing_pgbin",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "passed": true,
+      "expect_text": "overall=BLOCKED",
+      "ports_stopped_ok": {},
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:37:38.3779150+03:00] BLOCKED: PostgreSQL bin directory not found (set PGBIN or -PgBin)",
+        "[2026-12-15T03:37:38.4009169+03:00] EXCEPTION: BLOCKED: PostgreSQL bin directory not found (set PGBIN or -PgBin)",
+        "[2026-12-15T03:37:38.4059175+03:00] FINAL overall=BLOCKED exit=3 started_count=0"
+      ]
+    },
+    {
+      "scenario": "S04_wrong_revision",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "revision mismatch",
+      "ports_stopped_ok": {
+        "55443": true,
+        "55445": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:37:41.5975763+03:00] FAIL local: revision mismatch: expected rev_local_1, got wrong_rev",
+        "[2026-12-15T03:37:44.5403557+03:00] PASS temp: pg=16.12 major=16 identity=7719322036618104924 revision=rev_temp_1 tables=4",
+        "[2026-12-15T03:37:47.2664637+03:00] STOP local port=55443 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:37:49.9858843+03:00] STOP temp port=55445 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:37:49.9868859+03:00] FINAL overall=FAIL exit=1 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S05_wrong_table_count",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "public table count mismatch",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55446": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:37:57.3917958+03:00] PASS local: pg=16.12 major=16 identity=7719322036618104924 revision=rev_local_1 tables=3",
+        "[2026-12-15T03:38:00.2062457+03:00] FAIL temp: public table count mismatch: expected 4, got 5",
+        "[2026-12-15T03:38:02.9416135+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:05.6551350+03:00] STOP temp port=55446 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:05.6571343+03:00] FINAL overall=FAIL exit=1 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S06_wrong_pg_major",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "PostgreSQL major mismatch",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55445": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:38:12.6695240+03:00] FAIL local: PostgreSQL major mismatch: expected 17, got 16 (16.12)",
+        "[2026-12-15T03:38:15.1713768+03:00] FAIL temp: PostgreSQL major mismatch: expected 17, got 16 (16.12)",
+        "[2026-12-15T03:38:17.9010165+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:20.6421987+03:00] STOP temp port=55445 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:20.6452017+03:00] FINAL overall=FAIL exit=1 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S07_wrong_identity_prestart",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "instance identity mismatch",
+      "ports_stopped_ok": {
+        "55442": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:38:27.8581048+03:00] FAIL local: instance identity mismatch: expected 1234567890123456789, got 7719322036618104924",
+        "[2026-12-15T03:38:27.8611024+03:00] SKIP temp: not configured",
+        "[2026-12-15T03:38:30.5924039+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:30.5954017+03:00] FINAL overall=FAIL exit=1 started_count=1"
+      ]
+    },
+    {
+      "scenario": "S08_missing_required_object",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "missing required objects",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55447": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:38:35.9695190+03:00] PASS local: pg=16.12 major=16 identity=7719322036618104924 revision=rev_local_1 tables=3",
+        "[2026-12-15T03:38:38.8820624+03:00] FAIL temp: missing required objects: prof_test_saved_results",
+        "[2026-12-15T03:38:41.6228519+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:44.3475941+03:00] STOP temp port=55447 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:44.3495951+03:00] FINAL overall=FAIL exit=1 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S09_wrong_database",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "connection/query failed",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55445": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:38:51.4065644+03:00] FAIL local: connection/query failed: psql: ������: ������������ � ������� \"127.0.0.1\", ����� 55442 �� �������: FATAL:  database \"nonexistent_database_xyz\" does not exist",
+        "[2026-12-15T03:38:54.3503327+03:00] PASS temp: pg=16.12 major=16 identity=7719322036618104924 revision=rev_temp_1 tables=4",
+        "[2026-12-15T03:38:57.0925984+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:59.8334531+03:00] STOP temp port=55445 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:38:59.8344522+03:00] FINAL overall=FAIL exit=1 started_count=2"
+      ]
+    },
+    {
+      "scenario": "S10_already_running_not_owned",
+      "exit_code": 2,
+      "expected_exit": 2,
+      "passed": true,
+      "expect_text": "not owned by this script",
+      "ports_stopped_ok": {},
+      "must_stay_ready_ok": {
+        "55433": true
+      },
+      "log_excerpt": [
+        "[2026-12-15T03:39:04.4147796+03:00] SKIP local: port already accepting connections before script start; cluster is not owned by this script and will not be stopped (port=55433)",
+        "[2026-12-15T03:39:04.4197786+03:00] SKIP temp: not configured",
+        "[2026-12-15T03:39:04.4257788+03:00] FINAL overall=SKIP exit=2 started_count=0"
+      ]
+    },
+    {
+      "scenario": "S11_exception_cleanup",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "expect_text": "EXCEPTION",
+      "ports_stopped_ok": {
+        "55442": true,
+        "55445": true
+      },
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:39:07.3146112+03:00] EXCEPTION: Simulated exception after starting local (cleanup test)",
+        "[2026-12-15T03:39:10.0392266+03:00] STOP local port=55442 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:39:10.0422238+03:00] FINAL overall=FAIL exit=1 started_count=1"
+      ]
+    },
+    {
+      "scenario": "S12_missing_cluster_dir",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "passed": true,
+      "expect_text": "PG_VERSION not found",
+      "ports_stopped_ok": {},
+      "must_stay_ready_ok": {},
+      "log_excerpt": [
+        "[2026-12-15T03:39:14.4580790+03:00] BLOCKED local: PG_VERSION not found in cluster directory",
+        "[2026-12-15T03:39:17.6629942+03:00] PASS temp: pg=16.12 major=16 identity=7719322036618104924 revision=rev_temp_1 tables=4",
+        "[2026-12-15T03:39:20.4896773+03:00] STOP temp port=55445 stop_command_ok=True still_ready=False",
+        "[2026-12-15T03:39:20.4916772+03:00] FINAL overall=BLOCKED exit=3 started_count=1"
+      ]
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

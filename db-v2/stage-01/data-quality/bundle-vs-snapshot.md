@@ -1,3 +1,5 @@
+> **Историческая сверка для снимка `1183cfc` (v3 → старый bundle v5).** Актуальная сверка `70d780f` / `d1f4c7a92b60` — в `../current-version-delta.md` и `../current-diagnostics/`. Значения digest/счётчиков ниже относятся к историческому снимку (CRLF `1b44c9ec…`, snapshot `4a904806…`), не к текущему `296d966d…`/`8431e244…`.
+
 # Сверка локального снимка БД и закоммиченного bundle
 
 > Это **не** сверка с production. Локальный снимок — `academic_data_2026_dev` (внутренний снимок от 2026-10-05/06, bundle v3, ревизия `de41afbb52c8`). Текущий bundle — закоммиченный `<audited-repo>/data/bmstu-2026` (маркер `bmstu-2026-bundle-v5`, проверен `bundle validate` и `bundle import --dry-run` без подключения к БД).

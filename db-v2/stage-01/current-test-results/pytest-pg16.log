@@ -1,0 +1,443 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-8.4.2, pluggy-1.6.0 -- <local-path>
+cachedir: .pytest_cache
+rootdir: <local-path>
+configfile: pyproject.toml
+testpaths: tests, services/api/tests
+plugins: anyio-4.15.1
+collecting ... collected 299 items
+
+tests/integration/test_api_read_profile.py::test_profile_seeded_catalog_and_curriculum_reads SKIPPED [  0%]
+tests/integration/test_db_migrations.py::test_migrations_are_discoverable_from_the_source_checkout PASSED [  0%]
+tests/integration/test_db_migrations.py::test_migrations_fall_back_to_non_editable_install_data PASSED [  1%]
+tests/integration/test_db_migrations.py::test_checkout_migrations_take_precedence_when_both_locations_exist PASSED [  1%]
+tests/integration/test_directus_permissions.py::test_directus_runtime_sees_one_active_release_and_resolvable_read_relations PASSED [  1%]
+tests/integration/test_directus_permissions.py::test_directus_runtime_cannot_change_academic_data_or_schema PASSED [  2%]
+tests/integration/test_directus_runtime.py::test_authenticated_directus_viewer_navigation_and_release_data SKIPPED [  2%]
+tests/integration/test_postgres_import.py::test_commit_is_idempotent_and_failed_activation_rolls_back FAILED [  2%]
+tests/integration/test_postgres_import.py::test_stale_prepared_bundle_is_rejected_after_another_release_activates PASSED [  3%]
+tests/integration/test_postgres_import.py::test_five_sequential_updates_preserve_every_previously_accepted_fact PASSED [  3%]
+tests/integration/test_postgres_import.py::test_concurrent_publishers_allow_only_one_candidate_from_the_same_base PASSED [  3%]
+tests/integration/test_postgres_import.py::test_read_api_uses_one_active_release_and_directus_is_physically_read_only PASSED [  4%]
+tests/integration/test_proposals_postgres.py::test_proposal_lifecycle_persists_revisions_evidence_and_immutable_audit PASSED [  4%]
+tests/integration/test_proposals_postgres.py::test_proposal_evidence_is_required_for_validation_and_rejection_is_durable PASSED [  4%]
+tests/integration/test_proposals_postgres.py::test_concurrent_identical_validation_replays_one_durable_transition PASSED [  5%]
+tests/integration/test_proposals_postgres.py::test_proposal_application_denies_writes_without_an_injected_authorization_policy PASSED [  5%]
+tests/integration/test_proposals_postgres.py::test_competing_proposal_decisions_have_one_compare_and_swap_winner[approve_approve] PASSED [  5%]
+tests/integration/test_proposals_postgres.py::test_competing_proposal_decisions_have_one_compare_and_swap_winner[approve_reject] PASSED [  6%]
+tests/integration/test_proposals_postgres.py::test_reviewed_proposal_publishes_in_the_release_transaction_and_retries_idempotently PASSED [  6%]
+tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[missing_candidate] PASSED [  6%]
+tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_review_event] PASSED [  7%]
+tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_target] PASSED [  7%]
+tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_payload_hash] PASSED [  7%]
+tests/integration/test_proposals_postgres.py::test_release_and_proposal_publication_roll_back_together_after_proposal_cas PASSED [  8%]
+tests/integration/test_proposals_postgres.py::test_stale_approved_proposal_base_becomes_conflicting_without_a_release PASSED [  8%]
+tests/integration/test_proposals_postgres.py::test_stale_proposal_version_cannot_publish_an_approved_command PASSED [  8%]
+tests/integration/test_proposals_postgres.py::test_proposal_storage_is_not_exposed_to_readonly_runtimes_or_http PASSED [  9%]
+tests/integration/test_runtime_admission_permissions.py::test_runtime_offerings_match_owner_with_scalar_and_shared_links PASSED [  9%]
+tests/integration/test_runtime_admission_permissions.py::test_runtime_cannot_write_links_or_read_raw_observations[INSERT INTO public.source_relationships SELECT * FROM public.source_relationships WHERE false] PASSED [  9%]
+tests/integration/test_runtime_admission_permissions.py::test_runtime_cannot_write_links_or_read_raw_observations[UPDATE public.source_relationships SET source_key = source_key WHERE false] PASSED [ 10%]
+tests/integration/test_runtime_admission_permissions.py::test_runtime_cannot_write_links_or_read_raw_observations[DELETE FROM public.source_relationships WHERE false] PASSED [ 10%]
+tests/integration/test_runtime_admission_permissions.py::test_runtime_cannot_write_links_or_read_raw_observations[SELECT * FROM public.source_observations LIMIT 0] PASSED [ 10%]
+tests/test_admission_bundle_repair.py::test_repair_keeps_originals_and_targeted_records_and_is_deterministic PASSED [ 11%]
+tests/test_admission_bundle_repair.py::test_distinct_offering_quota_values_and_provenance_are_preserved PASSED [ 11%]
+tests/test_admission_bundle_repair.py::test_changed_order_bytes_are_refused_before_creating_output PASSED [ 11%]
+tests/test_admission_bundle_repair.py::test_input_and_nested_output_paths_are_refused PASSED [ 12%]
+tests/test_bmstu_admission_identity.py::test_composite_pdf_code_does_not_inherit_previous_direction PASSED [ 12%]
+tests/test_bmstu_admission_identity.py::test_composite_catalog_identity_links_to_its_full_source_code_set PASSED [ 12%]
+tests/test_bmstu_admission_identity.py::test_slash_list_links_all_exact_profiles_without_duplicating_seats PASSED [ 13%]
+tests/test_bmstu_admission_identity.py::test_explicit_department_rows_link_same_title_profiles_as_one_group PASSED [ 13%]
+tests/test_bmstu_admission_identity.py::test_title_mismatch_does_not_link_by_department_alone PASSED [ 13%]
+tests/test_bmstu_admission_identity.py::test_partial_slash_group_does_not_become_a_single_profile_offer PASSED [ 14%]
+tests/test_bmstu_admission_identity.py::test_duplicate_catalog_identity_does_not_verify_a_shared_group PASSED [ 14%]
+tests/test_bmstu_admission_identity.py::test_duplicate_identity_cannot_hide_behind_other_title_department_matches PASSED [ 14%]
+tests/test_bmstu_admission_identity.py::test_reviewed_literal_mt7_typo_links_only_with_exact_code_and_department PASSED [ 15%]
+tests/test_bmstu_ingestion.py::test_exact_key_diff_conflicts_and_safe_bulk_template PASSED [ 15%]
+tests/test_bmstu_ingestion.py::test_fixture_capture_and_parse_are_offline_and_reproducible PASSED [ 15%]
+tests/test_bmstu_ingestion.py::test_parser_rejects_fixture_bytes_that_do_not_match_manifest PASSED [ 16%]
+tests/test_bmstu_ingestion.py::test_checked_in_source_fixtures_are_redacted_with_hash_provenance PASSED [ 16%]
+tests/test_bmstu_ingestion.py::test_real_curriculum_fixtures_have_stable_exact_item_keys_and_pdf_provenance PASSED [ 16%]
+tests/test_bmstu_ingestion.py::test_curriculum_external_key_survives_mutable_fact_changes PASSED [ 17%]
+tests/test_bmstu_ingestion.py::test_live_report_113_row_plan_reconciles_against_checked_in_release_slice PASSED [ 17%]
+tests/test_bmstu_ingestion.py::test_renamed_curriculum_candidate_is_reviewed_as_ambiguous PASSED [ 17%]
+tests/test_bmstu_ingestion.py::test_tuition_year_identity_is_exact_or_remains_pending PASSED [ 18%]
+tests/test_bmstu_ingestion.py::test_live_admission_fixture_does_not_infer_tuition_year PASSED [ 18%]
+tests/test_bmstu_ingestion.py::test_direct_http_is_rate_limited_and_browser_fallback_is_disabled PASSED [ 18%]
+tests/test_bmstu_ingestion.py::test_live_probe_request_budget_is_hard_bounded PASSED [ 19%]
+tests/test_bmstu_ingestion.py::test_live_probe_http_budget_counts_redirect_exchanges PASSED [ 19%]
+tests/test_bmstu_ingestion.py::test_live_probe_403_and_429_are_terminal_without_retry PASSED [ 19%]
+tests/test_bmstu_ingestion.py::test_live_probe_rejects_redirect_outside_official_host_policy PASSED [ 20%]
+tests/test_bmstu_ingestion.py::test_live_probe_response_body_limit_is_enforced PASSED [ 20%]
+tests/test_bmstu_ingestion.py::test_live_probe_report_urls_omit_share_keys_and_queries PASSED [ 20%]
+tests/test_bmstu_ingestion.py::test_live_probe_exact_comparison_keeps_only_actionable_differences PASSED [ 21%]
+tests/test_bmstu_ingestion.py::test_selected_plan_capture_downloads_at_most_one_document PASSED [ 21%]
+tests/test_bmstu_ingestion.py::test_redacting_filter_strips_query_tokens_and_secret_values PASSED [ 21%]
+tests/test_bmstu_ingestion.py::test_pdf_bounds_and_text_extraction PASSED [ 22%]
+tests/test_bmstu_ingestion.py::test_candidate_bundle_requires_review_and_preserves_base_facts FAILED [ 22%]
+tests/test_bmstu_ingestion.py::test_appendix_8_1_quotas_keep_offering_scope_and_exact_links PASSED [ 22%]
+tests/test_bmstu_ingestion.py::test_appendix_8_1_same_exact_pool_with_different_values_requires_review PASSED [ 23%]
+tests/test_bmstu_ingestion.py::test_appendix_8_1_multiple_department_row_preserves_locators_without_split PASSED [ 23%]
+tests/test_bmstu_ingestion.py::test_curriculum_evidence_fallback_requires_exact_unique_parent_pdf PASSED [ 23%]
+tests/test_bmstu_ingestion.py::test_projected_curriculum_evidence_resolves_to_the_exact_parent_pdf PASSED [ 24%]
+tests/test_bmstu_ingestion.py::test_mapper_v3_release_projection_keeps_legacy_evidence_counts_for_rollback PASSED [ 24%]
+tests/test_bmstu_ingestion.py::test_candidate_rejects_applicant_and_olympiad_payloads PASSED [ 24%]
+tests/test_bmstu_ingestion.py::test_conflicting_reviewed_sources_fail_closed_and_unknowns_do_not_erase PASSED [ 25%]
+tests/test_bmstu_ingestion.py::test_local_admission_pdf_report_keeps_hash_and_strips_local_path PASSED [ 25%]
+tests/test_bmstu_ingestion.py::test_exact_retirement_removes_only_hash_verified_jsonl_rows PASSED [ 25%]
+tests/test_bmstu_order_metadata.py::test_current_year_control_figures_heading_is_general_competition[1. \u041f\u0435\u0440\u0435\u0447\u0435\u043d\u044c \u0437\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u043d\u044b\u0445 \u0441 1 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044f 2026 \u0433. \u043d\u0430 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c 01.03.03 \xab\u041c\u0435\u0445\u0430\u043d\u0438\u043a\u0430 \u0438 \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043c\u043e\u0434\u0435\u043b\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435\xbb \u043d\u0430 \u043c\u0435\u0441\u0442\u0430 \u0432 \u0440\u0430\u043c\u043a\u0430\u0445 \u041a\u0426\u041f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u0433\u043e\u0434\u0430:] PASSED [ 26%]
+tests/test_bmstu_order_metadata.py::test_current_year_control_figures_heading_is_general_competition[\u041f\u0435\u0440\u0435\u0447\u0435\u043d\u044c \u0437\u0430\u0447\u0438\u0441\u043b\u0435\u043d\u043d\u044b\u0445 \u043d\u0430 \u043c\u0435\u0441\u0442\u0430 \u0432 \u0440\u0430\u043c\u043a\u0430\u0445\n\u041a\u0426\u041f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u0433\u043e\u0434\u0430:] PASSED [ 26%]
+tests/test_bmstu_order_metadata.py::test_explicit_competition_qualifier_precedes_control_figures_heading[\u0431\u0435\u0437 \u0432\u0441\u0442\u0443\u043f\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0438\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u0439-bvi] PASSED [ 26%]
+tests/test_bmstu_order_metadata.py::test_explicit_competition_qualifier_precedes_control_figures_heading[\u0438\u043c\u0435\u044e\u0449\u0438\u0445 \u043e\u0441\u043e\u0431\u044b\u0435 \u043f\u0440\u0430\u0432\u0430-special_quota] PASSED [ 27%]
+tests/test_bmstu_order_metadata.py::test_explicit_competition_qualifier_precedes_control_figures_heading[\u0432 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u0445 \u043e\u0441\u043e\u0431\u043e\u0439 \u043a\u0432\u043e\u0442\u044b-special_quota] PASSED [ 27%]
+tests/test_bmstu_order_metadata.py::test_explicit_competition_qualifier_precedes_control_figures_heading[\u0432 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u0445 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0439 \u043a\u0432\u043e\u0442\u044b-separate_quota] PASSED [ 27%]
+tests/test_bmstu_order_metadata.py::test_explicit_competition_qualifier_precedes_control_figures_heading[\u0432 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u0445 \u0446\u0435\u043b\u0435\u0432\u043e\u0439 \u043a\u0432\u043e\u0442\u044b-targeted] PASSED [ 28%]
+tests/test_bmstu_order_metadata.py::test_unspecified_budget_places_do_not_prove_general_competition PASSED [ 28%]
+tests/test_bmstu_parser_cli.py::test_parser_list_is_bmstu_only PASSED    [ 28%]
+tests/test_bmstu_parser_cli.py::test_ingestion_modules_and_local_parser_run_without_api_runtime PASSED [ 29%]
+tests/test_bmstu_parser_cli.py::test_admission_information_parser_runs_on_local_fixture PASSED [ 29%]
+tests/test_bmstu_parser_cli.py::test_parser_rejects_non_bmstu_source_url PASSED [ 29%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_accepts_only_the_exact_public_route[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 30%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_accepts_only_the_exact_public_route[https://api-cms-proxy.bmstu.ru:443/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 30%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[http://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 30%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru.evil/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 31%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://evil.example/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 31%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru:8443/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 31%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/] PASSED [ 32%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/extra] PASSED [ 32%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?download=1] PASSED [ 32%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB#fragment] PASSED [ 33%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 33%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/share/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB_] PASSED [ 33%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/api/v1/public/shares/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/file] PASSED [ 34%]
+tests/test_bmstu_plan_capture_and_scope.py::test_dam_share_url_rejects_other_hosts_paths_and_tokens[https://api-cms-proxy.bmstu.ru/gw/dam/api/v1/public/shares/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB] PASSED [ 34%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_fetches_the_dam_pdf_endpoint_not_the_card_html PASSED [ 34%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_retains_the_exact_official_dam_pdf SKIPPED [ 35%]
+tests/test_bmstu_plan_capture_and_scope.py::test_live_capture_restores_the_exact_official_dam_pdf SKIPPED [ 35%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_rejects_a_foreign_host_without_network_access PASSED [ 35%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_rejects_a_non_pdf_dam_response PASSED [ 36%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_rejects_a_dam_redirect_to_another_route PASSED [ 36%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_reports_a_failed_dam_download PASSED [ 36%]
+tests/test_bmstu_plan_capture_and_scope.py::test_existing_yandex_link_policy_is_not_weakened PASSED [ 37%]
+tests/test_bmstu_plan_capture_and_scope.py::test_capture_parse_and_bundle_preserve_workload_scope SKIPPED [ 37%]
+tests/test_bmstu_plan_capture_and_scope.py::test_materialized_scope_and_identity_are_preserved SKIPPED [ 37%]
+tests/test_bmstu_plan_capture_and_scope.py::test_cabinet_mapping_receives_scope_and_no_invented_categories SKIPPED [ 38%]
+tests/test_bmstu_plan_capture_and_scope.py::test_legacy_payload_without_scope_is_compatible_and_keeps_identity SKIPPED [ 38%]
+tests/test_bmstu_plan_capture_and_scope.py::test_historical_rows_default_to_unknown_scope PASSED [ 38%]
+tests/test_curriculum_identity.py::test_insert_reorder_and_mutable_changes_preserve_legacy_keys PASSED [ 39%]
+tests/test_curriculum_identity.py::test_delete_is_only_potential_removal_and_partial_scope_protects_data PASSED [ 39%]
+tests/test_curriculum_identity.py::test_duplicate_titles_do_not_merge_and_ambiguous_rows_get_observation_keys PASSED [ 39%]
+tests/test_curriculum_identity.py::test_exact_duplicate_labels_in_distinct_semesters_are_separate_and_repeatable PASSED [ 40%]
+tests/test_curriculum_identity.py::test_semester_change_in_repeated_title_group_requires_review PASSED [ 40%]
+tests/test_curriculum_identity.py::test_rename_is_ambiguous_and_similarity_never_becomes_identity PASSED [ 40%]
+tests/test_curriculum_identity.py::test_source_signature_ignores_locator_and_mutable_academic_facts PASSED [ 41%]
+tests/test_curriculum_identity.py::test_missing_plan_identity_fails_closed PASSED [ 41%]
+tests/test_curriculum_identity.py::test_normalizer_preserves_same_discipline_semester_rows_for_review PASSED [ 41%]
+tests/test_curriculum_workload_regression.py::test_academic_core_reconciles_and_vk_modules_stay_optional PASSED [ 42%]
+tests/test_curriculum_workload_regression.py::test_four_and_seven_year_templates_reconcile_every_semester[curriculum-020301-01.pdf-02.03.01-01-8-8640-240] PASSED [ 42%]
+tests/test_curriculum_workload_regression.py::test_four_and_seven_year_templates_reconcile_every_semester[curriculum-090301-53-adaptive.pdf-09.03.01-53-14-12960-360] PASSED [ 42%]
+tests/test_curriculum_workload_regression.py::test_profile_header_reads_both_labels_and_keeps_the_printed_slash_code PASSED [ 43%]
+tests/test_curriculum_workload_regression.py::test_informational_analytics_01_is_read_from_the_exact_official_pdf PASSED [ 43%]
+tests/test_curriculum_workload_regression.py::test_seven_year_total_blocks_are_read_from_the_printed_geometry PASSED [ 43%]
+tests/test_curriculum_workload_regression.py::test_second_seven_year_plan_keeps_core_and_facultatives PASSED [ 44%]
+tests/test_directus_metadata.py::test_directus_manifests_match_exact_read_allowlist_and_projection_fields PASSED [ 44%]
+tests/test_directus_metadata.py::test_directus_1241_presets_use_the_actual_filter_contract PASSED [ 44%]
+tests/test_directus_metadata.py::test_directus_reverse_aliases_are_explicit_and_unique PASSED [ 45%]
+tests/test_directus_metadata.py::test_core_collection_metadata_keeps_navigation_folders PASSED [ 45%]
+tests/test_directus_metadata.py::test_directus_metadata_writer_rejects_remote_or_production_targets PASSED [ 45%]
+tests/test_domain_semantics.py::test_direction_and_program_identity_accept_current_and_legacy_keys PASSED [ 46%]
+tests/test_domain_semantics.py::test_curriculum_identity_preserves_legacy_keys_and_ambiguous_duplicates PASSED [ 46%]
+tests/test_domain_semantics.py::test_discipline_identity_normalization_and_area_vector_are_stable PASSED [ 46%]
+tests/test_domain_semantics.py::test_admission_choice_and_passing_score_invariants PASSED [ 47%]
+tests/test_domain_semantics.py::test_policy_resolution_uses_wildcards_specificity_and_half_open_dates PASSED [ 47%]
+tests/test_domain_semantics.py::test_policy_resolution_reports_equal_specificity_ambiguity_and_no_match PASSED [ 47%]
+tests/test_import_boundaries.py::test_domain_has_no_framework_database_service_or_parser_imports PASSED [ 48%]
+tests/test_import_boundaries.py::test_contracts_have_no_router_ui_database_or_platform_imports PASSED [ 48%]
+tests/test_import_boundaries.py::test_query_usecase_and_http_routers_do_not_import_database_adapters PASSED [ 48%]
+tests/test_import_boundaries.py::test_ingestion_does_not_import_database_adapters_or_sql PASSED [ 49%]
+tests/test_import_boundaries.py::test_ingestion_does_not_depend_on_database_packages_directly PASSED [ 49%]
+tests/test_import_boundaries.py::test_ingestion_package_does_not_depend_on_api_or_own_the_operator_entrypoint PASSED [ 49%]
+tests/test_import_boundaries.py::test_release_bundle_package_is_framework_and_database_independent PASSED [ 50%]
+tests/test_import_boundaries.py::test_ingestion_composition_root_does_not_implement_database_writes PASSED [ 50%]
+tests/test_import_boundaries.py::test_api_service_does_not_import_ingestion_implementation PASSED [ 50%]
+tests/test_ingestion_cli_composition.py::test_review_adapter_delegates_exact_bundle_arguments PASSED [ 51%]
+tests/test_ingestion_cli_composition.py::test_publish_adapter_composes_reviewed_bundle_once PASSED [ 51%]
+tests/test_official_card_scores.py::test_zero_and_missing_are_distinct PASSED [ 51%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[True] PASSED [ 52%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[-1] PASSED [ 52%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[\u0411\u0412\u0418] PASSED [ 52%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[wat] PASSED [ 53%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[1.5] PASSED [ 53%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[401] PASSED [ 53%]
+tests/test_official_card_scores.py::test_invalid_score_rejected[nan] PASSED [ 54%]
+tests/test_official_card_scores.py::test_identity_and_year_are_exact PASSED [ 54%]
+tests/test_official_card_scores.py::test_builder_deterministic_and_input_immutable PASSED [ 54%]
+tests/test_official_card_scores.py::test_builder_rejects_bad_evidence_before_output[hash] PASSED [ 55%]
+tests/test_official_card_scores.py::test_builder_rejects_bad_evidence_before_output[coverage] PASSED [ 55%]
+tests/test_official_card_scores.py::test_builder_rejects_bad_evidence_before_output[profile] PASSED [ 55%]
+tests/test_official_card_scores.py::test_builder_rejects_bad_evidence_before_output[type] PASSED [ 56%]
+tests/test_official_card_scores.py::test_missing_field_stays_unknown_and_year_never_falls_back PASSED [ 56%]
+tests/test_official_card_scores.py::test_direction_card_scope_does_not_invent_program_campus[head_moscow] PASSED [ 56%]
+tests/test_official_card_scores.py::test_direction_card_scope_does_not_invent_program_campus[unverified] PASSED [ 57%]
+tests/test_official_card_scores.py::test_direction_card_scope_does_not_invent_program_campus[out_of_scope] PASSED [ 57%]
+tests/test_official_card_scores.py::test_direction_card_scope_does_not_invent_program_campus[kaluga] PASSED [ 57%]
+tests/test_offline_bundle.py::test_published_bmstu_bundle_validates PASSED [ 58%]
+tests/test_offline_bundle.py::test_dry_run_maps_without_database_configuration PASSED [ 58%]
+tests/test_offline_bundle.py::test_release_bundle_archive_is_deterministic_and_lossless PASSED [ 58%]
+tests/test_offline_bundle.py::test_validator_rejects_personal_fields PASSED [ 59%]
+tests/test_study_plan_resolution.py::test_profile_identity_survives_wrapped_pdf_heading PASSED [ 59%]
+tests/test_study_plan_resolution.py::test_heading_does_not_borrow_profile_from_next_section PASSED [ 59%]
+tests/test_study_plan_resolution.py::test_public_folder_reads_all_pages_and_nested_download_link PASSED [ 60%]
+tests/test_study_plan_resolution.py::test_repair_accepts_exact_pdf_and_rejects_shared_link_to_another_profile PASSED [ 60%]
+tests/test_study_plan_resolution.py::test_official_placeholder_is_distinct_from_a_curriculum PASSED [ 60%]
+services/api/tests/test_academic_release_assembly.py::test_title_normalization_and_stable_key_are_document_scoped PASSED [ 61%]
+services/api/tests/test_academic_release_assembly.py::test_audit_candidate_enforces_core_and_semester_totals PASSED [ 61%]
+services/api/tests/test_academic_release_assembly.py::test_corrections_are_exact_title_and_chair_only PASSED [ 61%]
+services/api/tests/test_academic_release_assembly.py::test_classification_batch_keeps_review2_as_separate_provenance PASSED [ 62%]
+services/api/tests/test_academic_release_assembly.py::test_publication_rejects_a_run_from_another_bundle_before_any_insert PASSED [ 62%]
+services/api/tests/test_academic_release_assembly.py::test_publication_rejects_incomplete_classification_before_any_insert PASSED [ 62%]
+services/api/tests/test_academic_release_assembly.py::test_publication_rejects_category_outside_taxonomy_before_any_insert PASSED [ 63%]
+services/api/tests/test_api_contracts.py::test_openapi_publishes_get_only_v1_contracts PASSED [ 63%]
+services/api/tests/test_api_contracts.py::test_http_errors_share_stable_envelope_and_request_id PASSED [ 63%]
+services/api/tests/test_api_contracts.py::test_server_timing_is_opt_in_and_contains_no_query_or_academic_payload PASSED [ 64%]
+services/api/tests/test_api_contracts.py::test_requirements_route_forwards_optional_direction_key PASSED [ 64%]
+services/api/tests/test_api_contracts.py::test_invalid_repository_cursor_is_mapped_at_the_http_boundary PASSED [ 64%]
+services/api/tests/test_api_contracts.py::test_frontend_academic_read_routes_use_existing_typed_query_models PASSED [ 65%]
+services/api/tests/test_api_contracts.py::test_competition_pool_direction_filter_is_applied_by_the_read_query PASSED [ 65%]
+services/api/tests/test_api_contracts.py::test_requirements_query_filters_by_campaign_and_resolved_direction_key PASSED [ 65%]
+services/api/tests/test_api_contracts.py::test_requirements_query_without_filters_preserves_unfiltered_behavior PASSED [ 66%]
+services/api/tests/test_api_contracts.py::test_requirements_query_rejects_unknown_direction_key_before_paging PASSED [ 66%]
+services/api/tests/test_api_contracts.py::test_competition_pool_projection_preserves_target_metadata_and_unresolved_department PASSED [ 66%]
+services/api/tests/test_api_contracts.py::test_place_quota_page_prefetch_preserves_exact_links_zero_and_provenance PASSED [ 67%]
+services/api/tests/test_api_contracts.py::test_curriculum_query_preserves_semester_hours_without_using_course_totals PASSED [ 67%]
+services/api/tests/test_api_contracts.py::test_publication_service_maps_database_failures_to_application_error PASSED [ 67%]
+services/api/tests/test_api_contracts.py::test_api_has_no_proposal_or_publication_write_routes PASSED [ 68%]
+services/api/tests/test_api_contracts.py::test_routers_delegate_without_sql_and_query_layer_stays_framework_independent PASSED [ 68%]
+services/api/tests/test_classification_repair.py::test_candidate_removes_every_within_plan_conflict PASSED [ 68%]
+services/api/tests/test_classification_repair.py::test_second_build_returns_the_same_decision PASSED [ 69%]
+services/api/tests/test_classification_repair.py::test_heuristic_changes_are_provisional_and_labelled PASSED [ 69%]
+services/api/tests/test_classification_repair.py::test_source_confirmed_decision_wins_over_the_model_and_is_classified PASSED [ 69%]
+services/api/tests/test_classification_repair.py::test_source_decision_scope_is_limited_to_its_chair PASSED [ 70%]
+services/api/tests/test_classification_repair.py::test_category_16_is_reserved_for_practice_marked_subjects PASSED [ 70%]
+services/api/tests/test_classification_repair.py::test_radio_equipment_testing_decision_is_source_confirmed_and_plan_scoped PASSED [ 70%]
+services/api/tests/test_classification_repair.py::test_hours_and_transitions_are_recalculated PASSED [ 71%]
+services/api/tests/test_classification_repair.py::test_out_of_scope_rows_do_not_create_changes PASSED [ 71%]
+services/api/tests/test_classification_repair.py::test_generic_name_is_not_unified_across_plans_by_text PASSED [ 71%]
+services/api/tests/test_classification_repair.py::test_within_plan_majority_wins PASSED [ 72%]
+services/api/tests/test_classification_repair.py::test_same_chair_plurality_breaks_a_tied_pair PASSED [ 72%]
+services/api/tests/test_classification_repair.py::test_low_evidence_tie_break_uses_the_strongest_model_row PASSED [ 72%]
+services/api/tests/test_classification_repair.py::test_solitary_outlier_is_aligned_with_the_release_consensus PASSED [ 73%]
+services/api/tests/test_classification_repair.py::test_plan_hours_mismatch_is_classified_without_rewriting_hours PASSED [ 73%]
+services/api/tests/test_classification_repair.py::test_duplicate_subject_keys_are_rejected PASSED [ 73%]
+services/api/tests/test_classification_repair.py::test_item_count_mismatch_is_rejected PASSED [ 74%]
+services/api/tests/test_classification_repair.py::test_unknown_category_is_rejected PASSED [ 74%]
+services/api/tests/test_classification_repair.py::test_incomplete_probabilities_are_rejected PASSED [ 74%]
+services/api/tests/test_classification_repair.py::test_package_and_journal_digests_protect_the_publication_input PASSED [ 75%]
+services/api/tests/test_classification_repair.py::test_rollback_candidate_restores_the_prior_categories PASSED [ 75%]
+services/api/tests/test_classification_repair.py::test_write_refuses_to_overwrite_an_existing_artifact PASSED [ 75%]
+services/api/tests/test_classification_repair.py::test_repair_target_guard_allows_the_service_and_isolated_test_databases PASSED [ 76%]
+services/api/tests/test_classification_repair.py::test_repair_target_guard_rejects_other_databases_and_remote_test_hosts PASSED [ 76%]
+services/api/tests/test_classification_repair.py::test_persist_repair_carries_prior_provenance_unchanged PASSED [ 76%]
+services/api/tests/test_classification_repair.py::test_persist_repair_rejects_a_superseded_prior_run PASSED [ 77%]
+services/api/tests/test_classification_repair.py::test_persist_repair_rejects_a_changed_category PASSED [ 77%]
+services/api/tests/test_classification_repair.py::test_persist_repair_rejects_another_active_release PASSED [ 77%]
+services/api/tests/test_classification_repair.py::test_persist_repair_is_idempotent_for_the_same_result PASSED [ 78%]
+services/api/tests/test_classification_repair.py::test_apply_dry_run_does_not_publish PASSED [ 78%]
+services/api/tests/test_classification_repair.py::test_apply_rejects_a_title_that_changed_on_the_active_release PASSED [ 78%]
+services/api/tests/test_classification_repair.py::test_live_snapshot_candidate_has_no_within_plan_conflicts SKIPPED [ 79%]
+services/api/tests/test_classification_repair_postgres.py::test_dry_run_reports_the_audited_base SKIPPED [ 79%]
+services/api/tests/test_classification_repair_postgres.py::test_apply_publishes_a_mixed_sparse_run SKIPPED [ 79%]
+services/api/tests/test_classification_repair_postgres.py::test_second_apply_is_exactly_idempotent SKIPPED [ 80%]
+services/api/tests/test_classification_repair_postgres.py::test_append_only_guards_block_mutation SKIPPED [ 80%]
+services/api/tests/test_classification_repair_postgres.py::test_rollback_restores_and_is_idempotent SKIPPED [ 80%]
+services/api/tests/test_classification_repair_postgres.py::test_drifted_package_is_rejected_without_writing SKIPPED [ 81%]
+services/api/tests/test_classification_revalidation.py::test_revalidation_preserves_answers_inputs_and_original_manifest PASSED [ 81%]
+services/api/tests/test_classification_revalidation.py::test_revalidation_rejects_wrong_active_release PASSED [ 81%]
+services/api/tests/test_classification_revalidation.py::test_revalidation_rejects_bundle_from_another_release PASSED [ 82%]
+services/api/tests/test_classification_revalidation.py::test_revalidation_rejects_changed_classifier_inputs PASSED [ 82%]
+services/api/tests/test_classification_revalidation.py::test_revalidation_never_overwrites_existing_manifest PASSED [ 82%]
+services/api/tests/test_classification_revalidation.py::test_zip_subject_inputs_equal_directory_inputs PASSED [ 83%]
+services/api/tests/test_curriculum_workload_queries.py::test_semester_metrics_do_not_fall_back_to_whole_course PASSED [ 83%]
+services/api/tests/test_evidence_key_contract.py::test_source_evidence_accepts_persisted_keys_up_to_database_limit PASSED [ 83%]
+services/api/tests/test_evidence_key_contract.py::test_source_evidence_rejects_keys_beyond_database_limit PASSED [ 84%]
+services/api/tests/test_prof_test_result_contract.py::test_save_is_idempotent_and_conflicts_never_overwrite PASSED [ 84%]
+services/api/tests/test_prof_test_result_contract.py::test_resolve_returns_the_immutable_snapshot PASSED [ 84%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_snapshots_are_rejected[<lambda>-422-invalid_result0] PASSED [ 85%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_snapshots_are_rejected[<lambda>-422-invalid_result1] PASSED [ 85%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_snapshots_are_rejected[<lambda>-422-invalid_result2] PASSED [ 85%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_snapshots_are_rejected[<lambda>-422-invalid_result3] PASSED [ 86%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_snapshots_are_rejected[<lambda>-422-invalid_result4] PASSED [ 86%]
+services/api/tests/test_prof_test_result_contract.py::test_body_limits_and_media_type_are_enforced_before_parsing PASSED [ 86%]
+services/api/tests/test_prof_test_result_contract.py::test_invalid_json_and_unknown_fields_are_safe PASSED [ 87%]
+services/api/tests/test_prof_test_result_contract.py::test_openapi_documents_a_self_contained_request_body PASSED [ 87%]
+services/api/tests/test_prof_test_results_postgres.py::test_real_database_roundtrip_survives_a_service_restart SKIPPED [ 87%]
+services/api/tests/test_prof_test_results_postgres.py::test_database_stores_only_the_token_digest_and_least_privilege_role SKIPPED [ 88%]
+services/api/tests/test_prof_test_results_postgres.py::test_token_collision_does_not_overwrite_on_the_second_token SKIPPED [ 88%]
+services/api/tests/test_proposal_publication_binding.py::test_proposal_binding_accepts_exact_materialized_candidate_with_resolved_reference PASSED [ 88%]
+services/api/tests/test_proposal_publication_binding.py::test_proposal_binding_rejects_review_event_content_tampering PASSED [ 89%]
+services/api/tests/test_proposal_publication_binding.py::test_proposal_binding_rejects_stale_existing_target_row PASSED [ 89%]
+services/api/tests/test_proposal_publication_binding.py::test_reviewed_dataset_mapping_names_physical_canonical_tables PASSED [ 89%]
+services/api/tests/test_proposals.py::test_proposal_review_lifecycle_keeps_publish_inside_canonical_release_transaction PASSED [ 90%]
+services/api/tests/test_proposals.py::test_exact_command_retry_returns_original_outcome_and_key_reuse_conflicts PASSED [ 90%]
+services/api/tests/test_proposals.py::test_concurrent_exact_retry_replays_after_preflight_version_race PASSED [ 90%]
+services/api/tests/test_proposals.py::test_stale_and_invalid_proposal_transitions_are_deterministic PASSED [ 91%]
+services/api/tests/test_proposals.py::test_missing_evidence_and_payload_validation_fail_without_mutating_state PASSED [ 91%]
+services/api/tests/test_proposals.py::test_default_authorization_denies_review_writes PASSED [ 91%]
+services/api/tests/test_proposals.py::test_trusted_cli_policy_binds_actor_to_local_os_user PASSED [ 92%]
+services/api/tests/test_proposals.py::test_rejection_retry_preserves_review_event_only_in_immutable_audit PASSED [ 92%]
+services/api/tests/test_shared_admission_offers.py::test_shared_offering_publishes_evidenced_program_group_without_scalar_link PASSED [ 92%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[artifact] PASSED [ 93%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[locator] PASSED [ 93%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[evidence_kind] PASSED [ 93%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[relation_type] PASSED [ 94%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[relation_release] PASSED [ 94%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[program_release] PASSED [ 94%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[campus] PASSED [ 95%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[unknown_campus] PASSED [ 95%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[direction] PASSED [ 95%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[missing_program] PASSED [ 96%]
+services/api/tests/test_shared_admission_offers.py::test_invalid_shared_group_is_not_published[single_program] PASSED [ 96%]
+services/api/tests/test_shared_admission_offers.py::test_composite_direction_codes_match_after_order_and_whitespace_normalization PASSED [ 96%]
+services/api/tests/test_shared_admission_offers.py::test_shared_group_page_reads_relationships_and_programs_in_batches PASSED [ 97%]
+services/api/tests/test_shared_admission_offers.py::test_shared_group_fallback_matches_batch_semantics[masked0] PASSED [ 97%]
+services/api/tests/test_shared_admission_offers.py::test_shared_group_fallback_matches_batch_semantics[masked1] PASSED [ 97%]
+services/api/tests/test_shared_admission_offers.py::test_shared_group_fallback_matches_batch_semantics[masked2] PASSED [ 98%]
+services/api/tests/test_shared_admission_offers.py::test_shared_group_fallback_matches_batch_semantics[masked3] PASSED [ 98%]
+services/api/tests/test_shared_admission_offers.py::test_scalar_program_link_contract_remains_strict PASSED [ 98%]
+services/api/tests/test_shared_admission_offers.py::test_existing_scalar_contract_defaults_to_an_empty_shared_group PASSED [ 99%]
+services/api/tests/test_shared_admission_offers.py::test_repository_bulk_external_keys_are_release_scoped_and_warm_id_cache PASSED [ 99%]
+services/api/tests/test_shared_admission_offers.py::test_repository_bulk_relationships_accept_stable_source_keys_and_cache_empty_groups PASSED [100%]
+
+================================== FAILURES ===================================
+_________ test_commit_is_idempotent_and_failed_activation_rolls_back __________
+
+tmp_path = WindowsPath('<local-path>')
+
+    def test_commit_is_idempotent_and_failed_activation_rolls_back(tmp_path: Path) -> None:
+        engine, settings = _test_database()
+        try:
+            active_before = _active_release(engine)
+            if active_before is None:
+                baseline_bundle = tmp_path / "baseline-bundle"
+                shutil.copytree(BUNDLE, baseline_bundle)
+                baseline_readme = baseline_bundle / "README.md"
+                baseline_readme.write_text(
+                    baseline_readme.read_text(encoding="utf-8")
+                    + f"\n<!-- pg test bootstrap {uuid4()} -->\n",
+                    encoding="utf-8",
+                )
+                first = commit_projection(
+                    engine, settings, project_bundle(str(baseline_bundle))
+                )
+                assert first["outcome"] == "committed"
+                active_before = UUID(first["active_release_id"])
+            assert active_before is not None
+            base_bundle, base_export = _export_release(
+                engine, settings, active_before, tmp_path / "base-release"
+            )
+            first = commit_projection(engine, settings, project_bundle(str(base_bundle)))
+            assert first["outcome"] == "no_op"
+            assert _active_release(engine) == active_before
+    
+            counts_before = _release_counts(engine, active_before)
+            assert counts_before["directions"] == 53
+            assert counts_before["departments"] == 77
+            assert counts_before["educational_programs"] == 152
+            assert counts_before["program_offerings"] == 127
+            assert counts_before["competition_pools"] == 940
+            assert counts_before["study_plans"] == 152
+            assert counts_before["curriculum_items"] == 14_165
+            assert counts_before["curriculum_evidence"] == 14_165
+            assert counts_before["admission_requirement_sets"] == 81
+            assert counts_before["admission_requirement_nodes"] == 405
+>           assert counts_before["admission_statistics"] == 311
+E           assert 318 == 311
+
+tests\integration\test_postgres_import.py:383: AssertionError
+_______ test_candidate_bundle_requires_review_and_preserves_base_facts ________
+
+tmp_path = WindowsPath('<local-path>')
+
+    def test_candidate_bundle_requires_review_and_preserves_base_facts(tmp_path: Path) -> None:
+        application = ApiIngestionOperations()
+        parsed_path = _fixture_parse_report(tmp_path)
+        candidate_dir = tmp_path / "candidate"
+>       result = build_candidate_bundle(
+            base_bundle=BASE_BUNDLE,
+            parse_report_path=parsed_path,
+            output_dir=candidate_dir,
+        )
+
+tests\test_bmstu_ingestion.py:709: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+services\ingestion\src\andromeda_parser\bundle.py:1355: in build_candidate_bundle
+    _copy_import_bundle(base, target)
+services\ingestion\src\andromeda_parser\bundle.py:1133: in _copy_import_bundle
+    destination.write_bytes(reader.read_bytes(relative_path))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<local-path>')
+data = b'{\r\n  "schema_version": 1,\r\n  "confirmed_on": "2026-10-02",\r\n  "confirmed_by": "user",\r\n  "confirmation_note"...7f92c8595504c299522881",\r\n      "study_plan_url": "https://disk.yandex.ru/i/sU42MAe0nv6JBQ"\r\n    }\r\n  ]\r\n}\r\n'
+
+    def write_bytes(self, data):
+        """
+        Open the file in bytes mode, write to it, and close the file.
+        """
+        # type-check for the buffer interface before truncating the file
+        view = memoryview(data)
+>       with self.open(mode='wb') as f:
+             ^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 28] No space left on device
+
+..\..\..\..\..\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\pathlib\__init__.py:796: OSError
+------------------------------ Captured log call ------------------------------
+WARNING  andromeda.ingestion.bmstu.parser.admissions:admissions.py:209 [FIX:admission-year] tuition_year_missing; preserving source gap
+WARNING  andromeda.ingestion.bmstu.parser.admissions:admissions.py:209 [FIX:admission-year] tuition_year_missing; preserving source gap
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <local-path> StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 20 durations =============================
+249.34s call     tests/integration/test_postgres_import.py::test_five_sequential_updates_preserve_every_previously_accepted_fact
+203.92s call     tests/integration/test_proposals_postgres.py::test_stale_approved_proposal_base_becomes_conflicting_without_a_release
+127.82s call     tests/integration/test_postgres_import.py::test_concurrent_publishers_allow_only_one_candidate_from_the_same_base
+123.12s call     tests/integration/test_postgres_import.py::test_stale_prepared_bundle_is_rejected_after_another_release_activates
+112.63s call     tests/integration/test_postgres_import.py::test_read_api_uses_one_active_release_and_directus_is_physically_read_only
+107.19s call     tests/integration/test_proposals_postgres.py::test_reviewed_proposal_publishes_in_the_release_transaction_and_retries_idempotently
+93.48s call     tests/integration/test_proposals_postgres.py::test_release_and_proposal_publication_roll_back_together_after_proposal_cas
+82.38s call     tests/integration/test_proposals_postgres.py::test_stale_proposal_version_cannot_publish_an_approved_command
+82.37s call     tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_payload_hash]
+81.90s call     tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[missing_candidate]
+81.56s call     tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_target]
+79.30s call     tests/integration/test_postgres_import.py::test_commit_is_idempotent_and_failed_activation_rolls_back
+77.77s call     tests/integration/test_proposals_postgres.py::test_unbound_proposal_cannot_publish_or_leave_partial_release[wrong_review_event]
+31.40s call     tests/test_bmstu_ingestion.py::test_mapper_v3_release_projection_keeps_legacy_evidence_counts_for_rollback
+25.98s call     tests/test_offline_bundle.py::test_dry_run_maps_without_database_configuration
+16.24s call     tests/test_bmstu_ingestion.py::test_projected_curriculum_evidence_resolves_to_the_exact_parent_pdf
+11.02s call     tests/test_bmstu_ingestion.py::test_renamed_curriculum_candidate_is_reviewed_as_ambiguous
+6.59s call     tests/test_bmstu_ingestion.py::test_candidate_bundle_requires_review_and_preserves_base_facts
+6.04s setup    tests/integration/test_postgres_import.py::test_commit_is_idempotent_and_failed_activation_rolls_back
+3.80s call     tests/test_offline_bundle.py::test_validator_rejects_personal_fields
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_api_read_profile.py:301: runs only in the dedicated isolated PostgreSQL profile job
+SKIPPED [1] tests\integration\test_directus_runtime.py:36: set DIRECTUS_TEST_URL and local Directus admin credentials to run Directus smoke
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:95: exact official PDF is not present at tests\fixtures\bmstu\ingestion\090303-01-current-official.pdf
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:172: set ANDROMEDA_LIVE_DAM=1 and ANDROMEDA_PUBLIC_DAM_ID to fetch the public official DAM card
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:340: exact official PDF is not present at tests\fixtures\bmstu\ingestion\090303-01-current-official.pdf
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:472: exact official PDF is not present at tests\fixtures\bmstu\ingestion\090303-01-current-official.pdf
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:531: exact official PDF is not present at tests\fixtures\bmstu\ingestion\090303-01-current-official.pdf
+SKIPPED [1] tests\test_bmstu_plan_capture_and_scope.py:562: exact official PDF is not present at tests\fixtures\bmstu\ingestion\090303-01-current-official.pdf
+SKIPPED [1] services\api\tests\test_classification_repair.py:883: the read-only public classification snapshot is not present
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:491: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:513: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:574: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:590: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:621: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_classification_repair_postgres.py:661: set ANDROMEDA_REPAIR_IT=1 to run the disposable PostgreSQL test
+SKIPPED [1] services\api\tests\test_prof_test_results_postgres.py:124: set PROF_TEST_RESULTS_DATABASE_URL to a disposable local PostgreSQL 16 database
+SKIPPED [1] services\api\tests\test_prof_test_results_postgres.py:163: set PROF_TEST_RESULTS_DATABASE_URL to a disposable local PostgreSQL 16 database
+SKIPPED [1] services\api\tests\test_prof_test_results_postgres.py:204: set PROF_TEST_RESULTS_DATABASE_URL to a disposable local PostgreSQL 16 database
+FAILED tests/integration/test_postgres_import.py::test_commit_is_idempotent_and_failed_activation_rolls_back
+FAILED tests/test_bmstu_ingestion.py::test_candidate_bundle_requires_review_and_preserves_base_facts
+====== 2 failed, 279 passed, 18 skipped, 1 warning in 1635.66s (0:27:15) ======

@@ -1,0 +1,29 @@
+{
+  "head_revision": "a419d3e81b7c",
+  "local_snapshot_revision": "de41afbb52c8",
+  "schemas": 4,
+  "public_tables": 82,
+  "public_columns": 727,
+  "constraints_public": 575,
+  "constraint_types_public": {
+    "p": 82,
+    "f": 192,
+    "u": 185,
+    "c": 115,
+    "x": 1
+  },
+  "indexes_public": 339,
+  "triggers_public": 19,
+  "custom_functions_public": 7,
+  "extension_btree_gist_functions_public": 188,
+  "academic_read_views": 57,
+  "directus_read_tables": 57,
+  "app_roles": 4,
+  "migrations": 16,
+  "inventory_rows": 1887,
+  "columns_rows": 727,
+  "table_summary_rows": 196,
+  "local_snapshot_public_tables": 76,
+  "local_snapshot_public_columns": 662,
+  "diff_rows": 163
+}

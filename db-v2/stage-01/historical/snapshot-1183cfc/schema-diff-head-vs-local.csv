@@ -1,0 +1,164 @@
+change,object,details
+table_added_after_snapshot,data_release_bundle_artifacts,"Неизменяемый архив исходного bundle (bytea, SHA-256, формат) для выпуска."
+table_added_after_snapshot,proposal_events,Неизменяемая история переходов/решений предложений (append-only trigger).
+table_added_after_snapshot,proposal_evidence_refs,"Ссылки на свидетельства в ревизиях предложений (artifact key, locator, SHA-256)."
+table_added_after_snapshot,proposal_revisions,"Неизменяемые ревизии предложений: payload JSONB, SHA-256, целевой dataset/key, базовый выпуск."
+table_added_after_snapshot,proposals,"Заголовок агрегата предложения: статус, версия, автор, текущая ревизия, опубликованный выпуск."
+table_added_after_snapshot,release_activation_events,История активаций/откатов выпусков (append-only).
+column_added_after_snapshot,admission_statistics.admitted_count,integer
+column_added_after_snapshot,competition_pools.campus_label_in_document,text
+column_added_after_snapshot,competition_pools.target_organization,text
+column_added_after_snapshot,competition_pools.target_organization_inn,character varying
+column_added_after_snapshot,competition_pools.target_organization_kpp,character varying
+column_added_after_snapshot,competition_pools.target_organization_ogrn,character varying
+column_added_after_snapshot,competition_pools.target_region,text
+column_added_after_snapshot,data_release_bundle_artifacts.archive_bytes,bytea
+column_added_after_snapshot,data_release_bundle_artifacts.archive_format,character varying
+column_added_after_snapshot,data_release_bundle_artifacts.archive_sha256,character varying
+column_added_after_snapshot,data_release_bundle_artifacts.created_at,timestamp with time zone
+column_added_after_snapshot,data_release_bundle_artifacts.release_id,uuid
+column_added_after_snapshot,import_batches.publication_idempotency_key,character varying
+column_added_after_snapshot,import_batches.publication_request_hash,character varying
+column_added_after_snapshot,proposal_events.actor,character varying
+column_added_after_snapshot,proposal_events.aggregate_version,bigint
+column_added_after_snapshot,proposal_events.current_revision,bigint
+column_added_after_snapshot,proposal_events.event_type,character varying
+column_added_after_snapshot,proposal_events.id,uuid
+column_added_after_snapshot,proposal_events.idempotency_key,character varying
+column_added_after_snapshot,proposal_events.next_status,character varying
+column_added_after_snapshot,proposal_events.occurred_at,timestamp with time zone
+column_added_after_snapshot,proposal_events.previous_status,character varying
+column_added_after_snapshot,proposal_events.proposal_id,uuid
+column_added_after_snapshot,proposal_events.reason,text
+column_added_after_snapshot,proposal_events.request_hash,character varying
+column_added_after_snapshot,proposal_events.resulting_release_id,uuid
+column_added_after_snapshot,proposal_events.review_event_id,character varying
+column_added_after_snapshot,proposal_evidence_refs.captured_at,timestamp with time zone
+column_added_after_snapshot,proposal_evidence_refs.id,uuid
+column_added_after_snapshot,proposal_evidence_refs.locator,character varying
+column_added_after_snapshot,proposal_evidence_refs.proposal_id,uuid
+column_added_after_snapshot,proposal_evidence_refs.revision,bigint
+column_added_after_snapshot,proposal_evidence_refs.source_artifact_key,character varying
+column_added_after_snapshot,proposal_evidence_refs.source_document_sha256,character varying
+column_added_after_snapshot,proposal_evidence_refs.source_url,text
+column_added_after_snapshot,proposal_revisions.change_type,character varying
+column_added_after_snapshot,proposal_revisions.created_at,timestamp with time zone
+column_added_after_snapshot,proposal_revisions.expected_release_id,uuid
+column_added_after_snapshot,proposal_revisions.expected_release_sha256,character varying
+column_added_after_snapshot,proposal_revisions.payload,jsonb
+column_added_after_snapshot,proposal_revisions.payload_sha256,character varying
+column_added_after_snapshot,proposal_revisions.proposal_id,uuid
+column_added_after_snapshot,proposal_revisions.revision,bigint
+column_added_after_snapshot,proposal_revisions.source_candidate_key,character varying
+column_added_after_snapshot,proposal_revisions.target_dataset,character varying
+column_added_after_snapshot,proposal_revisions.target_key,character varying
+column_added_after_snapshot,proposals.author,character varying
+column_added_after_snapshot,proposals.created_at,timestamp with time zone
+column_added_after_snapshot,proposals.current_revision,bigint
+column_added_after_snapshot,proposals.id,uuid
+column_added_after_snapshot,proposals.published_release_id,uuid
+column_added_after_snapshot,proposals.review_event_id,character varying
+column_added_after_snapshot,proposals.status,character varying
+column_added_after_snapshot,proposals.updated_at,timestamp with time zone
+column_added_after_snapshot,proposals.version,bigint
+column_added_after_snapshot,release_activation_events.active_release_id,uuid
+column_added_after_snapshot,release_activation_events.actor,character varying
+column_added_after_snapshot,release_activation_events.expected_active_release_id,uuid
+column_added_after_snapshot,release_activation_events.id,uuid
+column_added_after_snapshot,release_activation_events.occurred_at,timestamp with time zone
+column_added_after_snapshot,release_activation_events.operation,character varying
+column_added_after_snapshot,release_activation_events.previous_release_id,uuid
+column_added_after_snapshot,release_activation_events.reason,text
+column_added_after_snapshot,release_activation_events.source_bundle_sha256,character varying
+constraint_added_or_changed_after_snapshot,admission_requirement_nodes.ck_admission_requirement_nodes_valid_node_kind,"CHECK (node_kind::text = ANY (ARRAY['operator'::character varying, 'exam'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,admission_requirement_nodes.ck_admission_requirement_nodes_valid_operator,"CHECK (operator IS NULL OR (operator::text = ANY (ARRAY['AND'::character varying, 'OR'::character varying, 'AT_LEAST'::character varying]::text[])))"
+constraint_added_or_changed_after_snapshot,admission_statistics.ck_admission_statistics_ck_admission_statistics_nonnega_aa89,CHECK (admitted_count IS NULL OR admitted_count >= 0)
+constraint_added_or_changed_after_snapshot,data_release_bundle_artifacts.ck_data_release_bundle_artifacts_nonempty_archive,CHECK (octet_length(archive_bytes) > 0)
+constraint_added_or_changed_after_snapshot,data_release_bundle_artifacts.ck_data_release_bundle_artifacts_valid_archive_format,"CHECK (archive_format::text = ANY (ARRAY['source_zip_v1'::character varying, 'directory_zip_v1'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,data_release_bundle_artifacts.ck_data_release_bundle_artifacts_valid_archive_sha256,CHECK (archive_sha256::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,data_release_bundle_artifacts.fk_data_release_bundle_artifacts_release_id_data_releases,FOREIGN KEY (release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,data_release_bundle_artifacts.pk_data_release_bundle_artifacts,PRIMARY KEY (release_id)
+constraint_added_or_changed_after_snapshot,data_releases.ck_data_releases_valid_reconciliation_status,"CHECK (reconciliation_status IS NULL OR (reconciliation_status::text = ANY (ARRAY['passed'::character varying, 'passed_with_gaps'::character varying]::text[])))"
+constraint_added_or_changed_after_snapshot,data_releases.ck_data_releases_valid_status,"CHECK (status::text = ANY (ARRAY['staging'::character varying, 'committed'::character varying, 'failed'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,educational_program_departments.ck_educational_program_departments_valid_relation_type,"CHECK (relation_type IS NULL OR (relation_type::text = ANY (ARRAY['owner'::character varying, 'coordinator'::character varying, 'teaching'::character varying]::text[])))"
+constraint_added_or_changed_after_snapshot,educational_program_departments.ck_educational_program_departments_valid_verification_status,"CHECK (verification_status::text = ANY (ARRAY['verified'::character varying, 'unverified'::character varying, 'manual_review'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,educational_programs.ck_educational_programs_valid_campus_scope,"CHECK (campus_scope IS NULL OR (campus_scope::text = ANY (ARRAY['head_moscow'::character varying, 'other'::character varying, 'unknown'::character varying]::text[])))"
+constraint_added_or_changed_after_snapshot,import_batches.ck_import_batches_ck_import_batches_valid_publication_i_66d4,CHECK (publication_idempotency_key IS NULL AND publication_request_hash IS NULL OR publication_idempotency_key IS NOT NULL AND publication_request_hash::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,import_batches.ck_import_batches_valid_status,"CHECK (status::text = ANY (ARRAY['validated'::character varying, 'staging'::character varying, 'committed'::character varying, 'failed'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,manual_review_items.ck_manual_review_items_valid_status,"CHECK (status::text = ANY (ARRAY['open'::character varying, 'resolved'::character varying, 'dismissed'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,offering_requirement_links.ck_offering_requirement_links_valid_relation_type,"CHECK (relation_type::text = ANY (ARRAY['offering_has_exam_requirement_for_direction'::character varying, 'offering_has_direction_exam_requirement'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_actor_present,CHECK (length(TRIM(BOTH FROM actor)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_decision_review_e_c9f9,"CHECK ((event_type::text <> ALL (ARRAY['APPROVED'::character varying, 'PUBLISHED'::character varying]::text[])) OR review_event_id IS NOT NULL)"
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_idempotency_key_present,CHECK (length(TRIM(BOTH FROM idempotency_key)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_positive_aggregat_591c,CHECK (aggregate_version > 0)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_positive_current_revision,CHECK (current_revision > 0)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_published_release_0c27,CHECK (next_status::text = 'PUBLISHED'::text AND resulting_release_id IS NOT NULL OR next_status::text <> 'PUBLISHED'::text AND resulting_release_id IS NULL)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_rejection_reason_present,CHECK (event_type::text <> 'REJECTED'::text OR length(TRIM(BOTH FROM reason)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_valid_event_type,"CHECK (event_type::text = ANY (ARRAY['CREATED'::character varying, 'VALIDATED'::character varying, 'NEEDS_REVIEW'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying, 'CON"
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_valid_next_status,"CHECK (next_status::text = ANY (ARRAY['DRAFT'::character varying, 'VALIDATED'::character varying, 'NEEDS_REVIEW'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying, 'CONF"
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_valid_previous_status,"CHECK (previous_status IS NULL OR (previous_status::text = ANY (ARRAY['DRAFT'::character varying, 'VALIDATED'::character varying, 'NEEDS_REVIEW'::character varying, 'APPROVED'::character varying, 'REJ"
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_valid_request_hash,CHECK (request_hash::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposal_events.ck_proposal_events_ck_proposal_events_valid_review_event_id,CHECK (review_event_id IS NULL OR review_event_id::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposal_events.fk_proposal_events_proposal,FOREIGN KEY (proposal_id) REFERENCES proposals(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,proposal_events.fk_proposal_events_resulting_release,FOREIGN KEY (resulting_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,proposal_events.fk_proposal_events_revision,"FOREIGN KEY (proposal_id, current_revision) REFERENCES proposal_revisions(proposal_id, revision)"
+constraint_added_or_changed_after_snapshot,proposal_events.pk_proposal_events,PRIMARY KEY (id)
+constraint_added_or_changed_after_snapshot,proposal_events.uq_proposal_events_proposal_idempotency,"UNIQUE (proposal_id, idempotency_key)"
+constraint_added_or_changed_after_snapshot,proposal_events.uq_proposal_events_proposal_version,"UNIQUE (proposal_id, aggregate_version)"
+constraint_added_or_changed_after_snapshot,proposal_evidence_refs.ck_proposal_evidence_refs_ck_proposal_evidence_refs_art_eef8,CHECK (length(TRIM(BOTH FROM source_artifact_key)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_evidence_refs.ck_proposal_evidence_refs_ck_proposal_evidence_refs_loc_f97e,CHECK (length(TRIM(BOTH FROM locator)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_evidence_refs.ck_proposal_evidence_refs_ck_proposal_evidence_refs_val_28bd,CHECK (source_document_sha256::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposal_evidence_refs.fk_proposal_evidence_refs_revision,"FOREIGN KEY (proposal_id, revision) REFERENCES proposal_revisions(proposal_id, revision) ON DELETE RESTRICT"
+constraint_added_or_changed_after_snapshot,proposal_evidence_refs.pk_proposal_evidence_refs,PRIMARY KEY (id)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_change_type_present,CHECK (length(TRIM(BOTH FROM change_type)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_positive_revision,CHECK (revision > 0)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_target_data_abb4,CHECK (length(TRIM(BOTH FROM target_dataset)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_target_key_present,CHECK (length(TRIM(BOTH FROM target_key)) > 0)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_valid_expec_be66,CHECK (expected_release_sha256 IS NULL OR expected_release_sha256::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposal_revisions.ck_proposal_revisions_ck_proposal_revisions_valid_paylo_a828,CHECK (payload_sha256::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposal_revisions.fk_proposal_revisions_expected_release,FOREIGN KEY (expected_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,proposal_revisions.fk_proposal_revisions_proposal,FOREIGN KEY (proposal_id) REFERENCES proposals(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,proposal_revisions.pk_proposal_revisions,"PRIMARY KEY (proposal_id, revision)"
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_approved_review_event_link_consistent,"CHECK ((status::text = ANY (ARRAY['APPROVED'::character varying, 'PUBLISHED'::character varying]::text[])) AND review_event_id IS NOT NULL OR (status::text <> ALL (ARRAY['APPROVED'::character varying,"
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_author_present,CHECK (length(TRIM(BOTH FROM author)) > 0)
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_positive_current_revision,CHECK (current_revision > 0)
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_positive_version,CHECK (version > 0)
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_published_release_link_consistent,CHECK (status::text = 'PUBLISHED'::text AND published_release_id IS NOT NULL OR status::text <> 'PUBLISHED'::text AND published_release_id IS NULL)
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_valid_review_event_id,CHECK (review_event_id IS NULL OR review_event_id::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,proposals.ck_proposals_ck_proposals_valid_status,"CHECK (status::text = ANY (ARRAY['DRAFT'::character varying, 'VALIDATED'::character varying, 'NEEDS_REVIEW'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying, 'CONFLICTI"
+constraint_added_or_changed_after_snapshot,proposals.fk_proposals_current_revision,"FOREIGN KEY (id, current_revision) REFERENCES proposal_revisions(proposal_id, revision) DEFERRABLE INITIALLY DEFERRED"
+constraint_added_or_changed_after_snapshot,proposals.fk_proposals_published_release_id_data_releases,FOREIGN KEY (published_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,proposals.pk_proposals,PRIMARY KEY (id)
+constraint_added_or_changed_after_snapshot,release_activation_events.ck_release_activation_events_actor_present,CHECK (length(TRIM(BOTH FROM actor)) > 0)
+constraint_added_or_changed_after_snapshot,release_activation_events.ck_release_activation_events_rollback_reason_present,CHECK (operation::text <> 'rollback'::text OR length(TRIM(BOTH FROM reason)) > 0)
+constraint_added_or_changed_after_snapshot,release_activation_events.ck_release_activation_events_valid_operation,"CHECK (operation::text = ANY (ARRAY['publish'::character varying, 'rollback'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,release_activation_events.ck_release_activation_events_valid_source_bundle_sha256,CHECK (source_bundle_sha256::text ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,release_activation_events.fk_release_activation_events_active_release_id_data_releases,FOREIGN KEY (active_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,release_activation_events.fk_release_activation_events_expected_active_release_id_300f,FOREIGN KEY (expected_active_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,release_activation_events.fk_release_activation_events_previous_release_id_data_releases,FOREIGN KEY (previous_release_id) REFERENCES data_releases(id) ON DELETE RESTRICT
+constraint_added_or_changed_after_snapshot,release_activation_events.pk_release_activation_events,PRIMARY KEY (id)
+constraint_added_or_changed_after_snapshot,rule_pack_versions.ck_rule_pack_versions_valid_status,"CHECK (status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying, 'retired'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,source_evidence.ck_source_evidence_valid_verification_status,"CHECK (verification_status::text = ANY (ARRAY['source_backed'::character varying, 'unverified'::character varying, 'manual_review'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,study_plans.ck_study_plans_valid_profile_link_status,"CHECK (profile_link_status::text = ANY (ARRAY['verified'::character varying, 'unverified'::character varying, 'unresolved'::character varying, 'manual_review'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,study_plans.ck_study_plans_valid_status,"CHECK (status::text = ANY (ARRAY['parsed'::character varying, 'unavailable'::character varying, 'unverified'::character varying]::text[]))"
+constraint_added_or_changed_after_snapshot,subject_classifications.ck_subject_classifications_ck_subject_classifications_v_b5e4,"CHECK (review_status::text = ANY (ARRAY['classified'::character varying, 'needs_review'::character varying]::text[]))"
+index_added_or_changed_after_snapshot,data_release_bundle_artifacts.pk_data_release_bundle_artifacts,CREATE UNIQUE INDEX pk_data_release_bundle_artifacts ON public.data_release_bundle_artifacts USING btree (release_id)
+index_added_or_changed_after_snapshot,import_batches.uq_import_batches_publication_idempotency_key,CREATE UNIQUE INDEX uq_import_batches_publication_idempotency_key ON public.import_batches USING btree (publication_idempotency_key)
+index_added_or_changed_after_snapshot,proposal_events.ix_proposal_events_proposal_occurred,"CREATE INDEX ix_proposal_events_proposal_occurred ON public.proposal_events USING btree (proposal_id, occurred_at)"
+index_added_or_changed_after_snapshot,proposal_events.pk_proposal_events,CREATE UNIQUE INDEX pk_proposal_events ON public.proposal_events USING btree (id)
+index_added_or_changed_after_snapshot,proposal_events.uq_proposal_events_proposal_idempotency,"CREATE UNIQUE INDEX uq_proposal_events_proposal_idempotency ON public.proposal_events USING btree (proposal_id, idempotency_key)"
+index_added_or_changed_after_snapshot,proposal_events.uq_proposal_events_proposal_version,"CREATE UNIQUE INDEX uq_proposal_events_proposal_version ON public.proposal_events USING btree (proposal_id, aggregate_version)"
+index_added_or_changed_after_snapshot,proposal_evidence_refs.ix_proposal_evidence_refs_artifact_key,CREATE INDEX ix_proposal_evidence_refs_artifact_key ON public.proposal_evidence_refs USING btree (source_artifact_key)
+index_added_or_changed_after_snapshot,proposal_evidence_refs.pk_proposal_evidence_refs,CREATE UNIQUE INDEX pk_proposal_evidence_refs ON public.proposal_evidence_refs USING btree (id)
+index_added_or_changed_after_snapshot,proposal_revisions.pk_proposal_revisions,"CREATE UNIQUE INDEX pk_proposal_revisions ON public.proposal_revisions USING btree (proposal_id, revision)"
+index_added_or_changed_after_snapshot,proposals.ix_proposals_status_updated_at,"CREATE INDEX ix_proposals_status_updated_at ON public.proposals USING btree (status, updated_at)"
+index_added_or_changed_after_snapshot,proposals.pk_proposals,CREATE UNIQUE INDEX pk_proposals ON public.proposals USING btree (id)
+index_added_or_changed_after_snapshot,release_activation_events.ix_release_activation_events_active_at,"CREATE INDEX ix_release_activation_events_active_at ON public.release_activation_events USING btree (active_release_id, occurred_at)"
+index_added_or_changed_after_snapshot,release_activation_events.pk_release_activation_events,CREATE UNIQUE INDEX pk_release_activation_events ON public.release_activation_events USING btree (id)
+trigger_added_after_snapshot,active_data_release.refresh_directus_read_model_after_active_release_change,-> refresh_directus_read_model
+trigger_added_after_snapshot,data_release_bundle_artifacts.trg_data_release_bundle_artifacts_append_only,-> academic_data_reject_release_bundle_mutation
+trigger_added_after_snapshot,proposal_events.trg_proposal_events_append_only,-> academic_data_reject_proposal_history_mutation
+trigger_added_after_snapshot,proposal_evidence_refs.trg_proposal_evidence_refs_append_only,-> academic_data_reject_proposal_history_mutation
+trigger_added_after_snapshot,proposal_revisions.trg_proposal_revisions_append_only,-> academic_data_reject_proposal_history_mutation
+trigger_added_after_snapshot,release_activation_events.trg_release_activation_events_append_only,-> academic_data_reject_activation_event_mutation
+schemas_added_after_snapshot,"academic_read,directus_read,directus_meta",57 views + 57 read-model tables created by f4b19a7c2d61

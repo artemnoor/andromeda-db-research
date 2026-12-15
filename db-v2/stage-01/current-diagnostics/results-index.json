@@ -1,0 +1,519 @@
+[
+  {
+    "id": "DQ01",
+    "title": "Дубликаты кодов и названий направлений",
+    "section": "duplicates",
+    "rows": 0,
+    "columns": [
+      "kind",
+      "value",
+      "cnt"
+    ],
+    "file": "DQ01.csv"
+  },
+  {
+    "id": "DQ02",
+    "title": "Повторяющиеся коды образовательных программ",
+    "section": "duplicates",
+    "rows": 3,
+    "columns": [
+      "code",
+      "rows",
+      "distinct_names",
+      "distinct_directions",
+      "names"
+    ],
+    "file": "DQ02.csv"
+  },
+  {
+    "id": "DQ03",
+    "title": "Дубликаты official_code и пустые атрибуты кафедр",
+    "section": "duplicates",
+    "rows": 2,
+    "columns": [
+      "check_name",
+      "value",
+      "cnt"
+    ],
+    "file": "DQ03.csv"
+  },
+  {
+    "id": "DQ04",
+    "title": "Программы без учебного плана и планы с несколькими версиями",
+    "section": "duplicates",
+    "rows": 1,
+    "columns": [
+      "programs_without_plan",
+      "programs_with_multiple_plans",
+      "max_plans_per_program",
+      "parsed_plans",
+      "not_parsed_plans"
+    ],
+    "file": "DQ04.csv"
+  },
+  {
+    "id": "DQ05",
+    "title": "Дубликаты строк учебного плана по названию и контексту",
+    "section": "duplicates",
+    "rows": 1,
+    "columns": [
+      "duplicate_groups",
+      "extra_rows",
+      "max_rows_in_group"
+    ],
+    "file": "DQ05.csv"
+  },
+  {
+    "id": "DQ06",
+    "title": "Дубли source_artifacts по sha256 и URL",
+    "section": "duplicates",
+    "rows": 55,
+    "columns": [
+      "kind",
+      "value",
+      "cnt"
+    ],
+    "file": "DQ06.csv"
+  },
+  {
+    "id": "DQ07",
+    "title": "Дубли source_relationships и source_evidence",
+    "section": "duplicates",
+    "rows": 2,
+    "columns": [
+      "kind",
+      "duplicate_groups",
+      "extra_rows"
+    ],
+    "file": "DQ07.csv"
+  },
+  {
+    "id": "DQ10",
+    "title": "Несвязанные ключи в source_relationships (по всем таблицам с external_key)",
+    "section": "links",
+    "rows": 7,
+    "columns": [
+      "relation_type",
+      "total",
+      "unresolved_source",
+      "unresolved_target"
+    ],
+    "file": "DQ10.csv"
+  },
+  {
+    "id": "DQ11",
+    "title": "Программы предложений без привязки к каталогу и кафедре",
+    "section": "links",
+    "rows": 2,
+    "columns": [
+      "catalog_join_status",
+      "offerings",
+      "with_program",
+      "with_direction",
+      "with_department"
+    ],
+    "file": "DQ11.csv"
+  },
+  {
+    "id": "DQ12",
+    "title": "Планы: статус привязки к профилю и расхождение кода",
+    "section": "links",
+    "rows": 2,
+    "columns": [
+      "profile_link_status",
+      "status",
+      "plans",
+      "no_program",
+      "profile_code_mismatch",
+      "header_vs_profile_mismatch"
+    ],
+    "file": "DQ12.csv"
+  },
+  {
+    "id": "DQ13",
+    "title": "Покрытие канонических строк evidence-связями",
+    "section": "links",
+    "rows": 10,
+    "columns": [
+      "entity",
+      "rows_total",
+      "with_evidence"
+    ],
+    "file": "DQ13.csv"
+  },
+  {
+    "id": "DQ14",
+    "title": "Открытые ручные проверки по типам",
+    "section": "links",
+    "rows": 25,
+    "columns": [
+      "status",
+      "issue_code",
+      "items",
+      "no_subject"
+    ],
+    "file": "DQ14.csv"
+  },
+  {
+    "id": "DQ15",
+    "title": "Деревья требований: сироты, пустые наборы, дубли",
+    "section": "links",
+    "rows": 1,
+    "columns": [
+      "empty_sets",
+      "sets",
+      "roots",
+      "operator_without_op",
+      "exam_without_ref",
+      "exam_without_min_score"
+    ],
+    "file": "DQ15.csv"
+  },
+  {
+    "id": "DQ20",
+    "title": "Пустые значимые поля по ключевым таблицам",
+    "section": "empties",
+    "rows": 5,
+    "columns": [
+      "entity",
+      "total",
+      "empty_code",
+      "empty_name",
+      "empty_description"
+    ],
+    "file": "DQ20.csv"
+  },
+  {
+    "id": "DQ21",
+    "title": "Пустые значения в учебных строках и планах",
+    "section": "empties",
+    "rows": 2,
+    "columns": [
+      "scope",
+      "null_hours",
+      "null_credits",
+      "null_semester",
+      "null_chair",
+      "zero_hours",
+      "zero_credits"
+    ],
+    "file": "DQ21.csv"
+  },
+  {
+    "id": "DQ22",
+    "title": "Неопределённые места, стоимость и баллы",
+    "section": "empties",
+    "rows": 4,
+    "columns": [
+      "entity",
+      "null_values",
+      "zero_values",
+      "total"
+    ],
+    "file": "DQ22.csv"
+  },
+  {
+    "id": "DQ30",
+    "title": "Диапазоны часов, семестров, кредитов",
+    "section": "ranges",
+    "rows": 1,
+    "columns": [
+      "min_hours",
+      "max_hours",
+      "min_semester",
+      "max_semester",
+      "min_credits",
+      "max_credits",
+      "hours_gt_500",
+      "credits_gt_60",
+      "semester_gt_12",
+      "out_of_range"
+    ],
+    "file": "DQ30.csv"
+  },
+  {
+    "id": "DQ31",
+    "title": "Диапазоны и противоречия мест, стоимости, баллов",
+    "section": "ranges",
+    "rows": 4,
+    "columns": [
+      "entity",
+      "min_value",
+      "max_value",
+      "negative"
+    ],
+    "file": "DQ31.csv"
+  },
+  {
+    "id": "DQ32",
+    "title": "Периоды действия и временные метки",
+    "section": "ranges",
+    "rows": 4,
+    "columns": [
+      "tbl",
+      "null_valid_from",
+      "null_valid_to",
+      "null_observed_at",
+      "inverted_period",
+      "distinct_ingested_at"
+    ],
+    "file": "DQ32.csv"
+  },
+  {
+    "id": "DQ33",
+    "title": "Ядро каталога без темпоральных полей",
+    "section": "ranges",
+    "rows": 12,
+    "columns": [
+      "table_name",
+      "has_valid_from",
+      "has_observed_at"
+    ],
+    "file": "DQ33.csv"
+  },
+  {
+    "id": "DQ40",
+    "title": "Конкурсные пулы по областям: полнота мест и дубли ключа направления",
+    "section": "contradictions",
+    "rows": 3,
+    "columns": [
+      "scope_level",
+      "pools",
+      "with_places",
+      "null_places",
+      "zero_places",
+      "sum_places",
+      "min_places",
+      "max_places",
+      "duplicate_logical_groups"
+    ],
+    "file": "DQ40.csv"
+  },
+  {
+    "id": "DQ41",
+    "title": "Противоречия стоимости (один профиль/год/категория — разные суммы)",
+    "section": "contradictions",
+    "rows": 0,
+    "columns": [
+      "direction_code",
+      "academic_year_label",
+      "table_category",
+      "rows",
+      "distinct_amounts",
+      "min_amount",
+      "max_amount"
+    ],
+    "file": "DQ41.csv"
+  },
+  {
+    "id": "DQ42",
+    "title": "Противоречия статистики (с учётом кафедры) и расхождения направлений",
+    "section": "contradictions",
+    "rows": 4,
+    "columns": [
+      "kind",
+      "cnt"
+    ],
+    "file": "DQ42.csv"
+  },
+  {
+    "id": "DQ43",
+    "title": "Расхождения кодов кафедр/направлений и привязок",
+    "section": "contradictions",
+    "rows": 4,
+    "columns": [
+      "kind",
+      "cnt"
+    ],
+    "file": "DQ43.csv"
+  },
+  {
+    "id": "DQ50",
+    "title": "Потенциальное повторное суммирование мест через связи пул-предложение",
+    "section": "double_count",
+    "rows": 1,
+    "columns": [
+      "sum_pool_places",
+      "sum_over_links",
+      "pools_with_multiple_offerings",
+      "max_offerings_per_pool",
+      "total_links",
+      "explicit_quota_rows"
+    ],
+    "file": "DQ50.csv"
+  },
+  {
+    "id": "DQ51",
+    "title": "Покрытие предложений пулами и пулы без предложений",
+    "section": "double_count",
+    "rows": 1,
+    "columns": [
+      "offerings_without_pool",
+      "pools_without_offering",
+      "offering_scope_pools_unlinked",
+      "target_scope_pools_without_offering"
+    ],
+    "file": "DQ51.csv"
+  },
+  {
+    "id": "DQ52",
+    "title": "Неоднозначная принадлежность кафедрам",
+    "section": "double_count",
+    "rows": 1,
+    "columns": [
+      "directions_with_multiple_departments",
+      "programs_with_multiple_departments",
+      "program_dept_null_relation_type",
+      "direction_dept_null_source_relation"
+    ],
+    "file": "DQ52.csv"
+  },
+  {
+    "id": "DQ60",
+    "title": "Артефакты источников: статусы хранения и полнота метаданных",
+    "section": "provenance",
+    "rows": 3,
+    "columns": [
+      "storage_status",
+      "artifacts",
+      "no_sha",
+      "no_fetched_at",
+      "no_status_code"
+    ],
+    "file": "DQ60.csv"
+  },
+  {
+    "id": "DQ61",
+    "title": "Свидетельства: статус проверки, локаторы и цитаты",
+    "section": "provenance",
+    "rows": 2,
+    "columns": [
+      "verification_status",
+      "evidence",
+      "no_locator",
+      "no_quote",
+      "no_claim",
+      "no_observed_at"
+    ],
+    "file": "DQ61.csv"
+  },
+  {
+    "id": "DQ62",
+    "title": "Наблюдения источников по наборам данных",
+    "section": "provenance",
+    "rows": 32,
+    "columns": [
+      "dataset_name",
+      "observations",
+      "without_artifact"
+    ],
+    "file": "DQ62.csv"
+  },
+  {
+    "id": "DQ63",
+    "title": "Сведения о выпуске и импорте",
+    "section": "provenance",
+    "rows": 1,
+    "columns": [
+      "release_key",
+      "source_bundle_sha256",
+      "mapper_version",
+      "committed_at",
+      "status",
+      "reconciliation_status",
+      "schema_revision"
+    ],
+    "file": "DQ63.csv"
+  },
+  {
+    "id": "DQ64",
+    "title": "Сверка ссылок: наблюдения и связи против ручных проверок",
+    "section": "provenance",
+    "rows": 1,
+    "columns": [
+      "manual_ref_unresolved",
+      "relationship_target_unresolved_known_tables"
+    ],
+    "file": "DQ64.csv"
+  },
+  {
+    "id": "DQ65",
+    "title": "Классификация предметов: статусы и расхождения по одноимённым дисциплинам",
+    "section": "provenance",
+    "rows": 0,
+    "columns": [
+      "review_status",
+      "facts",
+      "min_confidence",
+      "avg_confidence"
+    ],
+    "file": "DQ65.csv"
+  },
+  {
+    "id": "DQ66",
+    "title": "Одинаковые названия дисциплин с разными категориями",
+    "section": "provenance",
+    "rows": 1,
+    "columns": [
+      "titles_with_multiple_categories",
+      "titles_total",
+      "max_categories_per_title"
+    ],
+    "file": "DQ66.csv"
+  },
+  {
+    "id": "DQ70",
+    "title": "Правила ON DELETE / ON UPDATE внешних ключей",
+    "section": "lifecycle",
+    "rows": 3,
+    "columns": [
+      "on_delete",
+      "fk_count"
+    ],
+    "file": "DQ70.csv"
+  },
+  {
+    "id": "DQ71",
+    "title": "Триггеры неизменяемости и покрытие таблиц",
+    "section": "lifecycle",
+    "rows": 19,
+    "columns": [
+      "table_name",
+      "tgname",
+      "function_name"
+    ],
+    "file": "DQ71.csv"
+  },
+  {
+    "id": "DQ72",
+    "title": "Таблицы канонического каталога без триггера неизменяемости",
+    "section": "lifecycle",
+    "rows": 22,
+    "columns": [
+      "table_name"
+    ],
+    "file": "DQ72.csv"
+  },
+  {
+    "id": "DQ73",
+    "title": "Расхождения release_id между связанными строками (выборочно)",
+    "section": "lifecycle",
+    "rows": 6,
+    "columns": [
+      "kind",
+      "mismatches"
+    ],
+    "file": "DQ73.csv"
+  },
+  {
+    "id": "DQ74",
+    "title": "Сводка по сущностям (количества)",
+    "section": "lifecycle",
+    "rows": 31,
+    "columns": [
+      "entity",
+      "rows"
+    ],
+    "file": "DQ74.csv"
+  }
+]

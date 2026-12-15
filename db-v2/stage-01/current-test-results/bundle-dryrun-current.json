@@ -1,0 +1,190 @@
+{
+  "database_connection_opened": false,
+  "input_digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+  "mapping": {
+    "confirmed_study_plan_link_manifest_observations": 1,
+    "confirmed_study_plan_link_observations": 50,
+    "curriculum_provenance_inheritance": {
+      "inherited_exact_parent_pdf": 5267
+    },
+    "exact_typed_relationship_counts": {
+      "direction_has_department": 110,
+      "offering_competes_in_pool": 2571,
+      "offering_has_direction_exam_requirement": 206,
+      "profile_is_issued_by_department": 152
+    },
+    "excluded_olympiad_rows": 0,
+    "excluded_personal_applicant_rows": 0,
+    "input_digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "manual_review_count": 560,
+    "mapper_version": "bmstu-2026-bundle-v5",
+    "raw_document_bytes_in_database": 0,
+    "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5",
+    "report_version": 1,
+    "requirement_operator_counts": {
+      "AND": 81,
+      "OR": 40
+    },
+    "retained_untyped_datasets": {
+      "admission_exam_source_rows.jsonl": "source_observations (source table retained verbatim)",
+      "admission_information_page_facts.jsonl": "source_observations (page facts retained verbatim)",
+      "admission_information_source_tables.jsonl": "source_observations (tables retained verbatim)",
+      "admission_plan_source_rows.jsonl": "source_observations (Appendix 8.1 rows retained verbatim)",
+      "bmstu_rejected_candidates.jsonl": "source_observations (reviewed rejection payloads retained for re-moderation)",
+      "tuition_source_tables.jsonl": "source_observations (source tables retained verbatim)"
+    },
+    "source_artifact_storage_statuses": {
+      "not_captured": 4,
+      "omitted_by_user_request": 523,
+      "omitted_privacy_sensitive_applicant_records": 24
+    },
+    "source_dataset_counts": {
+      "admission_campaigns": 1,
+      "admission_document_pages": 74,
+      "admission_documents": 17,
+      "admission_exam_requirements": 81,
+      "admission_exam_source_rows": 118,
+      "admission_information_page_facts": 1,
+      "admission_information_source_tables": 4,
+      "admission_plan_source_rows": 165,
+      "admission_result_sources": 24,
+      "admission_statistics": 318,
+      "campaign_dates": 37,
+      "competition_pools": 940,
+      "courses": 750,
+      "curriculum_items": 14165,
+      "departments": 77,
+      "directions": 53,
+      "educational_programs": 152,
+      "exams": 11,
+      "funding_types": 2,
+      "historical_admission_statistics": 889,
+      "individual_achievement_policies": 31,
+      "program_offerings": 127,
+      "quota_types": 5,
+      "relationships": 3478,
+      "study_plans": 152,
+      "tuition": 340,
+      "tuition_source_tables": 11,
+      "universities": 1
+    },
+    "source_manifest_count": 551,
+    "source_observations_expected": 23186,
+    "typed_row_counts": {
+      "achievement_evidence": 31,
+      "admission_campaigns": 1,
+      "admission_document_evidence": 17,
+      "admission_document_page_evidence": 74,
+      "admission_document_pages": 74,
+      "admission_documents": 17,
+      "admission_exams": 11,
+      "admission_requirement_nodes": 405,
+      "admission_requirement_sets": 81,
+      "admission_result_source_evidence": 24,
+      "admission_result_sources": 24,
+      "admission_statistic_evidence": 318,
+      "admission_statistics": 318,
+      "calendar_event_evidence": 37,
+      "campaign_calendar_events": 37,
+      "campaign_evidence": 1,
+      "catalog_course_evidence": 750,
+      "catalog_courses": 750,
+      "competition_pool_evidence": 836,
+      "competition_pool_offerings": 2571,
+      "competition_pools": 940,
+      "curriculum_evidence": 14165,
+      "curriculum_items": 14165,
+      "department_evidence": 77,
+      "departments": 77,
+      "direction_department_evidence": 110,
+      "direction_departments": 110,
+      "direction_evidence": 53,
+      "directions": 53,
+      "educational_program_departments": 152,
+      "educational_programs": 152,
+      "exam_evidence": 11,
+      "funding_type_evidence": 2,
+      "funding_types": 2,
+      "historical_admission_statistics": 889,
+      "historical_statistic_evidence": 889,
+      "individual_achievement_policies": 31,
+      "manual_review_evidence": 4,
+      "manual_review_items": 560,
+      "offering_evidence": 127,
+      "offering_requirement_links": 206,
+      "program_department_evidence": 152,
+      "program_evidence": 152,
+      "program_offerings": 127,
+      "quota_type_evidence": 5,
+      "quota_types": 5,
+      "requirement_node_evidence": 405,
+      "requirement_set_evidence": 81,
+      "source_artifacts": 551,
+      "source_evidence": 19266,
+      "source_observations": 23186,
+      "source_relationship_evidence": 566,
+      "source_relationships": 3478,
+      "study_plan_evidence": 406,
+      "study_plans": 152,
+      "tuition_assertions": 340,
+      "tuition_evidence": 340,
+      "universities": 1,
+      "university_evidence": 1
+    },
+    "unresolved_exact_references": {
+      "admission_statistic_direction": 6,
+      "competition_pool_direction": 49
+    },
+    "validator_report_digest": "f399ba348d877bd755daf91b552171078999b3994c6e905fe0a19ec8ff6789f4",
+    "warnings": [
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:09.03.01:ИУ6:09.03.01-03:source:2-1",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:09.03.01:ИУ6:09.03.01-13:source:2-2",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:09.03.01:ИУ6:09.03.01-53:source:2-3",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:12.03.04:БМТ3:12.03.04:source:3-1",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:12.03.04:БМТ3:12.03.04:source:3-2",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:12.03.04:БМТ3:12.03.04:source:3-3",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:12.03.04:БМТ5:12.03.04:source:4-1",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:13.03.02:Э11:13.03.02-04:source:4-1",
+        "typed_scope": "unknown"
+      },
+      {
+        "code": "PROGRAM_CAMPUS_UNVERIFIED",
+        "external_key": "program:bmstu:15.05.01:МТ6:15.05.01-06:source:5-1",
+        "typed_scope": "unknown"
+      }
+    ]
+  },
+  "network_requests": 0,
+  "outcome": "dry_run",
+  "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5"
+}

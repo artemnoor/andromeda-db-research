@@ -18,7 +18,9 @@ OUT = EVIDENCE / "publication-preflight.md"
 
 REQUIRED_STAGE = [
     "README.md", "PROVENANCE.md", "EXCLUDED_MATERIALS.md", "REPRODUCE.md",
-    "acceptance.md", "coverage.md", "PROGRESS.md",
+    "acceptance.md", "coverage.md", "PROGRESS.md", "FINAL_REVIEW.md", "GO-NO-GO.md",
+    "current-version-delta.md", "quantitative-claims.csv", "problem-status-delta.csv",
+    "evidence-coverage.csv", "defects-and-fixes.csv",
     "schema-inventory.csv", "schema-columns.csv", "schema-tables.csv", "migrations.csv",
     "entities.csv", "relationships.csv", "problem-register.csv",
     "research-mapping.csv", "hypotheses-mapping.csv",
@@ -27,11 +29,30 @@ REQUIRED_STAGE = [
     "data-quality/queries.sql", "data-quality/diagnostics-summary.md",
     "data-quality/bundle-vs-snapshot.md",
     "data-quality/results/DQ02.csv", "data-quality/results/DQ14.csv", "data-quality/results/DQ50.csv",
+    "current-diagnostics/queries.sql", "current-diagnostics/diagnostics-summary.md",
+    "current-diagnostics/results-index.json", "current-diagnostics/methodology-review.md",
+    "current-diagnostics/sql-control-tests/sql_control_tests.py",
+    "current-diagnostics/sql-control-tests/sql-control-test-results.json",
+    "current-diagnostics/reproductions/prof-test-reproductions.txt",
+    "current-test-results/README.md",
+    "current-test-results/bundle-validate-current.json",
+    "current-test-results/bundle-dryrun-current.json",
+    "current-test-results/bundle-import-commit-report.json",
+    "current-test-results/bundle-counts.json",
+    "current-test-results/prof-test-snapshot-header.json",
+    "current-test-results/pytest-pg16.log",
+    "current-test-results/vitest-current.log",
+    "current-test-results/legacy-test-current.log",
+    "verifier-negative-tests/README.md", "verifier-negative-tests/results.json",
+    "historical/README.md", "historical/snapshot-1183cfc/schema-inventory.csv",
+    "historical/snapshot-1183cfc/problem-register.csv",
     "evidence/schema-object-counts.json", "evidence/schema-diff-head-vs-local.csv",
+    "evidence/source-locators.csv", "evidence/checksums.sha256",
+    "evidence/cluster-runs/README.md", "evidence/research-mapping-summary.json",
     "evidence/pytest-baseline.log", "evidence/vitest-baseline.log", "evidence/web-test-baseline.log",
     "evidence/bundle-validate-current.json", "evidence/bundle-dryrun-current.json",
     "evidence/research-stage07-verify.log",
-    "evidence/cluster-runs/README.md", "evidence/cluster-runs/failed-attempts.md",
+    "evidence/cluster-runs/failed-attempts.md",
     "evidence/cluster-runs/successful-rerun-20261215-011128.log",
     "evidence/harness-failures/README.md",
     "evidence/verification-report.md",
@@ -61,7 +82,7 @@ SENSITIVE_LITERALS = [
     "andromeda-prod", "andromeda-bmstu-monorepo", "andromeda-campus", "Andromeda_stud",
     "Andromeda_prod", "STUD-IT-team", "old-version-of-bd", "andromeda-reference",
     "andromeda-live-all", "Парсеры для Андромеды", "бд_андромеда 2",
-    "codex/publish-production", "andromeda-public", "Артём",
+    "codex/publish-production", "andromeda-public", "andromeda-public-inspect", "opencode", "Артём", "local-only-change-me", "C:\\ProgramData\\opencode",
 ]
 ALLOW_EMAIL_DOMAINS = {
     "example.com", "example.org", "example.net", "users.noreply.github.com",
@@ -143,7 +164,7 @@ def main() -> int:
 
     report.append("\n## 4. Секреты, PII, конфиденциальные литералы, дампы")
     files = [p for p in DBV2.rglob("*") if p.is_file() and p != OUT]
-    skip_content = {Path(__file__).resolve(), (EVIDENCE / "tools" / "verify_artifacts.py").resolve()}
+    skip_content = {Path(__file__).resolve(), (EVIDENCE / "tools" / "verify_artifacts.py").resolve(), (EVIDENCE / "tools" / "test_verifier_negative.py").resolve(), (EVIDENCE / "tools" / "generate_checksums.py").resolve(), (EVIDENCE / "verification-report.md").resolve(), (EVIDENCE / "publication-preflight.md").resolve()}
     secret_hits, pii_hits, sensitive_hits, binary_files, forbidden = [], [], [], [], []
     for p in files:
         if p.resolve() in skip_content:
@@ -162,7 +183,7 @@ def main() -> int:
         for name, pat in SECRET_PATTERNS:
             for m in pat.finditer(text):
                 frag = m.group(0)
-                if name == "password_assignment" and any(x in frag.lower() for x in ("password_hash", "password_min", "password_null", "password_present")):
+                if name == "password_assignment" and any(x in frag.lower() for x in ("password_hash", "password_min", "password_null", "password_present", "password-verifier", "password_digest", "password_policy", "password_encryption", "password text")):
                     continue
                 secret_hits.append(f"{p.relative_to(REPO)} [{name}]: {frag[:60]}")
         for name, pat in PII_PATTERNS:

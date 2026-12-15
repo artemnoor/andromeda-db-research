@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-15T00:14:08.437794+00:00","level":"INFO","logger":"academic_data_service","message":"database check completed","elapsed_ms":264.3,"outcome":"connected","migration_revision":"d1f4c7a92b60","database_name":"academic_data_audit_dev","database_host":"127.0.0.1","event":"database.check.completed"}
+{"database_host": "127.0.0.1", "database_name": "academic_data_audit_dev", "elapsed_ms": 264.3, "postgres_major": 16, "schema_revision": "d1f4c7a92b60", "service": "andromeda-academic-data", "service_version": "0.1.0"}

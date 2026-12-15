@@ -1,4 +1,4 @@
-change,object,details
+﻿change,object,details
 table_added_after_snapshot,data_release_bundle_artifacts,"Неизменяемый архив исходного bundle (bytea, SHA-256, формат) для выпуска."
 table_added_after_snapshot,proposal_events,Неизменяемая история переходов/решений предложений (append-only trigger).
 table_added_after_snapshot,proposal_evidence_refs,"Ссылки на свидетельства в ревизиях предложений (artifact key, locator, SHA-256)."
@@ -162,3 +162,20 @@ trigger_added_after_snapshot,proposal_evidence_refs.trg_proposal_evidence_refs_a
 trigger_added_after_snapshot,proposal_revisions.trg_proposal_revisions_append_only,-> academic_data_reject_proposal_history_mutation
 trigger_added_after_snapshot,release_activation_events.trg_release_activation_events_append_only,-> academic_data_reject_activation_event_mutation
 schemas_added_after_snapshot,"academic_read,directus_read,directus_meta",57 views + 57 read-model tables created by f4b19a7c2d61
+table_added_after_snapshot,prof_test_saved_results,"Неизменяемые token-addressed снимки результатов профтеста (JSONB payload, SHA-256, release_key); SECURITY DEFINER функции; права ролям закрыты."
+column_added_after_snapshot,prof_test_saved_results.token_sha256,"text, NOT NULL"
+column_added_after_snapshot,prof_test_saved_results.schema_version,"integer, NOT NULL"
+column_added_after_snapshot,prof_test_saved_results.release_key,"text, NOT NULL"
+column_added_after_snapshot,prof_test_saved_results.payload,"jsonb, NOT NULL"
+column_added_after_snapshot,prof_test_saved_results.payload_sha256,"text, NOT NULL"
+column_added_after_snapshot,prof_test_saved_results.created_at,"timestamp with time zone, NOT NULL, default now()"
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_b_1e8c,CHECK (pg_column_size(payload) <= 65536)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_v_3c48,CHECK (jsonb_typeof(payload) = 'object'::text)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_v_48af,CHECK (length(release_key) >= 1 AND length(release_key) <= 512)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_v_7dbe,CHECK (payload_sha256 ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_v_b986,CHECK (token_sha256 ~ '^[0-9a-f]{64}$'::text)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.ck_prof_test_saved_results_ck_prof_test_saved_results_v_d233,CHECK (schema_version >= 1)
+constraint_added_or_changed_after_snapshot,prof_test_saved_results.pk_prof_test_saved_results,PRIMARY KEY (token_sha256)
+index_added_or_changed_after_snapshot,prof_test_saved_results.pk_prof_test_saved_results,CREATE UNIQUE INDEX pk_prof_test_saved_results ON public.prof_test_saved_results USING btree (token_sha256)
+function_added_after_snapshot,prof_test_saved_result_create,returns text; plpgsql; security_definer=True; EXECUTE только andromeda_api_runtime
+function_added_after_snapshot,prof_test_saved_result_resolve,returns jsonb; plpgsql; security_definer=True; EXECUTE только andromeda_api_runtime

@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-8.4.2, pluggy-1.6.0 -- <local-path>
+cachedir: .pytest_cache
+rootdir: <local-path>
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 6 items
+
+services\api\tests\test_classification_repair_postgres.py::test_dry_run_reports_the_audited_base PASSED [ 16%]
+services\api\tests\test_classification_repair_postgres.py::test_apply_publishes_a_mixed_sparse_run PASSED [ 33%]
+services\api\tests\test_classification_repair_postgres.py::test_second_apply_is_exactly_idempotent PASSED [ 50%]
+services\api\tests\test_classification_repair_postgres.py::test_append_only_guards_block_mutation PASSED [ 66%]
+services\api\tests\test_classification_repair_postgres.py::test_rollback_restores_and_is_idempotent PASSED [ 83%]
+services\api\tests\test_classification_repair_postgres.py::test_drifted_package_is_rejected_without_writing PASSED [100%]
+
+============================== warnings summary ===============================
+services\api\tests\test_classification_repair_postgres.py:44
+  <local-path> PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 20.15s ========================

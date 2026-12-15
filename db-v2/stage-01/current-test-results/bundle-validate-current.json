@@ -1,0 +1,1467 @@
+{
+  "comparison_to_export_validation": {
+    "actual_file_count": 28,
+    "count_mismatches": {},
+    "expected_file_count": null,
+    "export_validation_errors": 0
+  },
+  "counts": {
+    "admission_campaigns": 1,
+    "admission_document_pages": 74,
+    "admission_documents": 17,
+    "admission_exam_requirements": 81,
+    "admission_exam_source_rows": 118,
+    "admission_information_page_facts": 1,
+    "admission_information_source_tables": 4,
+    "admission_plan_source_rows": 165,
+    "admission_result_sources": 24,
+    "admission_statistics": 318,
+    "bundle_bytes": 35038083,
+    "bundle_files": 35,
+    "campaign_dates": 37,
+    "competition_pools": 940,
+    "courses": 750,
+    "curriculum_items": 14165,
+    "departments": 77,
+    "directions": 53,
+    "educational_programs": 152,
+    "exams": 11,
+    "explicit_relationships": 3478,
+    "funding_types": 2,
+    "historical_admission_statistics": 889,
+    "individual_achievement_policies": 31,
+    "manual_review": 560,
+    "normalized_datasets": 28,
+    "normalized_records": 22024,
+    "program_offerings": 127,
+    "quota_types": 5,
+    "relationships": 3478,
+    "requirement_trees": 81,
+    "saved_raw_files": 0,
+    "source_artifacts": 551,
+    "study_plans": 152,
+    "tuition": 340,
+    "tuition_source_tables": 11,
+    "unavailable_or_omitted_raw_files": 551,
+    "universities": 1,
+    "user_confirmed_plan_matches": 50,
+    "user_confirmed_study_plan_links": 50
+  },
+  "datasets": {
+    "admission_campaigns.jsonl": {
+      "record_count": 1,
+      "sha256": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8",
+      "size_bytes": 693
+    },
+    "admission_document_pages.jsonl": {
+      "record_count": 74,
+      "sha256": "fdecdb74b9452fff9ed500c345eaae44e20503be866c2585e85ba234e3ba10ab",
+      "size_bytes": 316315
+    },
+    "admission_documents.jsonl": {
+      "record_count": 17,
+      "sha256": "bce46d32ae6561771fceab84dd74ff7818325d2fa0b1889d49c87f10484c5ed0",
+      "size_bytes": 11526
+    },
+    "admission_exam_requirements.jsonl": {
+      "record_count": 81,
+      "sha256": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d",
+      "size_bytes": 217373
+    },
+    "admission_exam_source_rows.jsonl": {
+      "record_count": 118,
+      "sha256": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220",
+      "size_bytes": 224030
+    },
+    "admission_information_page_facts.jsonl": {
+      "record_count": 1,
+      "sha256": "f8fde29e9c099098e9c3c0c4b113a924128a37dc53c10b9f4bd56870bbf2fe9a",
+      "size_bytes": 36925
+    },
+    "admission_information_source_tables.jsonl": {
+      "record_count": 4,
+      "sha256": "07d2470e6c759eccc94de7915cb13ae3eea2f40d2232d73d5b07b3b004e727f1",
+      "size_bytes": 36288
+    },
+    "admission_plan_source_rows.jsonl": {
+      "record_count": 165,
+      "sha256": "23f8bcc7c37f576a66058fe1b456d1bb9aa80230ed5973d1378cdd9c5a5733f2",
+      "size_bytes": 204335
+    },
+    "admission_result_sources.jsonl": {
+      "record_count": 24,
+      "sha256": "83cedd30a39557979ad12a1649ed369d85521690c11d92b419a53bf56ef0f5a4",
+      "size_bytes": 21554
+    },
+    "admission_statistics.jsonl": {
+      "record_count": 318,
+      "sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4",
+      "size_bytes": 209540
+    },
+    "campaign_dates.jsonl": {
+      "record_count": 37,
+      "sha256": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572",
+      "size_bytes": 46351
+    },
+    "competition_pools.jsonl": {
+      "record_count": 940,
+      "sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f",
+      "size_bytes": 937306
+    },
+    "courses.jsonl": {
+      "record_count": 750,
+      "sha256": "6ba872bb81e38600370f0fee25e394dfdbaa2069a80f2f08e43b2bbad194da4b",
+      "size_bytes": 527310
+    },
+    "curriculum_items.jsonl": {
+      "record_count": 14165,
+      "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004",
+      "size_bytes": 27069531
+    },
+    "departments.jsonl": {
+      "record_count": 77,
+      "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "size_bytes": 86088
+    },
+    "directions.jsonl": {
+      "record_count": 53,
+      "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "size_bytes": 112782
+    },
+    "educational_programs.jsonl": {
+      "record_count": 152,
+      "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "size_bytes": 441989
+    },
+    "exams.jsonl": {
+      "record_count": 11,
+      "sha256": "baac526da010b56f0bb83bfb505c0c879b685d7e188190f9b717ac29580a0840",
+      "size_bytes": 4633
+    },
+    "funding_types.jsonl": {
+      "record_count": 2,
+      "sha256": "9291be356facc2cb4a8ed36b96d3c538b7d34fc84a114e591320b89cc6a244f7",
+      "size_bytes": 852
+    },
+    "historical_admission_statistics.jsonl": {
+      "record_count": 889,
+      "sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c",
+      "size_bytes": 960244
+    },
+    "individual_achievement_policies.jsonl": {
+      "record_count": 31,
+      "sha256": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561",
+      "size_bytes": 32108
+    },
+    "program_offerings.jsonl": {
+      "record_count": 127,
+      "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "size_bytes": 281513
+    },
+    "quota_types.jsonl": {
+      "record_count": 5,
+      "sha256": "9f926cec6c2d82cdae29bda51f9621a720974fb2352cf1d7982feaaee552830a",
+      "size_bytes": 2149
+    },
+    "relationships.jsonl": {
+      "record_count": 3478,
+      "sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+      "size_bytes": 1684081
+    },
+    "study_plans.jsonl": {
+      "record_count": 152,
+      "sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1",
+      "size_bytes": 559009
+    },
+    "tuition.jsonl": {
+      "record_count": 340,
+      "sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a",
+      "size_bytes": 311757
+    },
+    "tuition_source_tables.jsonl": {
+      "record_count": 11,
+      "sha256": "bc2ef0591f0c008024002b5634b1559ae9506be48de3f3085eb20ef371fa45f6",
+      "size_bytes": 129530
+    },
+    "universities.jsonl": {
+      "record_count": 1,
+      "sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "size_bytes": 829
+    }
+  },
+  "errors": [],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5324ab147a385959860c2e91110733f4f170084e1c9fdd25231226092258a031",
+      "size_bytes": 778
+    },
+    {
+      "path": "admission_plan_source_comparison.json",
+      "sha256": "e38a0938e11b003c02f50602e446900e381069d796c45f634c03d4b26687dfbc",
+      "size_bytes": 7250
+    },
+    {
+      "path": "data/admission_campaigns.jsonl",
+      "sha256": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8",
+      "size_bytes": 693
+    },
+    {
+      "path": "data/admission_document_pages.jsonl",
+      "sha256": "fdecdb74b9452fff9ed500c345eaae44e20503be866c2585e85ba234e3ba10ab",
+      "size_bytes": 316315
+    },
+    {
+      "path": "data/admission_documents.jsonl",
+      "sha256": "bce46d32ae6561771fceab84dd74ff7818325d2fa0b1889d49c87f10484c5ed0",
+      "size_bytes": 11526
+    },
+    {
+      "path": "data/admission_exam_requirements.jsonl",
+      "sha256": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d",
+      "size_bytes": 217373
+    },
+    {
+      "path": "data/admission_exam_source_rows.jsonl",
+      "sha256": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220",
+      "size_bytes": 224030
+    },
+    {
+      "path": "data/admission_information_page_facts.jsonl",
+      "sha256": "f8fde29e9c099098e9c3c0c4b113a924128a37dc53c10b9f4bd56870bbf2fe9a",
+      "size_bytes": 36925
+    },
+    {
+      "path": "data/admission_information_source_tables.jsonl",
+      "sha256": "07d2470e6c759eccc94de7915cb13ae3eea2f40d2232d73d5b07b3b004e727f1",
+      "size_bytes": 36288
+    },
+    {
+      "path": "data/admission_plan_source_rows.jsonl",
+      "sha256": "23f8bcc7c37f576a66058fe1b456d1bb9aa80230ed5973d1378cdd9c5a5733f2",
+      "size_bytes": 204335
+    },
+    {
+      "path": "data/admission_result_sources.jsonl",
+      "sha256": "83cedd30a39557979ad12a1649ed369d85521690c11d92b419a53bf56ef0f5a4",
+      "size_bytes": 21554
+    },
+    {
+      "path": "data/admission_statistics.jsonl",
+      "sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4",
+      "size_bytes": 209540
+    },
+    {
+      "path": "data/campaign_dates.jsonl",
+      "sha256": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572",
+      "size_bytes": 46351
+    },
+    {
+      "path": "data/competition_pools.jsonl",
+      "sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f",
+      "size_bytes": 937306
+    },
+    {
+      "path": "data/courses.jsonl",
+      "sha256": "6ba872bb81e38600370f0fee25e394dfdbaa2069a80f2f08e43b2bbad194da4b",
+      "size_bytes": 527310
+    },
+    {
+      "path": "data/curriculum_items.jsonl",
+      "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004",
+      "size_bytes": 27069531
+    },
+    {
+      "path": "data/departments.jsonl",
+      "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "size_bytes": 86088
+    },
+    {
+      "path": "data/directions.jsonl",
+      "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "size_bytes": 112782
+    },
+    {
+      "path": "data/educational_programs.jsonl",
+      "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "size_bytes": 441989
+    },
+    {
+      "path": "data/exams.jsonl",
+      "sha256": "baac526da010b56f0bb83bfb505c0c879b685d7e188190f9b717ac29580a0840",
+      "size_bytes": 4633
+    },
+    {
+      "path": "data/funding_types.jsonl",
+      "sha256": "9291be356facc2cb4a8ed36b96d3c538b7d34fc84a114e591320b89cc6a244f7",
+      "size_bytes": 852
+    },
+    {
+      "path": "data/historical_admission_statistics.jsonl",
+      "sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c",
+      "size_bytes": 960244
+    },
+    {
+      "path": "data/individual_achievement_policies.jsonl",
+      "sha256": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561",
+      "size_bytes": 32108
+    },
+    {
+      "path": "data/program_offerings.jsonl",
+      "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "size_bytes": 281513
+    },
+    {
+      "path": "data/quota_types.jsonl",
+      "sha256": "9f926cec6c2d82cdae29bda51f9621a720974fb2352cf1d7982feaaee552830a",
+      "size_bytes": 2149
+    },
+    {
+      "path": "data/relationships.jsonl",
+      "sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+      "size_bytes": 1684081
+    },
+    {
+      "path": "data/study_plans.jsonl",
+      "sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1",
+      "size_bytes": 559009
+    },
+    {
+      "path": "data/tuition.jsonl",
+      "sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a",
+      "size_bytes": 311757
+    },
+    {
+      "path": "data/tuition_source_tables.jsonl",
+      "sha256": "bc2ef0591f0c008024002b5634b1559ae9506be48de3f3085eb20ef371fa45f6",
+      "size_bytes": 129530
+    },
+    {
+      "path": "data/universities.jsonl",
+      "sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "size_bytes": 829
+    },
+    {
+      "path": "manual_review.csv",
+      "sha256": "8b857036764397c3bf8ff76a16057e38ba9f52c1ddf88953dcae0779a9403db1",
+      "size_bytes": 217273
+    },
+    {
+      "path": "report.md",
+      "sha256": "554cacece42835cd77db75a174990aa64c3a1888394d81201ad79b8ea7174587",
+      "size_bytes": 6740
+    },
+    {
+      "path": "source_artifacts.jsonl",
+      "sha256": "4af88735fdece26f50a54fed7af8a468770ad0ba8d7105abac64b83f62eecf76",
+      "size_bytes": 307793
+    },
+    {
+      "path": "user_confirmed_study_plan_links.json",
+      "sha256": "1880151db931d3854cade9d2af39d259166e6ecb3e5198936ed78fb1aa113854",
+      "size_bytes": 29936
+    },
+    {
+      "path": "validation_report.json",
+      "sha256": "68df33f07a6f50a6aa7feb6fd6a671fb695ab16fb65e94dd08064698843883ee",
+      "size_bytes": 1672
+    }
+  ],
+  "input": {
+    "digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "digest_algorithm": "andromeda-directory-manifest-sha256-v1",
+    "kind": "directory",
+    "path": "<public-bundle>"
+  },
+  "input_schema_versions": {
+    "normalized_jsonl": 1,
+    "user_confirmed_study_plan_links": 1
+  },
+  "manual_review": {
+    "issue_type_counts": {
+      "authoritative_direction_quota_conflict": 80,
+      "authoritative_offering_department_codes_composite": 3,
+      "authoritative_offering_department_group_requires_relational_load": 1,
+      "authoritative_offering_has_combined_department_codes": 1,
+      "catalog_page_link_not_found_in_catalog_html": 53,
+      "catalog_profile_code_reused_on_direction_card": 3,
+      "department_campus_unverified": 5,
+      "exam_requirement_direction_unresolved": 6,
+      "final_order_parse_warning": 2,
+      "historical_statistic_campus_scope_not_explicit": 1,
+      "historical_statistic_department_unresolved": 24,
+      "historical_statistic_direction_unresolved": 37,
+      "offering_to_catalog_profile_unresolved": 21,
+      "official_course_descriptions_not_found": 1,
+      "official_source_fetch_failed": 18,
+      "orm_schema_gap_achievement_policy": 1,
+      "orm_schema_gap_admission_campaign": 1,
+      "orm_schema_gap_curriculum_detail": 1,
+      "orm_schema_gap_department": 1,
+      "orm_schema_gap_requirement_tree": 1,
+      "profile_campus_unverified": 9,
+      "profile_plan_has_no_downloadable_file": 22,
+      "record_reference_unresolved": 167,
+      "tuition_campus_scope_not_explicit": 1,
+      "tuition_direction_unresolved": 100
+    },
+    "row_count": 560,
+    "unresolved_record_key_count": 22,
+    "unresolved_reference_rows": 167
+  },
+  "relationships": {
+    "actual_nested_reference_counts": {
+      "manual_review_key_references": 167,
+      "record_key_references": 34798,
+      "resolved_key_references": 34631
+    },
+    "explicit_relationship_count": 3478,
+    "reference_count_mismatches": {},
+    "resolved_nested_reference_count": 34631,
+    "source_artifact_reference_errors": 0,
+    "unresolved_explicit_relationship_endpoints": [],
+    "unresolved_nested_reference_count": 167,
+    "unresolved_nested_references": [
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2020:09.03.01:paid:РТ5",
+        "target_key": "department:bmstu:РТ5"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:14.03.01:paid:direction",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:14.03.01:paid:Э6",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2020:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2020:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2021:02.03.01:paid:АК3",
+        "target_key": "department:bmstu:АК3"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2021:09.03.01:paid:РТ5",
+        "target_key": "department:bmstu:РТ5"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:12.03.02:paid:direction",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:12.03.02:paid:РЛ2",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:14.03.01:paid:direction",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:14.03.01:paid:Э4",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:14.03.01:paid:Э6",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2021:24.05.06:paid:ПС4",
+        "target_key": "department:bmstu:ПС4"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2021:24.05.06:paid:РТ4",
+        "target_key": "department:bmstu:РТ4"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2021:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2021:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2022:09.03.01:paid:РТ5",
+        "target_key": "department:bmstu:РТ5"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:14.03.01:paid:direction",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:14.03.01:paid:Э6",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2022:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2022:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2023:09.03.01:paid:РТ5",
+        "target_key": "department:bmstu:РТ5"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2023:11.05.01:paid:РТ1",
+        "target_key": "department:bmstu:РТ1"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2023:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2023:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2023:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2023:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2023:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:12.03.02:paid:direction",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:12.03.02:paid:РЛ2",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2024:24.05.01:paid:ПС3",
+        "target_key": "department:bmstu:ПС3"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2024:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2024:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:01.03.02:paid:ИУ9К",
+        "target_key": "department:bmstu:ИУ9К"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:09.03.01:paid:ИУ5К",
+        "target_key": "department:bmstu:ИУ5К"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:09.03.01:paid:РТ5",
+        "target_key": "department:bmstu:РТ5"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:11.03.03:paid:ИУ4К",
+        "target_key": "department:bmstu:ИУ4К"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:19.03.01:paid:direction",
+        "target_key": "direction:bmstu:19.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:19.03.01:paid:БМТ3",
+        "target_key": "direction:bmstu:19.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:24.05.01:paid:АК1",
+        "target_key": "department:bmstu:АК1"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:24.05.01:paid:ПС3",
+        "target_key": "department:bmstu:ПС3"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:24.05.06:paid:ПС2",
+        "target_key": "department:bmstu:ПС2"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:27.03.05:paid:ИБМ3К",
+        "target_key": "department:bmstu:ИБМ3К"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:38.03.05:paid:ИБМ3К",
+        "target_key": "department:bmstu:ИБМ3К"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:39.03.01:paid:direction",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "department_key",
+        "record_key": "admission_statistic:bmstu:2025:39.03.01:paid:СГН2",
+        "target_key": "department:bmstu:СГН2"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:39.03.01:paid:СГН2",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:40.05.03:paid:direction",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "admission_statistic:bmstu:2025:40.05.03:paid:ЮР",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:18.03.01:p2:t2:r5",
+        "target_key": "direction:bmstu:18.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:27.03.02:p3:t1:r17",
+        "target_key": "direction:bmstu:27.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:27.03.03:p3:t1:r18",
+        "target_key": "direction:bmstu:27.03.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:35.03.01:p2:t2:r8",
+        "target_key": "direction:bmstu:35.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:35.03.02:p2:t2:r9",
+        "target_key": "direction:bmstu:35.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "exam_requirement:bmstu:2026:app1:35.03.10:p2:t2:r10",
+        "target_key": "direction:bmstu:35.03.10"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:01.04.03:2025-2026:table5:row2",
+        "target_key": "direction:bmstu:01.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:01.04.03:2026-2027:table2:row2",
+        "target_key": "direction:bmstu:01.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:01.04.04:2025-2026:table5:row3",
+        "target_key": "direction:bmstu:01.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:01.04.04:2026-2027:table2:row3",
+        "target_key": "direction:bmstu:01.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:02.04.01:2026-2027:table2:row4",
+        "target_key": "direction:bmstu:02.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.01:2025-2026:table5:row4",
+        "target_key": "direction:bmstu:09.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.01:2026-2027:table2:row5",
+        "target_key": "direction:bmstu:09.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.02:2025-2026:table5:row5",
+        "target_key": "direction:bmstu:09.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.02:2026-2027:table2:row6",
+        "target_key": "direction:bmstu:09.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.03:2025-2026:table5:row6",
+        "target_key": "direction:bmstu:09.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.03:2026-2027:table2:row7",
+        "target_key": "direction:bmstu:09.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.04:2025-2026:table5:row7",
+        "target_key": "direction:bmstu:09.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:09.04.04:2026-2027:table2:row8",
+        "target_key": "direction:bmstu:09.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:10.04.01:2025-2026:table5:row8",
+        "target_key": "direction:bmstu:10.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:10.04.01:2026-2027:table2:row9",
+        "target_key": "direction:bmstu:10.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:11.04.03:2025-2026:table5:row9",
+        "target_key": "direction:bmstu:11.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:11.04.03:2026-2027:table2:row10",
+        "target_key": "direction:bmstu:11.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:11.04.04:2025-2026:table5:row10",
+        "target_key": "direction:bmstu:11.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:11.04.04:2026-2027:table2:row11",
+        "target_key": "direction:bmstu:11.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.03.02:2023-2024:table9:row12",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.03.02:2024-2025:table7:row12",
+        "target_key": "direction:bmstu:12.03.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.02:2025-2026:table5:row11",
+        "target_key": "direction:bmstu:12.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.02:2026-2027:table2:row12",
+        "target_key": "direction:bmstu:12.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.04:2025-2026:table5:row12",
+        "target_key": "direction:bmstu:12.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.04:2026-2027:table2:row13",
+        "target_key": "direction:bmstu:12.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.05:2025-2026:table5:row13",
+        "target_key": "direction:bmstu:12.04.05"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:12.04.05:2026-2027:table2:row14",
+        "target_key": "direction:bmstu:12.04.05"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:13.04.02:2025-2026:table5:row14",
+        "target_key": "direction:bmstu:13.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:13.04.02:2026-2027:table2:row15",
+        "target_key": "direction:bmstu:13.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:13.04.03:2025-2026:table5:row15",
+        "target_key": "direction:bmstu:13.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:13.04.03:2026-2027:table2:row16",
+        "target_key": "direction:bmstu:13.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:14.03.01:2023-2024:table9:row17",
+        "target_key": "direction:bmstu:14.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:14.04.01:2025-2026:table5:row16",
+        "target_key": "direction:bmstu:14.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:14.04.01:2026-2027:table2:row17",
+        "target_key": "direction:bmstu:14.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.01:2025-2026:table5:row17",
+        "target_key": "direction:bmstu:15.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.01:2026-2027:table2:row18",
+        "target_key": "direction:bmstu:15.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.02:2025-2026:table5:row18",
+        "target_key": "direction:bmstu:15.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.02:2026-2027:table2:row19",
+        "target_key": "direction:bmstu:15.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.03:2025-2026:table5:row19",
+        "target_key": "direction:bmstu:15.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.03:2026-2027:table2:row20",
+        "target_key": "direction:bmstu:15.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.04:2025-2026:table5:row20",
+        "target_key": "direction:bmstu:15.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.04:2026-2027:table2:row21",
+        "target_key": "direction:bmstu:15.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.06:2025-2026:table5:row21",
+        "target_key": "direction:bmstu:15.04.06"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:15.04.06:2026-2027:table2:row22",
+        "target_key": "direction:bmstu:15.04.06"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.01:2025-2026:table5:row22",
+        "target_key": "direction:bmstu:16.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.01:2026-2027:table2:row23",
+        "target_key": "direction:bmstu:16.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.02:2025-2026:table5:row23",
+        "target_key": "direction:bmstu:16.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.02:2026-2027:table2:row24",
+        "target_key": "direction:bmstu:16.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.03:2025-2026:table5:row24",
+        "target_key": "direction:bmstu:16.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:16.04.03:2026-2027:table2:row25",
+        "target_key": "direction:bmstu:16.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:18.04.01:2025-2026:table5:row25",
+        "target_key": "direction:bmstu:18.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:18.04.01:2026-2027:table2:row26",
+        "target_key": "direction:bmstu:18.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:19.03.01:2024-2025:table7:row25",
+        "target_key": "direction:bmstu:19.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:19.03.01:2025-2026:table4:row24",
+        "target_key": "direction:bmstu:19.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:19.04.01:2025-2026:table5:row26",
+        "target_key": "direction:bmstu:19.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:19.04.01:2026-2027:table2:row27",
+        "target_key": "direction:bmstu:19.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:20.04.01:2025-2026:table5:row27",
+        "target_key": "direction:bmstu:20.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:20.04.01:2026-2027:table2:row28",
+        "target_key": "direction:bmstu:20.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:22.04.01:2025-2026:table5:row28",
+        "target_key": "direction:bmstu:22.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:22.04.01:2026-2027:table2:row29",
+        "target_key": "direction:bmstu:22.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:23.04.02:2025-2026:table5:row29",
+        "target_key": "direction:bmstu:23.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:23.04.02:2026-2027:table2:row30",
+        "target_key": "direction:bmstu:23.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:24.04.01:2025-2026:table5:row30",
+        "target_key": "direction:bmstu:24.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:24.04.01:2026-2027:table2:row31",
+        "target_key": "direction:bmstu:24.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:24.04.03:2025-2026:table5:row31",
+        "target_key": "direction:bmstu:24.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:24.04.03:2026-2027:table2:row32",
+        "target_key": "direction:bmstu:24.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.01:2025-2026:table5:row32",
+        "target_key": "direction:bmstu:27.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.01:2026-2027:table2:row33",
+        "target_key": "direction:bmstu:27.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.02:2025-2026:table5:row33",
+        "target_key": "direction:bmstu:27.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.02:2026-2027:table2:row34",
+        "target_key": "direction:bmstu:27.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.03:2025-2026:table5:row34",
+        "target_key": "direction:bmstu:27.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.03:2026-2027:table2:row35",
+        "target_key": "direction:bmstu:27.04.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.04:2025-2026:table5:row35",
+        "target_key": "direction:bmstu:27.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.04:2026-2027:table2:row36",
+        "target_key": "direction:bmstu:27.04.04"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.06:2025-2026:table5:row36",
+        "target_key": "direction:bmstu:27.04.06"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.06:2026-2027:table2:row37",
+        "target_key": "direction:bmstu:27.04.06"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.07:2025-2026:table5:row37",
+        "target_key": "direction:bmstu:27.04.07"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.07:2026-2027:table2:row38",
+        "target_key": "direction:bmstu:27.04.07"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.08:2025-2026:table5:row38",
+        "target_key": "direction:bmstu:27.04.08"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:27.04.08:2026-2027:table2:row39",
+        "target_key": "direction:bmstu:27.04.08"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:28.04.02:2025-2026:table5:row39",
+        "target_key": "direction:bmstu:28.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:28.04.02:2026-2027:table2:row40",
+        "target_key": "direction:bmstu:28.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:38.04.01:2025-2026:table5:row40",
+        "target_key": "direction:bmstu:38.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:38.04.01:2026-2027:table2:row41",
+        "target_key": "direction:bmstu:38.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:38.04.02:2025-2026:table5:row41",
+        "target_key": "direction:bmstu:38.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:38.04.02:2026-2027:table2:row42",
+        "target_key": "direction:bmstu:38.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:39.03.01:2023-2024:table9:row36",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:39.03.01:2024-2025:table7:row36",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:39.03.01:2025-2026:table4:row35",
+        "target_key": "direction:bmstu:39.03.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:39.04.01:2025-2026:table5:row42",
+        "target_key": "direction:bmstu:39.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:39.04.01:2026-2027:table2:row43",
+        "target_key": "direction:bmstu:39.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:40.05.03:2022-2023:table10:row19",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:40.05.03:2023-2024:table8:row19",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:40.05.03:2024-2025:table6:row19",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:40.05.03:2025-2026:table3:row19",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:40.05.03:2026-2027:table1:row51",
+        "target_key": "direction:bmstu:40.05.03"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:45.04.02:2025-2026:table5:row43",
+        "target_key": "direction:bmstu:45.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:45.04.02:2026-2027:table2:row44",
+        "target_key": "direction:bmstu:45.04.02"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:54.04.01:2025-2026:table5:row44",
+        "target_key": "direction:bmstu:54.04.01"
+      },
+      {
+        "count": 1,
+        "field_path": "direction_key",
+        "record_key": "tuition:bmstu:54.04.01:2026-2027:table2:row45",
+        "target_key": "direction:bmstu:54.04.01"
+      }
+    ]
+  },
+  "report_version": 1,
+  "requirements": {
+    "operator_counts": {
+      "AND": 81,
+      "AT_LEAST": 0,
+      "OR": 40
+    },
+    "tree_count": 81
+  },
+  "sanitization": {
+    "applicant_personal_fields_found": false,
+    "applicant_personal_rows_declared": null,
+    "normalized_olympiad_content_found": false,
+    "olympiad_data_declared": null,
+    "olympiad_datasets": 0
+  },
+  "source_artifacts": {
+    "manifest_count": 551,
+    "saved_file_hash_failures": [],
+    "saved_files_declared": 0,
+    "saved_files_present": 0,
+    "storage_status_counts": {
+      "not_captured": 4,
+      "omitted_by_user_request": 523,
+      "omitted_privacy_sensitive_applicant_records": 24
+    },
+    "unique_keys": 551,
+    "unreferenced_raw_files": []
+  },
+  "valid": true,
+  "validator_contract_version": 1,
+  "warnings": [
+    {
+      "code": "MANUAL_REVIEW_KEYS_NOT_CANONICAL_RECORDS",
+      "count": 22,
+      "message": "some manual-review rows refer to absent source or schema identifiers"
+    }
+  ]
+}

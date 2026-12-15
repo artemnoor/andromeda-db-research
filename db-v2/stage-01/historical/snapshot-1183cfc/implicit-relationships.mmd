@@ -1,0 +1,96 @@
+%% ANDROMEDA DB 2.0 · Stage 01 · Логические связи, НЕ обеспеченные FK/ограничениями БД
+%% Пунктирные линии = логические/строковые/JSON/полиморфные связи.
+erDiagram
+    DIRECTIONS {
+        varchar code
+        varchar external_key
+    }
+    DEPARTMENTS {
+        varchar official_code
+        varchar external_key
+        text name
+        text faculty_name
+    }
+    EDUCATIONAL_PROGRAMS {
+        varchar external_key
+        varchar code
+    }
+    STUDY_PLANS {
+        varchar profile_code
+        varchar header_profile_code
+    }
+    CURRICULUM_ITEMS {
+        text chair_name
+        jsonb source_row "identity.source_identity_id"
+    }
+    PROGRAM_OFFERINGS {
+        varchar direction_code
+        varchar department_code
+        varchar catalog_join_status
+    }
+    COMPETITION_POOLS {
+        varchar direction_code
+        varchar department_code
+        varchar scope_level
+        text target_organization
+        text target_organization_inn
+        text target_region
+    }
+    SOURCE_RELATIONSHIPS {
+        varchar relation_type
+        varchar source_key
+        varchar target_key
+    }
+    MANUAL_REVIEW_ITEMS {
+        varchar subject_type
+        varchar subject_key
+        varchar source_key
+        varchar target_key
+        jsonb candidate_keys
+    }
+    SOURCE_OBSERVATIONS {
+        varchar dataset_name
+        jsonb payload "nested external keys"
+    }
+    SOURCE_EVIDENCE {
+        varchar field_path
+        jsonb locator
+        text quoted_fragment "NULL во всех 13886 строках снимка"
+    }
+    PROPOSAL_REVISIONS {
+        varchar target_dataset
+        varchar target_key
+    }
+    ANY_CANONICAL_RECORD {
+        varchar external_key
+    }
+    DATA_RELEASES {
+        varchar release_key
+        varchar schema_revision
+    }
+    PROF_TEST_SNAPSHOT {
+        varchar release_key "4a9048…:v5"
+    }
+    BROWSER_STORAGE {
+        varchar localStorage
+        varchar sessionStorage
+    }
+    EXTERNAL_ANALYTICS {
+        varchar insights_track "вне репозитория/БД"
+    }
+
+    EDUCATIONAL_PROGRAMS }o..|| DIRECTIONS : "code не уникален; 11 профилей с 12.03.04"
+    STUDY_PLANS }o..|| EDUCATIONAL_PROGRAMS : "profile_code / header_profile_code (48 расхождений)"
+    PROGRAM_OFFERINGS }o..|| DIRECTIONS : "direction_code текст"
+    PROGRAM_OFFERINGS }o..|| DEPARTMENTS : "department_code текст"
+    COMPETITION_POOLS }o..|| DIRECTIONS : "direction_code текст"
+    COMPETITION_POOLS }o..|| DEPARTMENTS : "department_code текст"
+    CURRICULUM_ITEMS }o..|| DEPARTMENTS : "chair_name свободный текст (358 NULL, 12 несопоставленных)"
+    SOURCE_RELATIONSHIPS }o..|| ANY_CANONICAL_RECORD : "source_key/target_key ↔ external_key (7 типов, 3478 строк)"
+    MANUAL_REVIEW_ITEMS }o..|| ANY_CANONICAL_RECORD : "subject_key/target_key/candidate_keys (560 open)"
+    SOURCE_OBSERVATIONS }o..|| ANY_CANONICAL_RECORD : "вложенные ключи в JSONB (167 unresolved)"
+    PROPOSAL_REVISIONS }o..|| ANY_CANONICAL_RECORD : "target_dataset + target_key"
+    SOURCE_EVIDENCE }o..|| ANY_CANONICAL_RECORD : "field_path/locator → строка без обязательного evidence"
+    DATA_RELEASES ||..o| PROF_TEST_SNAPSHOT : "release_key (разные digest: 4a9048 vs 1b44c9)"
+    BROWSER_STORAGE }o..|| ANY_CANONICAL_RECORD : "external_key/release_key в localStorage/sessionStorage"
+    EXTERNAL_ANALYTICS ||..o| BROWSER_STORAGE : "anonymous_id из localStorage"

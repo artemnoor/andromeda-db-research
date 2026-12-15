@@ -1,0 +1,4 @@
+﻿on_delete,fk_count
+CASCADE,141
+RESTRICT,44
+NO ACTION,7

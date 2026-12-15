@@ -1,0 +1,14 @@
+--- P-27: arbitrary release_key and programKey accepted (runtime role; rolled back) ---
+create=created
+resolved={"releaseKey": "audit:not-a-release", "schemaVersion": 1, "recommendations": [{"programKey": "program:missing"}]}
+--- P-27b: runtime role cannot SELECT the result table directly (least privilege) ---
+ERROR:  permission denied for table prof_test_saved_results
+--- P-32: DB trusts caller-supplied payload_sha256 (owner call; rolled back) ---
+first=created
+stored_digest=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+second=conflict
+--- P-28: three unique tokens create three rows (owner; rolled back) ---
+create1=created
+create2=created
+create3=created
+new_rows=3

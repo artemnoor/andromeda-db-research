@@ -1,6 +1,6 @@
 %% ANDROMEDA DB 2.0 · Stage 01 · AS-IS physical ERD
-%% System: andromeda-academic@1183cfc (HEAD a419d3e81b7c), PostgreSQL public schema
-%% Только физические FK/CHECK-связи. Логические связи без FK — в implicit-relationships.mmd.
+%% System: andromeda-academic@70d780f (HEAD d1f4c7a92b60), PostgreSQL 16.12 public schema
+%% Только физические FK/CHECK-связи. PROF_TEST_SAVED_RESULTS: 0 FK (логические связи — implicit-relationships.mmd). Логические связи без FK — в implicit-relationships.mmd.
 %% Полная инвентаризация: schema-inventory.csv, schema-columns.csv, relationships.csv.
 erDiagram
     DATA_RELEASES {
@@ -70,6 +70,15 @@ erDiagram
         varchar event_type
         varchar idempotency_key UK
         uuid resulting_release_id FK
+    }
+
+    PROF_TEST_SAVED_RESULTS {
+        text token_sha256 PK
+        int schema_version
+        text release_key
+        jsonb payload
+        text payload_sha256
+        timestamptz created_at
     }
 
     UNIVERSITIES {

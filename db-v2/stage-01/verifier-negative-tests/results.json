@@ -1,0 +1,206 @@
+{
+  "script": "evidence/tools/test_verifier_negative.py",
+  "source_root_provided": true,
+  "total": 18,
+  "passed": 18,
+  "results": [
+    {
+      "test_id": "CTRL-POS",
+      "description": "clean copy passes verifier",
+      "expected_code": "NO_ERRORS",
+      "exit_code": 0,
+      "detected_codes": [],
+      "passed": true
+    },
+    {
+      "test_id": "N01",
+      "description": "deleted required file",
+      "expected_code": "MISSING_ARTIFACT",
+      "exit_code": 1,
+      "detected_codes": [
+        "BROKEN_LINK",
+        "CHECKSUM_MISMATCH",
+        "CSV_SCHEMA",
+        "MISSING_ARTIFACT"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N02",
+      "description": "invalid JSON format",
+      "expected_code": "CSV_SCHEMA",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "CSV_SCHEMA",
+        "REVISION_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N03",
+      "description": "missing required field/column",
+      "expected_code": "CSV_SCHEMA",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "CSV_SCHEMA"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N04",
+      "description": "empty ID",
+      "expected_code": "EMPTY_ID",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "EMPTY_ID"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N05",
+      "description": "duplicate ID",
+      "expected_code": "DUPLICATE_ID",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "CSV_SCHEMA",
+        "DUPLICATE_ID"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N06",
+      "description": "broken relative link",
+      "expected_code": "BROKEN_LINK",
+      "exit_code": 1,
+      "detected_codes": [
+        "BROKEN_LINK",
+        "CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N07",
+      "description": "wrong table name / unknown FK target",
+      "expected_code": "UNKNOWN_TABLE",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "UNKNOWN_TABLE"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N08",
+      "description": "nonexistent function/symbol in source locator",
+      "expected_code": "SOURCE_SYMBOL_MISSING",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "SOURCE_SYMBOL_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N09",
+      "description": "wrong percentage in quantitative claim",
+      "expected_code": "CLAIM_MISMATCH",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "CLAIM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N10",
+      "description": "substituted SQL result row",
+      "expected_code": "SQL_RESULT_MISMATCH",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "SQL_RESULT_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N11",
+      "description": "wrong schema revision",
+      "expected_code": "REVISION_MISMATCH",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "REVISION_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N12",
+      "description": "corrupted Mermaid ER diagram",
+      "expected_code": "MERMAID_SYNTAX",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "MERMAID_SYNTAX"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N13",
+      "description": "wrong checksum in manifest",
+      "expected_code": "CHECKSUM_MISMATCH",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N14",
+      "description": "local path / sensitive literal",
+      "expected_code": "SENSITIVE_LITERAL",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "SENSITIVE_LITERAL"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N15",
+      "description": "GitHub token pattern",
+      "expected_code": "SECRET",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "SECRET"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N16",
+      "description": "binary/dump file included",
+      "expected_code": "BINARY_FILE",
+      "exit_code": 1,
+      "detected_codes": [
+        "BINARY_FILE",
+        "CHECKSUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "test_id": "N17",
+      "description": "unconfirmed critical P0 claim",
+      "expected_code": "UNCONFIRMED_P0",
+      "exit_code": 1,
+      "detected_codes": [
+        "CHECKSUM_MISMATCH",
+        "UNCONFIRMED_P0"
+      ],
+      "passed": true
+    }
+  ]
+}

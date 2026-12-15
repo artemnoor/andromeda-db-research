@@ -1,0 +1,15 @@
+{
+  "revision": "70d780f / d1f4c7a92b60",
+  "database": "academic_data_audit_dev",
+  "pg_version": "16.12",
+  "orm_tables": 82,
+  "db_public_tables": 83,
+  "orm_only_tables": [],
+  "db_only_tables": [
+    "academic_data_alembic_version"
+  ],
+  "column_differences": 0,
+  "prof_test_saved_results_in_orm": true,
+  "prof_test_saved_results_columns": 6,
+  "note": "Сверка SQLAlchemy Base.metadata (andromeda_db.models) с information_schema.columns PG16 после 17 миграций; вне ORM только служебная academic_data_alembic_version."
+}

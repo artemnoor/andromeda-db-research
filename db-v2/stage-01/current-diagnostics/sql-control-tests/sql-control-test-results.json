@@ -1,0 +1,485 @@
+[
+  {
+    "test_id": "CT01",
+    "dq": "DQ02",
+    "title": "duplicate codes (single release)",
+    "status": "PASS",
+    "expected": [
+      [
+        "A",
+        2,
+        2,
+        1,
+        "P1 | P2"
+      ]
+    ],
+    "actual": [
+      [
+        "A",
+        2,
+        2,
+        1,
+        "P1 | P2"
+      ]
+    ],
+    "columns": [
+      "code",
+      "rows",
+      "distinct_names",
+      "distinct_directions",
+      "names"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT02",
+    "dq": "DQ02",
+    "title": "two releases: missing release_id filter",
+    "status": "FAIL_KNOWN",
+    "expected": "per active release: 2 rows, 2 names, 1 direction",
+    "actual": [
+      [
+        "A",
+        4,
+        2,
+        2,
+        "P1 | P2"
+      ]
+    ],
+    "columns": [
+      "code",
+      "rows",
+      "distinct_names",
+      "distinct_directions",
+      "names"
+    ],
+    "note": "Запрос группирует обе ревизии: rows=4, distinct_directions=2; для мультирелизной БД требуется фильтр active release."
+  },
+  {
+    "test_id": "CT03",
+    "dq": "DQ11",
+    "title": "offering join counts",
+    "status": "PASS",
+    "expected": [
+      [
+        "exact",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "unresolved",
+        2,
+        0,
+        2,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "exact",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "unresolved",
+        2,
+        0,
+        2,
+        1
+      ]
+    ],
+    "columns": [
+      "catalog_join_status",
+      "offerings",
+      "with_program",
+      "with_direction",
+      "with_department"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT04",
+    "dq": "DQ13",
+    "title": "two releases: coverage mixed across releases",
+    "status": "FAIL_KNOWN",
+    "expected": "active release: 2 rows_total, 1 or 2 with_evidence (100% or 50%)",
+    "actual": [
+      "directions",
+      4,
+      3
+    ],
+    "columns": [
+      "entity",
+      "rows_total",
+      "with_evidence"
+    ],
+    "note": "Запрос не фильтрует release: 4 rows_total и 3 with_evidence (смешение выпусков)."
+  },
+  {
+    "test_id": "CT05",
+    "dq": "DQ14",
+    "title": "resolved rows included despite 'open' title",
+    "status": "FAIL_KNOWN",
+    "expected": "only status=open: issue_a 1, issue_b 1",
+    "actual": [
+      [
+        "open",
+        "issue_b",
+        1,
+        1
+      ],
+      [
+        "resolved",
+        "issue_a",
+        1,
+        0
+      ],
+      [
+        "open",
+        "issue_a",
+        1,
+        0
+      ]
+    ],
+    "columns": [
+      "status",
+      "issue_code",
+      "items",
+      "no_subject"
+    ],
+    "note": "В запросе нет WHERE status='open'; resolved попадает в выдачу с заголовком «Открытые»."
+  },
+  {
+    "test_id": "CT06",
+    "dq": "DQ21",
+    "title": "study_plans aliases reuse curriculum column names",
+    "status": "FAIL_KNOWN",
+    "expected": "semantic fields: total_academic_hours NULL=1, semester_count NULL=0, education_year NULL=1, profile_name_in_plan NULL=0",
+    "actual": {
+      "scope": "study_plans",
+      "null_hours": 1,
+      "null_credits": 0,
+      "null_semester": 1,
+      "null_chair": 0,
+      "zero_hours": 0,
+      "zero_credits": 0
+    },
+    "columns": [
+      "scope",
+      "null_hours",
+      "null_credits",
+      "null_semester",
+      "null_chair",
+      "zero_hours",
+      "zero_credits"
+    ],
+    "note": "Алиасы null_credits/null_semester/null_chair для study_plans на самом деле означают semester_count/education_year/profile_name_in_plan."
+  },
+  {
+    "test_id": "CT07",
+    "dq": "DQ22",
+    "title": "NULL and zero are distinct",
+    "status": "PASS",
+    "expected": [
+      [
+        "competition_pools",
+        1,
+        1,
+        3
+      ],
+      [
+        "tuition_assertions",
+        1,
+        1,
+        3
+      ],
+      [
+        "admission_statistics",
+        1,
+        1,
+        3
+      ],
+      [
+        "historical_admission_statistics",
+        1,
+        1,
+        3
+      ]
+    ],
+    "actual": [
+      [
+        "competition_pools",
+        1,
+        1,
+        3
+      ],
+      [
+        "tuition_assertions",
+        1,
+        1,
+        3
+      ],
+      [
+        "admission_statistics",
+        1,
+        1,
+        3
+      ],
+      [
+        "historical_admission_statistics",
+        1,
+        1,
+        3
+      ]
+    ],
+    "columns": [
+      "entity",
+      "null_values",
+      "zero_values",
+      "total"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT08",
+    "dq": "DQ32",
+    "title": "NULL and inverted periods",
+    "status": "PASS",
+    "expected": [
+      "tuition_assertions",
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "actual": [
+      "tuition_assertions",
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "columns": [
+      "tbl",
+      "null_valid_from",
+      "null_valid_to",
+      "null_observed_at",
+      "inverted_period",
+      "distinct_ingested_at"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT09",
+    "dq": "DQ50",
+    "title": "naive join intentionally multiplies places",
+    "status": "PASS",
+    "expected": [
+      [
+        130,
+        200,
+        1,
+        2,
+        3,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        130,
+        200,
+        1,
+        2,
+        3,
+        0
+      ]
+    ],
+    "columns": [
+      "sum_pool_places",
+      "sum_over_links",
+      "pools_with_multiple_offerings",
+      "max_offerings_per_pool",
+      "total_links",
+      "explicit_quota_rows"
+    ],
+    "note": "sum_over_links=200 — намеренно наивный JOIN, не фактическая сумма мест; 1 пул с >1 связью (у пула 2 places NULL, но связь одна)."
+  },
+  {
+    "test_id": "CT10",
+    "dq": "DQ51",
+    "title": "nullable subquery + NOT IN",
+    "status": "FAIL_KNOWN",
+    "expected": "nullable столбец offering_id: offerings_without_pool=1 (offering 2), pools_without_offering=1 (pool 2), target_without=1",
+    "actual": [
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "columns": [
+      "offerings_without_pool",
+      "pools_without_offering",
+      "offering_scope_pools_unlinked",
+      "target_scope_pools_without_offering"
+    ],
+    "note": "При NULL в подзапросе NOT IN возвращает пустой результат: offerings_without_pool=0. В текущей схеме offering_id NOT NULL, но запрос хрупкий; исправить на NOT EXISTS."
+  },
+  {
+    "test_id": "CT11",
+    "dq": "DQ51",
+    "title": "normal non-null links",
+    "status": "PASS",
+    "expected": [
+      [
+        0,
+        2,
+        1,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        0,
+        2,
+        1,
+        1
+      ]
+    ],
+    "columns": [
+      "offerings_without_pool",
+      "pools_without_offering",
+      "offering_scope_pools_unlinked",
+      "target_scope_pools_without_offering"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT12",
+    "dq": "DQ61",
+    "title": "locator/quote/observed_at counts",
+    "status": "PASS",
+    "expected": [
+      [
+        "source_backed",
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        "manual_review",
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "source_backed",
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        "manual_review",
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "columns": [
+      "verification_status",
+      "evidence",
+      "no_locator",
+      "no_quote",
+      "no_claim",
+      "no_observed_at"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT13",
+    "dq": "DQ62",
+    "title": "observations without artifact",
+    "status": "PASS",
+    "expected": [
+      [
+        "ds1",
+        2,
+        1
+      ],
+      [
+        "ds2",
+        1,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        "ds1",
+        2,
+        1
+      ],
+      [
+        "ds2",
+        1,
+        1
+      ]
+    ],
+    "columns": [
+      "dataset_name",
+      "observations",
+      "without_artifact"
+    ],
+    "note": ""
+  },
+  {
+    "test_id": "CT14",
+    "dq": "DQ70",
+    "title": "ON UPDATE omitted from grouping",
+    "status": "FAIL_KNOWN",
+    "expected": "title promises ON DELETE / ON UPDATE; result has only on_delete column and aggregates all on_update rules together",
+    "actual": [
+      [
+        "CASCADE",
+        1
+      ]
+    ],
+    "columns": [
+      "on_delete",
+      "fk_count"
+    ],
+    "note": "Добавить confupdtype в select/group by (или исправить заголовок)."
+  },
+  {
+    "test_id": "CT15",
+    "dq": "DQ72",
+    "title": "hardcoded table list excludes other release-scoped tables",
+    "status": "INFO_SCOPE_PARTIAL",
+    "expected": "comprehensive check of 67 release_id tables finds 2 unguarded; DQ72 checks only hardcoded 23-name list and omits achievement_evidence",
+    "actual": [
+      [
+        "directions"
+      ]
+    ],
+    "columns": [
+      "table_name"
+    ],
+    "note": "DQ72 — частичная проверка канонического списка; для P-01 использовать широкий запрос по release_id (57 из 67 без guard)."
+  }
+]

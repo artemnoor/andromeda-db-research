@@ -1,37 +1,41 @@
-# Происхождение проверенного исходного кода и сверка с актуальной Андромедой
+# Происхождение исходного кода и версии данных
 
-## Проверенный снимок
+## 1. Проверяемый публичный продукт (`v1.0.1`)
 
-- Репозиторий-источник снимка: локальная рабочая копия Андромеды (monorepo academic-data), зафиксированная для Stage 01.
-- **Commit SHA проверенного исходного кода:** `1183cfcdee9e6673824720daddf6d68b12d897a8` (2026-10-27, «publish current Andromeda production application»).
-- Контекст снимка: 16 Alembic-миграций (head `a419d3e81b7c`), 81 ORM-модель, 82 public-таблицы, API `/api/v1` (27 GET-путей), `apps/web-react-poc` и `apps/web`.
-- В рабочем дереве снимка присутствовали незакоммиченные изменения frontend; состав изменений и сам снимок как исходный код продукта в публичный репозиторий не переносятся.
-- Проверенный bundle снимка: `data/bmstu-2026`, 22 024 нормализованные записи, digest `1b44c9ecbe03136acd31ce0898fa65975b7ed2d9d7a164c458da575e68bae5e0`; dry-run release `bmstu-2026:1b44c9ec…:bmstu-2026-bundle-v5`.
+- **Репозиторий:** `https://github.com/artemnoor/andromeda` (публичный).
+- **Ветка/коммит:** `main` `70d780f3d0c59f3ca2b6b8428136d039af93cfd7`, тег `v1.0.1`, 2026-12-12.
+- **Схема:** 17 Alembic-миграций, head `d1f4c7a92b60`; PostgreSQL 16 (проверено на 16.12); 83 public-таблицы, 733 колонки, 582 ограничения, 340 индексов, 19 триггеров, 9 custom-функций, 4 app-роли, 57 `academic_read` views, 57 `directus_read` таблиц.
+- **Структура:** `backend/` (domain, packages/*, services/api, services/ingestion, services/ingestion-cli, services/site-editor, services/sqladmin, platform/directus, tests, data/bmstu-2026) и `frontend/` (React; прежний vanilla — `frontend/legacy/`).
+- **Публичная история:** один консолидированный коммит; commit `1183cfc` в публичной истории отсутствует, поэтому сверка выполнена по содержимому файлов/схемы (см. `current-version-delta.md`).
 
-## Актуальная публичная Андромеда
+## 2. Исторический проверенный снимок Stage 01 (`1183cfc`)
 
-- Репозиторий: `https://github.com/artemnoor/andromeda` (публичный).
-- Ветка `main`: commit `70d780f3d0c59f3ca2b6b8428136d039af93cfd7`, тег `v1.0.1`, дата 2026-12-12.
-- Структура: `backend/` (domain, packages/contracts, packages/db, packages/release-bundles, services/api, services/ingestion, services/ingestion-cli, services/site-editor, services/sqladmin, platform/directus, tests, data/bmstu-2026) и `frontend/` (React-приложение; предыдущая версия — `frontend/legacy/`).
+- **Commit SHA:** `1183cfcdee9e6673824702daddf6d68b12d897a8` (2026-10-27, «publish current Andromeda production application»); чистый архив без незакоммиченных frontend-изменений рабочего дерева.
+- **Схема:** 16 миграций, head `a419d3e81b7c`; 81 ORM-таблица, 82 public-таблицы, 727 колонок, 575 ограничений, 339 индексов, 19 триггеров, 7 custom-функций.
+- **Bundle снимка:** `data/bmstu-2026`, 22 024 нормализованные записи, 551 source artifact, 560 manual_review; digest `1b44c9ec…` (из-за CRLF в файлах), dry-run release `bmstu-2026:1b44c9ec…:bmstu-2026-bundle-v5`.
+- **Snapshot профтеста снимка:** 152/127/25, 14 520 строк, release_key `4a904806…` — не совпадал с digest bundle (P-21).
+- **Исторические артефакты:** `historical/snapshot-1183cfc/`; исторические SQL-результаты v3 (`de41afbb52c8`) — `data-quality/`.
 
-## Что совпадает
+## 3. Соответствие `1183cfc` → `70d780f` (`v1.0.1`)
 
-- Все **16 из 16** миграций проверенного снимка присутствуют в `backend/packages/db/migrations/versions` публичной Андромеды; SHA-256 содержимого (с нормализацией CRLF→LF) совпадает для всех 16 файлов.
-- Сохраняются базовые сущности и контракты академического каталога: 152 программы, 53 направления, 77 кафедр, 28 JSONL-наборов данных, 81 дерево требований, 3 478 явных связей.
-- Документация архитектуры/data-model/операций в публичной версии развивает те же документы, что и проверенный снимок.
+| Аспект | `1183cfc` | `70d780f` (`v1.0.1`) | Вывод |
+| --- | --- | --- | --- |
+| Миграции | 16, head `a419d3e81b7c` | 17, head `d1f4c7a92b60` | 16/16 файлов миграций идентичны (SHA-256 после LF); добавлена `d1f4c7a92b60_add_prof_test_saved_results` |
+| Таблицы/колонки | 82 / 727 | 83 / 733 | +`prof_test_saved_results` (6 колонок, 7 ограничений, 1 индекс, 0 FK) |
+| Функции | 7 | 9 | +`prof_test_saved_result_create`, `prof_test_saved_result_resolve` (SECURITY DEFINER; EXECUTE только `andromeda_api_runtime`) |
+| ORM | 81 таблица | 82 таблицы | +`ProfTestSavedResultModel`; ORM↔БД совпадает |
+| API | 27 GET, `/api/v1` GET-only | 29 путей: 27 GET + 2 POST prof-test | документация ошибочно заявляет GET-only (P-29) |
+| Сервисы | API/ingestion/ingestion-cli | +`services/site-editor`, `services/sqladmin` | отдельные single-admin сервисы; `site-editor` без `defaults.json` (P-31) |
+| Bundle `backend/data/bmstu-2026` | 35 файлов; JSONL 22 024 строки / 551 artifact | те же 35 файлов; JSONL/validation_report идентичны после CRLF→LF | **данные не изменились**; digest изменился `1b44c9ec`→`296d966d` только из-за переводов строк |
+| `validation_report.json` | 21 918 records / 498 artifacts (stale) | те же 21 918 / 498 | не соответствует фактическому validate 22 024/551 (P-30) |
+| Snapshot профтеста | 152/127/25, 14 520; `4a904806…` | 152/130/22, 14 916; `8431e244…` | v1.0.1 snapshot новее checked-in bundle (`296d966d…`); mismatch сохраняется (P-21) |
+| PG16 | не проверялся (PG17 bypass) | 16.12: миграции/импорт/права/тесты/диагностика | P-20 закрыт; 289 тестов passed, P-33 (stale ожидания), 9 skipped BLOCKED |
+| Проблемы | 21 публичная (4 исключены) | 29 публичных (0 P0, 6 P1, 19 P2, 4 P3) | реестр переработан, классификации по новой таксономии, история — `problem-status-delta.csv` |
 
-## Что изменилось после проверенного снимка
+**Вывод:** `1183cfc` — непосредственный предшественник публичной `v1.0.1` по линии 16 миграций и академического домена, но НЕ полный эквивалент: добавлены новая таблица/функции, POST prof-test API, сервисы site-editor/sqladmin, изменены публикация/классификация/ingestion/frontend/документация. Все выводы Stage 01 в основных файлах относятся к `70d780f` / `d1f4c7a92b60`, кроме явно помеченных historical v3 (`de41afbb52c8`) и audited snapshot (`1183cfc`). Перед Stage 02 дельта-проверка выполнена в объёме, описанном в `current-version-delta.md`; непроверенные области перечислены там и в `OPEN_QUESTIONS.md`.
 
-| Изменение | Проверенный снимок `1183cfc` | Публичная Андромеда `70d780f` (`v1.0.1`) |
-| --- | --- | --- |
-| Head Alembic | `a419d3e81b7c` (16 миграций) | `d1f4c7a92b60` (17 миграций) |
-| Новая миграция | нет | `d1f4c7a92b60_add_prof_test_saved_results.py` (down_revision `a419d3e81b7c`): таблица `prof_test_saved_results` и функции сохранения/чтения результата профтеста; доступ ролям закрыт |
-| Структура | monorepo `apps/`, `packages/`, `services/`, `domain/`, `platform/` | разделение на `backend/` и `frontend/`; `frontend/legacy/` |
-| Сервисы | API, ingestion, ingestion-cli | добавлены `services/site-editor` и `services/sqladmin` |
-| Зависимости frontend | React Router 7.18.4 и др. | обновлены зависимости, React Router 7.18.7; версия приложения 1.0.1 |
-| Bundle/данные | 22 024 записи, 551 source artifact, digest `1b44c9ec…` | `validation_report.json`: 21 918 записей, 498 source artifacts; в публичном snapshot профтеста release_key `8431e244…`, 152/130/22 профиля/плана, 14 916 строк |
-| Snapshot профтеста | release_key `4a904806…:bmstu-2026-bundle-v5`, 127 выбранных планов, 25 unavailable, 14 520 строк | release_key `8431e244…:bmstu-2026-bundle-v5`, 130 выбранных планов, 22 unavailable, 14 916 строк |
+## 4. Контрольные суммы/воспроизводимость
 
-## Вывод
-
-Проверенный commit `1183cfc` является непосредственным предшественником публичной Андромеды `v1.0.1` по линии схемы и академического домена: все 16 проверенных миграций вошли в публичный репозиторий без изменений. Однако сам commit `1183cfc` в публичной истории отсутствует (история консолидирована), а публичная версия содержит новую миграцию `d1f4c7a92b60`, новые сервисы и изменённые данные/снимок профтеста. **Stage 01 относится к снимку `1183cfc`; новая миграция и изменения `v1.0.1` в его объём не входили.** Перед этапом 02 требуется отдельная дельта-проверка публичной версии (см. `OPEN_QUESTIONS.md` Q-003).
+- `evidence/checksums.sha256` — SHA-256 всех публичных файлов пакета (кроме генерируемых отчётов/манифеста/инструментов).
+- `evidence/source-locators.csv` — 35 локаторов ключевых файлов/функций/классов/документов `70d780f`; проверяются `verify_artifacts.py --source-root <andromeda>`.
+- `current-test-results/` — журналы PG16-миграций, импорта, тестов, bundle validate/dry-run, snapshot header; `current-diagnostics/` — 39 SQL-диагностик и контрольные тесты.

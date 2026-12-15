@@ -1,0 +1,17 @@
+
+> andromeda-web@1.0.1 test
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.0.3 <local-path>
+
+
+ Test Files  24 passed (24)
+      Tests  199 passed (199)
+   Start at  03:13:35
+   Duration  15.29s (environment 73%, import 17%, tests 6%, transform 4%)
+
+Environment  jsdom was created 24 times · 75.12s total, 73% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

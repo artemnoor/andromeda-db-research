@@ -1,0 +1,13 @@
+﻿table_name,has_valid_from,has_observed_at
+admission_documents,False,False
+catalog_courses,False,False
+competition_pool_offerings,False,False
+curriculum_items,False,False
+departments,False,False
+direction_departments,False,False
+directions,False,False
+educational_program_departments,False,False
+educational_programs,False,False
+program_offerings,False,False
+study_plans,False,False
+universities,False,False

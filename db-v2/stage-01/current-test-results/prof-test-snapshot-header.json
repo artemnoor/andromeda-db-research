@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "release": {
+    "release_key": "bmstu-2026:8431e244aaa8a208e1f8208347fdc516d00b959f8005555c95e4a70b48e724e5:bmstu-2026-bundle-v5",
+    "source_bundle_sha256": "8431e244aaa8a208e1f8208347fdc516d00b959f8005555c95e4a70b48e724e5",
+    "mapper_version": "bmstu-2026-bundle-v5",
+    "activated_at": "2026-11-29T04:37:24.315578+03:00"
+  },
+  "taxonomy": {
+    "taxonomy_key": "bmstu-subject-domain-16",
+    "taxonomy_version": "v1"
+  },
+  "generated_at": "2026-11-29T01:38:15.907Z",
+  "source_curriculum_sha256": "dcb005d7789156ebf6a14735b10d52c063f004790ea4881abd94742118c1b342",
+  "program_count": 152,
+  "selected_plan_count": 130,
+  "unavailable_program_count": 22,
+  "total_curriculum_rows": 14916,
+  "classified_rows": 9330,
+  "assigned_rows": 13080,
+  "review_rows": 3750,
+  "profiles_count": 130,
+  "note": "Только заголовок/счётчики публичного snapshot v1.0.1; массив profiles (127/130 записей) не копируется. Файл нужен для проверки quantitative claims."
+}
