@@ -1,6 +1,6 @@
 {
-  "total_mutants": 16,
-  "killed": 16,
+  "total_mutants": 20,
+  "killed": 20,
   "survived": 0,
   "all_killed": true,
   "note": "Mutations applied only to isolated temp copies of stage-02; working tree unchanged. Each mutant was run with targeted behavioral tests.",
@@ -19,7 +19,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E\nE         At index 0 diff: 'exact' != 'indeterminate'\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:63: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places\n1 failed, 2 passed in 0.69s"
+      "output_tail": "E\nE         At index 0 diff: 'exact' != 'indeterminate'\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:63: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places\n1 failed, 2 passed in 0.70s"
     },
     {
       "id": "M02",
@@ -34,7 +34,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E               assert 100 == 60\n\ntests\\test_place_aggregation.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\n3 failed, 27 passed in 0.70s"
+      "output_tail": "E               assert 100 == 60\n\ntests\\test_place_aggregation.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\n3 failed, 31 passed in 0.74s"
     },
     {
       "id": "M03",
@@ -50,7 +50,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_place_aggregation.py:191: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_unknown_is_not_zero - AssertionE...\nFAILED tests/test_place_aggregation.py::test_property_unknown_quantity_not_zero\n2 failed, 1 passed in 4.19s"
+      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_place_aggregation.py:191: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_unknown_is_not_zero - AssertionE...\nFAILED tests/test_place_aggregation.py::test_property_unknown_quantity_not_zero\n2 failed, 1 passed in 4.65s"
     },
     {
       "id": "M04",
@@ -65,7 +65,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E\nE         - indeterminate\nE         + exact\n\ntests\\test_place_aggregation.py:220: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c1_same_scope_independent_allocations_not_merged\n1 failed, 1 passed in 0.65s"
+      "output_tail": "E\nE         - indeterminate\nE         + exact\n\ntests\\test_place_aggregation.py:220: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c1_same_scope_independent_allocations_not_merged\n1 failed, 1 passed in 0.76s"
     },
     {
       "id": "M05",
@@ -80,7 +80,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E         - indeterminate\nE         + exact)\n\ntests\\test_place_aggregation.py:259: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-14] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection\n2 failed, 28 passed in 0.69s"
+      "output_tail": "E         - indeterminate\nE         + exact)\n\ntests\\test_place_aggregation.py:259: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-14] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection\n2 failed, 32 passed in 0.81s"
     },
     {
       "id": "M06",
@@ -95,7 +95,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "tests\\test_place_aggregation.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-15] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-22] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-23] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size\n5 failed, 25 passed in 0.72s"
+      "output_tail": "tests\\test_place_aggregation.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-15] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-22] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-23] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size\n5 failed, 29 passed in 0.87s"
     },
     {
       "id": "M07",
@@ -110,7 +110,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:143: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie\nFAILED tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate\n2 failed in 0.63s"
+      "output_tail": "E         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:143: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie\nFAILED tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate\n2 failed in 0.78s"
     },
     {
       "id": "M08",
@@ -125,7 +125,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E               seed=0,  # or any other generated value\nE           )\n\ntests\\test_property_metamorphic.py:134: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent\nFAILED tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order\n2 failed in 5.29s"
+      "output_tail": "E               seed=0,  # or any other generated value\nE           )\n\ntests\\test_property_metamorphic.py:134: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent\nFAILED tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order\n2 failed in 6.36s"
     },
     {
       "id": "M09",
@@ -140,7 +140,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_property_metamorphic.py:151: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation\nFAILED tests/test_property_metamorphic.py::test_property_campaigns_never_mixed\n2 failed in 3.58s"
+      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_property_metamorphic.py:151: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation\nFAILED tests/test_property_metamorphic.py::test_property_campaigns_never_mixed\n2 failed in 4.53s"
     },
     {
       "id": "M10",
@@ -155,7 +155,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E             - exact\nE             + indeterminate\n\ntests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_versioned_change_after_publication\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-06] - Asserti...\n2 failed, 28 passed in 0.68s"
+      "output_tail": "E             - exact\nE             + indeterminate\n\ntests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_versioned_change_after_publication\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-06] - Asserti...\n2 failed, 32 passed in 0.80s"
     },
     {
       "id": "M11",
@@ -170,7 +170,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E         Left contains one more item: {'id': 'x', 'observed_at': '2026-01-01T00:00:00+00:00', 'status': 'accepted', 'valid_from': '2026-01-01', ...}\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:215: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time\nFAILED tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed\n2 failed in 0.68s"
+      "output_tail": "E         Left contains one more item: {'id': 'x', 'observed_at': '2026-01-01T00:00:00+00:00', 'status': 'accepted', 'valid_from': '2026-01-01', ...}\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:215: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time\nFAILED tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed\n2 failed in 0.81s"
     },
     {
       "id": "M12",
@@ -185,7 +185,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E        +  where 1 = len([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\nE        +    where [{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}] = history([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\n\ntests\\test_temporal_identity.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query\nFAILED tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge\n2 failed in 0.64s"
+      "output_tail": "E        +  where 1 = len([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\nE        +    where [{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}] = history([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\n\ntests\\test_temporal_identity.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query\nFAILED tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge\n2 failed in 0.77s"
     },
     {
       "id": "M13",
@@ -200,7 +200,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E         - exception_applied\nE         + not_eligible)\n\ntests\\test_requirements.py:318: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied\nFAILED tests/test_requirements.py::test_mixed_priority_exception_higher_wins\n2 failed in 0.62s"
+      "output_tail": "E         - exception_applied\nE         + not_eligible)\n\ntests\\test_requirements.py:318: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied\nFAILED tests/test_requirements.py::test_mixed_priority_exception_higher_wins\n2 failed in 0.75s"
     },
     {
       "id": "M14",
@@ -214,7 +214,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E\nE         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:180: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied\n1 failed in 0.62s"
+      "output_tail": "E\nE         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:180: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied\n1 failed in 0.75s"
     },
     {
       "id": "M15",
@@ -229,7 +229,7 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:183: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs\nFAILED tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged\n2 failed in 0.67s"
+      "output_tail": "E         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:183: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs\nFAILED tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged\n2 failed in 0.79s"
     },
     {
       "id": "M16",
@@ -243,7 +243,73 @@
       "killed": true,
       "outcome": "KILLED",
       "test_returncode": 1,
-      "output_tail": "E\nE         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:193: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_candidate_requires_both_decision_and_evidence\n1 failed in 0.63s"
+      "output_tail": "E\nE         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:193: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_candidate_requires_both_decision_and_evidence\n1 failed in 0.79s"
+    },
+    {
+      "id": "M17",
+      "description": "Missing query_kind is silently defaulted to aggregate_capacity",
+      "invariant": "INV-ADM-002 (query_kind mandatory; no implicit default)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_edge_cases_02_1.py::test_missing_query_kind_is_rejected_without_default",
+        "tests/test_edge_cases_02_1.py::test_query_kind_empty_or_unknown_rejected",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": ">           with pytest.raises(AllocationInputError):\nE           Failed: DID NOT RAISE <class 'place_aggregation.AllocationInputError'>\n\ntests\\test_edge_cases_02_1.py:212: Failed\n=========================== short test summary info ===========================\nFAILED tests/test_edge_cases_02_1.py::test_missing_query_kind_is_rejected_without_default\nFAILED tests/test_edge_cases_02_1.py::test_query_kind_empty_or_unknown_rejected\n2 failed, 33 passed in 0.83s"
+    },
+    {
+      "id": "M18",
+      "description": "Incomplete coverage of requested targets is ignored for exactness",
+      "invariant": "INV-ADM-002 (union completeness != requested target coverage completeness)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_edge_cases_02_1.py::test_incomplete_requested_target_coverage_is_not_exact",
+        "tests/test_edge_cases_02_1.py::test_incomplete_coverage_for_aggregate_and_pool_queries",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E             + exact\n\ntests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_edge_cases_02_1.py::test_incomplete_requested_target_coverage_is_not_exact\nFAILED tests/test_edge_cases_02_1.py::test_incomplete_coverage_for_aggregate_and_pool_queries\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-26] - Asserti...\n3 failed, 32 passed in 0.81s"
+    },
+    {
+      "id": "M19",
+      "description": "Missing, unknown or invalid query context is ignored instead of invalid_context",
+      "invariant": "INV-ADM-002 (campaign_ref and as_of mandatory known context; invalid_context)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_edge_cases_02_1.py::test_missing_campaign_ref_is_invalid_context_not_exact",
+        "tests/test_edge_cases_02_1.py::test_missing_as_of_is_invalid_context_not_exact",
+        "tests/test_edge_cases_02_1.py::test_unknown_query_context_value_is_invalid_context",
+        "tests/test_edge_cases_02_1.py::test_invalid_as_of_is_invalid_context_not_exact",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "tests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_edge_cases_02_1.py::test_missing_campaign_ref_is_invalid_context_not_exact\nFAILED tests/test_edge_cases_02_1.py::test_missing_as_of_is_invalid_context_not_exact\nFAILED tests/test_edge_cases_02_1.py::test_unknown_query_context_value_is_invalid_context\nFAILED tests/test_edge_cases_02_1.py::test_invalid_as_of_is_invalid_context_not_exact\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-27] - Asserti...\n5 failed, 32 passed in 0.82s"
+    },
+    {
+      "id": "M20",
+      "description": "Unknown/missing allocation campaign is excluded or counted instead of uncertain",
+      "invariant": "INV-ADM-002 / INV-TMP-002 (unknown allocation context -> uncertain_scope, not exact)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_edge_cases_02_1.py::test_unknown_allocation_campaign_is_not_exact_even_with_query_campaign",
+        "tests/test_edge_cases_02_1.py::test_unknown_and_missing_allocation_campaign_block_exact",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E             - indeterminate\nE             + not_applicable\n\ntests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_edge_cases_02_1.py::test_unknown_and_missing_allocation_campaign_block_exact\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-28] - Asserti...\n2 failed, 33 passed in 0.84s"
     }
   ]
 }

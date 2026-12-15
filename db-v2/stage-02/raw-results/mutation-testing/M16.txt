@@ -12,4 +12,4 @@ E         + confirmed)
 tests\test_temporal_identity.py:193: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_temporal_identity.py::test_candidate_requires_both_decision_and_evidence
-1 failed in 0.63s
+1 failed in 0.79s

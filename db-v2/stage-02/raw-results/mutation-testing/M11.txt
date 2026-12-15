@@ -12,4 +12,4 @@ tests\test_property_metamorphic.py:215: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time
 FAILED tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed
-2 failed in 0.68s
+2 failed in 0.81s

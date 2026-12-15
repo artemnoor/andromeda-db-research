@@ -12,4 +12,4 @@ tests\test_requirements.py:318: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied
 FAILED tests/test_requirements.py::test_mixed_priority_exception_higher_wins
-2 failed in 0.62s
+2 failed in 0.75s

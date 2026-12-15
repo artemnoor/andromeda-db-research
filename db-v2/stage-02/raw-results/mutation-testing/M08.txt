@@ -12,4 +12,4 @@ tests\test_property_metamorphic.py:134: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent
 FAILED tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order
-2 failed in 5.29s
+2 failed in 6.36s

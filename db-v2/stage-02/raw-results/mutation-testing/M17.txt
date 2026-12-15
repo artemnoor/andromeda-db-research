@@ -1,0 +1,15 @@
+M17 KILLED
+Description: Missing query_kind is silently defaulted to aggregate_capacity
+Invariant: INV-ADM-002 (query_kind mandatory; no implicit default)
+File: validation/place_aggregation.py
+Tests: tests/test_edge_cases_02_1.py::test_missing_query_kind_is_rejected_without_default, tests/test_edge_cases_02_1.py::test_query_kind_empty_or_unknown_rejected, tests/test_place_aggregation.py::test_reference_cases
+Killed: True
+
+>           with pytest.raises(AllocationInputError):
+E           Failed: DID NOT RAISE <class 'place_aggregation.AllocationInputError'>
+
+tests\test_edge_cases_02_1.py:212: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_edge_cases_02_1.py::test_missing_query_kind_is_rejected_without_default
+FAILED tests/test_edge_cases_02_1.py::test_query_kind_empty_or_unknown_rejected
+2 failed, 33 passed in 0.83s

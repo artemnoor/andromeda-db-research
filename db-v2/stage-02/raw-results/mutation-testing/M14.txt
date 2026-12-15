@@ -12,4 +12,4 @@ E         + exception_applied)
 tests\test_requirements.py:180: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied
-1 failed in 0.62s
+1 failed in 0.75s

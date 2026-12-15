@@ -26,15 +26,26 @@
 - `target_refs` — предмет утверждения; `beneficiary_refs` — получатели (для общего пула);
 - `drive/context`: `campaign_ref`, `valid_period`, `funding_type_ref`, `quota_type_ref`, `status`.
 
-`ADM-010.query_kind` обязателен: `pool_capacity`, `accessible_competition_capacity`, `dedicated_allocation`, `sum_dedicated_allocations`, `aggregate_capacity`, `observed_enrollment`, `single_allocation`. Значение `exact` всегда сопровождается `query_kind`, `completeness=complete`, `included`, `excluded`, `reasons` и доказанной областью. Отсутствие dedicated-распределения → `unknown`, не 0 и не вместимость общего пула.
+`ADM-010.query_kind` обязателен: `pool_capacity`, `accessible_competition_capacity`, `dedicated_allocation`, `sum_dedicated_allocations`, `aggregate_capacity`, `observed_enrollment`, `single_allocation`. Отсутствующее, пустое, нестроковое или неподдерживаемое значение — ошибка входа (`AllocationInputError`); неявный default (включая `aggregate_capacity`) запрещён. Значение `exact` всегда сопровождается `query_kind`, `completeness=complete`, `included`, `excluded`, `reasons` и доказанной областью. Отсутствие dedicated-распределения → `unknown`, не 0 и не вместимость общего пула.
+
+**Условия допустимости `exact` (все обязательны):**
+
+1. `query_kind` явно задан и поддерживается; `target_ids` непусты.
+2. `query_context` содержит известные непустые `campaign_ref` и корректный `as_of` (ISO-дата). Отсутствие или неизвестное значение required-параметра → `invalid_context` (`missing_query_context:<dim>`, `unknown_query_context:<dim>`); неизвестный wrapper любого фильтра → `invalid_context`; некорректная дата → `invalid_context` (`invalid_query_context:as_of`). Верхнеуровневые `campaign_ref`/`as_of`/измерения контекста эквивалентны полям `context`.
+3. Каждое включённое распределение: `status=accepted`; известный `valid_period`, активный на `as_of`; известная кампания, совпадающая с `campaign_ref` запроса; для каждого заданного в запросе измерения контекста — известное совпадающее значение. Отсутствующее/неизвестное поле контекста или периода распределения → `uncertain_scope`, не соответствие и не exact.
+4. Scope-измерения (`stage_ref`, `organization_ref`, `level_ref`, `study_form`), не заданные в запросе, не имеют более одного известного значения среди подходящих распределений; иначе `invalid_context` (`ambiguous_context:<dim>`). Фильтры `funding_type_ref`/`quota_type_ref`/`basis_ref` применяются, если заданы; при их отсутствии объединение по оси допустимо только при доказанной `disjoint`/`equal`/`subset`-структуре, иначе результат не exact.
+5. Полнота объединения известных распределений (`union_completeness=complete`): все максимальные множества попарно `disjoint`/`equal`/`subset` с известными количествами, без `uncertain_scope`, противоречий и конфликтов ID.
+6. Полнота покрытия запрошенных целей (`coverage_completeness=complete`, `missing_targets=[]`): каждая цель из `query_targets` покрыта хотя бы одним определённым кандидатом. Известная часть при неполном покрытии не даёт `exact`: результат `partial_lower_bound` с `lower_bound` объединения известных распределений, `value=null`, `completeness=known_subset`, `union_completeness=complete`, `coverage_completeness=partial`, reason `incomplete_target_coverage`.
+
+`union_completeness` (полнота объединения известных распределений) и `coverage_completeness` (полнота покрытия запрошенной области) — разные поля; `completeness` — итоговая полнота, равная `complete` только когда обе полны. Результат также содержит `covered_targets`, `missing_targets`, `context`.
 
 **Правила вывода:**
 
-- `exact` только если все максимальные множества покрыты и попарно `disjoint`/`equal`/`subset` с известными количествами и однозначным контекстом;
+- `exact` только если все максимальные множества покрыты и попарно `disjoint`/`equal`/`subset` с известными количествами, соблюдены условия 1–6 и контекст однозначен;
 - отсутствие отношения = неизвестное отношение, не `disjoint`;
 - `equal` с разными количествами, `subset` с `|A|>|B|`, противоречивые отношения, повтор ID с иным payload → `conflict`;
 - `subset` — только по явному `subset_direction`; цикл включений — равенство; родитель не делает детей непересекающимися;
-- разные кампании/этапы/организации/уровни/формы/финансирование/квоты не смешиваются; неизвестный контекст/период → `uncertain_scope`, не точный результат;
+- кампании/этапы/организации/уровни/формы не смешиваются без явного выбора/фильтра; фильтры финансирования/квоты/основания применяются, если заданы, а без них объединение осей требует доказанной set-структуры; неизвестный контекст/период → `uncertain_scope` либо `invalid_context`, не точный результат;
 - неизвестное количество/неизвестное пересечение → `indeterminate` или `partial_lower_bound` с обоснованными границами; `0` — известное значение.
 
 ## 3. Контракт исключений при поступлении

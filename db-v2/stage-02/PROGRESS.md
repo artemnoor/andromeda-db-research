@@ -12,8 +12,8 @@
 
 | Направление | Статус | Артефакты |
 |---|---|---|
-| 1. Семантика приёмных мест (A) | PASS | `seat_semantics`, `beneficiary_refs`, `query_kind`, `ADM-010` bounds/completeness; `place_aggregation.py`; AP-01/01b/02b…AP-25; `admission-model.md` |
-| 2. Согласованность механизмов проверки (B) | PASS | `semantic_engine._check_aggregates_common_oracle` → единый агрегатор; `test_aggregate_validator.py`; 16 мутаций killed |
+| 1. Семантика приёмных мест (A) | PASS | `seat_semantics`, `beneficiary_refs`, `query_kind`, `ADM-010` bounds/completeness/coverage; `place_aggregation.py`; AP-01/01b/02b…AP-29; `admission-model.md` |
+| 2. Согласованность механизмов проверки (B) | PASS | `semantic_engine._check_aggregates_common_oracle` → единый агрегатор; `test_aggregate_validator.py`; 20 мутаций killed |
 | 3. Неполный контекст/математика мест (C) | PASS (в поддержанных операциях) | C1–C10; конечный множественный оракул; bounds; `test_place_edges.py`; AP-18/19/20/24; согласованные unknown-периоды |
 | 4. Темпоральность (D) | PASS | `known_at` strict; `bitemporal_value_at`; `retro_correct`/status_history; timezone events; half-open/empty/unknown/open; `temporal-semantics.md`; D1–D7 tests |
 | 5. Правила поступления/исключения (E) | PASS | композиция эффектов/конфликтов, priority только для конфликта, tie→indeterminate, unknown≠false, valid_period/category/rule_set, add_condition отделён; 20+ tests; real BMSTU rule tree |
@@ -24,10 +24,11 @@
 | 10. Реальные совместные программы | BLOCKED/PARTIAL | официальный документ не найден; synthetic only |
 | 11. Инварианты | PASS | `invariant-coverage.csv` (50); формулировки ADM/TMP синхронизированы; targeted negative tests |
 | 12. AS-IS→TO-BE | PASS | 57 строк; `REL-...` заменено на конкретные `ORG-005;PRG-008;ADM-020;PRV-007`; traceability tests |
-| 13. Тесты/мутации | PASS | 311 passed / 0 failed / 0 skipped (с product+university docs); `test-coverage.csv`; 16/16 killed |
+| 13. Тесты/мутации | PASS | 334 passed / 0 failed / 0 skipped (с product+university docs); `test-coverage.csv`; 20/20 killed (M01–M20) |
 | 14. Документация/реализация | PASS | counts 96/671/190/50/66/31/54; `semantic-contract.md`; preflight/checksums; Stage 03 terminology fixed |
 | 15. Фундаментальное исследование | PASS | 29/29 проблем, 87/87 сценариев (55/29/2/1), 48/48 гипотез (25/13/10), 66/66 требований |
 | 16. Независимое финальное ревью | PASS | `FINAL_REVIEW.md`, `independent-review-response.md`, `acceptance.md`, `GO-NO-GO.md` |
+| 17. Точечная коррекция после `2590258` | PASS | D-38…D-40: покрытие запрошенных целей (union vs coverage completeness), обязательный `query_kind` без default, полный контекст; CE-27…CE-29; AP-26…AP-29 (33/57); M17–M20; 334 tests; открытые вопросы T45/таксономий/университетов перенесены в требования последующих этапов и не закрыты |
 
 ## 3. Журнал
 
@@ -37,7 +38,8 @@
 - 2026-12-15: созданы fixtures AP v2 (29 cases/48 queries), новые тесты (`test_aggregate_validator`, `test_invariant_contracts`, `test_real_university_sources`, расширены place/edges/requirements/temporal/property); удалены wrapper-дубли.
 - 2026-12-15: полный анализ МГТУ (940/2571; 890 exact/50 unknown; 127/127 offerings indeterminate; all-pools lower=173); расширены ИТМО/УрФУ; source-check с sha256; T45-ТГУ limited.
 - 2026-12-15: mutation testing 16/16 killed; созданы entity-justification/invariant-coverage/test-coverage/counterexamples/defects D-22…D-37; обновлены review/acceptance/GO-NO-GO/REPRODUCE.
-- 2026-12-15: финальная проверка: `validate_model.py` 0 issues; `pytest` 311 passed/0 failed/0 skipped (с `ANDROMEDA_PRODUCT_ROOT` и `ANDROMEDA_UNIVERSITY_DOCS`); `preflight`/checksums — после финальной сборки (см. `raw-results/`).
+- 2026-12-15 (коммит `2590258`): финальная проверка: `validate_model.py` 0 issues; `pytest` 311 passed/0 failed/0 skipped (с `ANDROMEDA_PRODUCT_ROOT` и `ANDROMEDA_UNIVERSITY_DOCS`); `preflight`/checksums — после финальной сборки (см. `raw-results/`).
+- 2026-12-15 (точечная коррекция поверх `2590258`): воспроизведены тремя новыми тестами неполное покрытие запрошенных целей (A=60, B отсутствует → не exact=60), отсутствие `query_kind` (скрытый default) и неполный/неизвестный контекст; исправлены `place_aggregation.py`, контракт и `INV-ADM-002`/`REQ-ADM-06/07`, описания `ADM-008/010`; добавлены раздельные `union_completeness`/`coverage_completeness`, `covered_targets`/`missing_targets`, обязательные известные `campaign_ref`/корректный `as_of`, `invalid_context`/`uncertain_scope`; добавлены AP-26…AP-29, CE-27…CE-29, D-38…D-40, мутации M17–M20; итоговый прогон — `validate_model.py` 0 issues, **334 passed/0 failed/0 skipped**, **20/20 killed**. T45, таксономии 16/22 и неполное покрытие университетов перенесены в требования последующих этапов и не закрыты.
 
 ## 4. Оставшиеся ограничения (не скрытые дефекты)
 

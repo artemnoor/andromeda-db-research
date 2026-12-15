@@ -12,4 +12,4 @@ tests\test_temporal_identity.py:183: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs
 FAILED tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged
-2 failed in 0.67s
+2 failed in 0.79s

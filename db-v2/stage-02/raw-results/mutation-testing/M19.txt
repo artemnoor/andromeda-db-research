@@ -1,0 +1,15 @@
+M19 KILLED
+Description: Missing, unknown or invalid query context is ignored instead of invalid_context
+Invariant: INV-ADM-002 (campaign_ref and as_of mandatory known context; invalid_context)
+File: validation/place_aggregation.py
+Tests: tests/test_edge_cases_02_1.py::test_missing_campaign_ref_is_invalid_context_not_exact, tests/test_edge_cases_02_1.py::test_missing_as_of_is_invalid_context_not_exact, tests/test_edge_cases_02_1.py::test_unknown_query_context_value_is_invalid_context, tests/test_edge_cases_02_1.py::test_invalid_as_of_is_invalid_context_not_exact, tests/test_place_aggregation.py::test_reference_cases
+Killed: True
+
+tests\test_place_aggregation.py:66: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_edge_cases_02_1.py::test_missing_campaign_ref_is_invalid_context_not_exact
+FAILED tests/test_edge_cases_02_1.py::test_missing_as_of_is_invalid_context_not_exact
+FAILED tests/test_edge_cases_02_1.py::test_unknown_query_context_value_is_invalid_context
+FAILED tests/test_edge_cases_02_1.py::test_invalid_as_of_is_invalid_context_not_exact
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-27] - Asserti...
+5 failed, 32 passed in 0.82s

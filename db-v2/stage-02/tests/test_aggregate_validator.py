@@ -202,3 +202,45 @@ def test_validator_rejects_subset_without_direction():
     issues = issues_for(data)
     assert "INV-ADM-002" in codes(issues)
     assert any("subset_direction" in i["message"] for i in issues)
+
+
+def test_validator_rejects_exact_over_incomplete_target_coverage():
+    # A has 60 known dedicated seats; the requested target B has no allocation.
+    # Saved exact=60 must be rejected by the common oracle (partial_lower_bound).
+    allocs = [_alloc("A", 60)]
+    agg = _agg(
+        "agg", qkind="sum_dedicated_allocations",
+        targets=[OFFERING, "offering:bmstu:2026:missing-target"],
+        status="exact", value=60, included=["A"], completeness="complete",
+    )
+    issues = issues_for(_instance(allocs, [], agg))
+    assert "INV-ADM-002" in codes(issues), issues
+    assert any("oracle" in i["message"] or "status" in i["message"] for i in issues)
+
+
+def test_validator_rejects_missing_query_kind():
+    allocs = [_alloc("A", 60)]
+    agg = _agg("agg", qkind=None, status="exact", value=60, included=["A"])
+    issues = issues_for(_instance(allocs, [], agg))
+    assert "INV-ADM-002" in codes(issues), issues
+    assert any("query_kind" in i["message"] for i in issues), issues
+
+
+def test_validator_rejects_missing_or_unknown_query_context():
+    allocs = [_alloc("A", 60)]
+    for ctx in (
+        {"campaign_ref": CAMPAIGN},  # as_of missing
+        {"as_of": "2026-06-01"},  # campaign_ref missing
+        {"campaign_ref": {"status": "unknown"}, "as_of": "2026-06-01"},
+        {"campaign_ref": CAMPAIGN, "as_of": "bad-date"},
+    ):
+        agg = _agg("agg", status="exact", value=60, included=["A"], ctx=ctx)
+        issues = issues_for(_instance(allocs, [], agg))
+        assert "INV-ADM-002" in codes(issues), (ctx, issues)
+
+
+def test_validator_accepts_complete_coverage_and_context_exact():
+    allocs = [_alloc("A", 60)]
+    agg = _agg("agg", status="exact", value=60, included=["A"], completeness="complete")
+    issues = [i for i in issues_for(_instance(allocs, [], agg)) if i["code"] == "INV-ADM-002"]
+    assert issues == [], issues

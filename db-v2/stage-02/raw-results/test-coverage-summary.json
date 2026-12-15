@@ -1,12 +1,12 @@
 {
-  "collected_cases": 311,
-  "passed": 311,
+  "collected_cases": 334,
+  "passed": 334,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "unique_test_functions": 261,
+  "unique_test_functions": 280,
   "category_counts_cases": {
-    "independent_semantic": 226,
+    "independent_semantic": 249,
     "artifact_documentation": 5,
     "property_based": 7,
     "independent_semantic_regression": 7,
@@ -17,7 +17,7 @@
     "negative_structural": 9,
     "traceability_structure": 5
   },
-  "independent_semantic_function_count": 225,
+  "independent_semantic_function_count": 244,
   "non_independent_categories": [
     "artifact_documentation",
     "model_schema_structure",

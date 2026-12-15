@@ -187,7 +187,7 @@ INVARIANT_TESTS = {
     "INV-PRG-004": ("test_instances.py::test_joint_program", "test_instances.py::test_joint_program", "test_instances.py::test_joint_program", "Duplicate joint program candidates require manual resolution; no automatic detector"),
     "INV-PRG-005": ("test_temporal_identity.py::test_rename_preserves_identity", "test_temporal_identity.py::test_unmerge_preserves_target_edits_and_rejects_repeat", "test_instances.py::test_program_rename", "Reference helper implements rename/recode and history; period on Designation is model-level, not enforced by helper"),
     "INV-ADM-001": ("test_place_aggregation.py::test_reference_cases", "test_aggregate_validator.py::test_validator_shared_pool_is_not_dedicated_allocation", "test_invariant_contracts.py::test_inv_adm_001_child_allocation_requires_parent", "Schema + oracle enforce seat semantics/scope; provenance completeness checked separately"),
-    "INV-ADM-002": ("test_place_aggregation.py::test_reference_cases", "test_aggregate_validator.py::test_equal_sets_saved_200_is_rejected_by_validator", "test_place_aggregation.py::test_external_review_defect_c10_pairwise_relations_insufficient_for_three_sets", "Single oracle contract; finite set algebra supports pairwise disjoint/equal/subset/partial but not full arbitrary set constraints"),
+    "INV-ADM-002": ("test_place_aggregation.py::test_reference_cases,test_edge_cases_02_1.py::test_union_and_coverage_completeness_are_independent", "test_aggregate_validator.py::test_equal_sets_saved_200_is_rejected_by_validator,test_aggregate_validator.py::test_validator_rejects_exact_over_incomplete_target_coverage,test_aggregate_validator.py::test_validator_rejects_missing_query_kind,test_aggregate_validator.py::test_validator_rejects_missing_or_unknown_query_context", "test_place_aggregation.py::test_external_review_defect_c10_pairwise_relations_insufficient_for_three_sets,test_edge_cases_02_1.py::test_incomplete_requested_target_coverage_is_not_exact,test_edge_cases_02_1.py::test_missing_query_kind_is_rejected_without_default,test_edge_cases_02_1.py::test_missing_campaign_ref_is_invalid_context_not_exact", "Single oracle contract; finite set algebra supports pairwise disjoint/equal/subset/partial but not full arbitrary set constraints"),
     "INV-ADM-003": ("test_requirements.py::test_rule_cases", "test_requirements.py::test_tree_validation_rejects_cycle", "test_requirements.py::test_tree_validation_rejects_bad_at_least", "Tree validation implemented; rule-set campaign binding checked by reference selection"),
     "INV-ADM-004": ("test_requirements.py::test_rule_cases", "test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie", "test_requirements.py::test_added_condition_is_separate_from_applicability_condition", "Composition by target/operation implemented; rule_set-level interactions with node exceptions remain reference-only"),
     "INV-ADM-005": ("test_instances.py::test_tuition_conflict", "test_instances.py::test_tuition_conflict", "", "Money/valid period checks are generic attribute checks; funded/paid separation is editorial/model-level"),
@@ -295,8 +295,8 @@ def build_invariant_coverage(model: dict) -> None:
         rid = inv["rule_id"]
         pos_ref, neg_ref, bound_ref, limitations = INVARIANT_TESTS.get(rid, ("", "", "", "Проверка не формализована в reference runtime"))
         pos_ref = ";".join(x for x in (normalize(y.strip()) for y in pos_ref.split(",")) if x)
-        neg_ref = normalize(neg_ref)
-        bound_ref = normalize(bound_ref)
+        neg_ref = ";".join(x for x in (normalize(y.strip()) for y in neg_ref.split(",")) if x)
+        bound_ref = ";".join(x for x in (normalize(y.strip()) for y in bound_ref.split(",")) if x)
         if inv.get("executable"):
             cls = "executable"
             mechanism = inv["check"]

@@ -12,4 +12,4 @@ tests\test_requirements.py:143: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie
 FAILED tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate
-2 failed in 0.63s
+2 failed in 0.78s

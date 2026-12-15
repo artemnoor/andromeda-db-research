@@ -12,4 +12,4 @@ tests\test_place_aggregation.py:191: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_place_aggregation.py::test_unknown_is_not_zero - AssertionE...
 FAILED tests/test_place_aggregation.py::test_property_unknown_quantity_not_zero
-2 failed, 1 passed in 4.19s
+2 failed, 1 passed in 4.65s

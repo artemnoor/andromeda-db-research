@@ -35,7 +35,7 @@ python fixtures/build_places_fixture.py
 $env:ANDROMEDA_PRODUCT_ROOT='<public andromeda checkout @70d780f>'
 $env:ANDROMEDA_UNIVERSITY_DOCS='<folder with itmo_ai360_plan.xlsx + urfu_biology_plan_00113713.pdf>'
 python -m pytest tests -q --junitxml=raw-results/pytest.xml
-# с product + university docs: 311 passed, 0 failed, 0 skipped
+# с product + university docs: 334 passed, 0 failed, 0 skipped
 ```
 
 Без `ANDROMEDA_PRODUCT_ROOT` real-data тесты skip; без `ANDROMEDA_UNIVERSITY_DOCS` source-check skip — это не PASS. В `raw-results/test-summary.json` фиксируются фактические counts/время/пакеты.
@@ -43,7 +43,7 @@ python -m pytest tests -q --junitxml=raw-results/pytest.xml
 Отдельные группы:
 
 ```powershell
-python -m pytest tests/test_place_aggregation.py tests/test_place_edges.py tests/test_aggregate_validator.py -q
+python -m pytest tests/test_place_aggregation.py tests/test_place_edges.py tests/test_edge_cases_02_1.py tests/test_aggregate_validator.py -q
 python -m pytest tests/test_property_metamorphic.py -q
 python -m pytest tests/test_requirements.py -q
 python -m pytest tests/test_temporal_identity.py -q
@@ -65,7 +65,7 @@ python validation/analyze_real_bundle.py
 
 ```powershell
 python validation/build_counterexamples.py
-python validation/mutation_testing.py          # 16/16 killed; raw-results/mutation-testing/
+python validation/mutation_testing.py          # 20/20 killed (M01–M20); raw-results/mutation-testing/
 python validation/build_audits.py              # entity-justification/invariant-coverage/test-coverage из JUnit
 python validation/checksums.py --write
 python validation/preflight.py                 # JSON/CSV/schema/Mermaid/links/secrets/local paths/checksums

@@ -955,28 +955,106 @@ def _compute_union(
     }
 
 
+def _invalid_context_result(qkind: str, q_ctx: dict, reasons: list[str], q_targets: set[str]) -> dict:
+    return {
+        "status": "invalid_context",
+        "query_kind": qkind,
+        "value": None,
+        "lower_bound": None,
+        "upper_bound": None,
+        "included": [],
+        "excluded": [],
+        "uncertain_scope": [],
+        "reasons": reasons,
+        "completeness": "invalid_context",
+        "union_completeness": "invalid_context",
+        "coverage_completeness": "invalid_context",
+        "covered_targets": [],
+        "missing_targets": sorted(q_targets),
+        "context": q_ctx,
+    }
+
+
+def _target_coverage(candidates: dict[str, dict], query_kind: str, q_targets: set[str]) -> tuple[list[str], list[str]]:
+    covered: set[str] = set()
+    for a in candidates.values():
+        for target in q_targets:
+            if _match_semantics(a, query_kind, {target})[0]:
+                covered.add(target)
+    return sorted(covered), sorted(q_targets - covered)
+
+
 def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] | None = None) -> dict:
     """Answer a seat-capacity query using the explicit query kind and context.
 
-    See module docstring for semantic distinctions.  The result always carries
-    the query kind and semantic reason codes; ``exact`` is never returned
-    without a proof of disjointness/covering for every included maximal set.
+    See module docstring for semantic distinctions.  ``query_kind`` is mandatory:
+    there is no implicit default.  ``exact`` requires explicit campaign_ref and
+    as_of in query context, complete coverage of every requested target, and a
+    proof of disjointness/covering for every included maximal set.
     """
     overlaps = overlaps or []
     if not isinstance(query, dict):
         raise AllocationInputError("query must be an object")
-    qkind = query.get("query_kind") or "aggregate_capacity"
-    if qkind not in QUERY_KINDS:
+    if "query_kind" not in query or query.get("query_kind") in (None, ""):
+        raise AllocationInputError("query_kind is required (no implicit default)")
+    qkind = query.get("query_kind")
+    if not isinstance(qkind, str) or qkind not in QUERY_KINDS:
         raise AllocationInputError(f"unsupported query_kind: {qkind!r}")
-    q_targets = set(query.get("target_ids", []) or [])
+    raw_targets = query.get("target_ids", [])
+    if raw_targets is None:
+        raw_targets = []
+    if not isinstance(raw_targets, (list, tuple, set)):
+        raise AllocationInputError("query target_ids must be a collection")
+    q_targets = {str(x) for x in raw_targets if str(x).strip()}
     if not q_targets:
         raise AllocationInputError("query requires target_ids")
-    q_ctx = dict(query.get("context") or {})
+
+    raw_ctx = query.get("context")
+    if raw_ctx is None:
+        raw_ctx = {}
+    if not isinstance(raw_ctx, dict):
+        raise AllocationInputError("query context must be an object")
+    q_ctx = dict(raw_ctx)
     for key in CONTEXT_DIMS:
         if key in query and key not in q_ctx:
             q_ctx[key] = query.get(key)
-    as_of = query.get("as_of", q_ctx.get("as_of"))
-    as_of_date = _parse_date(as_of)
+    if "as_of" in query and "as_of" not in q_ctx:
+        q_ctx["as_of"] = query.get("as_of")
+
+    # Unwrap explicit known wrappers; an unknown wrapper in query context is
+    # not a valid filter/context value.  A required context field whose wrapper
+    # is explicitly unknown is reported as unknown, not merely missing.
+    ctx_unknown: list[str] = []
+    for key in list(q_ctx):
+        val = q_ctx[key]
+        if isinstance(val, dict) and "status" in val:
+            if val.get("status") == "known" and "value" in val:
+                q_ctx[key] = val.get("value")
+            else:
+                ctx_unknown.append(key)
+    unknown_ctx = list(dict.fromkeys(ctx_unknown))
+
+    invalid_reasons: list[str] = []
+    missing_required: list[str] = []
+    campaign_value = q_ctx.get("campaign_ref")
+    if "campaign_ref" not in unknown_ctx and (
+        not isinstance(campaign_value, str) or not campaign_value.strip()
+    ):
+        missing_required.append("campaign_ref")
+    if "as_of" not in unknown_ctx and q_ctx.get("as_of") in (None, ""):
+        missing_required.append("as_of")
+    invalid_reasons.extend(f"missing_query_context:{d}" for d in missing_required)
+    invalid_reasons.extend(f"unknown_query_context:{d}" for d in unknown_ctx)
+    if invalid_reasons:
+        return _invalid_context_result(qkind, q_ctx, invalid_reasons, q_targets)
+    as_of = q_ctx.get("as_of")
+    try:
+        as_of_date = _parse_date(as_of)
+    except (TypeError, ValueError):
+        as_of_date = None
+    if as_of_date is None:
+        return _invalid_context_result(qkind, q_ctx, ["invalid_query_context:as_of"], q_targets)
+    q_ctx["as_of"] = as_of
 
     # Deduplicate allocation representations by ID using a canonical payload
     # covering every semantic field, not just quantity/distribution_kind.
@@ -1003,6 +1081,11 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
                     "uncertain_scope": [],
                     "reasons": ["duplicate_allocation_id_conflicting"],
                     "completeness": "conflict",
+                    "union_completeness": "conflict",
+                    "coverage_completeness": "unknown",
+                    "covered_targets": [],
+                    "missing_targets": [],
+                    "context": q_ctx,
                 }
             # Identical repeated representation is idempotent.
             continue
@@ -1025,19 +1108,7 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
             matching_sem[aid] = a
     fatal_ctx, _, _ = _compare_context(matching_sem, q_ctx)
     if fatal_ctx:
-        return {
-            "status": "invalid_context",
-            "query_kind": qkind,
-            "value": None,
-            "lower_bound": None,
-            "upper_bound": None,
-            "included": [],
-            "excluded": [],
-            "uncertain_scope": [],
-            "reasons": [fatal_ctx],
-            "completeness": "invalid_context",
-            "context": q_ctx,
-        }
+        return _invalid_context_result(qkind, q_ctx, [fatal_ctx], q_targets)
 
     candidates, excluded, uncertain, matched_any = _filter_candidates(
         by_id, qkind, query, q_targets, q_ctx, as_of_date
@@ -1058,6 +1129,10 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
             "uncertain_scope": [],
             "reasons": ["dedicated_distribution_not_stated"],
             "completeness": "unknown",
+            "union_completeness": "unknown",
+            "coverage_completeness": "unknown",
+            "covered_targets": [],
+            "missing_targets": sorted(q_targets),
             "context": q_ctx,
             "shared_pool_separate": pool_present,
         }
@@ -1074,6 +1149,10 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
             "uncertain_scope": [],
             "reasons": ["no_matching_allocation"],
             "completeness": "not_applicable",
+            "union_completeness": "not_applicable",
+            "coverage_completeness": "not_applicable",
+            "covered_targets": [],
+            "missing_targets": sorted(q_targets),
             "context": q_ctx,
         }
 
@@ -1092,9 +1171,14 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
             "uncertain_scope": uncertain_sorted,
             "reasons": ["no_definite_applicable_allocation"],
             "completeness": "unknown",
+            "union_completeness": "unknown",
+            "coverage_completeness": "unknown",
+            "covered_targets": [],
+            "missing_targets": sorted(q_targets),
             "context": q_ctx,
         }
 
+    covered_targets, missing_targets = _target_coverage(candidates, qkind, q_targets)
     base = _compute_union(
         list(candidates.keys()),
         {**by_id, **candidates},
@@ -1102,6 +1186,11 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
         overlaps,
         as_of_date,
     )
+    union_completeness = base.get("completeness", "unknown")
+    if missing_targets or uncertain_sorted:
+        coverage_completeness = "partial" if covered_targets else "unknown"
+    else:
+        coverage_completeness = "complete"
     result = {
         "status": base["status"],
         "query_kind": qkind,
@@ -1112,29 +1201,36 @@ def aggregate_places(allocations: list[dict], query: dict, overlaps: list[dict] 
         "excluded": sorted((base.get("excluded", []) + excluded_sorted), key=lambda x: (x["id"], x["reason"])),
         "uncertain_scope": uncertain_sorted,
         "reasons": list(base.get("reasons", [])),
-        "completeness": base.get("completeness", "unknown"),
+        "completeness": union_completeness,
+        "union_completeness": union_completeness,
+        "coverage_completeness": coverage_completeness,
+        "covered_targets": covered_targets,
+        "missing_targets": missing_targets,
         "context": q_ctx,
     }
     if base.get("conflict_pairs"):
         result["conflict_pairs"] = base["conflict_pairs"]
 
-    # Unknown-applicability allocations cannot be ignored for a complete answer.
-    if uncertain_sorted:
+    # Unknown applicability and missing coverage of requested targets cannot be
+    # ignored for a complete answer.  Union completeness of known assertions
+    # and coverage completeness of the requested target set remain separate.
+    if uncertain_sorted or missing_targets:
+        if missing_targets:
+            result["reasons"].append("incomplete_target_coverage")
+        if uncertain_sorted:
+            result["reasons"].append("unknown_applicability_component")
         if result["status"] == "exact":
             result["status"] = "partial_lower_bound"
             result["lower_bound"] = result["value"]
             result["upper_bound"] = None
             result["value"] = None
             result["completeness"] = "known_subset"
-            result["reasons"].append("unknown_applicability_component")
         elif result["status"] == "partial_lower_bound":
             result["completeness"] = "known_subset"
-            result["reasons"].append("unknown_applicability_component")
         elif result["status"] == "conflict":
-            # Conflict remains authoritative; uncertain records are reported.
+            # Conflict remains authoritative; union completeness stays conflict.
             pass
         else:
             result["completeness"] = "unknown"
-            result["reasons"].append("unknown_applicability_component")
         result["reasons"] = sorted(set(result["reasons"]))
     return result

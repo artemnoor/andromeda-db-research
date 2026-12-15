@@ -1,11 +1,11 @@
 {
   "command": "python -m pytest tests -q --junitxml=raw-results/pytest.xml",
-  "tests": 311,
-  "passed": 311,
+  "tests": 334,
+  "passed": 334,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "duration_s": 20.926,
+  "duration_s": 21.538,
   "model_validation": "raw-results/model-validation.json (ok=true, issues=0)",
   "model_counts": {
     "domains": 14,
@@ -17,7 +17,7 @@
     "evidence": 31,
     "lifecycles": 54
   },
-  "mutation_testing": "raw-results/mutation-testing/summary.json (16/16 killed)",
+  "mutation_testing": "raw-results/mutation-testing/summary.json (20/20 killed)",
   "product_baseline": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7 / v1.0.1",
   "python": "3.11.9",
   "packages": {

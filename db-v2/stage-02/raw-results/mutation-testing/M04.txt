@@ -12,4 +12,4 @@ E         + exact
 tests\test_place_aggregation.py:220: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_place_aggregation.py::test_external_review_defect_c1_same_scope_independent_allocations_not_merged
-1 failed, 1 passed in 0.65s
+1 failed, 1 passed in 0.76s

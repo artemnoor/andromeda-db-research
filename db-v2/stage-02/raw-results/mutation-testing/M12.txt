@@ -12,4 +12,4 @@ tests\test_temporal_identity.py:58: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query
 FAILED tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge
-2 failed in 0.64s
+2 failed in 0.77s

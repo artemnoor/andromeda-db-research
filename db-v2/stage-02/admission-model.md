@@ -65,7 +65,7 @@
 | `observed_enrollment` | фактически занятые места | только `observed_enrollment` | пустая область/неизвестно, не вместимость |
 | `single_allocation` | конкретное утверждение без агрегации | совпадение цели | зависит от записи |
 
-**Обязательное правило API:** ответ без `query_kind` и без указания семантики не является ответом о количестве мест. Для сравнения направлений/программ интерфейс обязан показывать выбранный `query_kind` и не подменять «выделено программе» значением `accessible_competition_capacity`.
+**Обязательное правило API:** ответ без `query_kind` и без указания семантики не является ответом о количестве мест. Отсутствующее, пустое, нестроковое или неподдерживаемое значение `query_kind` — ошибка входа (`AllocationInputError`); агрегатор не подставляет скрытый default `aggregate_capacity`. Для сравнения направлений/программ интерфейс обязан показывать выбранный `query_kind` и не подменять «выделено программе» значением `accessible_competition_capacity`.
 
 **Пример явного распределения 60/40 (AP-01b):** общий пул 100 (`pool_capacity`), отдельно `dedicated_allocation` 60 для A и 40 для B; при отношениях `D1⊆P`, `D2⊆P`, `D1 disjoint D2`: `pool_capacity(P)=100`, `dedicated_allocation(A)=60`, `dedicated_allocation(B)=40`, `sum_dedicated(A,B)=100`, `aggregate_capacity(A)=100`.
 
@@ -84,9 +84,9 @@
    - `partial` (частичное пересечение) не даёт точной мощности объединения; возвращаются только обоснованные границы [max, sum] и `indeterminate`;
    - противоречащие принятые отношения (`disjoint` + `equal`/`subset`/`partial`) → `conflict`, порядок входа не влияет; несовместимое отношение с неизвестным периодом также блокирует точный результат.
 4. **Родитель/дети:** `parent_allocation_ref` задаёт включение `child⊆parent`, но не делает детей непересекающимися. Если известен родитель и известны дети, родитель учитывается один раз; если дети доказанно непересекающиеся и их сумма превышает родителя → `conflict`. Неизвестный родитель не подавляет известного ребёнка: при запросе, включающем родителя, результат `indeterminate`, а не «0/ребёнок».
-5. **Область и контекст:** `query_context`/`query_*` содержит `campaign_ref`, `stage_ref`, `organization_ref`, `level_ref`, `study_form`, `funding_type_ref`, `quota_type_ref`, `basis_ref`, `as_of`. Разные кампании/этапы/организации/уровни/формы не смешиваются; при неоднозначном контексте — `invalid_context`; отсутствующее поле у распределения — `uncertain_scope`, а не соответствие. Неизвестный период/кампания/категория не включается в `exact`.
-6. **Границы и полнота:** `exact` — только при доказанном покрытии и известных количествах; `partial_lower_bound` — обоснованная нижняя оценка (не `value`); `indeterminate` — числовое значение отсутствует, могут быть обоснованные `lower_bound`/`upper_bound`; `conflict`; `unknown` (например, выделенные места не заявлены); `not_applicable`; `invalid_context`. Результат всегда содержит `completeness` (`complete/known_subset/unknown/not_applicable/conflict/invalid_context`), `included` (эффективные множества), `excluded` (с причинами), `uncertain_scope`, `reasons`, `query_kind`.
-7. **Один контракт:** `semantic_engine.py` больше не реализует собственную сумму. Валидация сохранённых `ADM-010` вызывает `place_aggregation.aggregate_places` и сравнивает статус, значение/границы, полноту, состав `included_allocations` и версию правила. Неверная версия (`rule_version != "seat-aggregation-v2"`), отсутствие области запроса, неподходящее включённое распределение, проигнорированное пересечение, неизвестное как число, смешение кампаний/периодов/финансирования/квот отклоняются с `INV-ADM-002`.
+5. **Область и контекст:** `query_context`/`query_*` содержит `campaign_ref`, `stage_ref`, `organization_ref`, `level_ref`, `study_form`, `funding_type_ref`, `quota_type_ref`, `basis_ref`, `as_of`. Для точного ответа обязательны известные `campaign_ref` и корректный `as_of`: отсутствие/неизвестность дают `invalid_context` (`missing_query_context:<dim>` / `unknown_query_context:<dim>`), некорректная дата — `invalid_context` (`invalid_query_context:as_of`). Неизвестный wrapper любого фильтра → `invalid_context`. Разные scope-измерения (этап/организация/уровень/форма) не смешиваются: при неоднозначности без явного фильтра — `invalid_context` (`ambiguous_context:<dim>`); отсутствующее/неизвестное поле у распределения (кампания, период, заданный фильтр) — `uncertain_scope`, а не соответствие. Фильтры финансирования/квоты/основания применяются, если заданы; без фильтра объединение по этим осям допустимо только при доказанной `disjoint`/`equal`/`subset`-структуре. Неизвестный период/кампания/категория не включается в `exact`.
+6. **Границы и полнота:** `exact` — только при доказанном покрытии всех запрошенных целей, полном объединении известных распределений, известных количествах и полном известном контексте (условия в `semantic-contract.md` §2); `partial_lower_bound` — обоснованная нижняя оценка (не `value`); `indeterminate` — числовое значение отсутствует, могут быть обоснованные `lower_bound`/`upper_bound`; `conflict`; `unknown` (например, выделенные места не заявлены); `not_applicable`; `invalid_context`. Полнота объединения (`union_completeness`) и полнота покрытия запрошенных целей (`coverage_completeness`, `covered_targets`, `missing_targets`) разделены: если для A известно 60, а для B распределения нет, запрос `sum_dedicated_allocations(A,B)` возвращает `partial_lower_bound` с `lower_bound=60`, `value=null`, `union_completeness=complete`, `coverage_completeness=partial`, `missing_targets=[B]`, reason `incomplete_target_coverage`, а не `exact=60`. Результат всегда содержит итоговую `completeness` (`complete/known_subset/unknown/not_applicable/conflict/invalid_context`; `complete` только при обеих полных полнотах), `included` (эффективные множества), `excluded` (с причинами), `uncertain_scope`, `reasons`, `query_kind`, `context`.
+7. **Один контракт:** `semantic_engine.py` больше не реализует собственную сумму. Валидация сохранённых `ADM-010` вызывает `place_aggregation.aggregate_places` и сравнивает статус, значение/границы, полноту, состав `included_allocations` и версию правила. Неверная версия (`rule_version != "seat-aggregation-v2"`), отсутствие области запроса или `query_kind`, отсутствие/неизвестность/некорректность `campaign_ref`/`as_of`, неподходящее включённое распределение, проигнорированное пересечение, неполное покрытие целей, неизвестное как число, смешение кампаний/периодов/финансирования/квот отклоняются с `INV-ADM-002`.
 8. **Независимая проверка агрегатора:** `test_place_aggregation.py` содержит отдельный конечный множественный оракул (генерирует реальные подмножества, сравнивает сумму, объединение, пересечения, подмножества и неполноту отношений), а также property-based/metamorphic проверки. Вызов агрегатора из валидатора не считается доказательством корректности самого агрегатора.
 
 ### 3.1. Математические пределы (осознанные ограничения)
@@ -95,7 +95,7 @@
 
 ## 4. Формальные случаи (`fixtures/admission_places.json`, `build_places_fixture.py`)
 
-29 случаев/48 запросов, включая:
+33 случая/57 запросов, включая:
 
 | № | Случай | Ожидание |
 |---|---|---|
@@ -125,6 +125,10 @@
 | AP-23 | Неизвестный родитель + известный ребёнок | `indeterminate`, родитель не подавляет ребёнка |
 | AP-24 | Отношение с неизвестным периодом | не доказывает `disjoint`; `indeterminate` |
 | AP-25 | Повтор идентичной записи | `exact=60` (идемпотентно) |
+| AP-26 | Неполное покрытие целей: A=60, для B распределения нет | `sum_dedicated_allocations(A,B)` → `partial_lower_bound` lower=60, value=null, union complete, coverage partial, reason `incomplete_target_coverage` |
+| AP-27 | Неполный/неизвестный/некорректный контекст запроса | `campaign_ref`/`as_of` отсутствуют или неизвестны, unknown wrapper фильтра, плохая дата → `invalid_context` с соответствующей причиной |
+| AP-28 | Неизвестная кампания распределения | `uncertain_scope` (`context_unknown:campaign_ref`), `indeterminate`, не exact |
+| AP-29 | Неоднозначный `stage_ref` без фильтра | `invalid_context` (`ambiguous_context:stage_ref`); с явным `stage_ref=S1` → `exact=60` |
 
 ## 5. Полная проверка реального bundle МГТУ (EV-026)
 

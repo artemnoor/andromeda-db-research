@@ -12,4 +12,4 @@ tests\test_property_metamorphic.py:151: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation
 FAILED tests/test_property_metamorphic.py::test_property_campaigns_never_mixed
-2 failed in 3.58s
+2 failed in 4.53s

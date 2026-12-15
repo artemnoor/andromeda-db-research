@@ -1892,6 +1892,256 @@
           "expected_value": 60
         }
       ]
+    },
+    {
+      "id": "AP-26",
+      "title": "Неполное покрытие запрошенных целей: A=60 известно, B не заявлено",
+      "allocations": [
+        {
+          "id": "A",
+          "seat_semantics": "dedicated_allocation",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "campaign_ref": "C1",
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "query_kind": "sum_dedicated_allocations",
+          "target_ids": [
+            "O1",
+            "O2"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01"
+          },
+          "expected_status": "partial_lower_bound",
+          "expected_value": null,
+          "expected_lower_bound": 60,
+          "expected_reason": "incomplete_target_coverage"
+        },
+        {
+          "query_kind": "aggregate_capacity",
+          "target_ids": [
+            "O1",
+            "O2"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01"
+          },
+          "expected_status": "partial_lower_bound",
+          "expected_value": null,
+          "expected_lower_bound": 60,
+          "expected_reason": "incomplete_target_coverage"
+        }
+      ],
+      "note": "Union completeness of known allocations is complete (single set 60), while coverage completeness of requested targets O1+O2 is partial; total is partial_lower_bound, not exact=60."
+    },
+    {
+      "id": "AP-27",
+      "title": "Неполный или неизвестный контекст запроса не даёт exact",
+      "allocations": [
+        {
+          "id": "A",
+          "seat_semantics": "dedicated_allocation",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "campaign_ref": "C1",
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "query_kind": "dedicated_allocation",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "as_of": "2026-06-01"
+          },
+          "expected_status": "invalid_context",
+          "expected_value": null,
+          "expected_reason": "missing_query_context:campaign_ref"
+        },
+        {
+          "query_kind": "dedicated_allocation",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1"
+          },
+          "expected_status": "invalid_context",
+          "expected_value": null,
+          "expected_reason": "missing_query_context:as_of"
+        },
+        {
+          "query_kind": "dedicated_allocation",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01",
+            "funding_type_ref": {
+              "status": "unknown"
+            }
+          },
+          "expected_status": "invalid_context",
+          "expected_value": null,
+          "expected_reason": "unknown_query_context:funding_type_ref"
+        },
+        {
+          "query_kind": "dedicated_allocation",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "bad-date"
+          },
+          "expected_status": "invalid_context",
+          "expected_value": null,
+          "expected_reason": "invalid_query_context:as_of"
+        }
+      ],
+      "note": "campaign_ref and as_of are mandatory known query context parameters; unknown optional filters and invalid dates also produce invalid_context."
+    },
+    {
+      "id": "AP-28",
+      "title": "Неизвестная кампания распределения блокирует exact",
+      "allocations": [
+        {
+          "id": "A",
+          "seat_semantics": "dedicated_allocation",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "campaign_ref": {
+            "status": "unknown"
+          },
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "query_kind": "dedicated_allocation",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01"
+          },
+          "expected_status": "indeterminate",
+          "expected_value": null
+        }
+      ],
+      "note": "Allocation campaign wrapper unknown -> uncertain_scope context_unknown:campaign_ref; no exact."
+    },
+    {
+      "id": "AP-29",
+      "title": "Неоднозначное измерение контекста (stage_ref) требует явного фильтра",
+      "allocations": [
+        {
+          "id": "A",
+          "seat_semantics": "dedicated_allocation",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "campaign_ref": "C1",
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01",
+          "stage_ref": "S1"
+        },
+        {
+          "id": "B",
+          "seat_semantics": "dedicated_allocation",
+          "quantity": 40,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "campaign_ref": "C1",
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01",
+          "stage_ref": "S2"
+        }
+      ],
+      "overlaps": [
+        {
+          "id": "REL:A:B:disjoint",
+          "allocation_a_ref": "A",
+          "allocation_b_ref": "B",
+          "overlap_kind": "disjoint",
+          "valid_from": "2026-01-01",
+          "valid_to": "2027-01-01",
+          "status": "accepted"
+        }
+      ],
+      "queries": [
+        {
+          "query_kind": "aggregate_capacity",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01"
+          },
+          "expected_status": "invalid_context",
+          "expected_value": null,
+          "expected_reason": "ambiguous_context:stage_ref"
+        },
+        {
+          "query_kind": "aggregate_capacity",
+          "target_ids": [
+            "O1"
+          ],
+          "context": {
+            "campaign_ref": "C1",
+            "as_of": "2026-06-01",
+            "stage_ref": "S1"
+          },
+          "expected_status": "exact",
+          "expected_value": 60
+        }
+      ],
+      "note": "Stage/organization/level/study_form are scope dimensions; mixed values without an explicit filter are invalid_context."
     }
   ]
 }

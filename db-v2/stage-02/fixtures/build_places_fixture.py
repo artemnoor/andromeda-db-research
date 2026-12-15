@@ -390,6 +390,72 @@ cases.append(case(
     [q(["O1"], "dedicated_allocation", expected_status="exact", expected_value=60)],
 ))
 
+# AP-26: incomplete coverage of requested targets must not yield exact=60.
+cases.append(case(
+    "AP-26", "Неполное покрытие запрошенных целей: A=60 известно, B не заявлено",
+    [a("A", 60, targets=["O1"])],
+    [],
+    [
+        q(["O1", "O2"], "sum_dedicated_allocations",
+          expected_status="partial_lower_bound", expected_value=None,
+          expected_lower_bound=60, expected_reason="incomplete_target_coverage"),
+        q(["O1", "O2"], "aggregate_capacity",
+          expected_status="partial_lower_bound", expected_value=None,
+          expected_lower_bound=60, expected_reason="incomplete_target_coverage"),
+    ],
+    note="Union completeness of known allocations is complete (single set 60), while coverage completeness of requested targets O1+O2 is partial; total is partial_lower_bound, not exact=60.",
+))
+
+# AP-27: incomplete context / unknown query context must not yield exact.
+cases.append(case(
+    "AP-27", "Неполный или неизвестный контекст запроса не даёт exact",
+    [a("A", 60, targets=["O1"])],
+    [],
+    [
+        q(["O1"], "dedicated_allocation", ctx={"as_of": "2026-06-01"},
+          expected_status="invalid_context", expected_value=None,
+          expected_reason="missing_query_context:campaign_ref"),
+        q(["O1"], "dedicated_allocation", ctx={"campaign_ref": "C1"},
+          expected_status="invalid_context", expected_value=None,
+          expected_reason="missing_query_context:as_of"),
+        q(["O1"], "dedicated_allocation",
+          ctx={"campaign_ref": "C1", "as_of": "2026-06-01",
+               "funding_type_ref": {"status": "unknown"}},
+          expected_status="invalid_context", expected_value=None,
+          expected_reason="unknown_query_context:funding_type_ref"),
+        q(["O1"], "dedicated_allocation", ctx={"campaign_ref": "C1", "as_of": "bad-date"},
+          expected_status="invalid_context", expected_value=None,
+          expected_reason="invalid_query_context:as_of"),
+    ],
+    note="campaign_ref and as_of are mandatory known query context parameters; unknown optional filters and invalid dates also produce invalid_context.",
+))
+
+# AP-28: missing/unknown allocation campaign blocks exact.
+case28_alloc = a("A", 60, targets=["O1"])
+case28_alloc["campaign_ref"] = {"status": "unknown"}
+cases.append(case(
+    "AP-28", "Неизвестная кампания распределения блокирует exact",
+    [case28_alloc],
+    [],
+    [q(["O1"], "dedicated_allocation", expected_status="indeterminate", expected_value=None)],
+    note="Allocation campaign wrapper unknown -> uncertain_scope context_unknown:campaign_ref; no exact.",
+))
+
+# AP-29: ambiguous optional scope dimension requires explicit query filter.
+cases.append(case(
+    "AP-29", "Неоднозначное измерение контекста (stage_ref) требует явного фильтра",
+    [a("A", 60, targets=["O1"], stage_ref="S1"), a("B", 40, targets=["O1"], stage_ref="S2")],
+    [rel("A", "B", "disjoint")],
+    [
+        q(["O1"], "aggregate_capacity", expected_status="invalid_context", expected_value=None,
+          expected_reason="ambiguous_context:stage_ref"),
+        q(["O1"], "aggregate_capacity",
+          ctx={"campaign_ref": "C1", "as_of": "2026-06-01", "stage_ref": "S1"},
+          expected_status="exact", expected_value=60),
+    ],
+    note="Stage/organization/level/study_form are scope dimensions; mixed values without an explicit filter are invalid_context.",
+))
+
 fixture = {
     "fixture_id": "admission-places-cases-v2",
     "synthetic": True,

@@ -307,7 +307,7 @@ def test_external_review_defect_c8_campaign_isolation():
     r2 = aggregate_places(allocations, _q(["O1"], "dedicated_allocation", context={"campaign_ref": "C2", "as_of": "2026-06-01"}))
     assert r1["value"] == 50 and r2["value"] == 70
     r3 = aggregate_places(allocations, _q(["O1"], "dedicated_allocation", context={"as_of": "2026-06-01"}))
-    assert r3["status"] == "invalid_context" and "ambiguous_context:campaign_ref" in r3["reasons"]
+    assert r3["status"] == "invalid_context" and "missing_query_context:campaign_ref" in r3["reasons"]
 
 
 def test_external_review_defect_c9_completeness_and_bounds():
