@@ -47,9 +47,15 @@ def test_contradictory_requires_candidates():
 
 
 def test_unknown_not_zero_in_aggregate():
-    allocations = [{"id": "A", "quantity": 0, "quantity_semantics": "official_asserted", "distribution_kind": "independent", "target_scope_type": "offering", "target_refs": ["O1"], "status": "accepted"},
-                   {"id": "B", "quantity": {"status": "unknown"}, "quantity_semantics": "official_asserted", "distribution_kind": "independent", "target_scope_type": "offering", "target_refs": ["O2"], "status": "accepted"}]
-    r = aggregate_places(allocations, {"target_ids": ["O1", "O2"]})
+    base = {"quantity_semantics": "official_asserted", "seat_semantics": "dedicated_allocation",
+            "distribution_kind": "independent", "target_scope_type": "offering",
+            "campaign_ref": "C1", "status": "accepted", "valid_from": "2026-01-01", "valid_to": "2027-01-01"}
+    allocations = [dict(base, id="A", quantity=0, target_refs=["O1"]),
+                   dict(base, id="B", quantity={"status": "unknown"}, target_refs=["O2"])]
+    overlaps = [{"id": "R", "allocation_a_ref": "A", "allocation_b_ref": "B", "overlap_kind": "disjoint",
+                 "status": "accepted", "valid_from": "2026-01-01", "valid_to": "2027-01-01"}]
+    r = aggregate_places(allocations, {"query_kind": "aggregate_capacity", "target_ids": ["O1", "O2"],
+                                       "context": {"campaign_ref": "C1", "as_of": "2026-06-01"}}, overlaps)
     assert r["status"] == "partial_lower_bound" and r["lower_bound"] == 0 and r["value"] is None
 
 

@@ -1,0 +1,15 @@
+M09 KILLED
+Description: Campaign context mismatch is ignored
+Invariant: INV-TMP-002 / INV-ADM-002 (campaign isolation)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation, tests/test_property_metamorphic.py::test_property_campaigns_never_mixed
+Killed: True
+
+E           q2=0,  # or any other generated value
+E       )
+
+tests\test_property_metamorphic.py:151: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation
+FAILED tests/test_property_metamorphic.py::test_property_campaigns_never_mixed
+2 failed in 3.58s

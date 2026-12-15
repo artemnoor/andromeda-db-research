@@ -21,7 +21,7 @@ SECRET_PATTERNS = [
     ("api_key_assignment", re.compile(r"(?i)\b(api[_-]?key|secret|token)\s*[:=]\s*['\"][A-Za-z0-9_\-]{16,}")),
 ]
 LOCAL_PATH = re.compile(r"(?i)([A-Z]:\\Users\\|/home/[^/\s]+/|/Users/[^/\s]+/)")
-REQUIRED = ["README.md", "PROGRESS.md", "domain-model.json", "domain-model.schema.json", "entities.csv", "attributes.csv", "relationships.csv", "business-invariants.csv", "conceptual-erd.mmd", "as-is-to-to-be.csv", "problem-traceability.csv", "requirements-traceability.csv", "research-scenario-mapping.csv", "evidence-register.csv", "FINAL_REVIEW.md", "acceptance.md", "GO-NO-GO.md", "REPRODUCE.md"]
+REQUIRED = ["README.md", "PROGRESS.md", "domain-model.json", "domain-model.schema.json", "entities.csv", "attributes.csv", "relationships.csv", "business-invariants.csv", "conceptual-erd.mmd", "as-is-to-to-be.csv", "problem-traceability.csv", "requirements-traceability.csv", "research-scenario-mapping.csv", "evidence-register.csv", "semantic-contract.md", "entity-justification.csv", "invariant-coverage.csv", "test-coverage.csv", "counterexamples.csv", "defects-and-fixes.csv", "independent-review-response.md", "model-complexity-review.md", "t45-limited-validation.md", "FINAL_REVIEW.md", "acceptance.md", "GO-NO-GO.md", "REPRODUCE.md", "raw-results/mutation-testing/summary.json"]
 
 
 def issue(code, path, detail=""):

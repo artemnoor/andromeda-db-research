@@ -1,0 +1,15 @@
+M14 KILLED
+Description: Expired exception is still applied
+Invariant: INV-ADM-004 (expired exception not applied)
+File: validation/requirement_engine.py
+Tests: tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied
+Killed: True
+
+E
+E         - indeterminate
+E         + exception_applied)
+
+tests\test_requirements.py:180: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied
+1 failed in 0.62s

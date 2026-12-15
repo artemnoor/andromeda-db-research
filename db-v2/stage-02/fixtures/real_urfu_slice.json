@@ -1,7 +1,7 @@
 {
   "fixture_id": "real-urfu-slice",
   "synthetic": false,
-  "source": "EV-014/EV-015/EV-016/EV-017 (official pages, retrieved 2026-12-15); only structure/program names/levels/addresses are asserted; program implementers/campuses are not inferred",
+  "source": "EV-014/EV-015/EV-016/EV-017/EV-029 (official pages and official curriculum PDF 00113713, retrieved 2026-12-15); plan metadata and selected workload rows are checked against the PDF; semester/credits/control-form mapping is not asserted where PDF layout is ambiguous; program implementers/campuses remain from official program page evidence only",
   "context": {},
   "entities": [
     {
@@ -229,6 +229,142 @@
       },
       "recorded_at": "2026-12-15T00:00:00+00:00",
       "valid_from": "2026-01-01"
+    },
+    {
+      "entity_id": "CUR-001",
+      "instance_id": "plan:urfu:biology-basic:2026",
+      "properties": {
+        "program_ref": "program:urfu:biology:basic",
+        "implementation_ref": "implementation:urfu:biology:basic:full",
+        "title": "Учебный план 06.03.01 Биология, № 9285, версия 1, 30.07.2026",
+        "status": "parsed"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-002",
+      "instance_id": "plan-edition:urfu:biology-basic:9285-v1",
+      "properties": {
+        "plan_ref": "plan:urfu:biology-basic:2026",
+        "version_label": "9285:v1",
+        "effective_period": {
+          "unknown": true
+        },
+        "applicability_year": 2026,
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-004",
+      "instance_id": "block:urfu:biology-basic:disciplines",
+      "properties": {
+        "plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1",
+        "block_kind": "compulsory",
+        "name": "Дисциплины (модули)",
+        "ordinal": 1
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:urfu:foreign-language",
+      "properties": {
+        "canonical_name": "Иностранный язык",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; curriculum PDF row is a source locator, not identity.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:urfu:biology-basic:1",
+      "properties": {
+        "plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1",
+        "block_ref": "block:urfu:biology-basic:disciplines",
+        "discipline_ref": "discipline:urfu:foreign-language",
+        "component_kind": "discipline",
+        "workload": {
+          "total_hours": 144,
+          "audited_hours": 64,
+          "self_study_hours": 80
+        },
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 1,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:urfu:mathematics",
+      "properties": {
+        "canonical_name": "Математика",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; curriculum PDF row is a source locator, not identity.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:urfu:biology-basic:2",
+      "properties": {
+        "plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1",
+        "block_ref": "block:urfu:biology-basic:disciplines",
+        "discipline_ref": "discipline:urfu:mathematics",
+        "component_kind": "discipline",
+        "workload": {
+          "total_hours": 216,
+          "audited_hours": 128,
+          "self_study_hours": 88,
+          "lecture_hours": 64,
+          "practical_hours": 64
+        },
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 2,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:urfu:information-technologies",
+      "properties": {
+        "canonical_name": "Информационные технологии",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; curriculum PDF row is a source locator, not identity.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:urfu:biology-basic:3",
+      "properties": {
+        "plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1",
+        "block_ref": "block:urfu:biology-basic:disciplines",
+        "discipline_ref": "discipline:urfu:information-technologies",
+        "component_kind": "discipline",
+        "workload": {
+          "total_hours": 108,
+          "audited_hours": 48,
+          "self_study_hours": 60,
+          "lecture_hours": 32,
+          "practical_hours": 16
+        },
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 3,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
     }
   ],
   "relationships": [
@@ -361,6 +497,71 @@
       "relationship_id": "REL-026",
       "source_id": "implementation:urfu:biology:basic:full",
       "target_id": "unit:urfu:iem"
+    },
+    {
+      "relationship_id": "REL-073",
+      "source_id": "plan:urfu:biology-basic:2026",
+      "target_id": "program:urfu:biology:basic"
+    },
+    {
+      "relationship_id": "REL-074",
+      "source_id": "plan:urfu:biology-basic:2026",
+      "target_id": "implementation:urfu:biology:basic:full"
+    },
+    {
+      "relationship_id": "REL-075",
+      "source_id": "plan-edition:urfu:biology-basic:9285-v1",
+      "target_id": "plan:urfu:biology-basic:2026"
+    },
+    {
+      "relationship_id": "REL-079",
+      "source_id": "block:urfu:biology-basic:disciplines",
+      "target_id": "plan-edition:urfu:biology-basic:9285-v1"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:urfu:biology-basic:1",
+      "target_id": "plan-edition:urfu:biology-basic:9285-v1"
+    },
+    {
+      "relationship_id": "REL-083",
+      "source_id": "item:urfu:biology-basic:1",
+      "target_id": "block:urfu:biology-basic:disciplines"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:urfu:biology-basic:1",
+      "target_id": "discipline:urfu:foreign-language"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:urfu:biology-basic:2",
+      "target_id": "plan-edition:urfu:biology-basic:9285-v1"
+    },
+    {
+      "relationship_id": "REL-083",
+      "source_id": "item:urfu:biology-basic:2",
+      "target_id": "block:urfu:biology-basic:disciplines"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:urfu:biology-basic:2",
+      "target_id": "discipline:urfu:mathematics"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:urfu:biology-basic:3",
+      "target_id": "plan-edition:urfu:biology-basic:9285-v1"
+    },
+    {
+      "relationship_id": "REL-083",
+      "source_id": "item:urfu:biology-basic:3",
+      "target_id": "block:urfu:biology-basic:disciplines"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:urfu:biology-basic:3",
+      "target_id": "discipline:urfu:information-technologies"
     }
   ]
 }

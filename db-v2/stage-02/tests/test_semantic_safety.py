@@ -23,8 +23,12 @@ def test_unknown_decision_does_not_satisfy_approved_extension():
 def test_unknown_aggregate_value_does_not_crash():
     data = load_fixture("real_bmstu_slice.json")
     data["entities"].append({"entity_id": "ADM-010", "instance_id": "agg:x", "properties": {
-        "query_scope": "pool", "included_allocations": [], "aggregation_status": "exact",
-        "value": {"status": "not_applicable"}, "rule_version": "1", "computed_at": "2026-12-15T00:00:00+00:00"}})
+        "query_scope": "pool", "query_kind": "pool_capacity",
+        "query_targets": ["pool:bmstu:2026:target:app8.3:p3:t1:r14"],
+        "query_context": {"campaign_ref": "campaign:bmstu:2026", "as_of": "2026-06-01"},
+        "included_allocations": ["allocation:bmstu:2026:target:r14"], "aggregation_status": "exact",
+        "value": {"status": "not_applicable"}, "completeness": "complete", "rule_version": "seat-aggregation-v2",
+        "computed_at": "2026-12-15T00:00:00+00:00"}})
     assert "INV-ADM-002" in codes(issues_for(data))
 
 

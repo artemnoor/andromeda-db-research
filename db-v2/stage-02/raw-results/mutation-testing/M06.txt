@@ -1,0 +1,15 @@
+M06 KILLED
+Description: Subset relation is ignored and treated as independent
+Invariant: INV-ADM-002 (subset is not independent)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_reference_cases, tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size
+Killed: True
+
+tests\test_place_aggregation.py:279: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-15] - Asserti...
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-22] - Asserti...
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-23] - Asserti...
+FAILED tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size
+5 failed, 25 passed in 0.72s

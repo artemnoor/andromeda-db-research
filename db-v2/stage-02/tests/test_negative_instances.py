@@ -60,11 +60,26 @@ def test_unavailable_plan_with_items():
     assert "INV-CUR-003" in codes(issues_for(data))
 
 
+def _agg(agg_id, *, qkind="pool_capacity", targets=None, status="exact", value=None,
+         included=None, completeness="complete", rule_version="seat-aggregation-v2",
+         ctx=None, **extra):
+    props = {
+        "query_scope": "pool capacity query", "query_kind": qkind,
+        "query_targets": targets or ["pool:bmstu:2026:target:app8.3:p3:t1:r14"],
+        "query_context": ctx or {"campaign_ref": "campaign:bmstu:2026", "as_of": "2026-06-01"},
+        "included_allocations": included if included is not None else ["allocation:bmstu:2026:target:r14"],
+        "aggregation_status": status, "completeness": completeness,
+        "rule_version": rule_version, "computed_at": "2026-12-15T00:00:00+00:00",
+    }
+    if value is not None:
+        props["value"] = value
+    props.update(extra)
+    return {"entity_id": "ADM-010", "instance_id": agg_id, "properties": props}
+
+
 def test_aggregation_overclaims_exact_with_unknown():
     data = _base()
-    _add(data, {"entity_id": "ADM-010", "instance_id": "agg:bad", "properties": {
-        "query_scope": "pool target", "included_allocations": ["allocation:bmstu:2026:target:r3"],
-        "aggregation_status": "exact", "value": 4, "rule_version": "1", "computed_at": "2026-12-15T00:00:00+00:00"}})
+    _add(data, _agg("agg:bad", value=4))
     alloc = next(e for e in data["entities"] if e["entity_id"] == "ADM-008")
     alloc["properties"]["quantity"] = {"status": "unknown"}
     assert "INV-ADM-002" in codes(issues_for(data))
@@ -73,20 +88,23 @@ def test_aggregation_overclaims_exact_with_unknown():
 def test_aggregation_value_mismatch():
     data = _base()
     pool = next(e for e in data["entities"] if e["entity_id"] == "ADM-007")["instance_id"]
+    cp = {"valid_from": "2026-01-01", "valid_to": "2027-01-01"}
     for aid, qty, parent in [("agg-parent", 100, None), ("agg-child1", 20, "agg-parent"), ("agg-child2", 30, "agg-parent")]:
         props = {"quantity": qty, "quantity_semantics": "quota_component" if parent else "total",
+                 "seat_semantics": "quota_component" if parent else "pool_capacity",
                  "distribution_kind": "child_allocation" if parent else "aggregate",
-                 "target_scope_type": "pool", "target_refs": [pool], "status": "accepted"}
+                 "target_scope_type": "pool", "target_refs": [pool], "status": "accepted",
+                 "campaign_ref": "campaign:bmstu:2026", "valid_period": {"start": "2026-01-01", "end": "2027-01-01"}}
         if parent:
             props["parent_allocation_ref"] = parent
         data["entities"].append({"entity_id": "ADM-008", "instance_id": aid, "properties": props})
-    data["entities"].append({"entity_id": "ADM-010", "instance_id": "agg:wrong", "properties": {
-        "query_scope": "pool", "included_allocations": ["agg-parent", "agg-child1", "agg-child2"],
-        "aggregation_status": "exact", "value": 150, "rule_version": "1",
-        "computed_at": "2026-12-15T00:00:00+00:00"}})
-    issues = codes(issues_for(data))
-    assert "INV-ADM-002" in issues
-    assert any("recomputed" in i["message"] for i in issues_for(data))
+    data["entities"].append(_agg(
+        "agg:wrong", targets=[pool], included=["agg-parent", "agg-child1", "agg-child2"],
+        status="exact", value=150,
+    ))
+    issues = issues_for(data)
+    assert "INV-ADM-002" in codes(issues)
+    assert any("oracle" in i["message"] for i in issues)
 
 
 def test_accepted_fact_without_decision():

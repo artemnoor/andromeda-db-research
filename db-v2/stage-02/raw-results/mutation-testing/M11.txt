@@ -1,0 +1,15 @@
+M11 KILLED
+Description: Observation/creation time substitutes for knowledge receipt time
+Invariant: INV-TMP-002 / INV-TMP-003 (observation != knowledge time)
+File: validation/temporal_identity.py
+Tests: tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time, tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed
+Killed: True
+
+E         Left contains one more item: {'id': 'x', 'observed_at': '2026-01-01T00:00:00+00:00', 'status': 'accepted', 'valid_from': '2026-01-01', ...}
+E         Use -v to get more diff
+
+tests\test_property_metamorphic.py:215: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time
+FAILED tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed
+2 failed in 0.68s

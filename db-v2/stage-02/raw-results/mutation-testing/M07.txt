@@ -1,0 +1,15 @@
+M07 KILLED
+Description: Equal-priority conflicting exceptions are applied instead of abstaining
+Invariant: INV-ADM-004 (tie not resolved by order)
+File: validation/requirement_engine.py
+Tests: tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie, tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate
+Killed: True
+
+E         - indeterminate
+E         + exception_applied)
+
+tests\test_requirements.py:143: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie
+FAILED tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate
+2 failed in 0.63s

@@ -1,7 +1,7 @@
 {
   "fixture_id": "real-itmo-slice",
   "synthetic": false,
-  "source": "EV-010/EV-011 (official pages, retrieved 2026-12-15); only hierarchy/addresses/program names+codes are asserted; implementers/campuses of programs are not inferred",
+  "source": "EV-010/EV-011/EV-027/EV-028 (official ITMO pages and official curriculum spreadsheet, retrieved 2026-12-15); credits/assessment forms/version label are not present in the spreadsheet and are represented as explicit unknown/absent, not invented",
   "context": {},
   "entities": [
     {
@@ -192,6 +192,177 @@
       },
       "recorded_at": "2026-12-15T00:00:00+00:00",
       "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-007",
+      "instance_id": "implementation:itmo:ai360:full",
+      "properties": {
+        "program_ref": "program:itmo:ai360",
+        "study_form": "очная",
+        "language": "ru",
+        "duration": 48,
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "entity_id": "CUR-001",
+      "instance_id": "plan:itmo:ai360:2026",
+      "properties": {
+        "program_ref": "program:itmo:ai360",
+        "implementation_ref": "implementation:itmo:ai360:full",
+        "title": "Учебный план AI360: ML Native (официальная таблица программы, 8 семестров)",
+        "status": "parsed"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-002",
+      "instance_id": "plan-edition:itmo:ai360:official-sheet",
+      "properties": {
+        "plan_ref": "plan:itmo:ai360:2026",
+        "effective_period": {
+          "unknown": true
+        },
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:itmo:linear-algebra-1",
+      "properties": {
+        "canonical_name": "Линейная алгебра - 1",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:itmo:linear-algebra-2",
+      "properties": {
+        "canonical_name": "Линейная алгебра - 2",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:itmo:machine-learning-1",
+      "properties": {
+        "canonical_name": "Машинное обучение - 1",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:itmo:mlops-project-cycle",
+      "properties": {
+        "canonical_name": "MLOps: проектный цикл",
+        "discipline_kind": "discipline",
+        "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:itmo:preddiplomnaya-practice",
+      "properties": {
+        "canonical_name": "Преддипломная практика",
+        "discipline_kind": "practice",
+        "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:itmo:ai360:1",
+      "properties": {
+        "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+        "discipline_ref": "discipline:itmo:linear-algebra-1",
+        "component_kind": "discipline",
+        "semester": 1,
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 1,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:itmo:ai360:2",
+      "properties": {
+        "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+        "discipline_ref": "discipline:itmo:linear-algebra-2",
+        "component_kind": "discipline",
+        "semester": 2,
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 2,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:itmo:ai360:3",
+      "properties": {
+        "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+        "discipline_ref": "discipline:itmo:machine-learning-1",
+        "component_kind": "discipline",
+        "semester": 3,
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 3,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:itmo:ai360:4",
+      "properties": {
+        "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+        "discipline_ref": "discipline:itmo:mlops-project-cycle",
+        "component_kind": "discipline",
+        "semester": 6,
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 4,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:itmo:ai360:5",
+      "properties": {
+        "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+        "discipline_ref": "discipline:itmo:preddiplomnaya-practice",
+        "component_kind": "practice",
+        "semester": 8,
+        "assessment_forms": {
+          "status": "unknown"
+        },
+        "ordinal": 5,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
     }
   ],
   "relationships": [
@@ -294,6 +465,76 @@
       "relationship_id": "REL-022",
       "source_id": "program:itmo:computer-tech",
       "target_id": "org:itmo"
+    },
+    {
+      "relationship_id": "REL-024",
+      "source_id": "implementation:itmo:ai360:full",
+      "target_id": "program:itmo:ai360"
+    },
+    {
+      "relationship_id": "REL-073",
+      "source_id": "plan:itmo:ai360:2026",
+      "target_id": "program:itmo:ai360"
+    },
+    {
+      "relationship_id": "REL-074",
+      "source_id": "plan:itmo:ai360:2026",
+      "target_id": "implementation:itmo:ai360:full"
+    },
+    {
+      "relationship_id": "REL-075",
+      "source_id": "plan-edition:itmo:ai360:official-sheet",
+      "target_id": "plan:itmo:ai360:2026"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:itmo:ai360:1",
+      "target_id": "plan-edition:itmo:ai360:official-sheet"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:itmo:ai360:1",
+      "target_id": "discipline:itmo:linear-algebra-1"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:itmo:ai360:2",
+      "target_id": "plan-edition:itmo:ai360:official-sheet"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:itmo:ai360:2",
+      "target_id": "discipline:itmo:linear-algebra-2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:itmo:ai360:3",
+      "target_id": "plan-edition:itmo:ai360:official-sheet"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:itmo:ai360:3",
+      "target_id": "discipline:itmo:machine-learning-1"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:itmo:ai360:4",
+      "target_id": "plan-edition:itmo:ai360:official-sheet"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:itmo:ai360:4",
+      "target_id": "discipline:itmo:mlops-project-cycle"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:itmo:ai360:5",
+      "target_id": "plan-edition:itmo:ai360:official-sheet"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:itmo:ai360:5",
+      "target_id": "discipline:itmo:preddiplomnaya-practice"
     }
   ]
 }

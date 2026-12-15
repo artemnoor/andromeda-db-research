@@ -200,19 +200,23 @@ def test_classification_review_requires_decision():
     assert "INV-CLS-001" in codes(issues_for(data))
 
 
-def test_itmo_same_code():
-    test_itmo_hierarchy()
-
-
 def test_program_rename():
     from temporal_identity import apply_identity_change
     state = apply_identity_change({"program:a": {"id": "a", "name": "Old", "status": "active"}},
-                                  {"change_kind": "rename", "source_refs": ["program:a"], "target_refs": ["program:a"], "decision_ref": "D1"})
-    assert "program:a" in state
+                                  {"change_kind": "rename", "source_refs": ["program:a"], "target_refs": ["program:a"],
+                                   "decision_ref": "D1", "new_name": "New"})
+    assert "program:a" in state and state["program:a"]["name"] == "New"
+    assert state["program:a"]["previous_names"] == ["Old"]
 
 
 def test_direction_scope():
-    test_itmo_hierarchy()
+    data = load_fixture("real_itmo_slice.json")
+    direction = next(e for e in data["entities"] if e["entity_id"] == "PRG-004")
+    assert direction["properties"]["organization_ref"] == "org:itmo"
+    assert direction["properties"]["level_ref"] == "level:bachelor"
+    # A broken required reference is a semantic error, not a silent fallback.
+    direction["properties"]["organization_ref"] = "org:missing"
+    assert "MISSING_REFERENCE" in codes(issues_for(data))
 
 
 def test_pool_axes():
@@ -277,16 +281,6 @@ def test_plan_editions():
     data["entities"].append(new)
     data["relationships"].append({"relationship_id": "REL-075", "source_id": new["instance_id"], "target_id": "plan:bmstu:01.03.02-01:2026"})
     assert issues_for(data) == []
-
-
-def test_ambiguous_curriculum_row():
-    from test_negative_instances import test_duplicate_curriculum_requires_ambiguous
-    test_duplicate_curriculum_requires_ambiguous()
-
-
-def test_classification_review():
-    from test_instances import test_classification_review_requires_decision
-    test_classification_review_requires_decision()
 
 
 def test_multiple_classification_results(model_data):

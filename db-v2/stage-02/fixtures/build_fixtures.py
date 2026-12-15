@@ -75,7 +75,7 @@ def bmstu_slice():
         E("ADM-020", "participation:bmstu:2026:target:p3:r14", {"pool_ref": "pool:bmstu:2026:target:app8.3:p3:t1:r14", "offering_ref": "offering:bmstu:2026:01.03.02:01", "relation_type": "competes_in_pool", "source_locator": "app8.3 p3 t1 r14", "status": "active", "valid_period": {"start": "2026-01-01", "end": "2027-01-01"}}),
         R("REL-176", "participation:bmstu:2026:target:p3:r14", "pool:bmstu:2026:target:app8.3:p3:t1:r14"),
         R("REL-177", "participation:bmstu:2026:target:p3:r14", "offering:bmstu:2026:01.03.02:01"),
-        E("ADM-008", "allocation:bmstu:2026:target:r14", {"quantity": 4, "quantity_semantics": "official_asserted", "distribution_kind": "unknown", "target_scope_type": "pool", "target_refs": ["pool:bmstu:2026:target:app8.3:p3:t1:r14"], "funding_type_ref": "funding:budget", "quota_type_ref": "quota:targeted", "status": "accepted", "valid_period": {"start": "2026-01-01", "end": "2027-01-01"}, "observed_at": REL}, valid_from="2026-01-01", valid_to="2027-01-01"),
+        E("ADM-008", "allocation:bmstu:2026:target:r14", {"quantity": 4, "quantity_semantics": "official_asserted", "seat_semantics": "pool_capacity", "distribution_kind": "shared_pool", "target_scope_type": "pool", "target_refs": ["pool:bmstu:2026:target:app8.3:p3:t1:r14"], "beneficiary_refs": ["offering:bmstu:2026:01.03.02:01"], "campaign_ref": "campaign:bmstu:2026", "funding_type_ref": "funding:budget", "quota_type_ref": "quota:targeted", "status": "accepted", "valid_period": {"start": "2026-01-01", "end": "2027-01-01"}, "observed_at": REL}, valid_from="2026-01-01", valid_to="2027-01-01"),
         R("REL-040", "allocation:bmstu:2026:target:r14", "pool:bmstu:2026:target:app8.3:p3:t1:r14"),
         E("ADM-018", "tuition:bmstu:01.03.02:2026-2027", {"subject_scope": ["direction:bmstu:01.03.02"], "amount": {"amount": 699000, "currency": "RUB"}, "academic_year_label": "2026/2027", "study_form": "очная", "status": "accepted", "valid_period": {"start": "2026-09-01", "end": "2027-09-01"}, "observed_at": REL}, valid_from="2026-09-01", valid_to="2027-09-01"),
         E("PRG-006", "profile:bmstu:01.03.02-01", {"program_ref": "program:bmstu:01.03.02-01", "name": "Математические методы генерации и анализа эффективного программного кода", "profile_code": "01.03.02-01", "profile_kind": "profile", "status": "active"}),
@@ -153,8 +153,46 @@ def itmo_slice():
         E("PRG-005", "program:itmo:computer-tech", {"owning_organizations": ["org:itmo"], "direction_ref": "direction:itmo:01.03.02", "name": "Компьютерные технологии", "program_kind": "main", "status": "active"}, valid_from="2020-01-01"),
         R("REL-021", "program:itmo:computer-tech", "direction:itmo:01.03.02"),
         R("REL-022", "program:itmo:computer-tech", "org:itmo"),
+        # Expanded real ITMO evidence (EV-027/EV-028): official AI360 program
+        # page + official curriculum spreadsheet linked from it.  Only stated
+        # facts are asserted; credits/control forms are absent in the source
+        # and represented as explicit unknown, not invented.
+        E("PRG-007", "implementation:itmo:ai360:full", {"program_ref": "program:itmo:ai360", "study_form": "очная", "language": "ru", "duration": 48, "status": "active"}, valid_from="2026-01-01"),
+        R("REL-024", "implementation:itmo:ai360:full", "program:itmo:ai360"),
+        E("CUR-001", "plan:itmo:ai360:2026", {"program_ref": "program:itmo:ai360", "implementation_ref": "implementation:itmo:ai360:full", "title": "Учебный план AI360: ML Native (официальная таблица программы, 8 семестров)", "status": "parsed"}),
+        R("REL-073", "plan:itmo:ai360:2026", "program:itmo:ai360"),
+        R("REL-074", "plan:itmo:ai360:2026", "implementation:itmo:ai360:full"),
+        E("CUR-002", "plan-edition:itmo:ai360:official-sheet", {"plan_ref": "plan:itmo:ai360:2026", "effective_period": {"unknown": True}, "status": "active"}),
+        R("REL-075", "plan-edition:itmo:ai360:official-sheet", "plan:itmo:ai360:2026"),
     ]
-    return {"fixture_id": "real-itmo-slice", "synthetic": False, "source": "EV-010/EV-011 (official pages, retrieved 2026-12-15); only hierarchy/addresses/program names+codes are asserted; implementers/campuses of programs are not inferred", "context": {}, "entities": e, "relationships": []}
+    itmo_disciplines = [
+        ("discipline:itmo:linear-algebra-1", "Линейная алгебра - 1", "discipline", "semester 1"),
+        ("discipline:itmo:linear-algebra-2", "Линейная алгебра - 2", "discipline", "semester 2"),
+        ("discipline:itmo:machine-learning-1", "Машинное обучение - 1", "discipline", "semester 3"),
+        ("discipline:itmo:mlops-project-cycle", "MLOps: проектный цикл", "discipline", "semester 6"),
+        ("discipline:itmo:preddiplomnaya-practice", "Преддипломная практика", "practice", "semester 8"),
+    ]
+    for did, name, kind, _ in itmo_disciplines:
+        e.append(E("CUR-005", did, {"canonical_name": name, "discipline_kind": kind,
+                                     "identity_basis": "Internal slice ID; a Google Sheets cell name is not an identity key.",
+                                     "status": "active"}))
+    for ordinal, (did, name, kind, sem) in enumerate(itmo_disciplines, start=1):
+        sem_num = int(sem.split()[1])
+        iid = f"item:itmo:ai360:{ordinal}"
+        e.append(E("CUR-007", iid, {
+            "plan_edition_ref": "plan-edition:itmo:ai360:official-sheet",
+            "discipline_ref": did,
+            "component_kind": "practice" if kind == "practice" else "discipline",
+            "semester": sem_num,
+            "assessment_forms": {"status": "unknown"},
+            "ordinal": ordinal,
+            "identity_status": "unique",
+        }))
+        e += [
+            R("REL-082", iid, "plan-edition:itmo:ai360:official-sheet"),
+            R("REL-084", iid, did),
+        ]
+    return {"fixture_id": "real-itmo-slice", "synthetic": False, "source": "EV-010/EV-011/EV-027/EV-028 (official ITMO pages and official curriculum spreadsheet, retrieved 2026-12-15); credits/assessment forms/version label are not present in the spreadsheet and are represented as explicit unknown/absent, not invented", "context": {}, "entities": e, "relationships": []}
 
 
 def urfu_slice():
@@ -202,8 +240,48 @@ def urfu_slice():
         R("REL-024", "implementation:urfu:biology:basic:full", "program:urfu:biology:basic"),
         R("REL-025", "implementation:urfu:biology:basic:full", "campus:urfu:novokolcovsky"),
         R("REL-026", "implementation:urfu:biology:basic:full", "unit:urfu:iem"),
+        # Expanded real UrFU evidence (EV-029): official program documents page
+        # (basic higher education, Biology 06.03.01) and official curriculum PDF
+        # plan No 9285 version 1 approved 30.07.2026, 5 years, full-time.
+        E("CUR-001", "plan:urfu:biology-basic:2026", {"program_ref": "program:urfu:biology:basic", "implementation_ref": "implementation:urfu:biology:basic:full", "title": "Учебный план 06.03.01 Биология, № 9285, версия 1, 30.07.2026", "status": "parsed"}),
+        R("REL-073", "plan:urfu:biology-basic:2026", "program:urfu:biology:basic"),
+        R("REL-074", "plan:urfu:biology-basic:2026", "implementation:urfu:biology:basic:full"),
+        E("CUR-002", "plan-edition:urfu:biology-basic:9285-v1", {"plan_ref": "plan:urfu:biology-basic:2026", "version_label": "9285:v1", "effective_period": {"unknown": True}, "applicability_year": 2026, "status": "active"}),
+        R("REL-075", "plan-edition:urfu:biology-basic:9285-v1", "plan:urfu:biology-basic:2026"),
+        E("CUR-004", "block:urfu:biology-basic:disciplines", {"plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1", "block_kind": "compulsory", "name": "Дисциплины (модули)", "ordinal": 1}),
+        R("REL-079", "block:urfu:biology-basic:disciplines", "plan-edition:urfu:biology-basic:9285-v1"),
     ]
-    return {"fixture_id": "real-urfu-slice", "synthetic": False, "source": "EV-014/EV-015/EV-016/EV-017 (official pages, retrieved 2026-12-15); only structure/program names/levels/addresses are asserted; program implementers/campuses are not inferred", "context": {}, "entities": e, "relationships": []}
+    urfu_items = [
+        ("discipline:urfu:foreign-language", "Иностранный язык", 144, 64, None, None, 80, 1),
+        ("discipline:urfu:mathematics", "Математика", 216, 128, 64, 64, 88, 2),
+        ("discipline:urfu:information-technologies", "Информационные технологии", 108, 48, 32, 16, 60, 3),
+    ]
+    for did, name, total, audited, lectures, practical, self_study, ordinal in urfu_items:
+        e.append(E("CUR-005", did, {"canonical_name": name, "discipline_kind": "discipline",
+                                     "identity_basis": "Internal slice ID; curriculum PDF row is a source locator, not identity.",
+                                     "status": "active"}))
+        workload = {"total_hours": total, "audited_hours": audited, "self_study_hours": self_study}
+        if lectures is not None:
+            workload["lecture_hours"] = lectures
+        if practical is not None:
+            workload["practical_hours"] = practical
+        iid = f"item:urfu:biology-basic:{ordinal}"
+        e.append(E("CUR-007", iid, {
+            "plan_edition_ref": "plan-edition:urfu:biology-basic:9285-v1",
+            "block_ref": "block:urfu:biology-basic:disciplines",
+            "discipline_ref": did,
+            "component_kind": "discipline",
+            "workload": workload,
+            "assessment_forms": {"status": "unknown"},
+            "ordinal": ordinal,
+            "identity_status": "unique",
+        }))
+        e += [
+            R("REL-082", iid, "plan-edition:urfu:biology-basic:9285-v1"),
+            R("REL-083", iid, "block:urfu:biology-basic:disciplines"),
+            R("REL-084", iid, did),
+        ]
+    return {"fixture_id": "real-urfu-slice", "synthetic": False, "source": "EV-014/EV-015/EV-016/EV-017/EV-029 (official pages and official curriculum PDF 00113713, retrieved 2026-12-15); plan metadata and selected workload rows are checked against the PDF; semester/credits/control-form mapping is not asserted where PDF layout is ambiguous; program implementers/campuses remain from official program page evidence only", "context": {}, "entities": e, "relationships": []}
 
 
 def places_fixture():
@@ -316,7 +394,7 @@ def requirements_fixture():
         {"id": "RQ-10", "title": "Исключение не применяется к общей категории", "applicant": {"category": "general", "exam_scores": {"russian": 70, "math": 70}}, "rule_set": "R1", "exceptions": [{"id": "EX1", "rule_set_ref": "R1", "exception_kind": "waive", "target_node_ref": "N4", "applicant_category_ref": "olympiad", "priority": 10, "source_ref": "EV-008", "condition_expression": {"fact": "olympiad", "equals": True}}], "expected_status": "indeterminate", "expected_eligible": None, "expected_applied": []},
         {"id": "RQ-11", "title": "Исключение add_condition: условие выполнено", "applicant": {"category": "spo", "exam_scores": {"russian": 70, "math": 70, "informatics": 80}, "conditions": {"spo_diploma": True}}, "rule_set": "R1", "exceptions": [{"id": "EX2", "rule_set_ref": "R1", "exception_kind": "add_condition", "applicant_category_ref": "spo", "priority": 5, "source_ref": "EV-008", "condition_expression": {"fact": "spo_diploma", "equals": True}}], "expected_status": "exception_applied", "expected_eligible": True, "expected_applied": ["EX2"]},
         {"id": "RQ-12", "title": "Исключение add_condition: условие не выполнено", "applicant": {"category": "spo", "exam_scores": {"russian": 70, "math": 70, "informatics": 80}, "conditions": {"spo_diploma": False}}, "rule_set": "R1", "exceptions": [{"id": "EX2", "rule_set_ref": "R1", "exception_kind": "add_condition", "applicant_category_ref": "spo", "priority": 5, "source_ref": "EV-008", "condition_expression": {"fact": "spo_diploma", "equals": True}}], "expected_status": "not_eligible", "expected_eligible": False, "expected_applied": ["EX2"]},
-        {"id": "RQ-13", "title": "Равный приоритет исключений не решается порядком", "applicant": {"category": "general", "exam_scores": {"russian": 70, "math": 70, "informatics": 80}}, "rule_set": "R1", "exceptions": [{"id": "EX3", "rule_set_ref": "R1", "exception_kind": "lower_minimum", "target_node_ref": "N2", "applicant_category_ref": "general", "priority": 1, "source_ref": "EV-008", "new_minimum_score": 30}, {"id": "EX4", "rule_set_ref": "R1", "exception_kind": "lower_minimum", "target_node_ref": "N3", "applicant_category_ref": "general", "priority": 1, "source_ref": "EV-008", "new_minimum_score": 30}], "expected_status": "indeterminate", "expected_eligible": None, "expected_reason": "exception_priority_tie"},
+        {"id": "RQ-13", "title": "Независимые исключения равного приоритета применяются вместе", "applicant": {"category": "general", "exam_scores": {"russian": 70, "math": 70, "informatics": 80}}, "rule_set": "R1", "exceptions": [{"id": "EX3", "rule_set_ref": "R1", "exception_kind": "lower_minimum", "target_node_ref": "N2", "applicant_category_ref": "general", "priority": 1, "source_ref": "EV-008", "new_minimum_score": 30}, {"id": "EX4", "rule_set_ref": "R1", "exception_kind": "lower_minimum", "target_node_ref": "N3", "applicant_category_ref": "general", "priority": 1, "source_ref": "EV-008", "new_minimum_score": 30}], "expected_status": "exception_applied", "expected_eligible": True, "expected_applied": ["EX3", "EX4"]},
         {"id": "RQ-14", "title": "Версия правил следующей кампании меняет результат", "applicant": {"category": "general", "exam_scores": {"russian": 48, "math": 48, "informatics": 60}}, "rule_set": "R3", "expected_status": "not_eligible", "expected_eligible": False},
         {"id": "RQ-15", "title": "Внутреннее испытание как лист дерева", "applicant": {"category": "foreign", "exam_scores": {"russian": 70, "math": 70, "informatics": 80, "internal_math": 60}}, "rule_set": "R1", "expected_status": "eligible", "expected_eligible": True},
         {"id": "RQ-16", "title": "Индивидуальное достижение как лист дерева", "applicant": {"category": "general", "achievements": {"ACH1": {"status": "met", "points": 5}}}, "rule_set": "R4", "expected_status": "eligible", "expected_eligible": True},
@@ -524,7 +602,7 @@ def main():
     dump("real_bmstu_slice.json", bmstu_slice())
     dump("real_itmo_slice.json", itmo_slice())
     dump("real_urfu_slice.json", urfu_slice())
-    dump("admission_places.json", places_fixture())
+    # admission_places.json is built by build_places_fixture.py (Stage 02.1 semantics v2)
     dump("requirements.json", requirements_fixture())
     dump("provenance.json", provenance_fixture())
     dump("career.json", career_fixture())

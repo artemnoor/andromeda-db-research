@@ -77,3 +77,12 @@
 
 - Текущие данные содержат NULL в периодах/баллах/местах; модель лишь выражает их явно, не восстанавливает утраченное.
 - P-22/P-05/P-07/P-08 остаются частично открытыми; Stage 04 должен проверить полноту/качество.
+
+## 6. Stage 02.1 — уточнения неизвестности и derived-результатов
+
+- **Эпистемический wrapper обязательного reference-свойства:** если значение явно `{"status":"unknown"}` (например, `assessment_forms` в реальных учебных планах ИТМО/УрФУ, где форма контроля не указана), валидатор не требует выдуманной связи и не выдаёт `CARDINALITY_MANDATORY`; при известном значении `INV-REF-001` по-прежнему требует согласованности property/relation. Это позволяет честно представлять неполные реальные документы.
+- **Неизвестная применимость:** неизвестный период/кампания/контекст распределения мест даёт `uncertain_scope` и не включается в `exact`; допустимы `partial_lower_bound` (только обоснованная нижняя оценка) и `indeterminate` (число отсутствует; могут быть границы). `unknown` не равен 0, пустой строке, false или отсутствию записи.
+- **Полнота производного результата:** `ADM-010.completeness` (`complete/known_subset/unknown/not_applicable/conflict/invalid_context`) и `reasons` обязательны; `partial_lower_bound` не содержит `value`; `indeterminate/conflict` не содержат числового `value`; необоснованные `lower_bound`/`upper_bound` запрещены.
+- **Ошибки валидатора не должны падать на валидных epistemic wrapper:** добавлены тесты на unknown decision/value/aggregate/period и на `parent_category_ref` (исправлен `TypeError: unhashable set`).
+- **Проверки:** `tests/test_uncertainty.py`, `tests/test_semantic_safety.py`, `tests/test_place_aggregation.py`, `tests/test_aggregate_validator.py`, `tests/test_invariant_contracts.py`.
+- **Ограничение:** неизвестность в исходных NULL-полях (P-05/P-07/P-08/P-22) требует разметки на Stage 03/04; модель не утверждает, что все NULL уже классифицированы.

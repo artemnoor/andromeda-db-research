@@ -1,0 +1,15 @@
+M12 KILLED
+Description: Retroactive correction destroys earlier version history
+Invariant: INV-TMP-002 (history preserved)
+File: validation/temporal_identity.py
+Tests: tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query, tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge
+Killed: True
+
+E        +  where 1 = len([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])
+E        +    where [{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}] = history([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])
+
+tests\test_temporal_identity.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query
+FAILED tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge
+2 failed in 0.64s

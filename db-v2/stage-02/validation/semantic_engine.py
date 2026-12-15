@@ -26,8 +26,10 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from typing import Any
 
-from place_aggregation import aggregate_places
+from place_aggregation import aggregate_places, AllocationInputError
 from requirement_engine import validate_tree, RuleTreeError
+
+AGGREGATION_RULE_VERSION = "seat-aggregation-v2"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAGE = os.path.dirname(HERE)
@@ -379,6 +381,19 @@ def validate_instance(instance: dict, model: Model | None = None) -> list[dict]:
         if context.get("release_id") and r.get("release_id") and r["release_id"] != context["release_id"]:
             issues.append(_issue("RELEASE_MIXING", f"{rid} belongs to another release", path))
 
+    # Explicitly unknown reference properties (epistemic wrapper) satisfy
+    # "not known yet" without forcing a fabricated relationship endpoint.
+    unknown_ref_slots: set[tuple[str, str]] = set()
+    for ent_id, attr_name, rids in REF_CONSISTENCY:
+        rids_tuple = (rids,) if isinstance(rids, str) else tuple(rids)
+        for iid, e in instance_ids.items():
+            if e.get("entity_id") != ent_id:
+                continue
+            val = (e.get("properties") or {}).get(attr_name)
+            if isinstance(val, dict) and val.get("status") in UNKNOWN_STATES and val.get("status") != "known":
+                for rid in rids_tuple:
+                    unknown_ref_slots.add((rid, iid))
+
     # cardinalities (source side; max on both sides; mandatory existence on source)
     from validate_model import _parse_cardinality
     for rid, rel in model.rels.items():
@@ -388,7 +403,7 @@ def validate_instance(instance: dict, model: Model | None = None) -> list[dict]:
             if instance_ids[sid]["entity_id"] != rel["source_entity"]:
                 continue
             cnt = rel_counts_source[rid].get(sid, 0)
-            if rel.get("optionality") == "mandatory" and sc and cnt < sc[0]:
+            if rel.get("optionality") == "mandatory" and sc and cnt < sc[0] and (rid, sid) not in unknown_ref_slots:
                 issues.append(_issue("CARDINALITY_MANDATORY", f"{rel['semantic_name']}: {sid} has {cnt}, requires {rel['source_cardinality']}", sid))
             if sc and sc[1] is not None and cnt > sc[1]:
                 issues.append(_issue("CARDINALITY_MAX", f"{rel['semantic_name']}: {sid} has {cnt}, max {sc[1]}", sid))
@@ -552,6 +567,192 @@ def _check_ref_consistency(instance_ids: dict, relationships: list[dict]) -> lis
     return issues
 
 
+def _unwrap_plain(value):
+    if isinstance(value, dict) and "status" in value:
+        if value.get("status") == "known":
+            return value.get("value")
+        return None
+    return value
+
+
+def _unwrap_refs(value):
+    vals = _ref_values(value)
+    return sorted(vals) if vals else []
+
+
+def _period_props_to_flat(vp: Any) -> dict:
+    if not isinstance(vp, dict):
+        return {"period_status": "unknown"}
+    if vp.get("unknown") is True or vp.get("status") in UNKNOWN_STATES:
+        return {"period_status": "unknown"}
+    out: dict[str, Any] = {}
+    if "start" in vp or "end" in vp:
+        out["valid_from"] = vp.get("start")
+        out["valid_to"] = vp.get("end")
+    elif "valid_from" in vp or "valid_to" in vp:
+        out["valid_from"] = vp.get("valid_from")
+        out["valid_to"] = vp.get("valid_to")
+    else:
+        # No bounds at all: only an explicit open flag can make it known.
+        out["valid_from"] = None
+        out["valid_to"] = None
+    out["open_start"] = vp.get("open_start") is True
+    out["open_end"] = vp.get("open_end") is True
+    if out["valid_from"] is None and not out["open_start"]:
+        out["period_status"] = "unknown"
+    if out["valid_to"] is None and not out["open_end"]:
+        out["period_status"] = "unknown"
+    return out
+
+
+def _allocation_record_from_props(aid: str, p: dict) -> dict:
+    rec = {
+        "id": aid,
+        "quantity": p.get("quantity"),
+        "quantity_semantics": p.get("quantity_semantics"),
+        "seat_semantics": p.get("seat_semantics"),
+        "distribution_kind": p.get("distribution_kind"),
+        "target_scope_type": p.get("target_scope_type"),
+        "target_refs": _unwrap_refs(p.get("target_refs")),
+        "status": p.get("status"),
+        "parent_allocation_ref": _unwrap_plain(p.get("parent_allocation_ref")) if not isinstance(p.get("parent_allocation_ref"), list) else p.get("parent_allocation_ref"),
+    }
+    ben = _unwrap_refs(p.get("beneficiary_refs"))
+    if ben:
+        rec["beneficiary_refs"] = ben
+    for key in ("campaign_ref", "funding_type_ref", "quota_type_ref", "basis_ref", "organization_ref", "level_ref", "study_form", "stage_ref"):
+        if key in p:
+            val = _unwrap_plain(p.get(key))
+            if val is not None:
+                rec[key] = val
+    if isinstance(rec.get("parent_allocation_ref"), list):
+        rec["parent_allocation_ref"] = rec["parent_allocation_ref"][0] if rec["parent_allocation_ref"] else None
+    rec.update(_period_props_to_flat(p.get("valid_period")))
+    return rec
+
+
+def _overlap_record_from_props(oid: str, p: dict) -> dict:
+    rec = {
+        "id": oid,
+        "allocation_a_ref": _unwrap_plain(p.get("allocation_a_ref")),
+        "allocation_b_ref": _unwrap_plain(p.get("allocation_b_ref")),
+        "overlap_kind": p.get("overlap_kind"),
+        "subset_direction": p.get("subset_direction"),
+        "status": p.get("status") or "accepted",
+    }
+    rec.update(_period_props_to_flat(p.get("valid_period")))
+    return rec
+
+
+def _check_aggregates_common_oracle(
+    allocations: dict[str, dict],
+    overlaps: dict[str, dict],
+    aggregates: dict[str, dict],
+) -> list[dict]:
+    """Validate saved ADM-010 aggregates with the single reference oracle.
+
+    The validator does not re-implement summation.  It converts the instance
+    into the common allocation/overlap representation and compares status,
+    bounds, completeness, included set and rule version with the result of
+    ``place_aggregation.aggregate_places``.  A missing proof of scope, ignored
+    overlap, unknown-as-number, wrong rule version, inappropriate included
+    allocation, period/campaign leakage or funding/quota mismatch is rejected.
+    """
+    issues: list[dict] = []
+    alloc_records = [_allocation_record_from_props(aid, p) for aid, p in sorted(allocations.items())]
+    overlap_records = [_overlap_record_from_props(oid, p) for oid, p in sorted(overlaps.items())]
+    for oid, p in sorted(overlaps.items()):
+        if p.get("overlap_kind") == "subset" and not p.get("subset_direction"):
+            issues.append(_issue("INV-ADM-002", f"{oid}: subset relation without explicit subset_direction", oid))
+    for agg_id, agg in sorted(aggregates.items()):
+        if agg.get("rule_version") != AGGREGATION_RULE_VERSION:
+            issues.append(_issue("INV-ADM-002", f"{agg_id}: aggregation rule_version {agg.get('rule_version')!r} != {AGGREGATION_RULE_VERSION}", agg_id))
+        targets = _unwrap_refs(agg.get("query_targets"))
+        if not targets:
+            issues.append(_issue("INV-ADM-002", f"{agg_id}: aggregation without query targets/scope proof", agg_id))
+            continue
+        q_ctx_raw = agg.get("query_context")
+        if isinstance(q_ctx_raw, dict) and "status" in q_ctx_raw and "known" not in q_ctx_raw:
+            issues.append(_issue("INV-ADM-002", f"{agg_id}: aggregation query context is unknown/not structured", agg_id))
+            q_ctx = {}
+        elif isinstance(q_ctx_raw, dict):
+            q_ctx = {}
+            for k, v in q_ctx_raw.items():
+                if k == "status" and v in UNKNOWN_STATES:
+                    continue
+                q_ctx[k] = _unwrap_plain(v)
+        else:
+            q_ctx = {}
+        q = {
+            "query_kind": agg.get("query_kind"),
+            "target_ids": targets,
+            "context": q_ctx,
+            "as_of": q_ctx.get("as_of"),
+        }
+        try:
+            result = aggregate_places(alloc_records, q, overlap_records)
+        except (AllocationInputError, ValueError) as e:
+            issues.append(_issue("INV-ADM-002", f"{agg_id}: aggregation query invalid: {e}", agg_id))
+            continue
+        if result["status"] != agg.get("aggregation_status"):
+            issues.append(_issue(
+                "INV-ADM-002",
+                f"{agg_id}: saved status {agg.get('aggregation_status')!r} != oracle {result['status']!r} ({','.join(result.get('reasons', []))})",
+                agg_id,
+            ))
+        if result.get("completeness") != agg.get("completeness"):
+            issues.append(_issue(
+                "INV-ADM-002",
+                f"{agg_id}: completeness {agg.get('completeness')!r} != oracle {result.get('completeness')!r}",
+                agg_id,
+            ))
+        saved_inc = set(_unwrap_refs(agg.get("included_allocations")))
+        oracle_inc = set(result.get("included", []))
+        if saved_inc != oracle_inc:
+            issues.append(_issue(
+                "INV-ADM-002",
+                f"{agg_id}: included allocations {sorted(saved_inc)} != oracle {sorted(oracle_inc)}",
+                agg_id,
+            ))
+
+        def saved_num(field: str) -> tuple[bool, Any]:
+            raw = agg.get(field)
+            if isinstance(raw, dict) and "status" in raw:
+                if raw.get("status") == "known":
+                    return True, raw.get("value")
+                return False, None
+            if raw is None:
+                return False, None
+            return True, raw
+
+        def check_number(field: str, expected: Any | None, required: bool = False) -> None:
+            known, val = saved_num(field)
+            if expected is None:
+                if known:
+                    issues.append(_issue("INV-ADM-002", f"{agg_id}: {field}={val!r} must not be a numeric value for status {result['status']}", agg_id))
+            else:
+                if not known:
+                    if required:
+                        issues.append(_issue("INV-ADM-002", f"{agg_id}: missing known {field}; oracle expects {expected}", agg_id))
+                elif isinstance(val, bool) or not isinstance(val, int) or val != expected:
+                    issues.append(_issue("INV-ADM-002", f"{agg_id}: {field}={val!r} != oracle {expected}", agg_id))
+
+        check_number("value", result.get("value"), required=result["status"] == "exact")
+        # Lower bound: required for partial_lower_bound; for exact must equal
+        # value if present; for indeterminate optional but if present must match
+        # the justified oracle bound (oracle bounds are also exposed in reasons).
+        if result["status"] == "partial_lower_bound":
+            check_number("lower_bound", result.get("lower_bound"), required=True)
+        elif result["status"] == "exact":
+            known_lb, lb = saved_num("lower_bound")
+            if known_lb and lb != result.get("value"):
+                issues.append(_issue("INV-ADM-002", f"{agg_id}: lower_bound={lb!r} != exact value {result.get('value')}", agg_id))
+        else:
+            check_number("lower_bound", result.get("lower_bound"), required=False)
+        check_number("upper_bound", result.get("upper_bound"), required=False)
+    return issues
+
+
 def _check_invariants(model: Model, instance_ids: dict, relationships: list[dict], context: dict) -> list[dict]:
     issues = _check_ref_consistency(instance_ids, relationships)
     # ORG-005 administrative cycles
@@ -618,57 +819,18 @@ def _check_invariants(model: Model, instance_ids: dict, relationships: list[dict
     # allocation and aggregation
     allocations = _props(instance_ids, "ADM-008")
     for aid, a in allocations.items():
+        sem = a.get("seat_semantics")
+        if sem == "quota_component" and not a.get("parent_allocation_ref"):
+            issues.append(_issue("INV-ADM-001", f"{aid}: quota component without parent allocation", aid))
         if a.get("distribution_kind") in {"child_allocation"} and not a.get("parent_allocation_ref"):
             issues.append(_issue("INV-ADM-001", f"{aid}: child allocation without parent", aid))
         if a.get("distribution_kind") in {"joint_competition", "intersecting"} and not a.get("overlap_group_ref"):
             # overlapping kinds need an explicit overlap group or relation
             issues.append(_issue("INV-ADM-001", f"{aid}: overlap kind without overlap group", aid))
+        if sem == "pool_capacity" and not a.get("beneficiary_refs") and not a.get("target_refs"):
+            issues.append(_issue("INV-ADM-001", f"{aid}: pool capacity without served targets", aid))
     overlaps = _props(instance_ids, "ADM-009")
-    for agg_id, agg in _props(instance_ids, "ADM-010").items():
-        status = agg.get("aggregation_status")
-        inc = _ref_values(agg.get("included_allocations")) or []
-        if status in {"exact", "partial_lower_bound"}:
-            known = []
-            included_set = set(inc)
-            effective = []
-            for aid in inc:
-                a = allocations.get(aid)
-                if not a:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: included allocation {aid} missing", agg_id))
-                    continue
-                parent = a.get("parent_allocation_ref")
-                if parent and parent in included_set:
-                    # a child/component must not be added on top of its parent
-                    continue
-                effective.append(aid)
-                q = a.get("quantity")
-                if isinstance(q, dict) and q.get("status") == "known":
-                    known.append(q.get("value"))
-                elif isinstance(q, int) and not isinstance(q, bool):
-                    known.append(q)
-                else:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: exact/partial over unknown allocation {aid}", agg_id))
-            # unknown/partial overlap blocks an exact claim
-            for oid, ov in overlaps.items():
-                a = ov.get("allocation_a_ref")
-                b = ov.get("allocation_b_ref")
-                if a in included_set and b in included_set and ov.get("overlap_kind") in {"unknown", "partial"}:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: exact/partial claim over unresolved overlap {oid}", agg_id))
-            known_sum = sum(known)
-            if status == "exact":
-                v = _known_scalar(agg.get("value"))
-                if v is None:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: exact without known value", agg_id))
-                elif isinstance(v, bool) or not isinstance(v, int) or v != known_sum:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: exact value {v!r} != recomputed {known_sum}", agg_id))
-            if status == "partial_lower_bound":
-                v = _known_scalar(agg.get("lower_bound"))
-                if v is None:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: partial without known lower_bound", agg_id))
-                elif isinstance(v, bool) or not isinstance(v, int) or v != known_sum:
-                    issues.append(_issue("INV-ADM-002", f"{agg_id}: lower_bound {v!r} != known sum {known_sum}", agg_id))
-        if status == "not_applicable" and agg.get("value") not in (None,):
-            issues.append(_issue("INV-ADM-002", f"{agg_id}: not_applicable should not have value", agg_id))
+    issues.extend(_check_aggregates_common_oracle(allocations, overlaps, _props(instance_ids, "ADM-010")))
     # curriculum duplicate and plan status
     items_by_plan = defaultdict(list)
     for iid, item in _props(instance_ids, "CUR-007").items():
@@ -709,18 +871,22 @@ def _check_invariants(model: Model, instance_ids: dict, relationships: list[dict
             issues.append(_issue("INV-CLS-001", f"{cid}: rejected classification requires known decision", cid))
     cats = _props(instance_ids, "CLS-003")
     for cid, c in cats.items():
-        parent = _ref_values(c.get("parent_category_ref"))
+        parent_set = _ref_values(c.get("parent_category_ref"))
+        parent = next(iter(parent_set)) if parent_set and len(parent_set) == 1 else None
         if parent:
             if parent not in cats:
                 issues.append(_issue("INV-CLS-002", f"{cid}: unknown parent category", cid))
             elif cats[parent].get("taxonomy_version_ref") != c.get("taxonomy_version_ref"):
                 issues.append(_issue("INV-CLS-002", f"{cid}: parent from another taxonomy version", cid))
-    # category cycles
+    # category cycles (follow scalar references, including known-wrapper values)
+    def _one_ref(v):
+        vals = _ref_values(v)
+        return next(iter(vals)) if vals and len(vals) == 1 else None
     def cat_dfs(cid, seen):
         if cid in seen:
             return True
         seen.add(cid)
-        p = cats.get(cid, {}).get("parent_category_ref")
+        p = _one_ref(cats.get(cid, {}).get("parent_category_ref"))
         return bool(p and cat_dfs(p, seen))
     if any(cat_dfs(cid, set()) for cid in cats):
         issues.append(_issue("INV-CLS-002", "taxonomy category cycle", "CLS-003"))

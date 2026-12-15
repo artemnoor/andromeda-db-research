@@ -4,11 +4,11 @@
   "counts": {
     "domains": 14,
     "entities": 96,
-    "attributes": 657,
+    "attributes": 671,
     "relationships": 190,
     "invariants": 50,
     "requirements": 66,
-    "evidence": 26,
+    "evidence": 31,
     "lifecycles": 54
   }
 }

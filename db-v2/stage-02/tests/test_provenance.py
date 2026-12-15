@@ -64,18 +64,6 @@ def test_layer_separation_in_model(model_data):
     assert by_id["PRV-004"]["entity_kind"] == "edition"
 
 
-def test_conflicting_tuition():
-    test_conflicting_sources_preserved_and_resolved()
-
-
-def test_evidence_not_truth():
-    test_evidence_presence_is_not_truth()
-
-
-def test_accepted_fact_requires_basis():
-    test_accepted_fact_requires_decision()
-
-
 def test_missing_evidence():
     data = load_fixture("provenance.json")
     assert any(e["properties"].get("availability_status") == "missing" for e in data["entities"])

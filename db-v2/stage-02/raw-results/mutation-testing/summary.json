@@ -1,0 +1,249 @@
+{
+  "total_mutants": 16,
+  "killed": 16,
+  "survived": 0,
+  "all_killed": true,
+  "note": "Mutations applied only to isolated temp copies of stage-02; working tree unchanged. Each mutant was run with targeted behavioral tests.",
+  "mutants": [
+    {
+      "id": "M01",
+      "description": "A shared/identical pool repetition is counted as another allocation",
+      "invariant": "INV-ADM-002 / INV-ADM-006 (shared pool counted once)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_shared_pool_counted_once_and_semantics_explicit",
+        "tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated",
+        "tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E\nE         At index 0 diff: 'exact' != 'indeterminate'\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:63: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places\n1 failed, 2 passed in 0.69s"
+    },
+    {
+      "id": "M02",
+      "description": "Pool capacity is returned as a dedicated allocation",
+      "invariant": "INV-ADM-001 / INV-ADM-002 (capacity vs dedicated allocation)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E               assert 100 == 60\n\ntests\\test_place_aggregation.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\n3 failed, 27 passed in 0.70s"
+    },
+    {
+      "id": "M03",
+      "description": "Unknown quantity is converted to known zero",
+      "invariant": "INV-ADM-007 / INV-UNC-001 (unknown is not zero)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_unknown_is_not_zero",
+        "tests/test_place_aggregation.py::test_unknown_overlap",
+        "tests/test_place_aggregation.py::test_property_unknown_quantity_not_zero"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_place_aggregation.py:191: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_unknown_is_not_zero - AssertionE...\nFAILED tests/test_place_aggregation.py::test_property_unknown_quantity_not_zero\n2 failed, 1 passed in 4.19s"
+    },
+    {
+      "id": "M04",
+      "description": "Independent allocations with identical scope and no relation are merged as equal",
+      "invariant": "INV-ADM-002 (distinct assertions are not merged by scope)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_external_review_defect_c1_same_scope_independent_allocations_not_merged",
+        "tests/test_place_aggregation.py::test_concrete_finite_set_counterexample_equal_100"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E\nE         - indeterminate\nE         + exact\n\ntests\\test_place_aggregation.py:220: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c1_same_scope_independent_allocations_not_merged\n1 failed, 1 passed in 0.65s"
+    },
+    {
+      "id": "M05",
+      "description": "Explicit partial overlap is ignored and treated as disjoint",
+      "invariant": "INV-ADM-002 (explicit intersection cannot be ignored)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_reference_cases",
+        "tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E         - indeterminate\nE         + exact)\n\ntests\\test_place_aggregation.py:259: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-14] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection\n2 failed, 28 passed in 0.69s"
+    },
+    {
+      "id": "M06",
+      "description": "Subset relation is ignored and treated as independent",
+      "invariant": "INV-ADM-002 (subset is not independent)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_reference_cases",
+        "tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "tests\\test_place_aggregation.py:279: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-01b] - Assert...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-15] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-22] - Asserti...\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-23] - Asserti...\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c5_subset_direction_not_inferred_from_size\n5 failed, 25 passed in 0.72s"
+    },
+    {
+      "id": "M07",
+      "description": "Equal-priority conflicting exceptions are applied instead of abstaining",
+      "invariant": "INV-ADM-004 (tie not resolved by order)",
+      "file": "validation/requirement_engine.py",
+      "tests": [
+        "tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie",
+        "tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:143: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_conflicting_lower_minimum_same_node_same_priority_tie\nFAILED tests/test_requirements.py::test_conflicting_same_priority_returns_indeterminate\n2 failed in 0.63s"
+    },
+    {
+      "id": "M08",
+      "description": "Contradictory overlap evidence is resolved by picking a kind instead of conflict",
+      "invariant": "INV-ADM-002 (contradictory relations are not order-resolved)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent",
+        "tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E               seed=0,  # or any other generated value\nE           )\n\ntests\\test_property_metamorphic.py:134: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent\nFAILED tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order\n2 failed in 5.29s"
+    },
+    {
+      "id": "M09",
+      "description": "Campaign context mismatch is ignored",
+      "invariant": "INV-TMP-002 / INV-ADM-002 (campaign isolation)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation",
+        "tests/test_property_metamorphic.py::test_property_campaigns_never_mixed"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E           q2=0,  # or any other generated value\nE       )\n\ntests\\test_property_metamorphic.py:151: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_external_review_defect_c8_campaign_isolation\nFAILED tests/test_property_metamorphic.py::test_property_campaigns_never_mixed\n2 failed in 3.58s"
+    },
+    {
+      "id": "M10",
+      "description": "Validity period end is ignored",
+      "invariant": "INV-TMP-001 (validity period respected)",
+      "file": "validation/place_aggregation.py",
+      "tests": [
+        "tests/test_place_aggregation.py::test_versioned_change_after_publication",
+        "tests/test_place_aggregation.py::test_reference_cases"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E             - exact\nE             + indeterminate\n\ntests\\test_place_aggregation.py:66: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_place_aggregation.py::test_versioned_change_after_publication\nFAILED tests/test_place_aggregation.py::test_reference_cases[AP-06] - Asserti...\n2 failed, 28 passed in 0.68s"
+    },
+    {
+      "id": "M11",
+      "description": "Observation/creation time substitutes for knowledge receipt time",
+      "invariant": "INV-TMP-002 / INV-TMP-003 (observation != knowledge time)",
+      "file": "validation/temporal_identity.py",
+      "tests": [
+        "tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time",
+        "tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E         Left contains one more item: {'id': 'x', 'observed_at': '2026-01-01T00:00:00+00:00', 'status': 'accepted', 'valid_from': '2026-01-01', ...}\nE         Use -v to get more diff\n\ntests\\test_property_metamorphic.py:215: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d1_observation_is_not_knowledge_time\nFAILED tests/test_property_metamorphic.py::test_known_time_never_falls_back_to_observed\n2 failed in 0.68s"
+    },
+    {
+      "id": "M12",
+      "description": "Retroactive correction destroys earlier version history",
+      "invariant": "INV-TMP-002 (history preserved)",
+      "file": "validation/temporal_identity.py",
+      "tests": [
+        "tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query",
+        "tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E        +  where 1 = len([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\nE        +    where [{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}] = history([{'id': 'TA-4', 'published_at': '2026-06-02T00:00:00+00:00', 'recorded_at': '2026-06-01T00:00:00+00:00', 'status': 'accepted', ...}])\n\ntests\\test_temporal_identity.py:58: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_defect_d2_combined_bitemporal_query\nFAILED tests/test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge\n2 failed in 0.64s"
+    },
+    {
+      "id": "M13",
+      "description": "Applicable exception is ignored",
+      "invariant": "INV-ADM-004 (applicable exception applied)",
+      "file": "validation/requirement_engine.py",
+      "tests": [
+        "tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied",
+        "tests/test_requirements.py::test_mixed_priority_exception_higher_wins"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E         - exception_applied\nE         + not_eligible)\n\ntests\\test_requirements.py:318: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied\nFAILED tests/test_requirements.py::test_mixed_priority_exception_higher_wins\n2 failed in 0.62s"
+    },
+    {
+      "id": "M14",
+      "description": "Expired exception is still applied",
+      "invariant": "INV-ADM-004 (expired exception not applied)",
+      "file": "validation/requirement_engine.py",
+      "tests": [
+        "tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E\nE         - indeterminate\nE         + exception_applied)\n\ntests\\test_requirements.py:180: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_requirements.py::test_expired_and_future_exceptions_are_not_applied\n1 failed in 0.62s"
+    },
+    {
+      "id": "M15",
+      "description": "Programs with equal name/code are auto-merged as confirmed identity",
+      "invariant": "INV-IDN-003 / INV-PRG-001 (name/code similarity only candidate)",
+      "file": "validation/temporal_identity.py",
+      "tests": [
+        "tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs",
+        "tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:183: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs\nFAILED tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged\n2 failed in 0.67s"
+    },
+    {
+      "id": "M16",
+      "description": "A decision without evidence is treated as confirmed identity",
+      "invariant": "INV-IDN-002 / INV-IDN-003 (missing evidence is not confirmation)",
+      "file": "validation/temporal_identity.py",
+      "tests": [
+        "tests/test_temporal_identity.py::test_candidate_requires_both_decision_and_evidence"
+      ],
+      "replacement_occurrences": 1,
+      "killed": true,
+      "outcome": "KILLED",
+      "test_returncode": 1,
+      "output_tail": "E\nE         - proposed\nE         + confirmed)\n\ntests\\test_temporal_identity.py:193: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_temporal_identity.py::test_candidate_requires_both_decision_and_evidence\n1 failed in 0.63s"
+    }
+  ]
+}

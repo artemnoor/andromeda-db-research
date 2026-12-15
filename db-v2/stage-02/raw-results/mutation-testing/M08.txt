@@ -1,0 +1,15 @@
+M08 KILLED
+Description: Contradictory overlap evidence is resolved by picking a kind instead of conflict
+Invariant: INV-ADM-002 (contradictory relations are not order-resolved)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent, tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order
+Killed: True
+
+E               seed=0,  # or any other generated value
+E           )
+
+tests\test_property_metamorphic.py:134: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_place_aggregation.py::test_external_review_defect_c4_contradictory_relations_order_independent
+FAILED tests/test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order
+2 failed in 5.29s

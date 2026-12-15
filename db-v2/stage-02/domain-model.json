@@ -1,6 +1,6 @@
 {
   "model_id": "andromeda-domain-model",
-  "model_version": "2.0.0-stage02",
+  "model_version": "2.0.1-stage02.1",
   "stage": "02",
   "status": "reviewed",
   "generated_at": "2026-12-15",
@@ -1384,10 +1384,10 @@
       "canonical_name": "Распределение мест",
       "canonical_name_ru": "Распределение мест",
       "canonical_name_en": "Place allocation",
-      "definition": "Типизированное утверждение о количестве мест (или отсутствии/неизвестности) для явной области и вида распределения: независимое, общий пул, дочернее, совместный конкурс, пересечение, неизвестное, агрегат; с семантикой количества и периодом действия/наблюдения.",
+      "definition": "Типизированное утверждение о количестве мест (или отсутствии/неизвестности) для явной области и вида распределения: вместимость конкурсного пула, выделенное распределение, квотный компонент, наблюдаемая занятость, агрегат; с семантикой места, количественной семантикой утверждения, периодом действия и контекстом кампании.",
       "domain": "DOM-ADM",
       "entity_kind": "assertion",
-      "identity_semantics": "Внутренний ID утверждения; количество не является глобальным свойством пула. Одно и то же число может быть официальным, вычисленным или агрегированным; область и вид обязательны. Ноль — известное значение, отсутствие значения — unknown.",
+      "identity_semantics": "Внутренний ID утверждения; количество не является глобальным свойством пула. Одно и то же число может означать вместимость общего пула, выделенные конкретному объекту места или фактически занятые места; seat_semantics, область, контекст и вид обязательны. Ноль — известное значение, отсутствие значения — unknown.",
       "lifecycle": "LC-ASSERTION",
       "properties": [
         "ATT-026-01",
@@ -1402,7 +1402,10 @@
         "ATT-026-10",
         "ATT-026-11",
         "ATT-026-12",
-        "ATT-026-13"
+        "ATT-026-13",
+        "ATT-026-14",
+        "ATT-026-15",
+        "ATT-026-16"
       ],
       "mandatory_properties": [
         "ATT-026-01",
@@ -1410,16 +1413,19 @@
         "ATT-026-03",
         "ATT-026-04",
         "ATT-026-05",
-        "ATT-026-13"
+        "ATT-026-06",
+        "ATT-026-16"
       ],
       "optional_properties": [
-        "ATT-026-06",
         "ATT-026-07",
         "ATT-026-08",
         "ATT-026-09",
         "ATT-026-10",
         "ATT-026-11",
-        "ATT-026-12"
+        "ATT-026-12",
+        "ATT-026-13",
+        "ATT-026-14",
+        "ATT-026-15"
       ],
       "applicable_contexts": [
         "organization_owned"
@@ -1461,17 +1467,21 @@
         "ATT-027-03",
         "ATT-027-04",
         "ATT-027-05",
-        "ATT-027-06"
+        "ATT-027-06",
+        "ATT-027-07",
+        "ATT-027-08"
       ],
       "mandatory_properties": [
         "ATT-027-01",
         "ATT-027-02",
         "ATT-027-03",
-        "ATT-027-04"
+        "ATT-027-05"
       ],
       "optional_properties": [
-        "ATT-027-05",
-        "ATT-027-06"
+        "ATT-027-04",
+        "ATT-027-06",
+        "ATT-027-07",
+        "ATT-027-08"
       ],
       "applicable_contexts": [
         "organization_owned"
@@ -1495,10 +1505,10 @@
       "canonical_name": "Агрегат мест",
       "canonical_name_ru": "Агрегат мест",
       "canonical_name_en": "Place aggregation",
-      "definition": "Производный результат агрегации распределений для заданной области/вопроса: точное значение, частичная нижняя оценка, неопределённость, конфликт или неприменимость, с составом включённых/исключённых записей и версией правила.",
+      "definition": "Производный результат агрегации распределений для заданного вопроса и контекста: вместимость пула, доступная конкурсная вместимость, выделенные места, общий объём, фактическая занятость; точное значение, частичная нижняя оценка, границы, неопределённость, конфликт или неприменимость, с составом включённых/исключённых записей, полнотой и версией правила.",
       "domain": "DOM-ADM",
       "entity_kind": "derived",
-      "identity_semantics": "Внутренний ID вычисления; не является исходным фактом и не может быть подставлен вместо неизвестного количества.",
+      "identity_semantics": "Внутренний ID вычисления; не является исходным фактом и не может быть подставлен вместо неизвестного количества или выделенного распределения. Результат без query_kind/семантики не является ответом о местах.",
       "lifecycle": "LC-AGGREGATION",
       "properties": [
         "ATT-028-01",
@@ -1507,18 +1517,30 @@
         "ATT-028-04",
         "ATT-028-05",
         "ATT-028-06",
-        "ATT-028-07"
+        "ATT-028-07",
+        "ATT-028-08",
+        "ATT-028-09",
+        "ATT-028-10",
+        "ATT-028-11",
+        "ATT-028-12",
+        "ATT-028-13"
       ],
       "mandatory_properties": [
         "ATT-028-01",
-        "ATT-028-04",
-        "ATT-028-06",
-        "ATT-028-07"
-      ],
-      "optional_properties": [
         "ATT-028-02",
         "ATT-028-03",
-        "ATT-028-05"
+        "ATT-028-07",
+        "ATT-028-08",
+        "ATT-028-12",
+        "ATT-028-13"
+      ],
+      "optional_properties": [
+        "ATT-028-04",
+        "ATT-028-05",
+        "ATT-028-06",
+        "ATT-028-09",
+        "ATT-028-10",
+        "ATT-028-11"
       ],
       "applicable_contexts": [
         "derived"
@@ -1701,19 +1723,25 @@
         "ATT-032-05",
         "ATT-032-06",
         "ATT-032-07",
-        "ATT-032-08"
+        "ATT-032-08",
+        "ATT-032-09",
+        "ATT-032-10",
+        "ATT-032-11"
       ],
       "mandatory_properties": [
         "ATT-032-01",
         "ATT-032-02",
-        "ATT-032-04",
-        "ATT-032-06",
-        "ATT-032-07"
+        "ATT-032-05",
+        "ATT-032-09",
+        "ATT-032-10"
       ],
       "optional_properties": [
         "ATT-032-03",
-        "ATT-032-05",
-        "ATT-032-08"
+        "ATT-032-04",
+        "ATT-032-06",
+        "ATT-032-07",
+        "ATT-032-08",
+        "ATT-032-11"
       ],
       "applicable_contexts": [
         "organization_owned"
@@ -7597,8 +7625,31 @@
     {
       "attribute_id": "ATT-026-02",
       "entity_id": "ADM-008",
+      "semantic_name": "seat_semantics",
+      "definition": "Семантика места: pool_capacity (вместимость конкурсного пула), dedicated_allocation (места, выделенные целевому объекту), quota_component (квотный компонент родителя), observed_enrollment (фактически занятые места), aggregate_total (официальный итог), unknown. Не выводится из числа или target_refs.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "pool_capacity;dedicated_allocation;quota_component;observed_enrollment;aggregate_total;unknown",
+      "unknown_semantics": "unknown_not_recorded",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-06",
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [
+        "INV-ADM-001"
+      ],
+      "mandatory": true
+    },
+    {
+      "attribute_id": "ATT-026-03",
+      "entity_id": "ADM-008",
       "semantic_name": "quantity_semantics",
-      "definition": "Семантика количества: official_asserted, computed, aggregated, quota_component, total.",
+      "definition": "Происхождение количественной оценки: official_asserted, computed, aggregated, quota_component, total. Отличается от seat_semantics: как получено число vs что оно означает.",
       "conceptual_type": "enum",
       "unit": "",
       "cardinality": "1",
@@ -7616,10 +7667,10 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-026-03",
+      "attribute_id": "ATT-026-04",
       "entity_id": "ADM-008",
       "semantic_name": "distribution_kind",
-      "definition": "Вид распределения/отношения с другими распределениями.",
+      "definition": "Форма распределения/отношения с другими распределениями: independent, shared_pool, child_allocation, joint_competition, intersecting, unknown, aggregate.",
       "conceptual_type": "enum",
       "unit": "",
       "cardinality": "1",
@@ -7639,7 +7690,7 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-026-04",
+      "attribute_id": "ATT-026-05",
       "entity_id": "ADM-008",
       "semantic_name": "target_scope_type",
       "definition": "Тип области: pool, offering, direction, program, program_implementation, campaign, organization.",
@@ -7660,10 +7711,10 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-026-05",
+      "attribute_id": "ATT-026-06",
       "entity_id": "ADM-008",
       "semantic_name": "target_refs",
-      "definition": "Идентификаторы объектов области; минимум один; для общего пула — все обслуживаемые предложения/направления.",
+      "definition": "Идентификаторы объектов области (предмет распределения). Для pool_capacity это пул; для dedicated_allocation — целевой объект, которому выделены места. Получатели общего пула фиксируются в beneficiary_refs/ADM-020.",
       "conceptual_type": "reference",
       "unit": "",
       "cardinality": "1..*",
@@ -7681,10 +7732,52 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-026-06",
+      "attribute_id": "ATT-026-07",
+      "entity_id": "ADM-008",
+      "semantic_name": "beneficiary_refs",
+      "definition": "Объекты (предложения/направления/программы), которым доступны места: для общего пула — все обслуживаемые предложения, для выделенного распределения — целевой получатель. Отсутствие общего конкурса не выводится из target_refs.",
+      "conceptual_type": "reference",
+      "unit": "",
+      "cardinality": "0..*",
+      "allowed_values": "ADM-007;ADM-003;PRG-004;PRG-005;PRG-007;ADM-001;ORG-001",
+      "unknown_semantics": "not_stated",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-06",
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-026-08",
+      "entity_id": "ADM-008",
+      "semantic_name": "campaign_ref",
+      "definition": "Кампания, в контексте которой действует утверждение о местах; без неё точная агрегация между кампаниями запрещена.",
+      "conceptual_type": "reference",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "ADM-001",
+      "unknown_semantics": "not_stated",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-06",
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-026-09",
       "entity_id": "ADM-008",
       "semantic_name": "parent_allocation_ref",
-      "definition": "Родительское распределение для дочернего/детализированного количества.",
+      "definition": "Родительское распределение для дочернего/детализированного количества; задаёт включение подмножества, но не доказывает непересечение детей.",
       "conceptual_type": "reference",
       "unit": "",
       "cardinality": "1",
@@ -7702,7 +7795,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-07",
+      "attribute_id": "ATT-026-10",
       "entity_id": "ADM-008",
       "semantic_name": "overlap_group_ref",
       "definition": "Группа пересекающихся/совместных распределений, для которой действуют правила агрегации.",
@@ -7723,7 +7816,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-08",
+      "attribute_id": "ATT-026-11",
       "entity_id": "ADM-008",
       "semantic_name": "funding_type_ref",
       "definition": "Финансирование, к которому относится количество.",
@@ -7744,7 +7837,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-09",
+      "attribute_id": "ATT-026-12",
       "entity_id": "ADM-008",
       "semantic_name": "quota_type_ref",
       "definition": "Квота, к которой относится количество.",
@@ -7765,7 +7858,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-10",
+      "attribute_id": "ATT-026-13",
       "entity_id": "ADM-008",
       "semantic_name": "valid_period",
       "definition": "Период действия распределения (когда оно применимо).",
@@ -7788,17 +7881,17 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-11",
+      "attribute_id": "ATT-026-14",
       "entity_id": "ADM-008",
       "semantic_name": "observed_at",
-      "definition": "Когда значение наблюдалось/получено (время знания).",
+      "definition": "Когда значение наблюдалось/получено источником; не равно времени регистрации в Андромеде.",
       "conceptual_type": "datetime",
       "unit": "",
       "cardinality": "1",
       "allowed_values": "",
       "unknown_semantics": "unknown_not_recorded",
       "applicability": "all",
-      "temporal_characteristics": "knowledge_time",
+      "temporal_characteristics": "observation_time",
       "source_requirements": [
         "REQ-ADM-06",
         "REQ-ADM-07",
@@ -7809,7 +7902,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-12",
+      "attribute_id": "ATT-026-15",
       "entity_id": "ADM-008",
       "semantic_name": "evidence_refs",
       "definition": "Свидетельства/фрагменты, на которых основано утверждение.",
@@ -7830,7 +7923,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-026-13",
+      "attribute_id": "ATT-026-16",
       "entity_id": "ADM-008",
       "semantic_name": "status",
       "definition": "Черновик/принято/оспорено/отменено.",
@@ -7892,7 +7985,7 @@
       "attribute_id": "ATT-027-03",
       "entity_id": "ADM-009",
       "semantic_name": "overlap_kind",
-      "definition": "Вид отношения.",
+      "definition": "Вид отношения: disjoint, partial (частичное пересечение без включения), subset, equal, unknown. Отсутствие отношения не равно disjoint.",
       "conceptual_type": "enum",
       "unit": "",
       "cardinality": "1",
@@ -7912,6 +8005,25 @@
     {
       "attribute_id": "ATT-027-04",
       "entity_id": "ADM-009",
+      "semantic_name": "subset_direction",
+      "definition": "Направление для subset: a_subset_b (A ⊆ B) или b_subset_a (B ⊆ A). Не выводится из числового размера.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "a_subset_b;b_subset_a",
+      "unknown_semantics": "not_applicable",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-027-05",
+      "entity_id": "ADM-009",
       "semantic_name": "basis",
       "definition": "Основание: официальный документ, правило, вычисление или решение.",
       "conceptual_type": "text",
@@ -7929,7 +8041,7 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-027-05",
+      "attribute_id": "ATT-027-06",
       "entity_id": "ADM-009",
       "semantic_name": "evidence_refs",
       "definition": "Свидетельства, подтверждающие отношение.",
@@ -7948,7 +8060,7 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-027-06",
+      "attribute_id": "ATT-027-07",
       "entity_id": "ADM-009",
       "semantic_name": "valid_period",
       "definition": "Период применимости утверждения.",
@@ -7967,10 +8079,29 @@
       "mandatory": false
     },
     {
+      "attribute_id": "ATT-027-08",
+      "entity_id": "ADM-009",
+      "semantic_name": "status",
+      "definition": "Принято/оспорено/отозвано; противоречащие принятые отношения дают конфликт, а не выбор последнего.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "accepted;disputed;retracted",
+      "unknown_semantics": "not_stated",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
       "attribute_id": "ATT-028-01",
       "entity_id": "ADM-010",
       "semantic_name": "query_scope",
-      "definition": "Область вопроса: пул/предложение/направление/программа/кампания/организация + условия.",
+      "definition": "Человекочитаемая область вопроса: пул/предложение/направление/программа/кампания/организация + условия.",
       "conceptual_type": "text",
       "unit": "",
       "cardinality": "1",
@@ -7989,8 +8120,70 @@
     {
       "attribute_id": "ATT-028-02",
       "entity_id": "ADM-010",
+      "semantic_name": "query_kind",
+      "definition": "Семантика вопроса: pool_capacity, accessible_competition_capacity, dedicated_allocation, sum_dedicated_allocations, aggregate_capacity, observed_enrollment, single_allocation. Обязательно отличает вместимость общего пула от выделенных мест.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "pool_capacity;accessible_competition_capacity;dedicated_allocation;sum_dedicated_allocations;aggregate_capacity;observed_enrollment;single_allocation",
+      "unknown_semantics": "unknown_not_recorded",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [
+        "INV-ADM-002"
+      ],
+      "mandatory": true
+    },
+    {
+      "attribute_id": "ATT-028-03",
+      "entity_id": "ADM-010",
+      "semantic_name": "query_targets",
+      "definition": "Целевые объекты вопроса (пул/предложение/направление/программа/кампания/организация).",
+      "conceptual_type": "reference",
+      "unit": "",
+      "cardinality": "1..*",
+      "allowed_values": "ADM-007;ADM-003;PRG-004;PRG-005;PRG-007;ADM-001;ORG-001",
+      "unknown_semantics": "unknown_not_recorded",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": true
+    },
+    {
+      "attribute_id": "ATT-028-04",
+      "entity_id": "ADM-010",
+      "semantic_name": "query_context",
+      "definition": "Контекст вопроса: campaign_ref, stage_ref, organization_ref, level_ref, study_form, funding_type_ref, quota_type_ref, basis_ref, as_of. Смешивание кампаний/контекстов без явного выбора запрещено.",
+      "conceptual_type": "object",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "",
+      "unknown_semantics": "not_stated",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-028-05",
+      "entity_id": "ADM-010",
       "semantic_name": "included_allocations",
-      "definition": "Распределения, включённые в расчёт.",
+      "definition": "Распределения, включённые в расчёт (эффективные представители множеств; исключённые компоненты перечислены с причиной).",
       "conceptual_type": "reference",
       "unit": "",
       "cardinality": "0..*",
@@ -8007,10 +8200,10 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-028-03",
+      "attribute_id": "ATT-028-06",
       "entity_id": "ADM-010",
       "semantic_name": "excluded_allocations",
-      "definition": "Распределения, исключённые с причиной (пересечение/агрегат/неизвестность).",
+      "definition": "Распределения, исключённые с причиной (пересечение/агрегат/неизвестность/контекст).",
       "conceptual_type": "text",
       "unit": "",
       "cardinality": "0..*",
@@ -8027,14 +8220,14 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-028-04",
+      "attribute_id": "ATT-028-07",
       "entity_id": "ADM-010",
       "semantic_name": "aggregation_status",
-      "definition": "Статус результата.",
+      "definition": "Статус результата: exact, partial_lower_bound, indeterminate, conflict, unknown (например, выделенные места не заявлены), not_applicable, invalid_context.",
       "conceptual_type": "enum",
       "unit": "",
       "cardinality": "1",
-      "allowed_values": "exact;partial_lower_bound;indeterminate;conflict;not_applicable",
+      "allowed_values": "exact;partial_lower_bound;indeterminate;conflict;unknown;not_applicable;invalid_context",
       "unknown_semantics": "unknown_not_recorded",
       "applicability": "all",
       "temporal_characteristics": "atemporal",
@@ -8049,10 +8242,30 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-028-05",
+      "attribute_id": "ATT-028-08",
+      "entity_id": "ADM-010",
+      "semantic_name": "completeness",
+      "definition": "Полнота покрытия запрошенной области: complete, known_subset, unknown, not_applicable, conflict, invalid_context.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "complete;known_subset;unknown;not_applicable;conflict;invalid_context",
+      "unknown_semantics": "unknown_not_recorded",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": true
+    },
+    {
+      "attribute_id": "ATT-028-09",
       "entity_id": "ADM-010",
       "semantic_name": "value",
-      "definition": "Числовое значение только для exact/partial_lower_bound; для indeterminate/conflict отсутствует.",
+      "definition": "Числовое значение только для exact; для indeterminate/conflict/partial/unknown отсутствует.",
       "conceptual_type": "integer",
       "unit": "",
       "cardinality": "1",
@@ -8069,10 +8282,50 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-028-06",
+      "attribute_id": "ATT-028-10",
+      "entity_id": "ADM-010",
+      "semantic_name": "lower_bound",
+      "definition": "Обоснованная нижняя оценка для partial_lower_bound/indeterminate; не является точным значением.",
+      "conceptual_type": "integer",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "",
+      "unknown_semantics": "not_applicable",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-028-11",
+      "entity_id": "ADM-010",
+      "semantic_name": "upper_bound",
+      "definition": "Обоснованная верхняя оценка для indeterminate (например, сумма при неизвестном пересечении); не является точным значением.",
+      "conceptual_type": "integer",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "",
+      "unknown_semantics": "not_applicable",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-07",
+        "REQ-UNC-02",
+        "REQ-TMP-02"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-028-12",
       "entity_id": "ADM-010",
       "semantic_name": "rule_version",
-      "definition": "Версия правила агрегации.",
+      "definition": "Версия правила агрегации (текущая: seat-aggregation-v2).",
       "conceptual_type": "version_label",
       "unit": "",
       "cardinality": "1",
@@ -8089,7 +8342,7 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-028-07",
+      "attribute_id": "ATT-028-13",
       "entity_id": "ADM-010",
       "semantic_name": "computed_at",
       "definition": "Время вычисления.",
@@ -8616,7 +8869,7 @@
       "attribute_id": "ATT-032-03",
       "entity_id": "ADM-014",
       "semantic_name": "target_node_ref",
-      "definition": "Узел, к которому применяется исключение (если точечное).",
+      "definition": "Узел, к которому применяется исключение (для точечного/поддерева). Может отсутствовать для rule_set-области и add_condition.",
       "conceptual_type": "reference",
       "unit": "",
       "cardinality": "1",
@@ -8633,6 +8886,25 @@
     },
     {
       "attribute_id": "ATT-032-04",
+      "entity_id": "ADM-014",
+      "semantic_name": "target_scope",
+      "definition": "Область действия исключения: node (узел), subtree (поддерево), rule_set (всё правило). Приоритет разрешает конфликт только внутри общей области/операции, не подавляя независимые исключения.",
+      "conceptual_type": "enum",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "node;subtree;rule_set",
+      "unknown_semantics": "not_applicable",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-04",
+        "REQ-PRV-01"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-032-05",
       "entity_id": "ADM-014",
       "semantic_name": "applicant_category_ref",
       "definition": "Категория/обстоятельство применения.",
@@ -8651,10 +8923,10 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-032-05",
+      "attribute_id": "ATT-032-06",
       "entity_id": "ADM-014",
-      "semantic_name": "condition_expression",
-      "definition": "Дополнительное условие/формула (например, результат олимпиады).",
+      "semantic_name": "applicability_condition",
+      "definition": "Условие применимости самого исключения (а не добавляемое требование). Unknown не трактуется как false.",
       "conceptual_type": "expression",
       "unit": "",
       "cardinality": "1",
@@ -8670,10 +8942,48 @@
       "mandatory": false
     },
     {
-      "attribute_id": "ATT-032-06",
+      "attribute_id": "ATT-032-07",
+      "entity_id": "ADM-014",
+      "semantic_name": "condition_expression",
+      "definition": "Устаревшее/совместимое поле условия; для add_condition — добавляемое условие, для остальных — условие применимости. Новые данные используют applicability_condition и added_condition_expression.",
+      "conceptual_type": "expression",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "",
+      "unknown_semantics": "not_stated",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-04",
+        "REQ-PRV-01"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-032-08",
+      "entity_id": "ADM-014",
+      "semantic_name": "added_condition_expression",
+      "definition": "Дополнительное обязательное условие для add_condition (объединяется с результатом через AND); не является условием применимости.",
+      "conceptual_type": "expression",
+      "unit": "",
+      "cardinality": "1",
+      "allowed_values": "",
+      "unknown_semantics": "not_applicable",
+      "applicability": "all",
+      "temporal_characteristics": "atemporal",
+      "source_requirements": [
+        "REQ-ADM-04",
+        "REQ-PRV-01"
+      ],
+      "validation_rules": [],
+      "mandatory": false
+    },
+    {
+      "attribute_id": "ATT-032-09",
       "entity_id": "ADM-014",
       "semantic_name": "priority",
-      "definition": "Приоритет применения; больше — раньше/сильнее; ties не допускаются без правила.",
+      "definition": "Приоритет разрешения конкретного конфликта; больше — сильнее. Совместимые исключения применяются вместе; tie конфликтующих операций даёт indeterminate.",
       "conceptual_type": "integer",
       "unit": "",
       "cardinality": "1",
@@ -8689,7 +8999,7 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-032-07",
+      "attribute_id": "ATT-032-10",
       "entity_id": "ADM-014",
       "semantic_name": "source_ref",
       "definition": "Доказательство/документ, устанавливающее исключение.",
@@ -8708,10 +9018,10 @@
       "mandatory": true
     },
     {
-      "attribute_id": "ATT-032-08",
+      "attribute_id": "ATT-032-11",
       "entity_id": "ADM-014",
       "semantic_name": "valid_period",
-      "definition": "Период действия исключения.",
+      "definition": "Период действия исключения; истёкшие/будущие не применяются.",
       "conceptual_type": "date_interval",
       "unit": "",
       "cardinality": "1",
@@ -21530,7 +21840,7 @@
     {
       "rule_id": "INV-ADM-001",
       "name": "Распределение мест имеет область, вид и семантику",
-      "formal": "ADM-008 требует quantity (с unknown-статусом), quantity_semantics, distribution_kind, target_scope_type, ≥1 target_ref, status. Родитель/группа пересечения обязательны для child/joint/intersecting, если применимы. Ноль — известное значение, отсутствие записи — не ноль.",
+      "formal": "ADM-008 требует quantity (с unknown-статусом), seat_semantics (pool_capacity | dedicated_allocation | quota_component | observed_enrollment | aggregate_total | unknown), quantity_semantics, distribution_kind, target_scope_type, ≥1 target_ref, status. beneficiary_refs задают получателей общего пула; campaign_ref и valid_period задают применимость. Ноль — известное значение, отсутствие записи — не ноль. Вместимость общего пула не доказывает наличие выделенных мест.",
       "rationale": "P-04: 940 пулов/2571 связей/7356/10758; без области невозможно корректно агрегировать.",
       "entities": [
         "ADM-008",
@@ -21553,7 +21863,7 @@
     {
       "rule_id": "INV-ADM-002",
       "name": "Правила допустимого суммирования мест",
-      "formal": "Агрегат точен только если все включённые распределения относятся к одной области, непротиворечивы, не пересекаются (или пересечение доказано disjoint/subset с корректной декомпозицией), нет неизвестных пересечений, и официальный агрегат не суммируется с его компонентами. Общий пул учитывается один раз; дочерние не добавляются к родителю; повторная связь не увеличивает количество; unknown → indeterminate/partial; 0 — число.",
+      "formal": "Агрегат ADM-010 хранит query_kind, query_targets, query_context, completeness, aggregation_status, value/lower_bound/upper_bound и проверяется единым эталонным агрегатором. exact возможен только если для всех максимальных множеств доказаны disjoint/equal/subset, количества известны, контекст (кампания/период/финансирование/квота) однозначен, нет противоречивых отношений или конфликтующих повторений ID; общий пул учитывается один раз; дочерние не добавляются к родителю; отсутствие отношения не равно disjoint; unknown → indeterminate/partial/unknown, 0 — число. query_kind отличает pool_capacity, accessible_competition_capacity, dedicated_allocation и aggregate_capacity.",
       "rationale": "Наивная сумма даёт 10758 вместо 7356; UI/API риск двойного учёта.",
       "entities": [
         "ADM-008",
@@ -21603,7 +21913,7 @@
     {
       "rule_id": "INV-ADM-004",
       "name": "Исключения явны, приоритетны и не теряются",
-      "formal": "ADM-014 имеет rule_set_ref, exception_kind, applicant_category_ref, priority, source_ref; точечное исключение ссылается на узел той же версии; ties по priority не разрешаются порядком импорта; результат применения перечисляет применённые исключения.",
+      "formal": "ADM-014 имеет rule_set_ref, exception_kind, target_scope, applicant_category_ref, applicability_condition, added_condition_expression (для add_condition), priority, source_ref, valid_period; точечное исключение ссылается на узел той же версии. Независимые совместимые исключения применяются вместе; приоритет разрешает только конкретный конфликт (replace/lower/waive на одну область); tie конфликтующих операций даёт indeterminate; unknown-применимость не трактуется как false; истёкшие/будущие не применяются; результат перечисляет применённые исключения.",
       "rationale": "Нельзя удалять исключения из дерева; разные категории дают разные результаты.",
       "entities": [
         "ADM-014",
@@ -22059,7 +22369,7 @@
     {
       "rule_id": "INV-TMP-001",
       "name": "Временные интервалы корректны",
-      "formal": "Любой TimeInterval: start ≤ end, если обе границы известны; открытая граница выражается явно; unknown не равен открытому интервалу; период действия и время знания не смешиваются.",
+      "formal": "Любой TimeInterval: полуоткрытый [start, end) для периода действия; start ≤ end, если обе границы известны; start=end — валидный пустой интервал; открытая граница выражается явно open_start/open_end; unknown не равен открытому интервалу; период действия и время знания не смешиваются.",
       "rationale": "P-09; периоды NULL во всех 340/940/311/783 строках.",
       "entities": [
         "ORG-005",
@@ -22090,7 +22400,7 @@
     {
       "rule_id": "INV-TMP-002",
       "name": "Ретроспективное исправление не стирает прошлое знание",
-      "formal": "Исправление создаёт новую версию/решение с recorded/decision временем; предыдущее значение и контекст знания сохраняются; запрос 'что было известно на дату' возвращает старую версию.",
+      "formal": "Исправление добавляет новую версию/решение с явным recorded_at/decided_at и supersedes; предыдущая запись, её статус и контекст знания не переписываются; combined bitemporal query (valid_at, known_at) возвращает старое значение до регистрации исправления и новое после; known_at не подменяется observed_at/created_at.",
       "rationale": "P-09/H04.1/H04.2; ошибка обнаружена позже.",
       "entities": [
         "PRV-007",
@@ -22117,7 +22427,7 @@
     {
       "rule_id": "INV-TMP-003",
       "name": "Времена знания/решения/публикации согласованы",
-      "formal": "recorded_at ≥ observed_at; decided_at ≥ observed_at (если решение основано на наблюдении); published_at ≥ decided_at (если публикация после решения); будущее valid_from допустимо; published_at может быть позже начала действия.",
+      "formal": "Событийные времена — timezone-aware datetime: recorded_at ≥ observed_at; decided_at ≥ observed_at (если решение основано на наблюдении); published_at ≥ decided_at (если публикация после решения); время наблюдения, получения, решения и публикации различаются; в пределах одного дня порядок сохраняется; будущее valid_from допустимо; published_at может быть позже начала действия.",
       "rationale": "Документ опубликован после начала действия; цена меняется с будущей даты.",
       "entities": [
         "PRV-006",
@@ -22982,8 +23292,8 @@
         "omitted",
         "unavailable",
         "not_captured",
-        "omitted_by_request",
-        "privacy"
+        "privacy",
+        "omitted_by_request"
       ],
       "transitions": {
         "captured": [
@@ -23000,8 +23310,8 @@
         "not_captured": [
           "captured"
         ],
-        "omitted_by_request": [],
-        "privacy": []
+        "privacy": [],
+        "omitted_by_request": []
       }
     },
     {
@@ -23265,8 +23575,8 @@
         "draft",
         "published",
         "archived",
-        "unknown",
-        "active"
+        "active",
+        "unknown"
       ],
       "transitions": {
         "draft": [
@@ -23277,8 +23587,8 @@
           "archived"
         ],
         "archived": [],
-        "unknown": [],
-        "active": []
+        "active": [],
+        "unknown": []
       }
     },
     {
@@ -24247,7 +24557,7 @@
         "INV-PRG-005"
       ],
       "tests": [
-        "test_instances.py::test_itmo_same_code",
+        "test_instances.py::test_itmo_hierarchy",
         "test_instances.py::test_program_rename"
       ],
       "covered_by_entities": [
@@ -24376,7 +24686,7 @@
         "INV-PRG-001"
       ],
       "tests": [
-        "test_extensibility.py::test_new_program_relation"
+        "test_extensibility.py::test_new_relation_type"
       ],
       "covered_by_entities": [
         "PRG-005",
@@ -24487,7 +24797,7 @@
     {
       "id": "REQ-ADM-04",
       "title": "Правила требований версионируются и включают исключения",
-      "description": "AND/OR/AT_LEAST, минимальные баллы, обязательные/альтернативные экзамены, категории, внутренние испытания, исключения, разные кампании.",
+      "description": "AND/OR/AT_LEAST, минимальные баллы, обязательные/альтернативные экзамены, категории, внутренние испытания, исключения, разные кампании. Исключения компонуются по областям/операциям: совместимые применяются вместе, приоритет разрешает только конкретный конфликт, tie конфликтующих операций — indeterminate, unknown-применимость не равна false, истёкшие/будущие исключения не применяются; eligibility — выполнение проверяемых условий, не юридическая гарантия.",
       "category": "B",
       "domain": "DOM-ADM",
       "priority": "must",
@@ -24554,12 +24864,12 @@
     },
     {
       "id": "REQ-ADM-06",
-      "title": "Распределение мест имеет однозначную область и вид",
-      "description": "Независимое, общий пул, дочернее, совместный конкурс, пересечение, неизвестное, агрегат, официальное/вычисленное количество.",
+      "title": "Распределение мест имеет однозначную семантику, область и вид",
+      "description": "seat_semantics (pool_capacity/dedicated_allocation/quota_component/observed_enrollment/aggregate_total/unknown) и quantity_semantics различаются; target_refs задают предмет, beneficiary_refs — получателей общего пула; запрос места обязан задавать query_kind. Вместимость общего пула, доступная конкурсная вместимость, выделенные места и фактическая занятость — разные понятия; отсутствие выделенного распределения — unknown, не ноль и не вместимость общего пула.",
       "category": "B",
       "domain": "DOM-ADM",
       "priority": "must",
-      "source": "P-04; §8; EV-026",
+      "source": "P-04; §8; EV-026; EV-027",
       "entities": [
         "ADM-008",
         "ADM-009"
@@ -24569,7 +24879,9 @@
         "INV-ADM-007"
       ],
       "tests": [
-        "test_place_aggregation.py"
+        "test_place_aggregation.py::test_reference_cases",
+        "test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated",
+        "test_real_data.py::test_bmstu_bundle_counts"
       ],
       "covered_by_entities": [
         "ADM-008",
@@ -24585,11 +24897,11 @@
     {
       "id": "REQ-ADM-07",
       "title": "Правила допустимого суммирования мест формализованы",
-      "description": "Общий пул один раз, дочерние не добавляются к родителю, неизвестное пересечение блокирует сумму, связи не умножают места.",
+      "description": "Единый эталонный агрегатор и общий семантический валидатор: exact только при доказанных disjoint/equal/subset и известных количествах; отсутствие отношения не равно непересечению; явные пересечения разных target_refs учитываются; противоречивые отношения и повторения ID дают конфликт; кампании/периоды/финансирование/квоты разделены; общий пул один раз, дочерние не добавляются к родителю, неизвестное не становится числом; сохранённый ADM-010 проверяется тем же контрактом.",
       "category": "B",
       "domain": "DOM-ADM",
       "priority": "must",
-      "source": "P-04; §8",
+      "source": "P-04; §8; EV-026",
       "entities": [
         "ADM-008",
         "ADM-009",
@@ -24602,7 +24914,9 @@
       ],
       "tests": [
         "test_place_aggregation.py",
-        "test_property_metamorphic.py"
+        "test_place_edges.py",
+        "test_property_metamorphic.py",
+        "test_aggregate_validator.py"
       ],
       "covered_by_entities": [
         "ADM-008",
@@ -24812,7 +25126,7 @@
         "INV-CUR-005"
       ],
       "tests": [
-        "test_instances.py::test_ambiguous_curriculum_row"
+        "test_negative_instances.py::test_duplicate_curriculum_requires_ambiguous"
       ],
       "covered_by_entities": [
         "CUR-007",
@@ -24871,7 +25185,7 @@
         "INV-EXT-001"
       ],
       "tests": [
-        "test_extensibility.py::test_new_resource_type"
+        "test_extensibility.py::test_new_source_type_and_resource_type_are_registry_values"
       ],
       "covered_by_entities": [
         "CUR-011",
@@ -24931,7 +25245,7 @@
         "INV-CLS-003"
       ],
       "tests": [
-        "test_instances.py::test_classification_review"
+        "test_instances.py::test_classification_review_requires_decision"
       ],
       "covered_by_entities": [
         "CLS-004",
@@ -25030,7 +25344,7 @@
         "INV-PRV-003"
       ],
       "tests": [
-        "test_provenance.py::test_evidence_not_truth"
+        "test_provenance.py::test_evidence_presence_is_not_truth"
       ],
       "covered_by_entities": [
         "PRV-006",
@@ -25064,7 +25378,7 @@
         "INV-PRV-006"
       ],
       "tests": [
-        "test_provenance.py::test_conflicting_tuition"
+        "test_provenance.py::test_conflicting_sources_preserved_and_resolved"
       ],
       "covered_by_entities": [
         "PRV-009",
@@ -25127,7 +25441,7 @@
         "INV-TMP-002"
       ],
       "tests": [
-        "test_provenance.py::test_accepted_fact_requires_basis"
+        "test_provenance.py::test_accepted_fact_requires_decision"
       ],
       "covered_by_entities": [
         "PRV-010",
@@ -25157,7 +25471,7 @@
         "INV-PRV-006"
       ],
       "tests": [
-        "test_property_metamorphic.py::test_source_order"
+        "test_property_metamorphic.py::test_metamorphic_contradiction_never_resolved_by_order"
       ],
       "covered_by_entities": [
         "PRV-011",
@@ -25186,7 +25500,7 @@
         "INV-IDN-003"
       ],
       "tests": [
-        "test_temporal_identity.py::test_external_id_scope"
+        "test_temporal_identity.py::test_external_identifier_scope"
       ],
       "covered_by_entities": [
         "ORG-008",
@@ -25247,7 +25561,7 @@
         "INV-IDN-002"
       ],
       "tests": [
-        "test_temporal_identity.py::test_merge_unmerge"
+        "test_temporal_identity.py::test_merge_unmerge_identity"
       ],
       "covered_by_entities": [
         "IDN-002",
@@ -25278,7 +25592,7 @@
         "INV-TMP-003"
       ],
       "tests": [
-        "test_temporal_identity.py::test_temporal_questions"
+        "test_temporal_identity.py::test_temporal_fixture_questions"
       ],
       "covered_by_entities": [
         "PRV-006",
@@ -25311,7 +25625,7 @@
         "INV-TMP-003"
       ],
       "tests": [
-        "test_temporal_identity.py::test_retroactive_correction"
+        "test_temporal_identity.py::test_retroactive_correction_preserves_old_knowledge"
       ],
       "covered_by_entities": [
         "PRV-007",
@@ -25343,7 +25657,7 @@
         "INV-UNC-001"
       ],
       "tests": [
-        "test_temporal_identity.py::test_unknown_period"
+        "test_temporal_identity.py::test_unknown_period_is_not_always_valid"
       ],
       "covered_by_entities": [
         "PRV-004",
@@ -25771,7 +26085,7 @@
         "INV-PUB-001"
       ],
       "tests": [
-        "test_publication.py::test_active_release"
+        "test_publication.py::test_multiple_active_releases_same_scope"
       ],
       "covered_by_entities": [
         "PUB-001",
@@ -25799,7 +26113,7 @@
         "INV-PUB-002"
       ],
       "tests": [
-        "test_publication.py::test_retraction"
+        "test_publication.py::test_retraction_requires_reason"
       ],
       "covered_by_entities": [
         "PUB-003",
@@ -25853,7 +26167,7 @@
         "INV-EXT-002"
       ],
       "tests": [
-        "test_extensibility.py::test_reference_value"
+        "test_extensibility.py::test_reference_value_addition_does_not_change_existing_values"
       ],
       "covered_by_entities": [
         "EXT-001",
@@ -25884,7 +26198,7 @@
         "INV-EXT-002"
       ],
       "tests": [
-        "test_extensibility.py::test_scenarios"
+        "test_extensibility.py::test_new_unit_type"
       ],
       "covered_by_entities": [
         "EXT-003",
@@ -25960,7 +26274,7 @@
         "INV-ADM-001"
       ],
       "tests": [
-        "test_real_data.py::test_bmstu_slice"
+        "test_real_data.py::test_bmstu_slice_matches_real_values"
       ],
       "covered_by_entities": [
         "PRG-004",
@@ -26348,16 +26662,76 @@
       "fragment": "940 pools; 2571 offering_competes_in_pool links; 2379 links with places; sum pool places 7356; naive link sum 10758; 50 null pools; 32 zero; 152 plans; 14 165 items; 152 programs/53 directions/77 departments",
       "used_for": "P-04/P-06/P-22 real validation",
       "public": true
+    },
+    {
+      "id": "EV-027",
+      "title": "ITMO AI360 official program page (full-time, exams, places, curriculum link)",
+      "type": "official_web",
+      "publisher": "ITMO University",
+      "locator": "https://abit.itmo.ru/program/bachelor/ai; https://top.ai.itmo.ru/ai360",
+      "retrieved_at": "2026-12-15",
+      "sha256": "",
+      "fragment": "AI360: ML Native; 01.03.02; очная, 4 года, русский язык; вступительные испытания Русский язык + Математика + Информатика; 180 мест в конкурсной группе; минимальные баллы 60/75/75; ссылка «Учебный план» ведёт на публичную Google-таблицу",
+      "used_for": "real ITMO admission/program/curriculum validation",
+      "public": true
+    },
+    {
+      "id": "EV-028",
+      "title": "ITMO AI360 official curriculum spreadsheet",
+      "type": "official_web",
+      "publisher": "ITMO University",
+      "locator": "https://docs.google.com/spreadsheets/d/1vsfRuPlrWfDuyjuQBHLVgibJBYDKVzkuR7HL0F2FZFw/export?format=xlsx",
+      "retrieved_at": "2026-12-15",
+      "sha256": "1fd89e716670c319ddbf9473c2236588dbba7d0b03bedf4113b67d9befc52bad",
+      "fragment": "лист «Лист1»: 8 семестров; Линейная алгебра 1/2, Математический анализ 1/2/3, Машинное обучение 1/2, MLOps: проектный цикл, ML System Eng, НИС, Проект ИИ, Преддипломная практика, Защита ВКР; кредиты/формы контроля/версия листа не указаны",
+      "used_for": "real ITMO curriculum structure and unknown workload/control forms",
+      "public": true
+    },
+    {
+      "id": "EV-029",
+      "title": "UrFU Biology 06.03.01 official curriculum PDF (basic higher education)",
+      "type": "official_web",
+      "publisher": "Ural Federal University",
+      "locator": "https://programms.edu.urfu.ru/ru/10818/documents; https://programms.edu.urfu.ru/media/documents/00113713.pdf",
+      "retrieved_at": "2026-12-15",
+      "sha256": "e105426f8c9591c6c099937186b904714fc6477d1792cd4e7329bbacb206ffe7",
+      "fragment": "Учебный план № 9285, версия 1, утверждён 30.07.2026; 06.03.01 Биология (страница каталога — базовое высшее образование); нормативный срок 5 лет, очная; общая трудоёмкость 11104 ч; строки: Иностранный язык 144/64/80 ч, Математика 216/128/64/64/88 ч, Информационные технологии 108/48/32/16/60 ч; блоки, практики, выбор студента",
+      "used_for": "real UrFU curriculum plan/edition/workload validation",
+      "public": true
+    },
+    {
+      "id": "EV-030",
+      "title": "UrFU 2026 admission calendar and stages",
+      "type": "official_web",
+      "publisher": "Ural Federal University",
+      "locator": "https://urfu.ru/ru/applicant/docs-abiturient/kalendar-priema",
+      "retrieved_at": "2026-12-15",
+      "sha256": "",
+      "fragment": "Календарь приёма 2026: бюджетные места — документы 20.06–25.07 (ЕГЭ) / 20.06–15.07 (испытания УрФУ); приоритетный этап 01.08, основной 05.08, дополнительный 09.08; отдельные сроки для платных мест и иностранных граждан; особые/отдельные/целевые квоты",
+      "used_for": "real admission campaign stages and separate context",
+      "public": true
+    },
+    {
+      "id": "EV-031",
+      "title": "TSU official component/program page (limited deferred-corpus check)",
+      "type": "official_web",
+      "publisher": "Tomsk State University",
+      "locator": "https://www.tsu.ru/sveden/education/eduop",
+      "retrieved_at": "2026-12-15",
+      "sha256": "",
+      "fragment": "Уровни: бакалавриат, базовое высшее, специализированное высшее, магистратура, аспирантура; 01.03.02 имеет три профиля: Прикладная математика и инженерия цифровых проектов; Математические методы в цифровой экономике; Математическое моделирование и информационные системы; форма Очная; отдельные ОПОП/учебные планы 2022–2025 и календарные графики 2026/27; программа Data Science and Mathematical Modeling — язык английский",
+      "used_for": "limited validation on a held-out university corpus; not blind T45",
+      "public": true
     }
   ],
   "counts": {
     "domains": 14,
     "entities": 96,
-    "attributes": 657,
+    "attributes": 671,
     "relationships": 190,
     "invariants": 50,
     "requirements": 66,
-    "evidence": 26,
+    "evidence": 31,
     "lifecycles": 54
   }
 }

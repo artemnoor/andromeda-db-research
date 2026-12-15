@@ -1,0 +1,15 @@
+M10 KILLED
+Description: Validity period end is ignored
+Invariant: INV-TMP-001 (validity period respected)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_versioned_change_after_publication, tests/test_place_aggregation.py::test_reference_cases
+Killed: True
+
+E             - exact
+E             + indeterminate
+
+tests\test_place_aggregation.py:66: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_place_aggregation.py::test_versioned_change_after_publication
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-06] - Asserti...
+2 failed, 28 passed in 0.68s

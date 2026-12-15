@@ -222,7 +222,7 @@ def build():
 
     model = {
         "model_id": "andromeda-domain-model",
-        "model_version": "2.0.0-stage02",
+        "model_version": "2.0.1-stage02.1",
         "stage": "02",
         "status": "reviewed",
         "generated_at": "2026-12-15",

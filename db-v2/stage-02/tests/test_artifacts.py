@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 STAGE = Path(__file__).resolve().parents[1]
-REQUIRED = ["README.md", "PROGRESS.md", "domain-scope.md", "domain-boundaries.md", "glossary.md", "domain-model.md", "entities.csv", "attributes.csv", "relationships.csv", "business-invariants.csv", "lifecycle-model.md", "identity-model.md", "temporal-semantics.md", "admission-model.md", "curriculum-model.md", "provenance-semantics.md", "uncertainty-model.md", "extensibility-model.md", "conceptual-erd.mmd", "domain-model.json", "domain-model.schema.json", "as-is-to-to-be.csv", "problem-traceability.csv", "requirements-traceability.csv", "research-scenario-mapping.csv", "alternatives.md", "university-validation.md", "evidence-register.csv", "defects-and-fixes.csv", "FINAL_REVIEW.md", "acceptance.md", "GO-NO-GO.md", "REPRODUCE.md"]
+REQUIRED = ["README.md", "PROGRESS.md", "domain-scope.md", "domain-boundaries.md", "glossary.md", "domain-model.md", "entities.csv", "attributes.csv", "relationships.csv", "business-invariants.csv", "lifecycle-model.md", "identity-model.md", "temporal-semantics.md", "admission-model.md", "curriculum-model.md", "provenance-semantics.md", "uncertainty-model.md", "extensibility-model.md", "semantic-contract.md", "entity-justification.csv", "invariant-coverage.csv", "test-coverage.csv", "counterexamples.csv", "independent-review-response.md", "model-complexity-review.md", "t45-limited-validation.md", "conceptual-erd.mmd", "domain-model.json", "domain-model.schema.json", "as-is-to-to-be.csv", "problem-traceability.csv", "requirements-traceability.csv", "research-scenario-mapping.csv", "alternatives.md", "university-validation.md", "evidence-register.csv", "defects-and-fixes.csv", "FINAL_REVIEW.md", "acceptance.md", "GO-NO-GO.md", "REPRODUCE.md"]
 
 
 def test_required_artifacts_exist():
@@ -52,8 +52,8 @@ def test_test_references_exist():
 def test_evidence_digests_are_empty_or_sha256():
     with open(STAGE / "evidence-register.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 26
-    assert len({r["id"] for r in rows}) == 26
+    assert len(rows) == 31
+    assert len({r["id"] for r in rows}) == 31
     for r in rows:
         assert r["sha256"] == "" or re.fullmatch(r"[0-9a-f]{64}", r["sha256"]), (r["id"], r["sha256"])
 

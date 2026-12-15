@@ -1,45 +1,58 @@
-# Stage 02 — Критерии приёмки и статус
+# Stage 02.1 — Приёмка и критерии допуска к Stage 03
 
-> Статус: **CONDITIONAL GO** как входной пакет для Stage 03; production-готовность и полная универсальность не заявляются. Дата: 2026-12-15. Артефакты: `README.md`, `FINAL_REVIEW.md`, `GO-NO-GO.md`.
+> Ветка `db-v2/stage-02-domain-model`; база Stage 01 `d657348e07eefe6c0432b76430ee47afd743df93`; продукт `70d780f3d0c59f3ca2b6b8428136d039af93cfd7`. Дата: 2026-12-15. **Решение: CONDITIONAL GO.**
 
-| № | Критерий | Статус | Доказательство/ограничение |
-|---|---|---|---|
-| 1 | Все существенные области существующей Андромеды описаны | **PASS** | 14 доменов: организации, программы, приём, планы, классификация, источники, идентичность, время, профориентация, governance, publication, расширяемость, события; `domain-scope.md`, `domain-model.json` |
-| 2 | Существующие данные представимы без необоснованной потери смысла | **PARTIAL** | 57 AS-IS→TO-BE строк; реальные срезы МГТУ/ИТМО/УрФУ; полная построчная миграция не выполнялась; 4 UNRESOLVED/EXTERNAL зоны (classification snapshot, site-editor, analytics, operational metadata) явно помечены |
-| 3 | Ключевые понятия однозначно определены | **PASS** | `glossary.md` (G-01…G-49 + внутренние термины), реальные различия (направление/программа/профиль/реализация/предложение; филиал/институт/кампус; план/редакция/дисциплина/экземпляр) |
-| 4 | Сущности и объекты-значения разделены | **PASS** | 96 сущностей/понятий; `conceptual_types` (Money, TimeInterval, Workload, …); value-objects не получают сущностный ID |
-| 5 | Связи и кардинальности формализованы | **PASS** | 190 связей; `relationships.csv`; 190 проверены валидатором; instance cardinality checks |
-| 6 | Бизнес-инварианты описаны и проверяемы | **PASS** | 50 инвариантов; 32 executable (engine/oracles/tests), 18 conceptual; `business-invariants.csv`, `validate_model.py` |
-| 7 | Различные области распределения мест корректно представлены | **PASS** | `ADM-008/009/010`; 12 reference cases; real 940/2571/7356/10758; `place_aggregation.py` |
-| 8 | Идентичность не зависит только от названия/кода | **PASS** | `ORG-007/008`, `IDN-001/002`; реальные ITMO/UrFU/BMSTU; `identity-model.md`; `INV-IDN-001…003` |
-| 9 | Неизвестные значения не смешиваются с нулевыми | **PASS** | 8+ epistemic states; `unknown` vs `0`/`false`; `tests/test_uncertainty.py`, `INV-UNC-001/002` |
-| 10 | История и изменения предметно определены | **PASS** | 54 lifecycles; valid/observed/recorded/decided/published; `temporal-semantics.md`; retro-correction/tests |
-| 11 | Источники, наблюдения и факты различаются | **PASS** | `PRV-001…012`, `GOV-007`; provenance fixture; `INV-PRV-001…006` |
-| 12 | Сохранённые результаты профтеста учитывают версии исходных данных | **PASS** | `CAR-008/009`; release/algorithm/implementation refs; retention/revoke; `INV-CAR-001/002`; P-21/P-26/P-27/P-32 |
-| 13 | Все 29 публичных проблем Stage 01 рассмотрены | **PASS** | `problem-traceability.csv` 29/29; DIRECT/PARTIAL/EXTERNAL/NOT_APPLICABLE |
-| 14 | Применимые результаты исследования учтены | **PASS** | 87/87 сценариев + 48/48 гипотез, статусы 25/13/10; `research-*`; PASS исследования не выдаётся за PASS модели |
-| 15 | Проведена проверка на реальных данных МГТУ | **PASS** | `real_bmstu_slice.json`; полный bundle analysis 940/2571/7356/10758/152/14165; `test_real_data.py` |
-| 16 | Предпринята независимая проверка на других университетах | **PASS/PARTIAL** | ИТМО и УрФУ — новые организации, официальные источники 2026-12-15, fixtures 0 issues; реальные соглашения/планы этих вузов не проверены; T45 open |
-| 17 | Машинно-читаемая модель валидируется | **PASS** | JSON Schema + `validate_model.py` 0 issues; 96/657/190/50/66/26 counts |
-| 18 | Позитивные и негативные тесты выполнены | **PASS** | pytest: **226 passed / 0 failed / 0 skipped** при наличии public product checkout; real-data тест не считается PASS при отсутствии checkout. См. `raw-results/test-summary.json` |
-| 19 | Сам валидатор проверен негативными сценариями | **PASS** | `test_model_validation.py` 16 negative mutations; `test_negative_instances.py` 13 static cases; `test_structural_negatives.py` 9 cases; expected codes asserted |
-| 20 | Критические дефекты модели устранены | **PASS** | `defects-and-fixes.csv` D-01…D-13; критических не осталось; D-11 taxonomy mismatch/D-12 joint real evidence/D-13 counts — ограничения |
-| 21 | Спорные решения обоснованы | **PASS** | `alternatives.md`, 10 ADR; taxonomy версии, identity auto-merge, place aggregation, publication |
-| 22 | Исторические и текущие требования различаются | **PASS** | Stage 01 historical snapshot `1183cfc`/v3 `de41afbb52c8` vs current `70d780f`/`d1f4c7a92b60`; evidence fields; P-22/P-21 |
-| 23 | Не произошло преждевременного перехода к физической реализации | **PASS** | Нет SQL-таблиц/миграций/индексов/JSONB/очередей/векторного поиска; только концептуальные типы/модель/валидаторы |
-| 24 | Подготовлен полный входной пакет для Stage 03 | **PASS/PARTIAL** | README/модель/инварианты/тесты/ADR/трассировка/REPRODUCE; открытые вопросы taxonomy/joint real evidence/T45/curriculum full/Stage 03 physical |
+## 1. Обязательные условия §27
 
-## Критические ограничения
+| № | Условие | Статус | Доказательство |
+|---:|---|---|---|
+| 1 | Семантика общего конкурса и индивидуального распределения разделена | **PASS** | `seat_semantics`/`query_kind`; AP-01/01b; `test_external_review_defect_a_shared_pool_is_not_dedicated` |
+| 2 | Точные агрегаты не формируются при недостаточных доказательствах | **PASS** | отсутствие отношения ≠ disjoint; bounds/abstain; AP-02b/05/14/18/24; finite-set oracle |
+| 3 | Эталонный агрегатор и семантический валидатор согласованы | **PASS** | `_check_aggregates_common_oracle` → `aggregate_places`; `test_aggregate_validator.py`; M02/M04/M05/M06/M08/M09/M10 killed |
+| 4 | Равенство, пересечения, подмножества корректно учитываются | **PASS** | AP-02/05/11/13/14/15/16/22; `test_place_edges.py`; M05/M06/M08 |
+| 5 | Повторяющиеся ID с несовместимым содержанием обнаруживаются | **PASS** | canonical payload; AP-17; `test_external_review_defect_c2...`; M01 |
+| 6 | Независимые распределения не объединяются ошибочно | **PASS** | AP-18; C1 test; M04 killed |
+| 7 | Противоречивые источники не разрешаются порядком входа | **PASS** | C4 test permutations; property metamorphic; M08 |
+| 8 | Разные кампании не смешиваются | **PASS** | AP-19; `test_property_campaigns_never_mixed`; M09 |
+| 9 | Неизвестность не превращается в ноль | **PASS** | AP-09/20; `test_unknown_is_not_zero`; `test_unknown_not_zero_in_aggregate`; M03 |
+| 10 | Время действия и время знания разделены | **PASS** | D1 test; `known_at` strict; M11 killed |
+| 11 | Комбинированные бивременные запросы проверены | **PASS** | D2 test 500k/520k; `bitemporal_value_at` |
+| 12 | Исторический контекст сохраняется | **PASS** | D3 status_history; `retro_correct`; M12 killed |
+| 13 | Независимые исключения корректно компонуются | **PASS** | RQ-13, waive+add_condition, replace/lower different nodes; M07/M13 |
+| 14 | Истёкшие и неприменимые исключения не используются | **PASS** | expired/future/other rule-set/category tests; M14 |
+| 15 | Критические операции идентичности проверены | **PASS** | merge/unmerge/split validation, target edits, relations, candidate evidence+decision, dedupe; M15/M16 |
+| 16 | Минимальная достаточность модели обоснована | **PASS** | `entity-justification.csv` (96); `model-complexity-review.md`; A/B; 0 redundant |
+| 17 | Все существенные исходные данные сопоставлены с моделью | **PASS** | 57 AS-IS→TO-BE; 29 problems; `REL-...` заменено; traceability tests |
+| 18 | Все инварианты имеют определённый статус проверяемости | **PASS** | `invariant-coverage.csv` (50): 32 executable + 18 conceptual/partial с классификацией |
+| 19 | Тесты обнаруживают ключевые намеренные дефекты | **PASS** | mutation testing **16/16 killed** (`raw-results/mutation-testing/summary.json`) |
+| 20 | Проверка реальных университетов расширена в доступном объёме | **PARTIAL** | МГТУ полный bundle/940/2571; ИТМО AI360+план; УрФУ PDF плана; но T45/joint/полные стоимость/места/все строки не закрыты |
+| 21 | Ограничения универсальности явно задокументированы | **PASS** | `university-validation.md`, `t45-limited-validation.md`, `OPEN_QUESTIONS.md`, `GO-NO-GO.md` |
+| 22 | Документация и машинно-читаемые определения согласованы | **PASS** | counts 96/671/190/50/66/31/54; model/JS/CSV/schema tests; preflight; `semantic-contract.md`; Stage 03 terminology fixed |
+| 23 | Не произошло преждевременного перехода к физической реализации | **PASS** | нет SQL/миграций/backend/admin product/JSONB/индексов/очередей; Stage 03 = логическая архитектура |
+| 24 | Подготовлен полный входной пакет для Stage 03 | **PASS (с ограничениями)** | все обязательные артефакты, traceability, ADR, тесты, raw-results; ограничения §2 |
 
-1. **Независимая разметка нового вуза (T45) не выполнена.** ИТМО/УрФУ проверены по официальным страницам, но выбирались автором Stage 02; это не независимая слепая разметка.
-2. **Не проверены полные учебные планы/распределения мест/стоимость ИТМО/УрФУ**; проверены структура/каталог/приёмные страницы.
-3. **Совместная программа** подтверждена синтетически; реального соглашения в проверенных источниках нет.
-4. **Две таксономии (16 BMSTU subject-domain и 22 ontology)** — не версии одной; модель поддерживает разные identity/версии, но выбор целевого контракта/миграция — Stage 03/04.
-5. **Production/БД/бэкапы** не проверялись; это не production-приёмка.
-6. **P-04** семантика исправлена, но API/UI/агрегатор — Stage 03/05; текущие сырые пулы могут обходить модель.
-7. **P-21/P-26/P-27/P-32** требуют физических FK/retention/rate limit/проверки digest — Stage 03.
-8. **18 инвариантов conceptual**, не все проверяются движком; это явно указано, не выдаётся за executable.
+## 2. Что не выполнено/ограничения (не критические семантические дефекты)
 
-## Заключение
+- **T45** независимая слепая разметка нового вуза — OPEN; ТГУ проверен ограниченно и автором (EV-031), см. `t45-limited-validation.md`.
+- **Таксономии 16/22** — открытый вопрос (Q-015); миграция 14 915/4 240 не выполняется.
+- **ИТМО/УрФУ** — не разобраны полностью все строки/кредиты/формы контроля/стоимость/распределение мест; реальное совместное соглашение не найдено (Q-016/Q-017).
+- **18 conceptual/partial инвариантов** — требуют Stage 03/04/человеческого/внешнего решения.
+- **Production/parity/backup/Directus/Playwright** — не проверялись (BLOCKED, не PASS).
+- **P-04/P-21/P-26/P-27/P-32** — закрываются на уровне реализации/API/UI; модель даёт семантику и reference.
 
-Stage 02 пригоден как входной пакет Stage 03 при условиях `GO-NO-GO.md`. Оценка не максимальная; главные снижения — отсутствие слепой независимой разметки T45, неполная проверка планов/мест ИТМО/УрФУ, реальное совместное соглашение, taxonomy mismatch и production-неизвестность.
+## 3. Критерии приёмки (фактические результаты)
+
+| Критерий | Факт |
+|---|---|
+| Модель/схема | `validate_model.py` — 0 issues; JSON Schema Draft 2020-12 — valid |
+| Размер | 14 доменов, 96 сущностей, 671 атрибут, 190 связей, 50 инвариантов, 66 требований, 31 свидетельство, 54 жизненных цикла |
+| Тесты | **311 passed, 0 failed, 0 skipped** с `ANDROMEDA_PRODUCT_ROOT` и `ANDROMEDA_UNIVERSITY_DOCS`; без них real/source tests skip (не PASS) |
+| Мутации | 16/16 killed |
+| Реальный МГТУ | 940 пулов/2571 связей конвертированы; 890 per-pool exact, 50 indeterminate; 127 offerings indeterminate; all-pools indeterminate lower=173; 7356 не общая вместимость |
+| Реальные ИТМО/УрФУ | fixtures 0 issues; source-check по sha256/строкам при наличии документов; ограничения зафиксированы |
+| Трассировка | 29/29 проблем, 87/87 сценариев (55/29/2/1), 48/48 гипотез (25/13/10), 66/66 требований, 57 AS-IS→TO-BE |
+| Контроль публикации | preflight — 0 issues; checksums — 0 errors; нет секретов/ПДн/сырых бинарников |
+
+## 4. Решение приёмки
+
+Stage 02.1 **принят условно (CONDITIONAL GO)** как входной пакет для Stage 03. Отсутствие подтверждённых критических семантических противоречий и 16/16 убитых мутаций позволяют перейти к логической архитектуре (Stage 03) с условиями из `GO-NO-GO.md` §3. Физическая реализация/миграции — только Stage 05; Stage 03 не начат.

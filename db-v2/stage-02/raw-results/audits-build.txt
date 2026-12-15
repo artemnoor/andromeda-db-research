@@ -1,0 +1,29 @@
+{
+  "collected_cases": 311,
+  "passed": 311,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unique_test_functions": 261,
+  "category_counts_cases": {
+    "independent_semantic": 226,
+    "artifact_documentation": 5,
+    "property_based": 7,
+    "independent_semantic_regression": 7,
+    "model_schema_structure": 17,
+    "negative_structural_or_semantic": 15,
+    "metamorphic": 13,
+    "real_source_or_data": 7,
+    "negative_structural": 9,
+    "traceability_structure": 5
+  },
+  "independent_semantic_function_count": 225,
+  "non_independent_categories": [
+    "artifact_documentation",
+    "model_schema_structure",
+    "traceability_structure",
+    "negative_structural",
+    "real_source_or_data_skipped_without_local_docs"
+  ]
+}
+entity rows 96 invariant rows 50

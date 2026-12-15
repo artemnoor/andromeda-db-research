@@ -95,7 +95,105 @@
     },
     "tuition_rows": 340,
     "historical_statistics_rows": 889,
-    "admission_statistics_rows": 318
+    "admission_statistics_rows": 318,
+    "semantic_sum_is_not_proven_total": true
+  },
+  "semantic_aggregation": {
+    "rule_version": "seat-aggregation-v2",
+    "converted_pools": 940,
+    "converted_pool_offering_links": 2571,
+    "conversion_note": "All 940 pools and 2571 offering_competes_in_pool links converted to ADM-008 pool_capacity assertions; no pool-pool overlap/subset/disjoint relation invented because the bundle provides none.",
+    "campaign_ref": "campaign:bmstu:2026",
+    "analysis_as_of": "2026-06-01",
+    "pool_capacity_status_counts": {
+      "exact": 890,
+      "indeterminate": 50
+    },
+    "pool_known_values_verified": 890,
+    "pool_zero_exact_verified": 32,
+    "pool_unknown_place_indeterminate_verified": 50,
+    "sum_individual_pool_capacities": 7356,
+    "sum_is_proven_total_admission_capacity": false,
+    "naive_join_sum_is_invalid": true,
+    "all_pools_union_query": {
+      "status": "indeterminate",
+      "value": null,
+      "lower_bound": 173,
+      "upper_bound": null,
+      "completeness": "unknown",
+      "included_count": 940,
+      "excluded_count": 0,
+      "uncertain_count": 0,
+      "reasons": [
+        "unresolved_overlap_between_maximal_allocations"
+      ]
+    },
+    "offering_accessible_capacity": {
+      "offerings_total": 127,
+      "status_counts": {
+        "indeterminate": 127
+      },
+      "exact_examples": [],
+      "indeterminate_examples": [
+        {
+          "status": "indeterminate",
+          "value": null,
+          "lower_bound": 70,
+          "upper_bound": null,
+          "completeness": "unknown",
+          "included_count": 38,
+          "excluded_count": 902,
+          "uncertain_count": 0,
+          "reasons": [
+            "unresolved_overlap_between_maximal_allocations"
+          ],
+          "target": "offering:bmstu:2026:app8.1:p1:t1:r10"
+        },
+        {
+          "status": "indeterminate",
+          "value": null,
+          "lower_bound": 60,
+          "upper_bound": null,
+          "completeness": "unknown",
+          "included_count": 38,
+          "excluded_count": 902,
+          "uncertain_count": 0,
+          "reasons": [
+            "unresolved_overlap_between_maximal_allocations"
+          ],
+          "target": "offering:bmstu:2026:app8.1:p1:t1:r11"
+        },
+        {
+          "status": "indeterminate",
+          "value": null,
+          "lower_bound": 51,
+          "upper_bound": null,
+          "completeness": "unknown",
+          "included_count": 38,
+          "excluded_count": 902,
+          "uncertain_count": 0,
+          "reasons": [
+            "unresolved_overlap_between_maximal_allocations"
+          ],
+          "target": "offering:bmstu:2026:app8.1:p1:t1:r12"
+        }
+      ],
+      "multi_pool_unknown_overlap_example": {
+        "status": "indeterminate",
+        "value": null,
+        "lower_bound": 70,
+        "upper_bound": null,
+        "completeness": "unknown",
+        "included_count": 38,
+        "excluded_count": 902,
+        "uncertain_count": 0,
+        "reasons": [
+          "unresolved_overlap_between_maximal_allocations"
+        ],
+        "target": "offering:bmstu:2026:app8.1:p1:t1:r10",
+        "linked_pools": 38
+      }
+    }
   },
   "identity": {
     "program_codes_with_multiplicity": {

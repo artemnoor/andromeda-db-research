@@ -256,11 +256,16 @@
       "properties": {
         "quantity": 4,
         "quantity_semantics": "official_asserted",
-        "distribution_kind": "unknown",
+        "seat_semantics": "pool_capacity",
+        "distribution_kind": "shared_pool",
         "target_scope_type": "pool",
         "target_refs": [
           "pool:bmstu:2026:target:app8.3:p3:t1:r14"
         ],
+        "beneficiary_refs": [
+          "offering:bmstu:2026:01.03.02:01"
+        ],
+        "campaign_ref": "campaign:bmstu:2026",
         "funding_type_ref": "funding:budget",
         "quota_type_ref": "quota:targeted",
         "status": "accepted",

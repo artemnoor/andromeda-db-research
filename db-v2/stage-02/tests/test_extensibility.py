@@ -71,23 +71,7 @@ def test_no_eav_jsonb_final_choice(model_data):
     assert "eav" not in text
 
 
-def test_new_program_relation():
-    test_new_relation_type()
-
-
-def test_new_resource_type():
-    test_new_source_type_and_resource_type_are_registry_values()
-
-
-def test_reference_value():
-    test_reference_value_addition_does_not_change_existing_values()
-
-
-def test_scenarios():
-    # The ten Stage 02 §17 scenarios are represented by the extension/registry
-    # tests above; this alias is intentionally not a claim that all possible
-    # future universities are covered.
-    test_new_unit_type()
-    test_new_property_is_typed_and_versioned()
-    test_new_relation_type()
-    test_new_source_type_and_resource_type_are_registry_values()
+# Scenario-level extension coverage is represented by the independent tests
+# above (unit type, typed property, relation type, source/resource type,
+# reference value).  The previous aliases that re-called other tests were
+# removed to avoid counting the same behavior twice.

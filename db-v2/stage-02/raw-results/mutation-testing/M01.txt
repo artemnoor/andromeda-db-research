@@ -1,0 +1,15 @@
+M01 KILLED
+Description: A shared/identical pool repetition is counted as another allocation
+Invariant: INV-ADM-002 / INV-ADM-006 (shared pool counted once)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_shared_pool_counted_once_and_semantics_explicit, tests/test_place_aggregation.py::test_external_review_defect_a_shared_pool_is_not_dedicated, tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places
+Killed: True
+
+E
+E         At index 0 diff: 'exact' != 'indeterminate'
+E         Use -v to get more diff
+
+tests\test_property_metamorphic.py:63: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_property_metamorphic.py::test_repeated_pool_link_does_not_increase_places
+1 failed, 2 passed in 0.69s

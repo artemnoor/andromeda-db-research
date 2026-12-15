@@ -475,7 +475,7 @@
     },
     {
       "id": "RQ-13",
-      "title": "Равный приоритет исключений не решается порядком",
+      "title": "Независимые исключения равного приоритета применяются вместе",
       "applicant": {
         "category": "general",
         "exam_scores": {
@@ -507,9 +507,12 @@
           "new_minimum_score": 30
         }
       ],
-      "expected_status": "indeterminate",
-      "expected_eligible": null,
-      "expected_reason": "exception_priority_tie"
+      "expected_status": "exception_applied",
+      "expected_eligible": true,
+      "expected_applied": [
+        "EX3",
+        "EX4"
+      ]
     },
     {
       "id": "RQ-14",

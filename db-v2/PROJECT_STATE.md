@@ -36,16 +36,19 @@
 - Публичная редакция исключает внутренние/legacy-материалы, сырые дампы/метаданные, локальные пути/инфраструктуру (`stage-01/EXCLUDED_MATERIALS.md`).
 - Итоговое решение Stage 01: **CONDITIONAL GO** (`stage-01/GO-NO-GO.md`); Stage 02 ожидает отдельного запуска с учётом условий.
 
-## Stage 02 — концептуальная предметная модель (2026-12-15)
+## Stage 02 / 02.1 — концептуальная предметная модель (2026-12-15)
 
-- **Ветка:** `db-v2/stage-02-domain-model`; база — `db-v2/stage-01-audit` `d657348e07eefe6c0432b76430ee47afd743df93`; продукт `70d780f3d0c59f3ca2b6b8428136d039af93cfd7` (`v1.0.1`, head `d1f4c7a92b60`).
-- **Пакет:** `db-v2/stage-02/` — `README.md`, `domain-model.json`, `domain-model.schema.json`, `entities.csv`, `attributes.csv`, `relationships.csv`, `business-invariants.csv`, `problem-traceability.csv`, `requirements-traceability.csv`, `research-scenario-mapping.csv`, `research-hypotheses-mapping.csv`, `university-validation.md`, `alternatives.md`, ADR, tests/fixtures/raw-results.
-- **Масштаб:** 14 доменов; 96 сущностей/понятий; 657 атрибутов; 190 связей; 50 инвариантов (32 executable + 18 conceptual); 66 требований; 54 жизненных цикла; 26 свидетельств.
-- **Проверка:** модель/схема — 0 issues; pytest — фактические counts в `stage-02/raw-results/test-summary.json`; реальный bundle МГТУ — 940 пулов/2571 связь/7356 сумма пулов/10758 наивное соединение; реальные срезы МГТУ/ИТМО/УрФУ — 0 issues.
-- **Трассировка:** 29/29 публичных проблем Stage 01; 87/87 сценариев (55/29/2/1 сохранены); 48/48 гипотез (25/13/10); 57 AS-IS→TO-BE.
-- **Ограничения:** T45 (независимая слепая разметка нового вуза) открыта; полные учебные планы/места/стоимость ИТМО и УрФУ не проверены; реальное совместное соглашение не найдено (синтетический тест); две таксономии 16/22 — открыто; 18 инвариантов conceptual; production/БД/бэкапы не проверялись; P-04/P-21/P-26/P-27/P-32 требуют Stage 03/05.
-- **Решение:** CONDITIONAL GO; Stage 03 не начат.
+- **Ветка:** `db-v2/stage-02-domain-model`; база — `db-v2/stage-01-audit` `d657348e07eefe6c0432b76430ee47afd743df93`; продукт `70d780f3d0c59f3ca2b6b8428136d039af93cfd7` (`v1.0.1`, head `d1f4c7a92b60`). Исходный Stage 02 `81cad56`; Stage 02.1 — отдельный коммит поверх него (внешнее ревью 80,3/100 NO-GO → исправления).
+- **Пакет:** `db-v2/stage-02/` — `README.md`, `semantic-contract.md`, `domain-model.json` (версия `2.0.1-stage02.1`), `domain-model.schema.json`, `entities.csv`, `attributes.csv`, `relationships.csv`, `business-invariants.csv`, `invariant-coverage.csv`, `entity-justification.csv`, `test-coverage.csv`, `counterexamples.csv`, `admission-model.md` (02.1), `temporal-semantics.md`, `identity-model.md`, `t45-limited-validation.md`, `independent-review-response.md`, `model-complexity-review.md`, трассировки, ADR (12, включая ADR-011/012), tests/fixtures/raw-results.
+- **Масштаб:** 14 доменов; 96 сущностей/понятий; **671 атрибут**; 190 связей; 50 инвариантов (32 executable + 18 conceptual/partial); 66 требований; 54 жизненных цикла; **31 свидетельство**; **26 контрпримеров**; **D-01…D-37**.
+- **Проверка:** модель/схема — 0 issues; pytest — **311 passed / 0 failed / 0 skipped** с `ANDROMEDA_PRODUCT_ROOT` и `ANDROMEDA_UNIVERSITY_DOCS` (без них real/source тесты skip, не PASS); **mutation testing 16/16 killed**; независимый конечный множественный оракул.
+- **Реальный МГТУ:** все 940 пулов/2571 связей конвертированы в `ADM-008`; 890 per-pool exact (32 нулевых), 50 indeterminate; 127 offerings / all-pools — indeterminate (нет доказанных отношений); 7356 — сумма индивидуальных вместимостей, **не доказанная общая вместимость приёма**; 10758 невалидно.
+- **ИТМО/УрФУ:** расширены реальными официальными материалами (ИТМО AI360: 180 конкурсных мест, экзамены, очная/4 года/ru, официальная таблица плана 8 семестров; УрФУ: официальный PDF плана 06.03.01 №9285 v1, 11104 ч, нагрузка/блоки); source-check по sha256/строкам при наличии локальных документов; ограничения (кредиты/формы/стоимость/все строки) сохранены.
+- **T45:** выполнена только ограниченная авторская проверка ТГУ (EV-031), не слепая; **T45 остаётся OPEN**. Реальное совместное соглашение не найдено (синтетический тест сохранён, не выдаётся за реальный).
+- **Трассировка:** 29/29 публичных проблем Stage 01; 87/87 сценариев (55/29/2/1); 48/48 гипотез (25/13/10); 66/66 требований; 57 AS-IS→TO-BE (`REL-...` заменено на конкретные объекты).
+- **Ограничения:** taxonomy 16/22 открыта; 18 инвариантов conceptual/partial; полные планы/стоимость/места ИТМО/УрФУ не закрыты; production/БД/бэкапы/Directus/Playwright не проверялись; P-04/P-21/P-26/P-27/P-32 закрываются на реализации.
+- **Решение:** **CONDITIONAL GO** (оценка 92,05/100); Stage 03 не начат.
 
 ## Stage 03 ожидает
 
-Решения по системе-источнику/веткам Alembic, production-проверку/parity/backup, физическую реализацию модели (типы/индексы/JSONB/очереди/RLS), retention/rate limit, поиск/редактор/пользовательский контур, независимую разметку T45, полную проверку планов/мест ИТМО/УрФУ.
+Логическая архитектура данных (не физическая реализация): логические структуры/ключи/ограничения/проекции, контракты API/БД, матрица 50 инвариантов, решение по 18 conceptual/partial, taxonomy 16/22; затем Stage 04 — экспериментальная проверка на изолированных копиях/нагрузочных сценариях, независимая слепая разметка T45; Stage 05 — физическая реализация/миграция (PostgreSQL DDL/индексы/JSONB/очереди/RLS/bitemporal/retention), production parity/backup, полная проверка данных ИТМО/УрФУ/совместных программ.

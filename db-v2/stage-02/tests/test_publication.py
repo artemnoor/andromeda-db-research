@@ -45,9 +45,5 @@ def test_release_mixing():
     assert "RELEASE_MIXING" in codes(issues_for(data))
 
 
-def test_active_release():
-    test_multiple_active_releases_same_scope()
-
-
-def test_retraction():
-    test_retraction_requires_reason()
+# Duplicate alias tests for active release/retraction were removed; the
+# independent tests above assert those behaviors directly.

@@ -1,0 +1,15 @@
+M05 KILLED
+Description: Explicit partial overlap is ignored and treated as disjoint
+Invariant: INV-ADM-002 (explicit intersection cannot be ignored)
+File: validation/place_aggregation.py
+Tests: tests/test_place_aggregation.py::test_reference_cases, tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection
+Killed: True
+
+E         - indeterminate
+E         + exact)
+
+tests\test_place_aggregation.py:259: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_place_aggregation.py::test_reference_cases[AP-14] - Asserti...
+FAILED tests/test_place_aggregation.py::test_external_review_defect_c3_explicit_overlap_ignores_target_intersection
+2 failed, 28 passed in 0.69s

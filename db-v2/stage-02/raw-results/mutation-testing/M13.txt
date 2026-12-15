@@ -1,0 +1,15 @@
+M13 KILLED
+Description: Applicable exception is ignored
+Invariant: INV-ADM-004 (applicable exception applied)
+File: validation/requirement_engine.py
+Tests: tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied, tests/test_requirements.py::test_mixed_priority_exception_higher_wins
+Killed: True
+
+E         - exception_applied
+E         + not_eligible)
+
+tests\test_requirements.py:318: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_requirements.py::test_independent_exceptions_same_priority_are_both_applied
+FAILED tests/test_requirements.py::test_mixed_priority_exception_higher_wins
+2 failed in 0.62s

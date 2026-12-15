@@ -1,0 +1,15 @@
+M15 KILLED
+Description: Programs with equal name/code are auto-merged as confirmed identity
+Invariant: INV-IDN-003 / INV-PRG-001 (name/code similarity only candidate)
+File: validation/temporal_identity.py
+Tests: tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs, tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged
+Killed: True
+
+E         - proposed
+E         + confirmed)
+
+tests\test_temporal_identity.py:183: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_property_metamorphic.py::test_same_code_does_not_merge_programs
+FAILED tests/test_temporal_identity.py::test_identity_candidate_not_auto_merged
+2 failed in 0.67s
