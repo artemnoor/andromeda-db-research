@@ -1,0 +1,2 @@
+M13: allow revoked access grant
+KILLED: revoked grant still exposes rows

@@ -1,0 +1,2 @@
+M10: allow knowledge query fallback to unrecorded future version
+KILLED: unknown knowledge time fell back to observed_at

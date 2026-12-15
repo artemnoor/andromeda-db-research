@@ -1,0 +1,2 @@
+M09: accept reversed temporal interval
+KILLED: guard did not reject; expected invalid_interval

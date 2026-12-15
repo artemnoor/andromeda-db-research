@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-15T20:52:18.526440+00:00",
+  "prototype": "stage-03 isolated PostgreSQL logical-mechanism smoke",
+  "postgres_binary_dir": "<local-pg-bin>",
+  "postgres_version_note": "local available PostgreSQL 17; product target is PostgreSQL 16.12; not production parity",
+  "schema_file": "prototypes/pg_smoke_schema.sql",
+  "cluster_removed": true,
+  "errors": [],
+  "checks_total": 13,
+  "checks_ok": 13,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "composite_scoped_external_identifier",
+      "ok": true,
+      "detail": "same value different issuer allowed; duplicate scoped key rejected; count=2"
+    },
+    {
+      "check": "bitemporal_and_unknown",
+      "ok": true,
+      "detail": "known_at 2026-06-01=>500000, 2026-10-01=>520000, before recorded=>unknown(-1), boundary valid_to excluded; unknown accepted not 0; reversed interval/known-with-null rejected"
+    },
+    {
+      "check": "conflicting_claims_preserved",
+      "ok": true,
+      "detail": "both conflicting claims retained; resolved contradiction requires decision_ref"
+    },
+    {
+      "check": "identity_merge_unmerge_cycle",
+      "ok": true,
+      "detail": "merge A->B applied; merge B->A rejected identity_cycle; self merge rejected; unmerge restores A without deleting IDs (count=2)"
+    },
+    {
+      "check": "release_manifest_activation_outbox",
+      "ok": true,
+      "detail": "immutable validated release/manifest enforced; activations=act-193c52e472496a7ddbf11be17438d3b9,act-2a0fca7d9d8bef6575145063be5afb56,act-4faaff87c45d2e3ba61f3d038ea4b44b; one active; draft activation rejected; rollback new activation retained history; outbox 3; duplicate event applied once"
+    },
+    {
+      "check": "seat_aggregation_structural_and_reference",
+      "ok": true,
+      "detail": "structural checks for query_kind/seat_semantics/relation/aggregate rejected invalid rows; AP-01b and AP-26 match Stage02 seat-aggregation-v2 engine"
+    },
+    {
+      "check": "extension_registry_typed_values",
+      "ok": true,
+      "detail": "proposed/unapproved rejected; approved requires decision; one typed column/type/unit enforced"
+    },
+    {
+      "check": "rls_revocation_immediate",
+      "ok": true,
+      "detail": "RLS as proto_reader before=1 (only org A non-revoked), after revoke=0; direct INSERT denied; owner/superuser sees 3 (bypass threat documented)"
+    },
+    {
+      "check": "saved_result_digest_revocation",
+      "ok": true,
+      "detail": "server-side canonical digest CHECK rejects tampered payload digest; revoke requires revoked_at"
+    },
+    {
+      "check": "editorial_optimistic_cas_5_editors",
+      "ok": true,
+      "detail": "5 editors with same base version: exactly 1 CAS update succeeded, 4 stale rejected; version=1"
+    },
+    {
+      "check": "projection_freshness_auth_version",
+      "ok": true,
+      "detail": "fresh doc visible only for matching auth_version; auth bump or stale status => 0 rows"
+    },
+    {
+      "check": "idempotency_replay_conflict_db",
+      "ok": true,
+      "detail": "same key+digest => replay; same key different digest => conflict; one record retained"
+    },
+    {
+      "check": "publication_failure_rollback",
+      "ok": true,
+      "detail": "transaction with draft activation + outbox insert rolled back; no partial activation/outbox row"
+    }
+  ],
+  "reference_aggregator_results": {
+    "AP-01b": [
+      {
+        "query_kind": "pool_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "dedicated_allocation",
+        "status": "exact",
+        "value": 60,
+        "lower_bound": 60
+      },
+      {
+        "query_kind": "dedicated_allocation",
+        "status": "exact",
+        "value": 40,
+        "lower_bound": 40
+      },
+      {
+        "query_kind": "sum_dedicated_allocations",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      }
+    ],
+    "AP-26": [
+      {
+        "query_kind": "sum_dedicated_allocations",
+        "status": "partial_lower_bound",
+        "value": null,
+        "lower_bound": 60
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "partial_lower_bound",
+        "value": null,
+        "lower_bound": 60
+      }
+    ]
+  },
+  "note": "Prototype smoke only; not final schema, not migration, not performance test; all data synthetic/prototype."
+}

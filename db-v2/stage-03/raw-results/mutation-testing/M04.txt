@@ -1,0 +1,2 @@
+M04: skip as_of date validation
+KILLED: guard did not reject; expected invalid_query_context:as_of

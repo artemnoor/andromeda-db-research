@@ -1,0 +1,76 @@
+{
+  "contract_id": "projection-rebuild",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04",
+  "mechanism": "Производные представления (каталог/сравнение/агрегаты/поисковые документы/векторы/показатели/траектории) имеют источник, версию входа/алгоритма, digest, статус актуальности и условия инвалидации; полный расчёт — независимый эталон; пересчёт идемпотентен; отзыв прав/устаревание исключают выдачу.",
+  "inputs": [
+    "source component/row version refs and content digests; release_ref; algorithm/rule/formula version; model/text version for search",
+    "invalidation event/change set (dependencies) or full rebuild command; authorization_version/access scope",
+    "idempotency_key/rebuild_run_id; optional target projection/snapshot id"
+  ],
+  "outputs": [
+    "derived snapshot/document/embedding/metric with source_version/digest/algorithm_version/computed_at/status fresh|stale|deleted|revoked",
+    "atomic replacement/version pointer for served projection, or stale flag/refusal if not rebuilt",
+    "rebuild report (processed/skipped/errors/duration/digests); comparison with full recompute oracle",
+    "search documents indexed only for fresh authorized scope"
+  ],
+  "preconditions": [
+    "all source rows immutable/versioned and authorized for target audience; access scope derived from source/grant",
+    "algorithm/formula version registered; rebuild run unique/idempotent",
+    "no writes to canonical from projection worker; read-only access to canonical/release"
+  ],
+  "postconditions": [
+    "derived output is rebuildable/reproducible from same source+version; not source of truth; full recompute matches incremental result",
+    "invalidation marks old output stale/revoked immediately on source version change or access revocation; stale never served as fresh",
+    "atomic swap: readers see previous complete projection or new complete projection; no partial rows",
+    "idempotent rebuild same source/version/algo yields same content digest; concurrent rebuilds serialized or last version consistent",
+    "search embedding tied to source text/content digest/model version; mismatch -> stale/invalid; access filter before ranking; insufficient evidence -> refusal"
+  ],
+  "invariants": [
+    "INV-UNC-002",
+    "INV-GOV-002",
+    "INV-CAR-001",
+    "INV-REF-001",
+    "INV-TMP-002"
+  ],
+  "allowed_errors": [
+    "source_unavailable",
+    "stale_source_version",
+    "access_scope_changed",
+    "algorithm_version_missing",
+    "rebuild_in_progress",
+    "digest_mismatch",
+    "projection_stale"
+  ],
+  "idempotency": {
+    "key": "projection_id + source_digest_set + algorithm_version + access_version",
+    "replay_same_payload": "same result/digest; no duplicate rows",
+    "changed input": "new projection version; old marked stale/archived"
+  },
+  "concurrency": {
+    "isolation": "build in staging/versioned snapshot; publish projection pointer atomically; readers pinned",
+    "locks": "advisory lock per projection/scope; source snapshot repeatable read",
+    "revocation": "bump authorization_version/status first; query-time check; rebuild/evict async but stale denied"
+  },
+  "provenance_evidence": [
+    "source version/digest per derived row",
+    "algorithm/formula/model version",
+    "computed_at/rebuild run",
+    "access scope/authorization_version",
+    "comparison with full oracle"
+  ],
+  "required_tests": [
+    "stale after edit/without rebuild denied",
+    "full vs incremental equality (Stage04)",
+    "projection atomic swap/failure",
+    "revocation 100 queries across projection/cache/search/export",
+    "embedding version mismatch refusal",
+    "rebuild derived after restore"
+  ],
+  "references": [
+    "db-v2/stage-03/search-and-projections.md",
+    "db-v2/stage-03/transaction-model.md",
+    "db-v2/stage-03/access-control.md"
+  ],
+  "notes": "H09.1/H10.2/H16.2/H17.1/H20.2 decisions applied; H17.1 narrow static table rejected."
+}

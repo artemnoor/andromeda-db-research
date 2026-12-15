@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-15T20:42:43.498574+00:00",
+  "prototype": "stage-03 isolated PostgreSQL logical-mechanism smoke",
+  "postgres_binary_dir": "C:\\Program Files\\PostgreSQL\\17\\bin",
+  "postgres_version_note": "local available PostgreSQL 17; product target is PostgreSQL 16.12; not production parity",
+  "schema_file": "prototypes/pg_smoke_schema.sql",
+  "cluster_removed": true,
+  "errors": [],
+  "checks_total": 13,
+  "checks_ok": 11,
+  "checks_failed": 2,
+  "checks": [
+    {
+      "check": "composite_scoped_external_identifier",
+      "ok": true,
+      "detail": "same value different issuer allowed; duplicate scoped key rejected; count=2"
+    },
+    {
+      "check": "bitemporal_and_unknown",
+      "ok": true,
+      "detail": "known_at 2026-06-01=>500000, 2026-10-01=>520000, before recorded=>unknown(-1), boundary valid_to excluded; unknown accepted not 0; reversed interval/known-with-null rejected"
+    },
+    {
+      "check": "conflicting_claims_preserved",
+      "ok": true,
+      "detail": "both conflicting claims retained; resolved contradiction requires decision_ref"
+    },
+    {
+      "check": "identity_merge_unmerge_cycle",
+      "ok": true,
+      "detail": "merge A->B applied; merge B->A rejected identity_cycle; self merge rejected; unmerge restores A without deleting IDs (count=2)"
+    },
+    {
+      "check": "release_manifest_activation_outbox",
+      "ok": true,
+      "detail": "immutable validated release/manifest enforced; activations=act-193c52e472496a7ddbf11be17438d3b9,act-2a0fca7d9d8bef6575145063be5afb56,act-4faaff87c45d2e3ba61f3d038ea4b44b; one active; draft activation rejected; rollback new activation retained history; outbox 3; duplicate event applied once"
+    },
+    {
+      "check": "seat_aggregation_structural_and_reference",
+      "ok": false,
+      "detail": "RuntimeError: psql failed: INSERT INTO proto.seat_aggregate_result\n                (id,query_kind,aggregation_status,value,completeness,union_compl :: ERROR:  null value in column \"rule_version\" of relation \"seat_aggregate_result\" violates not-null constraint\n�����������:  Failing row contains (ap01b-dedicated, dedicated_allocation, exact, 60, null, null, complete, complete, complete, {}, C1, 2026-06-01, null).\n"
+    },
+    {
+      "check": "extension_registry_typed_values",
+      "ok": false,
+      "detail": "AssertionError: psql expected failure but succeeded: INSERT INTO proto.extension_definition VALUES ('D0','plan_hours','1','property','Hours','integer','cur.plan_component','proposed',NULL) :: "
+    },
+    {
+      "check": "rls_revocation_immediate",
+      "ok": true,
+      "detail": "RLS as proto_reader before=1 (only org A non-revoked), after revoke=0; direct INSERT denied; owner/superuser sees 3 (bypass threat documented)"
+    },
+    {
+      "check": "saved_result_digest_revocation",
+      "ok": true,
+      "detail": "server-side canonical digest CHECK rejects tampered payload digest; revoke requires revoked_at"
+    },
+    {
+      "check": "editorial_optimistic_cas_5_editors",
+      "ok": true,
+      "detail": "5 editors with same base version: exactly 1 CAS update succeeded, 4 stale rejected; version=1"
+    },
+    {
+      "check": "projection_freshness_auth_version",
+      "ok": true,
+      "detail": "fresh doc visible only for matching auth_version; auth bump or stale status => 0 rows"
+    },
+    {
+      "check": "idempotency_replay_conflict_db",
+      "ok": true,
+      "detail": "same key+digest => replay; same key different digest => conflict; one record retained"
+    },
+    {
+      "check": "publication_failure_rollback",
+      "ok": true,
+      "detail": "transaction with draft activation + outbox insert rolled back; no partial activation/outbox row"
+    }
+  ],
+  "reference_aggregator_results": {},
+  "note": "Prototype smoke only; not final schema, not migration, not performance test; all data synthetic/prototype."
+}

@@ -1,0 +1,72 @@
+{
+  "contract_id": "temporal-query",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04",
+  "mechanism": "Раздельные valid/knowledge/observation/decision/publication времена; полуоткрытые интервалы [from,to); unknown≠infinity; bitemporal-запросы value_at/known_at/published_at/bitemporal_value_at/history; ретро-исправление новой версией.",
+  "inputs": [
+    "component temporal context: valid_from/valid_to/known flags, recorded_at, supersedes_ref, retracted_at, status",
+    "event timestamps (observed_at, fetched_at, decided_at, published_at, retracted_at) timezone-aware",
+    "query date valid_at (date), known_at (date/timestamptz), published_at (date), record kind"
+  ],
+  "outputs": [
+    "result value/state or explicit unknown/contradictory/not_applicable/not_stated",
+    "history versions ordered deterministically with status_history/supersedes",
+    "reason codes: valid_period_unknown, no_record_known_at, retracted, contradictory",
+    "bitemporal answer for (valid_at, known_at) answering what was valid on V according to knowledge at K"
+  ],
+  "preconditions": [
+    "interval fields represent half-open interval; from=to is valid empty; from>to invalid; missing boundary without open flag is unknown; explicit open flags only",
+    "knowledge time uses recorded_at only; never fallback to observed_at/created_at/published_at",
+    "statuses and supersedes chain consistent; no mutation of previous versions"
+  ],
+  "postconditions": [
+    "value_at(V) returns accepted value(s) active at V; overlapping accepted different values -> contradictory; superseded/retracted excluded according to status",
+    "known_at(K) returns records with recorded_at<=K only; retro correction visible only for K>=correction recorded_at",
+    "published_at(P) excludes publications retracted <=P and includes published_at<=P; status retracted without retracted_at not treated active",
+    "history includes all versions; retro_correct appends version and preserves previous values/status; future valid_from does not affect earlier dates",
+    "timezone/precision preserved; same-day order not rounded"
+  ],
+  "invariants": [
+    "INV-TMP-001",
+    "INV-TMP-002",
+    "INV-TMP-003",
+    "INV-UNC-001",
+    "INV-PUB-002"
+  ],
+  "allowed_errors": [
+    "INVALID_INTERVAL",
+    "unknown_period",
+    "no_record_at_knowledge_time",
+    "contradictory"
+  ],
+  "idempotency": {
+    "key": "version/(component,id,supersedes_ref,recorded_at,digest)",
+    "replay_same_payload": "idempotent if same version identity",
+    "new_version": "new recorded_at/supersedes"
+  },
+  "concurrency": {
+    "isolation": "read repeatable snapshot/release-pinned; write append serialized per entity",
+    "locks": "optimistic version/unique supersedes chain; no gap/overlap if component enforces one active valid value",
+    "future_change": "allowed; hidden until valid_from and recorded_at both satisfied"
+  },
+  "provenance_evidence": [
+    "all event timestamps and source refs retained",
+    "version records immutable",
+    "anomalies flagged not normalized"
+  ],
+  "required_tests": [
+    "D1 observation not knowledge",
+    "D2 combined bitemporal 500k vs 520k",
+    "D3 status/retraction history",
+    "D5 same-day 09/10/11",
+    "empty interval/from>to/unknown/open",
+    "future change",
+    "retraction/republish"
+  ],
+  "references": [
+    "db-v2/stage-02/temporal-semantics.md",
+    "db-v2/stage-03/temporal-model.md",
+    "prototypes/pg_smoke.py"
+  ],
+  "notes": "Selective bitemporal: not every component full bitemporal; modes assigned per component."
+}

@@ -1,0 +1,268 @@
+{
+  "stage": "03",
+  "generated_at": "2026-12-15",
+  "note": "Evidence index references local Stage03 artifacts/logs; checksums.sha256 is the authoritative file integrity manifest.",
+  "evidence": [
+    {
+      "evidence_id": "EV-S03-01",
+      "description": "Stage02 quality gate fresh pytest 334 passed",
+      "artifacts": [
+        {
+          "path": "raw-results/stage02-quality-gate-pytest-raw.txt",
+          "size": 2057,
+          "sha256": "3af1dbf31217188a14864ffc696362c0ba8c97e13a4537ec6d637f3e08aef107"
+        },
+        {
+          "path": "raw-results/stage02-quality-gate-pytest.xml",
+          "size": 41130,
+          "sha256": "8d386a4cec2a139d41df43480150d1cf853d1ffe8247edf43ce24610392eae6e"
+        }
+      ],
+      "checks": [
+        "tests/test_stage02_regression.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-02",
+      "description": "Stage02 checksums 0 errors and model validation 0 issues",
+      "artifacts": [
+        {
+          "path": "raw-results/stage02-checksums-verify.txt",
+          "size": 20,
+          "sha256": "5964f4ae47e276f13254f1905a3664840bcc552b27efb661c256feedc8411fc1"
+        },
+        {
+          "path": "raw-results/stage02-model-validation-rerun.txt",
+          "size": 241,
+          "sha256": "83ac2a3b3a90f35eec2b5ccd1f482fb6779637b7e0f116988d306754a741754c"
+        }
+      ],
+      "checks": [
+        "validation/validate_logical_model.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-03",
+      "description": "Logical model validator 0 issues",
+      "artifacts": [
+        {
+          "path": "raw-results/logical-model-validation.json",
+          "size": 376,
+          "sha256": "38ec2206face456756eef19dea0619df5c0133695ef8bb703994ee641e0f15a2"
+        },
+        {
+          "path": "logical-model.json",
+          "size": 1535817,
+          "sha256": "c697cc94f058d18df4f68dc6a619223a9ee2a703b6eadb7c5b3efe10f0524264"
+        },
+        {
+          "path": "logical-model.schema.json",
+          "size": 18539,
+          "sha256": "57eb358433f0fc8b5b70dfdaec07934773d1fc852f474d1b3f4438bc9c337572"
+        }
+      ],
+      "checks": [
+        "validation/validate_logical_model.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-04",
+      "description": "Validator negative tests 22 passed",
+      "artifacts": [
+        {
+          "path": "raw-results/validator-negative-tests.log",
+          "size": 676,
+          "sha256": "1102fc75d65f801486b8468316f9ea8348bf25955cd06e63a3daaa256ff6c658"
+        }
+      ],
+      "checks": [
+        "tests/test_validator_negative.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-05",
+      "description": "Guard + Stage02 regression tests passed",
+      "artifacts": [
+        {
+          "path": "raw-results/stage03-full-pytest-raw.txt",
+          "size": 712,
+          "sha256": "00c9a0193d484d5d8ac5391d624d623ecf7446b7d1e0b667fba0659817b3bd8f"
+        },
+        {
+          "path": "raw-results/stage03-full-pytest.xml",
+          "size": 5158,
+          "sha256": "870a61d93989f11357e2d09b8d6ccd60a13f9fef907a05b4e369b6600057b3b9"
+        }
+      ],
+      "checks": [
+        "tests/test_logical_guards.py",
+        "tests/test_stage02_regression.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-06",
+      "description": "Guard mutation testing 20/20 killed",
+      "artifacts": [
+        {
+          "path": "raw-results/mutation-testing/summary.json",
+          "size": 4289,
+          "sha256": "78693db241220cb812b46bab313fcb8488d7e772cad0260ede346533e32261c7"
+        },
+        {
+          "path": "raw-results/mutation-testing/",
+          "type": "directory"
+        }
+      ],
+      "checks": [
+        "validation/mutation_testing.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-07",
+      "description": "Isolated PostgreSQL prototype 13/13 checks passed (attempt1 failed preserved)",
+      "artifacts": [
+        {
+          "path": "raw-results/prototypes/pg-smoke-results.json",
+          "size": 4807,
+          "sha256": "27c5cdc1ac3d42c1e3f9e849add84fd2b57cdb06e32163e4961b61468c11c18c"
+        },
+        {
+          "path": "raw-results/prototypes/pg-smoke-results-attempt1-failed.json",
+          "size": 3998,
+          "sha256": "b484e8807525a6e27edc668a827829d26def2d5c4b2d5cebda626dc01728c293"
+        },
+        {
+          "path": "raw-results/prototypes/pg-smoke-raw.log",
+          "size": 33273,
+          "sha256": "d186efae6c71c218a618751eea8e2cf132fa7c57080aa81fb59543ce725dc5ad"
+        }
+      ],
+      "checks": [
+        "prototypes/pg_smoke.py",
+        "prototypes/pg_smoke_schema.sql"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-08",
+      "description": "Build/coverage summary (96 concepts/671 attrs/190 rels/204 logical/50/66/48/87/30)",
+      "artifacts": [
+        {
+          "path": "raw-results/build-summary.json",
+          "size": 922,
+          "sha256": "6eabd340f93b0b9256f6fb5a4d907e7a27a675140e7d9e4b8bfa8faba4e3209d"
+        },
+        {
+          "path": "raw-results/build-stage03.log",
+          "size": 922,
+          "sha256": "6eabd340f93b0b9256f6fb5a4d907e7a27a675140e7d9e4b8bfa8faba4e3209d"
+        }
+      ],
+      "checks": [
+        "validation/build_stage03.py",
+        "validation/build_research_scenario_mapping.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-09",
+      "description": "Contracts 13 JSON + registry",
+      "artifacts": [
+        {
+          "path": "contracts/README.md",
+          "size": 5267,
+          "sha256": "5cd882be6bee96765ff55fb55f2fa68436137446ac2890562326ffef88e38ebb"
+        },
+        {
+          "path": "contracts/seat-aggregation.json",
+          "size": 5749,
+          "sha256": "620b3b6ce0037038c3189b630e3a9370bab308fb0b351ab2130d97cd6e56e6f0"
+        },
+        {
+          "path": "contracts/publication.json",
+          "size": 5092,
+          "sha256": "2de8631996d118f0374b905f18579987778428fb8daefe88e63eef3eec844039"
+        },
+        {
+          "path": "contracts/access-revocation.json",
+          "size": 4218,
+          "sha256": "a5ac5e63c85c22374e934b4052cf3d5fa73604744611ba3aea7ab9d1877be9e4"
+        }
+      ],
+      "checks": [
+        "validation/build_contracts.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-10",
+      "description": "Traceability CSV package",
+      "artifacts": [
+        {
+          "path": "requirements-traceability.csv",
+          "size": 48476,
+          "sha256": "9d396fa1d1a5fae0962ff0e99478aad27ee235349794113981cb97897f90e032"
+        },
+        {
+          "path": "invariant-enforcement.csv",
+          "size": 56700,
+          "sha256": "6a7fe87884a401a813d95046074889fdc9a29358388642f21b7f1fead59cc63f"
+        },
+        {
+          "path": "problem-traceability.csv",
+          "size": 38636,
+          "sha256": "533a47b98b1f7585d461d08222c1ab1a16203cf795f41c562c7f1791745c946c"
+        },
+        {
+          "path": "hypothesis-adoption.csv",
+          "size": 54288,
+          "sha256": "56601bcfee772fb7d89a832445c50d00f3ac98e27a0c4b257674218a7c2cdea0"
+        },
+        {
+          "path": "research-scenario-mapping.csv",
+          "size": 85642,
+          "sha256": "cb1a934f6b104d9bfe3db7b9ca624110851145955584e7710a4859a10dee95a6"
+        },
+        {
+          "path": "open-obligations.csv",
+          "size": 4460,
+          "sha256": "7077e626f97074e1f80ff7e332ea391fd81490ffc55cd3e6146c7b3060aa8645"
+        },
+        {
+          "path": "compatibility-matrix.csv",
+          "size": 19423,
+          "sha256": "fb138909a33e04dca29bb4e7f2db178b66bbc975a33f0b44fc38888b8516e6f6"
+        },
+        {
+          "path": "stage04-scenarios.csv",
+          "size": 35426,
+          "sha256": "b64398eb86438602a4f6fbdd567487a016381ac14b8301563a3ec9c51e64ced3"
+        }
+      ],
+      "checks": [
+        "tests/test_validator_negative.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-11",
+      "description": "Independent architecture review and defects/fixes",
+      "artifacts": [
+        {
+          "path": "architecture-review.md",
+          "size": 16339,
+          "sha256": "5b0b8295185a35a70a32b54ac8b3b6f37157d48166775cb1038ce0765b2500a4"
+        },
+        {
+          "path": "defects-and-fixes.csv",
+          "size": 11072,
+          "sha256": "1679eaae3c8fd93f89b756ae6c0e7c6400d3e9ae87cdae85f6328a58d05560ce"
+        },
+        {
+          "path": "FINAL_REVIEW.md",
+          "size": 13242,
+          "sha256": "e4f46eac32c0988dcc849560a33f9dd95aa8c66d3e36c39da18fc83b89cf3978"
+        }
+      ],
+      "checks": [
+        "validation/validate_logical_model.py"
+      ]
+    }
+  ]
+}

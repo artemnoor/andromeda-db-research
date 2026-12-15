@@ -1,0 +1,84 @@
+{
+  "contract_id": "editorial-change",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04_S19",
+  "mechanism": "Proposal -> immutable revision -> review -> decision -> publication command. Изменение канонических данных выполняется только через решение/принятие и попадает в опубликованное состояние только через Release. Оптимистическая проверка базовой версии, конфликты, idempotency, аудит.",
+  "inputs": [
+    "author actor with permission_grant scope (organization/module/object/operation/release/data_status)",
+    "proposal_type create/update/correct/merge/split/publish/retract/other; target_ref; typed structured diff_payload; base_version/release id+digest",
+    "evidence_refs optional/required per operation; idempotency_key",
+    "review(s) verdict/comment; decision_kind/target_refs/actor/rationale/before/after; optional preview request"
+  ],
+  "outputs": [
+    "gov.editorial_proposal with status lifecycle/version; immutable proposal_revision; editorial_review rows; editorial_decision immutable; proposal_event append",
+    "conflict/stale error or conflicting proposal status; rebase option with new base",
+    "outbox/publication command; no direct canonical mutation before decision/release"
+  ],
+  "preconditions": [
+    "actor authorized for operation and scope; no anonymous write; proposal target exists or create allowed",
+    "base_version/release is current or explicitly allowed rebase; structured diff valid for target logical component; scope limited to allowed fields/objects",
+    "decision requires review? policy may require review before decision; reviewer != author where separation policy; evidence requirement for corrections/merges",
+    "idempotency key with canonical request digest; optimistic aggregate version"
+  ],
+  "postconditions": [
+    "stale base version rejected (StaleProposalError/conflict), no partial overwrite; concurrent proposals preserved",
+    "each command atomic: proposal/revision/event/review/decision/outbox all-or-nothing; duplicate idempotency key same digest returns same outcome; different digest -> conflict",
+    "proposal/review/decision/publication remain distinct states; approval is not publication; decision reversal is new decision preserving before/after",
+    "published state changes only through publication contract/release activation; no bypass via direct canonical write by editorial service role",
+    "preview/diff available without side effects; five concurrent editors tested in Stage04 not claimed closed by schema"
+  ],
+  "invariants": [
+    "INV-GOV-001",
+    "INV-GOV-002",
+    "INV-TMP-002",
+    "INV-TMP-003",
+    "INV-PRV-001",
+    "INV-PRV-004",
+    "INV-PUB-001",
+    "INV-PUB-002"
+  ],
+  "allowed_errors": [
+    "permission_denied",
+    "stale_base_version",
+    "idempotency_conflict",
+    "invalid_transition",
+    "missing_evidence",
+    "scope_violation",
+    "invalid_diff",
+    "review_required",
+    "conflict_with_other_proposal"
+  ],
+  "idempotency": {
+    "key": "idempotency_key + request_sha256(canonical payload + base)",
+    "replay_same_payload": "stored proposal/decision/outcome returned; no duplicate events/revisions",
+    "same_key_different_payload": "error idempotency_conflict"
+  },
+  "concurrency": {
+    "isolation": "READ COMMITTED + version/CAS and unique (proposal_id, aggregate_version)/(proposal_id, idempotency_key); serializable for merge/split/release-critical",
+    "locks": "row lock/optimistic CAS on proposal/target version; advisory lock on release activation; no global lock",
+    "stale": "expected base release/version mismatch rejects; rebase creates new revision"
+  },
+  "provenance_evidence": [
+    "author/reviewer/actor refs",
+    "rationale/comment",
+    "before/after values/snapshots",
+    "evidence refs",
+    "base release/version",
+    "decision timestamps"
+  ],
+  "required_tests": [
+    "two authors same base -> one applies, other stale/conflict",
+    "idempotent replay and payload conflict",
+    "stale proposal rejected/rebase",
+    "approval not publication",
+    "scope permission negative",
+    "rollback/failed transaction leaves no partial",
+    "S19 five parallel editors (Stage04)"
+  ],
+  "references": [
+    "db-v2/stage-03/editorial-workflow.md",
+    "db-v2/stage-03/transaction-model.md",
+    "db-v2/stage-03/access-control.md"
+  ],
+  "notes": "Stage 06 admin panel must call these contracts; site-editor/sqladmin not bypass."
+}

@@ -1,0 +1,2 @@
+M17: activate draft release
+KILLED: guard did not reject; expected release_not_validated

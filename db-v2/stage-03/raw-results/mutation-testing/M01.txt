@@ -1,0 +1,2 @@
+M01: omit required query_kind presence check
+KILLED: expected GuardError code missing_query_kind, got unsupported_query_kind

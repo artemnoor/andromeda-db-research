@@ -1,0 +1,90 @@
+{
+  "contract_id": "fact-acceptance",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04",
+  "mechanism": "Принятие канонического факта из claim/observations/evidence через решение или утверждённую детерминированную политику; конфликты сохраняются; принятое значение принадлежит одному типизированному каноническому владельцу, а provenance-квитанция хранит ссылку+digest; старая история не стирается.",
+  "inputs": [
+    "prv.claim(s) with subject/predicate/typed value/scope/valid_period/observation_ref/status",
+    "evidence links (supports/contradicts/mentions/availability) and contradiction/conflict group",
+    "decision_ref (GOV-007) or approved policy_ref (PRV-011) with rationale/actor/decided_at",
+    "target canonical component/row proposal or new typed assertion values"
+  ],
+  "outputs": [
+    "typed canonical assertion/row in owning domain component with status accepted and evidence/decision refs",
+    "prv.accepted_fact acceptance receipt linking claim_refs/basis/decision/scope/valid_period/canonical_target_ref/value_digest/first release ref",
+    "updated contradiction/task status; history versions/supersedes preserved",
+    "publication command/outbox event to include immutable revision in release manifest"
+  ],
+  "preconditions": [
+    "subject/predicate/scope/valid_period explicit; predicate registered/typed; required context (campaign, organization, etc.) known or explicit uncertain_scope",
+    "claim_refs >=1; accepted value typed and belongs to single canonical owner; no duplicates across owners",
+    "decision or approved policy present; evidence may be missing only as explicit exception/limitation (not silently); resolution of conflict requires rationale/basis",
+    "no stale base/version; target row accepted version known"
+  ],
+  "postconditions": [
+    "evidence presence/absence alone never creates accepted fact; accepted requires decision/policy plus claim basis",
+    "conflicting claims remain stored; only selected claim accepted; contradiction resolved/dismissed with decision; no deletion",
+    "accepted value stored once in domain relation; receipt stores reference + digest, never a second mutable copy; valid/knowledge periods recorded; retro correction appends version",
+    "fact included in release only via immutable manifest entry; release_ref recorded for first accepting release; publication history preserved",
+    "atomic transaction includes canonical write + decision/task update + accepted receipt + outbox event"
+  ],
+  "invariants": [
+    "INV-PRV-001",
+    "INV-PRV-003",
+    "INV-PRV-004",
+    "INV-PRV-006",
+    "INV-TMP-001",
+    "INV-TMP-002",
+    "INV-TMP-003",
+    "INV-REF-001",
+    "INV-ADM-001",
+    "INV-ADM-005",
+    "INV-ADM-007",
+    "INV-ADM-002"
+  ],
+  "allowed_errors": [
+    "missing_basis",
+    "missing_decision",
+    "conflict_open",
+    "policy_tie_indeterminate",
+    "invalid_scope",
+    "invalid_valid_period",
+    "unknown_required_context",
+    "stale_base_version",
+    "duplicate_canonical_target",
+    "value_type_mismatch"
+  ],
+  "idempotency": {
+    "key": "accepted_fact_idempotency_key / decision_id + claim set digest",
+    "replay_same_payload": "existing receipt returned; no new canonical version",
+    "same_key_different_payload": "conflict error",
+    "new_evidence_same_value": "no duplicate accepted value; evidence links extended if policy permits"
+  },
+  "concurrency": {
+    "isolation": "write transaction; accepted fact/decision/receipt/outbox atomic",
+    "locks": "row/version check on target, conflict group lock; optimistic version for editorial base",
+    "conflict": "if competing decision/conflict opened concurrently, serialize and reject stale decision; preserve both claims"
+  },
+  "provenance_evidence": [
+    "claim_refs>=1",
+    "decision_ref or policy_ref",
+    "evidence_link roles/availability/strength",
+    "source artifact/document edition/fragment locators/hashes",
+    "valid_period/observed_at/recorded_at/decided_at",
+    "release_ref/manifest entry"
+  ],
+  "required_tests": [
+    "evidence without decision not accepted",
+    "two prices conflict->decision->one accepted/other retained",
+    "retro correction appends accepted version and bitemporal query returns old/new by known_at",
+    "unknown not accepted as zero",
+    "release manifest inclusion/digest",
+    "transaction rollback on failure"
+  ],
+  "references": [
+    "db-v2/stage-02/semantic-contract.md §4-6",
+    "db-v2/stage-02/provenance-semantics.md",
+    "db-v2/stage-03/provenance-model.md"
+  ],
+  "notes": "Accepted fact is a receipt to single canonical owner; prevents universal fact duplication/EAV."
+}

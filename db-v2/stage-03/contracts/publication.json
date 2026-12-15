@@ -1,0 +1,86 @@
+{
+  "contract_id": "publication",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04",
+  "mechanism": "Неизменяемые локальные ревизии/строки + глобальный release manifest (digest/entries) + валидация состава + атомарная активация указателя (один active на channel/scope) + события публикации/отзыва через transactional outbox; читатели привязаны к выпуску; rollback — новая активация.",
+  "inputs": [
+    "candidate canonical immutable rows/versions from accepted facts/decisions across components, selected per organization/global scope",
+    "release scope/org/channel, release_key, base_release/expected digest (optional), source_bundle_digest (optional)",
+    "validation policy/pre-release checks (manifest completeness, graph cycles, references, mandatory provenance/evidence bridge, schemas)",
+    "actor/decision_ref; idempotency_key; publication/retraction command"
+  ],
+  "outputs": [
+    "pub.release status draft→validated→active→archived/retracted with manifest_digest and release_key",
+    "immutable pub.release_manifest_entry rows (component_id, immutable row/version ref, scope_org, content_digest, schema/reference versions)",
+    "pub.release_activation active/past events with one active per channel/scope; pub.publication_event published/retracted",
+    "transactional outbox event(s); derived projection rebuild jobs",
+    "errors/validation report with no partial state on failure"
+  ],
+  "preconditions": [
+    "all referenced canonical rows/versions immutable/validated/accepted; release includes mandatory component scopes per policy; manifest sorted deterministically; digest computed",
+    "no conflicting active activation; feature/channel/scope known; actor authorized publisher for org/release",
+    "base release expected matches if provided (stale base rejection); bundle/source digests valid",
+    "pre-release graph/reference/provenance/classification review checks pass or explicit allowed gaps recorded (not auto approved)"
+  ],
+  "postconditions": [
+    "release and manifest entries immutable once validated/active; digest reproducible by recomputation; only one active activation per channel/scope enforced",
+    "activation transaction atomically switches pointer, creates activation event, updates previous status, writes outbox; readers see old or new release only, never mix",
+    "previous release remains archived/retrievable; rollback via new activation referencing previous release; no mutation/deletion of history",
+    "local revision sets allow changing one university without copying unchanged org datasets; unchanged datasets referenced by immutable versions",
+    "publication/retraction events preserve actor/time/decision/reason; duplicate command/event handled idempotently; failed publication leaves active release unchanged"
+  ],
+  "invariants": [
+    "INV-PUB-001",
+    "INV-PUB-002",
+    "INV-GOV-001",
+    "INV-TMP-001",
+    "INV-TMP-003",
+    "INV-UNC-002",
+    "INV-REF-001"
+  ],
+  "allowed_errors": [
+    "validation_failed",
+    "manifest_incomplete",
+    "stale_base_release",
+    "release_immutable",
+    "already_active",
+    "concurrent_activation",
+    "missing_decision",
+    "permission_denied",
+    "idempotency_conflict",
+    "digest_mismatch"
+  ],
+  "idempotency": {
+    "key": "release_key/command idempotency_key + manifest_digest",
+    "replay_same_payload": "return existing release/activation outcome; no duplicate activation/publication event",
+    "same_key_different_payload": "error idempotency_conflict",
+    "republish_same_bundle": "rebuild yields equivalent release/digest; no duplicates"
+  },
+  "concurrency": {
+    "isolation": "one transaction for manifest validation/activation/outbox; repeatable read for reads pinned to release_key",
+    "locks": "advisory xact lock on publication lock key + SELECT FOR UPDATE on active pointer/activation slot; serialize activations",
+    "rollback": "failure rolls back all; active release unchanged; outbox event only if state committed"
+  },
+  "provenance_evidence": [
+    "manifest entries/content digests",
+    "source_bundle_digest/evidence refs",
+    "decision_ref/actor/reason",
+    "activation timestamps/previous release",
+    "publication/retraction events"
+  ],
+  "required_tests": [
+    "prototype PG release manifest/one active/atomic switch/rollback",
+    "concurrent activation serialized",
+    "failed activation rollback no outbox",
+    "readers pinned release no mix",
+    "idempotent republish/no duplicate",
+    "rollback new activation history retained",
+    "100 unis single-org change manifest reuse (Stage04)"
+  ],
+  "references": [
+    "db-v2/stage-03/publication-protocol.md",
+    "db-v2/stage-03/transaction-model.md",
+    "db-v2/stage-03/recovery-model.md"
+  ],
+  "notes": "H04.2/H09.2/H09.3/H11.2 implemented logically; full physical/read-scale Stage04/05."
+}

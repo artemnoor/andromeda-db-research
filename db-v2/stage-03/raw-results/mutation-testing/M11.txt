@@ -1,0 +1,2 @@
+M11: accept fact without decision/policy
+KILLED: guard did not reject; expected missing_decision

@@ -1,0 +1,2 @@
+M18: treat stale projection as fresh
+KILLED: stale projection treated fresh

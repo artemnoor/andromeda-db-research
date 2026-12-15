@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-15",
+  "counts": {
+    "modules": 16,
+    "logical_components": 99,
+    "conceptual_entities": 96,
+    "conceptual_attributes": 671,
+    "conceptual_relationships": 190,
+    "logical_relationships": 204,
+    "invariants": 50,
+    "requirements": 66,
+    "evidence": 31,
+    "lifecycles": 54
+  },
+  "component_classes": {
+    "canonical": 45,
+    "relationship": 4,
+    "assertion": 13,
+    "dictionary": 7,
+    "optional": 5,
+    "event": 10,
+    "derived": 9,
+    "observation": 2,
+    "operational": 3,
+    "deferred": 1
+  },
+  "attributes_mapped": 671,
+  "logical_attribute_rows": 1086,
+  "conceptual_relationship_mappings": 190,
+  "extra_mechanism_relationships": 14,
+  "unmapped_concepts": [],
+  "unknown_component_refs_in_relationships": [],
+  "alternate_key_problems": [],
+  "missing_invariants_attached": [],
+  "missing_requirements_attached": []
+}

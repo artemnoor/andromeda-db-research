@@ -1,0 +1,2 @@
+M12: ignore idempotency payload conflict
+KILLED: guard did not reject; expected idempotency_conflict

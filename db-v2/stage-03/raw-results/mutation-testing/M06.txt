@@ -1,0 +1,2 @@
+M06: allow numeric value for non-exact status
+KILLED: guard did not reject; expected value_not_allowed_for_status

@@ -1,0 +1,73 @@
+{
+  "contract_id": "semantic-search",
+  "version": "1.0.0",
+  "status": "designed_stage03_conditional_stage04",
+  "mechanism": "Семантический поиск — производный слой: search_document + подготовленный E5 embedding, привязанные к версии текста/модели/данных/прав; структурные фильтры и проверка доступа до ранжирования; достаточность доказательства и отказ; поиск не устанавливает идентичность/истину.",
+  "inputs": [
+    "query text/structured filters (release/campaign/org/level/study_form/funding etc), caller access context/authorization_version",
+    "published/accepted search_document version + text/content digest + data release ref + access scope",
+    "prepared E5 embedding with model_version/dimensions/source_text_digest/status; optional lexical/structured index"
+  ],
+  "outputs": [
+    "ranked candidates with source object IDs, release/version, score, evidence snippet/locator, promotion disclosure if any (separate)",
+    "freshness/coverage/insufficiency status; refusal/clarification when evidence insufficient",
+    "access-filtered result set only; no closed/revoked/stale items"
+  ],
+  "preconditions": [
+    "search_document fresh and matches data release/text version/access scope; embedding prepared matches same text digest/model version",
+    "access context resolved/authorized prior to ranking; structured filters validated against release/context",
+    "no use for identity matching/canonical writes"
+  ],
+  "postconditions": [
+    "query returns candidates only from authorized scope; revoked/closed/stale docs/invalid embeddings excluded before ranking",
+    "nearest neighbor is a candidate not proof of identity/truth; if no sufficient evidence/threshold not met -> explicit insufficient_evidence/refusal, not nearest guess",
+    "result includes source/version/evidence references; promotion disclosed separately and never alters objective relevance score",
+    "semantic index can be rebuilt from canonical/release; vector not canonical fact; model/version change invalidates old vectors",
+    "query log/anonymous telemetry separate optional and minimized"
+  ],
+  "invariants": [
+    "INV-GOV-002",
+    "INV-UNC-002",
+    "INV-CAR-001",
+    "INV-CAR-003",
+    "INV-REF-001"
+  ],
+  "allowed_errors": [
+    "insufficient_evidence",
+    "stale_index",
+    "model_version_mismatch",
+    "access_denied",
+    "invalid_filter_context",
+    "embedding_unavailable"
+  ],
+  "idempotency": {
+    "key": "query digest + release + index/model/authorization version",
+    "replay_same_payload": "deterministic ranking/filters for same versions (ties explicit); cache allowed only within authorization_version",
+    "changed": "invalidate/refetch; not serve old"
+  },
+  "concurrency": {
+    "isolation": "read pinned release/authorization snapshot; access check per query",
+    "locks": "search index updates/rebuild atomic per version; no canonical writes",
+    "revocation": "authorization check before ranking; stale index denied/evicted; fallback structured query or refusal"
+  },
+  "provenance_evidence": [
+    "source document/row/version",
+    "text digest/model version/embedding digest",
+    "data release",
+    "evidence snippet/locator/score",
+    "promotion disclosure separate"
+  ],
+  "required_tests": [
+    "access filters/revocation 100 queries",
+    "stale embedding/text/model mismatch refused",
+    "unknown/insufficient queries return refusal (target: not nearest)",
+    "no excluded campaign/year results",
+    "quality/load on real corpus Stage04; T45/search threshold open"
+  ],
+  "references": [
+    "db-v2/stage-03/search-and-projections.md",
+    "db-v2/stage-11/decision.md",
+    "db-v2/stage-07/retest.md"
+  ],
+  "notes": "H16.2 conditional; H16.1/H16.3 rejected. Prepared vectors from Stage11 pilot; not industrial index."
+}

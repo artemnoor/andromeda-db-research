@@ -1,0 +1,75 @@
+{
+  "contract_id": "access-revocation",
+  "version": "1.0.0",
+  "status": "designed_stage03_prototype_smoke_requires_stage04",
+  "mechanism": "RBAC actor/role/permission/grant с областью (организация/модуль/объект/операция/выпуск/статус) + RLS/защищённые представления/сервисные роли; отзыв атомарно меняет статус/версию полномочий и немедленно исключает данные из всех каналов, включая проекции/поиск/кеш/экспорт.",
+  "inputs": [
+    "actor/role/permission; grant scope fields and valid_period; decision/revocation command with actor/reason",
+    "data classification/ownership/release/status; request context (organization, release, object, operation)",
+    "derived projection/cache/search index/export authorization_version"
+  ],
+  "outputs": [
+    "allow/deny decision with authorization_version; filtered rows only; audit event",
+    "grant status active/revoked/expired; authorization_version incremented; invalidation/rebuild/eviction signal",
+    "deny/empty result or 403/404 without leaking protected existence; no cached/derived protected data"
+  ],
+  "preconditions": [
+    "actor identified/role resolved; permission grant exists active in scope/period; data classification maps to roles",
+    "request pinned to release/scope; no reliance on client-side filter; security definer/search_path hardened",
+    "owner/admin bypass threat model acknowledged; service roles limited; direct table privileges denied except controlled functions/views"
+  ],
+  "postconditions": [
+    "all reads filtered by RLS/view/policy before data returned; anonymous only public allowed; writes require explicit grant",
+    "revoke atomically sets status/revoked_at and bumps authorization_version; all subsequent queries deny immediately; projections/search/cache/export check version/status and never serve stale protected data",
+    "SECURITY DEFINER functions validate actor/scope and do not bypass RLS/leak; direct owner/DBA bypass documented/audited separately",
+    "denial/revocation audit event recorded without sensitive payload; derived rebuild uses current access scope",
+    "no cross-organization leakage; shared/global objects readable per classification; joint programs readable per participant role/policy"
+  ],
+  "invariants": [
+    "INV-GOV-002",
+    "INV-GOV-001",
+    "INV-CAR-002",
+    "INV-PUB-001",
+    "INV-PRV-005"
+  ],
+  "allowed_errors": [
+    "access_denied",
+    "unauthenticated",
+    "scope_mismatch",
+    "grant_expired",
+    "grant_revoked",
+    "stale_authorization_version",
+    "security_definer_denied"
+  ],
+  "idempotency": {
+    "key": "revoke command idempotency_key/grant_id+version",
+    "replay_same_payload": "grant already revoked returns same state; version not double bumped unless new command",
+    "changed": "new grant/revoke decision with audit"
+  },
+  "concurrency": {
+    "isolation": "grant update/revoke transaction serialized; reader uses snapshot with authorization_version check; cache invalidation event",
+    "locks": "row lock on grant/scope; advisory lock per org/scope if needed",
+    "revocation": "immediate deny on committed revoke; async projection rebuild cannot re-expose data; queries check authorization_version/access list"
+  },
+  "provenance_evidence": [
+    "grant decision/actor/valid_period/scope",
+    "revoke reason/time",
+    "authorization_version",
+    "audit event",
+    "data classification"
+  ],
+  "required_tests": [
+    "prototype PG RLS allow/deny/revoke immediate",
+    "Stage04 100 queries post-revoke across API/view/search/cache/export",
+    "SECURITY DEFINER path hardening negative",
+    "owner bypass noted/controlled",
+    "org isolation/joint program visibility",
+    "anonymous/registered role matrix"
+  ],
+  "references": [
+    "db-v2/stage-03/access-control.md",
+    "db-v2/stage-11/decision.md",
+    "db-v2/stage-10/measurements.md"
+  ],
+  "notes": "H10.1/H10.2 implemented logically; Stage11 warns one-cluster tests not distributed security proof."
+}

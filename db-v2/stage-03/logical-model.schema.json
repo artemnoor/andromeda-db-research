@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andromeda-db-research.local/db-v2/stage-03/logical-model.schema.json",
+  "title": "Andromeda DB 2.0 Stage 03 logical model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "logical_model_id",
+    "logical_model_version",
+    "stage",
+    "status",
+    "generated_at",
+    "baselines",
+    "representation_kinds",
+    "modules",
+    "components",
+    "logical_relationships",
+    "conceptual_projection",
+    "contracts",
+    "counts"
+  ],
+  "properties": {
+    "logical_model_id": {
+      "const": "andromeda-logical-model"
+    },
+    "logical_model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "const": "03"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "baselines": {
+      "type": "object"
+    },
+    "representation_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "canonical_relation",
+          "relationship_relation",
+          "value_object",
+          "typed_nested_value",
+          "vocabulary",
+          "specialized_structure",
+          "observation",
+          "assertion",
+          "event",
+          "derived_view",
+          "external_reference",
+          "optional_extension",
+          "deferred_component"
+        ]
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 13,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "module_id",
+          "name",
+          "responsibility",
+          "canonical_data",
+          "inputs",
+          "outputs",
+          "dependencies",
+          "operations",
+          "invariants",
+          "transaction_boundaries",
+          "allowed_states",
+          "failure_boundaries",
+          "contracts"
+        ],
+        "properties": {
+          "module_id": {
+            "type": "string",
+            "pattern": "^MOD-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonical_data": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "string"
+          },
+          "outputs": {
+            "type": "string"
+          },
+          "dependencies": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "string"
+          },
+          "invariants": {
+            "type": "string"
+          },
+          "transaction_boundaries": {
+            "type": "string"
+          },
+          "allowed_states": {
+            "type": "string"
+          },
+          "failure_boundaries": {
+            "type": "string"
+          },
+          "contracts": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "logical_id",
+          "module_id",
+          "name",
+          "definition",
+          "representation_kind",
+          "canonical_owner",
+          "conceptual_entities",
+          "logical_attributes",
+          "identity",
+          "keys",
+          "relationships",
+          "constraints",
+          "temporal_policy",
+          "provenance_policy",
+          "publication_policy",
+          "access_policy",
+          "extension_policy",
+          "lifecycle",
+          "derived_dependencies",
+          "invariants",
+          "requirements",
+          "evidence"
+        ],
+        "properties": {
+          "logical_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          },
+          "module_id": {
+            "type": "string",
+            "pattern": "^MOD-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "representation_kind": {
+            "type": "string",
+            "enum": [
+              "canonical_relation",
+              "relationship_relation",
+              "value_object",
+              "typed_nested_value",
+              "vocabulary",
+              "specialized_structure",
+              "observation",
+              "assertion",
+              "event",
+              "derived_view",
+              "external_reference",
+              "optional_extension",
+              "deferred_component"
+            ]
+          },
+          "component_class": {
+            "type": "string",
+            "enum": [
+              "canonical",
+              "assertion",
+              "observation",
+              "relationship",
+              "event",
+              "dictionary",
+              "optional",
+              "derived",
+              "operational",
+              "control",
+              "deferred"
+            ]
+          },
+          "canonical_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conceptual_entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]+-[0-9]{3}$"
+            }
+          },
+          "logical_attributes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "logical_type",
+                "cardinality",
+                "mandatory"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z_][a-z0-9_.]*$"
+                },
+                "logical_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cardinality": {
+                  "type": "string",
+                  "pattern": "^([0-9]|0\\.\\.1|1|0\\.\\.\\*|1\\.\\.\\*|[2-9]\\.\\.\\*|[2-9]\\.\\.[2-9])$"
+                },
+                "mandatory": {
+                  "type": "boolean"
+                },
+                "nullability": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "conceptual_type": {
+                  "type": "string"
+                },
+                "source_attribute_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "source_entity_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "epistemic_states": {
+                  "type": "string"
+                },
+                "temporal_role": {
+                  "type": "string"
+                },
+                "constraints": {
+                  "type": "string"
+                },
+                "provenance_required": {
+                  "type": "boolean"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "is_key": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "identity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keys": {
+            "type": "object",
+            "required": [
+              "primary",
+              "alternate"
+            ],
+            "properties": {
+              "primary": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "alternate": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "temporal_policy": {
+            "type": "object",
+            "required": [
+              "mode",
+              "requires_history",
+              "valid_time",
+              "knowledge_time",
+              "correction_policy",
+              "deletion_policy",
+              "time_precision"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requires_history": {
+                "type": "boolean"
+              },
+              "valid_time": {},
+              "knowledge_time": {},
+              "separate_publication_history": {},
+              "time_precision": {
+                "type": "string"
+              },
+              "correction_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deletion_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "provenance_policy": {
+            "type": "object",
+            "required": [
+              "required",
+              "level",
+              "evidence_required_for_acceptance"
+            ],
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "level": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_required_for_acceptance": {
+                "type": "boolean"
+              },
+              "basis_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "publication_policy": {
+            "type": "string",
+            "enum": [
+              "canonical_release",
+              "optional_release",
+              "derived_not_canonical",
+              "internal_workflow",
+              "restricted_evidence",
+              "personal_minimized",
+              "operational_not_published",
+              "analytics_not_release",
+              "deferred_not_published"
+            ]
+          },
+          "access_policy": {
+            "type": "object",
+            "required": [
+              "classification",
+              "rls_scope",
+              "read_roles",
+              "write_roles"
+            ],
+            "properties": {
+              "classification": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rls_scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "read_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "write_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "extension_policy": {
+            "type": "string",
+            "enum": [
+              "closed_core",
+              "vocabulary_extensible",
+              "typed_extension_allowed",
+              "optional_extension",
+              "deferred",
+              "derived_projection"
+            ]
+          },
+          "lifecycle": {
+            "type": "object",
+            "required": [
+              "states",
+              "transitions_policy"
+            ],
+            "properties": {
+              "states": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "lifecycle_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "transitions_policy": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "derived_dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            }
+          },
+          "invariants": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^INV-[A-Z]+-[0-9]{3}$"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^REQ-[A-Z0-9-]+$"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^EV-[0-9]{3}$"
+            }
+          },
+          "storage_responsibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "logical_relationships": {
+      "type": "array",
+      "minItems": 190,
+      "items": {
+        "type": "object",
+        "required": [
+          "logical_relationship_id",
+          "source_logical_id",
+          "target_logical_id",
+          "cardinality_source_to_target",
+          "cardinality_target_to_source",
+          "optionality",
+          "keys",
+          "semantics",
+          "temporal_applicability",
+          "allowed_states",
+          "deletion_handling",
+          "constraints"
+        ],
+        "properties": {
+          "logical_relationship_id": {
+            "type": "string",
+            "pattern": "^LREL(-[0-9]{3}|-X[0-9]{2})$"
+          },
+          "conceptual_relationship_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_logical_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_logical_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cardinality_source_to_target": {
+            "type": "string",
+            "pattern": "^([0-9]|0\\.\\.1|1|0\\.\\.\\*|1\\.\\.\\*|[2-9]\\.\\.\\*|[2-9]\\.\\.[2-9])$"
+          },
+          "cardinality_target_to_source": {
+            "type": "string",
+            "pattern": "^([0-9]|0\\.\\.1|1|0\\.\\.\\*|1\\.\\.\\*|[2-9]\\.\\.\\*|[2-9]\\.\\.[2-9])$"
+          },
+          "optionality": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "optional"
+            ]
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keys": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantics": {
+            "type": "string",
+            "minLength": 1
+          },
+          "temporal_applicability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed_states": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deletion_handling": {
+            "type": "string",
+            "minLength": 1
+          },
+          "constraints": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "conceptual_projection": {
+      "type": "array",
+      "minItems": 96,
+      "maxItems": 96,
+      "items": {
+        "type": "object",
+        "required": [
+          "conceptual_entity_id",
+          "logical_component",
+          "logical_representation",
+          "canonical_owner"
+        ],
+        "properties": {
+          "conceptual_entity_id": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{3}$"
+          },
+          "logical_component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logical_representation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonical_owner": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "modules",
+        "logical_components",
+        "conceptual_entities",
+        "conceptual_attributes",
+        "conceptual_relationships",
+        "logical_relationships",
+        "invariants",
+        "requirements",
+        "evidence",
+        "lifecycles"
+      ]
+    }
+  }
+}

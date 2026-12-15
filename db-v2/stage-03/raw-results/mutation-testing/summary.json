@@ -1,0 +1,129 @@
+{
+  "total": 20,
+  "killed": 20,
+  "survived": 0,
+  "mutants": [
+    {
+      "id": "M01",
+      "description": "omit required query_kind presence check",
+      "killed": true,
+      "detail": "KILLED: expected GuardError code missing_query_kind, got unsupported_query_kind"
+    },
+    {
+      "id": "M02",
+      "description": "accept unsupported query_kind",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected unsupported_query_kind"
+    },
+    {
+      "id": "M03",
+      "description": "accept missing campaign_ref context",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected missing_query_context:campaign_ref"
+    },
+    {
+      "id": "M04",
+      "description": "skip as_of date validation",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected invalid_query_context:as_of"
+    },
+    {
+      "id": "M05",
+      "description": "allow exact without coverage completeness",
+      "killed": true,
+      "detail": "KILLED: expected GuardError code exact_without_coverage_completeness, got exact_with_missing_targets"
+    },
+    {
+      "id": "M06",
+      "description": "allow numeric value for non-exact status",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected value_not_allowed_for_status"
+    },
+    {
+      "id": "M07",
+      "description": "confirm identity match without decision",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected missing_decision"
+    },
+    {
+      "id": "M08",
+      "description": "allow proposed candidate to mutate canonical identity",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected proposed_mutates_canonical"
+    },
+    {
+      "id": "M09",
+      "description": "accept reversed temporal interval",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected invalid_interval"
+    },
+    {
+      "id": "M10",
+      "description": "allow knowledge query fallback to unrecorded future version",
+      "killed": true,
+      "detail": "KILLED: unknown knowledge time fell back to observed_at"
+    },
+    {
+      "id": "M11",
+      "description": "accept fact without decision/policy",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected missing_decision"
+    },
+    {
+      "id": "M12",
+      "description": "ignore idempotency payload conflict",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected idempotency_conflict"
+    },
+    {
+      "id": "M13",
+      "description": "allow revoked access grant",
+      "killed": true,
+      "detail": "KILLED: revoked grant still exposes rows"
+    },
+    {
+      "id": "M14",
+      "description": "accept stale editorial base version",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected stale_base_version"
+    },
+    {
+      "id": "M15",
+      "description": "approve extension without decision",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected missing_decision"
+    },
+    {
+      "id": "M16",
+      "description": "accept extension typed value type mismatch",
+      "killed": true,
+      "detail": "KILLED: expected GuardError code type_mismatch, got missing_unit"
+    },
+    {
+      "id": "M17",
+      "description": "activate draft release",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected release_not_validated"
+    },
+    {
+      "id": "M18",
+      "description": "treat stale projection as fresh",
+      "killed": true,
+      "detail": "KILLED: stale projection treated fresh"
+    },
+    {
+      "id": "M19",
+      "description": "accept temporal order violation",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected temporal_order_violation"
+    },
+    {
+      "id": "M20",
+      "description": "accept subset relation without direction",
+      "killed": true,
+      "detail": "KILLED: guard did not reject; expected missing_subset_direction"
+    }
+  ],
+  "target": "validation/logical_guards.py",
+  "note": "Mutation testing validates executable guard tests, not production code; Stage 04 validates PostgreSQL implementation."
+}

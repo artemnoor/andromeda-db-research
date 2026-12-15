@@ -1,0 +1,201 @@
+erDiagram
+  CORE_ORGANIZATION {
+    uuid id
+    text official_name
+    text organization_kind
+    text status
+  }
+  CORE_ORG_UNIT {
+    uuid id
+    uuid organization_ref
+    uuid unit_type_ref
+    text branch_status
+  }
+  CORE_ORG_RELATION {
+    uuid id
+    text relation_kind
+    uuid source_ref
+    uuid target_ref
+    date valid_from
+    date valid_to
+  }
+  PRG_PROGRAM {
+    uuid id
+    uuid direction_ref
+    text name
+    text status
+  }
+  PRG_IMPLEMENTATION {
+    uuid id
+    uuid program_ref
+    text study_form
+    text language
+  }
+  ADM_CAMPAIGN {
+    uuid id
+    uuid organization_ref
+    int year
+    text status
+  }
+  ADM_OFFERING {
+    uuid id
+    uuid campaign_ref
+    uuid implementation_ref
+    uuid direction_ref
+  }
+  ADM_COMPETITION_POOL {
+    uuid id
+    uuid campaign_ref
+    text scope_level
+    uuid funding_type_ref
+  }
+  ADM_SEAT_ALLOCATION {
+    uuid id
+    text seat_semantics
+    text quantity_status
+    int quantity
+    uuid campaign_ref
+    date valid_from
+    date valid_to
+  }
+  ADM_ALLOCATION_RELATION {
+    uuid id
+    uuid allocation_a_ref
+    uuid allocation_b_ref
+    text overlap_kind
+  }
+  ADM_SEAT_AGGREGATE {
+    uuid id
+    text query_kind
+    text aggregation_status
+    text completeness
+    text rule_version
+  }
+  ADM_OFFERING_POOL_PARTICIPATION {
+    uuid id
+    uuid pool_ref
+    uuid offering_ref
+    text relation_type
+  }
+  CUR_CURRICULUM_REVISION {
+    uuid id
+    uuid plan_ref
+    text version_label
+    text status
+  }
+  CUR_PLAN_COMPONENT {
+    uuid id
+    uuid plan_edition_ref
+    uuid discipline_ref
+    int semester
+    text identity_status
+  }
+  PRV_SOURCE_ARTIFACT {
+    uuid id
+    text sha256
+    text storage_status
+    timestamptz fetched_at
+  }
+  PRV_OBSERVATION {
+    uuid id
+    uuid artifact_ref
+    text extraction_status
+    timestamptz observed_at
+    timestamptz recorded_at
+  }
+  PRV_CLAIM {
+    uuid id
+    uuid observation_ref
+    uuid subject_ref
+    text predicate
+    text claim_status
+  }
+  PRV_ACCEPTED_FACT {
+    uuid id
+    uuid subject_ref
+    uuid decision_ref
+    text status
+    uuid release_ref
+  }
+  IDN_IDENTITY_MATCH {
+    uuid id
+    uuid target_ref
+    uuid candidate_ref
+    text match_status
+    uuid decision_ref
+  }
+  IDN_IDENTITY_CHANGE {
+    uuid id
+    text change_kind
+    text status
+    uuid decision_ref
+  }
+  GOV_EDITORIAL_PROPOSAL {
+    uuid id
+    text proposal_type
+    text status
+    int version
+  }
+  GOV_EDITORIAL_DECISION {
+    uuid id
+    text decision_kind
+    uuid actor_ref
+    timestamptz decided_at
+  }
+  PUB_RELEASE {
+    uuid id
+    text release_key
+    text manifest_digest
+    text status
+  }
+  PUB_RELEASE_MANIFEST_ENTRY {
+    uuid id
+    uuid release_ref
+    text component_id
+    text row_version_ref
+    text content_digest
+  }
+  PUB_RELEASE_ACTIVATION {
+    uuid id
+    uuid release_ref
+    text channel
+    text status
+    timestamptz activated_at
+  }
+  PUB_PUBLICATION_EVENT {
+    uuid id
+    uuid release_ref
+    text channel
+    text status
+    timestamptz published_at
+  }
+  CAR_SAVED_RESULT {
+    uuid id
+    text token_hash
+    text payload_digest
+    uuid release_ref
+    text status
+  }
+  CORE_ORGANIZATION ||--o{ CORE_ORG_UNIT : has_unit
+  CORE_ORGANIZATION ||--o{ CORE_ORG_RELATION : from_relation
+  CORE_ORG_UNIT ||--o{ CORE_ORG_RELATION : to_relation
+  PRG_PROGRAM ||--o{ PRG_IMPLEMENTATION : implementation_of
+  ADM_CAMPAIGN ||--o{ ADM_OFFERING : offering_in_campaign
+  PRG_IMPLEMENTATION ||--o{ ADM_OFFERING : offering_for_implementation
+  ADM_CAMPAIGN ||--o{ ADM_COMPETITION_POOL : pool_in_campaign
+  ADM_OFFERING }o--o{ ADM_COMPETITION_POOL : participation_no_seats
+  ADM_COMPETITION_POOL ||--o{ ADM_SEAT_ALLOCATION : allocation_for_pool
+  ADM_SEAT_ALLOCATION }o--o{ ADM_ALLOCATION_RELATION : overlap_relation
+  ADM_SEAT_ALLOCATION }o--o{ ADM_SEAT_AGGREGATE : aggregation_includes
+  CUR_CURRICULUM_REVISION ||--o{ CUR_PLAN_COMPONENT : item_in_revision
+  PRV_SOURCE_ARTIFACT ||--o{ PRV_OBSERVATION : observed_from
+  PRV_OBSERVATION ||--o{ PRV_CLAIM : claim_based_on
+  PRV_CLAIM }o--o{ PRV_ACCEPTED_FACT : accepted_from_claim
+  PRV_ACCEPTED_FACT }o--|| PUB_RELEASE : accepted_in_release
+  IDN_IDENTITY_MATCH }o--|| GOV_EDITORIAL_DECISION : match_decision
+  IDN_IDENTITY_CHANGE }o--|| GOV_EDITORIAL_DECISION : change_decision
+  GOV_EDITORIAL_PROPOSAL ||--o{ GOV_EDITORIAL_DECISION : proposal_decided
+  PUB_RELEASE ||--o{ PUB_RELEASE_MANIFEST_ENTRY : manifest_entries
+  PUB_RELEASE ||--o{ PUB_RELEASE_ACTIVATION : activations
+  PUB_RELEASE ||--o{ PUB_PUBLICATION_EVENT : publication_events
+  PUB_RELEASE ||--o{ CAR_SAVED_RESULT : saved_result_release

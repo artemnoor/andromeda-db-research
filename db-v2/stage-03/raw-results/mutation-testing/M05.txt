@@ -1,0 +1,2 @@
+M05: allow exact without coverage completeness
+KILLED: expected GuardError code exact_without_coverage_completeness, got exact_with_missing_targets

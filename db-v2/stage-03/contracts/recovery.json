@@ -1,0 +1,75 @@
+{
+  "contract_id": "recovery",
+  "version": "1.0.0",
+  "status": "designed_stage03_requires_stage04",
+  "mechanism": "Восстановление канонических данных из backup+WAL, управляющих/решений/policy данных из backup, архива сырых артефактов, проверка manifest digest, пересборка производных; различия RPO/RTO/retention; контролируемое восстановление опубликованного выпуска и истории.",
+  "inputs": [
+    "base backup + WAL archive/stream, artifact archive (raw source documents/objects), control/decision/rights backup",
+    "release manifest/digests/entries, external immutable bundle/package if used, schema/version metadata",
+    "recovery target time (PITR) or release_id; recovery credentials; bootstrap empty environment"
+  ],
+  "outputs": [
+    "restored canonical database consistent to target time/release; verified schema revision/identity/checksums/manifest digest",
+    "restored provenance chain/evidence availability status; missing non-restorable artifacts explicit",
+    "rebuilt derived projections/search docs/embeddings/analytics aggregates from canonical; audit/recovery report",
+    "active release/activation safely set (only after verification); no partial/mixed release served"
+  ],
+  "preconditions": [
+    "backup/WAL/archive present and integrity checked; target environment isolated; production not touched in Stage03/04",
+    "release manifest/digests available for restoration validation; non-recoverable external documents identified beforehand",
+    "restore order respects dependencies (canonical/control/evidence → release manifest → derived); access/roles restored before service"
+  ],
+  "postconditions": [
+    "no committed confirmed release/fact lost within verified RPO; restored state passes integrity/graph/reference/provenance validation before serving",
+    "derived data rebuildable and verified against full recompute; stale/partial projections not served",
+    "missing artifact/document detected before opening service; availability status explicit; provenance gaps not fabricated",
+    "active release consistent one per channel/scope; release history/activations restored; publication events not lost/duplicated; idempotent replay possible",
+    "RPO/RTO actual measured and recorded; project targets remain provisional until tested"
+  ],
+  "invariants": [
+    "INV-PUB-001",
+    "INV-PUB-002",
+    "INV-TMP-002",
+    "INV-PRV-005",
+    "INV-GOV-002"
+  ],
+  "allowed_errors": [
+    "backup_missing",
+    "wal_gap",
+    "checksum_mismatch",
+    "integrity_check_failed",
+    "artifact_missing",
+    "stale_release",
+    "recovery_incomplete"
+  ],
+  "idempotency": {
+    "key": "restore_run_id / release rebuild digest",
+    "replay_same_payload": "restore/rebuild can be repeated safely; no duplicate release entries/rows",
+    "changed": "new restore attempt log; never overwrite audit"
+  },
+  "concurrency": {
+    "isolation": "restore to isolated empty cluster; service disabled until validation; publication activation blocked during restore",
+    "locks": "single recovery coordinator/advisory lock; no concurrent writers",
+    "failure": "partial restore not exposed; keep old environment/read-only; retry from backup"
+  },
+  "provenance_evidence": [
+    "backup base/WAL timeline",
+    "artifact archive checksums/locators",
+    "manifest digest verification",
+    "validation/recovery report",
+    "missing artifact detection"
+  ],
+  "required_tests": [
+    "Stage04 PITR restore to target; release restore manifest equality",
+    "missing required PDF/artifact detected before opening",
+    "derived rebuild after losing projections/vectors; equality with oracle",
+    "double restore/rebuild idempotency",
+    "RPO/RTO measurement and reporting; production backup separate"
+  ],
+  "references": [
+    "db-v2/stage-03/recovery-model.md",
+    "db-v2/stage-03/ADR/ADR-015-temporal-model.md",
+    "db-v2/stage-11/decision.md"
+  ],
+  "notes": "H11.1/H11.2 implemented logically; production RPO/RTO/backup not verified."
+}

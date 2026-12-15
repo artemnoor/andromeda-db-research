@@ -1,0 +1,75 @@
+{
+  "stage03_synthetic_guards": [
+    "AP-01b/AP-26 reference checked by tests/test_stage02_regression.py and prototypes/pg_smoke.py",
+    "bitemporal D2, conflict claims, identity merge/unmerge cycle, RLS revocation, saved result digest, extension typed values, release activation, idempotency, projection freshness"
+  ],
+  "note": "Stage 03 does not copy raw/confidential artifacts or product data; Stage 02 fixtures are read-only references.",
+  "fixtures": [
+    {
+      "path": "db-v2/stage-02/fixtures/admission_places.json",
+      "size": 60412,
+      "sha256": "cd950e74dd1e4f0f0054729aea32fc933128e567e134aeca90a26208b68a1fb3",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/requirements.json",
+      "size": 13835,
+      "sha256": "2db903013439e443b01129f3d7cad40319ba5fed5d3794ce77c3ccf51964197f",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/temporal.json",
+      "size": 1754,
+      "sha256": "cc2d10ce3e284db5089d05c368744b98eeb2746256844e88483574941199c521",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/provenance.json",
+      "size": 12581,
+      "sha256": "81daf0a8aa608c7598f1dad524759a5c7959a5348caf0295e7855b7656d77ce4",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/career.json",
+      "size": 10822,
+      "sha256": "391a0ca1aa3a84da20677f7fd701936af335e17f5657af2ad596d5b7e4585bde",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/governance.json",
+      "size": 4988,
+      "sha256": "d809262547c6f2d90ba98ace237c6d5f5e8c87a0aed710af95388c555fa5ea76",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/extensibility.json",
+      "size": 3934,
+      "sha256": "08948a863a4c64bdd6565d0e585a97c9f03c9fad6c0692d90f32097e60d74534",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/real_bmstu_slice.json",
+      "size": 25907,
+      "sha256": "ded6d6ba63cf40b410324d5d2b7beb3ef2a55f2c2466be90d2160b869593d705",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/real_itmo_slice.json",
+      "size": 16811,
+      "sha256": "f17b8cccfa3a5bea18e88bf78b821cee12ec98c2b9545c6dae38fc1e3af62f06",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/real_urfu_slice.json",
+      "size": 17907,
+      "sha256": "7c0870975993b555e61d7d8e10986efc365316b80a12cf6a99d02ff409e56253",
+      "source": "stage02_read_only"
+    },
+    {
+      "path": "db-v2/stage-02/fixtures/negative_instances.json",
+      "size": 7161,
+      "sha256": "7047e7c05358fa0631f86156196985df18fda4c4845bffd778249b351128d189",
+      "source": "stage02_read_only"
+    }
+  ]
+}

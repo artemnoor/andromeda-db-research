@@ -1,0 +1,77 @@
+{
+  "contract_id": "extension-registration",
+  "version": "1.0.0",
+  "status": "designed_stage03_prototype_smoke_requires_stage04",
+  "mechanism": "Управляемый реестр расширений: extension_key/kind/definition/conceptual_type/applies_to/version/status/approval decision; типизированные значения/отношения; версионируемые справочники; права; API/search integration; критерии перехода в ядро. Не EAV/JSONB-заменитель модели.",
+  "inputs": [
+    "extension proposal: key, kind in entity_type/relation_type/property/reference_value/taxonomy/source_type/resource_type, semantic definition/boundaries, conceptual_type/unit/constraints, applies_to, organization scope/version",
+    "approval decision_ref/actor; optional new vocabulary version/value; typed value/relation payload",
+    "caller permission_grant for extensions admin; idempotency key"
+  ],
+  "outputs": [
+    "ext.extension_definition approved version (immutable) or rejected/archived",
+    "ext.vocabulary/vocabulary_value new version/value; ext.typed_extension_value or ext.extension_relation instance validated by definition",
+    "API/search exposure only for approved registered definitions; audit/decision refs"
+  ],
+  "preconditions": [
+    "definition has non-empty semantics, conceptual_type (for property), applies_to valid component/entity, unit if quantity, scope global/org; version unique",
+    "approval decision by authorized actor; status proposed/approved; not conflicting with core semantics; no arbitrary JSONB container; no override of core invariants",
+    "owner entity/row exists and in scope; value type matches exactly one typed column; relation endpoints match applies_to/type"
+  ],
+  "postconditions": [
+    "unapproved/rejected/archived definitions cannot be used; new values/versions do not change meaning of existing references (pinned vocabulary version)",
+    "typed value CHECK exactly one typed column matching conceptual_type; unit required when quantity; valid_period/recorded_at/supersedes; provenance/decision as required",
+    "extension_relation only approved relation_type; cannot duplicate core relation semantics; core graduation requires ADR/migration/criteria",
+    "permissions: only extensions admin approves; org-scoped values restricted by RLS; API/search include only approved keys; version mapping documented",
+    "re-registration same key/version/payload idempotent; different payload conflict"
+  ],
+  "invariants": [
+    "INV-EXT-001",
+    "INV-EXT-002",
+    "INV-REF-001",
+    "INV-TMP-001",
+    "INV-ORG-005"
+  ],
+  "allowed_errors": [
+    "unsupported_extension_kind",
+    "missing_definition",
+    "missing_type",
+    "missing_decision",
+    "unapproved_definition",
+    "type_mismatch",
+    "scope_violation",
+    "duplicate_extension_key",
+    "immutable_version",
+    "idempotency_conflict"
+  ],
+  "idempotency": {
+    "key": "extension_key+version / command idempotency_key+payload digest",
+    "replay_same_payload": "return existing definition/version; no duplicate",
+    "changed": "new version required; published immutable"
+  },
+  "concurrency": {
+    "isolation": "approval/version creation transaction; unique (extension_key,version); vocabulary version immutable after publish",
+    "locks": "row lock on vocabulary/extension key; optimistic version",
+    "stale": "new version based on current approved version; old references pinned"
+  },
+  "provenance_evidence": [
+    "definition/boundaries/version",
+    "approved_by_decision_ref",
+    "applies_to/conceptual_type/unit/constraints",
+    "value provenance/period",
+    "API/search schema version"
+  ],
+  "required_tests": [
+    "prototype PG extension_definition approved + typed_extension_value CHECK negative unapproved/wrong type",
+    "new unit type/property/relation fixtures",
+    "vocabulary version immutability/new value no old change",
+    "H12.1 JSONB not chosen",
+    "search/access integration Stage04"
+  ],
+  "references": [
+    "db-v2/stage-02/extensibility-model.md",
+    "db-v2/stage-03/extension-model.md",
+    "db-v2/stage-03/ADR/ADR-016-extensibility.md"
+  ],
+  "notes": "H12.2/H12.3 implemented; H12.1 deferred; new modules still require development."
+}

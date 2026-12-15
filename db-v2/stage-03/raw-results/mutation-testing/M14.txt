@@ -1,0 +1,2 @@
+M14: accept stale editorial base version
+KILLED: guard did not reject; expected stale_base_version
