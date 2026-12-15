@@ -1,0 +1,135 @@
+{
+  "source": {
+    "repository": "https://github.com/artemnoor/andromeda",
+    "commit": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "expected_commit": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "git_head": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "tag": "v1.0.1",
+    "bundle": "backend/data/bmstu-2026",
+    "note": "read-only aggregate analysis; no rows beyond public catalog examples are reproduced"
+  },
+  "files": {
+    "competition_pools": {
+      "rows": 940,
+      "sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f"
+    },
+    "relationships": {
+      "rows": 3478,
+      "sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828"
+    },
+    "educational_programs": {
+      "rows": 152,
+      "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71"
+    },
+    "directions": {
+      "rows": 53,
+      "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af"
+    },
+    "departments": {
+      "rows": 77,
+      "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922"
+    },
+    "study_plans": {
+      "rows": 152,
+      "sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1"
+    },
+    "curriculum_items": {
+      "rows": 14165,
+      "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004"
+    },
+    "program_offerings": {
+      "rows": 127,
+      "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a"
+    },
+    "tuition": {
+      "rows": 340,
+      "sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a"
+    },
+    "historical_admission_statistics": {
+      "rows": 889,
+      "sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c"
+    },
+    "admission_statistics": {
+      "rows": 318,
+      "sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4"
+    }
+  },
+  "catalog": {
+    "directions": 53,
+    "programs": 152,
+    "departments": 77
+  },
+  "curriculum": {
+    "plans": 152,
+    "plan_statuses": {
+      "parsed_and_profile_identity_verified": 77,
+      "public_plan_metadata_unavailable": 3,
+      "parsed_via_user_confirmed_catalog_link": 50,
+      "linked_public_resource_has_no_file": 22
+    },
+    "items": 14165,
+    "plans_parsed": 127,
+    "plans_unavailable": 25
+  },
+  "admission": {
+    "offerings": 127,
+    "pools": 940,
+    "pool_offering_links": 2571,
+    "pools_with_places": 890,
+    "pools_without_places": 50,
+    "pools_zero_places": 32,
+    "sum_pool_places": 7356,
+    "naive_link_join_places": 10758,
+    "naive_join_links_with_places": 2379,
+    "pools_linked": 891,
+    "pools_linked_to_multiple_offerings": 450,
+    "pool_link_multiplicity": {
+      "1": 441,
+      "2": 123,
+      "3": 116,
+      "10": 94,
+      "4": 55,
+      "6": 16,
+      "5": 21,
+      "7": 25
+    },
+    "tuition_rows": 340,
+    "historical_statistics_rows": 889,
+    "admission_statistics_rows": 318
+  },
+  "identity": {
+    "program_codes_with_multiplicity": {
+      "12.03.04": 11,
+      "15.05.01-04": 2,
+      "24.05.01(АК1)": 2
+    },
+    "direction_codes_with_multiple_programs": {
+      "24.05.01": 13,
+      "12.03.04": 12,
+      "15.05.01": 11,
+      "09.03.01": 9,
+      "24.05.06": 8,
+      "10.05.03": 6,
+      "15.03.06": 6,
+      "27.03.05": 6,
+      "24.05.02": 5,
+      "11.05.01": 4,
+      "13.03.02": 4,
+      "01.03.04": 3,
+      "09.03.03": 3,
+      "09.03.04": 3,
+      "11.03.03": 3
+    }
+  },
+  "public_examples": {
+    "BmstuDirection01_03_02_programs": [
+      "Математические методы генерации и анализа эффективного программного кода"
+    ],
+    "first_tuition": {
+      "direction_code": "01.03.02",
+      "annual_amount_rub": 699000,
+      "currency": "RUB",
+      "study_year_label": "2026/2027"
+    }
+  }
+}

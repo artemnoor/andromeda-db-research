@@ -1,0 +1,19 @@
+{
+  "command": "python -m pytest tests -q",
+  "tests": 226,
+  "passed": 226,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_s": 5.054,
+  "model_validation": "raw-results/model-validation.json (ok=true, issues=0)",
+  "product_baseline": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7 / v1.0.1",
+  "python": "3.11.9",
+  "packages": {
+    "pytest": "8.3.4",
+    "jsonschema": "4.25.1",
+    "hypothesis": "6.125.1"
+  },
+  "environment_note": "ANDROMEDA_PRODUCT_ROOT points to a public local checkout; real-data tests passed. No production/DB/browser used.",
+  "note": "Failures/errors are zero; no test was counted as PASS without being run."
+}

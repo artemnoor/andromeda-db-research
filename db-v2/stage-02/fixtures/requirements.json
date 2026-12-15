@@ -1,0 +1,572 @@
+{
+  "fixture_id": "requirement-cases",
+  "synthetic": true,
+  "note": "Trees mirror the semantics observed in EV-008 but are synthetic cases.",
+  "rule_sets": [
+    {
+      "id": "R1",
+      "rule_set_ref": "R1",
+      "campaign_ref": "C1",
+      "status": "published",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "root_node_ref": "N1",
+      "scope_refs": [
+        "D1"
+      ],
+      "applicant_category_ref": null
+    },
+    {
+      "id": "R4",
+      "rule_set_ref": "R4",
+      "campaign_ref": "C1",
+      "status": "published",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "root_node_ref": "N18",
+      "scope_refs": [
+        "D3"
+      ],
+      "applicant_category_ref": null
+    },
+    {
+      "id": "R2",
+      "rule_set_ref": "R2",
+      "campaign_ref": "C1",
+      "status": "published",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "root_node_ref": "N7",
+      "scope_refs": [
+        "D2"
+      ],
+      "applicant_category_ref": null
+    },
+    {
+      "id": "R3",
+      "rule_set_ref": "R3",
+      "campaign_ref": "C2",
+      "status": "published",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "root_node_ref": "N12",
+      "scope_refs": [
+        "D1"
+      ],
+      "applicant_category_ref": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "node_kind": "operator",
+      "operator": "AND",
+      "ordinal": 0,
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N2",
+      "node_kind": "exam",
+      "exam_ref": "russian",
+      "minimum_score": 46,
+      "ordinal": 1,
+      "parent_node_ref": "N1",
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N3",
+      "node_kind": "exam",
+      "exam_ref": "math",
+      "minimum_score": 46,
+      "ordinal": 2,
+      "parent_node_ref": "N1",
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N4",
+      "node_kind": "operator",
+      "operator": "OR",
+      "ordinal": 3,
+      "parent_node_ref": "N1",
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N5",
+      "node_kind": "exam",
+      "exam_ref": "physics",
+      "minimum_score": 46,
+      "is_choice": true,
+      "ordinal": 1,
+      "parent_node_ref": "N4",
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N6",
+      "node_kind": "exam",
+      "exam_ref": "informatics",
+      "minimum_score": 46,
+      "is_choice": true,
+      "ordinal": 2,
+      "parent_node_ref": "N4",
+      "rule_set_ref": "R1"
+    },
+    {
+      "id": "N7",
+      "rule_set_ref": "R2",
+      "node_kind": "operator",
+      "operator": "AT_LEAST",
+      "min_count": 3,
+      "ordinal": 0
+    },
+    {
+      "id": "N8",
+      "rule_set_ref": "R2",
+      "node_kind": "exam",
+      "exam_ref": "russian",
+      "minimum_score": 40,
+      "ordinal": 1,
+      "parent_node_ref": "N7"
+    },
+    {
+      "id": "N9",
+      "rule_set_ref": "R2",
+      "node_kind": "exam",
+      "exam_ref": "math",
+      "minimum_score": 40,
+      "ordinal": 2,
+      "parent_node_ref": "N7"
+    },
+    {
+      "id": "N10",
+      "rule_set_ref": "R2",
+      "node_kind": "exam",
+      "exam_ref": "physics",
+      "minimum_score": 40,
+      "ordinal": 3,
+      "parent_node_ref": "N7"
+    },
+    {
+      "id": "N11",
+      "rule_set_ref": "R2",
+      "node_kind": "exam",
+      "exam_ref": "informatics",
+      "minimum_score": 40,
+      "ordinal": 4,
+      "parent_node_ref": "N7"
+    },
+    {
+      "id": "N12",
+      "node_kind": "operator",
+      "operator": "AND",
+      "ordinal": 0,
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N13",
+      "node_kind": "exam",
+      "exam_ref": "russian",
+      "minimum_score": 50,
+      "ordinal": 1,
+      "parent_node_ref": "N12",
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N14",
+      "node_kind": "exam",
+      "exam_ref": "math",
+      "minimum_score": 50,
+      "ordinal": 2,
+      "parent_node_ref": "N12",
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N15",
+      "node_kind": "operator",
+      "operator": "OR",
+      "ordinal": 3,
+      "parent_node_ref": "N12",
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N16",
+      "node_kind": "exam",
+      "exam_ref": "physics",
+      "minimum_score": 46,
+      "is_choice": true,
+      "ordinal": 1,
+      "parent_node_ref": "N15",
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N17",
+      "node_kind": "exam",
+      "exam_ref": "informatics",
+      "minimum_score": 46,
+      "is_choice": true,
+      "ordinal": 2,
+      "parent_node_ref": "N15",
+      "rule_set_ref": "R3"
+    },
+    {
+      "id": "N18",
+      "rule_set_ref": "R4",
+      "node_kind": "achievement",
+      "achievement_rule_ref": "ACH1",
+      "ordinal": 0
+    }
+  ],
+  "exceptions": [],
+  "cases": [
+    {
+      "id": "RQ-01",
+      "title": "Все обязательные и одна альтернатива",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "informatics": 80
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "eligible",
+      "expected_eligible": true
+    },
+    {
+      "id": "RQ-02",
+      "title": "Альтернатива выбрана физикой",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "physics": 50,
+          "informatics": 30
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "eligible",
+      "expected_eligible": true
+    },
+    {
+      "id": "RQ-03",
+      "title": "Обе альтернативы ниже минимума",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "physics": 40,
+          "informatics": 40
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "not_eligible",
+      "expected_eligible": false
+    },
+    {
+      "id": "RQ-04",
+      "title": "Неизвестный обязательный результат",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "informatics": 80
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "indeterminate",
+      "expected_eligible": null
+    },
+    {
+      "id": "RQ-05",
+      "title": "Ниже минимального балла по обязательному",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 40,
+          "math": 70,
+          "informatics": 80
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "not_eligible",
+      "expected_eligible": false
+    },
+    {
+      "id": "RQ-06",
+      "title": "AT_LEAST: три из четырёх",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 50,
+          "math": 50,
+          "physics": 50
+        }
+      },
+      "rule_set": "R2",
+      "expected_status": "eligible",
+      "expected_eligible": true
+    },
+    {
+      "id": "RQ-07",
+      "title": "AT_LEAST: только два из четырёх",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 50,
+          "math": 50,
+          "physics": 10,
+          "informatics": 10
+        }
+      },
+      "rule_set": "R2",
+      "expected_status": "not_eligible",
+      "expected_eligible": false
+    },
+    {
+      "id": "RQ-08",
+      "title": "AT_LEAST: два известны, остальные неизвестны",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 50,
+          "math": 50
+        }
+      },
+      "rule_set": "R2",
+      "expected_status": "indeterminate",
+      "expected_eligible": null
+    },
+    {
+      "id": "RQ-09",
+      "title": "Исключение waive для олимпиадника",
+      "applicant": {
+        "category": "olympiad",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70
+        },
+        "conditions": {
+          "olympiad": true
+        }
+      },
+      "rule_set": "R1",
+      "exceptions": [
+        {
+          "id": "EX1",
+          "rule_set_ref": "R1",
+          "exception_kind": "waive",
+          "target_node_ref": "N4",
+          "applicant_category_ref": "olympiad",
+          "priority": 10,
+          "source_ref": "EV-008",
+          "condition_expression": {
+            "fact": "olympiad",
+            "equals": true
+          }
+        }
+      ],
+      "expected_status": "exception_applied",
+      "expected_eligible": true,
+      "expected_applied": [
+        "EX1"
+      ]
+    },
+    {
+      "id": "RQ-10",
+      "title": "Исключение не применяется к общей категории",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70
+        }
+      },
+      "rule_set": "R1",
+      "exceptions": [
+        {
+          "id": "EX1",
+          "rule_set_ref": "R1",
+          "exception_kind": "waive",
+          "target_node_ref": "N4",
+          "applicant_category_ref": "olympiad",
+          "priority": 10,
+          "source_ref": "EV-008",
+          "condition_expression": {
+            "fact": "olympiad",
+            "equals": true
+          }
+        }
+      ],
+      "expected_status": "indeterminate",
+      "expected_eligible": null,
+      "expected_applied": []
+    },
+    {
+      "id": "RQ-11",
+      "title": "Исключение add_condition: условие выполнено",
+      "applicant": {
+        "category": "spo",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "informatics": 80
+        },
+        "conditions": {
+          "spo_diploma": true
+        }
+      },
+      "rule_set": "R1",
+      "exceptions": [
+        {
+          "id": "EX2",
+          "rule_set_ref": "R1",
+          "exception_kind": "add_condition",
+          "applicant_category_ref": "spo",
+          "priority": 5,
+          "source_ref": "EV-008",
+          "condition_expression": {
+            "fact": "spo_diploma",
+            "equals": true
+          }
+        }
+      ],
+      "expected_status": "exception_applied",
+      "expected_eligible": true,
+      "expected_applied": [
+        "EX2"
+      ]
+    },
+    {
+      "id": "RQ-12",
+      "title": "Исключение add_condition: условие не выполнено",
+      "applicant": {
+        "category": "spo",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "informatics": 80
+        },
+        "conditions": {
+          "spo_diploma": false
+        }
+      },
+      "rule_set": "R1",
+      "exceptions": [
+        {
+          "id": "EX2",
+          "rule_set_ref": "R1",
+          "exception_kind": "add_condition",
+          "applicant_category_ref": "spo",
+          "priority": 5,
+          "source_ref": "EV-008",
+          "condition_expression": {
+            "fact": "spo_diploma",
+            "equals": true
+          }
+        }
+      ],
+      "expected_status": "not_eligible",
+      "expected_eligible": false,
+      "expected_applied": [
+        "EX2"
+      ]
+    },
+    {
+      "id": "RQ-13",
+      "title": "Равный приоритет исключений не решается порядком",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "informatics": 80
+        }
+      },
+      "rule_set": "R1",
+      "exceptions": [
+        {
+          "id": "EX3",
+          "rule_set_ref": "R1",
+          "exception_kind": "lower_minimum",
+          "target_node_ref": "N2",
+          "applicant_category_ref": "general",
+          "priority": 1,
+          "source_ref": "EV-008",
+          "new_minimum_score": 30
+        },
+        {
+          "id": "EX4",
+          "rule_set_ref": "R1",
+          "exception_kind": "lower_minimum",
+          "target_node_ref": "N3",
+          "applicant_category_ref": "general",
+          "priority": 1,
+          "source_ref": "EV-008",
+          "new_minimum_score": 30
+        }
+      ],
+      "expected_status": "indeterminate",
+      "expected_eligible": null,
+      "expected_reason": "exception_priority_tie"
+    },
+    {
+      "id": "RQ-14",
+      "title": "Версия правил следующей кампании меняет результат",
+      "applicant": {
+        "category": "general",
+        "exam_scores": {
+          "russian": 48,
+          "math": 48,
+          "informatics": 60
+        }
+      },
+      "rule_set": "R3",
+      "expected_status": "not_eligible",
+      "expected_eligible": false
+    },
+    {
+      "id": "RQ-15",
+      "title": "Внутреннее испытание как лист дерева",
+      "applicant": {
+        "category": "foreign",
+        "exam_scores": {
+          "russian": 70,
+          "math": 70,
+          "informatics": 80,
+          "internal_math": 60
+        }
+      },
+      "rule_set": "R1",
+      "expected_status": "eligible",
+      "expected_eligible": true
+    },
+    {
+      "id": "RQ-16",
+      "title": "Индивидуальное достижение как лист дерева",
+      "applicant": {
+        "category": "general",
+        "achievements": {
+          "ACH1": {
+            "status": "met",
+            "points": 5
+          }
+        }
+      },
+      "rule_set": "R4",
+      "expected_status": "eligible",
+      "expected_eligible": true
+    },
+    {
+      "id": "RQ-17",
+      "title": "Индивидуальное достижение не подтверждено",
+      "applicant": {
+        "category": "general"
+      },
+      "rule_set": "R4",
+      "expected_status": "indeterminate",
+      "expected_eligible": null
+    }
+  ]
+}

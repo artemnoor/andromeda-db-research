@@ -1,0 +1,130 @@
+{
+  "fixture_id": "extensibility-new-unit-type",
+  "synthetic": true,
+  "note": "Synthetic extension example grounded in ITMO mega-faculty evidence (EV-010).",
+  "context": {},
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:x",
+      "properties": {
+        "official_name": "Тестовый университет",
+        "organization_kind": "university",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "EXT-001",
+      "instance_id": "vocab:unit-types",
+      "properties": {
+        "vocabulary_key": "unit-types",
+        "name": "Типы подразделений",
+        "scope": "global",
+        "version": "1",
+        "status": "active",
+        "description": "Глобальный контролируемый справочник."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "EXT-002",
+      "instance_id": "value:mega_faculty",
+      "properties": {
+        "vocabulary_ref": "vocab:unit-types",
+        "code": "mega_faculty",
+        "label": "Мегафакультет",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "EXT-003",
+      "instance_id": "extension:mega_faculty",
+      "properties": {
+        "extension_key": "unit-type:mega_faculty",
+        "extension_kind": "reference_value",
+        "definition": "Новый тип подразделения, входящий в справочник и используемый через ORG-004.",
+        "conceptual_type": "reference",
+        "applies_to": "ORG-003/ORG-004",
+        "version": "1",
+        "status": "approved",
+        "approved_by_decision_ref": "decision:ext",
+        "valid_period": {
+          "start": "2026-01-01",
+          "end": null
+        }
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-001",
+      "instance_id": "actor:editor:1",
+      "properties": {
+        "actor_kind": "editor",
+        "display_name": "редактор",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-007",
+      "instance_id": "decision:ext",
+      "properties": {
+        "decision_kind": "accept",
+        "target_refs": [
+          "extension:mega_faculty"
+        ],
+        "actor_ref": "actor:editor:1",
+        "decided_at": "2026-10-01T00:00:00+00:00",
+        "rationale": "Тип подтверждён официальной структурой ИТМО",
+        "status": "effective"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "decided_at": "2026-10-01T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:mega_faculty",
+      "properties": {
+        "code": "mega_faculty",
+        "name": "Мегафакультет",
+        "definition": "Крупное объединение факультетов/институтов.",
+        "allowed_parent_types": []
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:x:mega",
+      "properties": {
+        "name": "Мегафакультет X",
+        "unit_type_id": "unittype:mega_faculty",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-170",
+      "source_id": "value:mega_faculty",
+      "target_id": "vocab:unit-types"
+    },
+    {
+      "relationship_id": "REL-160",
+      "source_id": "decision:ext",
+      "target_id": "actor:editor:1"
+    },
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:x",
+      "target_id": "unit:x:mega"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:x:mega",
+      "target_id": "unittype:mega_faculty"
+    }
+  ]
+}

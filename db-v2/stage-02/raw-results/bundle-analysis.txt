@@ -1,0 +1,26 @@
+{
+  "offerings": 127,
+  "pools": 940,
+  "pool_offering_links": 2571,
+  "pools_with_places": 890,
+  "pools_without_places": 50,
+  "pools_zero_places": 32,
+  "sum_pool_places": 7356,
+  "naive_link_join_places": 10758,
+  "naive_join_links_with_places": 2379,
+  "pools_linked": 891,
+  "pools_linked_to_multiple_offerings": 450,
+  "pool_link_multiplicity": {
+    "1": 441,
+    "2": 123,
+    "3": 116,
+    "10": 94,
+    "4": 55,
+    "6": 16,
+    "5": 21,
+    "7": 25
+  },
+  "tuition_rows": 340,
+  "historical_statistics_rows": 889,
+  "admission_statistics_rows": 318
+}

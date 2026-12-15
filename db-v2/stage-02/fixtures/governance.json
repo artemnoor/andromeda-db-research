@@ -1,0 +1,180 @@
+{
+  "fixture_id": "governance-publication",
+  "synthetic": true,
+  "note": "Synthetic workflow with no real personal data.",
+  "context": {},
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:x",
+      "properties": {
+        "official_name": "Тестовый университет",
+        "organization_kind": "university",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-001",
+      "instance_id": "actor:editor:1",
+      "properties": {
+        "actor_kind": "editor",
+        "display_name": "редактор",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-001",
+      "instance_id": "actor:reviewer:1",
+      "properties": {
+        "actor_kind": "editor",
+        "display_name": "проверяющий",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-004",
+      "instance_id": "proposal:1",
+      "properties": {
+        "proposal_type": "update",
+        "target_ref": "org:x",
+        "author_ref": "actor:editor:1",
+        "status": "review",
+        "created_at": "2026-10-01T00:00:00+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-005",
+      "instance_id": "proposal:1:rev1",
+      "properties": {
+        "proposal_ref": "proposal:1",
+        "revision_number": 1,
+        "diff_payload": {
+          "field": "official_name",
+          "before": "X",
+          "after": "X (new)"
+        },
+        "author_ref": "actor:editor:1",
+        "status": "review"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-006",
+      "instance_id": "review:1",
+      "properties": {
+        "proposal_ref": "proposal:1",
+        "reviewer_ref": "actor:reviewer:1",
+        "review_kind": "factual",
+        "verdict": "approve",
+        "comment": "Сверено с документом",
+        "reviewed_at": "2026-10-02T00:00:00+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-007",
+      "instance_id": "decision:1",
+      "properties": {
+        "decision_kind": "accept",
+        "target_refs": [
+          "proposal:1"
+        ],
+        "actor_ref": "actor:editor:1",
+        "decided_at": "2026-10-03T00:00:00+00:00",
+        "rationale": "Проверено и принято",
+        "status": "effective"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "decided_at": "2026-10-03T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PUB-001",
+      "instance_id": "release:x:2026",
+      "properties": {
+        "release_key": "x-2026:v1",
+        "scope_org_ref": "org:x",
+        "created_at": "2026-10-04T00:00:00+00:00",
+        "manifest_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "validated"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PUB-002",
+      "instance_id": "activation:x:2026",
+      "properties": {
+        "release_ref": "release:x:2026",
+        "activated_at": "2026-10-05T00:00:00+00:00",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "published_at": "2026-10-05T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PUB-003",
+      "instance_id": "publication:x:2026",
+      "properties": {
+        "target_ref": "release:x:2026",
+        "release_ref": "release:x:2026",
+        "channel": "site",
+        "published_at": "2026-10-05T00:00:00+00:00",
+        "published_by_ref": "actor:editor:1",
+        "decision_ref": "decision:1",
+        "status": "published"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "published_at": "2026-10-05T00:00:00+00:00"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-156",
+      "source_id": "proposal:1",
+      "target_id": "actor:editor:1"
+    },
+    {
+      "relationship_id": "REL-157",
+      "source_id": "proposal:1:rev1",
+      "target_id": "proposal:1"
+    },
+    {
+      "relationship_id": "REL-158",
+      "source_id": "review:1",
+      "target_id": "proposal:1"
+    },
+    {
+      "relationship_id": "REL-159",
+      "source_id": "review:1",
+      "target_id": "actor:reviewer:1"
+    },
+    {
+      "relationship_id": "REL-160",
+      "source_id": "decision:1",
+      "target_id": "actor:editor:1"
+    },
+    {
+      "relationship_id": "REL-161",
+      "source_id": "decision:1",
+      "target_id": "proposal:1"
+    },
+    {
+      "relationship_id": "REL-166",
+      "source_id": "activation:x:2026",
+      "target_id": "release:x:2026"
+    },
+    {
+      "relationship_id": "REL-167",
+      "source_id": "publication:x:2026",
+      "target_id": "release:x:2026"
+    },
+    {
+      "relationship_id": "REL-169",
+      "source_id": "publication:x:2026",
+      "target_id": "decision:1"
+    }
+  ]
+}

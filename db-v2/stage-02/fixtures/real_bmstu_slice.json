@@ -1,0 +1,802 @@
+{
+  "fixture_id": "real-bmstu-slice",
+  "synthetic": false,
+  "source": "EV-004/EV-007/EV-009 (public bundle 70d780f); plan items and pool p3:t1:r14 checked against curriculum_items/competition_pools",
+  "context": {
+    "release_id": "release:bmstu:2026"
+  },
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:bmstu",
+      "properties": {
+        "official_name": "Московский государственный технический университет имени Н.Э. Баумана (национальный исследовательский университет)",
+        "organization_kind": "university",
+        "status": "active",
+        "official_site": "https://bmstu.ru",
+        "registration_identifiers": []
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-001",
+      "instance_id": "level:bachelor",
+      "properties": {
+        "code": "bachelor",
+        "name": "Бакалавриат",
+        "ordinal": 1,
+        "definition": "Уровень высшего образования, подтверждаемый дипломом бакалавра."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:department",
+      "properties": {
+        "code": "department",
+        "name": "Кафедра",
+        "definition": "Базовое учебно-научное подразделение, закрепляющее дисциплины."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:bmstu:iu9",
+      "properties": {
+        "name": "Теоретическая информатика и компьютерные технологии",
+        "unit_type_id": "unittype:department",
+        "official_code": "ИУ9",
+        "status": "active",
+        "description": "Кафедра ИУ9 МГТУ им. Н.Э. Баумана."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "ORG-006",
+      "instance_id": "campus:bmstu:head",
+      "properties": {
+        "name": "Головной кампус МГТУ в Москве",
+        "address": "г. Москва, ул. 2-я Бауманская, дом 5, стр. 1",
+        "city": "Москва",
+        "region": "Москва",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-004",
+      "instance_id": "direction:bmstu:01.03.02",
+      "properties": {
+        "organization_ref": "org:bmstu",
+        "level_ref": "level:bachelor",
+        "official_code": "01.03.02",
+        "name": "Прикладная математика и информатика",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-005",
+      "instance_id": "program:bmstu:01.03.02-01",
+      "properties": {
+        "owning_organizations": [
+          "org:bmstu"
+        ],
+        "direction_ref": "direction:bmstu:01.03.02",
+        "name": "Математические методы генерации и анализа эффективного программного кода",
+        "program_kind": "main",
+        "status": "active",
+        "first_admission_year": 2026
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-007",
+      "instance_id": "implementation:bmstu:01.03.02-01:2026:full",
+      "properties": {
+        "program_ref": "program:bmstu:01.03.02-01",
+        "study_form": "очная",
+        "language": "ru",
+        "duration": 72,
+        "campus_refs": [
+          "campus:bmstu:head"
+        ],
+        "delivering_units": [
+          "unit:bmstu:iu9"
+        ],
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:bmstu:l2",
+      "properties": {
+        "name": "Кафедра Л2 (обозначение из плана)",
+        "unit_type_id": "unittype:department",
+        "official_code": "Л2",
+        "status": "active",
+        "description": "Кафедра, указанная в строке плана как chair=Л2."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "ADM-001",
+      "instance_id": "campaign:bmstu:2026",
+      "properties": {
+        "organization_ref": "org:bmstu",
+        "admission_year": 2026,
+        "campaign_kind": "main",
+        "education_level_ref": "level:bachelor",
+        "title": "Приёмная кампания МГТУ 2026",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31"
+    },
+    {
+      "entity_id": "ADM-004",
+      "instance_id": "funding:budget",
+      "properties": {
+        "code": "budget",
+        "name": "Бюджетное финансирование",
+        "description": "Места, финансируемые из бюджета."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ADM-005",
+      "instance_id": "quota:targeted",
+      "properties": {
+        "code": "targeted",
+        "name": "Целевая квота",
+        "scope_kind": "campaign",
+        "description": "Приём на целевое обучение по договору с организацией-заказчиком."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ADM-006",
+      "instance_id": "category:general",
+      "properties": {
+        "code": "general",
+        "name": "Общая категория поступающих",
+        "description": "Поступающие без специальных квот/условий.",
+        "sensitive": false
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ADM-002",
+      "instance_id": "event:bmstu:2026:submission",
+      "properties": {
+        "campaign_ref": "campaign:bmstu:2026",
+        "event_code": "submission",
+        "label": "Приём документов",
+        "stage_kind": "submission",
+        "time_value": {
+          "unknown": true
+        }
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-002",
+      "instance_id": "external:gnias",
+      "properties": {
+        "legal_name": "ФАУ «Государственный научно-исследовательский институт авиационных систем»",
+        "inn": "7714482225",
+        "organization_role": [
+          "target_customer"
+        ],
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ADM-003",
+      "instance_id": "offering:bmstu:2026:01.03.02:01",
+      "properties": {
+        "campaign_ref": "campaign:bmstu:2026",
+        "implementation_ref": "implementation:bmstu:01.03.02-01:2026:full",
+        "direction_ref": "direction:bmstu:01.03.02",
+        "program_ref": "program:bmstu:01.03.02-01",
+        "department_ref": "unit:bmstu:iu9",
+        "study_form": "очная",
+        "language": "ru",
+        "campus_ref": "campus:bmstu:head",
+        "status": "active",
+        "source_locator": "app8.1 p1 t1 r2"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31"
+    },
+    {
+      "entity_id": "ADM-007",
+      "instance_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+      "properties": {
+        "campaign_ref": "campaign:bmstu:2026",
+        "scope_level": "direction_and_target_organization",
+        "funding_type_ref": "funding:budget",
+        "quota_type_ref": "quota:targeted",
+        "target_organization_ref": "external:gnias",
+        "status": "open"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "entity_id": "ADM-020",
+      "instance_id": "participation:bmstu:2026:target:p3:r14",
+      "properties": {
+        "pool_ref": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+        "offering_ref": "offering:bmstu:2026:01.03.02:01",
+        "relation_type": "competes_in_pool",
+        "source_locator": "app8.3 p3 t1 r14",
+        "status": "active",
+        "valid_period": {
+          "start": "2026-01-01",
+          "end": "2027-01-01"
+        }
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ADM-008",
+      "instance_id": "allocation:bmstu:2026:target:r14",
+      "properties": {
+        "quantity": 4,
+        "quantity_semantics": "official_asserted",
+        "distribution_kind": "unknown",
+        "target_scope_type": "pool",
+        "target_refs": [
+          "pool:bmstu:2026:target:app8.3:p3:t1:r14"
+        ],
+        "funding_type_ref": "funding:budget",
+        "quota_type_ref": "quota:targeted",
+        "status": "accepted",
+        "valid_period": {
+          "start": "2026-01-01",
+          "end": "2027-01-01"
+        },
+        "observed_at": "2026-12-15T00:00:00+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    },
+    {
+      "entity_id": "ADM-018",
+      "instance_id": "tuition:bmstu:01.03.02:2026-2027",
+      "properties": {
+        "subject_scope": [
+          "direction:bmstu:01.03.02"
+        ],
+        "amount": {
+          "amount": 699000,
+          "currency": "RUB"
+        },
+        "academic_year_label": "2026/2027",
+        "study_form": "очная",
+        "status": "accepted",
+        "valid_period": {
+          "start": "2026-09-01",
+          "end": "2027-09-01"
+        },
+        "observed_at": "2026-12-15T00:00:00+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-09-01"
+    },
+    {
+      "entity_id": "PRG-006",
+      "instance_id": "profile:bmstu:01.03.02-01",
+      "properties": {
+        "program_ref": "program:bmstu:01.03.02-01",
+        "name": "Математические методы генерации и анализа эффективного программного кода",
+        "profile_code": "01.03.02-01",
+        "profile_kind": "profile",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-001",
+      "instance_id": "plan:bmstu:01.03.02-01:2026",
+      "properties": {
+        "program_ref": "program:bmstu:01.03.02-01",
+        "profile_ref": "profile:bmstu:01.03.02-01",
+        "title": "Учебный план 01.03.02-01, набор 2026",
+        "status": "parsed"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-002",
+      "instance_id": "plan-edition:bmstu:01.03.02-01:2026:1",
+      "properties": {
+        "plan_ref": "plan:bmstu:01.03.02-01:2026",
+        "effective_period": {
+          "unknown": true
+        },
+        "applicability_year": 2026,
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-005",
+      "instance_id": "discipline:foreign-language",
+      "properties": {
+        "canonical_name": "Иностранный язык",
+        "discipline_kind": "discipline",
+        "identity_basis": "Внутренний ID + решение о содержании; название не является идентификатором.",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-008",
+      "instance_id": "assessment:pass",
+      "properties": {
+        "code": "pass",
+        "name": "Зачёт",
+        "assessment_kind": "pass"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-008",
+      "instance_id": "assessment:exam",
+      "properties": {
+        "code": "exam",
+        "name": "Экзамен",
+        "assessment_kind": "exam"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:1",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 1,
+        "course": 1,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:pass"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 1,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:2",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 2,
+        "course": 1,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:pass"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 2,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:3",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 3,
+        "course": 2,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:pass"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 3,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:4",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 4,
+        "course": 2,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:pass"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 4,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:5",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 5,
+        "course": 3,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:pass"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 5,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CUR-007",
+      "instance_id": "item:bmstu:01.03.02-01:2026:foreign-language:6",
+      "properties": {
+        "plan_edition_ref": "plan-edition:bmstu:01.03.02-01:2026:1",
+        "discipline_ref": "discipline:foreign-language",
+        "component_kind": "discipline",
+        "semester": 6,
+        "course": 3,
+        "credits": 2,
+        "workload": {
+          "audited_hours": 204,
+          "audited_hours_semester": 34,
+          "self_study_hours": 38,
+          "total_self_study_hours": 228,
+          "total_hours": 432
+        },
+        "assessment_forms": [
+          "assessment:exam"
+        ],
+        "delivering_unit_ref": "unit:bmstu:l2",
+        "ordinal": 6,
+        "identity_status": "unique"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:bmstu",
+      "target_id": "unit:bmstu:iu9"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:bmstu:iu9",
+      "target_id": "unittype:department"
+    },
+    {
+      "relationship_id": "REL-008",
+      "source_id": "org:bmstu",
+      "target_id": "campus:bmstu:head"
+    },
+    {
+      "relationship_id": "REL-018",
+      "source_id": "direction:bmstu:01.03.02",
+      "target_id": "org:bmstu"
+    },
+    {
+      "relationship_id": "REL-020",
+      "source_id": "direction:bmstu:01.03.02",
+      "target_id": "level:bachelor"
+    },
+    {
+      "relationship_id": "REL-021",
+      "source_id": "program:bmstu:01.03.02-01",
+      "target_id": "direction:bmstu:01.03.02"
+    },
+    {
+      "relationship_id": "REL-022",
+      "source_id": "program:bmstu:01.03.02-01",
+      "target_id": "org:bmstu"
+    },
+    {
+      "relationship_id": "REL-024",
+      "source_id": "implementation:bmstu:01.03.02-01:2026:full",
+      "target_id": "program:bmstu:01.03.02-01"
+    },
+    {
+      "relationship_id": "REL-025",
+      "source_id": "implementation:bmstu:01.03.02-01:2026:full",
+      "target_id": "campus:bmstu:head"
+    },
+    {
+      "relationship_id": "REL-026",
+      "source_id": "implementation:bmstu:01.03.02-01:2026:full",
+      "target_id": "unit:bmstu:iu9"
+    },
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:bmstu",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:bmstu:l2",
+      "target_id": "unittype:department"
+    },
+    {
+      "relationship_id": "REL-030",
+      "source_id": "campaign:bmstu:2026",
+      "target_id": "org:bmstu"
+    },
+    {
+      "relationship_id": "REL-031",
+      "source_id": "event:bmstu:2026:submission",
+      "target_id": "campaign:bmstu:2026"
+    },
+    {
+      "relationship_id": "REL-032",
+      "source_id": "offering:bmstu:2026:01.03.02:01",
+      "target_id": "campaign:bmstu:2026"
+    },
+    {
+      "relationship_id": "REL-033",
+      "source_id": "offering:bmstu:2026:01.03.02:01",
+      "target_id": "implementation:bmstu:01.03.02-01:2026:full"
+    },
+    {
+      "relationship_id": "REL-034",
+      "source_id": "offering:bmstu:2026:01.03.02:01",
+      "target_id": "direction:bmstu:01.03.02"
+    },
+    {
+      "relationship_id": "REL-035",
+      "source_id": "offering:bmstu:2026:01.03.02:01",
+      "target_id": "unit:bmstu:iu9"
+    },
+    {
+      "relationship_id": "REL-036",
+      "source_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+      "target_id": "campaign:bmstu:2026"
+    },
+    {
+      "relationship_id": "REL-037",
+      "source_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+      "target_id": "funding:budget"
+    },
+    {
+      "relationship_id": "REL-038",
+      "source_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+      "target_id": "quota:targeted"
+    },
+    {
+      "relationship_id": "REL-039",
+      "source_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14",
+      "target_id": "external:gnias"
+    },
+    {
+      "relationship_id": "REL-176",
+      "source_id": "participation:bmstu:2026:target:p3:r14",
+      "target_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14"
+    },
+    {
+      "relationship_id": "REL-177",
+      "source_id": "participation:bmstu:2026:target:p3:r14",
+      "target_id": "offering:bmstu:2026:01.03.02:01"
+    },
+    {
+      "relationship_id": "REL-040",
+      "source_id": "allocation:bmstu:2026:target:r14",
+      "target_id": "pool:bmstu:2026:target:app8.3:p3:t1:r14"
+    },
+    {
+      "relationship_id": "REL-023",
+      "source_id": "profile:bmstu:01.03.02-01",
+      "target_id": "program:bmstu:01.03.02-01"
+    },
+    {
+      "relationship_id": "REL-179",
+      "source_id": "profile:bmstu:01.03.02-01",
+      "target_id": "implementation:bmstu:01.03.02-01:2026:full"
+    },
+    {
+      "relationship_id": "REL-180",
+      "source_id": "profile:bmstu:01.03.02-01",
+      "target_id": "offering:bmstu:2026:01.03.02:01"
+    },
+    {
+      "relationship_id": "REL-073",
+      "source_id": "plan:bmstu:01.03.02-01:2026",
+      "target_id": "program:bmstu:01.03.02-01"
+    },
+    {
+      "relationship_id": "REL-181",
+      "source_id": "profile:bmstu:01.03.02-01",
+      "target_id": "plan:bmstu:01.03.02-01:2026"
+    },
+    {
+      "relationship_id": "REL-075",
+      "source_id": "plan-edition:bmstu:01.03.02-01:2026:1",
+      "target_id": "plan:bmstu:01.03.02-01:2026"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:1",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:1",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:1",
+      "target_id": "assessment:pass"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:1",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:2",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:2",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:2",
+      "target_id": "assessment:pass"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:2",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:3",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:3",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:3",
+      "target_id": "assessment:pass"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:3",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:4",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:4",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:4",
+      "target_id": "assessment:pass"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:4",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:5",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:5",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:5",
+      "target_id": "assessment:pass"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:5",
+      "target_id": "unit:bmstu:l2"
+    },
+    {
+      "relationship_id": "REL-082",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:6",
+      "target_id": "plan-edition:bmstu:01.03.02-01:2026:1"
+    },
+    {
+      "relationship_id": "REL-084",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:6",
+      "target_id": "discipline:foreign-language"
+    },
+    {
+      "relationship_id": "REL-086",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:6",
+      "target_id": "assessment:exam"
+    },
+    {
+      "relationship_id": "REL-087",
+      "source_id": "item:bmstu:01.03.02-01:2026:foreign-language:6",
+      "target_id": "unit:bmstu:l2"
+    }
+  ]
+}

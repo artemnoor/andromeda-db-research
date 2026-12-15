@@ -1,10 +1,10 @@
 # Андромеда DB 2.0 — PROJECT STATE
 
-> Обновляется по мере выполнения этапов. Перед продолжением после сжатия контекста читать вместе с `DECISIONS.md`, `OPEN_QUESTIONS.md` и `stage-01/PROGRESS.md`.
+> Обновляется по мере выполнения этапов. Перед продолжением после сжатия контекста читать вместе с `DECISIONS.md`, `OPEN_QUESTIONS.md`, `stage-01/PROGRESS.md` и `stage-02/PROGRESS.md`.
 
 ## Текущий этап
 
-**Stage 01 — AS-IS Architecture Audit: финальная доработка завершена (2026-12-15).** Основные артефакты актуализированы для публичной Андромеды `70d780f` / `v1.0.1` (17 миграций, head `d1f4c7a92b60`); исторический снимок `1183cfc` сохранён в `stage-01/historical/snapshot-1183cfc/`. Stage 02 **не начат**. Публикация — ветка `db-v2/stage-01-audit` публичного `artemnoor/andromeda-db-research`; `main` и `stage-01…stage-11` не изменяются; deployment не запускается.
+**Stage 02 — концептуальная предметная модель: завершён (2026-12-15), CONDITIONAL GO; Stage 03 не начат.** Stage 01 завершён ранее в доступном безопасном объёме для публичной Андромеды `70d780f` / `v1.0.1` (17 миграций, head `d1f4c7a92b60`); исторический снимок `1183cfc` сохранён в `stage-01/historical/snapshot-1183cfc/`. Stage 02 опубликован в ветке `db-v2/stage-02-domain-model` от `d657348`; `main` и `stage-01…stage-11` не изменяются; deployment не запускается.
 
 ## Происхождение проверенных версий
 
@@ -35,3 +35,17 @@
 - Классификация текущего bundle не импортирована (в bundle отсутствует); historical v3 классификация (14 915/4 240 needs_review) сохранена отдельно.
 - Публичная редакция исключает внутренние/legacy-материалы, сырые дампы/метаданные, локальные пути/инфраструктуру (`stage-01/EXCLUDED_MATERIALS.md`).
 - Итоговое решение Stage 01: **CONDITIONAL GO** (`stage-01/GO-NO-GO.md`); Stage 02 ожидает отдельного запуска с учётом условий.
+
+## Stage 02 — концептуальная предметная модель (2026-12-15)
+
+- **Ветка:** `db-v2/stage-02-domain-model`; база — `db-v2/stage-01-audit` `d657348e07eefe6c0432b76430ee47afd743df93`; продукт `70d780f3d0c59f3ca2b6b8428136d039af93cfd7` (`v1.0.1`, head `d1f4c7a92b60`).
+- **Пакет:** `db-v2/stage-02/` — `README.md`, `domain-model.json`, `domain-model.schema.json`, `entities.csv`, `attributes.csv`, `relationships.csv`, `business-invariants.csv`, `problem-traceability.csv`, `requirements-traceability.csv`, `research-scenario-mapping.csv`, `research-hypotheses-mapping.csv`, `university-validation.md`, `alternatives.md`, ADR, tests/fixtures/raw-results.
+- **Масштаб:** 14 доменов; 96 сущностей/понятий; 657 атрибутов; 190 связей; 50 инвариантов (32 executable + 18 conceptual); 66 требований; 54 жизненных цикла; 26 свидетельств.
+- **Проверка:** модель/схема — 0 issues; pytest — фактические counts в `stage-02/raw-results/test-summary.json`; реальный bundle МГТУ — 940 пулов/2571 связь/7356 сумма пулов/10758 наивное соединение; реальные срезы МГТУ/ИТМО/УрФУ — 0 issues.
+- **Трассировка:** 29/29 публичных проблем Stage 01; 87/87 сценариев (55/29/2/1 сохранены); 48/48 гипотез (25/13/10); 57 AS-IS→TO-BE.
+- **Ограничения:** T45 (независимая слепая разметка нового вуза) открыта; полные учебные планы/места/стоимость ИТМО и УрФУ не проверены; реальное совместное соглашение не найдено (синтетический тест); две таксономии 16/22 — открыто; 18 инвариантов conceptual; production/БД/бэкапы не проверялись; P-04/P-21/P-26/P-27/P-32 требуют Stage 03/05.
+- **Решение:** CONDITIONAL GO; Stage 03 не начат.
+
+## Stage 03 ожидает
+
+Решения по системе-источнику/веткам Alembic, production-проверку/parity/backup, физическую реализацию модели (типы/индексы/JSONB/очереди/RLS), retention/rate limit, поиск/редактор/пользовательский контур, независимую разметку T45, полную проверку планов/мест ИТМО/УрФУ.

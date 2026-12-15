@@ -1,0 +1,81 @@
+{
+  "fixture_id": "temporal-cases",
+  "synthetic": true,
+  "assertions": [
+    {
+      "id": "TA-1",
+      "value": 50000,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-09-01",
+      "status": "accepted",
+      "recorded_at": "2025-12-01T00:00:00+00:00",
+      "published_at": "2025-12-02T00:00:00+00:00"
+    },
+    {
+      "id": "TA-2",
+      "value": 70000,
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-09-01",
+      "status": "accepted",
+      "recorded_at": "2026-02-01T00:00:00+00:00",
+      "published_at": "2026-02-02T00:00:00+00:00"
+    },
+    {
+      "id": "TA-3",
+      "value": 50000,
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-09-01",
+      "status": "superseded",
+      "recorded_at": "2025-12-01T00:00:00+00:00",
+      "published_at": "2025-12-02T00:00:00+00:00"
+    }
+  ],
+  "correction": {
+    "id": "TA-4",
+    "value": 52000,
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-09-01",
+    "status": "accepted",
+    "recorded_at": "2026-06-01T00:00:00+00:00",
+    "published_at": "2026-06-02T00:00:00+00:00"
+  },
+  "questions": [
+    {
+      "id": "TQ-1",
+      "kind": "in_force",
+      "as_of": "2026-05-01",
+      "expected": 50000
+    },
+    {
+      "id": "TQ-2",
+      "kind": "in_force",
+      "as_of": "2026-10-01",
+      "expected": 70000
+    },
+    {
+      "id": "TQ-3",
+      "kind": "known",
+      "as_of": "2026-01-15",
+      "expected_ids": [
+        "TA-1",
+        "TA-3"
+      ]
+    },
+    {
+      "id": "TQ-4",
+      "kind": "published",
+      "as_of": "2026-01-15",
+      "expected_ids": [
+        "TA-1",
+        "TA-3"
+      ]
+    }
+  ],
+  "unknown_period": {
+    "id": "TA-5",
+    "value": 90000,
+    "valid_from": null,
+    "valid_to": null,
+    "status": "accepted"
+  }
+}

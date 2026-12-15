@@ -1,0 +1,427 @@
+{
+  "fixture_id": "provenance-conflict",
+  "synthetic": true,
+  "note": "Synthetic instance built from the §12 two-official-sources scenario; base ontology/values are illustrative.",
+  "context": {},
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:x",
+      "properties": {
+        "official_name": "Тестовый университет",
+        "organization_kind": "university",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:department",
+      "properties": {
+        "code": "department",
+        "name": "Кафедра",
+        "definition": "Подразделение."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:x:1",
+      "properties": {
+        "name": "Кафедра 1",
+        "unit_type_id": "unittype:department",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-001",
+      "instance_id": "level:bachelor",
+      "properties": {
+        "code": "bachelor",
+        "name": "Бакалавриат",
+        "ordinal": 1,
+        "definition": "Уровень."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-004",
+      "instance_id": "direction:x:01.03.02",
+      "properties": {
+        "organization_ref": "org:x",
+        "level_ref": "level:bachelor",
+        "official_code": "01.03.02",
+        "name": "Прикладная математика и информатика",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-001",
+      "instance_id": "source:x:price",
+      "properties": {
+        "source_key": "x-price",
+        "name": "Официальный прайс-лист",
+        "source_type": "official_site",
+        "authority_level": "official_primary",
+        "publisher_ref": "org:x",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-002",
+      "instance_id": "artifact:x:price:2026",
+      "properties": {
+        "source_ref": "source:x:price",
+        "requested_url": "https://example.org/price.pdf",
+        "final_url": "https://example.org/price.pdf",
+        "fetched_at": "2026-10-02T00:00:00+00:00",
+        "content_type": "application/pdf",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "byte_size": 12345,
+        "http_status": 200,
+        "storage_status": "stored",
+        "artifact_kind": "pdf"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-003",
+      "instance_id": "document:x:price",
+      "properties": {
+        "issuer_ref": "org:x",
+        "title": "Стоимость обучения на 2026/2027",
+        "document_number": "123",
+        "document_type": "price_list",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-004",
+      "instance_id": "edition:x:price:2026",
+      "properties": {
+        "document_ref": "document:x:price",
+        "edition_label": "2026.1",
+        "approval_date": "2026-01-20",
+        "publication_date": "2026-01-21",
+        "effective_period": {
+          "start": "2026-09-01",
+          "end": "2027-09-01"
+        },
+        "status": "active",
+        "content_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "artifact_refs": [
+          "artifact:x:price:2026"
+        ]
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-09-01",
+      "published_at": "2026-01-21T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-005",
+      "instance_id": "fragment:x:price:row2",
+      "properties": {
+        "edition_ref": "edition:x:price:2026",
+        "artifact_ref": "artifact:x:price:2026",
+        "locator_type": "row",
+        "locator_value": "table 1, row 2",
+        "quoted_text": "01.03.02 699 000",
+        "fragment_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "availability_status": "available"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-006",
+      "instance_id": "observation:x:price:2026",
+      "properties": {
+        "artifact_ref": "artifact:x:price:2026",
+        "fragment_ref": "fragment:x:price:row2",
+        "dataset_name": "tuition",
+        "extraction_method": "parser",
+        "observed_at": "2026-10-02T00:00:00+00:00",
+        "raw_value": "01.03.02 | 699 000",
+        "extraction_status": "ok",
+        "recorded_at": "2026-10-02T00:00:05+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-007",
+      "instance_id": "claim:x:price:699",
+      "properties": {
+        "subject_ref": "direction:x:01.03.02",
+        "predicate": "tuition_amount",
+        "value": "699000 RUB",
+        "scope_refs": [
+          "org:x"
+        ],
+        "valid_period": {
+          "start": "2026-09-01",
+          "end": "2027-09-01"
+        },
+        "observation_ref": "observation:x:price:2026",
+        "claim_status": "candidate",
+        "version": "1"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-007",
+      "instance_id": "claim:x:price:720",
+      "properties": {
+        "subject_ref": "direction:x:01.03.02",
+        "predicate": "tuition_amount",
+        "value": "720000 RUB",
+        "scope_refs": [
+          "org:x"
+        ],
+        "valid_period": {
+          "start": "2026-09-01",
+          "end": "2027-09-01"
+        },
+        "observation_ref": "observation:x:price:2026",
+        "claim_status": "conflicted",
+        "version": "2"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-008",
+      "instance_id": "evidence:x:price:699",
+      "properties": {
+        "claim_ref": "claim:x:price:699",
+        "observation_ref": "observation:x:price:2026",
+        "fragment_ref": "fragment:x:price:row2",
+        "evidence_role": "supports",
+        "strength": "primary",
+        "quoted_text": "699 000",
+        "availability_status": "available",
+        "created_at": "2026-10-02T00:00:06+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-008",
+      "instance_id": "evidence:x:price:720:missing",
+      "properties": {
+        "claim_ref": "claim:x:price:720",
+        "evidence_role": "supports",
+        "strength": "weak",
+        "availability_status": "missing",
+        "created_at": "2026-10-02T00:00:07+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-009",
+      "instance_id": "contradiction:x:price",
+      "properties": {
+        "subject_ref": "direction:x:01.03.02",
+        "predicate": "tuition_amount",
+        "claim_refs": [
+          "claim:x:price:699",
+          "claim:x:price:720"
+        ],
+        "scope_refs": [
+          "org:x"
+        ],
+        "status": "resolved",
+        "detected_at": "2026-10-02T00:00:08+00:00",
+        "resolution_note": "Официальный прайс-лист имеет приоритет; второе значение сохранено как конфликтующее."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-011",
+      "instance_id": "policy:x:source-priority",
+      "properties": {
+        "policy_key": "official-primary-first",
+        "scope": "tuition",
+        "source_rank_rules": {
+          "official_primary": 1,
+          "official_secondary": 2,
+          "aggregator": 3
+        },
+        "version": "1",
+        "status": "active",
+        "tie_breaker": "editorial_decision"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-001",
+      "instance_id": "actor:editor:1",
+      "properties": {
+        "actor_kind": "editor",
+        "display_name": "редактор",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-007",
+      "instance_id": "decision:x:price",
+      "properties": {
+        "decision_kind": "resolve",
+        "target_refs": [
+          "contradiction:x:price"
+        ],
+        "actor_ref": "actor:editor:1",
+        "decided_at": "2026-10-03T00:00:00+00:00",
+        "rationale": "Приоритет официального прайс-листа",
+        "evidence_refs": [
+          "evidence:x:price:699"
+        ],
+        "status": "effective"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "decided_at": "2026-10-03T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRV-010",
+      "instance_id": "fact:x:price:699",
+      "properties": {
+        "claim_refs": [
+          "claim:x:price:699"
+        ],
+        "subject_ref": "direction:x:01.03.02",
+        "predicate": "tuition_amount",
+        "accepted_value": "699000 RUB",
+        "scope_refs": [
+          "org:x"
+        ],
+        "valid_period": {
+          "start": "2026-09-01",
+          "end": "2027-09-01"
+        },
+        "decision_ref": "decision:x:price",
+        "status": "accepted"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-09-01"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:x",
+      "target_id": "unit:x:1"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:x:1",
+      "target_id": "unittype:department"
+    },
+    {
+      "relationship_id": "REL-018",
+      "source_id": "direction:x:01.03.02",
+      "target_id": "org:x"
+    },
+    {
+      "relationship_id": "REL-020",
+      "source_id": "direction:x:01.03.02",
+      "target_id": "level:bachelor"
+    },
+    {
+      "relationship_id": "REL-106",
+      "source_id": "artifact:x:price:2026",
+      "target_id": "source:x:price"
+    },
+    {
+      "relationship_id": "REL-107",
+      "source_id": "edition:x:price:2026",
+      "target_id": "document:x:price"
+    },
+    {
+      "relationship_id": "REL-108",
+      "source_id": "edition:x:price:2026",
+      "target_id": "artifact:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-110",
+      "source_id": "fragment:x:price:row2",
+      "target_id": "edition:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-111",
+      "source_id": "fragment:x:price:row2",
+      "target_id": "artifact:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-112",
+      "source_id": "observation:x:price:2026",
+      "target_id": "artifact:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-113",
+      "source_id": "observation:x:price:2026",
+      "target_id": "fragment:x:price:row2"
+    },
+    {
+      "relationship_id": "REL-114",
+      "source_id": "claim:x:price:699",
+      "target_id": "observation:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-114",
+      "source_id": "claim:x:price:720",
+      "target_id": "observation:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-115",
+      "source_id": "evidence:x:price:699",
+      "target_id": "claim:x:price:699"
+    },
+    {
+      "relationship_id": "REL-116",
+      "source_id": "evidence:x:price:699",
+      "target_id": "fragment:x:price:row2"
+    },
+    {
+      "relationship_id": "REL-117",
+      "source_id": "evidence:x:price:699",
+      "target_id": "observation:x:price:2026"
+    },
+    {
+      "relationship_id": "REL-115",
+      "source_id": "evidence:x:price:720:missing",
+      "target_id": "claim:x:price:720"
+    },
+    {
+      "relationship_id": "REL-118",
+      "source_id": "contradiction:x:price",
+      "target_id": "claim:x:price:699"
+    },
+    {
+      "relationship_id": "REL-118",
+      "source_id": "contradiction:x:price",
+      "target_id": "claim:x:price:720"
+    },
+    {
+      "relationship_id": "REL-160",
+      "source_id": "decision:x:price",
+      "target_id": "actor:editor:1"
+    },
+    {
+      "relationship_id": "REL-119",
+      "source_id": "contradiction:x:price",
+      "target_id": "decision:x:price"
+    },
+    {
+      "relationship_id": "REL-120",
+      "source_id": "fact:x:price:699",
+      "target_id": "claim:x:price:699"
+    },
+    {
+      "relationship_id": "REL-121",
+      "source_id": "fact:x:price:699",
+      "target_id": "decision:x:price"
+    }
+  ]
+}

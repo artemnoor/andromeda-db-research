@@ -1,0 +1,461 @@
+{
+  "fixture_id": "admission-places-cases",
+  "synthetic": true,
+  "note": "Synthetic formal cases derived from P-04 semantics; numbers 7356/10758 are separately checked on the real bundle.",
+  "cases": [
+    {
+      "id": "AP-01",
+      "title": "Один общий пул на несколько предложений",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 100,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "shared_pool",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1",
+            "O2"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1",
+            "O2"
+          ],
+          "expected_status": "exact",
+          "expected_value": 100
+        },
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "expected_status": "exact",
+          "expected_value": 100
+        }
+      ]
+    },
+    {
+      "id": "AP-02",
+      "title": "Отдельные пулы для каждой программы",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "A2",
+          "quantity": 60,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O2"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1",
+            "O2"
+          ],
+          "expected_status": "exact",
+          "expected_value": 120
+        },
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "expected_status": "exact",
+          "expected_value": 60
+        }
+      ]
+    },
+    {
+      "id": "AP-03",
+      "title": "Общий конкурс на несколько направлений",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 100,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "joint_competition",
+          "target_scope_type": "direction",
+          "target_refs": [
+            "D1",
+            "D2"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "D1",
+            "D2"
+          ],
+          "expected_status": "exact",
+          "expected_value": 100
+        }
+      ]
+    },
+    {
+      "id": "AP-04",
+      "title": "Частично известные места",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 50,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "A2",
+          "quantity": {
+            "status": "unknown"
+          },
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O2"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1",
+            "O2"
+          ],
+          "expected_status": "partial_lower_bound",
+          "expected_lower_bound": 50
+        }
+      ]
+    },
+    {
+      "id": "AP-05",
+      "title": "Неизвестное пересечение",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 100,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "unknown",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1",
+            "O2"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "A2",
+          "quantity": 50,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "unknown",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O2",
+            "O3"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "expected_status": "indeterminate",
+          "expected_value": null
+        }
+      ]
+    },
+    {
+      "id": "AP-06",
+      "title": "Изменение количества мест после публикации",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 50,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-09-01"
+        },
+        {
+          "id": "A2",
+          "quantity": 70,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted",
+          "valid_from": "2026-09-01",
+          "valid_to": "2027-01-01"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "as_of": "2026-06-01",
+          "expected_status": "exact",
+          "expected_value": 50
+        },
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "as_of": "2026-10-01",
+          "expected_status": "exact",
+          "expected_value": 70
+        }
+      ]
+    },
+    {
+      "id": "AP-07",
+      "title": "Отдельные категории квот внутри общего итога",
+      "allocations": [
+        {
+          "id": "TOTAL",
+          "quantity": 100,
+          "quantity_semantics": "total",
+          "distribution_kind": "aggregate",
+          "target_scope_type": "pool",
+          "target_refs": [
+            "P1"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "Q1",
+          "quantity": 20,
+          "quantity_semantics": "quota_component",
+          "distribution_kind": "child_allocation",
+          "target_scope_type": "pool",
+          "target_refs": [
+            "P1"
+          ],
+          "parent": "TOTAL",
+          "status": "accepted"
+        },
+        {
+          "id": "Q2",
+          "quantity": 30,
+          "quantity_semantics": "quota_component",
+          "distribution_kind": "child_allocation",
+          "target_scope_type": "pool",
+          "target_refs": [
+            "P1"
+          ],
+          "parent": "TOTAL",
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "P1"
+          ],
+          "expected_status": "exact",
+          "expected_value": 100
+        }
+      ]
+    },
+    {
+      "id": "AP-08",
+      "title": "Конфликт официальных документов",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 100,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "A2",
+          "quantity": 120,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "disputed"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "expected_status": "exact",
+          "expected_value": 100,
+          "note": "disputed value is preserved but not accepted"
+        }
+      ]
+    },
+    {
+      "id": "AP-09",
+      "title": "Отсутствие значения",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": {
+            "status": "unknown"
+          },
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "expected_status": "indeterminate",
+          "expected_value": null
+        }
+      ]
+    },
+    {
+      "id": "AP-10",
+      "title": "Нулевое количество",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 0,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "independent",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O1"
+          ],
+          "expected_status": "exact",
+          "expected_value": 0
+        }
+      ]
+    },
+    {
+      "id": "AP-11",
+      "title": "Пересечение доказано непересекающимся",
+      "allocations": [
+        {
+          "id": "A1",
+          "quantity": 40,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "intersecting",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O1",
+            "O2"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "A2",
+          "quantity": 30,
+          "quantity_semantics": "official_asserted",
+          "distribution_kind": "intersecting",
+          "target_scope_type": "offering",
+          "target_refs": [
+            "O2",
+            "O3"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "overlaps": [
+        {
+          "allocation_a_ref": "A1",
+          "allocation_b_ref": "A2",
+          "overlap_kind": "disjoint"
+        }
+      ],
+      "queries": [
+        {
+          "target_ids": [
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "expected_status": "exact",
+          "expected_value": 70
+        }
+      ]
+    },
+    {
+      "id": "AP-12",
+      "title": "Нет распределений",
+      "allocations": [],
+      "overlaps": [],
+      "queries": [
+        {
+          "target_ids": [
+            "O9"
+          ],
+          "expected_status": "not_applicable",
+          "expected_value": null
+        }
+      ]
+    }
+  ]
+}

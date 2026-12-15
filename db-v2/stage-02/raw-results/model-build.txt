@@ -1,0 +1,10 @@
+{
+  "domains": 14,
+  "entities": 96,
+  "attributes": 657,
+  "relationships": 190,
+  "invariants": 50,
+  "requirements": 66,
+  "evidence": 26,
+  "lifecycles": 54
+}

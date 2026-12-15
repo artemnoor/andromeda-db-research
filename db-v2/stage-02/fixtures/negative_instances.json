@@ -1,0 +1,284 @@
+{
+  "fixture_id": "negative-instances",
+  "note": "Each case must fail with the named code; the engine may report additional issues.",
+  "cases": [
+    {
+      "id": "NEG-01",
+      "expected": "DUPLICATE_INSTANCE",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          },
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "Y",
+              "organization_kind": "university",
+              "status": "active"
+            }
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-02",
+      "expected": "MISSING_REFERENCE",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          },
+          {
+            "entity_id": "ORG-003",
+            "instance_id": "unit:x",
+            "properties": {
+              "name": "U",
+              "unit_type_id": "unittype:missing",
+              "status": "active"
+            }
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-03",
+      "expected": "MISSING_MANDATORY_PROPERTY",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-04",
+      "expected": "INVALID_LIFECYCLE_STATE",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "on_fire"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-05",
+      "expected": "UNKNOWN_PROPERTY",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active",
+              "unknown_field": 1
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-06",
+      "expected": "TEMPORAL_ORDER",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-10-01T00:00:00+00:00",
+            "observed_at": "2026-10-02T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-07",
+      "expected": "INVALID_INTERVAL",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00",
+            "valid_from": "2026-02-01",
+            "valid_to": "2026-01-01"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-08",
+      "expected": "UNKNOWN_ENTITY",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-999",
+            "instance_id": "z",
+            "properties": {}
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-09",
+      "expected": "RELATIONSHIP_TARGET_TYPE",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          },
+          {
+            "entity_id": "ORG-003",
+            "instance_id": "unit:x",
+            "properties": {
+              "name": "U",
+              "unit_type_id": "unittype:missing",
+              "status": "active"
+            }
+          }
+        ],
+        "relationships": [
+          {
+            "relationship_id": "REL-002",
+            "source_id": "unit:x",
+            "target_id": "unit:x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NEG-10",
+      "expected": "RELEASE_MIXING",
+      "instance": {
+        "context": {
+          "release_id": "r1"
+        },
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": "X",
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00",
+            "release_id": "r2"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-11",
+      "expected": "INVALID_EPISTEMIC_STATUS",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": {
+                "status": "banana"
+              },
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "NEG-12",
+      "expected": "UNKNOWN_WITHOUT_VALUE",
+      "instance": {
+        "context": {},
+        "entities": [
+          {
+            "entity_id": "ORG-001",
+            "instance_id": "org:x",
+            "properties": {
+              "official_name": {
+                "status": "known"
+              },
+              "organization_kind": "university",
+              "status": "active"
+            },
+            "recorded_at": "2026-12-15T00:00:00+00:00"
+          }
+        ],
+        "relationships": []
+      }
+    }
+  ]
+}

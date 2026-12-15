@@ -1,0 +1,658 @@
+attribute_id,entity_id,semantic_name,definition,conceptual_type,unit,cardinality,allowed_values,unknown_semantics,applicability,temporal_characteristics,source_requirements,validation_rules,mandatory
+ATT-001-01,ORG-001,official_name,Официальное полное наименование организации в проверенной редакции.,text,,1,,unknown_not_recorded,all,validity_period,REQ-ORG-01;REQ-ORG-02,INV-ORG-002,true
+ATT-001-02,ORG-001,organization_kind,"Вид организации: университет, институт, академия, иная образовательная организация.",enum,,1,university;institute;academy;other,unknown_not_recorded,all,atemporal,REQ-ORG-01;REQ-ORG-02,,true
+ATT-001-03,ORG-001,legal_form,Организационно-правовая форма по официальному документу; не выводится из названия.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-01;REQ-ORG-02,,false
+ATT-001-04,ORG-001,official_site,"Официальный сайт; ссылка, а не доказательство всех сведений.",text,,1,,not_stated,all,atemporal,REQ-ORG-01;REQ-ORG-02,,false
+ATT-001-05,ORG-001,status,"Состояние организации: действует, реорганизуется, ликвидирована, статус неизвестен.",enum,,1,active;reorganizing;closed;unknown,unknown_not_recorded,all,validity_period,REQ-ORG-01;REQ-ORG-02,,true
+ATT-001-06,ORG-001,registration_identifiers,Официальные регистрационные реквизиты (ИНН/ОГРН) при наличии; не издаются автоматически.,text,,0..*,,not_stated,all,atemporal,REQ-ORG-01;REQ-ORG-02,,false
+ATT-002-01,ORG-002,legal_name,Официальное наименование внешней организации.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-02;REQ-ADM-05,,true
+ATT-002-02,ORG-002,inn,ИНН как строковый официальный идентификатор; ведущие нули сохраняются.,code,,1,,not_stated,all,atemporal,REQ-ORG-02;REQ-ADM-05,INV-IDN-001,false
+ATT-002-03,ORG-002,kpp,КПП как строковый реквизит; не является глобальным ID.,code,,1,,not_stated,all,atemporal,REQ-ORG-02;REQ-ADM-05,,false
+ATT-002-04,ORG-002,ogrn,ОГРН как строковый реквизит; не является глобальным ID.,code,,1,,not_stated,all,atemporal,REQ-ORG-02;REQ-ADM-05,,false
+ATT-002-05,ORG-002,organization_role,"Роль в конкретном отношении: target_customer, employer, partner, issuer, source_operator.",enum,,1..*,target_customer;employer;partner;issuer;source_operator;other,unknown_not_recorded,all,atemporal,REQ-ORG-02;REQ-ADM-05,,true
+ATT-002-06,ORG-002,status,Действует/прекратила деятельность/неизвестно.,enum,,1,active;closed;unknown,unknown_not_recorded,all,validity_period,REQ-ORG-02;REQ-ADM-05,,false
+ATT-003-01,ORG-003,name,Наименование подразделения в проверенной редакции; исторические/альтернативные имена — Designation.,text,,1,,unknown_not_recorded,all,validity_period,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,true
+ATT-003-02,ORG-003,unit_type_id,"Ссылка на тип подразделения (факультет, институт, кафедра, мегафакультет, филиал, иное).",reference,,1,ORG-004,unknown_not_recorded,all,atemporal,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,true
+ATT-003-03,ORG-003,official_code,Локальный официальный код/аббревиатура; уникален только в области организации.,code,,1,,not_stated,all,atemporal,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,false
+ATT-003-04,ORG-003,status,Действует/реорганизовано/закрыто/неизвестно.,enum,,1,active;reorganized;closed;unknown,unknown_not_recorded,all,validity_period,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,true
+ATT-003-05,ORG-003,branch_status,"Статус подразделения: основное подразделение, филиал, отдельное юрлицо или неизвестно; не совпадает с типом «институт/факультет».",enum,,1,main_unit;branch;separate_legal_entity;unknown,unknown,all,atemporal,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,false
+ATT-003-06,ORG-003,description,Назначение/профиль подразделения по источнику.,text,,1,,not_stated,all,atemporal,REQ-ORG-01;REQ-ORG-03;REQ-PRG-03,,false
+ATT-004-01,ORG-004,code,"Машинный код типа: faculty, institute, department, mega_faculty, branch, center, laboratory, other.",code,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-03;REQ-EXT-02,,true
+ATT-004-02,ORG-004,name,Человекочитаемое название типа.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-03;REQ-EXT-02,,true
+ATT-004-03,ORG-004,definition,Предметное определение типа и его отличий от смежных типов.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-03;REQ-EXT-02,,true
+ATT-004-04,ORG-004,allowed_parent_types,"Типы, в которые данный тип может административно входить; пусто — ограничение не задано явно.",code,,0..*,ORG-004,not_stated,all,atemporal,REQ-ORG-03;REQ-EXT-02,,false
+ATT-005-01,ORG-005,relation_kind,Семантика отношения (не взаимозаменяемые виды).,enum,,1,legal_membership;administrative_subordination;territorial_affiliation;program_participation;academic_responsibility;ownership;other,unknown_not_recorded,all,validity_period,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,INV-ORG-001,true
+ATT-005-02,ORG-005,from_organization_id,Организация-источник отношения (если применимо).,reference,,1,ORG-001,not_applicable,all,atemporal,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,,false
+ATT-005-03,ORG-005,from_unit_id,Подразделение-источник отношения (если применимо).,reference,,1,ORG-003,not_applicable,all,atemporal,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,,false
+ATT-005-04,ORG-005,to_organization_id,Организация-цель отношения (если применимо).,reference,,1,ORG-001,not_applicable,all,atemporal,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,,false
+ATT-005-05,ORG-005,to_unit_id,Подразделение-цель отношения (если применимо).,reference,,1,ORG-003,not_applicable,all,atemporal,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,,false
+ATT-005-06,ORG-005,valid_period,Период действия отношения; открытая граница выражается явно.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,INV-TMP-001,true
+ATT-005-07,ORG-005,verification_status,Подтверждено/не проверено/требует проверки.,enum,,1,verified;unverified;needs_review,unknown_not_recorded,all,atemporal,REQ-ORG-04;REQ-ORG-05;REQ-TMP-02,,true
+ATT-006-01,ORG-006,name,"Название кампуса/площадки в источнике (например, «кампус в Новокольцовском»).",text,,1,,unknown_not_recorded,all,atemporal,REQ-ORG-06;REQ-PRG-03,,true
+ATT-006-02,ORG-006,address,Адрес/описание местоположения; может быть неполным.,text,,1,,not_stated,all,atemporal,REQ-ORG-06;REQ-PRG-03,,false
+ATT-006-03,ORG-006,city,Город; не выводится из названия вуза.,text,,1,,not_stated,all,atemporal,REQ-ORG-06;REQ-PRG-03,,false
+ATT-006-04,ORG-006,region,Регион/субъект; важен для области применимости и целевого приёма.,text,,1,,not_stated,all,atemporal,REQ-ORG-06;REQ-PRG-03,,false
+ATT-006-05,ORG-006,coordinates,"Географические координаты, если доступны; пара широта/долгота.",text,,1,,not_stated,all,atemporal,REQ-ORG-06;REQ-PRG-03,,false
+ATT-006-06,ORG-006,status,Действует/закрыт/планируется/неизвестно.,enum,,1,active;closed;planned;unknown,unknown_not_recorded,all,validity_period,REQ-ORG-06;REQ-PRG-03,,false
+ATT-007-01,ORG-007,designation_value,Строковое наименование/обозначение.,text,,1,,unknown_not_recorded,all,validity_period,REQ-IDN-02;REQ-ORG-02,,true
+ATT-007-02,ORG-007,designation_kind,"Вид обозначения: official, short, former, alternative, transliteration, foreign_language.",enum,,1,official;short;former;alternative;transliteration;foreign_language,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-ORG-02,,true
+ATT-007-03,ORG-007,language,Язык обозначения (BCP-47 или человекочитаемый код).,code,,1,,not_stated,all,atemporal,REQ-IDN-02;REQ-ORG-02,,false
+ATT-007-04,ORG-007,valid_period,"Период, когда обозначение применялось; неизвестный период выражается явно.",date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-IDN-02;REQ-ORG-02,INV-TMP-001,false
+ATT-007-05,ORG-007,subject_ref,"Объект, которому принадлежит обозначение (организация/подразделение/программа/дисциплина).",reference,,1,ORG-001;ORG-003;PRG-004;PRG-005;CUR-005,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-ORG-02,,true
+ATT-007-06,ORG-007,status,Активное/историческое/непроверенное.,enum,,1,active;historical;unverified,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-ORG-02,,true
+ATT-008-01,ORG-008,scheme,"Схема/тип идентификатора (например, okco, local_program_code, monitoring_id, document_number).",code,,1,,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,,true
+ATT-008-02,ORG-008,publisher_ref,"Издатель/реестр, в области которого действует значение.",reference,,1,ORG-001;ORG-002;PRV-001,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,,true
+ATT-008-03,ORG-008,value,Значение идентификатора как строка; ведущие нули сохраняются.,code,,1,,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,,true
+ATT-008-04,ORG-008,subject_ref,"Объект, который идентифицируется.",reference,,1,ORG-001;ORG-003;PRG-004;PRG-005;CUR-001;PRV-003,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,,true
+ATT-008-05,ORG-008,valid_period,Период действия/использования идентификатора.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,,false
+ATT-008-06,ORG-008,verification_status,Подтверждён/кандидат/отклонён/не проверен.,enum,,1,verified;candidate;rejected;unverified,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-ORG-02;REQ-PRG-02,INV-IDN-001,true
+ATT-009-01,ORG-009,title,Название соглашения/договора.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-04;REQ-ORG-05,,true
+ATT-009-02,ORG-009,program_ref,Совместная образовательная программа.,reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-PRG-04;REQ-ORG-05,,true
+ATT-009-03,ORG-009,agreement_document_edition_ref,Редакция документа соглашения (не просто URL); может быть не указана/недоступна.,reference,,1,PRV-004,not_stated,all,atemporal,REQ-PRG-04;REQ-ORG-05,,false
+ATT-009-04,ORG-009,participants,"Организации-участники с ролями (ведущая, партнёр, выдающая документ); выражается отношениями участия.",reference,,2..*,ORG-001,unknown_not_recorded,all,atemporal,REQ-PRG-04;REQ-ORG-05,,true
+ATT-009-05,ORG-009,valid_period,Период действия соглашения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-04;REQ-ORG-05,INV-TMP-001,false
+ATT-009-06,ORG-009,status,Проект/действует/прекращено/неизвестно.,enum,,1,draft;active;terminated;unknown,unknown_not_recorded,all,atemporal,REQ-PRG-04;REQ-ORG-05,,true
+ATT-010-01,PRG-001,code,Код уровня в справочнике.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-UNC-01,,true
+ATT-010-02,PRG-001,name,Название уровня.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-UNC-01,,true
+ATT-010-03,PRG-001,ordinal,"Порядок уровня для отображения/сравнения, если задан.",integer,,1,,not_stated,all,atemporal,REQ-PRG-01;REQ-UNC-01,,false
+ATT-010-04,PRG-001,definition,Определение и границы уровня.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-UNC-01,,true
+ATT-011-01,PRG-002,classifier_key,"Ключ классификатора (например, OKSO, federal_direction_list).",code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-IDN-01,,true
+ATT-011-02,PRG-002,classifier_version,Версия классификатора; без неё код неоднозначен.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-IDN-01,,true
+ATT-011-03,PRG-002,code,Код направления/специальности как строка.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-IDN-01,,true
+ATT-011-04,PRG-002,name,Официальное наименование записи классификатора.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-IDN-01,,true
+ATT-011-05,PRG-002,level_ref,"Уровень образования, к которому относится запись.",reference,,1,PRG-001,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-IDN-01,,true
+ATT-011-06,PRG-002,standard_ref,"Ссылка на образовательный стандарт, если он связан с записью.",reference,,1,PRG-003,not_stated,all,atemporal,REQ-PRG-02;REQ-IDN-01,,false
+ATT-012-01,PRG-003,standard_code,Код/обозначение стандарта.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-PRV-01,,true
+ATT-012-02,PRG-003,standard_name,Официальное название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-PRV-01,,true
+ATT-012-03,PRG-003,version_label,Версия/редакция стандарта.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-PRV-01,,true
+ATT-012-04,PRG-003,document_edition_ref,Редакция официального документа стандарта; может быть неизвестна/недоступна.,reference,,1,PRV-004,not_stated,all,atemporal,REQ-PRG-02;REQ-PRV-01,,false
+ATT-012-05,PRG-003,level_ref,Уровень образования.,reference,,1,PRG-001,unknown_not_recorded,all,atemporal,REQ-PRG-02;REQ-PRV-01,,true
+ATT-012-06,PRG-003,effective_period,Период действия стандарта; открытая/неизвестная граница выражается явно.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-02;REQ-PRV-01,,false
+ATT-013-01,PRG-004,organization_ref,"Организация, реализующая направление.",reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,,true
+ATT-013-02,PRG-004,classifier_entry_ref,"Запись внешнего классификатора, если применима.",reference,,1,PRG-002,not_applicable,all,atemporal,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,,false
+ATT-013-03,PRG-004,level_ref,Уровень образования.,reference,,1,PRG-001,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,,true
+ATT-013-04,PRG-004,official_code,"Официальный код классификатора направления/специальности (например, 01.03.02); локальные коды программ/профилей — ExternalIdentifier/PRG-006.profile_code.",code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,INV-PRG-001,true
+ATT-013-05,PRG-004,name,Наименование направления в организации/документе.,text,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,,true
+ATT-013-06,PRG-004,status,Открыто/приостановлено/закрыто/неизвестно.,enum,,1,active;suspended;closed;unknown,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-02;REQ-IDN-01,,false
+ATT-014-01,PRG-005,owning_organizations,"Организация(и), ответственные за программу; для совместной — несколько с ролями.",reference,,1..*,ORG-001,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,true
+ATT-014-02,PRG-005,direction_ref,"Направление в организации, к которому относится программа.",reference,,1,PRG-004,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,true
+ATT-014-03,PRG-005,name,Наименование программы в проверенной редакции; исторические имена — Designation.,text,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,true
+ATT-014-04,PRG-005,program_kind,"Вид: основная, совместная, сетевая, дополнительная (в применимой части).",enum,,1,main;joint;network;additional;other,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,true
+ATT-014-05,PRG-005,status,Открыта/приостановлена/закрыта/неизвестно.,enum,,1,active;suspended;closed;unknown,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,false
+ATT-014-06,PRG-005,first_admission_year,"Первый год приёма, если известен.",integer,,1,,not_stated,all,atemporal,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,false
+ATT-014-07,PRG-005,description,Описание программы по источнику; не заменяет учебный план.,text,,1,,not_stated,all,atemporal,REQ-PRG-01;REQ-PRG-03;REQ-PRG-04,,false
+ATT-015-01,PRG-006,program_ref,"Программа, к которой относится профиль.",reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-03,,true
+ATT-015-02,PRG-006,name,Название профиля/специализации.,text,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-03,,true
+ATT-015-03,PRG-006,profile_code,"Локальный код профиля, если есть; не глобальный ID.",code,,1,,not_stated,all,atemporal,REQ-PRG-01;REQ-PRG-03,,false
+ATT-015-04,PRG-006,profile_kind,"Вид: profile, specialization, track, minor, other.",enum,,1,profile;specialization;track;minor;other,unknown_not_recorded,all,atemporal,REQ-PRG-01;REQ-PRG-03,,true
+ATT-015-05,PRG-006,status,Действует/закрыт/неизвестно.,enum,,1,active;closed;unknown,unknown_not_recorded,all,validity_period,REQ-PRG-01;REQ-PRG-03,,false
+ATT-016-01,PRG-007,program_ref,Реализуемая программа.,reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,true
+ATT-016-02,PRG-007,study_form,"Форма обучения: очная, очно-заочная, заочная (дистанционные технологии — delivery_mode).",code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,true
+ATT-016-03,PRG-007,language,Язык обучения (основной/дополнительный).,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,true
+ATT-016-04,PRG-007,delivery_mode,"Способ реализации: campus, online, distance_technologies, hybrid, other.",enum,,1,campus;online;distance_technologies;hybrid;other,not_stated,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,false
+ATT-016-05,PRG-007,duration,Срок обучения (месяцы/годы) с единицей.,duration_months,,1,,not_stated,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,false
+ATT-016-06,PRG-007,campus_refs,"Кампус(ы), где реализуется программа.",reference,,0..*,ORG-006,not_stated,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,false
+ATT-016-07,PRG-007,delivering_units,Подразделения-исполнители/ответственные; роли задаются отношениями.,reference,,0..*,ORG-003,unknown_not_recorded,all,atemporal,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,false
+ATT-016-08,PRG-007,status,Действует/приостановлена/закрыта/неизвестно.,enum,,1,active;suspended;closed;unknown,unknown_not_recorded,all,validity_period,REQ-PRG-03;REQ-PRG-05;REQ-ORG-05,,false
+ATT-017-01,PRG-008,source_program_ref,Исходная программа.,reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-PRG-05,,true
+ATT-017-02,PRG-008,target_program_ref,Целевая программа.,reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-PRG-05,,true
+ATT-017-03,PRG-008,relation_type,"Тип отношения: successor, variant, joint, equivalent, other.",enum,,1,successor;variant;joint;equivalent;other,unknown_not_recorded,all,atemporal,REQ-PRG-05,,true
+ATT-017-04,PRG-008,valid_period,Период действия отношения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRG-05,,false
+ATT-017-05,PRG-008,status,Активно/прекращено/неизвестно.,enum,,1,active;terminated;unknown,unknown_not_recorded,all,atemporal,REQ-PRG-05,,true
+ATT-017-06,PRG-008,source_ref,Основание/свидетельство.,reference,,1,PRV-008;PRV-005,not_stated,all,atemporal,REQ-PRG-05,,false
+ATT-018-01,ADM-001,organization_ref,"Организация, проводящая кампанию.",reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-TMP-02,,true
+ATT-018-02,ADM-001,admission_year,Год приёма.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-TMP-02,,true
+ATT-018-03,ADM-001,campaign_kind,"Вид кампании: основной приём, дополнительный, целевой и т.п.",code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-TMP-02,,true
+ATT-018-04,ADM-001,education_level_ref,Уровень образования кампании.,reference,,1,PRG-001,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-TMP-02,,true
+ATT-018-05,ADM-001,title,Официальное название кампании.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-TMP-02,,true
+ATT-018-06,ADM-001,status,Планируется/идёт/завершена/отменена/неизвестно.,enum,,1,planned;active;completed;cancelled;unknown,unknown_not_recorded,all,validity_period,REQ-ADM-01;REQ-TMP-02,,false
+ATT-019-01,ADM-002,campaign_ref,"Кампания, к которой относится событие.",reference,,1,ADM-001,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-UNC-02,,true
+ATT-019-02,ADM-002,event_code,"Код этапа/события, если задан.",code,,1,,not_stated,all,atemporal,REQ-ADM-01;REQ-UNC-02,,false
+ATT-019-03,ADM-002,label,Название события/этапа.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-UNC-02,,true
+ATT-019-04,ADM-002,stage_kind,"Тип: submission, exam, publication, enrollment, other.",enum,,1,submission;exam;publication;enrollment;other,unknown_not_recorded,all,atemporal,REQ-ADM-01;REQ-UNC-02,,true
+ATT-019-05,ADM-002,time_value,Точное время/дата/период или текстовое описание; неизвестность выражается явно.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-01;REQ-UNC-02,,false
+ATT-019-06,ADM-002,date_text,Исходная текстовая формулировка срока (если точная дата не установлена).,text,,1,,not_stated,all,atemporal,REQ-ADM-01;REQ-UNC-02,,false
+ATT-020-01,ADM-003,campaign_ref,Кампания предложения.,reference,,1,ADM-001,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,true
+ATT-020-02,ADM-003,implementation_ref,"Реализация программы, к которой относится предложение.",reference,,1,PRG-007,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,true
+ATT-020-03,ADM-003,direction_ref,Направление в организации (для документов/конкурса).,reference,,1,PRG-004,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,true
+ATT-020-04,ADM-003,program_ref,Программа (если предложение относится к конкретной программе).,reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-020-05,ADM-003,department_ref,"Подразделение, указанное в документе/ответственное.",reference,,1,ORG-003,not_stated,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-020-06,ADM-003,study_form,Форма обучения предложения.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,true
+ATT-020-07,ADM-003,language,Язык обучения предложения.,code,,1,,not_stated,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-020-08,ADM-003,campus_ref,Кампус/площадка предложения.,reference,,1,ORG-006,not_stated,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-020-09,ADM-003,status,Активно/закрыто/отменено/неизвестно.,enum,,1,active;closed;cancelled;unknown,unknown_not_recorded,all,validity_period,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-020-10,ADM-003,source_locator,"Локатор строки/таблицы документа, из которого извлечено предложение.",text,,1,,not_stated,all,atemporal,REQ-ADM-02;REQ-PRG-03;REQ-TMP-02,,false
+ATT-021-01,ADM-004,code,Код формы финансирования.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03,,true
+ATT-021-02,ADM-004,name,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03,,true
+ATT-021-03,ADM-004,description,Определение и границы применимости.,text,,1,,not_stated,all,atemporal,REQ-ADM-03,,false
+ATT-022-01,ADM-005,code,Код квоты.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-05,,true
+ATT-022-02,ADM-005,name,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-05,,true
+ATT-022-03,ADM-005,scope_kind,Уровень применения: federal/regional/organization/campaign/other.,enum,,1,federal;regional;organization;campaign;other,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-05,,true
+ATT-022-04,ADM-005,description,Определение и ограничения.,text,,1,,not_stated,all,atemporal,REQ-ADM-03;REQ-ADM-05,,false
+ATT-023-01,ADM-006,code,Код категории.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-GOV-04,,true
+ATT-023-02,ADM-006,name,Название категории.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-GOV-04,,true
+ATT-023-03,ADM-006,description,Определение/условия отнесения.,text,,1,,not_stated,all,atemporal,REQ-ADM-04;REQ-GOV-04,,false
+ATT-023-04,ADM-006,sensitive,Требует ли категория особого режима/минимизации данных.,boolean,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-GOV-04,,true
+ATT-024-01,ADM-021,code,Код основания.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-04,,true
+ATT-024-02,ADM-021,name,Название основания.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-04,,true
+ATT-024-03,ADM-021,description,Определение/правовое условие.,text,,1,,not_stated,all,atemporal,REQ-ADM-03;REQ-ADM-04,,false
+ATT-024-04,ADM-021,basis_kind,"Вид: general_competition, bvi, special_right, separate_quota, target_quota, transfer, other.",enum,,1,general_competition;bvi;special_right;separate_quota;target_quota;transfer;other,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-04,,true
+ATT-024-05,ADM-021,status,Действует/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-ADM-03;REQ-ADM-04,,false
+ATT-025-01,ADM-007,campaign_ref,Кампания пула.,reference,,1,ADM-001,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,true
+ATT-025-02,ADM-007,scope_level,"Область конкурса: направление, направление+заказчик, программа, кампус, регион, иная.",code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,true
+ATT-025-03,ADM-007,funding_type_ref,Форма финансирования пула.,reference,,1,ADM-004,not_stated,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,false
+ATT-025-04,ADM-007,quota_type_ref,Вид квоты пула.,reference,,1,ADM-005,not_stated,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,false
+ATT-025-05,ADM-007,target_organization_ref,"Организация-заказчик целевого приёма, если применимо.",reference,,1,ORG-002,not_applicable,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,false
+ATT-025-06,ADM-007,campus_ref,"Кампус/площадка, если конкурс ограничен ею.",reference,,1,ORG-006,not_applicable,all,atemporal,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,false
+ATT-025-07,ADM-007,status,Открыт/закрыт/отменён/неизвестно.,enum,,1,open;closed;cancelled;unknown,unknown_not_recorded,all,validity_period,REQ-ADM-02;REQ-ADM-03;REQ-ADM-06,,false
+ATT-026-01,ADM-008,quantity,"Количество мест; 0 — известный ноль, отсутствие/неизвестность — отдельный статус.",integer,,1,,unknown;not_stated;not_applicable;withheld,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,INV-UNC-001,true
+ATT-026-02,ADM-008,quantity_semantics,"Семантика количества: official_asserted, computed, aggregated, quota_component, total.",enum,,1,official_asserted;computed;aggregated;quota_component;total,unknown_not_recorded,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-026-03,ADM-008,distribution_kind,Вид распределения/отношения с другими распределениями.,enum,,1,independent;shared_pool;child_allocation;joint_competition;intersecting;unknown;aggregate,unknown_not_recorded,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,INV-ADM-001,true
+ATT-026-04,ADM-008,target_scope_type,"Тип области: pool, offering, direction, program, program_implementation, campaign, organization.",enum,,1,pool;offering;direction;program;program_implementation;campaign;organization,unknown_not_recorded,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-026-05,ADM-008,target_refs,Идентификаторы объектов области; минимум один; для общего пула — все обслуживаемые предложения/направления.,reference,,1..*,ADM-007;ADM-003;PRG-004;PRG-005;PRG-007;ADM-001;ORG-001,unknown_not_recorded,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-026-06,ADM-008,parent_allocation_ref,Родительское распределение для дочернего/детализированного количества.,reference,,1,ADM-008,not_applicable,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-07,ADM-008,overlap_group_ref,"Группа пересекающихся/совместных распределений, для которой действуют правила агрегации.",reference,,1,ADM-009,not_applicable,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-08,ADM-008,funding_type_ref,"Финансирование, к которому относится количество.",reference,,1,ADM-004,not_applicable,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-09,ADM-008,quota_type_ref,"Квота, к которой относится количество.",reference,,1,ADM-005,not_applicable,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-10,ADM-008,valid_period,Период действия распределения (когда оно применимо).,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,INV-TMP-001,false
+ATT-026-11,ADM-008,observed_at,Когда значение наблюдалось/получено (время знания).,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-12,ADM-008,evidence_refs,"Свидетельства/фрагменты, на которых основано утверждение.",reference,,0..*,PRV-008;PRV-005,not_stated,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-026-13,ADM-008,status,Черновик/принято/оспорено/отменено.,enum,,1,draft;accepted;disputed;retracted,unknown_not_recorded,all,atemporal,REQ-ADM-06;REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-027-01,ADM-009,allocation_a_ref,Первое распределение.,reference,,1,ADM-008,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02,,true
+ATT-027-02,ADM-009,allocation_b_ref,Второе распределение.,reference,,1,ADM-008,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02,,true
+ATT-027-03,ADM-009,overlap_kind,Вид отношения.,enum,,1,disjoint;partial;subset;equal;unknown,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02,INV-ADM-002,true
+ATT-027-04,ADM-009,basis,"Основание: официальный документ, правило, вычисление или решение.",text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02,,true
+ATT-027-05,ADM-009,evidence_refs,"Свидетельства, подтверждающие отношение.",reference,,0..*,PRV-008;PRV-005,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02,,false
+ATT-027-06,ADM-009,valid_period,Период применимости утверждения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-07;REQ-UNC-02,,false
+ATT-028-01,ADM-010,query_scope,Область вопроса: пул/предложение/направление/программа/кампания/организация + условия.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-028-02,ADM-010,included_allocations,"Распределения, включённые в расчёт.",reference,,0..*,ADM-008,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-028-03,ADM-010,excluded_allocations,"Распределения, исключённые с причиной (пересечение/агрегат/неизвестность).",text,,0..*,,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-028-04,ADM-010,aggregation_status,Статус результата.,enum,,1,exact;partial_lower_bound;indeterminate;conflict;not_applicable,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,INV-ADM-002,true
+ATT-028-05,ADM-010,value,Числовое значение только для exact/partial_lower_bound; для indeterminate/conflict отсутствует.,integer,,1,,not_applicable,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,false
+ATT-028-06,ADM-010,rule_version,Версия правила агрегации.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-028-07,ADM-010,computed_at,Время вычисления.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-07;REQ-UNC-02;REQ-TMP-02,,true
+ATT-029-01,ADM-011,code,Код испытания.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04,,true
+ATT-029-02,ADM-011,name,Название для человека; не подменяется кодом.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04,,true
+ATT-029-03,ADM-011,exam_kind,"Вид: ege, internal, creative, professional, interview, other.",enum,,1,ege;internal;creative;professional;interview;other,unknown_not_recorded,all,atemporal,REQ-ADM-04,,true
+ATT-029-04,ADM-011,subject_area,"Предметная область/дисциплина, если применимо.",text,,1,,not_stated,all,atemporal,REQ-ADM-04,,false
+ATT-029-05,ADM-011,status,Действует/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-ADM-04,,false
+ATT-030-01,ADM-012,campaign_ref,Кампания применения.,reference,,1,ADM-001,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,true
+ATT-030-02,ADM-012,organization_ref,Организация-владелец правила.,reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,true
+ATT-030-03,ADM-012,scope_refs,Области применения: организация/уровень/направление/предложение/форма/кампус.,reference,,1..*,ORG-001;PRG-001;PRG-004;ADM-003;PRG-007;ORG-006,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,true
+ATT-030-04,ADM-012,applicant_category_ref,"Категория поступающих, к которой применяется правило.",reference,,1,ADM-006,not_applicable,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,false
+ATT-030-05,ADM-012,valid_period,Период действия правила.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,INV-TMP-001,true
+ATT-030-06,ADM-012,version_label,Версия правила.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,true
+ATT-030-07,ADM-012,root_node_ref,Корневой узел дерева требований (ровно один).,reference,,1,ADM-013,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,INV-ADM-003,true
+ATT-030-08,ADM-012,source_document_ref,"Редакция официального документа/фрагмент, на котором основано правило.",reference,,1,PRV-004;PRV-005,not_stated,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,false
+ATT-030-09,ADM-012,status,Черновик/опубликовано/устарело/отозвано.,enum,,1,draft;published;retired;withdrawn,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02;REQ-PRV-01,,true
+ATT-031-01,ADM-013,rule_set_ref,"Версия правила, которой принадлежит узел.",reference,,1,ADM-012,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-EXT-02,,true
+ATT-031-02,ADM-013,parent_node_ref,Родительский узел; у корня отсутствует.,reference,,1,ADM-013,not_applicable,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-03,ADM-013,node_kind,"Вид узла: operator, exam или achievement.",enum,,1,operator;exam;achievement,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-EXT-02,INV-ADM-003,true
+ATT-031-04,ADM-013,operator,"Логический оператор для operator-узла: AND, OR, AT_LEAST.",enum,,1,AND;OR;AT_LEAST,not_applicable,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-05,ADM-013,min_count,Минимальное число истинных дочерних условий для AT_LEAST.,integer,,1,,not_applicable,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-06,ADM-013,exam_ref,Испытание для exam-узла.,reference,,1,ADM-011,not_applicable,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-07,ADM-013,achievement_rule_ref,Правило индивидуального достижения для achievement-узла.,reference,,1,ADM-015,not_applicable,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-08,ADM-013,minimum_score,Минимальный балл для exam-узла.,score,,1,,not_stated,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-09,ADM-013,choice_group,"Группа выбора/альтернативы, если применимо.",code,,1,,not_stated,all,atemporal,REQ-ADM-04;REQ-EXT-02,,false
+ATT-031-10,ADM-013,ordinal,Порядок среди siblings.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-EXT-02,,true
+ATT-032-01,ADM-014,rule_set_ref,Базовая версия правила.,reference,,1,ADM-012,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-PRV-01,,true
+ATT-032-02,ADM-014,exception_kind,"Вид: waive, replace, lower_minimum, add_condition, other.",enum,,1,waive;replace;lower_minimum;add_condition;other,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-PRV-01,,true
+ATT-032-03,ADM-014,target_node_ref,"Узел, к которому применяется исключение (если точечное).",reference,,1,ADM-013,not_applicable,all,atemporal,REQ-ADM-04;REQ-PRV-01,,false
+ATT-032-04,ADM-014,applicant_category_ref,Категория/обстоятельство применения.,reference,,1,ADM-006,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-PRV-01,,true
+ATT-032-05,ADM-014,condition_expression,"Дополнительное условие/формула (например, результат олимпиады).",expression,,1,,not_stated,all,atemporal,REQ-ADM-04;REQ-PRV-01,,false
+ATT-032-06,ADM-014,priority,Приоритет применения; больше — раньше/сильнее; ties не допускаются без правила.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-PRV-01,,true
+ATT-032-07,ADM-014,source_ref,"Доказательство/документ, устанавливающее исключение.",reference,,1,PRV-008;PRV-005,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-PRV-01,,true
+ATT-032-08,ADM-014,valid_period,Период действия исключения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-04;REQ-PRV-01,,false
+ATT-033-01,ADM-015,campaign_ref,Кампания.,reference,,1,ADM-001,unknown_not_recorded,all,atemporal,REQ-ADM-05;REQ-UNC-01,,true
+ATT-033-02,ADM-015,achievement_name,Вид/название достижения.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-05;REQ-UNC-01,,true
+ATT-033-03,ADM-015,additional_points,Дополнительные баллы; 0 — известный ноль.,score,,1,,not_stated,all,atemporal,REQ-ADM-05;REQ-UNC-01,,false
+ATT-033-04,ADM-015,cap,"Максимальный вклад/ограничение, если задано.",score,,1,,not_stated,all,atemporal,REQ-ADM-05;REQ-UNC-01,,false
+ATT-033-05,ADM-015,required_document,Требуемое подтверждение.,text,,1,,not_stated,all,atemporal,REQ-ADM-05;REQ-UNC-01,,false
+ATT-033-06,ADM-015,applicable_categories,Категории/условия применения.,reference,,0..*,ADM-006,unknown_not_recorded,all,atemporal,REQ-ADM-05;REQ-UNC-01,,false
+ATT-033-07,ADM-015,rule_version,Версия правила/кампании.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-05;REQ-UNC-01,,true
+ATT-034-01,ADM-016,rule_set_ref,"Версия правила, к которой относится факт.",reference,,1,ADM-012,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-UNC-01,,true
+ATT-034-02,ADM-016,subject_ref,"Обезличенный субъект/набор (не ПДн), например applicant-run hash.",identifier,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-UNC-01,,true
+ATT-034-03,ADM-016,condition_node_ref,Проверяемое условие/узел.,reference,,1,ADM-013,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-UNC-01,,true
+ATT-034-04,ADM-016,fact_status,Выполнено/не выполнено/неизвестно/неприменимо.,enum,,1,met;not_met;unknown;not_applicable,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-UNC-01,INV-UNC-001,true
+ATT-034-05,ADM-016,value,"Значение (балл/идентификатор достижения), если применимо.",typed_value,,1,,not_applicable,all,atemporal,REQ-ADM-04;REQ-UNC-01,,false
+ATT-034-06,ADM-016,observed_at,Когда факт установлен.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-04;REQ-UNC-01,,false
+ATT-034-07,ADM-016,evidence_refs,Доказательства факта.,reference,,0..*,PRV-008;PRV-005,not_stated,all,atemporal,REQ-ADM-04;REQ-UNC-01,,false
+ATT-035-01,ADM-017,rule_set_ref,Применённая версия правила.,reference,,1,ADM-012,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,,true
+ATT-035-02,ADM-017,facts_refs,Использованные факты.,reference,,1..*,ADM-016,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,,true
+ATT-035-03,ADM-017,result_status,Итог.,enum,,1,eligible;not_eligible;indeterminate;exception_applied,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,INV-UNC-001,true
+ATT-035-04,ADM-017,applied_exceptions,Применённые исключения и порядок.,reference,,0..*,ADM-014,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,,false
+ATT-035-05,ADM-017,explanation,Объяснение/трассировка применения.,text,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,,true
+ATT-035-06,ADM-017,computed_at,Время вычисления.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-04;REQ-TMP-02,,true
+ATT-035-07,ADM-017,algorithm_version,Версия вычислителя/правила.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-04;REQ-TMP-02,,true
+ATT-036-01,ADM-018,subject_scope,"Область: направление/программа/реализация/предложение, уровень/форма/кампус.",reference,,1..*,PRG-004;PRG-005;PRG-007;ADM-003;ORG-006,unknown_not_recorded,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,true
+ATT-036-02,ADM-018,amount,Денежная сумма с валютой; не числовой тип PostgreSQL.,money,,1,,unknown;not_stated;withheld,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,INV-UNC-001,true
+ATT-036-03,ADM-018,academic_year_label,Учебный год/период цены.,code,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,true
+ATT-036-04,ADM-018,study_form,"Форма обучения, к которой относится цена.",code,,1,,not_stated,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,false
+ATT-036-05,ADM-018,status,Принято/оспорено/отозвано/не проверено.,enum,,1,accepted;disputed;retracted;unverified,unknown_not_recorded,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,true
+ATT-036-06,ADM-018,valid_period,Период действия цены (может начинаться в будущем).,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,INV-TMP-001,false
+ATT-036-07,ADM-018,observed_at,Когда цена наблюдалась.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,false
+ATT-036-08,ADM-018,evidence_refs,Источники/свидетельства.,reference,,0..*,PRV-008;PRV-005,unknown_not_recorded,all,atemporal,REQ-ADM-08;REQ-PRV-01;REQ-TMP-02,,false
+ATT-037-01,ADM-019,campaign_year,Год приёма.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,true
+ATT-037-02,ADM-019,subject_scope,Направление/программа/предложение/уровень/форма.,reference,,1..*,PRG-004;PRG-005;ADM-003,unknown_not_recorded,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,true
+ATT-037-03,ADM-019,stage,Этап/статус статистики (предварительная/итоговая/доп.).,code,,1,,not_stated,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-04,ADM-019,competition_type,Конкурс/финансирование/квота.,code,,1,,not_stated,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-05,ADM-019,score_kind,"Вид балла: minimum, maximum, average, passing.",enum,,1,minimum;maximum;average;passing,not_applicable,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-06,ADM-019,score_value,Значение балла.,score,,1,,unknown;not_stated,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-07,ADM-019,admitted_count,Число зачисленных; 0 — известный ноль.,integer,,1,,unknown;not_stated,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-08,ADM-019,snapshot_date,Дата снимка данных.,date,,1,,unknown_not_recorded,all,knowledge_time,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-037-09,ADM-019,source_ref,Источник/свидетельство.,reference,,1,PRV-008;PRV-004,unknown_not_recorded,all,atemporal,REQ-ADM-09;REQ-UNC-01;REQ-TMP-02,,false
+ATT-038-01,ADM-020,pool_ref,Конкурсный пул.,reference,,1,ADM-007,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-07,,true
+ATT-038-02,ADM-020,offering_ref,Предложение приёма.,reference,,1,ADM-003,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-07,,true
+ATT-038-03,ADM-020,relation_type,"Тип участия: competes_in_pool, reserved_pool, quota_pool, other.",enum,,1,competes_in_pool;reserved_pool;quota_pool;other,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-07,,true
+ATT-038-04,ADM-020,source_locator,Локатор строки/таблицы источника.,text,,1,,not_stated,all,atemporal,REQ-ADM-02;REQ-ADM-07,,false
+ATT-038-05,ADM-020,valid_period,Период действия участия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-ADM-02;REQ-ADM-07,,false
+ATT-038-06,ADM-020,status,Активно/прекращено/неизвестно.,enum,,1,active;terminated;unknown,unknown_not_recorded,all,atemporal,REQ-ADM-02;REQ-ADM-07,,true
+ATT-039-01,CUR-001,program_ref,"Программа, для которой предназначен план.",reference,,1,PRG-005,unknown_not_recorded,all,atemporal,REQ-CUR-01;REQ-CUR-02;REQ-TMP-02,,true
+ATT-039-02,CUR-001,profile_ref,"Профиль/специализация, если план профильный.",reference,,1,PRG-006,not_stated,all,atemporal,REQ-CUR-01;REQ-CUR-02;REQ-TMP-02,,false
+ATT-039-03,CUR-001,implementation_ref,"Реализация программы, если план к ней привязан.",reference,,1,PRG-007,not_stated,all,atemporal,REQ-CUR-01;REQ-CUR-02;REQ-TMP-02,,false
+ATT-039-04,CUR-001,title,Название/обозначение плана.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-01;REQ-CUR-02;REQ-TMP-02,,true
+ATT-039-05,CUR-001,status,"Состояние плана: parsed, unavailable, unverified, archived.",enum,,1,parsed;unavailable;unverified;archived,unknown_not_recorded,all,atemporal,REQ-CUR-01;REQ-CUR-02;REQ-TMP-02,INV-CUR-003,true
+ATT-040-01,CUR-002,plan_ref,Учебный план.,reference,,1,CUR-001,unknown_not_recorded,all,atemporal,REQ-CUR-02;REQ-TMP-02,,true
+ATT-040-02,CUR-002,version_label,Метка версии/редакции.,version_label,,1,,unknown;not_stated,all,atemporal,REQ-CUR-02;REQ-TMP-02,,false
+ATT-040-03,CUR-002,effective_period,Период применимости (учебные годы/годы набора).,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CUR-02;REQ-TMP-02,INV-TMP-001,false
+ATT-040-04,CUR-002,applicability_year,"Год набора/учебный год, к которому применяется редакция.",integer,,1,,unknown;not_stated,all,atemporal,REQ-CUR-02;REQ-TMP-02,,false
+ATT-040-05,CUR-002,document_edition_ref,"Редакция документа плана, если доступна.",reference,,1,PRV-004,not_stated,all,atemporal,REQ-CUR-02;REQ-TMP-02,,false
+ATT-040-06,CUR-002,supersedes_ref,"Предыдущая редакция, которую заменяет данная.",reference,,1,CUR-002,not_applicable,all,atemporal,REQ-CUR-02;REQ-TMP-02,,false
+ATT-040-07,CUR-002,status,Черновик/действует/устарела/недоступна/неизвестно.,enum,,1,draft;active;superseded;unavailable;unknown,unknown_not_recorded,all,atemporal,REQ-CUR-02;REQ-TMP-02,,true
+ATT-041-01,CUR-003,organization_ref,Организация.,reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-CUR-02,,true
+ATT-041-02,CUR-003,implementation_ref,Реализация программы.,reference,,1,PRG-007,unknown_not_recorded,all,atemporal,REQ-CUR-02,,true
+ATT-041-03,CUR-003,admission_year,Год набора.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-02,,true
+ATT-041-04,CUR-003,group_code,"Код учебной группы, если применимо (без ПДн).",code,,1,,not_applicable,all,atemporal,REQ-CUR-02,,false
+ATT-041-05,CUR-003,status,Набор/обучение/выпуск/неизвестно.,enum,,1,admitted;studying;graduated;unknown,unknown_not_recorded,all,validity_period,REQ-CUR-02,,false
+ATT-042-01,CUR-004,plan_edition_ref,Редакция плана.,reference,,1,CUR-002,unknown_not_recorded,all,atemporal,REQ-CUR-03,,true
+ATT-042-02,CUR-004,block_kind,"Вид: compulsory, variable, elective, practice, research, final_attestation, physical_education, other.",enum,,1,compulsory;variable;elective;practice;research;final_attestation;physical_education;other,unknown_not_recorded,all,atemporal,REQ-CUR-03,,true
+ATT-042-03,CUR-004,name,Название блока/цикла.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-03,,true
+ATT-042-04,CUR-004,ordinal,Порядок блока.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-03,,true
+ATT-042-05,CUR-004,parent_block_ref,Родительский блок для вложенности.,reference,,1,CUR-004,not_applicable,all,atemporal,REQ-CUR-03,,false
+ATT-042-06,CUR-004,credits_range,"Диапазон зачётных единиц блока, если задан.",text,,1,,not_stated,all,atemporal,REQ-CUR-03,,false
+ATT-043-01,CUR-005,canonical_name,Каноническое название дисциплины (может быть выбрано редактором).,text,,1,,unknown_not_recorded,all,validity_period,REQ-CUR-04;REQ-IDN-02,,true
+ATT-043-02,CUR-005,discipline_kind,"Вид: discipline, module, practice, research, final_attestation, other.",enum,,1,discipline;module;practice;research;final_attestation;other,unknown_not_recorded,all,atemporal,REQ-CUR-04;REQ-IDN-02,,true
+ATT-043-03,CUR-005,identity_basis,Основание идентичности: содержание/решение/стабильный ID; не только имя.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-04;REQ-IDN-02,,true
+ATT-043-04,CUR-005,status,Активна/архив/объединена/разделена/неизвестно.,enum,,1,active;archived;merged;split;unknown,unknown_not_recorded,all,validity_period,REQ-CUR-04;REQ-IDN-02,,false
+ATT-044-01,CUR-006,discipline_ref,"Дисциплина, к которой относится содержание.",reference,,1,CUR-005,unknown_not_recorded,all,atemporal,REQ-CUR-04;REQ-CLS-02,,true
+ATT-044-02,CUR-006,content_version,Версия содержания.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-04;REQ-CLS-02,,true
+ATT-044-03,CUR-006,description_text,Текст/структурированное описание содержания.,text,,1,,unknown;not_stated,all,atemporal,REQ-CUR-04;REQ-CLS-02,,false
+ATT-044-04,CUR-006,input_digest,"Хэш входного текста/нормализованного представления, использованного для классификации.",digest,,1,,not_stated,all,atemporal,REQ-CUR-04;REQ-CLS-02,,false
+ATT-044-05,CUR-006,source_ref,Наблюдение/документ-источник содержания.,reference,,1,PRV-006;PRV-005,not_stated,all,atemporal,REQ-CUR-04;REQ-CLS-02,,false
+ATT-044-06,CUR-006,status,Активно/устарело/не проверено.,enum,,1,active;superseded;unverified,unknown_not_recorded,all,atemporal,REQ-CUR-04;REQ-CLS-02,,false
+ATT-045-01,CUR-007,plan_edition_ref,Редакция плана.,reference,,1,CUR-002,unknown_not_recorded,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,true
+ATT-045-02,CUR-007,block_ref,Блок плана.,reference,,1,CUR-004,not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-03,CUR-007,discipline_ref,Дисциплина (если компонент — дисциплина/модуль).,reference,,1,CUR-005,not_applicable,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-04,CUR-007,content_ref,"Версия содержания, если применима.",reference,,1,CUR-006,not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-05,CUR-007,component_kind,"Вид компонента: discipline, practice, research, final_attestation, coursework, other.",enum,,1,discipline;practice;research;final_attestation;coursework;other,unknown_not_recorded,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,true
+ATT-045-06,CUR-007,semester,Номер семестра; 0/пусто не взаимозаменяемы.,integer,,1,,unknown;not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-07,CUR-007,course,"Номер курса, если задан.",integer,,1,,not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-08,CUR-007,credits,Зачётные единицы; 0 — известный ноль.,decimal,credits,1,,unknown;not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-09,CUR-007,workload,"Нагрузка по видам часов и единицам (академические/астрономические, ауд./сам. работа).",workload,hours,1,,unknown;not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-10,CUR-007,assessment_forms,Формы контроля (может быть несколько).,reference,,1..*,CUR-008,unknown_not_recorded,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,true
+ATT-045-11,CUR-007,delivering_unit_ref,Кафедра/подразделение-исполнитель.,reference,,1,ORG-003,not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-12,CUR-007,elective_group_ref,"Группа выбора, если экземпляр вариативный.",reference,,1,CUR-009,not_applicable,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-045-13,CUR-007,ordinal,Порядок строки в плане.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,true
+ATT-045-14,CUR-007,identity_status,Уникальный/неоднозначный дубликат/не проверен.,enum,,1,unique;ambiguous;unverified,unknown_not_recorded,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,INV-CUR-001,true
+ATT-045-15,CUR-007,source_row_ref,Наблюдение/строка исходного документа.,reference,,1,PRV-006,not_stated,all,atemporal,REQ-CUR-03;REQ-CUR-05;REQ-CUR-06,,false
+ATT-046-01,CUR-008,code,Код формы.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-05,,true
+ATT-046-02,CUR-008,name,Название формы.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-05,,true
+ATT-046-03,CUR-008,assessment_kind,"Вид: exam, pass, graded_pass, coursework, project, state_exam, thesis, other.",enum,,1,exam;pass;graded_pass;coursework;project;state_exam;thesis;other,unknown_not_recorded,all,atemporal,REQ-CUR-05,,true
+ATT-047-01,CUR-009,plan_edition_ref,Редакция плана.,reference,,1,CUR-002,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-047-02,CUR-009,block_ref,Блок плана.,reference,,1,CUR-004,not_stated,all,atemporal,REQ-CUR-06,,false
+ATT-047-03,CUR-009,name,Название группы выбора.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-047-04,CUR-009,selection_rule,Правило выбора: минимум/максимум/обязательность.,expression,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-047-05,CUR-009,item_refs,Альтернативные экземпляры плана.,reference,,2..*,CUR-007,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-047-06,CUR-009,credits_range,Диапазон кредитов выбора.,text,,1,,not_stated,all,atemporal,REQ-CUR-06,,false
+ATT-047-07,CUR-009,status,Действует/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-CUR-06,,false
+ATT-048-01,CUR-010,cohort_ref,Когорта/год набора.,reference,,1,CUR-003,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-048-02,CUR-010,plan_edition_ref,Редакция плана.,reference,,1,CUR-002,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-048-03,CUR-010,selected_items,Выбранные экземпляры плана.,reference,,1..*,CUR-007,unknown_not_recorded,all,atemporal,REQ-CUR-06,,true
+ATT-048-04,CUR-010,status,Черновик/утверждена/устарела/неизвестно.,enum,,1,draft;approved;stale;unknown,unknown_not_recorded,all,atemporal,REQ-CUR-06,,false
+ATT-048-05,CUR-010,approved_at,Время утверждения.,datetime,,1,,not_stated,all,decision_time,REQ-CUR-06,,false
+ATT-049-01,CUR-011,resource_type,"Тип ресурса: course_description, textbook, online_course, lab, library, other (расширяемо).",code,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-07;REQ-EXT-03,INV-EXT-001,true
+ATT-049-02,CUR-011,title,Название ресурса.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CUR-07;REQ-EXT-03,,true
+ATT-049-03,CUR-011,description,Описание/аннотация.,text,,1,,not_stated,all,atemporal,REQ-CUR-07;REQ-EXT-03,,false
+ATT-049-04,CUR-011,owner_organization_ref,Организация-владелец/издатель ресурса.,reference,,1,ORG-001;ORG-002,not_stated,all,atemporal,REQ-CUR-07;REQ-EXT-03,,false
+ATT-049-05,CUR-011,url,Ссылка на ресурс.,text,,1,,not_stated,all,atemporal,REQ-CUR-07;REQ-EXT-03,,false
+ATT-049-06,CUR-011,related_programs,Связанные программы.,reference,,0..*,PRG-005,unknown_not_recorded,all,atemporal,REQ-CUR-07;REQ-EXT-03,,false
+ATT-049-07,CUR-011,related_disciplines,Связанные дисциплины.,reference,,0..*,CUR-005,unknown_not_recorded,all,atemporal,REQ-CUR-07;REQ-EXT-03,,false
+ATT-049-08,CUR-011,status,Активен/архив/недоступен/неизвестно.,enum,,1,active;archived;unavailable;unknown,unknown_not_recorded,all,validity_period,REQ-CUR-07;REQ-EXT-03,,false
+ATT-050-01,CLS-001,taxonomy_key,Стабильный ключ таксономии.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-050-02,CLS-001,name,Название таксономии.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-050-03,CLS-001,purpose,Назначение/область применения.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-050-04,CLS-001,publisher_ref,Издатель/владелец таксономии.,reference,,1,ORG-001;ORG-002,not_stated,all,atemporal,REQ-CLS-01;REQ-CLS-03,,false
+ATT-050-05,CLS-001,status,Активна/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,false
+ATT-051-01,CLS-002,taxonomy_ref,Таксономия.,reference,,1,CLS-001,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-TMP-02,,true
+ATT-051-02,CLS-002,version_label,"Метка версии (например, taxonomy-22.v1).",version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-TMP-02,,true
+ATT-051-03,CLS-002,effective_period,Период действия версии.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CLS-01;REQ-TMP-02,INV-TMP-001,false
+ATT-051-04,CLS-002,definition_digest,Хэш определения/состава категорий.,digest,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-TMP-02,,true
+ATT-051-05,CLS-002,published_at,Когда версия опубликована.,datetime,,1,,not_stated,all,publication_time,REQ-CLS-01;REQ-TMP-02,,false
+ATT-051-06,CLS-002,status,Черновик/опубликована/архив.,enum,,1,draft;published;archived,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-TMP-02,,true
+ATT-052-01,CLS-003,taxonomy_version_ref,Версия таксономии.,reference,,1,CLS-002,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-052-02,CLS-003,code,Код категории в версии.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-052-03,CLS-003,name,Название категории.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-052-04,CLS-003,definition,Определение/границы категории.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-052-05,CLS-003,ordinal,Порядок категории.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-01;REQ-CLS-03,,true
+ATT-052-06,CLS-003,parent_category_ref,"Родительская категория, если иерархия явно задана.",reference,,1,CLS-003,not_applicable,all,atemporal,REQ-CLS-01;REQ-CLS-03,,false
+ATT-053-01,CLS-004,taxonomy_version_ref,Использованная версия таксономии.,reference,,1,CLS-002,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,true
+ATT-053-02,CLS-004,method_kind,"Метод: rule, model, manual, hybrid.",enum,,1,rule;model;manual;hybrid,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,true
+ATT-053-03,CLS-004,provider_and_model,Провайдер/модель/промпт-версия (если применимо).,text,,1,,not_applicable,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,false
+ATT-053-04,CLS-004,input_digest,Хэш входа классификации.,digest,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,true
+ATT-053-05,CLS-004,result_digest,Хэш результата.,digest,,1,,not_stated,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,false
+ATT-053-06,CLS-004,started_at,Начало запуска.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,true
+ATT-053-07,CLS-004,completed_at,Окончание запуска.,datetime,,1,,not_stated,all,knowledge_time,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,false
+ATT-053-08,CLS-004,status,Завершён/частичен/ошибка/отменён.,enum,,1,completed;partial;failed;cancelled,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,true
+ATT-053-09,CLS-004,cost,"Стоимость запуска, если известна.",money,,1,,not_stated,all,atemporal,REQ-CLS-02;REQ-PRV-01;REQ-TMP-02,,false
+ATT-054-01,CLS-005,target_ref,Классифицируемый объект: экземпляр плана/содержание/описание курса.,reference,,1,CUR-007;CUR-006;CUR-011,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-054-02,CLS-005,taxonomy_version_ref,Версия таксономии.,reference,,1,CLS-002,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-054-03,CLS-005,category_refs,Категория(и) результата; несколько допустимы с обоснованием.,reference,,1..*,CLS-003,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-054-04,CLS-005,confidence,Уверенность 0..1 или неизвестна.,percentage,,1,,unknown;not_stated,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,false
+ATT-054-05,CLS-005,review_status,"Статус проверки: classified, needs_review, approved, rejected.",enum,,1,classified;needs_review;approved;rejected,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,INV-CLS-001,true
+ATT-054-06,CLS-005,run_ref,Запуск/метод.,reference,,1,CLS-004,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-054-07,CLS-005,input_digest,"Хэш входа, на котором получен результат.",digest,,1,,unknown_not_recorded,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-054-08,CLS-005,decision_ref,Редакционное решение о принятии/исправлении.,reference,,1,GOV-007,not_stated,all,atemporal,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,false
+ATT-054-09,CLS-005,created_at,Время получения результата.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-CLS-02;REQ-CLS-03;REQ-UNC-02,,true
+ATT-055-01,PRV-001,source_key,Стабильный ключ источника.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-01;REQ-PRV-03,,true
+ATT-055-02,PRV-001,name,Название источника.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-01;REQ-PRV-03,,true
+ATT-055-03,PRV-001,source_type,"Тип: official_site, registry, document_repository, monitoring, analytics, user_input, other.",enum,,1,official_site;registry;document_repository;monitoring;analytics;user_input;other,unknown_not_recorded,all,atemporal,REQ-PRV-01;REQ-PRV-03,,true
+ATT-055-04,PRV-001,publisher_ref,"Организация/издатель, ответственный за сведения.",reference,,1,ORG-001;ORG-002,not_stated,all,atemporal,REQ-PRV-01;REQ-PRV-03,,false
+ATT-055-05,PRV-001,authority_level,Заявленный уровень авторитетности (не истинность).,enum,,1,official_primary;official_secondary;aggregator;unofficial;unknown,unknown_not_recorded,all,atemporal,REQ-PRV-01;REQ-PRV-03,,true
+ATT-055-06,PRV-001,status,Активен/архив/недоступен.,enum,,1,active;archived;unavailable,unknown_not_recorded,all,atemporal,REQ-PRV-01;REQ-PRV-03,,false
+ATT-056-01,PRV-002,source_ref,Источник.,reference,,1,PRV-001,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,true
+ATT-056-02,PRV-002,requested_url,Запрошенный URL.,text,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-03,PRV-002,final_url,Финальный URL после редиректов.,text,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-04,PRV-002,fetched_at,Время получения.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,true
+ATT-056-05,PRV-002,content_type,MIME/тип содержимого.,code,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-06,PRV-002,sha256,Хэш содержимого.,digest,,1,,unknown;not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-07,PRV-002,byte_size,Размер в байтах; 0 — известный пустой артефакт.,integer,bytes,1,,unknown;not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-08,PRV-002,http_status,"HTTP-статус, если применимо.",integer,,1,,not_applicable,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-056-09,PRV-002,storage_status,Сохранён/опущен по запросу/приватность/не захвачен/недоступен.,enum,,1,stored;omitted_by_request;privacy;not_captured;unavailable,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,INV-PRV-001,true
+ATT-056-10,PRV-002,artifact_kind,"Вид: html, pdf, json, image, other.",code,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-03;REQ-UNC-02,,false
+ATT-057-01,PRV-003,issuer_ref,Издатель документа.,reference,,1,ORG-001;ORG-002,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-IDN-01,,true
+ATT-057-02,PRV-003,title,Название документа.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-IDN-01,,true
+ATT-057-03,PRV-003,document_number,"Официальный номер/обозначение, если есть; строка.",code,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-IDN-01,INV-PRV-002,false
+ATT-057-04,PRV-003,series,"Серия/вид нумерации, если применимо.",code,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-IDN-01,,false
+ATT-057-05,PRV-003,document_type,"Тип: order, rules, curriculum, price_list, catalog_page, report, other.",code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-IDN-01,,true
+ATT-057-06,PRV-003,language,Язык документа.,code,,1,,not_stated,all,atemporal,REQ-PRV-02;REQ-IDN-01,,false
+ATT-057-07,PRV-003,status,Проект/действует/заменён/отменён/неизвестно.,enum,,1,draft;active;superseded;cancelled;unknown,unknown_not_recorded,all,validity_period,REQ-PRV-02;REQ-IDN-01,,false
+ATT-058-01,PRV-004,document_ref,Документ.,reference,,1,PRV-003,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-TMP-02,,true
+ATT-058-02,PRV-004,edition_label,Метка редакции/версии.,version_label,,1,,unknown;not_stated,all,atemporal,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-03,PRV-004,approval_date,"Дата утверждения, если известна.",date,,1,,unknown;not_stated,all,decision_time,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-04,PRV-004,publication_date,"Дата публикации, если известна.",date,,1,,unknown;not_stated,all,publication_time,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-05,PRV-004,effective_period,Период действия редакции.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRV-02;REQ-TMP-02,INV-TMP-001,false
+ATT-058-06,PRV-004,status,Проект/действует/заменена/отменена/неизвестно.,enum,,1,draft;active;superseded;cancelled;unknown,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-TMP-02,,true
+ATT-058-07,PRV-004,content_digest,Хэш содержимого редакции.,digest,,1,,unknown;not_stated,all,atemporal,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-08,PRV-004,supersedes_ref,Предыдущая редакция.,reference,,1,PRV-004,not_applicable,all,atemporal,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-09,PRV-004,replaced_by_ref,Заменяющая редакция/документ.,reference,,1,PRV-004,not_applicable,all,atemporal,REQ-PRV-02;REQ-TMP-02,,false
+ATT-058-10,PRV-004,artifact_refs,Артефакты-копии этой редакции.,reference,,0..*,PRV-002,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-TMP-02,,false
+ATT-059-01,PRV-005,edition_ref,Редакция документа.,reference,,1,PRV-004,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-04,,true
+ATT-059-02,PRV-005,artifact_ref,"Артефакт/копия, в которой находится фрагмент.",reference,,1,PRV-002,not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-04,,false
+ATT-059-03,PRV-005,locator_type,"Тип локатора: page, row, table, paragraph, anchor, other.",enum,,1,page;row;table;paragraph;anchor;other,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-04,,true
+ATT-059-04,PRV-005,locator_value,Значение локатора (номер страницы/строки/путь).,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-04,,true
+ATT-059-05,PRV-005,quoted_text,"Цитата/фрагмент текста, если доступна.",text,,1,,unknown;not_stated;withheld,all,atemporal,REQ-PRV-02;REQ-PRV-04,,false
+ATT-059-06,PRV-005,fragment_digest,Хэш фрагмента/цитаты.,digest,,1,,unknown;not_stated,all,atemporal,REQ-PRV-02;REQ-PRV-04,,false
+ATT-059-07,PRV-005,availability_status,Доступен/отсутствует/скрыт/не захвачен.,enum,,1,available;missing;withheld;not_captured,unknown_not_recorded,all,atemporal,REQ-PRV-02;REQ-PRV-04,INV-PRV-001,true
+ATT-060-01,PRV-006,artifact_ref,Артефакт-источник.,reference,,1,PRV-002,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,true
+ATT-060-02,PRV-006,fragment_ref,"Фрагмент/локатор, если применим.",reference,,1,PRV-005,not_applicable,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,false
+ATT-060-03,PRV-006,dataset_name,Набор/таблица/поле источника.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,true
+ATT-060-04,PRV-006,extraction_method,"Метод: parser, manual, import, api, other.",enum,,1,parser;manual;import;api;other,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,true
+ATT-060-05,PRV-006,observed_at,Когда значение наблюдалось/получено.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,true
+ATT-060-06,PRV-006,raw_value,Сырое значение/payload в исходном представлении; не нормализуется молча.,text,,1,,not_stated,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,false
+ATT-060-07,PRV-006,extraction_status,Успешно/частично/ошибка/не удалось.,enum,,1,ok;partial;failed;not_extracted,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,INV-UNC-001,true
+ATT-060-08,PRV-006,recorded_at,Когда наблюдение зарегистрировано в системе.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-PRV-03;REQ-UNC-01;REQ-TMP-01,,true
+ATT-061-01,PRV-007,subject_ref,Объект утверждения.,reference,,1,ORG-001;ORG-003;PRG-004;PRG-005;ADM-003;ADM-007;ADM-008;ADM-018;ADM-019;CUR-001;CUR-005;CUR-007,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,true
+ATT-061-02,PRV-007,predicate,Предикат/свойство из контролируемого словаря (не произвольная строка без определения).,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,INV-EXT-001,true
+ATT-061-03,PRV-007,value,Значение утверждения (типизировано предикатом).,typed_value,,1,,unknown;not_stated;not_applicable,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,false
+ATT-061-04,PRV-007,scope_refs,Область применимости (кампания/программа/организация/кампус/категория/период).,reference,,0..*,ADM-001;PRG-005;ORG-001;ORG-006;ADM-006;ADM-007,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,false
+ATT-061-05,PRV-007,valid_period,Период действия утверждения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,INV-TMP-001,false
+ATT-061-06,PRV-007,observation_ref,Наблюдение-основание.,reference,,1,PRV-006,not_stated,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,false
+ATT-061-07,PRV-007,claim_status,Кандидат/принято/отклонено/конфликт/устарело.,enum,,1,candidate;accepted;rejected;conflicted;superseded,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,INV-PRV-003,true
+ATT-061-08,PRV-007,asserted_at,Когда утверждение сформулировано.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,false
+ATT-061-09,PRV-007,version,Версия утверждения/записи.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-03;REQ-PRV-05;REQ-UNC-01,,true
+ATT-062-01,PRV-008,claim_ref,"Утверждение/запись, к которой относится свидетельство.",reference,,1,PRV-007;PRV-010;ADM-008;ADM-018;ADM-019,unknown_not_recorded,all,atemporal,REQ-PRV-04;REQ-PRV-05,,true
+ATT-062-02,PRV-008,observation_ref,Наблюдение-свидетельство.,reference,,1,PRV-006,not_stated,all,atemporal,REQ-PRV-04;REQ-PRV-05,,false
+ATT-062-03,PRV-008,fragment_ref,Фрагмент/локатор.,reference,,1,PRV-005,not_stated,all,atemporal,REQ-PRV-04;REQ-PRV-05,,false
+ATT-062-04,PRV-008,evidence_role,"Роль: supports, contradicts, mentions, contextualizes.",enum,,1,supports;contradicts;mentions;contextualizes,unknown_not_recorded,all,atemporal,REQ-PRV-04;REQ-PRV-05,,true
+ATT-062-05,PRV-008,strength,"Сила/качество свидетельства (концептуально, не вероятность истины).",enum,,1,primary;secondary;weak;unknown,unknown,all,atemporal,REQ-PRV-04;REQ-PRV-05,,false
+ATT-062-06,PRV-008,quoted_text,"Цитата, если доступна.",text,,1,,unknown;not_stated;withheld,all,atemporal,REQ-PRV-04;REQ-PRV-05,,false
+ATT-062-07,PRV-008,availability_status,Доступно/отсутствует/скрыто/не захвачено.,enum,,1,available;missing;withheld;not_captured,unknown_not_recorded,all,atemporal,REQ-PRV-04;REQ-PRV-05,INV-PRV-001,true
+ATT-062-08,PRV-008,created_at,Когда связь зафиксирована.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-PRV-04;REQ-PRV-05,,true
+ATT-063-01,PRV-009,subject_ref,Объект противоречия.,reference,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06,,true
+ATT-063-02,PRV-009,predicate,Свойство/предикат.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06,,true
+ATT-063-03,PRV-009,claim_refs,Конкурирующие утверждения (минимум два).,reference,,2..*,PRV-007,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06,,true
+ATT-063-04,PRV-009,scope_refs,Общая область сравнения.,reference,,1..*,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06,,true
+ATT-063-05,PRV-009,status,Открыто/разрешено/отклонено/устарело.,enum,,1,open;resolved;dismissed;superseded,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06,,true
+ATT-063-06,PRV-009,decision_ref,Решение о разрешении.,reference,,1,GOV-007,not_applicable,all,atemporal,REQ-PRV-05;REQ-PRV-06,,false
+ATT-063-07,PRV-009,resolution_note,Обоснование решения/правило приоритета.,text,,1,,not_stated,all,atemporal,REQ-PRV-05;REQ-PRV-06,,false
+ATT-063-08,PRV-009,detected_at,Когда обнаружено.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-PRV-05;REQ-PRV-06,,true
+ATT-064-01,PRV-010,claim_refs,"Утверждения, из которых выбрано значение.",reference,,1..*,PRV-007,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-064-02,PRV-010,subject_ref,Объект факта.,reference,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-064-03,PRV-010,predicate,Свойство/предикат.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-064-04,PRV-010,accepted_value,"Принятое значение с типом, заданным предикатом.",typed_value,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-064-05,PRV-010,scope_refs,Область применимости.,reference,,1..*,,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-064-06,PRV-010,valid_period,Период действия факта.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,false
+ATT-064-07,PRV-010,decision_ref,Решение/правило принятия.,reference,,1,GOV-007;PRV-011,unknown_not_recorded,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,INV-PRV-001,true
+ATT-064-08,PRV-010,release_ref,"Выпуск, в который включён факт.",reference,,1,PUB-001,not_stated,all,atemporal,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,false
+ATT-064-09,PRV-010,status,Принят/отозван/заменён/устарел.,enum,,1,accepted;retracted;superseded;stale,unknown_not_recorded,all,validity_period,REQ-PRV-05;REQ-PRV-06;REQ-PUB-02,,true
+ATT-065-01,PRV-011,policy_key,Ключ политики.,code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-UNC-02,,true
+ATT-065-02,PRV-011,scope,Область применения (тип источника/организация/предикат).,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-UNC-02,,true
+ATT-065-03,PRV-011,source_rank_rules,"Упорядоченные правила приоритета (например, official primary > secondary > aggregator).",expression,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-UNC-02,,true
+ATT-065-04,PRV-011,tie_breaker,Детерминированный способ разрешения равных приоритетов; отсутствие → indeterminate.,expression,,1,,not_stated,all,atemporal,REQ-PRV-06;REQ-UNC-02,,false
+ATT-065-05,PRV-011,version,Версия политики.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-UNC-02,,true
+ATT-065-06,PRV-011,valid_period,Период действия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-PRV-06;REQ-UNC-02,,false
+ATT-065-07,PRV-011,status,Действует/архив/черновик.,enum,,1,active;archived;draft,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-UNC-02,,true
+ATT-066-01,PRV-012,issue_code,"Код проблемы (например, ambiguous_link, conflicting_values, missing_evidence).",code,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,true
+ATT-066-02,PRV-012,subject_ref,"Объект/утверждение/связь, требующие разрешения.",reference,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,true
+ATT-066-03,PRV-012,candidate_refs,Кандидаты/альтернативы.,reference,,0..*,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,false
+ATT-066-04,PRV-012,status,Открыта/разрешена/отклонена.,enum,,1,open;resolved;dismissed,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,true
+ATT-066-05,PRV-012,priority,Приоритет обработки.,enum,,1,P1;P2;P3;P4,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,true
+ATT-066-06,PRV-012,summary,Описание проблемы.,text,,1,,unknown_not_recorded,all,atemporal,REQ-PRV-06;REQ-GOV-02,,true
+ATT-066-07,PRV-012,decision_ref,Решение/резолюция.,reference,,1,GOV-007,not_applicable,all,atemporal,REQ-PRV-06;REQ-GOV-02,,false
+ATT-066-08,PRV-012,created_at,Когда создана.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-PRV-06;REQ-GOV-02,,true
+ATT-067-01,IDN-001,target_ref,Локальный объект.,reference,,1,ORG-001;ORG-003;PRG-004;PRG-005;CUR-005,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,true
+ATT-067-02,IDN-001,candidate_ref,Внешняя запись/идентификатор/объект-кандидат.,reference,,1,ORG-008;PRV-006;PRG-005;ORG-001,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,true
+ATT-067-03,IDN-001,match_status,Предложено/подтверждено/отклонено/отменено.,enum,,1,proposed;confirmed;rejected;unmerged,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,true
+ATT-067-04,IDN-001,confidence,"Уверенность кандидата 0..1, если применима.",percentage,,1,,not_applicable,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,false
+ATT-067-05,IDN-001,method,"Метод: exact_code, exact_name, composite, manual, model, other.",enum,,1,exact_code;exact_name;composite;manual;model;other,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,true
+ATT-067-06,IDN-001,evidence_refs,Свидетельства/основания.,reference,,0..*,PRV-008;PRV-005;ORG-008,unknown_not_recorded,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,false
+ATT-067-07,IDN-001,decision_ref,Решение о подтверждении/отклонении/отмене.,reference,,1,GOV-007,not_applicable,all,atemporal,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,false
+ATT-067-08,IDN-001,created_at,Когда создано.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-IDN-01;REQ-IDN-03;REQ-UNC-02,,true
+ATT-068-01,IDN-002,change_kind,Вид изменения.,enum,,1,merge;split;unmerge;rename;recode;transfer;other,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-IDN-03,,true
+ATT-068-02,IDN-002,source_refs,Исходные объекты/идентичности.,reference,,1..*,,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-IDN-03,,true
+ATT-068-03,IDN-002,target_refs,Целевые объекты/идентичности.,reference,,1..*,,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-IDN-03,,true
+ATT-068-04,IDN-002,effective_at,Когда изменение действует.,datetime,,1,,unknown_not_recorded,all,validity_period,REQ-IDN-02;REQ-IDN-03,,true
+ATT-068-05,IDN-002,decision_ref,"Решение, санкционирующее изменение.",reference,,1,GOV-007,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-IDN-03,INV-IDN-002,true
+ATT-068-06,IDN-002,before_snapshot_ref,Снимок/состояние до.,reference,,1,,not_stated,all,atemporal,REQ-IDN-02;REQ-IDN-03,,false
+ATT-068-07,IDN-002,after_snapshot_ref,Снимок/состояние после.,reference,,1,,not_stated,all,atemporal,REQ-IDN-02;REQ-IDN-03,,false
+ATT-068-08,IDN-002,status,Предложено/применено/отменено.,enum,,1,proposed;applied;reverted,unknown_not_recorded,all,atemporal,REQ-IDN-02;REQ-IDN-03,,true
+ATT-069-01,CAR-001,test_key,Стабильный ключ теста.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-02,,true
+ATT-069-02,CAR-001,name,Название теста.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-02,,true
+ATT-069-03,CAR-001,purpose,Назначение/аудитория.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-02,,true
+ATT-069-04,CAR-001,publisher_ref,Владелец/издатель теста.,reference,,1,ORG-001;ORG-002,not_stated,all,atemporal,REQ-CAR-01;REQ-CAR-02,,false
+ATT-069-05,CAR-001,status,Активен/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-02,,false
+ATT-070-01,CAR-002,test_ref,Тест.,reference,,1,CAR-001,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-03,,true
+ATT-070-02,CAR-002,version_label,Метка версии.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-03,,true
+ATT-070-03,CAR-002,question_count,Число вопросов; 0 — известный ноль.,integer,,1,,not_stated,all,atemporal,REQ-CAR-01;REQ-CAR-03,,false
+ATT-070-04,CAR-002,scoring_model,Модель подсчёта/шкалы/веса.,expression,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-03,,true
+ATT-070-05,CAR-002,valid_period,Период действия версии.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CAR-01;REQ-CAR-03,,false
+ATT-070-06,CAR-002,definition_digest,Хэш определения версии.,digest,,1,,not_stated,all,atemporal,REQ-CAR-01;REQ-CAR-03,,false
+ATT-070-07,CAR-002,status,Черновик/активна/архив.,enum,,1,draft;active;archived,unknown_not_recorded,all,atemporal,REQ-CAR-01;REQ-CAR-03,,true
+ATT-071-01,CAR-003,test_version_ref,Версия теста.,reference,,1,CAR-002,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-071-02,CAR-003,question_code,Код вопроса.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-071-03,CAR-003,text,Текст вопроса.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-071-04,CAR-003,question_type,"Тип: single_choice, multi_choice, scale, other.",enum,,1,single_choice;multi_choice;scale;other,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-071-05,CAR-003,dimension,Шкала/измерение интереса.,code,,1,,not_stated,all,atemporal,REQ-CAR-01,,false
+ATT-071-06,CAR-003,ordinal,Порядок.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-072-01,CAR-004,question_ref,Вопрос.,reference,,1,CAR-003,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-072-02,CAR-004,option_code,Код варианта.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-072-03,CAR-004,label,Текст варианта.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-072-04,CAR-004,weights,Вклад в шкалы/профиль интересов.,expression,,1,,not_stated,all,atemporal,REQ-CAR-01,,false
+ATT-072-05,CAR-004,ordinal,Порядок.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-01,,true
+ATT-073-01,CAR-005,test_version_ref,Версия теста.,reference,,1,CAR-002,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-GOV-04,,true
+ATT-073-02,CAR-005,actor_ref,"Субъект/анонимная сессия, если есть.",reference,,1,GOV-001,not_applicable,all,atemporal,REQ-CAR-02;REQ-GOV-04,,false
+ATT-073-03,CAR-005,started_at,Начало.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-CAR-02;REQ-GOV-04,,true
+ATT-073-04,CAR-005,completed_at,Окончание.,datetime,,1,,not_stated,all,knowledge_time,REQ-CAR-02;REQ-GOV-04,,false
+ATT-073-05,CAR-005,answers,Ответы (код вопроса → вариант/значение).,text,,0..*,,not_stated,all,atemporal,REQ-CAR-02;REQ-GOV-04,,false
+ATT-073-06,CAR-005,status,Начато/завершено/прервано.,enum,,1,started;completed;abandoned,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-GOV-04,,true
+ATT-074-01,CAR-006,run_ref,Прохождение.,reference,,1,CAR-005,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-CAR-03,,true
+ATT-074-02,CAR-006,interest_profile,Профиль интересов (шкалы/значения).,expression,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-CAR-03,,true
+ATT-074-03,CAR-006,algorithm_version_ref,Версия алгоритма подсчёта.,reference,,1,CAR-007,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-CAR-03,,true
+ATT-074-04,CAR-006,computed_at,Время вычисления.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-CAR-02;REQ-CAR-03,,true
+ATT-074-05,CAR-006,status,Готов/неполон/ошибка.,enum,,1,ready;partial;error,unknown_not_recorded,all,atemporal,REQ-CAR-02;REQ-CAR-03,,true
+ATT-075-01,CAR-007,algorithm_key,Ключ алгоритма.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04,,true
+ATT-075-02,CAR-007,version_label,Версия.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04,,true
+ATT-075-03,CAR-007,description,Описание/назначение.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04,,true
+ATT-075-04,CAR-007,parameters_digest,Хэш параметров/весов.,digest,,1,,not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04,,false
+ATT-075-05,CAR-007,valid_period,Период действия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CAR-03;REQ-CAR-04,,false
+ATT-075-06,CAR-007,status,Активна/архив/черновик.,enum,,1,active;archived;draft,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04,,false
+ATT-076-01,CAR-008,test_result_ref,Результат профтеста.,reference,,1,CAR-006,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,true
+ATT-076-02,CAR-008,algorithm_version_ref,Версия алгоритма; для активной рекомендации обязательна.,reference,,1,CAR-007,unknown;not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,false
+ATT-076-03,CAR-008,academic_data_release_ref,Версия академических данных; для активной рекомендации обязательна.,reference,,1,PUB-001,unknown;not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,INV-CAR-001,false
+ATT-076-04,CAR-008,implementation_ref,Рекомендованная реализация программы; для активной рекомендации обязательна.,reference,,1,PRG-007,unknown;not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,false
+ATT-076-05,CAR-008,relevance_score,Оценка релевантности.,score,,1,,not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,false
+ATT-076-06,CAR-008,rank,Ранг в выдаче.,integer,,1,,not_stated,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,false
+ATT-076-07,CAR-008,basis,Основание/объяснение рекомендации.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,true
+ATT-076-08,CAR-008,promotion_ref,"Продвижение, если оно повлияло на показ (отдельно).",reference,,1,CAR-010,not_applicable,all,atemporal,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,false
+ATT-076-09,CAR-008,status,Активна/устарела/отозвана/недействительна.,enum,,1,active;stale;withdrawn;invalid,unknown_not_recorded,all,validity_period,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,true
+ATT-076-10,CAR-008,created_at,Время создания.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-CAR-03;REQ-CAR-04;REQ-UNC-02,,true
+ATT-077-01,CAR-009,token_hash,Хэш opaque-токена; открытый токен не хранится.,digest,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-02,CAR-009,schema_version,Версия схемы payload.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-03,CAR-009,release_ref,"Выпуск академических данных, на который ссылается снимок; может быть неизвестен/недоступен, активный снимок требует его.",reference,,1,PUB-001,unknown;not_stated,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,INV-CAR-002,false
+ATT-077-04,CAR-009,algorithm_version_ref,"Версия алгоритма рекомендаций; может быть неизвестна, активный снимок требует её.",reference,,1,CAR-007,unknown;not_stated,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,false
+ATT-077-05,CAR-009,payload_digest,Хэш canonical payload.,digest,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-06,CAR-009,payload,"Payload снимка (структурированный, без лишних ПДн).",object,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-07,CAR-009,created_at,Время создания.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-08,CAR-009,retention_policy_ref,Политика хранения/удаления.,reference,,1,GOV-010,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,true
+ATT-077-09,CAR-009,status,Активен/отозван/истёк/удалён/недействителен.,enum,,1,active;revoked;expired;deleted;invalid,unknown_not_recorded,all,atemporal,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,INV-CAR-002,true
+ATT-077-10,CAR-009,revoked_at,Время отзыва.,datetime,,1,,not_applicable,all,decision_time,REQ-CAR-04;REQ-GOV-04;REQ-PUB-02,,false
+ATT-078-01,CAR-010,promoted_ref,Продвигаемый объект (программа/реализация/предложение).,reference,,1,PRG-005;PRG-007;ADM-003,unknown_not_recorded,all,atemporal,REQ-CAR-05,,true
+ATT-078-02,CAR-010,sponsor_ref,Спонсор/заказчик продвижения.,reference,,1,ORG-001;ORG-002,not_stated,all,atemporal,REQ-CAR-05,,false
+ATT-078-03,CAR-010,period,Период продвижения.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CAR-05,,true
+ATT-078-04,CAR-010,channel,Канал/поверхность показа.,code,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-05,,true
+ATT-078-05,CAR-010,status,Планируется/активно/приостановлено/завершено.,enum,,1,planned;active;paused;completed,unknown_not_recorded,all,atemporal,REQ-CAR-05,,true
+ATT-078-06,CAR-010,budget,"Бюджет, если применимо.",money,,1,,not_stated,all,atemporal,REQ-CAR-05,,false
+ATT-079-01,CAR-011,promotion_ref,"Продвижение, к которому относится правило.",reference,,1,CAR-010,unknown_not_recorded,all,atemporal,REQ-CAR-05;REQ-UNC-02,,true
+ATT-079-02,CAR-011,rule_kind,"Тип: audience, placement, ranking_boost, disclosure, other.",enum,,1,audience;placement;ranking_boost;disclosure;other,unknown_not_recorded,all,atemporal,REQ-CAR-05;REQ-UNC-02,,true
+ATT-079-03,CAR-011,audience_condition,Условие аудитории/показа.,expression,,1,,not_stated,all,atemporal,REQ-CAR-05;REQ-UNC-02,,false
+ATT-079-04,CAR-011,ranking_effect,"Влияние на порядок (если есть), с ограничениями.",expression,,1,,not_applicable,all,atemporal,REQ-CAR-05;REQ-UNC-02,,false
+ATT-079-05,CAR-011,disclosure_text,Раскрытие продвижения пользователю.,text,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-05;REQ-UNC-02,,true
+ATT-079-06,CAR-011,version,Версия правила.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-CAR-05;REQ-UNC-02,,true
+ATT-079-07,CAR-011,valid_period,Период действия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-CAR-05;REQ-UNC-02,,false
+ATT-079-08,CAR-011,status,Черновик/активно/архив.,enum,,1,draft;active;archived,unknown_not_recorded,all,atemporal,REQ-CAR-05;REQ-UNC-02,,false
+ATT-080-01,GOV-001,actor_kind,Вид субъекта.,enum,,1,visitor;user;university_representative;editor;administrator;service,unknown_not_recorded,all,atemporal,REQ-GOV-01;REQ-GOV-04,,true
+ATT-080-02,GOV-001,external_subject_ref,"Ссылка на внешний IdP/аккаунт, если есть; без паролей/секретов.",identifier,,1,,not_applicable,all,atemporal,REQ-GOV-01;REQ-GOV-04,,false
+ATT-080-03,GOV-001,display_name,"Отображаемое имя, если необходимо; не ПДн по умолчанию.",text,,1,,not_stated,all,atemporal,REQ-GOV-01;REQ-GOV-04,,false
+ATT-080-04,GOV-001,status,Активен/заблокирован/аноним/неизвестно.,enum,,1,active;blocked;anonymous;unknown,unknown_not_recorded,all,atemporal,REQ-GOV-01;REQ-GOV-04,,false
+ATT-081-01,GOV-002,role_code,Код роли.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-01,,true
+ATT-081-02,GOV-002,name,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-01,,true
+ATT-081-03,GOV-002,description,Назначение/границы.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-01,,true
+ATT-081-04,GOV-002,scope_kind,Область действия: global/organization/program/surface.,enum,,1,global;organization;program;surface,unknown_not_recorded,all,atemporal,REQ-GOV-01,,false
+ATT-082-01,GOV-003,permission_code,Код права.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-01;REQ-GOV-02,,true
+ATT-082-02,GOV-003,operation,Операция.,enum,,1,read;propose;review;decide;publish;administer;ingest;other,unknown_not_recorded,all,atemporal,REQ-GOV-01;REQ-GOV-02,,true
+ATT-082-03,GOV-003,object_scope,Тип объекта/область.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-01;REQ-GOV-02,,true
+ATT-082-04,GOV-003,conditions,"Условия/ограничения (статус, организация, поверхность).",expression,,1,,not_stated,all,atemporal,REQ-GOV-01;REQ-GOV-02,,false
+ATT-083-01,GOV-004,proposal_type,"Тип: create, update, correct, merge, split, publish, retract, other.",enum,,1,create;update;correct;merge;split;publish;retract;other,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-083-02,GOV-004,target_ref,Целевой объект/запись.,reference,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-083-03,GOV-004,author_ref,Автор.,reference,,1,GOV-001,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-083-04,GOV-004,status,Черновик/на рассмотрении/проверка/одобрено/отклонено/опубликовано/отозвано.,enum,,1,draft;submitted;review;approved;rejected;published;withdrawn,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-083-05,GOV-004,current_revision_ref,Текущая ревизия.,reference,,1,GOV-005,not_stated,all,atemporal,REQ-GOV-02;REQ-GOV-03,,false
+ATT-083-06,GOV-004,evidence_refs,Свидетельства/основания.,reference,,0..*,PRV-008;PRV-005;PRV-007,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,false
+ATT-083-07,GOV-004,created_at,Создано.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-GOV-02;REQ-GOV-03,,true
+ATT-084-01,GOV-005,proposal_ref,Предложение.,reference,,1,GOV-004,unknown_not_recorded,all,atemporal,REQ-GOV-02,,true
+ATT-084-02,GOV-005,revision_number,Номер ревизии.,integer,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-02,,true
+ATT-084-03,GOV-005,diff_payload,Изменение/новое значение относительно базы; до/после.,expression,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-02,,true
+ATT-084-04,GOV-005,base_version,Базовая версия объекта.,version_label,,1,,not_stated,all,atemporal,REQ-GOV-02,,false
+ATT-084-05,GOV-005,author_ref,Автор ревизии.,reference,,1,GOV-001,unknown_not_recorded,all,atemporal,REQ-GOV-02,,true
+ATT-084-06,GOV-005,status,Черновик/на проверке/принята/отклонена.,enum,,1,draft;review;accepted;rejected,unknown_not_recorded,all,atemporal,REQ-GOV-02,,true
+ATT-085-01,GOV-006,proposal_ref,Предложение.,reference,,1,GOV-004,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-085-02,GOV-006,reviewer_ref,Проверяющий.,reference,,1,GOV-001,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-085-03,GOV-006,review_kind,"Вид проверки: factual, editorial, legal, technical, other.",enum,,1,factual;editorial;legal;technical;other,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-085-04,GOV-006,verdict,Одобрить/отклонить/запросить изменения/воздержаться.,enum,,1,approve;reject;request_changes;abstain,unknown_not_recorded,all,atemporal,REQ-GOV-02;REQ-GOV-03,,true
+ATT-085-05,GOV-006,comment,Комментарий/обоснование.,text,,1,,not_stated,all,atemporal,REQ-GOV-02;REQ-GOV-03,,false
+ATT-085-06,GOV-006,reviewed_at,Время проверки.,datetime,,1,,unknown_not_recorded,all,decision_time,REQ-GOV-02;REQ-GOV-03,,true
+ATT-086-01,GOV-007,decision_kind,Тип решения.,enum,,1,accept;reject;resolve;correct;merge;split;unmerge;publish;retract;other,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,true
+ATT-086-02,GOV-007,target_refs,"Объекты/утверждения/конфликты, к которым относится решение.",reference,,1..*,,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,true
+ATT-086-03,GOV-007,actor_ref,Уполномоченный субъект.,reference,,1,GOV-001,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,true
+ATT-086-04,GOV-007,decided_at,Время решения.,datetime,,1,,unknown_not_recorded,all,decision_time,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,true
+ATT-086-05,GOV-007,rationale,Обоснование/причина.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,true
+ATT-086-06,GOV-007,evidence_refs,Свидетельства/основания.,reference,,0..*,PRV-008;PRV-005,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,false
+ATT-086-07,GOV-007,before_value,Значение/состояние до (для исправлений).,text,,1,,not_applicable,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,false
+ATT-086-08,GOV-007,after_value,Значение/состояние после.,text,,1,,not_applicable,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,false
+ATT-086-09,GOV-007,status,Действует/отменено.,enum,,1,effective;reverted,unknown_not_recorded,all,atemporal,REQ-GOV-03;REQ-PRV-06;REQ-PUB-02,,false
+ATT-087-01,GOV-008,event_type,Тип события.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-GOV-05,,true
+ATT-087-02,GOV-008,occurred_at,Время события.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-GOV-04;REQ-GOV-05,,true
+ATT-087-03,GOV-008,actor_ref,"Субъект/сессия, если разрешено.",reference,,1,GOV-001,not_applicable,all,atemporal,REQ-GOV-04;REQ-GOV-05,,false
+ATT-087-04,GOV-008,object_ref,Объект/контекст события.,reference,,1,,not_stated,all,atemporal,REQ-GOV-04;REQ-GOV-05,,false
+ATT-087-05,GOV-008,channel,Канал/поверхность.,code,,1,,not_stated,all,atemporal,REQ-GOV-04;REQ-GOV-05,,false
+ATT-087-06,GOV-008,payload,Минимальный обезличенный payload.,text,,1,,not_stated,all,atemporal,REQ-GOV-04;REQ-GOV-05,,false
+ATT-087-07,GOV-008,consent_basis,Основание обработки/согласие.,text,,1,,not_stated,all,atemporal,REQ-GOV-04;REQ-GOV-05,,false
+ATT-088-01,GOV-009,metric_key,Ключ показателя.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-05;REQ-PUB-02,,true
+ATT-088-02,GOV-009,name,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-05;REQ-PUB-02,,true
+ATT-088-03,GOV-009,definition,Определение/формула.,expression,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-05;REQ-PUB-02,,true
+ATT-088-04,GOV-009,version,Версия определения.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-05;REQ-PUB-02,,true
+ATT-088-05,GOV-009,period,Период расчёта.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-GOV-05;REQ-PUB-02,,false
+ATT-088-06,GOV-009,dimensions,Измерения/разрезы.,text,,0..*,,not_stated,all,atemporal,REQ-GOV-05;REQ-PUB-02,,false
+ATT-088-07,GOV-009,value,Вычисленное значение.,decimal,,1,,not_applicable,all,atemporal,REQ-GOV-05;REQ-PUB-02,,false
+ATT-088-08,GOV-009,computed_at,Время вычисления.,datetime,,1,,unknown_not_recorded,all,knowledge_time,REQ-GOV-05;REQ-PUB-02,,true
+ATT-088-09,GOV-009,source_release_ref,Исходный выпуск.,reference,,1,PUB-001,not_stated,all,atemporal,REQ-GOV-05;REQ-PUB-02,,false
+ATT-089-01,GOV-010,policy_key,Ключ политики.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-02,GOV-010,data_category,Категория данных.,code,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-03,GOV-010,retention_period,Срок хранения/условие.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-04,GOV-010,revocation_behavior,"Что происходит при отзыве (доступ, payload, аудит).",text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-05,GOV-010,deletion_behavior,Что удаляется/обезличивается.,text,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-06,GOV-010,legal_basis,Правовое/предметное основание.,text,,1,,not_stated,all,atemporal,REQ-GOV-04;REQ-CAR-04,,false
+ATT-089-07,GOV-010,version,Версия.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,true
+ATT-089-08,GOV-010,status,Действует/архив/черновик.,enum,,1,active;archived;draft,unknown_not_recorded,all,atemporal,REQ-GOV-04;REQ-CAR-04,,false
+ATT-090-01,PUB-001,release_key,Ключ выпуска (строка).,code,,1,,unknown_not_recorded,all,atemporal,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,true
+ATT-090-02,PUB-001,scope_org_ref,Организация/область выпуска.,reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,false
+ATT-090-03,PUB-001,created_at,Создан.,datetime,,1,,unknown_not_recorded,all,registration_time,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,true
+ATT-090-04,PUB-001,activated_at,Активирован.,datetime,,1,,not_stated,all,publication_time,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,false
+ATT-090-05,PUB-001,manifest_digest,Digest/manifest состава.,digest,,1,,unknown_not_recorded,all,atemporal,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,true
+ATT-090-06,PUB-001,source_bundle_digest,"Digest входного bundle, если применимо.",digest,,1,,not_stated,all,atemporal,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,,false
+ATT-090-07,PUB-001,status,Черновик/проверен/активен/архив/отозван.,enum,,1,draft;validated;active;archived;retracted,unknown_not_recorded,all,atemporal,REQ-PUB-01;REQ-PUB-02;REQ-TMP-02,INV-PUB-001,true
+ATT-091-01,PUB-002,release_ref,Активируемый выпуск.,reference,,1,PUB-001,unknown_not_recorded,all,atemporal,REQ-PUB-02,,true
+ATT-091-02,PUB-002,activated_at,Время активации.,datetime,,1,,unknown_not_recorded,all,publication_time,REQ-PUB-02,,true
+ATT-091-03,PUB-002,deactivated_at,Время деактивации.,datetime,,1,,not_applicable,all,publication_time,REQ-PUB-02,,false
+ATT-091-04,PUB-002,actor_ref,Кто активировал.,reference,,1,GOV-001,not_stated,all,atemporal,REQ-PUB-02,,false
+ATT-091-05,PUB-002,reason,Причина/основание.,text,,1,,not_stated,all,atemporal,REQ-PUB-02,,false
+ATT-091-06,PUB-002,status,Активна/завершена/отменена.,enum,,1,active;ended;cancelled,unknown_not_recorded,all,atemporal,REQ-PUB-02,INV-PUB-001,true
+ATT-092-01,PUB-003,target_ref,Публикуемый объект: выпуск/факт/контент.,reference,,1,PUB-001;PRV-010;GOV-004,unknown_not_recorded,all,atemporal,REQ-PUB-02;REQ-PUB-03,,true
+ATT-092-02,PUB-003,release_ref,"Выпуск, если публикуется выпуск.",reference,,1,PUB-001,not_applicable,all,atemporal,REQ-PUB-02;REQ-PUB-03,,false
+ATT-092-03,PUB-003,channel,"Канал/поверхность (site, api, projection, other).",code,,1,,unknown_not_recorded,all,atemporal,REQ-PUB-02;REQ-PUB-03,,true
+ATT-092-04,PUB-003,published_at,Время публикации.,datetime,,1,,unknown_not_recorded,all,publication_time,REQ-PUB-02;REQ-PUB-03,,true
+ATT-092-05,PUB-003,published_by_ref,Субъект/сервис.,reference,,1,GOV-001,not_stated,all,atemporal,REQ-PUB-02;REQ-PUB-03,,false
+ATT-092-06,PUB-003,decision_ref,Решение/основание публикации.,reference,,1,GOV-007,not_stated,all,atemporal,REQ-PUB-02;REQ-PUB-03,INV-PUB-002,false
+ATT-092-07,PUB-003,status,Опубликовано/отозвано.,enum,,1,published;retracted,unknown_not_recorded,all,atemporal,REQ-PUB-02;REQ-PUB-03,,true
+ATT-092-08,PUB-003,retraction_reason,Причина отзыва.,text,,1,,not_applicable,all,atemporal,REQ-PUB-02;REQ-PUB-03,,false
+ATT-093-01,EXT-001,vocabulary_key,Ключ справочника.,code,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-093-02,EXT-001,name,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-093-03,EXT-001,scope,Область: global/organization.,enum,,1,global;organization,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-093-04,EXT-001,version,Версия справочника.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-093-05,EXT-001,status,Черновик/активен/архив.,enum,,1,draft;active;archived,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-093-06,EXT-001,description,Назначение/правила расширения.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02;REQ-EXT-03,,true
+ATT-094-01,EXT-002,vocabulary_ref,Справочник/версия.,reference,,1,EXT-001,unknown_not_recorded,all,atemporal,REQ-EXT-02,,true
+ATT-094-02,EXT-002,code,Код значения.,code,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02,,true
+ATT-094-03,EXT-002,label,Метка/название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-02,,true
+ATT-094-04,EXT-002,parent_value_ref,"Родительское значение, если иерархия.",reference,,1,EXT-002,not_applicable,all,atemporal,REQ-EXT-02,,false
+ATT-094-05,EXT-002,valid_period,Период действия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-EXT-02,,false
+ATT-094-06,EXT-002,organization_scope_ref,Организация для локального значения.,reference,,1,ORG-001,not_applicable,all,atemporal,REQ-EXT-02,,false
+ATT-094-07,EXT-002,status,Активно/архив/неизвестно.,enum,,1,active;archived;unknown,unknown_not_recorded,all,atemporal,REQ-EXT-02,,false
+ATT-095-01,EXT-003,extension_key,Ключ расширения.,code,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,,true
+ATT-095-02,EXT-003,extension_kind,"Вид: entity_type, relation_type, property, reference_value, taxonomy, source_type, resource_type.",enum,,1,entity_type;relation_type;property;reference_value;taxonomy;source_type;resource_type,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,,true
+ATT-095-03,EXT-003,definition,Семантическое определение/границы.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,,true
+ATT-095-04,EXT-003,conceptual_type,Концептуальный тип значения (для property).,code,,1,,not_applicable,all,atemporal,REQ-EXT-01;REQ-EXT-03,,false
+ATT-095-05,EXT-003,applies_to,К каким сущностям/отношениям применяется.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,,true
+ATT-095-06,EXT-003,version,Версия определения.,version_label,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,,true
+ATT-095-07,EXT-003,status,Предложено/утверждено/отклонено/архив.,enum,,1,proposed;approved;rejected;archived,unknown_not_recorded,all,atemporal,REQ-EXT-01;REQ-EXT-03,INV-EXT-001,true
+ATT-095-08,EXT-003,approved_by_decision_ref,Решение об утверждении.,reference,,1,GOV-007,not_applicable,all,atemporal,REQ-EXT-01;REQ-EXT-03,,false
+ATT-095-09,EXT-003,valid_period,Период действия.,date_interval,,1,,unknown_not_recorded,all,validity_period,REQ-EXT-01;REQ-EXT-03,,false
+ATT-096-01,EVT-001,event_key,Ключ события.,code,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-03,,true
+ATT-096-02,EVT-001,title,Название.,text,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-03,,true
+ATT-096-03,EVT-001,event_kind,"Тип: open_day, conference, consultation, other.",code,,1,,unknown_not_recorded,all,atemporal,REQ-EXT-03,,true
+ATT-096-04,EVT-001,starts_at,Начало.,datetime,,1,,unknown_not_recorded,all,validity_period,REQ-EXT-03,,true
+ATT-096-05,EVT-001,ends_at,Окончание.,datetime,,1,,not_stated,all,validity_period,REQ-EXT-03,,false
+ATT-096-06,EVT-001,organization_ref,Организация.,reference,,1,ORG-001,unknown_not_recorded,all,atemporal,REQ-EXT-03,,true
+ATT-096-07,EVT-001,program_refs,Связанные программы.,reference,,0..*,PRG-005,unknown_not_recorded,all,atemporal,REQ-EXT-03,,false
+ATT-096-08,EVT-001,campus_ref,Площадка/кампус.,reference,,1,ORG-006,not_stated,all,atemporal,REQ-EXT-03,,false
+ATT-096-09,EVT-001,status,Запланировано/прошло/отменено.,enum,,1,planned;held;cancelled,unknown_not_recorded,all,atemporal,REQ-EXT-03,,true

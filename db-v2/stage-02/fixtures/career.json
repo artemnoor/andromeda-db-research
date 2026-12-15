@@ -1,0 +1,384 @@
+{
+  "fixture_id": "career-recommendation",
+  "synthetic": true,
+  "note": "Synthetic; mimics the existing client/server boundary without claiming accounts or product recommendations.",
+  "context": {},
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:x",
+      "properties": {
+        "official_name": "Тестовый университет",
+        "organization_kind": "university",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:department",
+      "properties": {
+        "code": "department",
+        "name": "Кафедра",
+        "definition": "Подразделение."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:x:1",
+      "properties": {
+        "name": "Кафедра 1",
+        "unit_type_id": "unittype:department",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-001",
+      "instance_id": "level:bachelor",
+      "properties": {
+        "code": "bachelor",
+        "name": "Бакалавриат",
+        "ordinal": 1,
+        "definition": "Уровень."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-004",
+      "instance_id": "direction:x:01.03.02",
+      "properties": {
+        "organization_ref": "org:x",
+        "level_ref": "level:bachelor",
+        "official_code": "01.03.02",
+        "name": "Прикладная математика и информатика",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-005",
+      "instance_id": "program:x:1",
+      "properties": {
+        "owning_organizations": [
+          "org:x"
+        ],
+        "direction_ref": "direction:x:01.03.02",
+        "name": "Программа X",
+        "program_kind": "main",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-007",
+      "instance_id": "implementation:x:1:full",
+      "properties": {
+        "program_ref": "program:x:1",
+        "study_form": "очная",
+        "language": "ru",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PUB-001",
+      "instance_id": "release:x:2026",
+      "properties": {
+        "release_key": "x-2026:v1",
+        "scope_org_ref": "org:x",
+        "created_at": "2026-10-01T00:00:00+00:00",
+        "activated_at": "2026-10-02T00:00:00+00:00",
+        "manifest_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2026-10-02"
+    },
+    {
+      "entity_id": "CAR-001",
+      "instance_id": "test:interests",
+      "properties": {
+        "test_key": "interests",
+        "name": "Тест интересов",
+        "purpose": "Профориентация",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-002",
+      "instance_id": "test:interests:v2",
+      "properties": {
+        "test_ref": "test:interests",
+        "version_label": "v2",
+        "question_count": 1,
+        "scoring_model": {
+          "scale": [
+            0,
+            10
+          ]
+        },
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-003",
+      "instance_id": "question:q1",
+      "properties": {
+        "test_version_ref": "test:interests:v2",
+        "question_code": "q1",
+        "text": "Что вам интересно?",
+        "question_type": "single_choice",
+        "dimension": "tech",
+        "ordinal": 1
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-004",
+      "instance_id": "option:q1:a",
+      "properties": {
+        "question_ref": "question:q1",
+        "option_code": "a",
+        "label": "Технологии",
+        "weights": {
+          "tech": 1
+        },
+        "ordinal": 1
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-005",
+      "instance_id": "run:1",
+      "properties": {
+        "test_version_ref": "test:interests:v2",
+        "started_at": "2026-10-05T00:00:00+00:00",
+        "completed_at": "2026-10-05T00:05:00+00:00",
+        "status": "completed"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-007",
+      "instance_id": "algorithm:rec:v3",
+      "properties": {
+        "algorithm_key": "rec",
+        "version_label": "v3",
+        "description": "Сопоставление интересов",
+        "parameters_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-006",
+      "instance_id": "test-result:1",
+      "properties": {
+        "run_ref": "run:1",
+        "interest_profile": {
+          "tech": 8,
+          "humanities": 3
+        },
+        "algorithm_version_ref": "algorithm:rec:v3",
+        "computed_at": "2026-10-05T00:06:00+00:00",
+        "status": "ready"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-008",
+      "instance_id": "recommendation:1",
+      "properties": {
+        "test_result_ref": "test-result:1",
+        "algorithm_version_ref": "algorithm:rec:v3",
+        "academic_data_release_ref": "release:x:2026",
+        "implementation_ref": "implementation:x:1:full",
+        "relevance_score": 0.9,
+        "rank": 1,
+        "basis": "Профиль интересов совпал с содержанием программы",
+        "promotion_ref": "promotion:1",
+        "status": "active",
+        "created_at": "2026-10-05T00:07:00+00:00"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "GOV-010",
+      "instance_id": "policy:saved-result",
+      "properties": {
+        "policy_key": "saved-result-1y",
+        "data_category": "prof_test_saved_result",
+        "retention_period": "1 year",
+        "revocation_behavior": "token becomes unusable; payload hidden",
+        "deletion_behavior": "payload deleted; audit retained",
+        "version": "1",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-009",
+      "instance_id": "saved:token1",
+      "properties": {
+        "token_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schema_version": "1",
+        "release_ref": "release:x:2026",
+        "algorithm_version_ref": "algorithm:rec:v3",
+        "payload_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "payload": {
+          "profile": "tech"
+        },
+        "created_at": "2026-10-05T00:08:00+00:00",
+        "retention_policy_ref": "policy:saved-result",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-010",
+      "instance_id": "promotion:1",
+      "properties": {
+        "promoted_ref": "program:x:1",
+        "sponsor_ref": "org:x",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-12-31"
+        },
+        "channel": "recommendations",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "CAR-011",
+      "instance_id": "promotion-rule:1",
+      "properties": {
+        "promotion_ref": "promotion:1",
+        "rule_kind": "ranking_boost",
+        "ranking_effect": {
+          "boost": 1
+        },
+        "disclosure_text": "Продвигаемая программа",
+        "version": "1",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:x",
+      "target_id": "unit:x:1"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:x:1",
+      "target_id": "unittype:department"
+    },
+    {
+      "relationship_id": "REL-018",
+      "source_id": "direction:x:01.03.02",
+      "target_id": "org:x"
+    },
+    {
+      "relationship_id": "REL-020",
+      "source_id": "direction:x:01.03.02",
+      "target_id": "level:bachelor"
+    },
+    {
+      "relationship_id": "REL-021",
+      "source_id": "program:x:1",
+      "target_id": "direction:x:01.03.02"
+    },
+    {
+      "relationship_id": "REL-022",
+      "source_id": "program:x:1",
+      "target_id": "org:x"
+    },
+    {
+      "relationship_id": "REL-024",
+      "source_id": "implementation:x:1:full",
+      "target_id": "program:x:1"
+    },
+    {
+      "relationship_id": "REL-136",
+      "source_id": "test:interests:v2",
+      "target_id": "test:interests"
+    },
+    {
+      "relationship_id": "REL-137",
+      "source_id": "question:q1",
+      "target_id": "test:interests:v2"
+    },
+    {
+      "relationship_id": "REL-138",
+      "source_id": "option:q1:a",
+      "target_id": "question:q1"
+    },
+    {
+      "relationship_id": "REL-139",
+      "source_id": "run:1",
+      "target_id": "test:interests:v2"
+    },
+    {
+      "relationship_id": "REL-140",
+      "source_id": "test-result:1",
+      "target_id": "run:1"
+    },
+    {
+      "relationship_id": "REL-141",
+      "source_id": "test-result:1",
+      "target_id": "algorithm:rec:v3"
+    },
+    {
+      "relationship_id": "REL-142",
+      "source_id": "recommendation:1",
+      "target_id": "test-result:1"
+    },
+    {
+      "relationship_id": "REL-143",
+      "source_id": "recommendation:1",
+      "target_id": "algorithm:rec:v3"
+    },
+    {
+      "relationship_id": "REL-144",
+      "source_id": "recommendation:1",
+      "target_id": "release:x:2026"
+    },
+    {
+      "relationship_id": "REL-145",
+      "source_id": "recommendation:1",
+      "target_id": "implementation:x:1:full"
+    },
+    {
+      "relationship_id": "REL-146",
+      "source_id": "recommendation:1",
+      "target_id": "promotion:1"
+    },
+    {
+      "relationship_id": "REL-147",
+      "source_id": "saved:token1",
+      "target_id": "release:x:2026"
+    },
+    {
+      "relationship_id": "REL-148",
+      "source_id": "saved:token1",
+      "target_id": "algorithm:rec:v3"
+    },
+    {
+      "relationship_id": "REL-149",
+      "source_id": "saved:token1",
+      "target_id": "policy:saved-result"
+    },
+    {
+      "relationship_id": "REL-153",
+      "source_id": "promotion-rule:1",
+      "target_id": "promotion:1"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "fixture_id": "real-itmo-slice",
+  "synthetic": false,
+  "source": "EV-010/EV-011 (official pages, retrieved 2026-12-15); only hierarchy/addresses/program names+codes are asserted; implementers/campuses of programs are not inferred",
+  "context": {},
+  "entities": [
+    {
+      "entity_id": "ORG-001",
+      "instance_id": "org:itmo",
+      "properties": {
+        "official_name": "Университет ИТМО",
+        "organization_kind": "university",
+        "status": "active",
+        "official_site": "https://itmo.ru"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:mega_faculty",
+      "properties": {
+        "code": "mega_faculty",
+        "name": "Мегафакультет",
+        "definition": "Крупное объединение факультетов/институтов в структуре ИТМО.",
+        "allowed_parent_types": []
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:faculty",
+      "properties": {
+        "code": "faculty",
+        "name": "Факультет",
+        "definition": "Учебно-научное подразделение, входящее в мегафакультет.",
+        "allowed_parent_types": [
+          "mega_faculty"
+        ]
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-004",
+      "instance_id": "unittype:institute",
+      "properties": {
+        "code": "institute",
+        "name": "Институт",
+        "definition": "Учебно-научное подразделение ИТМО.",
+        "allowed_parent_types": [
+          "mega_faculty"
+        ]
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:itmo:ktiu",
+      "properties": {
+        "name": "Мегафакультет компьютерных технологий и управления",
+        "unit_type_id": "unittype:mega_faculty",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:itmo:cs",
+      "properties": {
+        "name": "Факультет программной инженерии и компьютерной техники",
+        "unit_type_id": "unittype:faculty",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-003",
+      "instance_id": "unit:itmo:iai",
+      "properties": {
+        "name": "Институт искусственного интеллекта",
+        "unit_type_id": "unittype:institute",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-006",
+      "instance_id": "campus:itmo:kronverksky",
+      "properties": {
+        "name": "Кампус на Кронверкском",
+        "address": "197101, г. Санкт-Петербург, Кронверкский проспект, д. 49, литер А",
+        "city": "Санкт-Петербург",
+        "region": "Санкт-Петербург",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-006",
+      "instance_id": "campus:itmo:birzhevaya",
+      "properties": {
+        "name": "Площадка на Биржевой линии",
+        "address": "г. Санкт-Петербург, Биржевая линия, д. 14-16",
+        "city": "Санкт-Петербург",
+        "region": "Санкт-Петербург",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "ORG-005",
+      "instance_id": "orgrel:itmo:cs-in-ktiu",
+      "properties": {
+        "relation_kind": "administrative_subordination",
+        "from_unit_id": "unit:itmo:cs",
+        "to_unit_id": "unit:itmo:ktiu",
+        "valid_period": {
+          "start": "2020-01-01",
+          "end": null
+        },
+        "verification_status": "verified"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "ORG-005",
+      "instance_id": "orgrel:itmo:iai-in-ktiu",
+      "properties": {
+        "relation_kind": "administrative_subordination",
+        "from_unit_id": "unit:itmo:iai",
+        "to_unit_id": "unit:itmo:ktiu",
+        "valid_period": {
+          "start": "2020-01-01",
+          "end": null
+        },
+        "verification_status": "verified"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-001",
+      "instance_id": "level:bachelor",
+      "properties": {
+        "code": "bachelor",
+        "name": "Бакалавриат",
+        "ordinal": 1,
+        "definition": "Уровень высшего образования — бакалавриат."
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "entity_id": "PRG-004",
+      "instance_id": "direction:itmo:01.03.02",
+      "properties": {
+        "organization_ref": "org:itmo",
+        "level_ref": "level:bachelor",
+        "official_code": "01.03.02",
+        "name": "Прикладная математика и информатика",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-005",
+      "instance_id": "program:itmo:ai360",
+      "properties": {
+        "owning_organizations": [
+          "org:itmo"
+        ],
+        "direction_ref": "direction:itmo:01.03.02",
+        "name": "AI360: ML Native",
+        "program_kind": "main",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    },
+    {
+      "entity_id": "PRG-005",
+      "instance_id": "program:itmo:computer-tech",
+      "properties": {
+        "owning_organizations": [
+          "org:itmo"
+        ],
+        "direction_ref": "direction:itmo:01.03.02",
+        "name": "Компьютерные технологии",
+        "program_kind": "main",
+        "status": "active"
+      },
+      "recorded_at": "2026-12-15T00:00:00+00:00",
+      "valid_from": "2020-01-01"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:itmo",
+      "target_id": "unit:itmo:ktiu"
+    },
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:itmo",
+      "target_id": "unit:itmo:cs"
+    },
+    {
+      "relationship_id": "REL-001",
+      "source_id": "org:itmo",
+      "target_id": "unit:itmo:iai"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:itmo:ktiu",
+      "target_id": "unittype:mega_faculty"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:itmo:cs",
+      "target_id": "unittype:faculty"
+    },
+    {
+      "relationship_id": "REL-002",
+      "source_id": "unit:itmo:iai",
+      "target_id": "unittype:institute"
+    },
+    {
+      "relationship_id": "REL-008",
+      "source_id": "org:itmo",
+      "target_id": "campus:itmo:kronverksky"
+    },
+    {
+      "relationship_id": "REL-008",
+      "source_id": "org:itmo",
+      "target_id": "campus:itmo:birzhevaya"
+    },
+    {
+      "relationship_id": "REL-004",
+      "source_id": "orgrel:itmo:cs-in-ktiu",
+      "target_id": "unit:itmo:cs"
+    },
+    {
+      "relationship_id": "REL-006",
+      "source_id": "orgrel:itmo:cs-in-ktiu",
+      "target_id": "unit:itmo:ktiu"
+    },
+    {
+      "relationship_id": "REL-004",
+      "source_id": "orgrel:itmo:iai-in-ktiu",
+      "target_id": "unit:itmo:iai"
+    },
+    {
+      "relationship_id": "REL-006",
+      "source_id": "orgrel:itmo:iai-in-ktiu",
+      "target_id": "unit:itmo:ktiu"
+    },
+    {
+      "relationship_id": "REL-007",
+      "source_id": "unit:itmo:cs",
+      "target_id": "campus:itmo:kronverksky"
+    },
+    {
+      "relationship_id": "REL-007",
+      "source_id": "unit:itmo:iai",
+      "target_id": "campus:itmo:birzhevaya"
+    },
+    {
+      "relationship_id": "REL-018",
+      "source_id": "direction:itmo:01.03.02",
+      "target_id": "org:itmo"
+    },
+    {
+      "relationship_id": "REL-020",
+      "source_id": "direction:itmo:01.03.02",
+      "target_id": "level:bachelor"
+    },
+    {
+      "relationship_id": "REL-021",
+      "source_id": "program:itmo:ai360",
+      "target_id": "direction:itmo:01.03.02"
+    },
+    {
+      "relationship_id": "REL-022",
+      "source_id": "program:itmo:ai360",
+      "target_id": "org:itmo"
+    },
+    {
+      "relationship_id": "REL-021",
+      "source_id": "program:itmo:computer-tech",
+      "target_id": "direction:itmo:01.03.02"
+    },
+    {
+      "relationship_id": "REL-022",
+      "source_id": "program:itmo:computer-tech",
+      "target_id": "org:itmo"
+    }
+  ]
+}
