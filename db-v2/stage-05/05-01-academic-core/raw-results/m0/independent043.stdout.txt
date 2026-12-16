@@ -1,0 +1,84 @@
+{
+  "initial": {
+    "postgres": "16.12",
+    "controls": {
+      "kinds_missing_denied": "23514",
+      "time_overlap_denied": "23514",
+      "nonconcurrent_graph_accepted": true,
+      "wrong_exact_revision_denied": "23514",
+      "importer_cannot_approve": "23514",
+      "foreign_scope_substitution": "accepted",
+      "lead_only_delivery": {
+        "typed": {
+          "sqlstate": "42501"
+        },
+        "cache": {
+          "status": "ok",
+          "item_count": 15
+        },
+        "search": {
+          "status": "ok",
+          "item_count": 1
+        },
+        "export": {
+          "status": "ok",
+          "item_count": 15
+        },
+        "emit_release": {
+          "version": "valid-joint"
+        }
+      }
+    },
+    "confidence_did_not_approve": true,
+    "pending_not_counted": true
+  },
+  "current": {
+    "postgres": "16.12",
+    "controls": {
+      "kinds_missing_denied": "23514",
+      "time_overlap_denied": "23514",
+      "nonconcurrent_graph_accepted": true,
+      "wrong_exact_revision_denied": "23514",
+      "importer_cannot_approve": "23514",
+      "foreign_scope_substitution": {
+        "sqlstate": "23503",
+        "message": "insert or update on table \"joint_party\" violates foreign key constraint \"joint_party_organization_institution_access_scope_fkey\""
+      },
+      "lead_only_delivery": {
+        "typed": {
+          "sqlstate": "42501"
+        },
+        "cache": {
+          "sqlstate": "42501"
+        },
+        "search": {
+          "sqlstate": "42501"
+        },
+        "export": {
+          "sqlstate": "42501"
+        },
+        "emit_release": {
+          "sqlstate": "42501"
+        }
+      }
+    },
+    "confidence_did_not_approve": true,
+    "pending_not_counted": true,
+    "revocation": {
+      "pre_revoke_http": 200,
+      "lead_only_http": 403,
+      "etag_after_partner_revoke": 403,
+      "historic_read_after_partner_revoke": "42501"
+    },
+    "temporal": {
+      "pre_activation_time": "unknown",
+      "prior_to_commit_event_visible": false,
+      "at_pre_commit_recorded_time_after_commit": "ok",
+      "null_knowledge_denied": "22023",
+      "valid_on_first_day_edges": 2,
+      "valid_on_exclusive_edge_end_edges": 1,
+      "valid_on_outside_edges": 0
+    }
+  }
+}
+

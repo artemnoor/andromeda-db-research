@@ -1,0 +1,22 @@
+# Stage 05.1 — PROGRESS
+
+| Блок | Статус | Результат | Доказательства |
+| --- | --- | --- | --- |
+| M0 — входной контроль | PASS | SHA/версии/checksums проверены; PG 16.12 изолирован; `core043.py` и `independent043.py` воспроизведены | `evidence/m0-input-control.md`, `raw-results/m0/` |
+| M1 — физический фундамент | PLANNED | — | — |
+| M2 — организационное ядро | PLANNED | — | — |
+| M3 — академические программы | PLANNED | — | — |
+| M4 — идентичность и история | PLANNED | — | — |
+| M5 — импорт и первый выпуск | PLANNED | — | — |
+| M6 — интеграционные испытания и приёмка | PLANNED | — | — |
+
+## M0 — входной контроль (выполнено)
+
+- Research worktree: `D:\andromeda-stage05-research`, ветка `db-v2/stage-05-physical-implementation`, HEAD `49935b7e229d0e0b28e0c9fad668b2a23b7f28e2`.
+- Product clone: `D:\andromeda-product-stage05`, ветка `db-v2/physical-implementation`, HEAD `70d780f3d0c59f3ca2b6b8428136d039af93cfd7` (совпадает с сохранённой проверенной ревизией; remote HEAD GitHub `70d780f…`).
+- Проверенные версии: Python 3.11.9; SQLAlchemy 2.0.36; Alembic 1.14.0; psycopg 3.3.4; pytest 8.3.4; PostgreSQL 16.12 (`server_version_num=160012`).
+- Контрольные суммы Stage 02/03/04: 144/144, 191/191, 179/179 — 0 ошибок.
+- Публичный корпус МГТУ: 22 024 JSONL-записи, 29 файлов; академический срез выбранных семейств: 1 university, 77 departments, 53 directions, 152 educational_programs, 127 program_offerings; 21 offering без `educational_program_key` (кандидаты в карантин); 57 пар дублирующихся кодов программ; 16/22 taxonomy источники доступны.
+- Критические проверки Stage 04.3: `core043.py` exit 0 (manifest `056017afd29f1f5901a342e4829ed35ce5a7abe80609465b3efecee59e37cff2`, 0 строк universal fact_version), `independent043.py` exit 0.
+- История Stage 02 `333/334` из-за изменившегося XLSX ИТМО сохранена без подмены артефакта; Stage 02/03 артефакты не изменялись.
+- Ограничение: незакоммиченные изменения в `D:\andromeda-stage04-lab\fresh-49935b7\db-v2\stage-04\raw-results\{core043,recovery043}.json` пользовательские; не затрагивались; проверки запускались во временной копии.
