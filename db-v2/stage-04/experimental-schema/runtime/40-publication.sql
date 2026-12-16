@@ -77,6 +77,7 @@ FOR EACH ROW EXECUTE FUNCTION r041.policy_head_guard();
 CREATE TABLE r041.publication_component (
     organization text REFERENCES r041.organization, id text, kind text NOT NULL, version text NOT NULL,
     evidence text NOT NULL, dependencies text[] NOT NULL CHECK (array_position(dependencies,NULL) IS NULL),
+    canonical_digest text CHECK(canonical_digest ~ '^[0-9a-f]{64}$'),
     PRIMARY KEY (organization,id),
     FOREIGN KEY (organization,evidence) REFERENCES r041.evidence(organization,id)
 );
@@ -125,7 +126,9 @@ BEGIN
        WHERE p.organization=org AND p.channel=ch AND p.version=policy_ver FOR SHARE OF h;
     IF required IS NULL THEN RAISE EXCEPTION 'missing or superseded policy'; END IF;
     SELECT array_agg(DISTINCT c.kind),count(*),
-           jsonb_agg(jsonb_build_array(c.id,c.kind,c.version,c.evidence,e.digest,c.dependencies) ORDER BY c.id COLLATE "C")
+           jsonb_agg(jsonb_build_array(c.id,c.kind,c.version,c.evidence,e.digest,c.dependencies) ||
+                     CASE WHEN c.canonical_digest IS NULL THEN '[]'::jsonb
+                          ELSE jsonb_build_array(c.canonical_digest) END ORDER BY c.id COLLATE "C")
         INTO actual,valid_count,manifest FROM r041.publication_component c
         JOIN r041.evidence e ON (c.organization,c.evidence)=(e.organization,e.id)
         WHERE c.organization=org AND c.id=ANY(items);

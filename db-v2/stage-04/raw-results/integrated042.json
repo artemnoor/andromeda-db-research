@@ -1,0 +1,45 @@
+{
+  "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "official_scope": {
+    "pool_places": 2,
+    "pool_document_locator": {
+      "page": 3,
+      "row": 6,
+      "table": 1
+    },
+    "exam_thresholds": [
+      46,
+      46,
+      46,
+      46
+    ],
+    "tuition_rub_per_year": 699000,
+    "tuition_live_bytes_match_historical_sha": false,
+    "program_live_bytes_match_historical_sha": false,
+    "source_domains": {
+      "pool": "https://api.www.bmstu.ru/file/124757/download",
+      "rule": "https://api.www.bmstu.ru/file/123748/download",
+      "tuition": "https://isot.bmstu.ru/edu/cost",
+      "program": "https://api.www.bmstu.ru/majors/prikladnaa-matematika-i-informatika-010302"
+    },
+    "plan_original_edition": "unavailable; official capture omitted in pinned bundle; extracted fields only"
+  },
+  "typed_facts": [
+    "program",
+    "tuition",
+    "plan",
+    "rule",
+    "pool"
+  ],
+  "different_payload_after_experimental_revision": 5,
+  "typed_receipts": 10,
+  "generic_fact_version_rows": 0,
+  "manifest_digests": [
+    "766b78618d7f34b15c2ccce3b7011742d7df61fdd741fa0f00c010047895e329",
+    "26c8517147aeb6e5b94c5b54d6c09aaa7606321f4db2bf8397f5ef7a692f2d1b"
+  ],
+  "real_release_restore_parity": true,
+  "release_requires_projection": true,
+  "typed_answers_before_and_after": true,
+  "elapsed_seconds": 7.28169259999413
+}

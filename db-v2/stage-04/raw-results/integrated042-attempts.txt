@@ -1,0 +1,2 @@
+Stage 04.2 development attempt on PostgreSQL 16.12.
+The first integrated release reached narrow-pool reading, where PostgreSQL rejected an ambiguous JSON operator. Parenthesizing the JSON operand and typing the excluded field fixed the prepared expression. The complete integration rerun succeeded.
