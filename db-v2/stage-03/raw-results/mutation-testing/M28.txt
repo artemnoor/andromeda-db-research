@@ -1,0 +1,4 @@
+M28: [TRANSACTION_MUTATION] allow release activation without validation record
+status: KILLED
+observable_check: c_activation_requires_validation
+KILLED: wrong error invalid_release_validation, expected validation_missing

@@ -29,11 +29,11 @@ lines = ["# Stage 03 — формальные логические контра�
 for cid, c in CONTRACTS.items():
     lines.append(f"| [{cid}]({cid}.json) | {c['version']} | {c['status']} | {', '.join(c['invariants'])} | {c['required_tests'][0]} |")
 lines += ["", "## Общие правила", "",
-          "- Любая команда изменения имеет идемпотентность: `idempotency_key + canonical payload digest`; тот же ключ с иным payload — конфликт, не повтор.",
-          "- Канонические данные меняются только через решение/принятие; опубликованное состояние — только через выпуск/активацию.",
-          "- Устаревшие/неполные/неизвестные данные не подменяются значениями по умолчанию; исходная история и свидетельства сохраняются.",
-          "- Права проверяются до выдачи данных, включая производные представления, поиск, кеш и экспорт.",
+          "- Любая команда изменения имеет идемпотентность: `idempotency_key + canonical payload digest`; тот же ключ с иным payload — конфликт, не повтор. Локальные команды используют атомарную модель effect+result+idempotency row; длительные/внешние — state machine; outbox effect и processed_event фиксируются в одной транзакции.",
+          "- Канонические данные меняются только через решение/принятие; опубликованное состояние — только через выпуск/валидацию/активацию. `prv.accepted_fact` — квитанция canonical refs+digest, без независимого `accepted_value`.",
+          "- Устаревшие/неполные/неизвестные данные не подменяются значениями по умолчанию; unknown ≠ infinity/0/false; исходная история и свидетельства сохраняются.",
+          "- Права проверяются fail-closed до выдачи данных, включая производные представления, поиск, кеш/чанки/экспорт: explicit/unrestricted/not_applicable/unknown/omitted scope, valid_period, server identity; отзыв координируется epoch shared/exclusive emit-gate; остаточное сетевое окно документировано.",
           "- Ни один контракт не обещает распределённую exactly-once или атомарность между независимыми системами без протокола; наблюдаемое поведение при повторе задаётся явно.",
-          "- Ссылки на нормативную семантику Stage 02: `seat-aggregation` → `validation/place_aggregation.py` (`seat-aggregation-v2`); `requirement-evaluation` → `validation/requirement_engine.py`; `temporal-query` → `validation/temporal_identity.py`.", ""]
+          "- Ссылки на нормативную семантику Stage 02: `seat-aggregation` → `validation/place_aggregation.py` (`seat-aggregation-v2`, сохранён как legacy; `seat-aggregation-v3` — нормативная надстройка formal completeness proof в `completeness-contract.md`); `requirement-evaluation` → `validation/requirement_engine.py`; `temporal-query` → `validation/temporal_identity.py`.", ""]
 (OUT / "README.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"wrote {len(CONTRACTS)} contracts")

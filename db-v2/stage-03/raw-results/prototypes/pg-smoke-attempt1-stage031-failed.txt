@@ -1,0 +1,25 @@
+Stage 03.1 PostgreSQL 16.12 prototype — attempt 1 (FAILED, preserved)
+Date: 2026-12-16
+Server: PostgreSQL 16.12 (isolated temporary cluster; local-pg-bin redacted)
+Result observed: checks_total=18, checks_ok=15, checks_failed=3
+
+Failed checks (exact details observed before fixes):
+1) seat_v3_completeness_proof_and_stage02_reference
+   ERROR: cannot cast type text[] to jsonb
+   PL/pgSQL function proto.validate_seat_aggregate_v3() line 19 at IF
+   Cause: trigger cast NEW.query_targets::jsonb on text[]; fixed to compare text[] directly with jsonb_array_elements_text(pr.scope->'target_refs').
+
+2) extension_registry_strengthened
+   ERROR: invalid_applies_to:cur.plan_component
+   Cause: component_registry seed omitted cur.plan_component; fixed seed.
+
+3) concurrent_publication_activation
+   ERROR: new row for relation "release_activation" violates check constraint "release_activation_check2"
+   Observed: two concurrent activations were serialized by advisory lock, but test used p_now values that could execute in reverse order (second timestamp earlier than active activation); fixed test to use same timestamp and preserved history/one-active assertions. Check constraint requires deactivated_at >= activated_at; no bypass accepted.
+
+After fixes: rerun checks_total=18, checks_ok=18, checks_failed=0 (see pg-smoke-results.json, pg-smoke-raw.log).
+Historical Stage 03 PG17 smoke and attempt1 11/13 failure remain separately preserved:
+- pg-smoke-results-stage03-pg17.json
+- pg-smoke-raw-stage03-pg17.log
+- pg-smoke-results-attempt1-failed.json
+- pg-smoke-raw-attempt1-failed.log

@@ -669,6 +669,212 @@ def validate(stage_dir: Path, stage02_dir: Path, repo_dir: Path, check_contracts
                 if not str(r.get(fld,"")).strip():
                     issues.append(issue("INCOMPLETE_ARTIFACT_ROW", f"scenario {r.get('scenario_id')}: empty {fld}", "stage04-scenarios.csv"))
 
+    # 8. Stage 03.1 semantic / contract / artifact consistency checks
+    def _attr_names(cid):
+        c = comp_by_id.get(cid)
+        return {a.get("name") for a in (c or {}).get("logical_attributes", [])} if c else set()
+
+    fact = comp_by_id.get("prv.accepted_fact")
+    if not fact:
+        issues.append(issue("FACT_RECEIPT_ACCEPTED_VALUE_STORED", "prv.accepted_fact component missing", "components"))
+    else:
+        required_receipt_attrs = {"canonical_target_ref", "canonical_version_ref", "value_digest",
+                                  "value_type", "schema_version", "canonicalization_version"}
+        missing_attrs = sorted(required_receipt_attrs - _attr_names("prv.accepted_fact"))
+        if missing_attrs:
+            issues.append(issue("FACT_RECEIPT_ACCEPTED_VALUE_STORED", f"prv.accepted_fact missing receipt canonical attrs: {missing_attrs}", "components"))
+        accepted_attr = next((a for a in fact.get("logical_attributes", []) if a.get("name") == "accepted_value"), None)
+        if accepted_attr and "derived_read_only" not in str(accepted_attr.get("notes", "")) and "not_stored" not in str(accepted_attr.get("notes", "")):
+            issues.append(issue("FACT_RECEIPT_ACCEPTED_VALUE_STORED", "prv.accepted_fact.accepted_value must be marked derived_read_only/not_stored on receipt", "components"))
+        fc = " ".join(fact.get("constraints", []))
+        if "canonical_version_ref" not in fc or "value_digest" not in fc or "NEVER" not in fc.upper():
+            issues.append(issue("FACT_RECEIPT_ACCEPTED_VALUE_STORED", "prv.accepted_fact constraints must forbid independent stored accepted_value and require canonical refs/digest", "components"))
+
+    proof = comp_by_id.get("prv.completeness_proof")
+    proof_fields = {"proof_status", "scope", "source_ref", "document_edition_ref", "corpus_ref",
+                    "corpus_checksum", "method", "method_version", "exclusions", "review_ref",
+                    "reviewed_at", "decision_ref", "confirmed_at", "invalidation_policy"}
+    if not proof:
+        issues.append(issue("COMPLETENESS_PROOF_INCOMPLETE", "prv.completeness_proof component missing", "components"))
+    else:
+        miss = sorted(proof_fields - _attr_names("prv.completeness_proof"))
+        if miss:
+            issues.append(issue("COMPLETENESS_PROOF_INCOMPLETE", f"prv.completeness_proof missing attributes: {miss}", "components"))
+        pstates = set((proof.get("lifecycle") or {}).get("states") or [])
+        expected_s = {"complete", "partial", "unknown", "contradictory", "expired", "superseded", "not_applicable"}
+        if not expected_s <= pstates:
+            issues.append(issue("COMPLETENESS_PROOF_INCOMPLETE", f"prv.completeness_proof lifecycle statuses incomplete: {sorted(expected_s - pstates)}", "components"))
+        pc = " ".join(proof.get("constraints", [])).lower()
+        for kw in ("complete", "partial", "unknown", "contradictory", "expired", "superseded", "not_applicable"):
+            if kw not in pc:
+                issues.append(issue("COMPLETENESS_PROOF_INCOMPLETE", f"prv.completeness_proof constraints missing status {kw}", "components"))
+                break
+
+    seat = comp_by_id.get("adm.seat_aggregate")
+    if not seat:
+        issues.append(issue("SEAT_V3_CONTRACT_MISMATCH", "adm.seat_aggregate missing", "components"))
+    else:
+        need = {"completeness_proof_ref", "completeness_proof_digest", "corpus_checksum"}
+        miss = sorted(need - _attr_names("adm.seat_aggregate"))
+        sc = " ".join(seat.get("constraints", []))
+        if miss or "seat-aggregation-v3" not in sc or "completeness_proof_ref" not in sc:
+            issues.append(issue("SEAT_V3_CONTRACT_MISMATCH", f"adm.seat_aggregate must support seat-aggregation-v3 with proof binding; missing={miss}", "components"))
+
+    release = comp_by_id.get("pub.release")
+    rel_val = comp_by_id.get("pub.release_validation")
+    rel_man = comp_by_id.get("pub.release_manifest_entry")
+    rel_act = comp_by_id.get("pub.release_activation")
+    if not all([release, rel_val, rel_man, rel_act]):
+        issues.append(issue("PUBLICATION_SPLIT_INCOMPLETE", "release/validation/manifest/activation components missing", "components"))
+    else:
+        rstates = set((release.get("lifecycle") or {}).get("states") or [])
+        if "active" in rstates:
+            issues.append(issue("RELEASE_ACTIVE_STATUS_FORBIDDEN", "pub.release lifecycle must not contain mutable active status; active is derived from activation", "components"))
+        if rstates != {"draft", "validated", "archived", "retracted"}:
+            issues.append(issue("PUBLICATION_SPLIT_INCOMPLETE", f"pub.release lifecycle states mismatch: {sorted(rstates)}", "components"))
+        for cid, need in [
+            ("pub.release_validation", {"release_ref", "manifest_digest", "validation_status", "validator_version",
+                                        "manifest_entry_count", "required_component_count", "checks", "errors",
+                                        "validated_at", "actor_ref", "decision_ref"}),
+            ("pub.release_manifest_entry", {"release_ref", "component_id", "row_version_ref", "scope_org_ref",
+                                            "content_digest", "entry_schema_version", "required"}),
+            ("pub.release_activation", {"release_ref", "validation_ref", "manifest_digest", "channel", "scope"}),
+        ]:
+            miss = sorted(need - _attr_names(cid))
+            if miss:
+                issues.append(issue("PUBLICATION_SPLIT_INCOMPLETE", f"{cid} missing attributes: {miss}", "components"))
+        rconstraints = " ".join(release.get("constraints", [])).lower()
+        if "release_validation" not in rconstraints and "validation" not in rconstraints:
+            issues.append(issue("PUBLICATION_SPLIT_INCOMPLETE", "pub.release constraints must bind validation/manifest_digest", "components"))
+        if "old and new" not in (" ".join(rel_man.get("constraints", [])) + " " + " ".join(logical_relationships if False else [])).lower() and "both old and new" not in " ".join(rel_man.get("constraints", [])).lower():
+            issues.append(issue("PUBLICATION_SPLIT_INCOMPLETE", "manifest constraints must require OLD and NEW status checks", "components"))
+
+    grant = comp_by_id.get("gov.permission_grant")
+    if not grant:
+        issues.append(issue("ACCESS_SCOPE_INCOMPLETE", "gov.permission_grant missing", "components"))
+    else:
+        need = {"actor_ref", "role_ref", "permission", "organization_scope", "module_scope", "object_scope",
+                "operation_scope", "release_scope", "data_status_scope", "status", "valid_period",
+                "authorization_version", "decision_ref"}
+        miss = sorted(need - _attr_names("gov.permission_grant"))
+        gc = " ".join(grant.get("constraints", [])).lower()
+        if miss or "fail" not in gc or "server" not in gc or "emit" not in gc or "not_applicable" not in gc:
+            issues.append(issue("ACCESS_SCOPE_INCOMPLETE", f"gov.permission_grant fail-closed scope/period/server-identity/emit constraints incomplete; missing={miss}", "components"))
+
+    ext_def = comp_by_id.get("ext.extension_definition")
+    ext_val = comp_by_id.get("ext.typed_extension_value")
+    if not ext_def or not ext_val:
+        issues.append(issue("EXTENSION_CONSTRAINT_INCOMPLETE", "extension components missing", "components"))
+    else:
+        need_def = {"owner_scope", "cardinality", "unit", "unit_policy", "core_conflict", "canonical_payload_digest"}
+        need_val = {"extension_definition_ref", "owner_component", "owner_row_ref", "status", "unit"}
+        miss_d = sorted(need_def - _attr_names("ext.extension_definition"))
+        miss_v = sorted(need_val - _attr_names("ext.typed_extension_value"))
+        ec = " ".join(ext_def.get("constraints", [])).lower() + " " + " ".join(ext_val.get("constraints", [])).lower()
+        if miss_d or miss_v or "archived" not in ec or "cardinality" not in ec or "duplicate" not in ec or "core_conflict" not in ec:
+            issues.append(issue("EXTENSION_CONSTRAINT_INCOMPLETE", f"extension definition/value constraints incomplete; missing_def={miss_d} missing_val={miss_v}", "components"))
+
+    if check_contracts:
+        cdir = stage_dir / "contracts"
+
+        def _contract_text(cid):
+            fp = cdir / f"{cid}.json"
+            if not fp.exists():
+                return None
+            try:
+                return json.dumps(load_json(fp), ensure_ascii=False)
+            except Exception:
+                return None
+
+        fact_txt = _contract_text("fact-acceptance") or ""
+        if "canonical_version_ref" not in fact_txt or "accepted_value" not in fact_txt or ("never independent accepted_value" not in fact_txt and "NO stored accepted_value" not in fact_txt and "no stored accepted_value" not in fact_txt.lower()):
+            issues.append(issue("CONTRACT_RECEIPT_MISMATCH", "fact-acceptance contract must require canonical refs/digest and forbid stored accepted_value", "contracts/fact-acceptance.json"))
+        seat_txt = _contract_text("seat-aggregation") or ""
+        if "seat-aggregation-v3" not in seat_txt or "completeness_proof" not in seat_txt or "seat-aggregation-v2" not in seat_txt:
+            issues.append(issue("CONTRACT_V3_MISMATCH", "seat-aggregation contract must define v3 completeness proof and preserve v2", "contracts/seat-aggregation.json"))
+        pub_txt = _contract_text("publication") or ""
+        if "release_validation" not in pub_txt or "manifest_digest" not in pub_txt or "OLD+NEW" not in pub_txt and "OLD and NEW" not in pub_txt and "both old and new" not in pub_txt.lower():
+            issues.append(issue("CONTRACT_PUBLICATION_MISMATCH", "publication contract must separate validation/activation/immutable content and bind manifest digest", "contracts/publication.json"))
+        acc_txt = _contract_text("access-revocation") or ""
+        if "fail-closed" not in acc_txt.lower() and "fail closed" not in acc_txt.lower() or "emit" not in acc_txt.lower() or "valid_period" not in acc_txt:
+            issues.append(issue("CONTRACT_ACCESS_MISMATCH", "access-revocation contract must specify fail-closed scope, valid_period, server identity and emit gate", "contracts/access-revocation.json"))
+        ext_txt = _contract_text("extension-registration") or ""
+        if "cardinality" not in ext_txt or "archived" not in ext_txt or "core_conflict" not in ext_txt:
+            issues.append(issue("CONTRACT_EXTENSION_MISMATCH", "extension-registration contract missing owner/cardinality/unit/archive/core conflict rules", "contracts/extension-registration.json"))
+        tmp_txt = _contract_text("temporal-query") or ""
+        if "unknown" not in tmp_txt.lower() or "Stage 02" not in tmp_txt and "Stage02" not in tmp_txt:
+            issues.append(issue("CONTRACT_TEMPORAL_MISMATCH", "temporal-query contract must align unknown semantics with Stage02 reference", "contracts/temporal-query.json"))
+        ing_txt = _contract_text("ingestion") or ""
+        if "outbox" not in ing_txt.lower() or "atomic" not in ing_txt.lower():
+            issues.append(issue("CONTRACT_IDEMPOTENCY_MISMATCH", "ingestion contract must specify atomic local idempotency and outbox coupling", "contracts/ingestion.json"))
+
+    # Stage 03.1 required review artifacts
+    own = load_csv(stage_dir / "canonical-ownership-review.csv")
+    if own is None:
+        issues.append(issue("MISSING_ARTIFACT", "canonical-ownership-review.csv missing", "canonical-ownership-review.csv"))
+    else:
+        own_ids = {r.get("component_id") for r in own}
+        if own_ids != set(comp_by_id):
+            issues.append(issue("OWNERSHIP_REVIEW_INCOMPLETE", f"canonical-ownership-review rows {len(own)}/ids mismatch components; missing={sorted(set(comp_by_id)-own_ids)[:5]}", "canonical-ownership-review.csv"))
+        for r in own:
+            cid = r.get("component_id")
+            c = comp_by_id.get(cid)
+            if c and (r.get("canonical_owner") != c.get("canonical_owner") or not str(r.get("review_status", "")).strip()):
+                issues.append(issue("OWNERSHIP_REVIEW_INCOMPLETE", f"ownership review mismatch for {cid}", "canonical-ownership-review.csv"))
+                break
+
+    itc = load_csv(stage_dir / "invariant-test-coverage.csv")
+    if itc is None:
+        issues.append(issue("MISSING_ARTIFACT", "invariant-test-coverage.csv missing", "invariant-test-coverage.csv"))
+    else:
+        ids = {r.get("invariant_id") for r in itc}
+        if len(itc) != len(invariants) or ids != set(invariants):
+            issues.append(issue("INVARIANT_TEST_COVERAGE_INCOMPLETE", f"invariant-test-coverage rows/ids mismatch {len(itc)}/{len(invariants)}", "invariant-test-coverage.csv"))
+        if any(not str(r.get("test_refs", "")).strip() for r in itc):
+            issues.append(issue("INVARIANT_TEST_COVERAGE_INCOMPLETE", "invariant-test-coverage row has empty test_refs", "invariant-test-coverage.csv"))
+
+    mc = load_csv(stage_dir / "mutation-classification.csv")
+    allowed_mut_cls = {"SEMANTIC_MUTATION", "INTEGRITY_MUTATION", "SECURITY_MUTATION",
+                       "TRANSACTION_MUTATION", "ERROR_CONTRACT_MUTATION", "EQUIVALENT_OR_UNPROVEN"}
+    if mc is None:
+        issues.append(issue("MISSING_ARTIFACT", "mutation-classification.csv missing", "mutation-classification.csv"))
+    else:
+        mids = {r.get("mutant_id") for r in mc}
+        expected_new = {f"M{i:02d}" for i in range(21, 36)}
+        if len(mc) < 35 or not expected_new <= mids:
+            issues.append(issue("MUTATION_CLASSIFICATION_INCOMPLETE", f"mutation classification must cover 20 old + 15 new M21..M35; rows={len(mc)}", "mutation-classification.csv"))
+        for r in mc:
+            if r.get("classification") not in allowed_mut_cls or not str(r.get("observable_check", "")).strip():
+                issues.append(issue("MUTATION_CLASSIFICATION_INCOMPLETE", f"mutant {r.get('mutant_id')} invalid classification/observable check", "mutation-classification.csv"))
+                break
+
+    ce = load_csv(stage_dir / "counterexamples.csv")
+    if ce is None or not ce or not {"A", "B", "C", "D", "E", "F"} <= {r.get("defect_id") for r in ce}:
+        issues.append(issue("COUNTEREXAMPLES_INCOMPLETE", "counterexamples.csv must exist and cover defects A-F", "counterexamples.csv"))
+
+    df = load_csv(stage_dir / "defects-and-fixes.csv")
+    if df is not None:
+        dids = {r.get("defect_id") for r in df}
+        if not {f"D-{i:02d}" for i in range(16, 22)} <= dids:
+            issues.append(issue("DEFECTS_RESPONSE_INCOMPLETE", "defects-and-fixes.csv must include new D-16..D-21 fixes", "defects-and-fixes.csv"))
+
+    for fname, keywords, code in [
+        ("completeness-contract.md", ["complete", "partial", "unknown", "contradictory", "expired", "superseded", "not_applicable", "corpus_checksum", "exclusions", "confirmed_at", "invalidation"], "REVIEW_ARTIFACTS_INCOMPLETE"),
+        ("concurrency-contract.md", ["pg_advisory_xact_lock_shared", "pg_advisory_xact_lock", "repeatable read", "emit", "residual", "outbox"], "REVIEW_ARTIFACTS_INCOMPLETE"),
+        ("independent-review-response.md", ["Defect A", "Defect B", "Defect C", "Defect D", "Defect E", "Defect F"], "REVIEW_ARTIFACTS_INCOMPLETE"),
+        ("architecture-complexity-review.md", [str(len(components)), str(len(lrels))], "REVIEW_ARTIFACTS_INCOMPLETE"),
+    ]:
+        fp = stage_dir / fname
+        if not fp.exists():
+            issues.append(issue(code, f"{fname} missing", fname))
+        else:
+            txt = fp.read_text(encoding="utf-8")
+            low = txt.lower()
+            for kw in keywords:
+                if kw.lower() not in low:
+                    issues.append(issue(code, f"{fname} missing required keyword {kw!r}", fname))
+                    break
+
     # Mermaid basic syntax check
     for mmd_name in ("architecture.mmd", "logical-data-model.mmd"):
         fp = stage_dir / mmd_name

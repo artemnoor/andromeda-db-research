@@ -1,25 +1,25 @@
 obligation_id,topic,current_status,required_evidence,responsible_component,target_stage,blocks_design,blocks_physical,blocks_production,notes
-OB-01,T45 независимая слепая разметка нового университета,OPEN,,,,нет,нет (условно),да,Q-022/GO Stage02
-OB-02,S15/S16 длительные нагрузочные испытания,OPEN,,,,нет,нет (условно),да,Окна пилота Stage10 короче регламента; S16 первый прогон превысил порог
-OB-03,S17 реальная стоимость архитектуры,PARTIAL/OPEN,,,,нет,нет (условно),да,"preliminary-cost-model.md — параметрическая оценка, не измерение"
-OB-04,S19 пять параллельных редакторов,OPEN,,,,нет,нет,да,H21.1/H21.2/H08.2 open
-OB-05,Полнота проверки ИТМО и УрФУ,PARTIAL/OPEN,,,,нет,нет,да,Q-016/Q-024; текущие фикстуры частичны
-OB-06,Реальное совместное образовательное соглашение,OPEN,,,,нет,нет,да,Q-017; только синтетический тест
-OB-07,Две таксономии 16/22: миграция исторических классификаций,PARTIAL/OPEN (логическая identity определена; миграция не выполнена),,,,нет (identity решена ADR-025),нет (нужна миграция),да,Q-015
-OB-08,18 conceptual/partial инвариантов,DESIGNED/PARTIAL; внешние/человеческие условия сохраняются,,,,нет,нет (условно),да,Не объявлять все 50 гарантированными constraint'ами
-OB-09,Production parity,BLOCKED/OPEN,,,,нет,нет,да,P-03/Q-001; production не опрашивался
-OB-10,Резервное копирование production,BLOCKED/OPEN,,,,нет,нет,да,H11.1/H11.2; локальные/pilot эксперименты не production
-OB-11,RPO/RTO,OPEN (проектные цели не подтверждены),,,,нет,нет,да,"recovery-model.md содержит проектные цели, не измерение"
-OB-12,Directus runtime,BLOCKED,,,,нет,нет (для core),да,Stage01 skipped; read-model derived
-OB-13,Playwright e2e,BLOCKED,,,,нет,нет,да,Stage01 baseline BLOCKED
-OB-14,Миграция исторических классификаций 14 915/4 240 needs_review,OPEN,,,,нет,нет (для чистой БД),да,Q-006/Q-015
-OB-15,Production owner/DBA bypass / immutability physical guard,OPEN (logical design only),,,,нет,нет (условно),да,P-01/Q-002
-OB-16,Rate limit/quota публичного POST сохранения результата,OPEN,,,,нет,нет,да,P-28
-OB-17,Legal basis/retention сроки пользовательских данных,OPEN,,,,нет,нет,да,P-26; gov.retention_policy позволяет задать позже
-OB-18,Политика приоритета источников (конкретные ранги),OPEN,,,,нет,нет,да,INV-PRV-006 требует внешнего политического решения
-OB-19,Доказательность семантического поиска/порог отказа,OPEN,,,,нет,нет (поиск optional/derived),да,H16.2 conditional; E5 подготовленные векторы
-OB-20,Исторические NULL-периоды/области/баллы,OPEN,,,,нет,нет,да,Q-008/P-09/P-22
-OB-21,Directus/sqladmin/site-editor parity & P-31 defaults.json,BLOCKED/PARTIAL,,,,нет,нет,да,P-31/Q-014
-OB-22,S10/S13 расширения и LLM-извлечение на реальных данных,PARTIAL/OPEN,,,,нет,нет (core не зависит),да,H12.1/H15.x; LLM не доверяется автоматически
-OB-23,PG16.12 clean deploy prototype parity,OPEN (prototype выполнен на PG17),,,,нет,нет,да,Локальный Stage03 smoke на PG17 не выдается за PG16
-OB-24,S17/тарифы/стоимость хранения WAL/артефактов/векторов,OPEN,,,,нет,нет (выбор индексов/кластеров),да,Не выбирать окончательные индексы/кластеры без измерений
+OB-01,T45 независимая слепая разметка нового университета,OPEN,,,,нет,нет (условно),да,Q-022/GO Stage02 | Stage03.1 review: unchanged OPEN; completeness proof/v3 does not replace blind T45 university validation (Stage04).
+OB-02,S15/S16 длительные нагрузочные испытания,OPEN,,,,нет,нет (условно),да,Окна пилота Stage10 короче регламента; S16 первый прогон превысил порог | Stage03.1 review: unchanged OPEN; expanded Stage04 plan now specifies warm-up/windows/repeats/targets for S15/S16; no load test executed in Stage03.1.
+OB-03,S17 реальная стоимость архитектуры,PARTIAL/OPEN,,,,нет,нет (условно),да,"preliminary-cost-model.md — параметрическая оценка, не измерение | Stage03.1 review: PARTIAL/OPEN; S17 measurement protocol (warm-up, repeats, intervals, cost params) added in stage04-test-plan.md; real rates still open."
+OB-04,S19 пять параллельных редакторов,OPEN,,,,нет,нет,да,H21.1/H21.2/H08.2 open | Stage03.1 review: OPEN; S19 five editors remains Stage04/06; concurrent edit/concurrency contracts strengthened but UI/S19 not executed.
+OB-05,Полнота проверки ИТМО и УрФУ,PARTIAL/OPEN,,,,нет,нет,да,Q-016/Q-024; текущие фикстуры частичны | Stage03.1 review: PARTIAL/OPEN; ITMO/UrFU full data still not verified; no synthetic claim of full university coverage.
+OB-06,Реальное совместное образовательное соглашение,OPEN,,,,нет,нет,да,Q-017; только синтетический тест | Stage03.1 review: OPEN; real joint program agreement still not found; synthetic fixture only.
+OB-07,Две таксономии 16/22: миграция исторических классификаций,PARTIAL/OPEN (логическая identity определена; миграция не выполнена),,,,нет (identity решена ADR-025),нет (нужна миграция),да,Q-015 | Stage03.1 review: PARTIAL/OPEN; taxonomy identity remains separate; historical migration/dry-run not performed.
+OB-08,18 conceptual/partial инвариантов,DESIGNED/PARTIAL; внешние/человеческие условия сохраняются,,,,нет,нет (условно),да,Не объявлять все 50 гарантированными constraint'ами | Stage03.1 review: 18 conceptual/partial invariants remain explicit; new invariant-test-coverage.csv lists executable guards/tests but does not turn conceptual residuals into PASS.
+OB-09,Production parity,BLOCKED/OPEN,,,,нет,нет,да,P-03/Q-001; production не опрашивался | Stage03.1 review: BLOCKED/OPEN; production read-only snapshot not requested/performed; PG16.12 prototype is not production parity.
+OB-10,Резервное копирование production,BLOCKED/OPEN,,,,нет,нет,да,H11.1/H11.2; локальные/pilot эксперименты не production | Stage03.1 review: BLOCKED/OPEN; production backup/WAL/restore not verified; prototype isolated cluster only.
+OB-11,RPO/RTO,OPEN (проектные цели не подтверждены),,,,нет,нет,да,"recovery-model.md содержит проектные цели, не измерение | Stage03.1 review: OPEN; RPO/RTO targets remain unconfirmed; Stage04 plan includes PITR measurement protocol."
+OB-12,Directus runtime,BLOCKED,,,,нет,нет (для core),да,Stage01 skipped; read-model derived | Stage03.1 review: BLOCKED; Directus runtime not available/not tested.
+OB-13,Playwright e2e,BLOCKED,,,,нет,нет,да,Stage01 baseline BLOCKED | Stage03.1 review: BLOCKED; Playwright e2e not executed.
+OB-14,Миграция исторических классификаций 14 915/4 240 needs_review,OPEN,,,,нет,нет (для чистой БД),да,Q-006/Q-015 | Stage03.1 review: OPEN; historical taxonomy 14 915/4 240 needs_review migration not executed; needs_review not auto-approved.
+OB-15,Production owner/DBA bypass / immutability physical guard,OPEN (logical design only),,,,нет,нет (условно),да,P-01/Q-002 | Stage03.1 review: OPEN logical design; PG16 prototype verifies manifest OLD+NEW/delete/trigger and RLS owner bypass remains documented threat (OB-15); physical production guards Stage05.
+OB-16,Rate limit/quota публичного POST сохранения результата,OPEN,,,,нет,нет,да,P-28 | Stage03.1 review: OPEN; rate limit/quota public saved-result POST not implemented (Stage06).
+OB-17,Legal basis/retention сроки пользовательских данных,OPEN,,,,нет,нет,да,P-26; gov.retention_policy позволяет задать позже | Stage03.1 review: OPEN; legal retention basis not invented; no legal approval claimed.
+OB-18,Политика приоритета источников (конкретные ранги),OPEN,,,,нет,нет,да,INV-PRV-006 требует внешнего политического решения | Stage03.1 review: OPEN; concrete source priority ranks remain editorial/Stage04-05; mechanism tested only.
+OB-19,Доказательность семантического поиска/порог отказа,OPEN,,,,нет,нет (поиск optional/derived),да,H16.2 conditional; E5 подготовленные векторы | Stage03.1 review: OPEN; semantic search evidence threshold/quality not measured; E5 conditional.
+OB-20,Исторические NULL-периоды/области/баллы,OPEN,,,,нет,нет,да,Q-008/P-09/P-22 | Stage03.1 review: OPEN; historical NULL periods/scope/scores still require Stage04/05 classification; temporal guard/SQL now treats unknown correctly.
+OB-21,Directus/sqladmin/site-editor parity & P-31 defaults.json,BLOCKED/PARTIAL,,,,нет,нет,да,P-31/Q-014 | Stage03.1 review: BLOCKED/PARTIAL; Directus/sqladmin/site-editor parity not executed.
+OB-22,S10/S13 расширения и LLM-извлечение на реальных данных,PARTIAL/OPEN,,,,нет,нет (core не зависит),да,H12.1/H15.x; LLM не доверяется автоматически | Stage03.1 review: PARTIAL/OPEN; S10/S13 LLM/extension real-data validation not executed beyond contract/prototype tests.
+OB-23,PG16.12 clean deploy prototype parity,PARTIAL/OPEN (PG16.12 prototype 18/18 executed; clean deploy/load not done),,,,нет,нет,да,"Локальный Stage03 smoke на PG17 не выдается за PG16 | Stage03.1 review: PG16.12 isolated prototype executed: 18/18 checks, server_version=16.12, raw logs saved; final clean deploy/full DDL/parity/load remains Stage04/05 (not full PASS)."
+OB-24,S17/тарифы/стоимость хранения WAL/артефактов/векторов,OPEN,,,,нет,нет (выбор индексов/кластеров),да,Не выбирать окончательные индексы/кластеры без измерений | Stage03.1 review: OPEN; S17 rates/WAL/artifact/vector storage cost not measured; protocol added to Stage04 plan.

@@ -1,29 +1,32 @@
 {
   "contract_id": "access-revocation",
-  "version": "1.0.0",
-  "status": "designed_stage03_prototype_smoke_requires_stage04",
-  "mechanism": "RBAC actor/role/permission/grant с областью (организация/модуль/объект/операция/выпуск/статус) + RLS/защищённые представления/сервисные роли; отзыв атомарно меняет статус/версию полномочий и немедленно исключает данные из всех каналов, включая проекции/поиск/кеш/экспорт.",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Fail-closed доступ: grant активен только при status=active, permission=operation, explicit scope по всем измерениям (organization/module/object/operation/release/data_status), где значение каждого измерения различает explicit / explicitly_unrestricted / not_applicable / unknown / omitted; unknown/omitted/missing всегда deny. valid_period grant проверяется относительно авторитетного server time. Идентичность актора резолвится только сервером (server_session), client-claimed identity игнорируется. Отзыв координируется epoch/lock: revoke берёт exclusive epoch lock, инкрементирует epoch/authorization_version и коммитит; каждый ответ/чанк/экспорт проходит финальный emit-gate в свежей транзакции под shared epoch lock; in-flight repeatable-read вычисление со старым epoch/revoked grant теряет право выдачи.",
   "inputs": [
-    "actor/role/permission; grant scope fields and valid_period; decision/revocation command with actor/reason",
-    "data classification/ownership/release/status; request context (organization, release, object, operation)",
-    "derived projection/cache/search index/export authorization_version"
+    "permission_grant: actor/role, permission, explicit scope descriptors for organization/module/object/release/data_status, status active/revoked/expired, valid_period, authorization_version/epoch, granted_by/decision",
+    "request context: operation, explicit scope descriptors for all dimensions, authoritative server as_of, server-resolved identity {source=server_session, actor_ref, roles, authorization_version}",
+    "compute lease/epoch captured at query start; optional emit_fn executing chunk/export",
+    "revocation command actor/decision/reason/time"
   ],
   "outputs": [
-    "allow/deny decision with authorization_version; filtered rows only; audit event",
-    "grant status active/revoked/expired; authorization_version incremented; invalidation/rebuild/eviction signal",
-    "deny/empty result or 403/404 without leaking protected existence; no cached/derived protected data"
+    "decision allow/deny (fail-closed); filter_visible_rows returns only rows satisfying grant+scope+freshness",
+    "authorization_epoch/authorization_version bump on grant/revoke; audit event",
+    "emit_gate result or error emit_denied_revoked/emit_denied_stale_epoch/emit_denied_access",
+    "RLS/secure view authorization and revocation protocol"
   ],
   "preconditions": [
-    "actor identified/role resolved; permission grant exists active in scope/period; data classification maps to roles",
-    "request pinned to release/scope; no reliance on client-side filter; security definer/search_path hardened",
-    "owner/admin bypass threat model acknowledged; service roles limited; direct table privileges denied except controlled functions/views"
+    "grant is single actor or single role, permission nonempty, all scope dimensions present with valid descriptor kinds; unknown/omitted rejected",
+    "valid_period is half-open mandatory; now comes from server authoritative clock; future/expired/unknown period denies",
+    "identity source is server_session only; actor_ref/roles/authorization_version server-resolved; client fields never accepted",
+    "revoke acquires exclusive lock, verifies actor/decision, bumps epoch/authorization_version and marks revoked atomically; no delete"
   ],
   "postconditions": [
-    "all reads filtered by RLS/view/policy before data returned; anonymous only public allowed; writes require explicit grant",
-    "revoke atomically sets status/revoked_at and bumps authorization_version; all subsequent queries deny immediately; projections/search/cache/export check version/status and never serve stale protected data",
-    "SECURITY DEFINER functions validate actor/scope and do not bypass RLS/leak; direct owner/DBA bypass documented/audited separately",
-    "denial/revocation audit event recorded without sensitive payload; derived rebuild uses current access scope",
-    "no cross-organization leakage; shared/global objects readable per classification; joint programs readable per participant role/policy"
+    "access_allowed returns False for missing/unknown/omitted request or grant scope, missing/invalid server identity, mismatched actor/role, mismatched authorization_version, missing/expired/future valid_period, wrong operation, revoked/expired status",
+    "filter_visible_rows excludes rows with revoked flag, denied status, missing/unknown scope context, or failed fresh check; fail closed never default allow",
+    "revoke commit happens after exclusive lock; after commit no new response/chunk/export passes gate; emit gate uses fresh READ COMMITTED transaction/snapshot (repeatable-read snapshot cannot authorize emit)",
+    "shared emit lock blocks exclusive revoke until in-flight chunk finishes; revoke waiting blocks new emits; after commit all old-epoch leases denied and revoked grant denied even with new epoch",
+    "residual network window between final gate check/commit and bytes leaving process documented and bounded per chunk; already delivered bytes are not undone, no claim of instant recall"
   ],
   "invariants": [
     "INV-GOV-002",
@@ -33,43 +36,52 @@
     "INV-PRV-005"
   ],
   "allowed_errors": [
-    "access_denied",
-    "unauthenticated",
-    "scope_mismatch",
+    "permission_denied",
+    "missing_context",
+    "unknown_scope",
+    "omitted_scope",
+    "grant_unknown_scope",
+    "invalid_server_identity",
+    "client_identity_not_accepted",
+    "authorization_version_mismatch",
+    "grant_period_unknown",
     "grant_expired",
+    "grant_not_yet_valid",
     "grant_revoked",
-    "stale_authorization_version",
-    "security_definer_denied"
+    "emit_denied_revoked",
+    "emit_denied_stale_epoch",
+    "emit_denied_access",
+    "emit_denied_missing_lease"
   ],
   "idempotency": {
-    "key": "revoke command idempotency_key/grant_id+version",
-    "replay_same_payload": "grant already revoked returns same state; version not double bumped unless new command",
-    "changed": "new grant/revoke decision with audit"
+    "key": "grant_id/authorization_version + revocation command idempotency_key",
+    "replay_same_payload": "repeat revoke same key returns existing revoked state/epoch without double increment (unless new decision); repeat read has no side effects",
+    "changed": "new epoch/audit record; stale versions rejected"
   },
   "concurrency": {
-    "isolation": "grant update/revoke transaction serialized; reader uses snapshot with authorization_version check; cache invalidation event",
-    "locks": "row lock on grant/scope; advisory lock per org/scope if needed",
-    "revocation": "immediate deny on committed revoke; async projection rebuild cannot re-expose data; queries check authorization_version/access list"
+    "isolation": "normal reads read committed with fresh checks; in-flight compute may use repeatable read snapshot but MUST call emit gate in fresh transaction; revoke/emit use advisory locks on scope epoch key",
+    "locks": "emit gate: pg_advisory_xact_lock_shared(scope_key); revoke: pg_advisory_xact_lock(scope_key, exclusive) + row lock grant; then update status/epoch/revoked_at; no global lock across unrelated scopes",
+    "repeatable_read": "a gate called inside repeatable-read snapshot is rejected/forbidden; fresh transaction sees epoch bump/revoked state; stale snapshot result cannot be emitted",
+    "residual_window": "between final gate commit and socket flush/network delivery; minimized per chunk; documented, not claimed zero"
   },
   "provenance_evidence": [
-    "grant decision/actor/valid_period/scope",
-    "revoke reason/time",
-    "authorization_version",
-    "audit event",
-    "data classification"
+    "grant actor/role, permission, scope descriptors, period, authorization_version",
+    "decision/grantor/revocation actor/reason/time",
+    "epoch bump/audit log",
+    "server identity source/actor/roles/version; never client payload token",
+    "emit gate checks/chunk id/epoch"
   ],
   "required_tests": [
-    "prototype PG RLS allow/deny/revoke immediate",
-    "Stage04 100 queries post-revoke across API/view/search/cache/export",
-    "SECURITY DEFINER path hardening negative",
-    "owner bypass noted/controlled",
-    "org isolation/joint program visibility",
-    "anonymous/registered role matrix"
+    "14-scenario access matrix: active explicit allow; wrong org/module/object/release/status/operation deny; revoked/expired/future deny; grant unrestricted allow explicit but deny omitted/unknown; grant not_applicable matches only explicit not_applicable; request not_applicable mismatch; unknown/omitted/missing deny; missing server identity/client claim deny; actor/role mismatch deny; auth_version mismatch deny; valid_period unknown deny",
+    "filter_visible_rows excludes revoked/denied status/unknown/missing context/organization mismatch",
+    "EpochCoordinator: revoke after compute start -> emit denied stale_epoch/revoked even if static grant copy looks active; emit in progress blocks revoke until completion; after revoke all chunks denied; new compute with revoked grant denied",
+    "PG16 prototype RLS/valid_period/expired/future/unknown context; repeatable-read compute loses emit right after revoke commit; share/exclusive advisory lock serialization; residual window documented",
+    "mutation tests security: allow unknown/omitted scope; ignore expired/future; accept client identity; allow stale epoch/revoked emit"
   ],
   "references": [
     "db-v2/stage-03/access-control.md",
-    "db-v2/stage-11/decision.md",
-    "db-v2/stage-10/measurements.md"
+    "db-v2/stage-03/concurrency-contract.md",
+    "db-v2/stage-03/ADR/ADR-031-access-revocation-epoch.md"
   ],
-  "notes": "H10.1/H10.2 implemented logically; Stage11 warns one-cluster tests not distributed security proof."
+  "notes": "Defects E/F fixed: fail-closed access_allowed/filter_visible_rows with full context and valid_period, server-side identity, revoke/MVCC epoch emit-gate protocol with explicit residual window."
 }

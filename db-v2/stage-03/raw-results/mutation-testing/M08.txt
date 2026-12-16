@@ -1,2 +1,4 @@
-M08: allow proposed candidate to mutate canonical identity
-KILLED: guard did not reject; expected proposed_mutates_canonical
+M08: [INTEGRITY_MUTATION] allow proposed candidate to mutate canonical identity
+status: KILLED
+observable_check: c_proposed_mutates
+KILLED: forbidden state accepted; expected GuardError proposed_mutates_canonical

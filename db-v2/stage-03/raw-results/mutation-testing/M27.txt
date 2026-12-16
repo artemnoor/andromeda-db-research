@@ -1,0 +1,4 @@
+M27: [INTEGRITY_MUTATION] allow expired completeness proof to satisfy exact
+status: KILLED
+observable_check: c_expired_proof_blocks_exact
+KILLED: forbidden state accepted; expected GuardError completeness_proof_expired

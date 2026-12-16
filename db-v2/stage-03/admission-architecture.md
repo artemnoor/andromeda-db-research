@@ -87,6 +87,11 @@ Campaign (ADM-001) → Stage (ADM-002)
 
 ## 8. Проверки и ограничения
 
-- Stage 02: 334 tests passed; 33 fixture cases/57 queries AP-01…AP-29; regeneration/aggregate validator; real BMSTU conversion; mutation 20/20 killed.
+- Stage 02: 334 tests passed; 33 fixture cases/57 queries AP-01…AP-29; regeneration/aggregate validator; real BMSTU conversion; mutation 35/35 killed.
 - Stage 03: contract `seat-aggregation`/`requirement-evaluation`; guard tests; PG prototype T06 (seat structural checks: query_kind NOT NULL, seat_semantics CHECK, subset direction, exact requires complete context/coverage; AP-01b/AP-26 reference aggregator outputs match); mutation M01–M06, M19/M20 killed; regression imports Stage 02 aggregator and verifies 57 queries.
 - Ограничения: 50 NULL pools/80 quota conflicts/104 pool evidence gaps требуют Stage 04/05; `sum_dedicated` для трёх и более множеств консервативен; реальные совместные программы не проверены; P-04/P-25 закрываются только реализацией API/UI Stage 05/06; P-04 остаётся риском для внешних потребителей сырого API до перехода на контракт.
+
+
+## 9. Stage 03.1 — formal corpus completeness proof vs `seat-aggregation-v3` (Defect C)
+
+`adm.seat_aggregate` остаётся производным снимком; `exact` в `seat-aggregation-v3` теперь требует формального доказательства полноты корпуса `prv.completeness_proof` (scope campaign_ref/target_refs/as_of, source_ref, document_edition_ref, corpus_ref, corpus_checksum SHA-256, method/method_version, явные exclusions с reason/decision_ref, review_ref/reviewed_at, decision_ref, confirmed_at, invalidation_policy, valid_until/invalidated_at, superseded_by_ref, contradiction_refs, missing_targets, reason). Семь статусов (`complete/partial/unknown/contradictory/expired/superseded/not_applicable`) — только `complete` + fresh + reviewed + совпадение scope/checksum/digest разрешает exact; partial/unknown/contradictory/expired/superseded/not_applicable блокируют exact. `completeness_proof_digest` — SHA-256 канонического доказательства; `corpus_checksum` результата обязан совпасть с proof. Инвалидизация/замена — новая запись/ссылка, не перезапись; DELETE запрещён. `seat-aggregation-v2`, `place_aggregation.py` и AP-01…AP-29 не изменялись и остаются воспроизводимыми как legacy; v3 — нормативный Stage 03.1. Детали: `completeness-contract.md`, `ADR/ADR-028-completeness-proof-seat-v3.md`, `tests/test_completeness.py` (14+ кейсов), PG16 T06/T18.

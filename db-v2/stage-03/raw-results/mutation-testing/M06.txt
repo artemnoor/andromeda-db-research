@@ -1,2 +1,4 @@
-M06: allow numeric value for non-exact status
-KILLED: guard did not reject; expected value_not_allowed_for_status
+M06: [SEMANTIC_MUTATION] allow numeric value for non-exact status
+status: KILLED
+observable_check: c_value_for_partial
+KILLED: forbidden state accepted; expected GuardError value_not_allowed_for_status

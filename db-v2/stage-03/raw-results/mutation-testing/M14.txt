@@ -1,2 +1,4 @@
-M14: accept stale editorial base version
-KILLED: guard did not reject; expected stale_base_version
+M14: [TRANSACTION_MUTATION] accept stale editorial base version
+status: KILLED
+observable_check: c_editorial_stale
+KILLED: forbidden state accepted; expected GuardError stale_base_version

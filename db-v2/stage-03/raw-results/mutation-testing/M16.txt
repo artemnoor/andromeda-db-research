@@ -1,2 +1,4 @@
-M16: accept extension typed value type mismatch
-KILLED: expected GuardError code type_mismatch, got missing_unit
+M16: [INTEGRITY_MUTATION] accept extension typed value type mismatch
+status: KILLED
+observable_check: c_extension_type_mismatch
+KILLED: forbidden state accepted; expected GuardError type_mismatch

@@ -1,0 +1,4 @@
+M29: [INTEGRITY_MUTATION] ignore manifest reference closure
+status: KILLED
+observable_check: c_manifest_reference_closure
+KILLED: dangling manifest reference accepted

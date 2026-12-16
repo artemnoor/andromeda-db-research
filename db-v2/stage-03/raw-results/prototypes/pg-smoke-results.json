@@ -1,24 +1,26 @@
 {
-  "generated_at": "2026-12-15T20:52:18.526440+00:00",
-  "prototype": "stage-03 isolated PostgreSQL logical-mechanism smoke",
+  "generated_at": "2026-12-16T00:16:06.571279+00:00",
+  "prototype": "stage-03.1 isolated PostgreSQL logical-mechanism smoke",
   "postgres_binary_dir": "<local-pg-bin>",
-  "postgres_version_note": "local available PostgreSQL 17; product target is PostgreSQL 16.12; not production parity",
+  "postgres_version": "16.12",
+  "postgres_version_note": "Started isolated local PostgreSQL server; version recorded from SHOW server_version. Product target is PostgreSQL 16.12; this smoke is a prototype, not final schema/migration/performance/production parity.",
+  "is_pg16_12": true,
   "schema_file": "prototypes/pg_smoke_schema.sql",
   "cluster_removed": true,
   "errors": [],
-  "checks_total": 13,
-  "checks_ok": 13,
+  "checks_total": 18,
+  "checks_ok": 18,
   "checks_failed": 0,
   "checks": [
     {
-      "check": "composite_scoped_external_identifier",
+      "check": "external_identifier_overlap_and_reuse",
       "ok": true,
-      "detail": "same value different issuer allowed; duplicate scoped key rejected; count=2"
+      "detail": "new_scope/replay/overlap conflict/reuse_after_period/unknown review/editorial decision verified; count=4"
     },
     {
-      "check": "bitemporal_and_unknown",
+      "check": "bitemporal_unknown_and_receipt",
       "ok": true,
-      "detail": "known_at 2026-06-01=>500000, 2026-10-01=>520000, before recorded=>unknown(-1), boundary valid_to excluded; unknown accepted not 0; reversed interval/known-with-null rejected"
+      "detail": "bitemporal known_at 500000/520000, unknown period not infinity, explicit open vs implicit unknown, observed fallback none; receipt has no accepted_value column, derived read/value digest verified, mismatched digest rejected"
     },
     {
       "check": "conflicting_claims_preserved",
@@ -26,29 +28,29 @@
       "detail": "both conflicting claims retained; resolved contradiction requires decision_ref"
     },
     {
-      "check": "identity_merge_unmerge_cycle",
+      "check": "identity_merge_unmerge_split",
       "ok": true,
-      "detail": "merge A->B applied; merge B->A rejected identity_cycle; self merge rejected; unmerge restores A without deleting IDs (count=2)"
+      "detail": "merge A->B, cycle/self rejected, unmerge restored A, split B->B1/B2 applied and idempotent replay; IDs retained"
     },
     {
-      "check": "release_manifest_activation_outbox",
+      "check": "release_validation_activation_immutability",
       "ok": true,
-      "detail": "immutable validated release/manifest enforced; activations=act-193c52e472496a7ddbf11be17438d3b9,act-2a0fca7d9d8bef6575145063be5afb56,act-4faaff87c45d2e3ba61f3d038ea4b44b; one active; draft activation rejected; rollback new activation retained history; outbox 3; duplicate event applied once"
+      "detail": "immutable content/validation append-only; manifest OLD+NEW guards; failed validation retained; activations act-1,act-2,act-3; one active (R1 rollback); release status validated; outbox 3; rollback no partial"
     },
     {
-      "check": "seat_aggregation_structural_and_reference",
+      "check": "seat_v3_completeness_proof_and_stage02_reference",
       "ok": true,
-      "detail": "structural checks for query_kind/seat_semantics/relation/aggregate rejected invalid rows; AP-01b and AP-26 match Stage02 seat-aggregation-v2 engine"
+      "detail": "completeness proof schema/status constraints and v3 exact proof binding verified; v2 legacy exact accepted; Stage02 AP-01b/AP-26 unchanged"
     },
     {
-      "check": "extension_registry_typed_values",
+      "check": "extension_registry_strengthened",
       "ok": true,
-      "detail": "proposed/unapproved rejected; approved requires decision; one typed column/type/unit enforced"
+      "detail": "proposed->approved transition, decision required, content immutable; core_conflict/applies_to/type/unit/owner/cardinality/archive/duplicate rejected; typed value accepted"
     },
     {
-      "check": "rls_revocation_immediate",
+      "check": "access_fail_closed_revocation_epoch",
       "ok": true,
-      "detail": "RLS as proto_reader before=1 (only org A non-revoked), after revoke=0; direct INSERT denied; owner/superuser sees 3 (bypass threat documented)"
+      "detail": "RLS explicit allow=1; expired/future/unknown/omitted fail closed; unrestricted allows explicit only; not_applicable semantics; RR emit forbidden; revoke epoch=2; post-revoke RLS=0 and emit denied:revoked; owner sees 4"
     },
     {
       "check": "saved_result_digest_revocation",
@@ -66,14 +68,39 @@
       "detail": "fresh doc visible only for matching auth_version; auth bump or stale status => 0 rows"
     },
     {
-      "check": "idempotency_replay_conflict_db",
+      "check": "idempotency_atomic_and_long_states",
       "ok": true,
-      "detail": "same key+digest => replay; same key different digest => conflict; one record retained"
+      "detail": "local new/replay/conflict; one record/effect; failed effect rollback no reservation and retry new; long command allowed/retryable/terminal transitions and immutability verified"
     },
     {
-      "check": "publication_failure_rollback",
+      "check": "outbox_effect_processed_atomic",
       "ok": true,
-      "detail": "transaction with draft activation + outbox insert rolled back; no partial activation/outbox row"
+      "detail": "outbox effect+processed_event applied together; duplicate returns duplicate; effect failure leaves neither; direct processed without effect rejected"
+    },
+    {
+      "check": "concurrent_publication_activation",
+      "ok": true,
+      "detail": "two concurrent activations serialized by advisory xact lock: both committed, history 2, exactly one active, one completed, outbox 2"
+    },
+    {
+      "check": "concurrent_identity_merge_cycle",
+      "ok": true,
+      "detail": "concurrent reciprocal merges serialized: one applied, one rejected (cycle/already_merged), exactly one merged object, no cycle"
+    },
+    {
+      "check": "concurrent_idempotent_command",
+      "ok": true,
+      "detail": "concurrent same key serialized by insert-on-conflict: first new/second replay, exactly one effect and one record"
+    },
+    {
+      "check": "concurrent_revoke_emit_gate_lock",
+      "ok": true,
+      "detail": "revoke waited for in-flight shared emit lock (elapsed 0.86s), then committed; post-revoke gate=denied:revoked"
+    },
+    {
+      "check": "completeness_proof_negative_statuses",
+      "ok": true,
+      "detail": "superseded/contradictory completeness proofs cannot enable v3 exact; proof CHECK constraints enforced on insert"
     }
   ],
   "reference_aggregator_results": {

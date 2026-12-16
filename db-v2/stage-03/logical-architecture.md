@@ -39,24 +39,24 @@ Publication (immutable local revisions + release manifest/digest → atomic acti
 
 ## 3. Состав логической модели
 
-`counts` из `logical-model.json`: **16 модулей, 99 логических компонентов, 204 логических отношений** (190 строк `LREL-001…LREL-190`, соответствующих всем 190 `REL-*` Stage 02, + 14 механизмов `LREL-X01…X15` без X02), **671** предметный атрибут (1086 строк `logical-attributes.csv` вместе с техническими), **96** концептуальных понятий, **50** инвариантов, **66** требований, **31** свидетельство, **54** жизненных цикла.
+`counts` из `logical-model.json`: **16 модулей, 101 логический компонент, 207 логических отношений** (190 строк `LREL-001…LREL-190`, соответствующих всем 190 `REL-*` Stage 02, + 17 механизмов `LREL-X01…X18` без X02 (включая X16–X18 для validation/completeness proof)), **671** предметный атрибут (1202 строк `logical-attributes.csv` вместе с техническими), **96** концептуальных понятий, **50** инвариантов, **66** требований, **31** свидетельство, **54** жизненных цикла.
 
 | Класс компонентов | Кол-во | Примеры |
 |---|---:|---|
 | canonical | 45 | `core.organization`, `prg.program`, `adm.competition_pool`, `cur.discipline`, `cls.taxonomy`, `prv.source`, `pub.release`, `car.saved_result` |
-| assertion | 13 | `adm.seat_allocation`, `adm.allocation_relation`, `adm.tuition_statement`, `core.entity_designation`, `prv.claim`, `idn.identity_match`, `cls.classification_result` |
+| assertion | 14 | `adm.seat_allocation`, `adm.allocation_relation`, `adm.tuition_statement`, `core.entity_designation`, `prv.claim`, `idn.identity_match`, `cls.classification_result` |
 | relationship | 4 | `core.org_relation`, `core.joint_agreement`, `prg.program_relation`, `adm.offering_pool_participation` |
 | dictionary | 7 | `ext.vocabulary_value` (8 concepts), `prg.classifier_entry`, `adm.entrance_exam`, `cls.taxonomy_category`, `gov.role`, `gov.permission` |
-| event | 10 | `adm.campaign_stage`, `cls.classification_run`, `cls.classification_review`, `idn.identity_change`, `gov.editorial_review`, `gov.editorial_decision`, `pub.release_activation`, `pub.publication_event`, `car.test_attempt`, `car.saved_result_event` |
+| event | 11 | `adm.campaign_stage`, `cls.classification_run`, `cls.classification_review`, `idn.identity_change`, `gov.editorial_review`, `gov.editorial_decision`, `pub.release_activation`, `pub.publication_event`, `car.test_attempt`, `car.saved_result_event` |
 | observation | 2 | `prv.observation`, `adm.admission_statistic` |
 | optional | 5 | `prg.profile`, `cur.educational_resource`, `car.promotion`, `car.promotion_rule`, `gov.analytics_event` |
 | derived | 9 | `adm.seat_aggregate`, `adm.requirement_evaluation`, `cur.individual_trajectory`, `prv.resolution_task`, `car.test_result`, `car.recommendation`, `search.search_document`, `search.embedding`, `gov.analytics_metric` |
 | operational | 3 | `ing.ingestion_run`, `ing.idempotency_record`, `gov.proposal_event` |
 | deferred | 1 | `deferred.event` (EVT-001) |
 
-> Примечание: `prv.observation` отнесён к классу `observation`, а `gov.proposal_event` — к `operational`; в таблице выше event/observation/operational указаны по фактическому `component_class` из `logical-model.json`, поэтому сумма по строкам — 99.
+> Примечание: `prv.observation` отнесён к классу `observation`, а `gov.proposal_event` — к `operational`; в таблице выше event/observation/operational указаны по фактическому `component_class` из `logical-model.json`, поэтому сумма по строкам — 101.
 
-**Почему не 96 таблиц:** 8 словарных VALUE_OBJECT-понятий (`ORG-004`, `PRG-001`, `ADM-004/005/006/021`, `CUR-008`, `EXT-002`) используют один типизированный механизм `ext.vocabulary_value` с разделением по `vocabulary_ref`; `CAR-004` вложен в `car.test_question` как типизированная коллекция `AnswerOption`; 13 VALUE_OBJECT в основном представлены справочниками/вложенными значениями; 7 DERIVED — производные представления; 9 компонентов добавлены как необходимые механизмы (ingestion runs/idempotency, manifest entries, permission grant, typed extension value/relation, review history, saved result audit, audit events). Это не физические таблицы; окончательная DDL — Stage 05.
+**Почему не 96 таблиц:** 8 словарных VALUE_OBJECT-понятий (`ORG-004`, `PRG-001`, `ADM-004/005/006/021`, `CUR-008`, `EXT-002`) используют один типизированный механизм `ext.vocabulary_value` с разделением по `vocabulary_ref`; `CAR-004` вложен в `car.test_question` как типизированная коллекция `AnswerOption`; 13 VALUE_OBJECT в основном представлены справочниками/вложенными значениями; 7 DERIVED — производные представления; 11 компонентов добавлены как необходимые механизмы (ingestion runs/idempotency, manifest entries, permission grant, typed extension value/relation, review history, saved result audit, audit events). Это не физические таблицы; окончательная DDL — Stage 05.
 
 ## 4. Логические модули и границы
 
@@ -118,11 +118,11 @@ Publication (immutable local revisions + release manifest/digest → atomic acti
 |---|---|---|---|
 | Структура ядра | специализированная реляционная модель; реляционное ядро + типизированные расширения; универсальная объектная модель | реляционное типизированное ядро + управляемые справочники/расширения: сохраняет семантику/целостность, избегает EAV/универсальных таблиц | ADR-013 |
 | Хранение фактов | поля сущностей; отдельные типизированные утверждения; универсальное хранилище утверждений | типизированные доменные утверждения + provenance-конверт; универсальный claim store только для ingestion-кандидатов, не для всех свойств | ADR-014, ADR-022 |
-| Версионирование | полные копии выпусков; локальные ревизии; неизменяемые версии с манифестом; событийная реконструкция | локальные неизменяемые ревизии + манифест + selective bitemporal/event log; полная копия БД не нужна | ADR-015, ADR-019 |
-| Расширяемость | изменение схемы; реестр расширений; типизированный JSONB; спец. модули; EAV | реестр типов/свойств/отношений + типизированные значения + специализированные модули; JSONB не ядро (H12.1 DEFER) | ADR-016 |
+| Версионирование | полные копии выпусков; локальные ревизии; неизменяемые версии с манифестом; событийная реконструкция | локальные неизменяемые ревизии + манифест + selective bitemporal/event log; полная копия БД не нужна | ADR-015, ADR-019, ADR-030 |
+| Расширяемость | изменение схемы; реестр расширений; типизированный JSONB; спец. модули; EAV | реестр типов/свойств/отношений + типизированные значения + специализированные модули; JSONB не ядро (H12.1 DEFER) | ADR-016, ADR-028/029 |
 | Производные | вычисление при чтении; синхронные/асинхронные проекции; предрасчёт | полный пересчёт — эталон; release-bound производные с версией/digest/инвалидацией; только при измеримой нагрузке | ADR-017 |
 | Связи | обычные FK; специализированные отношения; универсальные типизированные отношения; графовая БД | специализированные FK/associative/typed collections + рекурсивный SQL; отдельная графовая БД не нужна | ADR-018 |
-| Идентичность | естественный ключ; внешний ID как PK; внутренний ID + scoped external + кандидаты/решения | внутренний ID + scoped внешние + обратимые изменения; авто-слияние запрещено | ADR-020 |
+| Идентичность | естественный ключ; внешний ID как PK; внутренний ID + scoped external + кандидаты/решения | внутренний ID + scoped внешние + обратимые изменения; авто-слияние запрещено | ADR-020, ADR-032 |
 | Аренда/несколько вузов | отдельная БД; отдельная схема; общая модель с org scope; гибрид | общая модель с областью организации + глобальные/совместные объекты; один логический PostgreSQL | ADR-024 |
 | Таксономии 16/22 | объединить; выбрать одну; сохранить обе раздельно | сохранить обе раздельные identity/версии, не смешивать; миграция Stage04/05 | ADR-025 |
 
@@ -130,6 +130,15 @@ Publication (immutable local revisions + release manifest/digest → atomic acti
 
 ## 7. Трассировка и ограничения
 
-- `requirements-traceability.csv` — 66/66; `invariant-enforcement.csv` — 50/50 (32 executable + 18 conceptual/partial; ни один не назван гарантированным сверх механизма); `problem-traceability.csv` — 29/29; `hypothesis-adoption.csv` — 48/48 (решения IMPLEMENT/CONDITIONAL/DEFER/REJECT; исходные статусы 25/13/10 сохранены); `stage04-scenarios.csv` — 30 сценариев с разделением ANALYTICAL / PROTOTYPE_SMOKE / Stage04.
+- `requirements-traceability.csv` — 66/66; `invariant-enforcement.csv` — 50/50 (32 executable + 18 conceptual/partial; ни один не назван гарантированным сверх механизма); `problem-traceability.csv` — 29/29; `hypothesis-adoption.csv` — 48/48 (решения IMPLEMENT/CONDITIONAL/DEFER/REJECT; исходные статусы 25/13/10 сохранены); `stage04-scenarios.csv` — 42 сценария с разделением ANALYTICAL / PROTOTYPE_SMOKE / Stage04.
 - `open-obligations.csv` — 24 обязательства, включая T45, S15/S16/S17/S19, полноту ИТМО/УрФУ, реальное соглашение, таксономии 16/22, 18 conceptual/partial инвариантов, production parity/backup/RPO/RTO, Directus, Playwright, миграцию классификаций.
-- Ограничения: PG17 vs PG16.12; smoke не является нагрузочным/промышленным испытанием; отсутствие production-доступа; внешние/человеческие решения (ранги источников, юридические сроки, T45, S19) остаются открытыми; полная физическая DDL/индексы/JSONB/RLS-политики — Stage 05 после Stage 04.
+- Ограничения: PG16.12 prototype vs production parity; smoke не является нагрузочным/промышленным испытанием; отсутствие production-доступа; внешние/человеческие решения (ранги источников, юридические сроки, T45, S19) остаются открытыми; полная физическая DDL/индексы/JSONB/RLS-политики — Stage 05 после Stage 04.
+
+
+## Stage 03.1 — обновление логической модели (2026-12-16)
+
+- `logical_model_version`: `1.1.0-stage03.1`; **16 модулей / 101 компонент / 207 отношений** (190 Stage02 + 17 механизмов; новые `LREL-X16` validation, `LREL-X17` activation validation, `LREL-X18` completeness proof), **1202 строки атрибутов** (671 предметный атрибут Stage02 без изменений + механизменные/технические).
+- Новые минимальные компоненты: `prv.completeness_proof` (assertion, 7 статусов, обязательные поля scope/source/edition/corpus/checksum/method/exclusions/review/decision/confirmed_at/invalidation) и `pub.release_validation` (event, append-only, привязан к manifest_digest, passed/failed/revoked). Классы: 45 canonical, 14 assertion, 4 relationship, 7 dictionary, 11 event, 2 observation, 5 optional, 9 derived, 3 operational, 1 deferred.
+- `prv.accepted_fact` — квитанция canonical_target_ref/canonical_version_ref/predicate/value_digest/value_type/schema_version/canonicalization_version; `accepted_value` помечен derived_read_only/operation input (не хранится). `adm.seat_aggregate` поддерживает `seat-aggregation-v3` с proof binding (v2 сохранён). `pub.release` — immutable content + FSM draft→validated→archived/retracted, active derived; validation/activation вынесены. `gov.permission_grant` — fail-closed typed scope/valid_period/server identity/epoch; `ext.*` — owner/applies_to/cardinality/unit/version/archive/core conflict.
+- Контракты: 13 файлов, 8 обновлены до версии 1.1.0; ADR-028…033; `completeness-contract.md`, `concurrency-contract.md`, `independent-review-response.md`, `architecture-complexity-review.md`, `canonical-ownership-review.csv`, `invariant-test-coverage.csv`, `mutation-classification.csv`, `counterexamples.csv`, `defects-and-fixes.csv` D-16…D-23.
+- Проверки: validator 0 issues; full pytest **167 passed**; validator negative **41 passed** (22 старых + 19 новых); mutation **35/35 killed** (15 новых M21–M35); PostgreSQL 16.12 isolated prototype **18/18 checks** (server_version=16.12); Stage02 fresh regression 334 passed/0 failed/0 skipped; production/backend/UI/Stage04/Stage05 не изменялись.

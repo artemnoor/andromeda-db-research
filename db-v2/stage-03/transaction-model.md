@@ -49,3 +49,11 @@
 - PG prototype: T05/T10/T13/T12/T11/T07/T08 shown pass (see raw-results).
 - Guard tests: CAS/stale, idempotency, revocation, release activation/freshness; mutation M12/M13/M14/M17/M18 killed.
 - Ограничения: PG smoke — не конкурентный многопользовательский/нагрузочный тест; распределённая согласованность/внешние системы не обещаются; H08.2 DEFER; S19/H21 open; физические блокировки/индексы/транзакционные уровни для Stage 05; production not tested.
+
+
+## 5. Stage 03.1 — атомарная идемпотентность, outbox и блокировки
+
+- **Локальные команды:** бизнес-эффект + результат + idempotency-строка фиксируются в одной транзакции; реализация — `INSERT … ON CONFLICT (scope,key) DO NOTHING RETURNING` + эффект в той же транзакции (без SELECT-FOR-UPDATE-then-INSERT). Unique constraint сериализует гонку: победитель коммитит эффект, соперник ждёт и получает replay при том же payload digest или conflict при другом; rollback удаляет и эффект, и резервирование. Незавершённая запись не возвращается как replay с пустым результатом.
+- **Длительные/внешние операции:** state machine `received → in_progress → completed | failed_retryable | failed_terminal | conflict`; retryable может вернуться в in_progress, terminal/conflict/completed — нет; payload digest неизменяем; запрещённые переходы отвергаются.
+- **Outbox:** эффект (`outbox_effect`/доменный результат) и `processed_event(event_id,effect_ref)` пишутся в одной транзакции; processed без effect запрещён FK/проверкой; повторная доставка возвращает duplicate без второго эффекта; ошибка эффекта откатывает обе записи. Распределённое exactly-once не обещается — at-least-once доставка + идемпотентный обработчик.
+- **Блокировки:** публикация — exclusive advisory xact lock channel+scope; идентичность — advisory xact lock/canonical sorted lock order/SERIALIZABLE+retry; отзыв/emit — exclusive/shared epoch lock `grant:<id>`; выходные данные/поиск/экспорт проверяют свежий gate. Несколько блокировок — в детерминированном порядке. Детали: `concurrency-contract.md`, `ADR/ADR-033-idempotency-outbox.md`, `tests/test_idempotency_outbox.py` (11 сценариев), PG16 T12/T13/T16.

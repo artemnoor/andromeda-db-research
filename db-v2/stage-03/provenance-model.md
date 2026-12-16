@@ -15,14 +15,14 @@ prv.source (издатель/канал/система, authority_level — за
                           → prv.evidence_link (claim_ref, observation_ref, fragment_ref optional, evidence_role supports/contradicts/mentions/contextualizes, strength, quoted_text optional, availability_status, created_at)
                               → prv.contradiction (subject/predicate/scope, ≥2 claim_refs, open/resolved/dismissed, decision_ref/rule + rationale при разрешении)
                                   → gov.editorial_decision (актор/время/основание/before-after/evidence_refs)
-                                      → prv.accepted_fact (claim_refs ≥1, subject_ref, predicate, accepted_value/ref, scope_refs, valid_period, decision_ref/policy_ref, release_ref, status accepted/retracted/superseded/stale)
+                                      → prv.accepted_fact (квитанция: claim_refs ≥1, subject_ref, predicate, canonical_target_ref, canonical_version_ref, value_digest, value_type, schema_version, canonicalization_version, scope_refs, valid_period, decision_ref, release_ref, status accepted/retracted/superseded/stale; accepted_value НЕ хранится)
 ```
 
 **Ключевые различения:**
 - Артефакт ≠ документ ≠ редакция ≠ выпуск ≠ публикация; копии одного документа — несколько артефактов/редакций.
 - Наблюдение ≠ утверждение ≠ факт; наблюдение фиксирует что/когда/как извлечено; утверждение — proposition-кандидат; факт — принятое значение с основанием.
 - Свидетельство ≠ доказательство истины: `evidence_link` поддерживает/опровергает/упоминает; наличие или отсутствие свидетельства не делает claim истинным/ложным.
-- `prv.accepted_fact` — **квитанция принятия**: ссылается на `canonical_target_ref` (единственный типизированный владелец значения) + `value_digest`; не создаёт второй универсальный источник значений. Исключение — случаи, где значение действительно хранится как claim-driven факт без отдельной типизированной таблицы; и там владелец один.
+- `prv.accepted_fact` — **квитанция принятия**: ссылается на `canonical_target_ref` + `canonical_version_ref` (единственный типизированный владелец/версия значения) + `predicate` + `value_digest` + `value_type` + `schema_version` + `canonicalization_version`; `accepted_value` — только вход операции принятия/производное чтение из канонической версии и НЕ хранится в квитанции. Receiver/derived read пересчитывает SHA-256 канонической сериализации и отвергает mismatch. Не создаёт второй универсальный источник значений/EAV.
 - `prv.resolution_task` — производная очередь разрешения неоднозначностей/конфликтов/неизвестности; не удаляет claims/наблюдения; решение обязательно.
 
 ## 2. Классы данных с детальной прослеживаемостью
@@ -40,9 +40,10 @@ prv.source (издатель/канал/система, authority_level — за
 ## 3. Связь факта с доказательствами
 
 `accepted_fact` связан с одним или несколькими:
+- `canonical_target_ref` + `canonical_version_ref` — единственная каноническая строка/версия-владелец значения; `predicate`/`value_digest`/`value_type`/`schema_version`/`canonicalization_version` фиксируют тип/сериализацию;
 - `claim_refs` (≥1) — конкурирующие утверждения, из которых выбрано;
 - `evidence_link` через claim → observation → fragment/artifact/document edition;
-- `decision_ref` или `policy_ref` + rationale/actor/time; evidence может отсутствовать только как явное исключение/ограничение (`availability_status=missing/withheld/not_captured`, `storage_status=omitted/privacy`), не как автоматическая истина;
+- `decision_ref` + rationale/actor/time (policy_ref может фиксировать применённую политику); evidence может отсутствовать только как явное исключение/ограничение (`availability_status=missing/withheld/not_captured`, `storage_status=omitted/privacy`), не как автоматическая истина;
 - `release_ref` первого принявшего выпуска + `pub.release_manifest_entry` для всех включений в выпуски.
 
 **Что можно установить:** источник, издатель, URL/финальный URL, checksum/content digest, редакцию документа, локатор (page/row/table/paragraph/anchor/other), дату получения/наблюдения/регистрации, метод извлечения и версию адаптера/модели, степень подтверждённости/роль/силу свидетельства, принятое решение и основание.
@@ -65,5 +66,10 @@ prv.source (издатель/канал/система, authority_level — за
 ## 6. Проверки и ограничения
 
 - Stage 02: `test_provenance.py` (конфликт двух цен→решение→accepted; evidence presence not truth; observation не становится фактом; accepted требует decision; resolved требует basis; layer separation), `semantic_engine`; 334 passed.
-- Stage 03: contract `fact-acceptance`/`ingestion`; guard `validate_fact_acceptance`; PG prototype T03 (two claims retained, contradiction open/resolved requires decision_ref) and T09 (server digest); mutation M11/M12 killed; validator `MISSING_PROVENANCE_POLICY`, negative `test_missing_required_provenance`; `prv.accepted_fact` requirements in logical model.
+- Stage 03.1: contract `fact-acceptance` v1.1.0/`ingestion` v1.1.0; guard `validate_fact_acceptance` (команда/вход accepted_value) + `validate_accepted_fact_receipt` (запрет stored accepted_value, canonical refs/digest, reader verification); `tests/test_fact_receipt.py` 10 сценариев; mutation M11/M12/M23/M24 killed; PG16.12 T02 receipt/derived view/digest mismatch + T03 claims/contradiction + T09 saved result digest; validator content checks; `prv.accepted_fact`/`prv.completeness_proof` attributes/constraints in logical model.
 - Ограничения: 0 сохранённых артефактов в bundle; независимая проверка цитат ограничена; ручные решения/resolved history из legacy manual_review неполны (P-11); внешние ранги источников OPEN; сырые документы/ПДн не публикуются; физические права/retention — Stage 05.
+
+
+## 7. Stage 03.1 — квитанция без дублирования значения (Defect B)
+
+`prv.accepted_fact` больше не содержит обязательную независимую колонку `accepted_value`. Концептуальный атрибут Stage 02 PRV-010 `accepted_value` сохранён в проекции с пометкой `derived_read_only:not_stored_on_receipt`; при принятии он передаётся как вход операции, а хранимый результат — квитанция с `canonical_target_ref`, `canonical_version_ref`, `predicate`, `value_digest`, `value_type`, `schema_version`, `canonicalization_version`. Каноническая сериализация — UTF-8 JSON с отсортированными ключами и точными типами (bool ≠ int ≠ decimal); SHA-256 проверяется при чтении/получении квитанции. При ретро-исправлении создаётся новая каноническая версия и новая квитанция/ссылка; старая квитанция не изменяется. SQL view `proto.accepted_fact_derived_read` возвращает значение из канонической версии; колонка `accepted_value` в квитанции отсутствует.

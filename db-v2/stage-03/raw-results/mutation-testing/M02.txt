@@ -1,2 +1,4 @@
-M02: accept unsupported query_kind
-KILLED: guard did not reject; expected unsupported_query_kind
+M02: [ERROR_CONTRACT_MUTATION] accept unsupported query_kind
+status: KILLED
+observable_check: c_unsupported_query_kind
+KILLED: forbidden state accepted; expected GuardError unsupported_query_kind

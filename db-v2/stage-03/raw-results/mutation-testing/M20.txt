@@ -1,2 +1,4 @@
-M20: accept subset relation without direction
-KILLED: guard did not reject; expected missing_subset_direction
+M20: [SEMANTIC_MUTATION] accept subset relation without direction
+status: KILLED
+observable_check: c_relation_subset_direction
+KILLED: forbidden state accepted; expected GuardError missing_subset_direction

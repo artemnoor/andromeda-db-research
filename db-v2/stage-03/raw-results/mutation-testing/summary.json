@@ -1,129 +1,358 @@
 {
-  "total": 20,
-  "killed": 20,
+  "total": 35,
+  "killed": 35,
   "survived": 0,
+  "new_mutants": [
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35"
+  ],
+  "new_mutants_total": 15,
+  "classification_counts": {
+    "ERROR_CONTRACT_MUTATION": 2,
+    "INTEGRITY_MUTATION": 13,
+    "SECURITY_MUTATION": 4,
+    "SEMANTIC_MUTATION": 11,
+    "TRANSACTION_MUTATION": 5
+  },
+  "classification_taxonomy": [
+    "SEMANTIC_MUTATION",
+    "INTEGRITY_MUTATION",
+    "SECURITY_MUTATION",
+    "TRANSACTION_MUTATION",
+    "ERROR_CONTRACT_MUTATION",
+    "EQUIVALENT_OR_UNPROVEN"
+  ],
+  "equivalent_or_unproven_note": "0 executed mutants were classified EQUIVALENT_OR_UNPROVEN; all 35 executed M01-M35 were killed by observable state/behavior checks.",
   "mutants": [
     {
       "id": "M01",
+      "classification": "SEMANTIC_MUTATION",
       "description": "omit required query_kind presence check",
       "killed": true,
-      "detail": "KILLED: expected GuardError code missing_query_kind, got unsupported_query_kind"
+      "status": "KILLED",
+      "observable_check": "c_missing_query_kind",
+      "detail": "KILLED: wrong error unsupported_query_kind, expected missing_query_kind"
     },
     {
       "id": "M02",
+      "classification": "ERROR_CONTRACT_MUTATION",
       "description": "accept unsupported query_kind",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected unsupported_query_kind"
+      "status": "KILLED",
+      "observable_check": "c_unsupported_query_kind",
+      "detail": "KILLED: forbidden state accepted; expected GuardError unsupported_query_kind"
     },
     {
       "id": "M03",
+      "classification": "SEMANTIC_MUTATION",
       "description": "accept missing campaign_ref context",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected missing_query_context:campaign_ref"
+      "status": "KILLED",
+      "observable_check": "c_missing_campaign",
+      "detail": "KILLED: forbidden state accepted; expected GuardError missing_query_context:campaign_ref"
     },
     {
       "id": "M04",
+      "classification": "ERROR_CONTRACT_MUTATION",
       "description": "skip as_of date validation",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected invalid_query_context:as_of"
+      "status": "KILLED",
+      "observable_check": "c_bad_as_of",
+      "detail": "KILLED: forbidden state accepted; expected GuardError invalid_query_context:as_of"
     },
     {
       "id": "M05",
+      "classification": "SEMANTIC_MUTATION",
       "description": "allow exact without coverage completeness",
       "killed": true,
-      "detail": "KILLED: expected GuardError code exact_without_coverage_completeness, got exact_with_missing_targets"
+      "status": "KILLED",
+      "observable_check": "c_exact_partial_coverage",
+      "detail": "KILLED: wrong error exact_with_missing_targets, expected exact_without_coverage_completeness"
     },
     {
       "id": "M06",
+      "classification": "SEMANTIC_MUTATION",
       "description": "allow numeric value for non-exact status",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected value_not_allowed_for_status"
+      "status": "KILLED",
+      "observable_check": "c_value_for_partial",
+      "detail": "KILLED: forbidden state accepted; expected GuardError value_not_allowed_for_status"
     },
     {
       "id": "M07",
+      "classification": "INTEGRITY_MUTATION",
       "description": "confirm identity match without decision",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected missing_decision"
+      "status": "KILLED",
+      "observable_check": "c_identity_confirmed_no_decision",
+      "detail": "KILLED: forbidden state accepted; expected GuardError missing_decision"
     },
     {
       "id": "M08",
+      "classification": "INTEGRITY_MUTATION",
       "description": "allow proposed candidate to mutate canonical identity",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected proposed_mutates_canonical"
+      "status": "KILLED",
+      "observable_check": "c_proposed_mutates",
+      "detail": "KILLED: forbidden state accepted; expected GuardError proposed_mutates_canonical"
     },
     {
       "id": "M09",
+      "classification": "SEMANTIC_MUTATION",
       "description": "accept reversed temporal interval",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected invalid_interval"
+      "status": "KILLED",
+      "observable_check": "c_interval_reversed",
+      "detail": "KILLED: forbidden state accepted; expected GuardError invalid_interval"
     },
     {
       "id": "M10",
-      "description": "allow knowledge query fallback to unrecorded future version",
+      "classification": "SEMANTIC_MUTATION",
+      "description": "allow knowledge query to ignore recorded_at future visibility",
       "killed": true,
-      "detail": "KILLED: unknown knowledge time fell back to observed_at"
+      "status": "KILLED",
+      "observable_check": "c_bitemporal_no_fallback",
+      "detail": "KILLED: future/unrecorded version leaked into known_at result: {'status': 'known', 'value': 500000, 'assertions': ['v1'], 'knowledge_unknown_ids': []}"
     },
     {
       "id": "M11",
-      "description": "accept fact without decision/policy",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "accept fact without decision",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected missing_decision"
+      "status": "KILLED",
+      "observable_check": "c_fact_no_decision",
+      "detail": "KILLED: forbidden state accepted; expected GuardError missing_decision"
     },
     {
       "id": "M12",
+      "classification": "TRANSACTION_MUTATION",
       "description": "ignore idempotency payload conflict",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected idempotency_conflict"
+      "status": "KILLED",
+      "observable_check": "c_idempotency_conflict",
+      "detail": "KILLED: forbidden state accepted; expected GuardError idempotency_conflict"
     },
     {
       "id": "M13",
+      "classification": "SECURITY_MUTATION",
       "description": "allow revoked access grant",
       "killed": true,
-      "detail": "KILLED: revoked grant still exposes rows"
+      "status": "KILLED",
+      "observable_check": "c_access_revoked",
+      "detail": "KILLED: revoked grant still allowed"
     },
     {
       "id": "M14",
+      "classification": "TRANSACTION_MUTATION",
       "description": "accept stale editorial base version",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected stale_base_version"
+      "status": "KILLED",
+      "observable_check": "c_editorial_stale",
+      "detail": "KILLED: forbidden state accepted; expected GuardError stale_base_version"
     },
     {
       "id": "M15",
+      "classification": "INTEGRITY_MUTATION",
       "description": "approve extension without decision",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected missing_decision"
+      "status": "KILLED",
+      "observable_check": "c_extension_approval",
+      "detail": "KILLED: forbidden state accepted; expected GuardError missing_decision"
     },
     {
       "id": "M16",
+      "classification": "INTEGRITY_MUTATION",
       "description": "accept extension typed value type mismatch",
       "killed": true,
-      "detail": "KILLED: expected GuardError code type_mismatch, got missing_unit"
+      "status": "KILLED",
+      "observable_check": "c_extension_type_mismatch",
+      "detail": "KILLED: forbidden state accepted; expected GuardError type_mismatch"
     },
     {
       "id": "M17",
+      "classification": "INTEGRITY_MUTATION",
       "description": "activate draft release",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected release_not_validated"
+      "status": "KILLED",
+      "observable_check": "c_release_draft_activation",
+      "detail": "KILLED: wrong error validation_count_mismatch, expected release_not_validated"
     },
     {
       "id": "M18",
+      "classification": "INTEGRITY_MUTATION",
       "description": "treat stale projection as fresh",
       "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_projection_stale",
       "detail": "KILLED: stale projection treated fresh"
     },
     {
       "id": "M19",
+      "classification": "SEMANTIC_MUTATION",
       "description": "accept temporal order violation",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected temporal_order_violation"
+      "status": "KILLED",
+      "observable_check": "c_event_order",
+      "detail": "KILLED: forbidden state accepted; expected GuardError temporal_order_violation"
     },
     {
       "id": "M20",
+      "classification": "SEMANTIC_MUTATION",
       "description": "accept subset relation without direction",
       "killed": true,
-      "detail": "KILLED: guard did not reject; expected missing_subset_direction"
+      "status": "KILLED",
+      "observable_check": "c_relation_subset_direction",
+      "detail": "KILLED: forbidden state accepted; expected GuardError missing_subset_direction"
+    },
+    {
+      "id": "M21",
+      "classification": "SEMANTIC_MUTATION",
+      "description": "treat unknown valid period as active/infinity",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_unknown_period_not_infinity",
+      "detail": "KILLED: unknown period treated as active/infinity: {'status': 'known', 'value': 123, 'assertions': ['u1'], 'knowledge_unknown_ids': []}"
+    },
+    {
+      "id": "M22",
+      "classification": "SEMANTIC_MUTATION",
+      "description": "treat implicit NULL boundary as explicit open start",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_implicit_unknown_boundary_not_open",
+      "detail": "KILLED: implicit NULL boundary treated as open_start: {'status': 'known', 'value': 456, 'assertions': ['u2'], 'knowledge_unknown_ids': []}"
+    },
+    {
+      "id": "M23",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "allow stored accepted_value on receipt",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_receipt_no_stored_value",
+      "detail": "KILLED: forbidden state accepted; expected GuardError stored_independent_value_forbidden"
+    },
+    {
+      "id": "M24",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "accept receipt whose digest differs from canonical version",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_receipt_digest_verified",
+      "detail": "KILLED: forbidden state accepted; expected GuardError canonical_value_mismatch"
+    },
+    {
+      "id": "M25",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "allow v3 exact without completeness proof",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_v3_requires_proof",
+      "detail": "KILLED: forbidden state accepted; expected GuardError exact_without_completeness_proof"
+    },
+    {
+      "id": "M26",
+      "classification": "SEMANTIC_MUTATION",
+      "description": "allow non-complete completeness proof to satisfy exact",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_partial_proof_blocks_exact",
+      "detail": "KILLED: forbidden state accepted; expected GuardError exact_without_complete_proof"
+    },
+    {
+      "id": "M27",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "allow expired completeness proof to satisfy exact",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_expired_proof_blocks_exact",
+      "detail": "KILLED: forbidden state accepted; expected GuardError completeness_proof_expired"
+    },
+    {
+      "id": "M28",
+      "classification": "TRANSACTION_MUTATION",
+      "description": "allow release activation without validation record",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_activation_requires_validation",
+      "detail": "KILLED: wrong error invalid_release_validation, expected validation_missing"
+    },
+    {
+      "id": "M29",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "ignore manifest reference closure",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_manifest_reference_closure",
+      "detail": "KILLED: dangling manifest reference accepted"
+    },
+    {
+      "id": "M30",
+      "classification": "SECURITY_MUTATION",
+      "description": "allow omitted/unknown request scope",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_access_request_unknown_scope",
+      "detail": "KILLED: omitted request scope allowed"
+    },
+    {
+      "id": "M31",
+      "classification": "SECURITY_MUTATION",
+      "description": "ignore grant valid_period expiry/future",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_access_expired_period",
+      "detail": "KILLED: expired grant valid_period allowed"
+    },
+    {
+      "id": "M32",
+      "classification": "SECURITY_MUTATION",
+      "description": "accept client-claimed identity source",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_access_client_identity",
+      "detail": "KILLED: client-claimed identity allowed"
+    },
+    {
+      "id": "M33",
+      "classification": "TRANSACTION_MUTATION",
+      "description": "allow emit after stale authorization epoch",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_emit_stale_epoch",
+      "detail": "KILLED: stale epoch emission allowed: True"
+    },
+    {
+      "id": "M34",
+      "classification": "TRANSACTION_MUTATION",
+      "description": "mark outbox event processed without effect",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_outbox_processed_with_effect",
+      "detail": "KILLED: outbox state invalid: res=applied, processed={'ev1': {'status': 'processed', 'effect_ref': 'ev1'}}, effects={}"
+    },
+    {
+      "id": "M35",
+      "classification": "INTEGRITY_MUTATION",
+      "description": "accept overlapping external identifier without editorial decision",
+      "killed": true,
+      "status": "KILLED",
+      "observable_check": "c_external_id_overlap_conflict",
+      "detail": "KILLED: overlap without editorial decision accepted: {'classification': 'disjoint_new', 'accepted': True, 'action': 'reject_or_editorial_decision', 'existing_ref': 'E1', 'conflict': True}"
     }
   ],
   "target": "validation/logical_guards.py",
-  "note": "Mutation testing validates executable guard tests, not production code; Stage 04 validates PostgreSQL implementation."
+  "note": "Mutation testing validates executable logical guards, not production code; Stage 04 validates PostgreSQL implementation. Classification distinguishes semantic/integrity/security/transaction/error-contract mutations."
 }

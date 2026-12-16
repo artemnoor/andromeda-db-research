@@ -1,2 +1,4 @@
-M09: accept reversed temporal interval
-KILLED: guard did not reject; expected invalid_interval
+M09: [SEMANTIC_MUTATION] accept reversed temporal interval
+status: KILLED
+observable_check: c_interval_reversed
+KILLED: forbidden state accepted; expected GuardError invalid_interval

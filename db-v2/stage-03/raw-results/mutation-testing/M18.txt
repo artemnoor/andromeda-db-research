@@ -1,2 +1,4 @@
-M18: treat stale projection as fresh
+M18: [INTEGRITY_MUTATION] treat stale projection as fresh
+status: KILLED
+observable_check: c_projection_stale
 KILLED: stale projection treated fresh

@@ -23,7 +23,7 @@ REPO = DBV2.parent
 sys.path.insert(0, str(HERE))
 import stage03_defs as D  # noqa: E402
 
-GENERATED_AT = "2026-12-15"
+GENERATED_AT = "2026-12-16"
 
 CONCEPT_TO_COMPONENT = {}
 for _c in D.COMPONENTS:
@@ -169,16 +169,26 @@ def build_logical_attributes():
                 allowed = _s(a.get("allowed_values"))
                 validation = _s(a.get("validation_rules"))
                 unknown_sem = _s(unknown_sem)
+                row_notes = ("merged into shared vocabulary mechanism; vocabulary_ref scopes semantics" if len(comp["conceptual_entities"]) > 1 and comp["representation_kind"] == "vocabulary" else "")
+                row_constraints = ("; ".join(x for x in [allowed, validation] if x) or "predicate/type registry validation")
+                row_nullability = "NOT NULL" if mandatory else "NULL allowed only with explicit epistemic status when applicable"
+                if eid == "PRV-010" and lname == "accepted_value":
+                    ldef = "Вход операции принятия / производное чтение из канонической версии canonical_version_ref; НЕ хранится независимо в квитанции prv.accepted_fact."
+                    row_notes = "derived_read_only:not_stored_on_receipt; operation input or canonical read; stored receipt has canonical_target_ref/canonical_version_ref/value_digest"
+                    row_constraints = "derived read from canonical version; never persisted as independent receipt value; guarded against stored accepted_value"
+                    temporal_role = "derived_read_only"
+                    mandatory = False
+                    row_nullability = "derived read-only; not stored on receipt"
                 row = dict(
                     logical_id=lid, logical_attribute=lname,
                     source_attribute_id=a["attribute_id"], source_entity_id=eid,
                     definition=ldef, conceptual_type=ctype, logical_type=ltype,
                     cardinality=a["cardinality"], mandatory="true" if mandatory else "false",
-                    nullability="NOT NULL" if mandatory else "NULL allowed only with explicit epistemic status when applicable",
+                    nullability=row_nullability,
                     epistemic_states=unknown_sem, temporal_role=temporal_role,
-                    constraints=("; ".join(x for x in [allowed, validation] if x) or "predicate/type registry validation"),
+                    constraints=row_constraints,
                     provenance_required="true" if comp["provenance_policy"].get("required") else "false",
-                    notes=("merged into shared vocabulary mechanism; vocabulary_ref scopes semantics" if len(comp["conceptual_entities"]) > 1 and comp["representation_kind"] == "vocabulary" else ""),
+                    notes=row_notes,
                     is_key="false",
                 )
                 csv_rows.append(row)
@@ -204,6 +214,36 @@ def build_logical_attributes():
                     # combine temporal roles conservatively
                     if temporal_role != m["temporal_role"]:
                         m["notes"] = (m["notes"] + "; temporal roles vary by source concept").strip("; ")
+        # mechanism / receipt / control attributes (not conceptual Stage02 attrs)
+        for xa in D.EXTRA_COMPONENT_ATTRIBUTES.get(lid, []):
+            nm = xa["name"]
+            if nm in merged:
+                merged[nm]["notes"] = (merged[nm].get("notes", "") + "; mechanism attribute constraints: " + xa.get("constraints", "")).strip("; ")
+                continue
+            card = xa.get("cardinality", "1")
+            mandatory = bool(xa.get("mandatory", False))
+            merged[nm] = dict(
+                name=nm, logical_type=xa["logical_type"], cardinality=card,
+                mandatory=mandatory,
+                nullability="NOT NULL" if mandatory else "NULL allowed only with explicit epistemic status when applicable",
+                definition=xa["definition"], conceptual_type=xa.get("conceptual_type", "mechanism"),
+                source_attribute_ids=[], source_entity_ids=[],
+                epistemic_states="known (mechanism)" if mandatory else "explicit unknown/not_applicable where allowed",
+                temporal_role=xa.get("temporal_role", "mechanism"),
+                constraints=xa.get("constraints", "mechanism contract validation"),
+                provenance_required=bool(comp["provenance_policy"].get("required")),
+                is_key=False,
+                notes="mechanism logical attribute; contract-level field with typed constraints",
+            )
+            csv_rows.append(dict(
+                logical_id=lid, logical_attribute=nm, source_attribute_id="", source_entity_id="",
+                definition=xa["definition"], conceptual_type=xa.get("conceptual_type", "mechanism"),
+                logical_type=xa["logical_type"], cardinality=card, mandatory="true" if mandatory else "false",
+                nullability=merged[nm]["nullability"], epistemic_states=merged[nm]["epistemic_states"],
+                temporal_role=merged[nm]["temporal_role"], constraints=merged[nm]["constraints"],
+                provenance_required=merged[nm]["provenance_required"] and "true" or "false",
+                notes=merged[nm]["notes"], is_key="false",
+            ))
         # technical attributes
         existing = set(merged)
         for (name, ctype, ltype, card, mandatory, nullability, definition, note) in _technical_attrs(comp):
@@ -333,12 +373,12 @@ for i, rel in enumerate(RELATIONSHIPS, start=1):
 EXTRA_RELS = [
     ("LREL-X01", "pub.release", "pub.release_manifest_entry", "0..*", "1", "mandatory", "fk_on_source_or_typed_collection",
      "release_manifest_entry.release_ref -> pub.release.id", "Выпуск содержит неизменяемые записи манифеста состава (component/row/digest).",
-     "manifest entries immutable after release validated; release status controls", "draft/validated/active/archived/retracted",
-     "RESTRICT; manifest archive never deleted while release retained", "UNIQUE(release_ref, component_id, row_version_ref, scope_org_ref); content_digest required; entry owner matches component metadata"),
+     "manifest entries immutable after release validated; release status controls", "draft/validated/archived/retracted",
+     "RESTRICT; manifest archive never deleted while release retained", "UNIQUE(release_ref, component_id, row_version_ref, scope_org_ref); content_digest/entry_schema_version/required required; entry owner matches component metadata; OLD+NEW status checks; DELETE forbidden after validation"),
     ("LREL-X03", "pub.release", "pub.release_activation", "0..*", "0..1", "optional", "fk_on_source",
      "release_activation.release_ref -> pub.release.id", "Активация выпуска в области/канале; ровно одна активная на channel+scope.",
-     "activation events history; active period", "active/completed/cancelled",
-     "RESTRICT; previous activation completed, never deleted", "partial UNIQUE(channel,scope) WHERE status='active'; activation requires validated release; deactivated_at>=activated_at"),
+     "activation events history; active period; release invariant content status separate", "active/completed/cancelled",
+     "RESTRICT; previous activation completed, never deleted", "partial UNIQUE(channel,scope) WHERE status='active'; activation requires validated release + passed validation matching manifest_digest + complete manifest/reference closure; advisory xact lock; deactivated_at>=activated_at"),
     ("LREL-X04", "pub.release", "pub.publication_event", "0..*", "0..1", "optional", "fk_on_source_or_named_scope",
      "publication_event.release_ref -> pub.release.id", "Публикация/отзыв выпуска или факта на канале.",
      "published_at/retracted_at timezone-aware; publication history immutable", "published/retracted",
@@ -392,6 +432,21 @@ EXTRA_RELS = [
      "Академическая ответственность/участие в совместной программе могут ссылаться на соглашение.",
      "valid_period; agreement/edition period", "draft/active/terminated/unknown",
      "RESTRICT; terminate period, never delete evidence", "participants >=2 for joint agreement; agreement document edition ref or explicit unknown"),
+    ("LREL-X16", "pub.release", "pub.release_validation", "0..*", "1", "mandatory", "fk_on_source",
+     "release_validation.release_ref -> pub.release.id",
+     "Неизменяемые записи проверки выпуска, привязанные к точному manifest_digest.",
+     "append-only event time; validation digest bound to release manifest content", "passed/failed/revoked",
+     "RESTRICT; failed validation retained; no delete", "release_ref + manifest_digest + status; passed requires digest match, required components complete, reference closure; activation requires latest passed validation for digest"),
+    ("LREL-X17", "pub.release_validation", "pub.release_activation", "0..*", "0..1", "optional", "fk_on_source",
+     "release_activation.validation_ref -> pub.release_validation.id",
+     "Активация ссылается на passed-валидацию, разрешившую публикацию.",
+     "activation pins validation_ref + manifest_digest at activation time", "active/completed/cancelled",
+     "RESTRICT; validation retained with activation history", "validation.release_ref=release.id; validation.manifest_digest=release/activation manifest_digest; validation.status=passed and not revoked; one active per channel+scope"),
+    ("LREL-X18", "prv.completeness_proof", "adm.seat_aggregate", "0..*", "0..1", "optional", "fk_on_source",
+     "seat_aggregate.completeness_proof_ref -> prv.completeness_proof.id",
+     "Доказательство полноты корпуса, разрешающее exact в seat-aggregation-v3.",
+     "proof scope/checksum/as_of must match aggregate; immutable proof with invalidation status", "complete/partial/unknown/contradictory/expired/superseded/not_applicable",
+     "RESTRICT; proof history retained; invalidation/supersede new status/version", "only complete+fresh+reviewed proof allows v3 exact; proof scope matches campaign/targets/as_of; corpus_checksum matches; v2 legacy preserved"),
 ]
 
 # Validate LRELS against component ids
@@ -1079,7 +1134,7 @@ for c in COMPONENT_OBJS:
 
 LOGICAL_MODEL = dict(
     logical_model_id="andromeda-logical-model",
-    logical_model_version="1.0.0-stage03",
+    logical_model_version="1.1.0-stage03.1",
     stage="03",
     status="validated",
     generated_at=GENERATED_AT,

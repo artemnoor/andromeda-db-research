@@ -1,0 +1,4 @@
+M26: [SEMANTIC_MUTATION] allow non-complete completeness proof to satisfy exact
+status: KILLED
+observable_check: c_partial_proof_blocks_exact
+KILLED: forbidden state accepted; expected GuardError exact_without_complete_proof

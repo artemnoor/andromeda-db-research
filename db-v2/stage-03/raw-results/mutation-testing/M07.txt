@@ -1,2 +1,4 @@
-M07: confirm identity match without decision
-KILLED: guard did not reject; expected missing_decision
+M07: [INTEGRITY_MUTATION] confirm identity match without decision
+status: KILLED
+observable_check: c_identity_confirmed_no_decision
+KILLED: forbidden state accepted; expected GuardError missing_decision

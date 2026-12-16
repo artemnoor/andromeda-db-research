@@ -1,0 +1,4 @@
+M33: [TRANSACTION_MUTATION] allow emit after stale authorization epoch
+status: KILLED
+observable_check: c_emit_stale_epoch
+KILLED: stale epoch emission allowed: True

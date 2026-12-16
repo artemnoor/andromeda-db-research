@@ -1,0 +1,4 @@
+M35: [INTEGRITY_MUTATION] accept overlapping external identifier without editorial decision
+status: KILLED
+observable_check: c_external_id_overlap_conflict
+KILLED: overlap without editorial decision accepted: {'classification': 'disjoint_new', 'accepted': True, 'action': 'reject_or_editorial_decision', 'existing_ref': 'E1', 'conflict': True}

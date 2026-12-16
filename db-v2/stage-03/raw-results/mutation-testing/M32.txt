@@ -1,0 +1,4 @@
+M32: [SECURITY_MUTATION] accept client-claimed identity source
+status: KILLED
+observable_check: c_access_client_identity
+KILLED: client-claimed identity allowed

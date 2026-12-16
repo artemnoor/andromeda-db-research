@@ -1,2 +1,4 @@
-M12: ignore idempotency payload conflict
-KILLED: guard did not reject; expected idempotency_conflict
+M12: [TRANSACTION_MUTATION] ignore idempotency payload conflict
+status: KILLED
+observable_check: c_idempotency_conflict
+KILLED: forbidden state accepted; expected GuardError idempotency_conflict

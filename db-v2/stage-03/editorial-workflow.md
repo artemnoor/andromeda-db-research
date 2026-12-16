@@ -43,5 +43,5 @@
 ## 5. Проверки и ограничения
 
 - Stage 02: `test_governance.py`, `test_publication.py`, `test_semantic_safety.py`, invariant tests; 334 passed.
-- Stage 03: contract `editorial-change`; guard `validate_editorial_base`; PG prototype T10 CAS 5 editors; mutation M14 killed; validator `MISSING_ACCESS_POLICY`/publication policies; compatibility matrix CMP-14; negative tests; 20/20 mutations.
+- Stage 03: contract `editorial-change`; guard `validate_editorial_base`; PG prototype T10 CAS 5 editors; mutation M14 killed; validator `MISSING_ACCESS_POLICY`/publication policies; compatibility matrix CMP-14; negative tests; 35/35 mutations.
 - Ограничения: H08.2/H21.1/H21.2 DEFER; S19 OPEN; site-editor/sqladmin runtime не проверялись; RBAC/SSO и физические права/RLS — Stage 05/06; юридическая подпись/электронный документооборот вне логической модели; нет production-аудита редакторов.

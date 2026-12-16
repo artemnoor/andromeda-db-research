@@ -1,0 +1,4 @@
+M34: [TRANSACTION_MUTATION] mark outbox event processed without effect
+status: KILLED
+observable_check: c_outbox_processed_with_effect
+KILLED: outbox state invalid: res=applied, processed={'ev1': {'status': 'processed', 'effect_ref': 'ev1'}}, effects={}

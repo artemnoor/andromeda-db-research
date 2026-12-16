@@ -1,2 +1,4 @@
-M13: allow revoked access grant
-KILLED: revoked grant still exposes rows
+M13: [SECURITY_MUTATION] allow revoked access grant
+status: KILLED
+observable_check: c_access_revoked
+KILLED: revoked grant still allowed

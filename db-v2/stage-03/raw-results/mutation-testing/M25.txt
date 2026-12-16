@@ -1,0 +1,4 @@
+M25: [INTEGRITY_MUTATION] allow v3 exact without completeness proof
+status: KILLED
+observable_check: c_v3_requires_proof
+KILLED: forbidden state accepted; expected GuardError exact_without_completeness_proof

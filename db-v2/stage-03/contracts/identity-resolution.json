@@ -1,34 +1,34 @@
 {
   "contract_id": "identity-resolution",
-  "version": "1.0.0",
-  "status": "designed_stage03_requires_stage04",
-  "mechanism": "Поиск точных подтверждённых соответствий, формирование кандидатов, проверка доказательств, редакционное решение, создание/обновление канонического объекта, обратимые merge/split/unmerge/rename/recode/transfer; линейность/алиасы выводятся из применённых изменений, исходные ID не удаляются.",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Поиск соответствий, кандидаты, доказательства, решения, обратимые merge/split/unmerge/rename/recode/transfer. Внешний scoped ID не сводится к одному UNIQUE по периоду: регистрация классифицирует период как new_scope, idempotent_duplicate, disjoint_new, reuse_after_period, overlap_conflict/overlap_different_entity_conflict, review_required_unknown_period или editorial_overlap_allowed (только с decision_ref). Пересечение периодов не решается порядком вставки; критические изменения идентичности сериализуются advisory xact lock (или каноническим порядком блокировок/SERIALIZABLE+retry), цикл проверяется после взятия блокировки в той же транзакции.",
   "inputs": [
-    "observation/claim/source locator (publisher, scheme, entity_type, value, period, organization scope)",
-    "existing canonical internal IDs and their designations/scoped external identifiers",
+    "observation/claim/source locator (publisher, scheme, issuer, entity_type, value, period, organization scope)",
+    "existing canonical internal IDs and scoped external identifiers with periods/status/resolution",
     "candidate evidence refs and/or deterministic approved policy ref",
-    "decision_ref for confirmation/identity change",
+    "decision_ref for confirmation/identity change; optional editorial overlap resolution decision_ref",
     "change request: merge/split/unmerge/rename/recode/transfer with source_refs/target_refs/effective_at/idempotency_key"
   ],
   "outputs": [
     "idn.identity_match record status proposed/confirmed/rejected/unmerged",
     "idn.identity_change record status proposed/applied/reverted with before/after snapshot refs",
-    "canonical target_ref preserved; no deletion of source IDs; derived lineage/redirect view",
-    "review task for ambiguous candidates; conflict/error details"
+    "external identifier registration outcome classification + created id/conflict/review decision",
+    "canonical target_ref preserved; no deletion of source IDs; derived lineage/redirect view; review task for ambiguous"
   ],
   "preconditions": [
     "internal canonical ID exists for every target/source object; object types validated",
-    "external identifier has all scope components (scheme, issuer/publisher, entity_type, value, valid_period, organization scope if applicable)",
-    "confirmation requires >=1 evidence_ref AND decision_ref (or approved deterministic policy); name/code/similarity alone is never sufficient",
-    "merge requires >=2 distinct source IDs, valid target IDs, no self/duplicate/already merged/type mismatch/cycle; split requires existing merged/unsplit source; unmerge requires matching applied merge; rename/recode/transfer decision_ref required",
-    "idempotency key with canonical payload digest"
+    "external identifier has all scope components (scheme, issuer, entity_type, value, valid_period, organization scope); unknown period boundary cannot prove disjoint",
+    "confirmation requires >=1 evidence_ref AND decision_ref; name/code/similarity alone only proposed",
+    "merge requires valid sources/target, no self/duplicate/already merged/split/type mismatch/cycle; unmerge requires matching applied merge; split requires unsplit source/new distinct targets",
+    "critical identity mutation holds advisory xact lock on identity scope/group (or SERIALIZABLE+retry) before re-reading lineage and cycle check; idempotency key+payload digest"
   ],
   "postconditions": [
     "proposed match never mutates canonical identity or links",
-    "confirmed match stores evidence_refs + decision_ref and unique active confirmed target per context",
-    "merge marks absorbed IDs merged_into target without deleting them; snapshots before/after and relationships retained; unmerge restores absorbed snapshot without overwriting later target edits; split creates new IDs and history; repeat/cycle rejected",
-    "all changes produce audit event/decision and preserve history",
-    "same idempotency_key + same payload_digest returns same result; same key + different digest -> conflict error; no duplicate applied change"
+    "confirmed match stores evidence_refs+decision_ref; unique active confirmed target per context",
+    "merge marks absorbed IDs merged_into target without deletion; snapshots before/after preserved; concurrent reciprocal merges serialize and second rejected cycle/already_merged; unmerge restores absorbed snapshot without overwriting later target edits",
+    "external identifier overlap: exact duplicate replays; disjoint periods allowed; reuse after period by different entity creates new observation/candidate (no auto-merge); overlap same/different entity rejected unless editorial_overlap decision_ref recorded; unknown period -> review_required",
+    "all changes produce audit event/decision/history; same idempotency key+digest returns same result; different digest conflict"
   ],
   "invariants": [
     "INV-IDN-001",
@@ -52,40 +52,45 @@
     "unmerge_without_merge",
     "type_mismatch",
     "idempotency_conflict",
-    "stale_target"
+    "stale_target",
+    "invalid_external_identifier_scope",
+    "overlap_conflict",
+    "overlap_unknown_review_required",
+    "missing_overlap_decision",
+    "duplicate_identity_change"
   ],
   "idempotency": {
-    "key": "idempotency_key + canonical payload digest",
-    "replay_same_payload": "return stored result without new rows",
-    "same_key_different_payload": "error idempotency_conflict, no silent replay"
+    "key": "idempotency_key + canonical payload digest; external id natural key + scope + resolution digest",
+    "replay_same_payload": "return stored result without new rows; duplicate external id exact period+content/id returns replay",
+    "same_key_different_payload": "error idempotency_conflict/duplicate_identity_change, no partial identity mutation"
   },
   "concurrency": {
-    "isolation": "serializable/transactional per affected identity group",
-    "locks": "target/source identity rows or advisory lock on normalized identity group; cycle check in same transaction",
-    "stale": "reject if base object version/snapshot changed between decision and apply"
+    "isolation": "transactional per affected identity group; SERIALIZABLE or advisory xact lock; cycle check inside same transaction after lock",
+    "locks": "canonical sorted lock order by identity group key; prototype uses serialized advisory xact lock/group key; row locks on source/target; no check-then-act race",
+    "stale": "reject if base object version/snapshot changed; concurrent external id registrations on same scoped key serialized; second overlap classified against committed first"
   },
   "provenance_evidence": [
     "source/observation/claim refs",
     "evidence role/availability",
     "decision_ref with actor/time/rationale",
     "before/after snapshot refs",
-    "external identifier scope and period"
+    "external identifier scope and period; overlap resolution decision_ref and classification",
+    "lock/serialization evidence in concurrency tests"
   ],
   "required_tests": [
-    "same code different organizations -> no merge",
-    "same name different content -> no merge",
-    "candidate without evidence/decision -> proposed",
-    "merge -> unmerge preserves later target edits and historical relations",
-    "split -> new IDs, old history retained",
-    "rename/recode preserves ID",
-    "cycle/self/duplicate/already merged rejected",
-    "external ID reuse creates new observation/candidate",
-    "T45/Stage04 blind university test"
+    "same code different organizations -> no merge; same name different content -> no merge",
+    "candidate without evidence/decision -> proposed; confirmed requires evidence+decision",
+    "merge -> unmerge preserves later target edits/historical relations; split new IDs; rename/recode preserves ID",
+    "cycle/self/duplicate/already merged rejected; concurrent reciprocal merge A->B/B->A serialized: one succeeds, one rejected, no cycle",
+    "external ID: exact duplicate replay; disjoint same entity new; disjoint reuse different entity reuse_after_period no auto-merge; overlap same entity conflict; overlap different entity conflict; editorial decision allows; unknown period review_required",
+    "PG16 prototype concurrency and overlap tests; T45/Stage04 blind university test"
   ],
   "references": [
     "db-v2/stage-02/identity-model.md",
     "db-v2/stage-02/ADR/ADR-004-identity.md",
-    "db-v2/stage-02/validation/temporal_identity.py"
+    "db-v2/stage-02/validation/temporal_identity.py",
+    "db-v2/stage-03/concurrency-contract.md",
+    "db-v2/stage-03/ADR/ADR-032-identity-concurrency-external-id.md"
   ],
-  "notes": "Logic must prevent cyclic merge and loss of links; H01.1/H01.3/H08.2 remain open/contingent."
+  "notes": "Concurrency/overlap semantics strengthened: not one UNIQUE; explicit overlap classification/decision and serialized cycle checks."
 }

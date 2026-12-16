@@ -19,3 +19,9 @@
 | [ADR-025](ADR-025-taxonomies.md) | Две таксономии 16/22: сохранить раздельно; 16 — продуктовая каноническая, 22 — отдельная/legacy; миграция открыта |
 | [ADR-026](ADR-026-recommendation-analytics.md) | Рекомендации/saved results/аналитика — отдельные производные/персональные контуры с версиями/политиками/retention |
 | [ADR-027](ADR-027-compatibility.md) | Совместимость: versioned compatibility views + явные исправления ошибочной семантики (P-04/P-21/P-25/P-26/P-27/P-32) и критерии перехода расширений в ядро |
+| [ADR-028](ADR-028-completeness-proof-seat-v3.md) | Stage 03.1: формальное доказательство полноты корпуса (`prv.completeness_proof`) + `seat-aggregation-v3`; `seat-aggregation-v2` сохранён как legacy |
+| [ADR-029](ADR-029-accepted-fact-receipt.md) | Stage 03.1: `prv.accepted_fact` — квитанция canonical refs+digest; независимый `accepted_value` не хранится |
+| [ADR-030](ADR-030-publication-validation-activation.md) | Stage 03.1: immutable release content + append-only validation + activation state; OLD+NEW manifest/release guards, advisory lock |
+| [ADR-031](ADR-031-access-revocation-epoch.md) | Stage 03.1: fail-closed scope/valid_period/server identity + epoch emit-gate отзыва с остаточным окном |
+| [ADR-032](ADR-032-identity-concurrency-external-id.md) | Stage 03.1: сериализация изменений идентичности + классификация пересечений внешних ID |
+| [ADR-033](ADR-033-idempotency-outbox.md) | Stage 03.1: атомарная локальная идемпотентность + state machine длительных операций + связанный outbox |

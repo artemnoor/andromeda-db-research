@@ -1,0 +1,4 @@
+M22: [SEMANTIC_MUTATION] treat implicit NULL boundary as explicit open start
+status: KILLED
+observable_check: c_implicit_unknown_boundary_not_open
+KILLED: implicit NULL boundary treated as open_start: {'status': 'known', 'value': 456, 'assertions': ['u2'], 'knowledge_unknown_ids': []}

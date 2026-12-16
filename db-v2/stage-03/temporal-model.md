@@ -1,6 +1,6 @@
 # Темпоральная модель (бивременность)
 
-> Компонент-контракт `MOD-TEMPORAL`; `temporal_policy` каждого из 99 компонентов в `logical-model.json`; контракт `contracts/temporal-query.json`; инварианты `INV-TMP-001…003`, `INV-PUB-001/002`; гипотезы H04.1 (IMPLEMENT), H04.2 (IMPLEMENT), H03.1/H03.2 (IMPLEMENT), H17.1 (REJECT); ADR-015, ADR-019.
+> Компонент-контракт `MOD-TEMPORAL`; `temporal_policy` каждого из 101 компонентов в `logical-model.json`; контракт `contracts/temporal-query.json`; инварианты `INV-TMP-001…003`, `INV-PUB-001/002`; гипотезы H04.1 (IMPLEMENT), H04.2 (IMPLEMENT), H03.1/H03.2 (IMPLEMENT), H17.1 (REJECT); ADR-015, ADR-019.
 
 ## 1. Различаемые времена
 
@@ -62,5 +62,13 @@
 ## 6. Проверки
 
 - Stage 02: `test_temporal_identity.py` D1–D7, property/metamorphic (`test_known_time_never_falls_back_to_observed`), mutation M11/M12 killed; 334 passed.
-- Stage 03: guard `validate_interval`, `boundary_state`, `bitemporal_value_at`, `validate_event_ordering` (timezone, same-day, no fallback, half-open); PG prototype T02 (v1/v2 known_at 500000/520000/unknown before recorded/boundary excluded; reversed interval/known-with-null rejected); mutation M09/M10/M19 killed; validator temporal/history checks (`MISSING_TEMPORAL_POLICY`, `MISSING_HISTORY_POLICY`).
-- Ограничения: физические bitemporal-индексы/триггеры/объёмы — Stage 05; Stage 04 должен проверить реальные объёмы/WAL/производительность (H04.1 замерен на 1000 фактах/100 выпусках, не на промышленном объёме); PG17 smoke не PG16 parity.
+- Stage 03.1: guard `validate_interval`/`boundary_state`/`_period_contains`/`bitemporal_value_at`/`value_at`/`known_at`/`published_at`/`history`/`retro_correct`/`validate_event_ordering` согласованы со Stage 02 `temporal_identity.py`; 14 тестов `tests/test_temporal_semantics.py` (unknown≠∞, explicit open vs implicit unknown, half-open/empty, status_history/retraction/supersedes/partial correction/future change, canonical value equality, timezone, same-day); mutation M09/M10/M19/M21/M22 killed; PG16.12 prototype T02/T06 (`assertion_covers` tri-state, `bitemporal_value`; unknown period не становится active/infinity; reversed/known-with-null rejected; 18/18 checks). Validator temporal/history checks (`MISSING_TEMPORAL_POLICY`, `MISSING_HISTORY_POLICY`).
+- Ограничения: физические bitemporal-индексы/триггеры/объёмы — Stage 05; Stage 04 должен проверить реальные объёмы/WAL/производительность (H04.1 замерен на 1000 фактах/100 выпусках, не на промышленном объёме); Stage03.1 smoke выполнен на изолированном PostgreSQL 16.12 (18/18), historical PG16.12 smoke сохранён отдельно; production parity/нагрузка не подтверждены.
+
+
+## 7. Stage 03.1 — исправление Defect A
+
+- `logical_guards._period_contains` больше не трактует NULL-границу/unknown период как бесконечность: возвращает tri-state `True/False/None`; definite containment только при известных границах или явном `open_start/open_end`.
+- `bitemporal_value_at` возвращает объект `{status, value, candidates, reason, assertions, knowledge_unknown_ids}` как Stage 02 reference: unknown период → `unknown/valid_period_unknown`; отсутствие `recorded_at` → `knowledge_unknown_ids`, без fallback на observed_at; retraction/supersedes/status_history учитываются на `known_at`; future change с recorded_at сейчас не отменяет старое значение до `valid_from`.
+- SQL prototype: `proto.assertion_covers` (tri-state) и `proto.bitemporal_value`; CHECK запрещает open-флаг при значении; unknown период (`period_unknown`) не выбирается как active; PG16 T02 проверяет 500000/520000/unknown/boundaries/open/unknown-period/receipt.
+- Контракт `temporal-query` v1.1.0 и `contracts/README.md` синхронизированы; Stage 02 `temporal_identity.py`/D1–D7 и 334 regression не изменялись.

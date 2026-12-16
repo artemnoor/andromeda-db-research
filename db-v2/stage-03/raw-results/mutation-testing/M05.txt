@@ -1,2 +1,4 @@
-M05: allow exact without coverage completeness
-KILLED: expected GuardError code exact_without_coverage_completeness, got exact_with_missing_targets
+M05: [SEMANTIC_MUTATION] allow exact without coverage completeness
+status: KILLED
+observable_check: c_exact_partial_coverage
+KILLED: wrong error exact_with_missing_targets, expected exact_without_coverage_completeness

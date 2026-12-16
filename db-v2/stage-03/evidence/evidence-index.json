@@ -1,21 +1,21 @@
 {
-  "stage": "03",
-  "generated_at": "2026-12-15",
-  "note": "Evidence index references local Stage03 artifacts/logs; checksums.sha256 is the authoritative file integrity manifest.",
+  "stage": "03.1",
+  "generated_at": "2026-12-16",
+  "note": "Evidence index references local Stage03/03.1 artifacts/logs; checksums.sha256 is the authoritative file integrity manifest.",
   "evidence": [
     {
       "evidence_id": "EV-S03-01",
-      "description": "Stage02 quality gate fresh pytest 334 passed",
+      "description": "Stage02 quality gate fresh pytest 334 passed / 0 failed / 0 skipped",
       "artifacts": [
         {
           "path": "raw-results/stage02-quality-gate-pytest-raw.txt",
           "size": 2057,
-          "sha256": "3af1dbf31217188a14864ffc696362c0ba8c97e13a4537ec6d637f3e08aef107"
+          "sha256": "2ff062421e59444266c1b8f36c6620091a5974b688da919365bfafdb1fa89730"
         },
         {
           "path": "raw-results/stage02-quality-gate-pytest.xml",
-          "size": 41130,
-          "sha256": "8d386a4cec2a139d41df43480150d1cf853d1ffe8247edf43ce24610392eae6e"
+          "size": 41126,
+          "sha256": "dabb2d634bfff1efd0c1e35910bb119155bb5fde2de444b32f5898da7014a022"
         }
       ],
       "checks": [
@@ -43,17 +43,17 @@
     },
     {
       "evidence_id": "EV-S03-03",
-      "description": "Logical model validator 0 issues",
+      "description": "Logical model validator 0 issues (101 components/207 relationships/42 scenarios)",
       "artifacts": [
         {
           "path": "raw-results/logical-model-validation.json",
-          "size": 376,
-          "sha256": "38ec2206face456756eef19dea0619df5c0133695ef8bb703994ee641e0f15a2"
+          "size": 377,
+          "sha256": "fe331e1c2fd0b6cb19e4c344228979ac6a7a0b9d0ac6445c6d607cf854011efb"
         },
         {
           "path": "logical-model.json",
-          "size": 1535817,
-          "sha256": "c697cc94f058d18df4f68dc6a619223a9ee2a703b6eadb7c5b3efe10f0524264"
+          "size": 1648591,
+          "sha256": "163839dd9f800797cf3e2489ca3284a5c450855322345b20e1dd7c4b1a84420a"
         },
         {
           "path": "logical-model.schema.json",
@@ -67,46 +67,59 @@
     },
     {
       "evidence_id": "EV-S03-04",
-      "description": "Validator negative tests 22 passed",
+      "description": "Validator negative tests 41 passed (22 old + 19 new Stage 03.1 content checks)",
       "artifacts": [
         {
           "path": "raw-results/validator-negative-tests.log",
           "size": 676,
-          "sha256": "1102fc75d65f801486b8468316f9ea8348bf25955cd06e63a3daaa256ff6c658"
+          "sha256": "cc33bc09902aa118dfd18d3456c23d813e92cc5da84acb27597a366877928fb4"
         }
       ],
       "checks": [
-        "tests/test_validator_negative.py"
+        "tests/test_validator_negative.py",
+        "tests/test_stage031_validator_negative.py"
       ]
     },
     {
       "evidence_id": "EV-S03-05",
-      "description": "Guard + Stage02 regression tests passed",
+      "description": "Full Stage03.1 pytest 167 passed (A-F + guards + contracts + Stage02 regression + validator negative)",
       "artifacts": [
         {
           "path": "raw-results/stage03-full-pytest-raw.txt",
-          "size": 712,
-          "sha256": "ac2db52213bae94e073e117807c5e7b972141998b36244b9cba931a6d42d44b6"
+          "size": 873,
+          "sha256": "6df2c30e8ba09d8c0c3c5d0795eb0db70bd96706b161b21d9eab7269cb774f22"
         },
         {
           "path": "raw-results/stage03-full-pytest.xml",
-          "size": 5158,
-          "sha256": "8415767b1c4bc2391e7c2bb951f0cef388a31c26f95e90d22cc10d676a678abc"
+          "size": 22984,
+          "sha256": "7a70fb60a76c773b329416ec4e9ba79d94a0dae9099eb5c4c5fbd19651dd8aad"
         }
       ],
       "checks": [
-        "tests/test_logical_guards.py",
-        "tests/test_stage02_regression.py"
+        "tests/test_temporal_semantics.py",
+        "tests/test_fact_receipt.py",
+        "tests/test_completeness.py",
+        "tests/test_publication_lifecycle.py",
+        "tests/test_access_revocation.py",
+        "tests/test_idempotency_outbox.py",
+        "tests/test_identity_concurrency.py",
+        "tests/test_extensions.py",
+        "tests/test_stage031_contracts.py"
       ]
     },
     {
       "evidence_id": "EV-S03-06",
-      "description": "Guard mutation testing 20/20 killed",
+      "description": "Classified mutation testing 35/35 killed (20 old + 15 new M21-M35)",
       "artifacts": [
         {
           "path": "raw-results/mutation-testing/summary.json",
-          "size": 4289,
-          "sha256": "78693db241220cb812b46bab313fcb8488d7e772cad0260ede346533e32261c7"
+          "size": 13479,
+          "sha256": "3524208157cd29829b9e9c9635ce566e679bf1d8b908db1cb5a5faff62d2d04b"
+        },
+        {
+          "path": "mutation-classification.csv",
+          "size": 12942,
+          "sha256": "1edd2ae3bdbab3534fadf1cd7ede891e53a1c6f3fb1ca31d5a11b862e86a0e8b"
         },
         {
           "path": "raw-results/mutation-testing/",
@@ -119,12 +132,22 @@
     },
     {
       "evidence_id": "EV-S03-07",
-      "description": "Isolated PostgreSQL prototype 13/13 checks passed (attempt1 failed preserved)",
+      "description": "Isolated PostgreSQL 16.12 prototype 18/18 checks (server_version=16.12; historical PG17 + failed attempts preserved)",
       "artifacts": [
         {
           "path": "raw-results/prototypes/pg-smoke-results.json",
-          "size": 4807,
-          "sha256": "27c5cdc1ac3d42c1e3f9e849add84fd2b57cdb06e32163e4961b61468c11c18c"
+          "size": 6410,
+          "sha256": "a66f625e0ba5e4bd67774927ff32971dfbe3e392ccad15688bc9e9a8b8819c9f"
+        },
+        {
+          "path": "raw-results/prototypes/pg-smoke-raw.log",
+          "size": 80445,
+          "sha256": "7e88d7b7136bbfd9f3b232cb08d17b0f243f24e6f9fb7facad2c07df2271c343"
+        },
+        {
+          "path": "raw-results/prototypes/pg-smoke-results-stage03-pg17.json",
+          "size": 4673,
+          "sha256": "29a849de6da8d7f4c9b424281e32c3854f63398fb0632aec60d50264d6ded831"
         },
         {
           "path": "raw-results/prototypes/pg-smoke-results-attempt1-failed.json",
@@ -132,9 +155,9 @@
           "sha256": "b484e8807525a6e27edc668a827829d26def2d5c4b2d5cebda626dc01728c293"
         },
         {
-          "path": "raw-results/prototypes/pg-smoke-raw.log",
-          "size": 33273,
-          "sha256": "d186efae6c71c218a618751eea8e2cf132fa7c57080aa81fb59543ce725dc5ad"
+          "path": "raw-results/prototypes/pg-smoke-attempt1-stage031-failed.txt",
+          "size": 1589,
+          "sha256": "a3b97e33607c25466f54e73760b50e5313e82b337255cd8d45c950d428b1e46d"
         }
       ],
       "checks": [
@@ -144,17 +167,17 @@
     },
     {
       "evidence_id": "EV-S03-08",
-      "description": "Build/coverage summary (96 concepts/671 attrs/190 rels/204 logical/50/66/48/87/30)",
+      "description": "Build/coverage summary (96 concepts/671 attrs/190 rels/101 logical/207 relationships/50/66/48/87/42)",
       "artifacts": [
         {
           "path": "raw-results/build-summary.json",
-          "size": 922,
-          "sha256": "6eabd340f93b0b9256f6fb5a4d907e7a27a675140e7d9e4b8bfa8faba4e3209d"
+          "size": 923,
+          "sha256": "b96f0ea6811aaf0127cb8bb18c341ef98e1f894408285e2d7275d07625f6bc0b"
         },
         {
           "path": "raw-results/build-stage03.log",
-          "size": 922,
-          "sha256": "6eabd340f93b0b9256f6fb5a4d907e7a27a675140e7d9e4b8bfa8faba4e3209d"
+          "size": 923,
+          "sha256": "b96f0ea6811aaf0127cb8bb18c341ef98e1f894408285e2d7275d07625f6bc0b"
         }
       ],
       "checks": [
@@ -164,27 +187,42 @@
     },
     {
       "evidence_id": "EV-S03-09",
-      "description": "Contracts 13 JSON + registry",
+      "description": "Contracts 13 JSON + registry (8 updated to 1.1.0)",
       "artifacts": [
         {
           "path": "contracts/README.md",
-          "size": 5267,
-          "sha256": "5cd882be6bee96765ff55fb55f2fa68436137446ac2890562326ffef88e38ebb"
+          "size": 6948,
+          "sha256": "f437ba0074c903fe4413f09c5da4e9f84a89144ec39fa17810993ba94939596a"
         },
         {
           "path": "contracts/seat-aggregation.json",
-          "size": 5749,
-          "sha256": "620b3b6ce0037038c3189b630e3a9370bab308fb0b351ab2130d97cd6e56e6f0"
+          "size": 8131,
+          "sha256": "cfdb16eaae1816282fdd0fdc7b220c6957b9052237e6ab7852cb4e15a9106179"
         },
         {
           "path": "contracts/publication.json",
-          "size": 5092,
-          "sha256": "2de8631996d118f0374b905f18579987778428fb8daefe88e63eef3eec844039"
+          "size": 7601,
+          "sha256": "15535bc647b9fb421d929ae1d62d91054d87fd34b54339a5a1d479a075920dbe"
         },
         {
           "path": "contracts/access-revocation.json",
-          "size": 4218,
-          "sha256": "a5ac5e63c85c22374e934b4052cf3d5fa73604744611ba3aea7ab9d1877be9e4"
+          "size": 7455,
+          "sha256": "62f50ec17a0442d280537c297946c8a55f84dd2e7083def25898deba88073147"
+        },
+        {
+          "path": "contracts/fact-acceptance.json",
+          "size": 7026,
+          "sha256": "4d53c8c5a3390b760e9c5df5fbbe3511316c55eaa1bcf9fec9c8e1d469a7b9af"
+        },
+        {
+          "path": "contracts/temporal-query.json",
+          "size": 5444,
+          "sha256": "dee617436d33767e9340b41ba4c35e4f79f5838718d41e20bdcbc010802d4104"
+        },
+        {
+          "path": "contracts/extension-registration.json",
+          "size": 6663,
+          "sha256": "21801dc173082bc374e8da4bcc2d3eed31dbe7dfd790f0222aaae4d59838ba44"
         }
       ],
       "checks": [
@@ -193,17 +231,27 @@
     },
     {
       "evidence_id": "EV-S03-10",
-      "description": "Traceability CSV package",
+      "description": "Traceability CSV package (incl. invariant-test-coverage 50, canonical-ownership-review 101)",
       "artifacts": [
         {
           "path": "requirements-traceability.csv",
-          "size": 48476,
-          "sha256": "9d396fa1d1a5fae0962ff0e99478aad27ee235349794113981cb97897f90e032"
+          "size": 48545,
+          "sha256": "5b046e07cf8160817997497a36cb2779fcc590be268edb002f730183e7ee3347"
         },
         {
           "path": "invariant-enforcement.csv",
-          "size": 56668,
-          "sha256": "24cf0d4f469233816a467ba667c9d8e4e95069d399ac176fa354775a5fec3a08"
+          "size": 56898,
+          "sha256": "b48e6aafd39366ad7620a71d078ac9642dfe3cafc6d91f26f0a3c4844370d291"
+        },
+        {
+          "path": "invariant-test-coverage.csv",
+          "size": 27012,
+          "sha256": "7832e4e6e4d01021d6b62d52fa19ff9f2c06a27e78ec6f4de5e05b820d255870"
+        },
+        {
+          "path": "canonical-ownership-review.csv",
+          "size": 40726,
+          "sha256": "9d2651baa83167573436595da6caa6cf6b6354611f692297763aff096bc1e024"
         },
         {
           "path": "problem-traceability.csv",
@@ -222,8 +270,8 @@
         },
         {
           "path": "open-obligations.csv",
-          "size": 4460,
-          "sha256": "7077e626f97074e1f80ff7e332ea391fd81490ffc55cd3e6146c7b3060aa8645"
+          "size": 7432,
+          "sha256": "1f4502d54b3400ddcbe7fe6ad1e939c24c1aa36a38dbd1e50482ca63179c0fdd"
         },
         {
           "path": "compatibility-matrix.csv",
@@ -232,36 +280,131 @@
         },
         {
           "path": "stage04-scenarios.csv",
-          "size": 35426,
-          "sha256": "b64398eb86438602a4f6fbdd567487a016381ac14b8301563a3ec9c51e64ced3"
+          "size": 47429,
+          "sha256": "07af8798ed90240c7bd902ee35e2aa559cd052e604dcc867e70bd18cc40855e3"
         }
       ],
       "checks": [
-        "tests/test_validator_negative.py"
+        "tests/test_stage031_contracts.py",
+        "validation/build_stage031_artifacts.py"
       ]
     },
     {
       "evidence_id": "EV-S03-11",
-      "description": "Independent architecture review and defects/fixes",
+      "description": "Independent review response, counterexamples, defects/fixes D-01..D-23",
       "artifacts": [
         {
-          "path": "architecture-review.md",
-          "size": 16524,
-          "sha256": "80235f5cdd8a7e12fd69fc10381a13d9289265892c7f568f814b236f4030cec7"
+          "path": "independent-review-response.md",
+          "size": 10568,
+          "sha256": "89d002dcc47544886f1709a19b4dafbfbfd374ad90477e8dcb6f821999c21ed8"
+        },
+        {
+          "path": "counterexamples.csv",
+          "size": 8835,
+          "sha256": "fb1bcfbd82ee6b8ff083476fb802c11c69de0ca9824317b695fcca985fbda4b4"
         },
         {
           "path": "defects-and-fixes.csv",
-          "size": 11930,
-          "sha256": "2585b1ec6af735d6a1f5bae894ed5aca011ef460a2d960a3e7771433933f4731"
+          "size": 19318,
+          "sha256": "dea44f837dfd82bbb6e2705aa610134b627ebe1a29d48c2dbcfb8f27d5eea28b"
+        },
+        {
+          "path": "architecture-review.md",
+          "size": 16987,
+          "sha256": "cd1a7dd3667444b5420f9aac36a7cb756e9effad9181b6351a212719756b868e"
+        },
+        {
+          "path": "architecture-complexity-review.md",
+          "size": 7716,
+          "sha256": "d2c529d7ac2f8caddb9bda136ced9e48ac27a2343671059d97bad60cc4d671a7"
         },
         {
           "path": "FINAL_REVIEW.md",
-          "size": 13242,
-          "sha256": "8d8bf77220d6eed323506b59fb6fb8dc3096cf1ec9e82b56bef4756ad1b08155"
+          "size": 14279,
+          "sha256": "00aa34a4498c4b84bc998e9f8ff71ae446364148169e7dbc5f074788b8afaa2f"
+        },
+        {
+          "path": "raw-results/counterexamples-baseline-guards.txt",
+          "size": 1303,
+          "sha256": "77b10a383dc2e272457f87aa09e5ed725dd1d3b907d302117469c022a8cc5552"
         }
       ],
       "checks": [
         "validation/validate_logical_model.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-12",
+      "description": "Stage 03.1 completeness contract, concurrency contract, ADR-028..033",
+      "artifacts": [
+        {
+          "path": "completeness-contract.md",
+          "size": 12580,
+          "sha256": "dc9636f0389dff94356a895693c2c6fbd006f03633e4616c4086d1eeb177d654"
+        },
+        {
+          "path": "concurrency-contract.md",
+          "size": 16246,
+          "sha256": "37b0c2d82749f7bed3f19f2e6d5071977d8a9669726f24037826e8e90cf3708b"
+        },
+        {
+          "path": "ADR/ADR-028-completeness-proof-seat-v3.md",
+          "size": 3690,
+          "sha256": "0e7ca61318d53b4c2de0aade63c745a526db41a555fefb3a337df69bb4aa3607"
+        },
+        {
+          "path": "ADR/ADR-029-accepted-fact-receipt.md",
+          "size": 3082,
+          "sha256": "1f024c78c0b5318f33f4e81224d995a7dd32349f1ac0a3c5c12f08fac35a57b2"
+        },
+        {
+          "path": "ADR/ADR-030-publication-validation-activation.md",
+          "size": 3712,
+          "sha256": "64bf29768516603ad398b06b2cbca48eedeb3470018fc021436f5885778fda2b"
+        },
+        {
+          "path": "ADR/ADR-031-access-revocation-epoch.md",
+          "size": 3787,
+          "sha256": "0155283c77c2bc312d5cda8c05304a10e9bf5e70ef9f150dc410e38eaf37f1bd"
+        },
+        {
+          "path": "ADR/ADR-032-identity-concurrency-external-id.md",
+          "size": 3635,
+          "sha256": "e0a6d4e4959330c3b2972a406e1847a61796f2fa154a2a561896fcfada023971"
+        },
+        {
+          "path": "ADR/ADR-033-idempotency-outbox.md",
+          "size": 3649,
+          "sha256": "54bb2221f5a3a91050b1294acdd10b775b0fe9b9a7a1c4777790dda43ad707ad"
+        }
+      ],
+      "checks": [
+        "tests/test_completeness.py",
+        "tests/test_access_revocation.py"
+      ]
+    },
+    {
+      "evidence_id": "EV-S03-13",
+      "description": "Stage 04 expanded program EX-01..EX-28 + warm-up/windows/repeats/S17 protocol + 42 scenarios",
+      "artifacts": [
+        {
+          "path": "stage04-test-plan.md",
+          "size": 38555,
+          "sha256": "99834468cf9c2ac224540d36180406bc5d035e66034c68b9f1e9c09d4d247109"
+        },
+        {
+          "path": "stage04-scenarios.csv",
+          "size": 47429,
+          "sha256": "07af8798ed90240c7bd902ee35e2aa559cd052e604dcc867e70bd18cc40855e3"
+        },
+        {
+          "path": "open-obligations.csv",
+          "size": 7432,
+          "sha256": "1f4502d54b3400ddcbe7fe6ad1e939c24c1aa36a38dbd1e50482ca63179c0fdd"
+        }
+      ],
+      "checks": [
+        "tests/test_stage031_contracts.py"
       ]
     }
   ]

@@ -1,2 +1,4 @@
-M03: accept missing campaign_ref context
-KILLED: guard did not reject; expected missing_query_context:campaign_ref
+M03: [SEMANTIC_MUTATION] accept missing campaign_ref context
+status: KILLED
+observable_check: c_missing_campaign
+KILLED: forbidden state accepted; expected GuardError missing_query_context:campaign_ref

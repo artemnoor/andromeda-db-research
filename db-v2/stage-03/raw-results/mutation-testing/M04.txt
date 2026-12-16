@@ -1,2 +1,4 @@
-M04: skip as_of date validation
-KILLED: guard did not reject; expected invalid_query_context:as_of
+M04: [ERROR_CONTRACT_MUTATION] skip as_of date validation
+status: KILLED
+observable_check: c_bad_as_of
+KILLED: forbidden state accepted; expected GuardError invalid_query_context:as_of

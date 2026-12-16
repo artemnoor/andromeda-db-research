@@ -1,0 +1,4 @@
+M31: [SECURITY_MUTATION] ignore grant valid_period expiry/future
+status: KILLED
+observable_check: c_access_expired_period
+KILLED: expired grant valid_period allowed

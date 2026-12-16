@@ -1,29 +1,31 @@
 {
   "contract_id": "extension-registration",
-  "version": "1.0.0",
-  "status": "designed_stage03_prototype_smoke_requires_stage04",
-  "mechanism": "Управляемый реестр расширений: extension_key/kind/definition/conceptual_type/applies_to/version/status/approval decision; типизированные значения/отношения; версионируемые справочники; права; API/search integration; критерии перехода в ядро. Не EAV/JSONB-заменитель модели.",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Управляемые типизированные расширения: extension_key/kind/definition/conceptual_type/applies_to/owner_scope/cardinality/unit+unit_policy/core_conflict/canonical_payload_digest/version/status/approval decision. Утверждённое определение immutable (кроме approved->archived), архивное/неутверждённое не используется для новых значений; core conflict/override запрещён; дубликат key+version+same digest — replay, different digest — conflict; typed_extension_value проверяет approved/not archived, applies_to owner_component, ровно одну типизированную колонку, unit fixed match, cardinality (single-valued active duplicate запрещён), valid_period/decision; никакого JSONB/EAV-контейнера.",
   "inputs": [
-    "extension proposal: key, kind in entity_type/relation_type/property/reference_value/taxonomy/source_type/resource_type, semantic definition/boundaries, conceptual_type/unit/constraints, applies_to, organization scope/version",
-    "approval decision_ref/actor; optional new vocabulary version/value; typed value/relation payload",
-    "caller permission_grant for extensions admin; idempotency key"
+    "extension proposal: key, kind in entity_type/relation_type/property/reference_value/taxonomy/source_type/resource_type, definition/boundaries, conceptual_type/unit/unit_policy, applies_to valid component(s), owner_scope, cardinality, core_conflict=false, canonical_payload_digest, version, status",
+    "approval decision_ref/actor; archive decision/superseded_by; optional vocabulary version/value",
+    "typed value/relation payload: extension_definition_ref, owner_component/owner_row_ref, valid_period, decision_ref, exactly one typed column, unit",
+    "caller permission_grant extensions admin; idempotency key"
   ],
   "outputs": [
-    "ext.extension_definition approved version (immutable) or rejected/archived",
-    "ext.vocabulary/vocabulary_value new version/value; ext.typed_extension_value or ext.extension_relation instance validated by definition",
+    "ext.extension_definition approved immutable version or rejected/archived; replay/conflict classification",
+    "ext.typed_extension_value / ext.extension_relation instance validated by approved definition/cardinality/unit",
     "API/search exposure only for approved registered definitions; audit/decision refs"
   ],
   "preconditions": [
-    "definition has non-empty semantics, conceptual_type (for property), applies_to valid component/entity, unit if quantity, scope global/org; version unique",
-    "approval decision by authorized actor; status proposed/approved; not conflicting with core semantics; no arbitrary JSONB container; no override of core invariants",
-    "owner entity/row exists and in scope; value type matches exactly one typed column; relation endpoints match applies_to/type"
+    "definition has semantics, applicable existing logical component(s), owner_scope global/organization:<ref>, cardinality in 1/0..1/1..*/0..*, conceptual_type for property, unit+unit_policy for integer/quantity/decimal/money",
+    "core_conflict=false and key not reserved core name; approval decision by authorized actor; status transitions proposed->approved/rejected, approved->archived only; approved content immutable; archive allowed with decision or superseded_by; no delete",
+    "canonical_payload_digest matches canonical definition fields; existing same key+version same digest idempotent replay, different digest duplicate_extension_version",
+    "value definition approved and not archived; owner_component in applies_to; owner row exists/in scope; exactly one typed column matches conceptual_type; unit matches definition; single-valued definitions reject active duplicates"
   ],
   "postconditions": [
-    "unapproved/rejected/archived definitions cannot be used; new values/versions do not change meaning of existing references (pinned vocabulary version)",
-    "typed value CHECK exactly one typed column matching conceptual_type; unit required when quantity; valid_period/recorded_at/supersedes; provenance/decision as required",
-    "extension_relation only approved relation_type; cannot duplicate core relation semantics; core graduation requires ADR/migration/criteria",
-    "permissions: only extensions admin approves; org-scoped values restricted by RLS; API/search include only approved keys; version mapping documented",
-    "re-registration same key/version/payload idempotent; different payload conflict"
+    "unapproved/rejected/archived definitions cannot be used; approved version archived only; new version required for semantic change; old references pinned",
+    "typed value has exactly one typed column matching conceptual_type; unit required and fixed-match where defined; valid_period/recorded_at/supersedes/provenance decision present",
+    "extension_relation only approved relation_type; endpoints match applies_to; duplicate active relation rejected; cannot duplicate/override core relation semantics; core graduation requires ADR/migration",
+    "permissions: only extensions admin approves; org-scoped values RLS/owner scope; API/search include approved keys only; no arbitrary JSONB/EAV content",
+    "duplicate registration/values handled idempotently/conflicts; delete forbidden"
   ],
   "invariants": [
     "INV-EXT-001",
@@ -34,44 +36,59 @@
   ],
   "allowed_errors": [
     "unsupported_extension_kind",
+    "unsupported_conceptual_type",
     "missing_definition",
     "missing_type",
     "missing_decision",
     "unapproved_definition",
+    "archived_definition",
     "type_mismatch",
+    "missing_extension_unit",
+    "missing_extension_unit_policy",
+    "unit_mismatch",
+    "invalid_extension_cardinality",
+    "invalid_owner_scope",
+    "invalid_applies_to",
+    "core_conflict",
+    "missing_archive_decision",
+    "missing_canonical_payload_digest",
+    "extension_digest_mismatch",
+    "duplicate_extension_version",
+    "owner_component_mismatch",
+    "cardinality_violation",
+    "duplicate_extension_value",
     "scope_violation",
-    "duplicate_extension_key",
     "immutable_version",
     "idempotency_conflict"
   ],
   "idempotency": {
-    "key": "extension_key+version / command idempotency_key+payload digest",
-    "replay_same_payload": "return existing definition/version; no duplicate",
-    "changed": "new version required; published immutable"
+    "key": "extension_key+version / canonical_payload_digest; typed value command idempotency_key + payload digest",
+    "replay_same_payload": "return existing definition/version/value; no duplicate rows",
+    "changed": "new version required; published immutable; same key+version different payload conflict"
   },
   "concurrency": {
-    "isolation": "approval/version creation transaction; unique (extension_key,version); vocabulary version immutable after publish",
-    "locks": "row lock on vocabulary/extension key; optimistic version",
-    "stale": "new version based on current approved version; old references pinned"
+    "isolation": "approval/version creation transaction; unique (extension_key,version); vocabulary version immutable after publish; value insert under key lock",
+    "locks": "row lock on vocabulary/extension key + advisory lock for cardinality check; optimistic version",
+    "stale": "new version based on current approved version; old references pinned; concurrent single-valued insert serialized and second rejected cardinality_violation"
   },
   "provenance_evidence": [
-    "definition/boundaries/version",
-    "approved_by_decision_ref",
+    "definition/boundaries/version/owner_scope/cardinality/unit_policy/core_conflict",
+    "approved_by_decision_ref/archive decision",
+    "canonical_payload_digest",
     "applies_to/conceptual_type/unit/constraints",
-    "value provenance/period",
+    "value provenance/period/decision",
     "API/search schema version"
   ],
   "required_tests": [
-    "prototype PG extension_definition approved + typed_extension_value CHECK negative unapproved/wrong type",
-    "new unit type/property/relation fixtures",
-    "vocabulary version immutability/new value no old change",
-    "H12.1 JSONB not chosen",
-    "search/access integration Stage04"
+    "prototype PG approved/archived/cardinality/unit/version/owner/core conflict/duplicate checks positive+negative",
+    "Python guard extension tests: invalid applies_to, missing cardinality/unit/owner_scope, core_conflict, digest mismatch, duplicate key+version replay/conflict, archived/unapproved value, owner mismatch, type/unit/cardinality/duplicate value",
+    "new unit type/property/relation fixtures; vocabulary version immutability/new value no old change",
+    "H12.1 JSONB not chosen; search/access integration Stage04"
   ],
   "references": [
     "db-v2/stage-02/extensibility-model.md",
     "db-v2/stage-03/extension-model.md",
     "db-v2/stage-03/ADR/ADR-016-extensibility.md"
   ],
-  "notes": "H12.2/H12.3 implemented; H12.1 deferred; new modules still require development."
+  "notes": "H12.2/H12.3 implemented; H12.1 deferred; strengthened definition/value constraints and core/EAV limits."
 }

@@ -1,0 +1,4 @@
+M30: [SECURITY_MUTATION] allow omitted/unknown request scope
+status: KILLED
+observable_check: c_access_request_unknown_scope
+KILLED: omitted request scope allowed

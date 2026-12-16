@@ -1,0 +1,4 @@
+M24: [INTEGRITY_MUTATION] accept receipt whose digest differs from canonical version
+status: KILLED
+observable_check: c_receipt_digest_verified
+KILLED: forbidden state accepted; expected GuardError canonical_value_mismatch

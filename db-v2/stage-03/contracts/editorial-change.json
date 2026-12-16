@@ -1,7 +1,7 @@
 {
   "contract_id": "editorial-change",
-  "version": "1.0.0",
-  "status": "designed_stage03_requires_stage04_S19",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
   "mechanism": "Proposal -> immutable revision -> review -> decision -> publication command. Изменение канонических данных выполняется только через решение/принятие и попадает в опубликованное состояние только через Release. Оптимистическая проверка базовой версии, конфликты, idempotency, аудит.",
   "inputs": [
     "author actor with permission_grant scope (organization/module/object/operation/release/data_status)",
@@ -80,5 +80,5 @@
     "db-v2/stage-03/transaction-model.md",
     "db-v2/stage-03/access-control.md"
   ],
-  "notes": "Stage 06 admin panel must call these contracts; site-editor/sqladmin not bypass."
+  "notes": "Stage03.1: approved/decision + canonical/outbox in one transaction; local idempotency atomic model; stale base/version CAS; concurrency contract linked."
 }

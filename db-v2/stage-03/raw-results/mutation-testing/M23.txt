@@ -1,0 +1,4 @@
+M23: [INTEGRITY_MUTATION] allow stored accepted_value on receipt
+status: KILLED
+observable_check: c_receipt_no_stored_value
+KILLED: forbidden state accepted; expected GuardError stored_independent_value_forbidden

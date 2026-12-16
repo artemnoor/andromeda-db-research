@@ -8,11 +8,11 @@ $ <pg-bin>\initdb.exe -D <temp-cluster>\data -U postgres --auth=trust --encoding
 
 �������� ����������� ������� ������ ��������.
 
-�������� �������� <temp-cluster> ��
+�������� �������� <user-home> ��
 �������� ������������... ��
 ���������� ���������� ������������ ����������� ������... windows
-���������� �������� "max_connections" �� ���������... 100
-���������� �������� "shared_buffers" �� ���������... 128MB
+���������� �������� max_connections �� ���������... 100
+���������� �������� shared_buffers �� ���������... 128MB
 ���������� ������� ���� �� ���������... Europe/Moscow
 �������� ���������������� ������... ��
 ����������� ���������������� ������... ��
@@ -21,339 +21,670 @@ $ <pg-bin>\initdb.exe -D <temp-cluster>\data -U postgres --auth=trust --encoding
 
 ������. ������ �� ������ ��������� ������ ��� ������:
 
-    ^"C^:^\Program^ Files^\PostgreSQL^\17^\bin^\pg^_ctl^" -D ^"D^:^\andromeda^-stage03^-tmp^\pg^_13968^_ea4d2446^\data^" -l ����_������� start
+    ^"C^:^\ProgramData^\opencode^-pg16^\pgsql^\bin^\pg^_ctl^" -D ^"C^:^\Users^\12C2^~1^\AppData^\Local^\Temp^\andromeda^-stage03^-pg^\pg^_71548^_27f8d56c^\data^" -l ����_������� start
 
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d postgres -c CREATE DATABASE stage03_proto
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d postgres -c CREATE DATABASE stage03_proto
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -f <repo-root>
+$ <pg-bin>\psql.exe -X -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -f <repo-root>
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.external_identifier VALUES ('OKSO','issuer1','direction','01.03.02','ORG1','2026-01-01',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SHOW server_version
+[r=0]
+16.12
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c 
+        INSERT INTO proto.canonical_row(component_id,row_version_ref,content_digest,status) VALUES
+          ('core.organization','org-1','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','accepted'),
+          ('adm.seat_allocation','alloc-1','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','accepted'),
+          ('adm.seat_aggregate','agg-1','7bbbe1102f13b064b0101002a33992d39f9cbf533d242f87c06f31ca3a4ee856','accepted')
+        ON CONFLICT DO NOTHING
+    
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.external_identifier VALUES ('OKSO','issuer2','direction','01.03.02','ORG2','2026-01-01',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E1','OKSO','issuer1','direction','01.03.02','ORG1','P1','2026-01-01','2027-01-01',false,false,false,'e7fe907b3287888acfd1b4783f3ce5b528593e6c60d4d7f2923662da6d41fe8b')
 [r=0]
+new_scope
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.external_identifier VALUES ('OKSO','issuer1','direction','01.03.02','ORG1','2026-01-01',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E2','OKSO','issuer2','direction','01.03.02','ORG2','P2','2026-01-01','2027-01-01',false,false,false,'388b9bb14384380aa9ef9de333c8fbd8202d6e814a0a09771a89e8b7137d2b54')
+[r=0]
+new_scope
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E1','OKSO','issuer1','direction','01.03.02','ORG1','P1','2026-01-01','2027-01-01',false,false,false,'e7fe907b3287888acfd1b4783f3ce5b528593e6c60d4d7f2923662da6d41fe8b')
+[r=0]
+replay
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E1dup','OKSO','issuer1','direction','01.03.02','ORG1','P1','2026-01-01','2027-01-01',false,false,false,'e7fe907b3287888acfd1b4783f3ce5b528593e6c60d4d7f2923662da6d41fe8b')
+[r=0]
+replay
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('Ebad','OKSO','issuer1','direction','01.03.02','ORG1','P2','2026-06-01','2027-06-01',false,false,false,'992e42daeadc1e46120774867fc49e687da8067ca348201eeffcf65e1256e226')
 [r=1]
 
-ERROR:  duplicate key value violates unique constraint "external_identifier_pkey"
-�����������:  Key (scheme, issuer, entity_type, value, org_scope, valid_from)=(OKSO, issuer1, direction, 01.03.02, ORG1, 2026-01-01) already exists.
+ERROR:  overlap_different_entity_conflict
+��������:  PL/pgSQL function proto.check_external_identifier_overlap() line 47 at RAISE
+SQL statement "INSERT INTO proto.external_identifier(
+        id, scheme, issuer, entity_type, value, organization_scope, entity_ref,
+        valid_from, valid_to, valid_from_open, valid_to_open, period_unknown,
+        content_digest, status, resolution_kind, resolution_decision_ref
+    ) VALUES (
+        p_id, p_scheme, p_issuer, p_entity_type, p_value, p_org_scope, p_entity_ref,
+        p_valid_from, p_valid_to, p_from_open, p_to_open, p_period_unknown,
+        p_digest, 'active', NULL, p_decision_ref
+    ) RETURNING resolution_kind"
+PL/pgSQL function proto.register_external_identifier(text,text,text,text,text,text,text,date,date,boolean,boolean,boolean,text,text) line 25 at SQL statement
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.external_identifier
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E3','OKSO','issuer1','direction','01.03.02','ORG1','P2','2027-01-01','2028-01-01',false,false,false,'298f1dacadc3488ef3153ddf0fe572eb729ac1a060e59790b25ab3e5f69fc013')
 [r=0]
-2
+reuse_after_period
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('Eunk','OKSO','issuer1','direction','01.03.02','ORG1','P3',NULL,NULL,false,false,true,'0aa2f4cf20cb69eabf2fad5de7eea1fc9859b34dd39962910b1a9c04adc564fa')
+[r=1]
+
+ERROR:  overlap_unknown_review_required
+��������:  PL/pgSQL function proto.check_external_identifier_overlap() line 31 at RAISE
+SQL statement "INSERT INTO proto.external_identifier(
+        id, scheme, issuer, entity_type, value, organization_scope, entity_ref,
+        valid_from, valid_to, valid_from_open, valid_to_open, period_unknown,
+        content_digest, status, resolution_kind, resolution_decision_ref
+    ) VALUES (
+        p_id, p_scheme, p_issuer, p_entity_type, p_value, p_org_scope, p_entity_ref,
+        p_valid_from, p_valid_to, p_from_open, p_to_open, p_period_unknown,
+        p_digest, 'active', NULL, p_decision_ref
+    ) RETURNING resolution_kind"
+PL/pgSQL function proto.register_external_identifier(text,text,text,text,text,text,text,date,date,boolean,boolean,boolean,text,text) line 25 at SQL statement
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.register_external_identifier('E4','OKSO','issuer1','direction','01.03.02','ORG1','P2','2026-06-01','2027-06-01',false,false,false,'6ce5812ab98bf775dc5690c73950250f9e9503a8c769101cc35a666e9a767082','dec-overlap-1')
+[r=0]
+editorial_overlap_allowed
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.external_identifier
+[r=0]
+4
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT resolution_kind FROM proto.external_identifier WHERE id='E3'
+[r=0]
+reuse_after_period
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
                 (id, subject_ref, predicate, value_int, value_status, valid_from, valid_to, recorded_at)
                 VALUES ('v1','T1','price',500000,'known','2026-01-01','2027-01-01','2026-05-01T00:00:00Z')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
                 (id, subject_ref, predicate, value_int, value_status, valid_from, valid_to, recorded_at, supersedes_ref)
                 VALUES ('v2','T1','price',520000,'known','2026-01-01','2027-01-01','2026-09-10T00:00:00Z','v1')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT COALESCE((SELECT value_int FROM proto.accepted_assertion a
-                WHERE subject_ref='T1' AND predicate='price' AND recorded_at <= TIMESTAMPTZ '2026-06-01T00:00:00+00:00'
-                  AND (valid_from IS NULL OR valid_from <= DATE '2026-03-01') AND (valid_to IS NULL OR DATE '2026-03-01' < valid_to)
-                  AND (retracted_at IS NULL OR retracted_at > TIMESTAMPTZ '2026-06-01T00:00:00+00:00')
-                  AND NOT EXISTS (SELECT 1 FROM proto.accepted_assertion n WHERE n.supersedes_ref=a.id AND n.recorded_at <= TIMESTAMPTZ '2026-06-01T00:00:00+00:00')
-                ORDER BY recorded_at DESC LIMIT 1), -1)
-[r=0]
-500000
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT COALESCE((SELECT value_int FROM proto.accepted_assertion a
-                WHERE subject_ref='T1' AND predicate='price' AND recorded_at <= TIMESTAMPTZ '2026-10-01T00:00:00+00:00'
-                  AND (valid_from IS NULL OR valid_from <= DATE '2026-03-01') AND (valid_to IS NULL OR DATE '2026-03-01' < valid_to)
-                  AND (retracted_at IS NULL OR retracted_at > TIMESTAMPTZ '2026-10-01T00:00:00+00:00')
-                  AND NOT EXISTS (SELECT 1 FROM proto.accepted_assertion n WHERE n.supersedes_ref=a.id AND n.recorded_at <= TIMESTAMPTZ '2026-10-01T00:00:00+00:00')
-                ORDER BY recorded_at DESC LIMIT 1), -1)
-[r=0]
-520000
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT COALESCE((SELECT value_int FROM proto.accepted_assertion a
-                WHERE subject_ref='T1' AND predicate='price' AND recorded_at <= TIMESTAMPTZ '2026-04-01T00:00:00+00:00'
-                  AND (valid_from IS NULL OR valid_from <= DATE '2026-03-01') AND (valid_to IS NULL OR DATE '2026-03-01' < valid_to)
-                  AND (retracted_at IS NULL OR retracted_at > TIMESTAMPTZ '2026-04-01T00:00:00+00:00')
-                  AND NOT EXISTS (SELECT 1 FROM proto.accepted_assertion n WHERE n.supersedes_ref=a.id AND n.recorded_at <= TIMESTAMPTZ '2026-04-01T00:00:00+00:00')
-                ORDER BY recorded_at DESC LIMIT 1), -1)
-[r=0]
--1
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT COALESCE((SELECT value_int FROM proto.accepted_assertion a
-                WHERE subject_ref='T1' AND predicate='price' AND recorded_at <= TIMESTAMPTZ '2026-10-01T00:00:00+00:00'
-                  AND (valid_from IS NULL OR valid_from <= DATE '2027-01-01') AND (valid_to IS NULL OR DATE '2027-01-01' < valid_to)
-                  AND (retracted_at IS NULL OR retracted_at > TIMESTAMPTZ '2026-10-01T00:00:00+00:00')
-                  AND NOT EXISTS (SELECT 1 FROM proto.accepted_assertion n WHERE n.supersedes_ref=a.id AND n.recorded_at <= TIMESTAMPTZ '2026-10-01T00:00:00+00:00')
-                ORDER BY recorded_at DESC LIMIT 1), -1)
-[r=0]
--1
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion (id,subject_ref,predicate,value_status,recorded_at) VALUES ('u1','T2','x','unknown','2026-01-01T00:00:00Z')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
+                (id, subject_ref, predicate, value_int, value_status, period_unknown, recorded_at)
+                VALUES ('u1','T2','x',12345,'known',true,'2026-01-01T00:00:00Z')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion (id,subject_ref,predicate,value_status,recorded_at,valid_from,valid_to) VALUES ('bad','T2','x','known','2026-01-01T00:00:00Z','2026-02-01','2026-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
+                (id, subject_ref, predicate, value_int, value_status, valid_to, valid_from_open, recorded_at)
+                VALUES ('o1','T3','x',777,'known','2027-01-01',true,'2026-01-01T00:00:00Z')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion
+                (id, subject_ref, predicate, value_int, value_status, valid_to, recorded_at)
+                VALUES ('u2','T4','x',888,'known','2027-01-01','2026-01-01T00:00:00Z')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T1','price','2026-03-01','2026-06-01T00:00:00+00:00')
+[r=0]
+known:500000
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T1','price','2026-03-01','2026-10-01T00:00:00+00:00')
+[r=0]
+known:520000
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T1','price','2026-03-01','2026-04-01T00:00:00+00:00')
+[r=0]
+unknown:no_known_valid_assertion
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T1','price','2027-01-01','2026-10-01T00:00:00+00:00')
+[r=0]
+unknown:no_known_valid_assertion
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T2','x','2026-03-01','2026-06-01T00:00:00+00:00')
+[r=0]
+unknown:valid_period_unknown
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T3','x','2025-06-01','2026-06-01T00:00:00+00:00')
+[r=0]
+known:777
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.bitemporal_value('T4','x','2026-03-01','2026-06-01T00:00:00+00:00')
+[r=0]
+unknown:valid_period_unknown
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion (id,subject_ref,predicate,value_status,recorded_at,valid_from,valid_to) VALUES ('bad','T2','x','known','2026-01-01T00:00:00Z','2026-02-01','2026-01-01')
 [r=1]
 
 ERROR:  new row for relation "accepted_assertion" violates check constraint "accepted_assertion_check"
-�����������:  Failing row contains (bad, T2, x, null, null, known, 2026-02-01, 2026-01-01, f, f, 2026-01-01 03:00:00+03, null, null).
+�����������:  Failing row contains (bad, T2, x, null, null, known, 2026-02-01, 2026-01-01, f, f, f, 2026-01-01 03:00:00+03, null, null).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion (id,subject_ref,predicate,value_int,value_status,recorded_at) VALUES ('bad2','T2','x',0,'unknown','2026-01-01T00:00:00Z')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_assertion (id,subject_ref,predicate,value_int,value_status,recorded_at) VALUES ('bad2','T2','x',0,'unknown','2026-01-01T00:00:00Z')
 [r=1]
 
-ERROR:  new row for relation "accepted_assertion" violates check constraint "accepted_assertion_check3"
-�����������:  Failing row contains (bad2, T2, x, 0, null, unknown, null, null, f, f, 2026-01-01 03:00:00+03, null, null).
+ERROR:  new row for relation "accepted_assertion" violates check constraint "accepted_assertion_check4"
+�����������:  Failing row contains (bad2, T2, x, 0, null, unknown, null, null, f, f, f, 2026-01-01 03:00:00+03, null, null).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.claim VALUES ('C1','D1','tuition','699000','conflicted','OBS1')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT string_agg(column_name,',' ORDER BY column_name) FROM information_schema.columns WHERE table_schema='proto' AND table_name='accepted_fact_receipt'
+[r=0]
+canonical_target_ref,canonical_version_ref,canonicalization_version,claim_refs,decision_ref,id,predicate,recorded_at,release_ref,schema_version,scope_refs,status,subject_ref,valid_period_end,valid_period_start,value_digest,value_type
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.canonical_version(canonical_target_ref,canonical_version_ref,predicate,value_type,value_json,schema_version,canonicalization_version,value_digest)
+                VALUES ('adm.tuition_statement:1','v1','price','money','699000'::jsonb,'v1','canon-v1',
+                        encode(sha256(convert_to('699000'::jsonb::text,'UTF8')),'hex'))
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.claim VALUES ('C2','D1','tuition','720000','conflicted','OBS2')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT value_digest FROM proto.canonical_version WHERE canonical_target_ref='adm.tuition_statement:1'
+[r=0]
+107bb35375d5b6d050ff7c5008303aa1c53102647d28edc5432df57fa030f747
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_fact_receipt
+                (id,claim_refs,subject_ref,predicate,scope_refs,valid_period_start,valid_period_end,decision_ref,status,
+                 canonical_target_ref,canonical_version_ref,value_type,schema_version,canonicalization_version,value_digest,recorded_at)
+                VALUES ('F1',ARRAY['C1'],'T1','price',ARRAY['S1'],'2026-01-01','2027-01-01','D1','accepted',
+                        'adm.tuition_statement:1','v1','money','v1','canon-v1','107bb35375d5b6d050ff7c5008303aa1c53102647d28edc5432df57fa030f747','2026-05-01T00:00:00Z')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.contradiction VALUES ('K1','D1','tuition',ARRAY['C1','C2'],'open',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT accepted_value_derived::text FROM proto.accepted_fact_derived_read WHERE id='F1'
+[r=0]
+699000
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.accepted_fact_receipt
+                (id,claim_refs,subject_ref,predicate,scope_refs,decision_ref,status,
+                 canonical_target_ref,canonical_version_ref,value_type,schema_version,canonicalization_version,value_digest,recorded_at)
+                VALUES ('Fbad',ARRAY['C1'],'T1','price',ARRAY['S1'],'D1','accepted',
+                        'adm.tuition_statement:1','v1','money','v1','canon-v1','0000000000000000000000000000000000000000000000000000000000000000','2026-05-01T00:00:00Z')
+[r=1]
+
+ERROR:  canonical_value_mismatch
+��������:  PL/pgSQL function proto.verify_accepted_fact_receipt() line 15 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.claim VALUES ('C1','D1','tuition','699000','conflicted','OBS1')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.contradiction SET status='resolved' WHERE id='K1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.claim VALUES ('C2','D1','tuition','720000','conflicted','OBS2')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.contradiction VALUES ('K1','D1','tuition',ARRAY['C1','C2'],'open',NULL)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.contradiction SET status='resolved' WHERE id='K1'
 [r=1]
 
 ERROR:  new row for relation "contradiction" violates check constraint "contradiction_check"
 �����������:  Failing row contains (K1, D1, tuition, {C1,C2}, resolved, null).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.contradiction SET status='resolved', decision_ref='DEC1' WHERE id='K1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.contradiction SET status='resolved', decision_ref='DEC1' WHERE id='K1'
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.claim
-[r=0]
-2
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.identity_object VALUES ('A','program',NULL,'active')
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.identity_object VALUES ('B','program',NULL,'active')
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='B', status='merged' WHERE id='A'
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='A', status='merged' WHERE id='B'
-[r=1]
-
-ERROR:  identity_cycle
-��������:  PL/pgSQL function proto.prevent_identity_cycle() line 7 at RAISE
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='A' WHERE id='A'
-[r=1]
-
-ERROR:  identity_cycle
-��������:  PL/pgSQL function proto.prevent_identity_cycle() line 7 at RAISE
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target=NULL, status='active' WHERE id='A'
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.identity_object
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.claim
 [r=0]
 2
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT status FROM proto.identity_object WHERE id='B'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.identity_object(id,kind,status) VALUES ('A','program','active'),('B','program','active')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='B', status='merged' WHERE id='A'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='A', status='merged' WHERE id='B'
+[r=1]
+
+ERROR:  identity_cycle
+��������:  PL/pgSQL function proto.prevent_identity_cycle() line 15 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.identity_object SET merge_target='A', status='merged' WHERE id='A'
+[r=1]
+
+ERROR:  identity_cycle
+��������:  PL/pgSQL function proto.prevent_identity_cycle() line 15 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_identity_change('c-unmerge','unmerge',ARRAY['A'],ARRAY['B'],'D-unmerge','2026-01-02T00:00:00Z')
+[r=0]
+applied
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.identity_object WHERE id='A'
 [r=0]
 active
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,manifest_digest,status) VALUES ('R1','rk1','digest1','draft'),('R2','rk2','digest2','draft'),('R3','rk3','digest3','draft')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_identity_change('c-split','split',ARRAY['B'],ARRAY['B1','B2'],'D-split','2026-01-03T00:00:00Z')
 [r=0]
+applied
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry VALUES ('R1','core.organization','o1','c1')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.identity_object WHERE id='B'
 [r=0]
+split
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry VALUES ('R2','core.organization','o1','c1b')
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.release SET status='validated' WHERE id IN ('R1','R2')
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest='tampered' WHERE id='R1'
-[r=1]
-
-ERROR:  release_immutable
-��������:  PL/pgSQL function proto.freeze_validated_release() line 8 at RAISE
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry VALUES ('R1','core.organization','o2','c2')
-[r=1]
-
-ERROR:  manifest_immutable
-��������:  PL/pgSQL function proto.freeze_manifest() line 6 at RAISE
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.activate_release('R1','api','global','tester','initial','2026-01-01T10:00:00Z')
-[r=0]
-act-193c52e472496a7ddbf11be17438d3b9
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.activate_release('R2','api','global','tester','update','2026-01-02T10:00:00Z')
-[r=0]
-act-2a0fca7d9d8bef6575145063be5afb56
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='active' AND channel='api' AND scope='global'
-[r=0]
-1
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT release_id FROM proto.release_activation WHERE status='active'
-[r=0]
-R2
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='completed'
-[r=0]
-1
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.activate_release('R3','api','global','tester','bad draft','2026-01-03T10:00:00Z')
-[r=1]
-
-ERROR:  release_not_validated
-��������:  PL/pgSQL function proto.activate_release(text,text,text,text,text,timestamp with time zone) line 8 at RAISE
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.identity_object WHERE id IN ('B1','B2') AND status='active'
 [r=0]
 2
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.activate_release('R1','api','global','tester','rollback','2026-01-03T10:00:00Z')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_identity_change('c-split','split',ARRAY['B'],ARRAY['B1','B2'],'D-split','2026-01-03T00:00:00Z')
 [r=0]
-act-4faaff87c45d2e3ba61f3d038ea4b44b
+replay
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('R1','rk1','global','0000000000000000000000000000000000000000000000000000000000000000','draft')
 [r=0]
-3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='active'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('R1','core.organization','org-1','global','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required,references_refs)
+                       VALUES ('R1','adm.seat_allocation','alloc-1','global','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{core.organization:org-1}')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('R1') WHERE id='R1'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('R2','rk2','global','0000000000000000000000000000000000000000000000000000000000000000','draft')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('R2','core.organization','org-1','global','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required,references_refs)
+                       VALUES ('R2','adm.seat_allocation','alloc-1','global','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{core.organization:org-1}')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('R2') WHERE id='R2'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('R4','rk4','global','0000000000000000000000000000000000000000000000000000000000000000','draft')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('R4','core.organization','org-1','global','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required,references_refs)
+                       VALUES ('R4','adm.seat_allocation','alloc-1','global','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{core.organization:org-1}')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('R4') WHERE id='R4'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET status='validated' WHERE id='R1'
+[r=1]
+
+ERROR:  validation_missing
+��������:  PL/pgSQL function proto.release_guard() line 38 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.validate_release('R1','validator','dec-R1','validator-v1','2026-01-01T09:00:00Z')
+[r=0]
+passed:val-4c3c0cb7cdc6b2d2d45a89a94a97ab0f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.release WHERE id='R1'
+[r=0]
+validated
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=repeat('f',64) WHERE id='R1'
+[r=1]
+
+ERROR:  release_immutable
+��������:  PL/pgSQL function proto.release_guard() line 21 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET release_key='tampered' WHERE id='R1'
+[r=1]
+
+ERROR:  release_immutable
+��������:  PL/pgSQL function proto.release_guard() line 18 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c DELETE FROM proto.release WHERE id='R1'
+[r=1]
+
+ERROR:  release_immutable_delete
+��������:  PL/pgSQL function proto.release_guard() line 6 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET status='active' WHERE id='R1'
+[r=1]
+
+ERROR:  invalid_release_transition:validated->active
+��������:  PL/pgSQL function proto.release_guard() line 29 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry VALUES ('R1','adm.seat_allocation','alloc-1','global','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{}')
+[r=1]
+
+ERROR:  manifest_immutable
+��������:  PL/pgSQL function proto.manifest_guard() line 16 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c DELETE FROM proto.release_manifest_entry WHERE release_id='R1'
+[r=1]
+
+ERROR:  manifest_immutable
+��������:  PL/pgSQL function proto.manifest_guard() line 9 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release_manifest_entry SET content_digest='8a452d1573b7d0ebad5cb04928387a4bf5495027d956d6992f51e966afb50123' WHERE release_id='R1' AND component_id='adm.seat_allocation'
+[r=1]
+
+ERROR:  manifest_immutable
+��������:  PL/pgSQL function proto.manifest_guard() line 24 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release_manifest_entry SET release_id='R4' WHERE release_id='R1' AND component_id='adm.seat_allocation'
+[r=1]
+
+ERROR:  manifest_immutable
+��������:  PL/pgSQL function proto.manifest_guard() line 24 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release_manifest_entry SET release_id='R1' WHERE release_id='R4' AND component_id='adm.seat_allocation'
+[r=1]
+
+ERROR:  manifest_immutable
+��������:  PL/pgSQL function proto.manifest_guard() line 24 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release_validation SET validation_status='failed' WHERE release_id='R1'
+[r=1]
+
+ERROR:  release_validation_append_only
+��������:  PL/pgSQL function proto.release_validation_immutable() line 3 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c DELETE FROM proto.release_validation WHERE release_id='R1'
+[r=1]
+
+ERROR:  release_validation_append_only
+��������:  PL/pgSQL function proto.release_validation_immutable() line 3 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('R3','rk3','global','0000000000000000000000000000000000000000000000000000000000000000','draft')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('R3','core.organization','org-1','global','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('R3') WHERE id='R3'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.validate_release('R3','validator','dec-R3','validator-v1','2026-01-01T09:05:00Z')
+[r=0]
+failed:val-858242521ed3d40f6fc65fa931285f1e
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.release WHERE id='R3'
+[r=0]
+draft
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT validation_status FROM proto.release_validation WHERE release_id='R3'
+[r=0]
+failed
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.activate_release('R3','api','global','tester','bad draft','2026-01-02T10:00:00Z')
+[r=1]
+
+ERROR:  release_not_validated
+��������:  PL/pgSQL function proto.activate_release(text,text,text,text,text,timestamp with time zone) line 13 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.validate_release('R2','validator','dec-R2','validator-v1','2026-01-01T09:10:00Z')
+[r=0]
+passed:val-94bd0559dd816b74151fb1df1e4fce62
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.activate_release('R1','api','global','tester','initial','2026-01-01T10:00:00Z')
+[r=0]
+act-1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.activate_release('R2','api','global','tester','update','2026-01-02T10:00:00Z')
+[r=0]
+act-2
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='active' AND channel='api' AND scope='global'
 [r=0]
 1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT release_id FROM proto.release_activation WHERE status='active'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT release_id FROM proto.release_activation WHERE status='active' AND channel='api' AND scope='global'
 [r=0]
-R1
+R2
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='completed'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.release WHERE id='R1'
+[r=0]
+validated
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.activate_release('R1','api','global','tester','rollback','2026-01-03T10:00:00Z')
+[r=0]
+act-3
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE channel='api' AND scope='global'
 [r=0]
 3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.release_activation(id,release_id,channel,scope,status,activated_at,actor_ref,reason) VALUES ('x','R2','api','global','active','2026-01-04T10:00:00Z','t','dup')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE status='active' AND channel='api' AND scope='global'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT release_id FROM proto.release_activation WHERE status='active' AND channel='api' AND scope='global'
+[r=0]
+R1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox WHERE event_type='release_activated'
+[r=0]
+3
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_activation(id,release_id,validation_id,manifest_digest,channel,scope,status,activated_at,actor_ref,reason) SELECT 'x',release_id,validation_id,manifest_digest,'api','global','active','2026-01-04T10:00:00Z','t','dup' FROM proto.release_activation WHERE status='active' LIMIT 1
 [r=1]
 
 ERROR:  duplicate key value violates unique constraint "one_active_activation_per_channel_scope"
 �����������:  Key (channel, scope)=(api, global) already exists.
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT event_id FROM proto.outbox ORDER BY seq LIMIT 1
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c DELETE FROM proto.release_activation WHERE id='act-1'
+[r=1]
+
+ERROR:  activation_delete_forbidden
+��������:  PL/pgSQL function proto.activation_guard() line 4 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
 [r=0]
-pub:act-193c52e472496a7ddbf11be17438d3b9
+3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.process_outbox_once('pub:act-193c52e472496a7ddbf11be17438d3b9')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox
 [r=0]
-applied
+3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.process_outbox_once('pub:act-193c52e472496a7ddbf11be17438d3b9')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c BEGIN; INSERT INTO proto.outbox(event_id,event_type,payload) VALUES ('rollback-test','x','{}'); SELECT proto.activate_release('R3','api','global','tester','draft','2026-01-05T10:00:00Z'); COMMIT;
+[r=1]
+
+ERROR:  release_not_validated
+��������:  PL/pgSQL function proto.activate_release(text,text,text,text,text,timestamp with time zone) line 13 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
 [r=0]
-duplicate
+3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.processed_event
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox
 [r=0]
-1
+3
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_allocation VALUES
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_allocation VALUES
                 ('P','pool_capacity','official_asserted',100,'known','C1','accepted','2026-01-01','2027-01-01'),
                 ('D1','dedicated_allocation','official_asserted',60,'known','C1','accepted','2026-01-01','2027-01-01'),
                 ('D2','dedicated_allocation','official_asserted',40,'known','C1','accepted','2026-01-01','2027-01-01')
@@ -361,328 +692,866 @@ $ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U post
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL1','D1','P','subset','a_subset_b','accepted','2026-01-01','2027-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL1','D1','P','subset','a_subset_b','accepted','2026-01-01','2027-01-01')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL2','D2','P','subset','a_subset_b','accepted','2026-01-01','2027-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL2','D2','P','subset','a_subset_b','accepted','2026-01-01','2027-01-01')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL3','D1','D2','disjoint',NULL,'accepted','2026-01-01','2027-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('REL3','D1','D2','disjoint',NULL,'accepted','2026-01-01','2027-01-01')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('BAD','D1','D2','subset',NULL,'accepted','2026-01-01','2027-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.allocation_relation VALUES ('BAD','D1','D2','subset',NULL,'accepted','2026-01-01','2027-01-01')
 [r=1]
 
 ERROR:  new row for relation "allocation_relation" violates check constraint "allocation_relation_check2"
 �����������:  Failing row contains (BAD, D1, D2, subset, null, accepted, 2026-01-01, 2027-01-01).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_query VALUES ('q-bad',NULL,ARRAY['P1'],'C1','2026-06-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_query VALUES ('q-bad',NULL,ARRAY['P1'],'C1','2026-06-01')
 [r=1]
 
 ERROR:  null value in column "query_kind" of relation "seat_query" violates not-null constraint
 �����������:  Failing row contains (q-bad, null, {P1}, C1, 2026-06-01).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_query VALUES ('q-ok','pool_capacity',ARRAY['P1'],'C1','2026-06-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_query VALUES ('q-ok','pool_capacity',ARRAY['P1'],'C1','2026-06-01')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_allocation VALUES ('X','bogus','official_asserted',1,'known','C1','accepted','2026-01-01','2027-01-01')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy,valid_until)
+                VALUES ('PCOMP','complete','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition','2026-12-31T00:00:00Z')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy)
+                VALUES ('PPART','partial','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition')
+[r=1]
+
+ERROR:  new row for relation "completeness_proof" violates check constraint "completeness_proof_check2"
+�����������:  Failing row contains (PPART, partial, {"as_of": "2026-06-01", "target_refs": ["P1"], "campaign_ref": "..., SRC1, ED1, CORPUS1, 82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e, full_enum, v1, [], REV1, 2026-05-31 03:00:00+03, DEC1, 2026-06-01 03:00:00+03, on_new_edition, null, null, null, {}, {}, null).
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy,missing_targets)
+                VALUES ('PPART2','partial','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition',ARRAY['P2'])
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy,valid_until,invalidated_at)
+                VALUES ('PEXP','expired','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition','2026-06-15T00:00:00Z','2026-06-10T00:00:00Z')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy,superseded_by_ref)
+                VALUES ('PSUP','superseded','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition','PCOMP')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.completeness_proof
+                (id,proof_status,scope,source_ref,document_edition_ref,corpus_ref,corpus_checksum,method,method_version,
+                 exclusions,review_ref,reviewed_at,decision_ref,confirmed_at,invalidation_policy,contradiction_refs)
+                VALUES ('PCON','contradictory','{"campaign_ref": "C1", "target_refs": ["P1"], "as_of": "2026-06-01"}'::jsonb,'SRC1','ED1','CORPUS1','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','full_enum','v1','[]'::jsonb,
+                        'REV1','2026-05-31T00:00:00Z','DEC1','2026-06-01T00:00:00Z','on_new_edition',ARRAY['REF-X'])
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_allocation VALUES ('X','bogus','official_asserted',1,'known','C1','accepted','2026-01-01','2027-01-01')
 [r=1]
 
 ERROR:  new row for relation "seat_allocation" violates check constraint "seat_allocation_seat_semantics_check"
 �����������:  Failing row contains (X, bogus, official_asserted, 1, known, C1, accepted, 2026-01-01, 2027-01-01).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
-                (id,query_kind,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version)
-                VALUES ('bad-exact','sum_dedicated_allocations','exact',60,'complete','complete','partial',ARRAY['O2'],'C1','2026-06-01','seat-aggregation-v2')
-[r=1]
-
-ERROR:  new row for relation "seat_aggregate_result" violates check constraint "seat_aggregate_result_check"
-�����������:  Failing row contains (bad-exact, sum_dedicated_allocations, exact, 60, null, null, complete, complete, partial, {O2}, C1, 2026-06-01, seat-aggregation-v2).
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
-                (id,query_kind,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version)
-                VALUES ('bad-partial','sum_dedicated_allocations','partial_lower_bound',60,'known_subset','complete','partial',ARRAY['O2'],'C1','2026-06-01','seat-aggregation-v2')
-[r=1]
-
-ERROR:  new row for relation "seat_aggregate_result" violates check constraint "seat_aggregate_result_check1"
-�����������:  Failing row contains (bad-partial, sum_dedicated_allocations, partial_lower_bound, 60, null, null, known_subset, complete, partial, {O2}, C1, 2026-06-01, seat-aggregation-v2).
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
-                (id,query_kind,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version)
-                VALUES ('ap01b-dedicated','dedicated_allocation','exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v2')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version)
+                VALUES ('v2-exact','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v2')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
-                (id,query_kind,aggregation_status,value,lower_bound,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version)
-                VALUES ('ap26-partial','sum_dedicated_allocations','partial_lower_bound',NULL,60,'known_subset','complete','partial',ARRAY['O2'],'C1','2026-06-01','seat-aggregation-v2')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,computed_at)
+                VALUES ('v3-noproof','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','2026-06-02T00:00:00Z')
+[r=1]
+
+ERROR:  completeness_proof_missing
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 8 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                VALUES ('v3-partial','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','PPART2','0aaef0c27cdd3a7d11106bf7c00f428ac51952fadb5537eb53c5001a45c2f209','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-02T00:00:00Z')
+[r=1]
+
+ERROR:  exact_without_complete_proof:partial
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 11 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                VALUES ('v3-expired','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','PEXP','0a532df8bb2300aa14cb8644cbdf34a3d7c0ccf49651761a2d80cabafcb928ca','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-16T00:00:00Z')
+[r=1]
+
+ERROR:  exact_without_complete_proof:expired
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 11 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                VALUES ('v3-scope','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C2','2026-06-01','seat-aggregation-v3','PCOMP','0e566ece7ebe02ec60cb52845abc165dbcfd554a3b67f88ad22768d2621483e2','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-02T00:00:00Z')
+[r=1]
+
+ERROR:  completeness_proof_scope_mismatch:campaign
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 14 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                VALUES ('v3-exact','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','PCOMP','0e566ece7ebe02ec60cb52845abc165dbcfd554a3b67f88ad22768d2621483e2','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-02T00:00:00Z')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition VALUES ('D0','plan_hours','1','property','Hours','integer','cur.plan_component','approved',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT value FROM proto.seat_aggregate_result WHERE id='v3-exact'
+[r=0]
+60
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition(id,extension_key,version,extension_kind,definition,conceptual_type,applies_to,owner_scope,cardinality,unit,unit_policy,core_conflict,status,canonical_payload_digest) VALUES ('D0','plan_hours','1','property','Hours','integer','cur.plan_component','global','1','hours','fixed',false,'proposed',repeat('a',64))
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition(id,extension_key,version,extension_kind,definition,conceptual_type,applies_to,owner_scope,cardinality,unit,unit_policy,core_conflict,status,canonical_payload_digest) VALUES ('D0bad','plan_hours2','1','property','Hours','integer','cur.plan_component','global','1','hours','fixed',true,'proposed',repeat('b',64))
+[r=1]
+
+ERROR:  new row for relation "extension_definition" violates check constraint "extension_definition_core_conflict_check"
+�����������:  Failing row contains (D0bad, plan_hours2, 1, property, Hours, integer, cur.plan_component, global, 1, hours, fixed, t, proposed, null, null, null, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, 2026-12-16 03:15:58.88736+03).
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition(id,extension_key,version,extension_kind,definition,conceptual_type,applies_to,owner_scope,cardinality,unit,unit_policy,core_conflict,status,canonical_payload_digest) VALUES ('D0bad2','plan_hours3','1','property','Hours','integer','no.such_component','global','1','hours','fixed',false,'proposed',repeat('c',64))
+[r=1]
+
+ERROR:  invalid_applies_to:no.such_component
+��������:  PL/pgSQL function proto.validate_extension_definition() line 35 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='approved' WHERE id='D0'
 [r=1]
 
 ERROR:  new row for relation "extension_definition" violates check constraint "extension_definition_check"
-�����������:  Failing row contains (D0, plan_hours, 1, property, Hours, integer, cur.plan_component, approved, null).
+�����������:  Failing row contains (D0, plan_hours, 1, property, Hours, integer, cur.plan_component, global, 1, hours, fixed, f, approved, null, null, null, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 2026-12-16 03:15:58.841877+03).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition VALUES ('D0','plan_hours','1','property','Hours','integer','cur.plan_component','proposed',NULL)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='approved', approved_by_decision_ref='DEC1' WHERE id='D0'
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='approved' WHERE id='D0'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET definition='changed' WHERE id='D0'
 [r=1]
 
-ERROR:  new row for relation "extension_definition" violates check constraint "extension_definition_check"
-�����������:  Failing row contains (D0, plan_hours, 1, property, Hours, integer, cur.plan_component, approved, null).
+ERROR:  extension_immutable_version
+��������:  PL/pgSQL function proto.validate_extension_definition() line 22 at RAISE
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='approved', approved_by_decision_ref='DEC1' WHERE id='D0'
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_ref,value_integer,unit) VALUES ('E1','D0','cur.plan_component:1',12,'hours')
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_ref,value_text) VALUES ('E2','D0','cur.plan_component:1','text')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition(id,extension_key,version,extension_kind,definition,conceptual_type,applies_to,owner_scope,cardinality,unit,unit_policy,core_conflict,status,approved_by_decision_ref,canonical_payload_digest) VALUES ('Ddup','plan_hours','1','property','dup','integer','cur.plan_component','global','1','hours','fixed',false,'proposed','DEC1',repeat('d',64))
 [r=1]
 
-ERROR:  type_mismatch:text<>integer
-��������:  PL/pgSQL function proto.validate_typed_extension() line 20 at RAISE
+ERROR:  duplicate key value violates unique constraint "extension_definition_extension_key_version_key"
+�����������:  Key (extension_key, version)=(plan_hours, 1) already exists.
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_ref,value_integer,value_text) VALUES ('E3','D0','cur.plan_component:1',1,'x')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer,unit) VALUES ('EV1','D0','cur.plan_component','cur.plan_component:1','DEC1','2026-01-01','accepted',12,'hours')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_text) VALUES ('EV2','D0','cur.plan_component','cur.plan_component:1','DEC1','2026-01-01','accepted','text')
 [r=1]
 
 ERROR:  type_mismatch:text<>integer
-��������:  PL/pgSQL function proto.validate_typed_extension() line 20 at RAISE
+��������:  PL/pgSQL function proto.validate_typed_extension() line 41 at RAISE
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_ref,value_integer) VALUES ('E4','D0','cur.plan_component:1',5)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer,unit) VALUES ('EV3','D0','cur.plan_component','cur.plan_component:1','DEC1','2026-01-01','accepted',5,'days')
+[r=1]
+
+ERROR:  unit_mismatch
+��������:  PL/pgSQL function proto.validate_typed_extension() line 47 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer) VALUES ('EV4','D0','cur.plan_component','cur.plan_component:1','DEC1','2026-01-01','accepted',5)
 [r=1]
 
 ERROR:  missing_unit
-��������:  PL/pgSQL function proto.validate_typed_extension() line 23 at RAISE
+��������:  PL/pgSQL function proto.validate_typed_extension() line 44 at RAISE
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition VALUES ('D1','other','1','property','Desc','text','cur.plan_component','proposed',NULL)
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_ref,value_text) VALUES ('E5','D1','cur.plan_component:1','x')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer,unit) VALUES ('EV5','D0','adm.seat_allocation','adm.seat_allocation:1','DEC1','2026-01-01','accepted',5,'hours')
 [r=1]
 
-ERROR:  unapproved_definition
-��������:  PL/pgSQL function proto.validate_typed_extension() line 9 at RAISE
+ERROR:  owner_component_mismatch:adm.seat_allocation not in cur.plan_component
+��������:  PL/pgSQL function proto.validate_typed_extension() line 24 at RAISE
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.doc VALUES (1,'ORG-A','R1','visible',false),(2,'ORG-B','R1','other org',false),(3,'ORG-A','R1','revoked',true)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer,unit) VALUES ('EV6','D0','cur.plan_component','cur.plan_component:1','DEC1','2026-01-01','accepted',13,'hours')
+[r=1]
+
+ERROR:  cardinality_violation
+��������:  PL/pgSQL function proto.validate_typed_extension() line 62 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.extension_definition(id,extension_key,version,extension_kind,definition,conceptual_type,applies_to,owner_scope,cardinality,unit,unit_policy,core_conflict,status,approved_by_decision_ref,canonical_payload_digest) VALUES ('D1','plan_weeks','1','property','Weeks','integer','cur.plan_component','global','0..1','weeks','fixed',false,'proposed','DEC2',repeat('e',64))
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.permission_grant VALUES ('proto_reader','ORG-A','R1','active')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='approved', approved_by_decision_ref='DEC2' WHERE id='D1'
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SET ROLE proto_reader; SELECT count(*) FROM proto.doc;
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.extension_definition SET status='archived', archived_by_decision_ref='DEC3' WHERE id='D1'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.typed_extension_value(id,definition_id,owner_component,owner_row_ref,decision_ref,valid_from,status,value_integer,unit) VALUES ('EV7','D1','cur.plan_component','cur.plan_component:2','DEC2','2026-01-01','accepted',4,'weeks')
+[r=1]
+
+ERROR:  archived_definition
+��������:  PL/pgSQL function proto.validate_typed_extension() line 18 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.doc VALUES
+                (1,'ORG-A','admission','P1','R1','published','visible',false),
+                (2,'ORG-B','admission','P1','R1','published','other org',false),
+                (3,'ORG-A','admission','P1','R1','published','revoked',true),
+                (4,'ORG-A','admission','P2','R1','published','other object',false)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.permission_grant
+                (id,role_name,permission,organization_scope,module_scope,object_scope,release_scope,data_status_scope,status,valid_from,valid_to,authorization_version,decision_ref,granted_by_ref)
+                VALUES ('G1','proto_reader','read',
+                    '{"kind":"explicit","value":"ORG-A"}','{"kind":"explicit","value":"admission"}',
+                    '{"kind":"explicit","value":"P1"}','{"kind":"explicit","value":"R1"}',
+                    '{"kind":"explicit","value":"published"}','active',now()-interval '1 day',now()+interval '1 day',1,'DEC-G1','admin')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SET ROLE proto_reader; SELECT count(*) FROM proto.doc;
 [r=0]
 1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.permission_grant SET status='revoked' WHERE role_name='proto_reader'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.permission_grant
+                (id,role_name,permission,organization_scope,module_scope,object_scope,release_scope,data_status_scope,status,valid_from,valid_to,authorization_version,decision_ref,granted_by_ref)
+                VALUES ('Gexp','role_exp','read',
+                    '{"kind":"explicit","value":"ORG-A"}','{"kind":"explicit","value":"admission"}',
+                    '{"kind":"explicit","value":"P1"}','{"kind":"explicit","value":"R1"}',
+                    '{"kind":"explicit","value":"published"}','active',now()-interval '10 days',now()-interval '2 days',1,'D','a'),
+                ('Gfut','role_fut','read',
+                    '{"kind":"explicit","value":"ORG-A"}','{"kind":"explicit","value":"admission"}',
+                    '{"kind":"explicit","value":"P1"}','{"kind":"explicit","value":"R1"}',
+                    '{"kind":"explicit","value":"published"}','active',now()+interval '2 days',now()+interval '10 days',1,'D','a'),
+                ('Gunk','role_unk','read',
+                    '{"kind":"explicit","value":"ORG-A"}','{"kind":"unknown"}',
+                    '{"kind":"explicit","value":"P1"}','{"kind":"explicit","value":"R1"}',
+                    '{"kind":"explicit","value":"published"}','active',now()-interval '1 day',now()+interval '1 day',1,'D','a'),
+                ('Gunr','role_unr','read',
+                    '{"kind":"unrestricted"}','{"kind":"unrestricted"}',
+                    '{"kind":"unrestricted"}','{"kind":"unrestricted"}',
+                    '{"kind":"unrestricted"}','active',now()-interval '1 day',now()+interval '1 day',1,'D','a')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SET ROLE proto_reader; SELECT count(*) FROM proto.doc;
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.has_access('role_exp','read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.has_access('role_fut','read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.has_access('role_unk','read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.has_access('role_unr','read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+t
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.scope_matches('{"kind":"unrestricted"}'::jsonb, '{"kind":"omitted"}'::jsonb)
+[r=0]
+f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.scope_matches('{"kind":"not_applicable"}'::jsonb, '{"kind":"not_applicable"}'::jsonb)
+[r=0]
+t
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.scope_matches('{"kind":"explicit","value":"X"}'::jsonb, '{"kind":"not_applicable"}'::jsonb)
+[r=0]
+f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.emit_gate('G1',1,'read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+allowed
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.emit_gate('G1',99,'read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+denied:stale_epoch
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT proto.emit_gate('G1',1,'read','ORG-A','admission','P1','R1','published',now()); COMMIT;
+[r=1]
+
+ERROR:  stale_snapshot_emit_forbidden
+��������:  PL/pgSQL function proto.emit_gate(text,bigint,text,text,text,text,text,text,timestamp with time zone) line 10 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.revoke_grant('G1','admin','test revoke','DEC-R1',now())
+[r=0]
+2
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SET ROLE proto_reader; SELECT count(*) FROM proto.doc;
 [r=0]
 0
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SET ROLE proto_reader; INSERT INTO proto.doc VALUES (4,'ORG-A','R1','x',false);
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.emit_gate('G1',1,'read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+denied:revoked
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.emit_gate('G1',2,'read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+denied:revoked
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SET ROLE proto_reader; INSERT INTO proto.doc VALUES (5,'ORG-A','admission','P1','R1','published','x',false);
 [r=1]
 
 ERROR:  permission denied for table doc
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.doc
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.doc
 [r=0]
-3
+4
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.saved_result(id,token_hash,payload,payload_digest,release_ref,status,schema_version)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.saved_result(id,token_hash,payload,payload_digest,release_ref,status,schema_version)
                 VALUES ('S1','tokhash1','{"a":1}'::jsonb, encode(sha256(convert_to('{"a":1}'::jsonb::text,'UTF8')),'hex'), 'R1','active','v1')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.saved_result(id,token_hash,payload,payload_digest,release_ref,status,schema_version)
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.saved_result(id,token_hash,payload,payload_digest,release_ref,status,schema_version)
                 VALUES ('S2','tokhash2','{"a":1}'::jsonb, 'client-deadbeef', 'R1','active','v1')
 [r=1]
 
 ERROR:  new row for relation "saved_result" violates check constraint "saved_result_check"
-�����������:  Failing row contains (S2, tokhash2, {"a": 1}, client-deadbeef, R1, active, v1, 2026-12-15 23:52:16.617566+03, null).
+�����������:  Failing row contains (S2, tokhash2, {"a": 1}, client-deadbeef, R1, active, v1, 2026-12-16 03:16:00.652409+03, null).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.saved_result SET status='revoked' WHERE id='S1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.saved_result SET status='revoked' WHERE id='S1'
 [r=1]
 
 ERROR:  new row for relation "saved_result" violates check constraint "saved_result_check1"
-�����������:  Failing row contains (S1, tokhash1, {"a": 1}, f9d86028c6e0d64e225186f96acb69338b2c59764df79162107f5c4bb34d1310, R1, revoked, v1, 2026-12-15 23:52:16.570203+03, null).
+�����������:  Failing row contains (S1, tokhash1, {"a": 1}, f9d86028c6e0d64e225186f96acb69338b2c59764df79162107f5c4bb34d1310, R1, revoked, v1, 2026-12-16 03:16:00.605416+03, null).
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.saved_result SET status='revoked', revoked_at=now() WHERE id='S1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.saved_result SET status='revoked', revoked_at=now() WHERE id='S1'
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT status FROM proto.saved_result WHERE id='S1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.saved_result WHERE id='S1'
 [r=0]
 revoked
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.editorial_proposal VALUES ('P1',0,'draft','base')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.editorial_proposal VALUES ('P1',0,'draft','base')
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit0' WHERE id='P1' AND version=0 RETURNING version
-[r=0]
-1
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit1' WHERE id='P1' AND version=0 RETURNING version
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit2' WHERE id='P1' AND version=0 RETURNING version
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit3' WHERE id='P1' AND version=0 RETURNING version
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit4' WHERE id='P1' AND version=0 RETURNING version
-[r=0]
-
-
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT version FROM proto.editorial_proposal WHERE id='P1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit0' WHERE id='P1' AND version=0 RETURNING version
 [r=0]
 1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c INSERT INTO proto.search_document VALUES ('SD1','d1','a1','fresh','text')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit1' WHERE id='P1' AND version=0 RETURNING version
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit2' WHERE id='P1' AND version=0 RETURNING version
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit3' WHERE id='P1' AND version=0 RETURNING version
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.editorial_proposal SET version=version+1,status='submitted',payload='edit4' WHERE id='P1' AND version=0 RETURNING version
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT version FROM proto.editorial_proposal WHERE id='P1'
 [r=0]
 1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a2'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.search_document VALUES ('SD1','d1','a1','fresh','text')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a1'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a2'
 [r=0]
 0
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c UPDATE proto.search_document SET status='stale' WHERE id='SD1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.search_document SET status='stale' WHERE id='SD1'
 [r=0]
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a1'
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.search_document WHERE status='fresh' AND source_digest='d1' AND authorization_version='a1'
 [r=0]
 0
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.idempotency_apply('ingest','k1','digestA')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_local_command('ingest','k1','digestA','effect-1')
 [r=0]
 new
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.idempotency_apply('ingest','k1','digestA')
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_local_command('ingest','k1','digestA','effect-1')
 [r=0]
 replay
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT proto.idempotency_apply('ingest','k1','digestB')
-[r=0]
-conflict
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_local_command('ingest','k1','digestB','effect-2')
+[r=1]
+
+ERROR:  idempotency_conflict
+��������:  PL/pgSQL function proto.apply_local_command(text,text,text,text,jsonb) line 22 at RAISE
 
 
-
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.idempotency_command
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.idempotency_record WHERE scope='ingest' AND key='k1'
 [r=0]
 1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.local_effect WHERE scope='ingest' AND key='k1'
 [r=0]
-3
+1
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT payload_digest FROM proto.idempotency_record WHERE scope='ingest' AND key='k1'
 [r=0]
-3
+digestA
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c BEGIN; INSERT INTO proto.outbox(event_id,event_type,payload) VALUES ('rollback-test','x','{}'); SELECT proto.activate_release('R3','api','global','tester','draft','2026-01-05T10:00:00Z'); COMMIT;
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_local_command('roll','kfail','digestR','')
 [r=1]
 
-ERROR:  release_not_validated
-��������:  PL/pgSQL function proto.activate_release(text,text,text,text,text,timestamp with time zone) line 8 at RAISE
+ERROR:  new row for relation "local_effect" violates check constraint "local_effect_effect_ref_check"
+�����������:  Failing row contains (roll, kfail, , {}, 2026-12-16 03:16:01.807744+03).
+��������:  SQL statement "INSERT INTO proto.local_effect(scope, key, effect_ref, payload)
+        VALUES (p_scope, p_key, p_effect_ref, p_payload)"
+PL/pgSQL function proto.apply_local_command(text,text,text,text,jsonb) line 13 at SQL statement
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.idempotency_record WHERE scope='roll'
 [r=0]
-3
+0
 
 
 
-$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54148 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.local_effect WHERE scope='roll'
 [r=0]
-3
+0
 
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_local_command('roll','kfail','digestR','effect-ok')
+[r=0]
+new
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.long_idempotency_start('ext','job1','dExt')
+[r=0]
+in_progress
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.long_idempotency_event('ext','job1','retryable_fail')
+[r=0]
+failed_retryable
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.long_idempotency_start('ext','job1','dExt')
+[r=0]
+in_progress
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.long_idempotency_event('ext','job1','complete','result-ref')
+[r=0]
+completed
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.long_idempotency_event('ext','job1','complete','again')
+[r=1]
+
+ERROR:  invalid_idempotency_transition:completed+complete
+��������:  PL/pgSQL function proto.long_idempotency_event(text,text,text,text) line 11 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT result_ref FROM proto.long_idempotency_command WHERE scope='ext' AND key='job1'
+[r=0]
+result-ref
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.outbox(event_id,event_type,payload) VALUES ('ev-ok','test','{"v":1}'::jsonb),('ev-fail','test','{"fail_effect":true}'::jsonb)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_outbox_event('ev-ok')
+[r=0]
+applied
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_outbox_event('ev-ok')
+[r=0]
+duplicate
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox_effect WHERE event_id='ev-ok'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.processed_event WHERE event_id='ev-ok'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.apply_outbox_event('ev-fail')
+[r=1]
+
+ERROR:  outbox_effect_failed
+��������:  PL/pgSQL function proto.apply_outbox_event(text) line 11 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox_effect WHERE event_id='ev-fail'
+[r=0]
+0
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.processed_event WHERE event_id='ev-fail'
+[r=0]
+0
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.processed_event(event_id,effect_ref) VALUES ('ev-fail','x')
+[r=1]
+
+ERROR:  insert or update on table "processed_event" violates foreign key constraint "processed_event_event_id_fkey"
+�����������:  Key (event_id)=(ev-fail) is not present in table "outbox_effect".
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.processed_event p WHERE NOT EXISTS (SELECT 1 FROM proto.outbox_effect e WHERE e.event_id=p.event_id)
+[r=0]
+0
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('RC1','rkc1','concscope','0000000000000000000000000000000000000000000000000000000000000000','draft')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('RC1','core.organization','org-1','concscope','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required,references_refs)
+                       VALUES ('RC1','adm.seat_allocation','alloc-1','concscope','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{core.organization:org-1}')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('RC1') WHERE id='RC1'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release(id,release_key,scope_org_ref,manifest_digest,status) VALUES ('RC2','rkc2','concscope','0000000000000000000000000000000000000000000000000000000000000000','draft')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required)
+                   VALUES ('RC2','core.organization','org-1','concscope','c24787a75cb363e4bc33871cff23a407c2dc0db631898c35b4604a833bfab5f8','v1',true)
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.release_manifest_entry(release_id,component_id,row_version_ref,scope_org_ref,content_digest,entry_schema_version,required,references_refs)
+                       VALUES ('RC2','adm.seat_allocation','alloc-1','concscope','24da3d25f59b4e7628a67482580d4d4c2ac7c91987a9a71afa3e752e0fd76528','v1',true,'{core.organization:org-1}')
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c UPDATE proto.release SET manifest_digest=proto.release_manifest_digest('RC2') WHERE id='RC2'
+[r=0]
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.validate_release('RC1','validator','dec-RC1','validator-v1','2026-02-01T09:00:00Z')
+[r=0]
+passed:val-f0e58cf863469d37333ae2f990bc9f6f
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.validate_release('RC2','validator','dec-RC2','validator-v1','2026-02-01T09:01:00Z')
+[r=0]
+passed:val-97c814f39a75f022576f41b689fc2172
+
+
+
+$ psql async :: SELECT proto.activate_release('RC1','api','concscope','tester','c1','2026-02-01T10:00:00Z')
+[r=0]
+act-5
+
+
+
+$ psql async :: SELECT proto.activate_release('RC2','api','concscope','tester','c2','2026-02-01T10:00:00Z')
+[r=0]
+act-4
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE channel='api' AND scope='concscope'
+[r=0]
+2
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE channel='api' AND scope='concscope' AND status='active'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.release_activation WHERE channel='api' AND scope='concscope' AND status='completed'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.outbox WHERE event_type='release_activated' AND payload->>'scope'='concscope'
+[r=0]
+2
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.identity_object(id,kind,status) VALUES ('C','program','active'),('D','program','active')
+[r=0]
+
+
+
+$ psql async :: SELECT proto.apply_identity_change('chg-cd','merge',ARRAY['C'],ARRAY['D'],'dec-cd','2026-03-01T00:00:00Z')
+[r=0]
+applied
+
+
+
+$ psql async :: SELECT proto.apply_identity_change('chg-dc','merge',ARRAY['D'],ARRAY['C'],'dec-dc','2026-03-01T00:00:00Z')
+[r=1]
+
+ERROR:  identity_cycle
+��������:  PL/pgSQL function proto.apply_identity_change(text,text,text[],text[],text,timestamp with time zone) line 46 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.identity_object WHERE id IN ('C','D') AND status='merged'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.identity_change WHERE change_kind='merge' AND source_refs && ARRAY['C','D'] AND target_refs && ARRAY['C','D']
+[r=0]
+1
+
+
+
+$ psql async :: BEGIN; SELECT proto.apply_local_command('conc','kidem','digestC','effect-conc'); SELECT pg_sleep(0.8); COMMIT;
+[r=0]
+new
+
+
+
+
+$ psql async :: SELECT proto.apply_local_command('conc','kidem','digestC','effect-conc')
+[r=0]
+replay
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.local_effect WHERE scope='conc' AND key='kidem'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT count(*) FROM proto.idempotency_record WHERE scope='conc' AND key='kidem'
+[r=0]
+1
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.permission_grant
+                (id,role_name,permission,organization_scope,module_scope,object_scope,release_scope,data_status_scope,status,valid_from,valid_to,authorization_version,decision_ref,granted_by_ref)
+                VALUES ('G2','role_emit','read',
+                    '{"kind":"explicit","value":"ORG-A"}','{"kind":"explicit","value":"admission"}',
+                    '{"kind":"explicit","value":"P1"}','{"kind":"explicit","value":"R1"}',
+                    '{"kind":"explicit","value":"published"}','active',now()-interval '1 day',now()+interval '1 day',1,'DEC-G2','admin')
+[r=0]
+
+
+
+$ psql async :: BEGIN; SELECT proto.emit_gate('G2',1,'read','ORG-A','admission','P1','R1','published',now()); SELECT pg_sleep(0.8); COMMIT;
+[r=0]
+allowed
+
+
+
+
+$ psql async :: SELECT proto.revoke_grant('G2','admin','race revoke','DEC-R2',now())
+[r=0]
+2
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT proto.emit_gate('G2',1,'read','ORG-A','admission','P1','R1','published',now())
+[r=0]
+denied:revoked
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c SELECT status FROM proto.permission_grant WHERE id='G2'
+[r=0]
+revoked
+
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                    (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                    VALUES ('v3-psup','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','PSUP','4b9e6a65dbb2490d2f51658fdb138eaa7bac7cf34701ed0652492f9784130fd3','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-02T00:00:00Z')
+[r=1]
+
+ERROR:  exact_without_complete_proof:superseded
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 11 at RAISE
+
+
+$ <pg-bin>\psql.exe -X -q -t -A -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 50745 -U postgres -d stage03_proto -c INSERT INTO proto.seat_aggregate_result
+                    (id,query_kind,query_targets,aggregation_status,value,completeness,union_completeness,coverage_completeness,missing_targets,campaign_ref,as_of,rule_version,completeness_proof_ref,completeness_proof_digest,corpus_checksum,computed_at)
+                    VALUES ('v3-pcon','sum_dedicated_allocations',ARRAY['P1'],'exact',60,'complete','complete','complete','{}','C1','2026-06-01','seat-aggregation-v3','PCON','0ec2bb820cdb8e624d04224d154b90bda8ed7e40da4da8299c383d55ccba42b9','82f1d8c2d8cd0c3690e5e9bf851bcb795a57f77cc35346524b1594515ff6842e','2026-06-02T00:00:00Z')
+[r=1]
+
+ERROR:  exact_without_complete_proof:contradictory
+��������:  PL/pgSQL function proto.validate_seat_aggregate_v3() line 11 at RAISE
 

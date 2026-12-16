@@ -1,2 +1,4 @@
-M10: allow knowledge query fallback to unrecorded future version
-KILLED: unknown knowledge time fell back to observed_at
+M10: [SEMANTIC_MUTATION] allow knowledge query to ignore recorded_at future visibility
+status: KILLED
+observable_check: c_bitemporal_no_fallback
+KILLED: future/unrecorded version leaked into known_at result: {'status': 'known', 'value': 500000, 'assertions': ['v1'], 'knowledge_unknown_ids': []}

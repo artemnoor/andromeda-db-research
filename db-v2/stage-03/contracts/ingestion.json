@@ -1,33 +1,35 @@
 {
   "contract_id": "ingestion",
-  "version": "1.0.0",
-  "status": "designed_stage03_requires_stage04",
-  "mechanism": "Source -> Acquisition -> Raw Artifact -> Extraction -> Observation -> Normalization -> Entity Resolution -> Validation -> Review -> Canonical Data -> Publication. Сырые данные сохраняются до преобразования; LLM-результат не доверяется автоматически; ошибки/неизвестность/quarantine явны.",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Source -> Acquisition -> Raw Artifact -> Extraction -> Observation -> Normalization -> Entity Resolution -> Validation -> Review -> Canonical Data -> Publication; каждое действие фиксируется и идемпотентно. Локальные команды: atomic model (бизнес-эффект + результат + idempotency строка в одной транзакции, unique constraint сериализует гонку, rollback снимает резервирование). Внешние/длительные операции: state machine received/in_progress/completed/failed_retryable/failed_terminal/conflict. Outbox-эффект и processed_event фиксируются в одной транзакции; нельзя пометить событие обработанным без эффекта.",
   "inputs": [
     "source descriptor (publisher/URL/channel/source_type/authority_level)",
     "raw bytes/stream/file/API response (HTML/JSON/CSV/Excel/PDF/OCR/text/manual edit/unknown)",
     "adapter_version/extraction_method/model_version, observed_at/fetched_at",
-    "idempotency_key + canonical command payload digest; optional base digest for staged updates"
+    "idempotency_key + canonical command payload digest; optional base digest for staged updates; command kind local/external"
   ],
   "outputs": [
     "immutable prv.source_artifact (sha256, byte_size, storage_status, locator) even on failure",
     "prv.document / prv.document_edition / prv.document_fragment (locator/quote/digest/availability)",
     "prv.observation candidates with raw_value/extraction_status/method/version and recorded_at",
-    "ingestion_run status/counters/errors; resolution_task/quarantine view item for failed/unconfirmed data",
-    "normalized claim candidates or proposals; never direct canonical fact"
+    "ingestion_run status/counters/errors/idempotency_record state; resolution_task/quarantine view item",
+    "normalized claim candidates/proposals; never direct canonical fact; outbox event + effect atomic with processed_event"
   ],
   "preconditions": [
     "source registered or registerable; adapter version and method recorded",
     "raw artifact checksum computed on capture; storage/availability policy known",
     "payload canonicalized deterministically (UTF-8, sorted keys for command digest)",
-    "permission to ingest for organization/channel; no production access required"
+    "permission to ingest for organization/channel; no production access required",
+    "local command uses insert-on-conflict idempotency row + effect in one transaction; external long command allowed states and retry policy before start"
   ],
   "postconditions": [
     "raw artifact preserved if capture succeeded even when later extraction fails; partial failure records per-run/row outcomes",
-    "each observation has immutable provenance to artifact/fragment/method/time; repeated identical observation idempotent by provenance key (publisher, artifact, edition, locator, dataset, method+version, observed_at, value digest); conflicting values preserved as separate observations/claims",
-    "normalization/interpretation/identity resolution/validation/review/acceptance/publication are separate stages; no stage silently promotes raw text or LLM output to canonical fact",
-    "quarantine/review item created for extraction_failed/unverified/ambiguous/conflict; retry resumes safely without duplicates",
-    "attempted canonical write is impossible for ingestion role (only observations/claims/proposals/decisions)"
+    "repeated identical observation idempotent by provenance key; conflicting values preserved as separate observations/claims",
+    "normalization/interpretation/identity resolution/validation/review/acceptance/publication separate; no raw text/LLM becomes canonical fact",
+    "quarantine/review item for extraction_failed/unverified/ambiguous/conflict; retry resumes safely without duplicates",
+    "local idempotency: same key+digest returns stored result without re-executing effect; different digest conflict with no side effect; error/rollback leaves no reservation; concurrent same key serialized by unique constraint",
+    "external long operations transition only through allowed state machine; failed_retryable can retry same key, failed_terminal/conflict cannot; outbox apply writes effect + processed_event atomically, processed without effect forbidden"
   ],
   "invariants": [
     "INV-PRV-001",
@@ -46,42 +48,49 @@
     "ambiguous_locator",
     "duplicate_conflict",
     "idempotency_conflict",
+    "idempotency_in_progress",
+    "invalid_idempotency_state",
+    "invalid_idempotency_transition",
+    "outbox_effect_missing",
+    "outbox_event_missing",
     "review_required",
     "quarantined",
     "adapter_error"
   ],
   "idempotency": {
-    "key": "idempotency_key + canonical payload digest",
-    "replay_same_payload": "return stored run/outcome; no duplicate artifact/observation",
-    "same_key_different_payload": "error ingestion_idempotency_conflict",
+    "key": "scope + idempotency_key + canonical payload digest",
+    "replay_same_payload": "local: stored result/effect returned, no duplicate side effect; long: completed replays result, failed_retryable restart allowed",
+    "same_key_different_payload": "error idempotency_conflict, no overwrite of stored result/effect",
     "same_content_other_source": "new artifact/source identity if publisher/issuer differs; not deduped by hash alone across issuers",
-    "same_file_repeat": "identical artifact/observation link recognized by checksum + provenance key; no duplicate facts"
+    "same_file_repeat": "identical artifact/observation link recognized by checksum + provenance key; no duplicate facts",
+    "outbox": "effect row + processed_event in one transaction; duplicate delivery returns duplicate without duplicate effect; failure rolls back both"
   },
   "concurrency": {
-    "isolation": "per-command transaction for run/artifact/observations/proposal registration; no canonical direct writes",
-    "locks": "idempotency unique constraint; artifact checksum unique within source/reference where appropriate; row-level review task claim/lease",
-    "partial_failure": "staged/row-level outcomes; original artifact retained; retry safe; failed run explicit"
+    "isolation": "per-command transaction for effect/result/idempotency; external long command state transition with row lock/optimistic version; outbox apply one transaction",
+    "locks": "unique(scope,idempotency_key) serializes concurrent local command; insert-on-conflict waits for competing transaction commit/rollback; row lock on long command/idempotency state; processed_event unique",
+    "partial_failure": "staged/row-level outcomes; original artifact retained; retry safe; failed run explicit; rollback removes effect and idempotency reservation"
   },
   "provenance_evidence": [
     "source artifact sha256/url/fetched_at",
     "edition/fragment locator/hash/availability",
     "observation method/adapter/model version/observed_at/recorded_at/raw_value digest",
-    "claim evidence links and conflict/task refs"
+    "claim evidence links and conflict/task refs",
+    "idempotency record state/result ref/outbox effect linkage"
   ],
   "required_tests": [
-    "replay same key+payload no duplicates",
-    "same key different payload conflict",
-    "partial failure preserves artifact and valid rows",
-    "same locator different values not collapsed",
-    "different publishers same document number separate",
-    "LLM extraction remains candidate",
-    "quarantine/review",
-    "resume after crash"
+    "replay same key+payload no duplicates/effects; same key different payload conflict and first result retained",
+    "rollback/effect exception leaves no idempotency reservation; retry executes once",
+    "concurrent same key from two sessions: one effect, both observe new/replay (or one waits), no duplicate effect",
+    "long state machine allowed/forbidden transitions incl retryable retry, terminal fail, conflict",
+    "outbox effect+processed_event atomic success/duplicate/failure rollback; processed without effect rejected; 11 idempotency/outbox scenarios",
+    "partial failure preserves artifact and valid rows; same locator different values not collapsed; different publishers same number separate; LLM candidate; quarantine/review; resume after crash"
   ],
   "references": [
     "db-v2/stage-02/provenance-semantics.md",
     "db-v2/stage-02/uncertainty-model.md",
-    "db-v2/stage-03/ingestion-pipeline.md"
+    "db-v2/stage-03/ingestion-pipeline.md",
+    "db-v2/stage-03/concurrency-contract.md",
+    "db-v2/stage-03/ADR/ADR-033-idempotency-outbox.md"
   ],
-  "notes": "H14.1 implemented; H14.2/H15.x deferred/rejected; H19.1/H19.2 deferred."
+  "notes": "H14.1 implemented; H14.2/H15.x deferred/rejected; H19.1/H19.2 deferred. Atomic local idempotency and outbox coupling added in Stage03.1."
 }

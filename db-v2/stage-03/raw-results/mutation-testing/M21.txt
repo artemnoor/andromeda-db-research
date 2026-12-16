@@ -1,0 +1,4 @@
+M21: [SEMANTIC_MUTATION] treat unknown valid period as active/infinity
+status: KILLED
+observable_check: c_unknown_period_not_infinity
+KILLED: unknown period treated as active/infinity: {'status': 'known', 'value': 123, 'assertions': ['u1'], 'knowledge_unknown_ids': []}

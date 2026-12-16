@@ -1,2 +1,4 @@
-M19: accept temporal order violation
-KILLED: guard did not reject; expected temporal_order_violation
+M19: [SEMANTIC_MUTATION] accept temporal order violation
+status: KILLED
+observable_check: c_event_order
+KILLED: forbidden state accepted; expected GuardError temporal_order_violation

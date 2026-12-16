@@ -1,0 +1,12 @@
+A_unknown_period_returned_as_known :: 500000
+B_missing_accepted_value_rejected :: EXC GuardError: missing_accepted_value: accepted_value required
+B_receipt_without_canonical_refs_accepted :: {'subject_ref': 'T', 'predicate': 'price', 'accepted_value': 699000, 'claim_refs': ['C1'], 'decision_ref': 'D1', 'valid_period': {'from': '2026-01-01', 'to': '2027-01-01'}}
+C_exact_without_completeness_proof_accepted :: {'query_kind': 'sum_dedicated_allocations', 'aggregation_status': 'exact', 'value': 60, 'completeness': 'complete', 'union_completeness': 'complete', 'coverage_completeness': 'complete', 'missing_targets': [], 'context': {'campaign_ref': 'C1', 'as_of': '2026-06-01'}}
+E_expired_grant_allowed :: True
+E_unknown_scope_allowed :: True
+E_no_server_identity_allowed :: True
+F_no_epoch_emit_gate_symbol :: False
+IDEM_first_decide :: ('new', None)
+IDEM_concurrent_uncompleted_replay :: ('replay', None)
+EXT_bad_applies_to_accepted :: {'extension_key': 'x', 'extension_kind': 'property', 'definition': 'd', 'applies_to': 'any.thing', 'version': '1', 'status': 'proposed', 'conceptual_type': 'integer'}
+EXT_no_cardinality_accepted :: {'extension_key': 'x', 'extension_kind': 'property', 'definition': 'd', 'applies_to': 'any.thing', 'version': '1', 'status': 'proposed', 'conceptual_type': 'integer'}

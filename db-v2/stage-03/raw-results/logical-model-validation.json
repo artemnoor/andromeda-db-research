@@ -4,8 +4,8 @@
   "issue_count": 0,
   "counts": {
     "modules": 16,
-    "components": 99,
-    "logical_relationships": 204,
+    "components": 101,
+    "logical_relationships": 207,
     "conceptual_projection": 96,
     "invariant_rows": 50,
     "requirement_rows": 66,
@@ -13,6 +13,6 @@
     "hypothesis_rows": 48,
     "compatibility_rows": 20,
     "obligations": 24,
-    "scenarios": 30
+    "scenarios": 42
   }
 }
