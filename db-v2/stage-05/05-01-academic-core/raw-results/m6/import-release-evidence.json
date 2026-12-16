@@ -1,0 +1,144 @@
+{
+  "import": {
+    "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "bundle_digest": "9e23924e238afa37ebe76fb202cd9989fdc00d0d13c59aefa3857c49f4a272b6",
+    "replayed": false,
+    "counts": {
+      "families": {
+        "universities": {
+          "source_rows": 1,
+          "observations": 1,
+          "canonical": 1,
+          "quarantined": 0
+        },
+        "departments": {
+          "source_rows": 77,
+          "observations": 77,
+          "canonical": 77,
+          "quarantined": 0
+        },
+        "directions": {
+          "source_rows": 53,
+          "observations": 53,
+          "canonical": 53,
+          "quarantined": 0
+        },
+        "educational_programs": {
+          "source_rows": 152,
+          "observations": 152,
+          "canonical": 152,
+          "quarantined": 0
+        },
+        "program_offerings": {
+          "source_rows": 127,
+          "observations": 127,
+          "canonical": 106,
+          "quarantined": 21
+        }
+      },
+      "source_rows_total": 410,
+      "observations_total": 410,
+      "canonical_total": 389,
+      "quarantined_total": 21,
+      "quarantine_by_reason": {
+        "missing_program_reference": 21
+      },
+      "quarantine_by_family": {
+        "program_offerings": 21
+      },
+      "relations": 226,
+      "site_relations": 72,
+      "unknown_admin_relations": 77,
+      "implementation_units": 108,
+      "implementation_campus_links": 106,
+      "external_identifiers": 390,
+      "taxonomies": {
+        "bmstu-subject-domain-16": {
+          "taxonomy_id": "587c4226-0488-4135-abf6-63cd6cc50928",
+          "version_id": "a32e2e2a-6e31-4bcf-81c7-f1e90f91388d",
+          "version": "v1",
+          "category_count": 16,
+          "definition_digest": "db9f61f77251044aa611eae4cb9a3075e11e97da42dbb2462f6537fdf4bf3792"
+        },
+        "taxonomy-22": {
+          "taxonomy_id": "1777935b-af22-47b2-9e39-ec0d3cbea3ec",
+          "version_id": "fe0acb5f-9f10-44ee-a251-37262644f39a",
+          "version": "taxonomy-22.v1",
+          "category_count": 22,
+          "definition_digest": "c78042789716be117a9ea21a2a1902e779e160b563553eb1fd64ebbd4efeb79d"
+        }
+      },
+      "unknowns": {
+        "unit_campus_unknown": 5,
+        "implementation_study_form_not_stated": 53,
+        "implementation_language_not_stated": 106,
+        "implementation_standard_unverified": 106,
+        "implementation_campus_unknown": 0
+      },
+      "bundle_digest": "9e23924e238afa37ebe76fb202cd9989fdc00d0d13c59aefa3857c49f4a272b6",
+      "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+      "adapter_version": "bmstu-academic-core-05.1-v1"
+    },
+    "component_counts": {
+      "organization": 1,
+      "designation": 153,
+      "campus": 1,
+      "direction": 53,
+      "org_unit": 77,
+      "org_relation": 226,
+      "program": 152,
+      "program_owner": 152,
+      "profile": 152,
+      "program_unit": 152,
+      "implementation": 106,
+      "implementation_unit": 108,
+      "implementation_campus": 106,
+      "taxonomy_version": 2,
+      "taxonomy_category": 38
+    },
+    "component_total": 1479,
+    "roundtrip": {
+      "checked": 1096,
+      "errors": [],
+      "ok": true
+    }
+  },
+  "release_v1": {
+    "release_id": "c39d8e79-98f8-489b-ad9a-1f5116010cd6",
+    "release_key": "bmstu-academic-core-v1",
+    "validation_status": "passed",
+    "manifest_digest": "98f782942209a68457722121b4aa367ab518fe7b887be1aa32c5340f26c8894e",
+    "entry_count": 1479,
+    "entry_counts": {
+      "organization": 1,
+      "designation": 153,
+      "campus": 1,
+      "direction": 53,
+      "org_unit": 77,
+      "org_relation": 226,
+      "program": 152,
+      "program_owner": 152,
+      "profile": 152,
+      "program_unit": 152,
+      "implementation": 106,
+      "implementation_unit": 108,
+      "implementation_campus": 106,
+      "taxonomy_version": 2,
+      "taxonomy_category": 38
+    },
+    "active_id": "c39d8e79-98f8-489b-ad9a-1f5116010cd6",
+    "active_status": "validated",
+    "active_entries": 1479,
+    "verify_valid": true,
+    "verify_entries_checked": 1479,
+    "verify_manifest_digest": "98f782942209a68457722121b4aa367ab518fe7b887be1aa32c5340f26c8894e",
+    "activation": {
+      "release_id": "c39d8e79-98f8-489b-ad9a-1f5116010cd6",
+      "release_key": "bmstu-academic-core-v1",
+      "activation_id": "481101b0-1ab3-4df6-a511-099eb6a2f83c",
+      "validation_id": "6ad9ad29-bf21-4ebc-99c3-2d5570de93e1",
+      "manifest_digest": "98f782942209a68457722121b4aa367ab518fe7b887be1aa32c5340f26c8894e",
+      "previous_activation_id": null
+    }
+  }
+}

@@ -1,0 +1,281 @@
+erDiagram
+    %% Stage 05.1 physical ERD (PostgreSQL 16.12). Key entities/links only.
+    %% Schemas: gov, ing, idn, prv, core, cls, prg, pub.
+
+    gov_actor ||--o{ gov_editorial_decision : "makes"
+    gov_actor ||--o{ gov_permission_grant : "receives"
+    gov_role ||--o{ gov_role_permission : "has"
+    gov_permission ||--o{ gov_role_permission : "maps"
+    gov_permission_grant }o--|| gov_editorial_decision : "justified_by"
+    gov_actor ||--o{ gov_server_session : "owns"
+    gov_actor ||--o{ gov_access_audit : "audited"
+
+    prv_source ||--o{ prv_source_artifact : "has"
+    prv_source_artifact ||--o{ prv_edition_artifact : "edition_link"
+    prv_document ||--o{ prv_document_edition : "editions"
+    prv_document_edition ||--o{ prv_edition_artifact : "artifacts"
+    prv_document_edition ||--o{ prv_document_fragment : "fragments"
+    prv_source_artifact ||--o{ prv_observation : "observed_from"
+    prv_document_fragment ||--o{ prv_observation : "located"
+    prv_observation ||--o{ prv_claim : "supports"
+    prv_predicate ||--o{ prv_claim : "typed_by"
+    prv_claim ||--o{ prv_claim_scope : "scoped"
+    prv_claim ||--o{ prv_evidence_link : "evidence"
+    prv_observation ||--o{ prv_evidence_link : "evidence"
+    gov_editorial_decision ||--o{ prv_accepted_fact : "decision"
+    prv_accepted_fact ||--o{ prv_accepted_fact_claim : "claims"
+    prv_accepted_fact ||--o{ prv_accepted_fact_scope : "scope"
+
+    core_organization ||--o{ core_organization_version : "versions"
+    core_organization ||--o{ core_external_organization : "counterparties"
+    core_external_organization ||--o{ core_external_organization_version : "versions"
+    core_organization ||--o{ core_org_unit : "units"
+    core_org_unit_type ||--o{ core_org_unit : "typed"
+    core_org_unit ||--o{ core_org_unit_version : "versions"
+    core_organization ||--o{ core_campus : "campuses"
+    core_campus ||--o{ core_campus_version : "versions"
+    core_campus ||--o{ core_campus_organization : "links"
+    core_organization ||--o{ core_entity_designation : "designations"
+    core_organization ||--o{ core_org_relation : "relations"
+    core_joint_agreement ||--o{ core_joint_agreement_version : "versions"
+    core_joint_agreement ||--o{ core_joint_agreement_participant : "participants"
+
+    cls_taxonomy ||--o{ cls_taxonomy_version : "versions"
+    cls_taxonomy_version ||--o{ cls_taxonomy_category : "categories"
+    cls_taxonomy_category }o--o| cls_taxonomy_category : "parent"
+    prg_classifier_entry }o--|| cls_taxonomy_version : "classification"
+    prg_direction ||--o{ prg_direction_version : "versions"
+    prg_education_standard ||--o{ prg_education_standard_version : "versions"
+    prg_program ||--o{ prg_program_version : "versions"
+    prg_program ||--o{ prg_program_owner : "owners"
+    prg_program ||--o{ prg_program_unit : "units"
+    prg_profile ||--o{ prg_profile_version : "versions"
+    prg_program ||--o{ prg_profile : "profiles"
+    prg_implementation ||--o{ prg_implementation_version : "versions"
+    prg_program ||--o{ prg_implementation : "implementations"
+    prg_implementation ||--o{ prg_implementation_unit : "units"
+    prg_implementation ||--o{ prg_implementation_campus : "campuses"
+    prg_implementation ||--o{ prg_implementation_participant : "participants"
+    prg_program ||--o{ prg_program_relation : "relations"
+
+    idn_identity ||--o{ idn_external_identifier : "identifiers"
+    idn_identity ||--o{ idn_identity_match : "matches"
+    idn_identity_match ||--o{ idn_identity_match_evidence : "evidence"
+    idn_identity_change ||--o{ idn_identity_change_source : "sources"
+    idn_identity_change ||--o{ idn_identity_change_target : "targets"
+    idn_identity ||--o{ idn_identity_redirect : "redirects"
+
+    pub_release ||--o{ pub_release_manifest_entry : "entries"
+    pub_release_manifest_entry ||--o{ pub_release_manifest_reference : "references"
+    pub_release ||--o{ pub_release_validation : "validations"
+    pub_release ||--o{ pub_release_activation : "activations"
+    pub_release ||--o{ pub_publication_event : "events"
+    pub_publication_event ||--o{ pub_outbox_event : "outbox"
+
+    gov_actor {
+        uuid id PK
+        text actor_kind
+        text display_name
+        text status
+    }
+    gov_editorial_decision {
+        uuid id PK
+        uuid organization_id
+        text decision_kind
+        uuid actor_id FK
+        text rationale
+        text status
+    }
+    gov_permission_grant {
+        uuid id PK
+        uuid actor_id FK
+        text role_code
+        text permission_code
+        text module_scope_kind
+        text module_scope_value
+        text object_scope_kind
+        text object_scope_value
+        text operation_scope_kind
+        text operation_scope_value
+        text release_scope_kind
+        text release_scope_value
+        text data_status_scope_kind
+        text data_status_scope_value
+        date valid_from
+        date valid_to
+        uuid decision_id FK
+        text status
+    }
+    prv_observation {
+        uuid id PK
+        uuid artifact_id FK
+        uuid fragment_id FK
+        text raw_value
+        text epistemic_status
+        timestamptz observed_at
+    }
+    prv_claim {
+        uuid id PK
+        text subject_kind
+        uuid subject_id
+        text predicate
+        text epistemic_status
+        uuid observation_id FK
+    }
+    prv_accepted_fact {
+        uuid id PK
+        uuid organization_id
+        text canonical_target_kind
+        uuid canonical_target_id
+        uuid canonical_version_id
+        text predicate
+        char value_digest
+        uuid decision_id FK
+        text status
+    }
+    core_organization {
+        uuid id PK
+        timestamptz created_at
+    }
+    core_organization_version {
+        uuid version_id PK
+        uuid entity_id FK
+        uuid organization_id
+        text official_name
+        text organization_kind
+        date valid_from
+        date valid_to
+        timestamptz recorded_at
+        uuid observation_id FK
+        uuid decision_id FK
+    }
+    core_org_relation {
+        uuid id PK
+        uuid organization_id
+        text relation_kind
+        text from_kind
+        uuid from_id
+        text to_kind
+        uuid to_id
+        date valid_from
+        date valid_to
+        uuid decision_id FK
+    }
+    core_joint_agreement {
+        uuid id PK
+        uuid organization_id
+        uuid program_id FK
+    }
+    cls_taxonomy_version {
+        uuid id PK
+        uuid taxonomy_id FK
+        text version_label
+        char definition_digest
+        text status
+    }
+    cls_taxonomy_category {
+        uuid id PK
+        uuid taxonomy_version_id FK
+        text code
+        text name
+        int ordinal
+        uuid parent_category_id FK
+    }
+    prg_program {
+        uuid id PK
+        uuid direction_id FK
+        timestamptz created_at
+    }
+    prg_program_version {
+        uuid version_id PK
+        uuid entity_id FK
+        uuid organization_id
+        text name
+        text program_kind
+        text status
+        date valid_from
+        date valid_to
+        timestamptz recorded_at
+    }
+    prg_implementation_version {
+        uuid version_id PK
+        uuid entity_id FK
+        uuid program_id FK
+        uuid profile_id FK
+        int admission_year
+        text study_form
+        text study_form_status
+        text language
+        text language_status
+        text campus_state
+        text standard_state
+    }
+    idn_identity {
+        text entity_kind PK
+        uuid entity_id PK
+        text status
+        text merged_into_kind
+        uuid merged_into_id
+    }
+    idn_external_identifier {
+        uuid id PK
+        uuid organization_id
+        text scheme
+        text entity_type
+        text value
+        text subject_kind
+        uuid subject_id
+        text verification_status
+        text resolution_kind
+        uuid resolution_decision_id
+    }
+    idn_identity_change {
+        uuid id PK
+        uuid organization_id
+        text change_kind
+        uuid decision_id FK
+        text status
+        timestamptz effective_at
+    }
+    pub_release {
+        uuid id PK
+        uuid scope_org_id
+        text channel
+        text release_key
+        text status
+        char manifest_digest
+        char source_bundle_digest
+        uuid supersedes_release_id FK
+    }
+    pub_release_manifest_entry {
+        uuid id PK
+        uuid release_id FK
+        text component_kind
+        uuid row_version_ref
+        uuid scope_org_id
+        char content_digest
+        text entry_schema_version
+        boolean required
+    }
+    pub_release_validation {
+        uuid id PK
+        uuid release_id FK
+        char manifest_digest
+        text validation_status
+        text validator_version
+        text policy_key
+        text policy_version
+        int manifest_entry_count
+        text errors
+        uuid decision_id FK
+    }
+    pub_release_activation {
+        uuid id PK
+        uuid release_id FK
+        uuid validation_id FK
+        text channel
+        uuid scope_org_id
+        text status
+        char manifest_digest
+        uuid previous_activation_id FK
+    }

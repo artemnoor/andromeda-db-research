@@ -1,0 +1,55 @@
+schema,logical_concept,physical_object,key_columns,mapping_notes
+gov,Субъект/актёр,gov.actor,actor_id,Роль субъекта; отдельно от login-роли PostgreSQL
+gov,Роль/разрешение/связь,gov.role; gov.permission; gov.role_permission,role_code; permission_code,"Справочник RBAC, не заменяет grant"
+gov,Решение редактора,gov.editorial_decision,decision_id,Append-only решение с rationale/target/evidence; проверяется provenance
+gov,Выдача права,gov.permission_grant,grant_id,"Шестимерный scope, valid_period, decision_id; изменение/отзыв бампает epoch"
+gov,Серверная сессия,gov.server_session,session_id,"Opaque token hash, привязка к session_user и authorization_version"
+gov,Эпоха доступа,gov.access_epoch,scope_key,Глобальная эпоха (scope_key=global) для fail-closed отзыва
+gov,Аудит доступа,gov.access_audit,audit_id,Записи решений/операций; только owner-owned
+prv,Источник,prv.source,source_id,Тип/авторитет/издатель; organization-scoped
+prv,Артефакт источника,prv.source_artifact,artifact_id,"URL, content_type, payload/digest, fetched_at, storage_status"
+prv,Документ,prv.document,document_id,Логический документ
+prv,Редакция документа,prv.document_edition,edition_id,Издание/номер/язык/дата
+prv,Связь редакции и артефакта,prv.edition_artifact,"edition_id, artifact_id",M:N привязка артефактов к редакции
+prv,Фрагмент документа,prv.document_fragment,fragment_id,Локатор/фрагмент для цитирования
+prv,Наблюдение,prv.observation,observation_id,Сырое наблюдение с временем/методом/эпистемикой
+prv,Предикат,prv.predicate,predicate_code,Словарь канонических предикатов
+prv,Утверждение (claim),prv.claim,claim_id,Отдельное наблюдение/утверждение; не равно принятому факту
+prv,Область утверждения,prv.claim_scope,"claim_id, scope_kind",Явная область утверждения
+prv,Свидетельство,prv.evidence_link,evidence_id,Связь claim/observation/fragment с ролью/силой/цитатой
+prv,Квитанция принятого факта,prv.accepted_fact; prv.accepted_fact_claim; prv.accepted_fact_scope,receipt_id,Нет accepted_value: digest проверяется по сохранённой canonical версии триггером
+prv,Каталог версий,prv.version_catalog (view),"kind, version_id","View над canonical version-таблицами, не параллельное хранилище"
+ing,Запись идемпотентности,ing.idempotency_record,"scope, key","Payload digest, статус, результат; конфликт digest отклоняется"
+ing,Запуск импорта,ing.ingestion_run,run_id,"Ключ запуска, ревизия, digest, counts, статус"
+ing,Карантин строки,ing.quarantine_item,quarantine_id,Сырой payload и причина; не попадает в canonical
+core,Тип подразделения,core.org_unit_type,type_code,Справочник типов подразделений
+core,Организация,core.organization; core.organization_version,organization_id; version_id,Идентичность + append-only версии с provenance и периодом
+core,Внешняя организация,core.external_organization; core.external_organization_version,external_org_id; version_id,Контрагент/партнёр с реквизитами и ролью
+core,Подразделение,core.org_unit; core.org_unit_version,unit_id; version_id,Тип/название/код/статус/филиальность; версии
+core,Кампус,core.campus; core.campus_version; core.campus_organization,campus_id; version_id,Кампус и привязка к организациям
+core,Историческое назначение,core.entity_designation,designation_id,Переименование/перекодирование с периодом и решением
+core,Организационное отношение,core.org_relation,relation_id,Типизированное отношение с периодом; административное подчинение без циклов
+core,Соглашение,core.joint_agreement; core.joint_agreement_version; core.joint_agreement_participant,agreement_id; version_id,Соглашение о совместной программе и участники
+cls,Таксономия,cls.taxonomy; cls.taxonomy_version; cls.taxonomy_category,taxonomy_id; version_id; category_id,"Две раздельные таксономии 16/22, версии и категории"
+prg,Уровень/форма обучения,prg.education_level; prg.study_form,code,Справочники уровней и форм
+prg,Классификатор,prg.classifier_entry,entry_id,Запись классификатора с версией/областью
+prg,Образовательный стандарт,prg.education_standard; prg.education_standard_version,standard_id; version_id,Стандарт и его версии; отсутствие не выдумывается
+prg,Направление,prg.direction; prg.direction_version,direction_id; version_id,Направление подготовки с версиями/классификатором
+prg,Программа,prg.program; prg.program_version; prg.program_owner,program_id; version_id,"Программа, версии, владельцы (несколько для joint)"
+prg,Профиль,prg.profile; prg.profile_version,profile_id; version_id,Профиль программы
+prg,Реализация,prg.implementation; prg.implementation_version,implementation_id; version_id,Условия реализации: форма/язык/кампус/стандарт/соглашение
+prg,Связи программы/реализации,prg.program_unit; prg.implementation_unit; prg.implementation_campus; prg.implementation_participant,program_id/implementation_id + ref,"Подразделения, кампусы, участники совместной реализации"
+prg,Отношение программ,prg.program_relation,relation_id,Типизированная связь с защитой от циклов
+idn,Идентичность,idn.identity,identity_id,Корневая идентичность вида сущности
+idn,Внешний идентификатор,idn.external_identifier,external_identifier_id,Scoped natural key с классификацией new/idempotent/disjoint/reuse/overlap/review
+idn,Матчинг,idn.identity_match; idn.identity_match_evidence,match_id,Предложенный/подтверждённый матч с доказательствами
+idn,Изменение идентичности,idn.identity_change; idn.identity_change_source; idn.identity_change_target,change_id,merge/split/unmerge/rename/recode с lineage
+idn,Редирект,idn.identity_redirect,redirect_id,Разрешение старого ID во времени
+pub,Политика публикации,pub.publication_policy,"policy_key, policy_version","Trusted seed academic-core-05.1 v1, sealed_digest, required_components"
+pub,Выпуск,pub.release,release_id,Scope/org/channel/key/status/source digest; черновик до валидации
+pub,Манифест,pub.release_manifest_entry; pub.release_manifest_reference,entry_id; reference_id,Неизменяемые server-derived digest и ссылки; closure проверяется
+pub,Валидация,pub.release_validation,validation_id,"Результат проверки, digest манифеста, ошибки; неизменяема"
+pub,Активация,pub.release_activation,activation_id,"Атомарная смена активного выпуска, previous_activation_id, rollback как новая активация"
+pub,События/outbox,pub.publication_event; pub.outbox_event,event_id,Transactional outbox для доставки/аудита
+out-of-scope,Приёмная кампания/места/стоимость,(не реализовано в 05.1),ADM-*,Stage 05.2/05.3; в Stage 05.1 не создаются таблицы и не подменяются фикстурами
+out-of-scope,Учебные планы/дисциплины,(не реализовано в 05.1),CUR-*,Stage 05.2/05.3

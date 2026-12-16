@@ -1,0 +1,149 @@
+{
+  "postgresql_server_version_num_checked": 160012,
+  "alembic_head": "0005_publication",
+  "schemas": {
+    "cls": [
+      "taxonomy",
+      "taxonomy_category",
+      "taxonomy_version"
+    ],
+    "core": [
+      "campus",
+      "campus_organization",
+      "campus_version",
+      "entity_designation",
+      "external_organization",
+      "external_organization_version",
+      "joint_agreement",
+      "joint_agreement_participant",
+      "joint_agreement_version",
+      "org_relation",
+      "org_unit",
+      "org_unit_type",
+      "org_unit_version",
+      "organization",
+      "organization_version"
+    ],
+    "gov": [
+      "access_audit",
+      "access_epoch",
+      "actor",
+      "editorial_decision",
+      "permission",
+      "permission_grant",
+      "role",
+      "role_permission",
+      "server_session"
+    ],
+    "idn": [
+      "external_identifier",
+      "identity",
+      "identity_change",
+      "identity_change_source",
+      "identity_change_target",
+      "identity_match",
+      "identity_match_evidence",
+      "identity_redirect"
+    ],
+    "ing": [
+      "idempotency_record",
+      "ingestion_run",
+      "quarantine_item"
+    ],
+    "prg": [
+      "classifier_entry",
+      "direction",
+      "direction_version",
+      "education_level",
+      "education_standard",
+      "education_standard_version",
+      "implementation",
+      "implementation_campus",
+      "implementation_participant",
+      "implementation_unit",
+      "implementation_version",
+      "profile",
+      "profile_version",
+      "program",
+      "program_owner",
+      "program_relation",
+      "program_unit",
+      "program_version",
+      "study_form"
+    ],
+    "prv": [
+      "accepted_fact",
+      "accepted_fact_claim",
+      "accepted_fact_scope",
+      "claim",
+      "claim_scope",
+      "document",
+      "document_edition",
+      "document_fragment",
+      "edition_artifact",
+      "evidence_link",
+      "observation",
+      "predicate",
+      "source",
+      "source_artifact"
+    ],
+    "pub": [
+      "outbox_event",
+      "publication_event",
+      "publication_policy",
+      "release",
+      "release_activation",
+      "release_manifest_entry",
+      "release_manifest_reference",
+      "release_validation"
+    ]
+  },
+  "table_count": 79,
+  "view_count": 1,
+  "views": [
+    "prv.version_catalog"
+  ],
+  "all_tables_rls_enabled": true,
+  "table_owners": [
+    "andromeda_db2_owner"
+  ],
+  "app_role_table_grants": [],
+  "function_count": 153,
+  "security_definer_count": 93,
+  "public_execute_functions": 0,
+  "roles": [
+    "andromeda_db2_editor",
+    "andromeda_db2_importer",
+    "andromeda_db2_migrator",
+    "andromeda_db2_owner",
+    "andromeda_db2_reader",
+    "andromeda_db2_reviewer",
+    "andromeda_db2_service"
+  ],
+  "publication_policy_seed": [
+    [
+      "academic-core-05.1",
+      "1",
+      "academic",
+      "active",
+      "stage05.1-v1",
+      [
+        "organization",
+        "campus",
+        "org_unit",
+        "direction",
+        "program",
+        "profile",
+        "implementation",
+        "program_owner",
+        "program_unit",
+        "implementation_unit",
+        "implementation_campus",
+        "designation",
+        "org_relation",
+        "taxonomy_version",
+        "taxonomy_category"
+      ]
+    ]
+  ]
+}

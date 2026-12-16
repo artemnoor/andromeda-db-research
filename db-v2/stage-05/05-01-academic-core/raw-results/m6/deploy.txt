@@ -1,0 +1,19 @@
+== first deploy (see earlier run; repeat below)
+== repeat deploy to head
+{
+  "database": "andromeda_db2_test_inventory",
+  "environment": "test",
+  "migrator_role": "andromeda_db2_migrator",
+  "migration_exit_code": 0,
+  "migration_stderr_tail": "INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\nINFO  [alembic.runtime.migration] Will assume transactional DDL.\n"
+}
+exit=0
+== guard non-test env
+environment must be test or ci
+exit=1
+== guard non-loopback
+admin host must be loopback for isolated deployment
+exit=1
+== guard bad database name
+database name must match andromeda_db2_(test|ci)_<id>
+exit=1

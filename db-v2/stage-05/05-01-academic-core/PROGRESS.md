@@ -8,7 +8,7 @@
 | M3 — академические программы | PASS | `0003_academic`: taxonomy/version/category, classifier_entry, education_standard, direction, program/profile/implementation, program_owner/unit/implementation_unit/campus/participant/relation; неизвестные значения; joint-программа/реализация; pytest M3 3 passed | `backend/db_v2` (product), `raw-results/m3/` |
 | M4 — идентичность и история | PASS | `0004_identity_provenance`: external_identifier классификация new/reuse/overlap/review; match/confirm; merge/split/unmerge/rename/recode + redirects; `prv.version_catalog`; `accepted_fact` receipt без accepted_value, digest от сохранённой версии, claims/scope/decision; temporal valid/known/unknown/open/retro; конкурентный merge; pytest M4 3 passed | `backend/db_v2` (product), `raw-results/m4/` |
 | M5 — импорт и первый выпуск | PASS | `0005_publication` + `adapters/bmstu.py`: реальный академический срез МГТУ (410 строк → 389 канонических объектов, 21 quarantined, 2 таксономии 16/22, 390 external ID, round-trip 0 ошибок); v1 реальный выпуск; v2 с контролируемыми изменениями; конкурентная активация, rollback, retract, историческое чтение; pytest M5 4 passed | `backend/db_v2` (product), `raw-results/m5/` |
-| M6 — интеграционные испытания и приёмка | PLANNED | — | — |
+| M6 — интеграционные испытания и приёмка | PASS | полный набор A–G на PostgreSQL 16.12: deploy/reproducibility/guard, domain integrity, identity, provenance, security (matrix/RLS/direct SQL/revocation/epoch/pooling/joint), publication (closure/policy/corruption/immutability/race/rollback/retract/history), import repeat/conflict/quarantine/roundtrip, `pg_dump`/`pg_restore` первого выпуска; **25 passed / 0 failed / 0 skipped** (117.72 s); все обязательные документы, ADR, CSV/ERD, raw-results/evidence; итоговое решение CONDITIONAL GO (изолированный контур), NO-GO production | `backend/db_v2` (product), `raw-results/m6/`, `evidence/`, `GO-NO-GO.md` |
 
 ## M0 — входной контроль (выполнено)
 
@@ -20,3 +20,23 @@
 - Критические проверки Stage 04.3: `core043.py` exit 0 (manifest `056017afd29f1f5901a342e4829ed35ce5a7abe80609465b3efecee59e37cff2`, 0 строк universal fact_version), `independent043.py` exit 0.
 - История Stage 02 `333/334` из-за изменившегося XLSX ИТМО сохранена без подмены артефакта; Stage 02/03 артефакты не изменялись.
 - Ограничение: незакоммиченные изменения в `D:\andromeda-stage04-lab\fresh-49935b7\db-v2\stage-04\raw-results\{core043,recovery043}.json` пользовательские; не затрагивались; проверки запускались во временной копии.
+
+## M6 — интеграционные испытания и приёмка (выполнено)
+
+- Полный pytest на PostgreSQL 16.12: **25 passed / 0 failed / 0 skipped** за 117.72 s.
+- M6 A развёртывание: две чистые БД с совпадающим SHA-256 отпечатком схемы, повторный Alembic no-op, guard
+  (production/имя/не-loopback), `deploy_isolated.py` (deploy + repeat + guard).
+- M6 B–D: domain integrity, identity concurrency/split/unmerge, provenance receipts/scope/idempotency,
+  temporal contradictions/invalid intervals/no universal fact store.
+- M6 E безопасность: полная матрица fail-closed, прямой SQL 42501 для 5 ролей, pool/client claims,
+  межорганизационная изоляция, отзыв grant + stale epoch, историческое чтение, совместная программа/соглашение,
+  `authorize_joint`.
+- M6 F публикация: неполный манифест, ссылочная не замкнутость, неизвестная политика, повреждение
+  манифеста/версии с обходом триггеров, `verify_release.valid=false`, активация отклоняет повреждение.
+- M6 G импорт/восстановление: реальный импорт, replay, конфликт digest, подмена pinned-файла,
+  `pg_dump`/`pg_restore` первого выпуска с проверкой digest/entries/verify/активации после restore.
+- Документация: `README.md`, `physical-model.md`, `physical-erd.mmd`, `migration-inventory.csv`,
+  `physical-mapping.csv`, `invariant-verification.csv`, `access-matrix.csv`, `import-report.md`,
+  `release-verification.md`, `test-results.md`, `defects-and-fixes.csv`, `remaining-limitations.md`,
+  `GO-NO-GO.md`, `REPRODUCE.md`, `ADR/` (ADR-001…007), `raw-results/m6/`, `evidence/physical-inventory-summary.json`.
+- Решение: **CONDITIONAL GO** для изолированного контура Stage 05.1; **NO-GO** для production и Stage 05.2/05.3.
