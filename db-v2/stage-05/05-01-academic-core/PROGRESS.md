@@ -6,7 +6,7 @@
 | M1 — физический фундамент | PASS | `0001_foundation`: схемы gov/ing/idn/prv, guard окружения/БД/маркера/PG16.12, temporal/provenance/auth/idempotency; pytest M1 4 passed | `backend/db_v2` (product), `raw-results/m1/` |
 | M2 — организационное ядро | PASS | `0002_org_core`: organization/external_organization/org_unit/campus/designation/typed org_relation/joint_agreement/campus_organization; временные циклы + advisory lock; pytest M2 3 passed (вкл. конкурентный A→B/B→A) | `backend/db_v2` (product), `raw-results/m2/` |
 | M3 — академические программы | PASS | `0003_academic`: taxonomy/version/category, classifier_entry, education_standard, direction, program/profile/implementation, program_owner/unit/implementation_unit/campus/participant/relation; неизвестные значения; joint-программа/реализация; pytest M3 3 passed | `backend/db_v2` (product), `raw-results/m3/` |
-| M4 — идентичность и история | PLANNED | — | — |
+| M4 — идентичность и история | PASS | `0004_identity_provenance`: external_identifier классификация new/reuse/overlap/review; match/confirm; merge/split/unmerge/rename/recode + redirects; `prv.version_catalog`; `accepted_fact` receipt без accepted_value, digest от сохранённой версии, claims/scope/decision; temporal valid/known/unknown/open/retro; конкурентный merge; pytest M4 3 passed | `backend/db_v2` (product), `raw-results/m4/` |
 | M5 — импорт и первый выпуск | PLANNED | — | — |
 | M6 — интеграционные испытания и приёмка | PLANNED | — | — |
 

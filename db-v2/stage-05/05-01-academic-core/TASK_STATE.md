@@ -1,8 +1,8 @@
 # Stage 05.1 — TASK_STATE
 
-- Текущий блок: M4 — идентичность и история.
-- Завершено: M0, M1, M2, M3.
-- Следующий шаг: реализовать `0004_identity_provenance` (idn.identity_redirect/external_identifier/identity_match/identity_change, merge/split/unmerge/recode/rename, `prv.version_catalog`, `prv.accepted_fact` квитанция без accepted_value, проверка digest по сохранённым данным, темпоральные запросы valid/recorded/unknown/retro/multi-segment), модели, тесты M4; закоммитить.
+- Текущий блок: M5 — импорт реальных данных и первый выпуск.
+- Завершено: M0, M1, M2, M3, M4.
+- Следующий шаг: реализовать `0005_publication` (pub.release/manifest_entry/validation/activation/publication_event/outbox, trusted policy, validation digest/closure/provenance, atomic activation/rollback/retract/read, joint read conversation), адаптер `adapters/bmstu.py` и импорт реального академического среза МГТУ (включая taxonomy 16/22, карантин 21 offering, неизвестные значения), первый/второй выпуск, тесты M5; закоммитить.
 - Открытые риски: объём SQL-функций и строгое разделение ролей; необходимость bootstrap-ролей вне миграций; commit visibility window (recorded_at ≠ commit) остаётся документированным ограничением.
 - Репозитории:
   - research: `D:\andromeda-stage05-research` (`db-v2/stage-05-physical-implementation`), база `49935b7`.
