@@ -1,0 +1,1823 @@
+{
+  "orm_constraint_counts": {
+    "gov.actor": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.role": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.permission": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.role_permission": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.editorial_decision": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "gov.server_session": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "gov.access_epoch": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.permission_grant": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 19,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "gov.access_audit": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "idn.identity": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "ing.idempotency_record": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.source": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prv.source_artifact": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prv.document": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prv.document_edition": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prv.edition_artifact": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.document_fragment": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prv.predicate": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.observation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prv.claim": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.claim_scope": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prv.evidence_link": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "ing.ingestion_run": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "ing.quarantine_item": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "core.org_unit_type": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "core.organization": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "core.organization_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.external_organization": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "core.external_organization_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.org_unit": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "core.org_unit_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.campus": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "core.campus_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.campus_organization": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.entity_designation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "core.org_relation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 9,
+      "db_unique": 0,
+      "db_indexes": 3
+    },
+    "core.joint_agreement": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "core.joint_agreement_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "core.joint_agreement_participant": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prg.education_level": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.study_form": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "cls.taxonomy": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "cls.taxonomy_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 3
+    },
+    "cls.taxonomy_category": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 2,
+      "db_indexes": 3
+    },
+    "prg.classifier_entry": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.education_standard": {
+      "checks": 0,
+      "unique": 1,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.education_standard_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.direction": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.direction_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prg.program": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.program_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prg.program_owner": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.profile": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.profile_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prg.implementation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.implementation_version": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 11,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "prg.program_unit": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.implementation_unit": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.implementation_campus": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prg.implementation_participant": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "prg.program_relation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "idn.identity_change": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 2,
+      "db_indexes": 3
+    },
+    "idn.identity_change_source": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "idn.identity_change_target": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "idn.identity_redirect": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "idn.external_identifier": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 13,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "idn.identity_match": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "idn.identity_match_evidence": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.accepted_fact": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.accepted_fact_claim": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "prv.accepted_fact_scope": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "pub.publication_policy": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 2,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "pub.release": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 4,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "pub.release_manifest_entry": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 1,
+      "db_indexes": 2
+    },
+    "pub.release_manifest_reference": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "pub.release_validation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 5,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "pub.release_activation": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 3,
+      "db_unique": 0,
+      "db_indexes": 2
+    },
+    "pub.publication_event": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 1,
+      "db_unique": 0,
+      "db_indexes": 1
+    },
+    "pub.outbox_event": {
+      "checks": 0,
+      "unique": 0,
+      "indexes": 0,
+      "db_checks": 0,
+      "db_unique": 0,
+      "db_indexes": 1
+    }
+  },
+  "mismatches": [
+    {
+      "table": "gov.actor",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.role",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.permission",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.role_permission",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.editorial_decision",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "gov.server_session",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "gov.access_epoch",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.permission_grant",
+      "check": [
+        19,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "gov.access_audit",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "ing.idempotency_record",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.source",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.source_artifact",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.document",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.document_edition",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.edition_artifact",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.document_fragment",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.predicate",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.observation",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.claim",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.claim_scope",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prv.evidence_link",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "ing.ingestion_run",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "ing.quarantine_item",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.org_unit_type",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "core.organization",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "core.organization_version",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.external_organization",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.external_organization_version",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.org_unit",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.org_unit_version",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.campus",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "core.campus_version",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.campus_organization",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.entity_designation",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "core.org_relation",
+      "check": [
+        9,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        3,
+        0
+      ]
+    },
+    {
+      "table": "core.joint_agreement",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "core.joint_agreement_version",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "core.joint_agreement_participant",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.education_level",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.study_form",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "cls.taxonomy",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "cls.taxonomy_version",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        3,
+        0
+      ]
+    },
+    {
+      "table": "cls.taxonomy_category",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        2,
+        0
+      ],
+      "indexes": [
+        3,
+        0
+      ]
+    },
+    {
+      "table": "prg.classifier_entry",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.education_standard",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        1
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.education_standard_version",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.direction",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.direction_version",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.program",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.program_version",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.program_owner",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.profile",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.profile_version",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.implementation",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.implementation_version",
+      "check": [
+        11,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.program_unit",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.implementation_unit",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.implementation_campus",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prg.implementation_participant",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "prg.program_relation",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_change",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        2,
+        0
+      ],
+      "indexes": [
+        3,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_change_source",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_change_target",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_redirect",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "idn.external_identifier",
+      "check": [
+        13,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_match",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "idn.identity_match_evidence",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.accepted_fact",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.accepted_fact_claim",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "prv.accepted_fact_scope",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "pub.publication_policy",
+      "check": [
+        2,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "pub.release",
+      "check": [
+        4,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "pub.release_manifest_entry",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        1,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "pub.release_manifest_reference",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "pub.release_validation",
+      "check": [
+        5,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "pub.release_activation",
+      "check": [
+        3,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        2,
+        0
+      ]
+    },
+    {
+      "table": "pub.publication_event",
+      "check": [
+        1,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    },
+    {
+      "table": "pub.outbox_event",
+      "check": [
+        0,
+        0
+      ],
+      "unique": [
+        0,
+        0
+      ],
+      "indexes": [
+        1,
+        0
+      ]
+    }
+  ]
+}

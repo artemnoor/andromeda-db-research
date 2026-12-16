@@ -1,0 +1,25 @@
+C:\Users\╨Р╤А╤В╤С╨╝\AppData\Local\Programs\Python\Python311\Lib\site-packages\pytest_asyncio\plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.6.0 -- C:\Users\╨Р╤А╤В╤С╨╝\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(WindowsPath('C:/Users/╨Р╤А╤В╤С╨╝/Documents/ChatGPT/╨▒╨┤_╨░╨╜╨┤╤А╨╛╨╝╨╡╨┤╨░ 2/.hypothesis/examples'))
+rootdir: C:\Users\╨Р╤А╤В╤С╨╝
+plugins: anyio-4.12.1, Faker-30.3.0, hypothesis-6.125.1, asyncio-0.25.3, base-url-2.1.0, cov-6.3.0, mock-3.14.0, playwright-0.5.0, typeguard-4.4.4
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collecting ... collected 8 items
+
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_p1_concurrency.py::test_finding_audit_p1_activation_timestamp_before_lock_inverts_history PASSED [ 12%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_p1_concurrency.py::test_finding_audit_p1_validate_idempotency_replays_failed_result_after_manifest_change PASSED [ 25%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_p1_concurrency.py::test_finding_audit_p1_activation_inflight_completes_after_revocation PASSED [ 37%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_p1_concurrency.py::test_positive_concurrent_activation_idempotency_and_rollback_retry PASSED [ 50%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_m3_import_audit.py::test_real_bmstu_import_roundtrip_control_rows_and_fresh_clone_hash_issue PASSED [ 62%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_p1_reproducibility.py::test_finding_audit_p1_fresh_import_release_digest_is_not_reproducible PASSED [ 75%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_m3_deploy_recovery.py::test_guard_rejects_unsafe_targets PASSED [ 87%]
+..\..\..\AppData\Local\Temp\opencode\audit-05-01\research\db-v2\stage-05\05-01-academic-core\independent-audit\reproduction-tests\test_m3_deploy_recovery.py::test_pg_dump_restore_preserves_release_and_reads PASSED [100%]
+
+============================= 8 passed in 39.17s ==============================
+
+EXIT_CODE=0

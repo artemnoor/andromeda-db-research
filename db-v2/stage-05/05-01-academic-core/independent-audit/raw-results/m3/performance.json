@@ -1,0 +1,226 @@
+{
+  "environment": {
+    "server_version": "16.12",
+    "server_version_num": "160012"
+  },
+  "timings_s": {
+    "import": 3.09496920008678,
+    "manifest_build_total": 1.8608268999960274,
+    "add_entries_total": 1.8476465999847278,
+    "decision": 0.013676999951712787,
+    "validate": 1.1784042000072077,
+    "activate": 1.0829704999923706,
+    "read_release": 0.6758666000096127,
+    "verify_release": 1.0888350999448448,
+    "compute_manifest_digest": 0.038461700081825256,
+    "collect_manifest_errors": 0.8652425999753177,
+    "collect_provenance_errors": 0.29780689999461174
+  },
+  "wal_bytes": {
+    "total_import_release": 29774168
+  },
+  "db_size_bytes": {
+    "before": 12868631,
+    "after": 19938327,
+    "delta": 7069696
+  },
+  "scaling": [
+    {
+      "entries": 1679,
+      "base": 1479,
+      "extra_external_orgs": 200,
+      "add_seconds": 2.05,
+      "validate_seconds": 1.4042,
+      "status": "passed",
+      "error_count": 0
+    },
+    {
+      "entries": 1879,
+      "base": 1479,
+      "extra_external_orgs": 400,
+      "add_seconds": 2.3071,
+      "validate_seconds": 1.5911,
+      "status": "passed",
+      "error_count": 0
+    },
+    {
+      "entries": 2279,
+      "base": 1479,
+      "extra_external_orgs": 800,
+      "add_seconds": 2.8668,
+      "validate_seconds": 1.9817,
+      "status": "passed",
+      "error_count": 0
+    },
+    {
+      "entries": 3079,
+      "base": 1479,
+      "extra_external_orgs": 1600,
+      "add_seconds": 3.4695,
+      "validate_seconds": 3.0389,
+      "status": "passed",
+      "error_count": 0
+    }
+  ],
+  "import_counts": {
+    "families": {
+      "universities": {
+        "source_rows": 1,
+        "observations": 1,
+        "canonical": 1,
+        "quarantined": 0
+      },
+      "departments": {
+        "source_rows": 77,
+        "observations": 77,
+        "canonical": 77,
+        "quarantined": 0
+      },
+      "directions": {
+        "source_rows": 53,
+        "observations": 53,
+        "canonical": 53,
+        "quarantined": 0
+      },
+      "educational_programs": {
+        "source_rows": 152,
+        "observations": 152,
+        "canonical": 152,
+        "quarantined": 0
+      },
+      "program_offerings": {
+        "source_rows": 127,
+        "observations": 127,
+        "canonical": 106,
+        "quarantined": 21
+      }
+    },
+    "source_rows_total": 410,
+    "observations_total": 410,
+    "canonical_total": 389,
+    "quarantined_total": 21,
+    "quarantine_by_reason": {
+      "missing_program_reference": 21
+    },
+    "quarantine_by_family": {
+      "program_offerings": 21
+    },
+    "relations": 226,
+    "site_relations": 72,
+    "unknown_admin_relations": 77,
+    "implementation_units": 108,
+    "implementation_campus_links": 106,
+    "external_identifiers": 390,
+    "taxonomies": {
+      "bmstu-subject-domain-16": {
+        "taxonomy_id": "c1676a89-ebcd-414a-9440-0c77fee1e798",
+        "version_id": "18d80e0d-703a-4856-9c2a-0c0713f39dec",
+        "version": "v1",
+        "category_count": 16,
+        "definition_digest": "db9f61f77251044aa611eae4cb9a3075e11e97da42dbb2462f6537fdf4bf3792"
+      },
+      "taxonomy-22": {
+        "taxonomy_id": "27665065-1920-4906-9794-adae63e8b03b",
+        "version_id": "02b7fc53-04e1-44e3-a9de-8c7a3bb605ed",
+        "version": "taxonomy-22.v1",
+        "category_count": 22,
+        "definition_digest": "c78042789716be117a9ea21a2a1902e779e160b563553eb1fd64ebbd4efeb79d"
+      }
+    },
+    "unknowns": {
+      "unit_campus_unknown": 5,
+      "implementation_study_form_not_stated": 53,
+      "implementation_language_not_stated": 106,
+      "implementation_standard_unverified": 106,
+      "implementation_campus_unknown": 0
+    },
+    "bundle_digest": "9e23924e238afa37ebe76fb202cd9989fdc00d0d13c59aefa3857c49f4a272b6",
+    "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "adapter_version": "bmstu-academic-core-05.1-v1"
+  },
+  "component_count": 1479,
+  "add_entry_stats_s": {
+    "min": 0.0008193999528884888,
+    "median": 0.0010267000179737806,
+    "max": 0.020870900014415383,
+    "mean": 0.001248577349750606
+  },
+  "validation_status": "passed",
+  "validation_errors": [],
+  "manifest_digest": "53d1bbf43944d012a085c42411cb89def959af696e7fe1cfa3ed8a81fb04d6f4",
+  "read_entries": 1479,
+  "verify_valid": true,
+  "verify_entries": 1479,
+  "helper_errors_counts": {
+    "manifest": 0,
+    "provenance": 0
+  },
+  "top_table_sizes_bytes": [
+    [
+      "ing.idempotency_record",
+      1671168
+    ],
+    [
+      "prv.observation",
+      958464
+    ],
+    [
+      "prv.document_fragment",
+      876544
+    ],
+    [
+      "pub.release_manifest_entry",
+      557056
+    ],
+    [
+      "pub.release_manifest_reference",
+      425984
+    ],
+    [
+      "idn.external_identifier",
+      311296
+    ],
+    [
+      "prv.source_artifact",
+      294912
+    ],
+    [
+      "prg.program_version",
+      278528
+    ],
+    [
+      "core.org_relation",
+      163840
+    ],
+    [
+      "idn.identity",
+      122880
+    ],
+    [
+      "core.entity_designation",
+      114688
+    ],
+    [
+      "prg.profile_version",
+      114688
+    ]
+  ],
+  "explain_analyze": {
+    "compute_manifest_digest": {
+      "execution_time_ms": 32.876,
+      "planning_time_ms": 0.015
+    },
+    "collect_manifest_errors": {
+      "execution_time_ms": 765.071,
+      "planning_time_ms": 0.006
+    },
+    "collect_provenance_errors": {
+      "execution_time_ms": 261.315,
+      "planning_time_ms": 0.005
+    },
+    "version_catalog_lookup": {
+      "execution_time_ms": 0.165,
+      "planning_time_ms": 0.382
+    }
+  }
+}

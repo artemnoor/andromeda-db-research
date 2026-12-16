@@ -1,0 +1,90 @@
+{
+  "product_head": "8d1da8f27a59a0ac05ca9dd5e997f64234e4b69a",
+  "pin_commit": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "files": {
+    "backend/data/bmstu-2026/data/universities.jsonl": {
+      "expected_pin": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "working_sha": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "pin_blob_sha": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "head_blob_sha": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "working_eq_pin": true,
+      "working_eq_head": true,
+      "size_pin": 829,
+      "size_head": 829,
+      "size_work": 829,
+      "log": ""
+    },
+    "backend/data/bmstu-2026/data/departments.jsonl": {
+      "expected_pin": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "working_sha": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "pin_blob_sha": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "head_blob_sha": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "working_eq_pin": true,
+      "working_eq_head": true,
+      "size_pin": 86088,
+      "size_head": 86088,
+      "size_work": 86088,
+      "log": ""
+    },
+    "backend/data/bmstu-2026/data/directions.jsonl": {
+      "expected_pin": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "working_sha": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "pin_blob_sha": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "head_blob_sha": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "working_eq_pin": true,
+      "working_eq_head": true,
+      "size_pin": 112782,
+      "size_head": 112782,
+      "size_work": 112782,
+      "log": ""
+    },
+    "backend/data/bmstu-2026/data/educational_programs.jsonl": {
+      "expected_pin": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "working_sha": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "pin_blob_sha": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "head_blob_sha": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "working_eq_pin": true,
+      "working_eq_head": true,
+      "size_pin": 441989,
+      "size_head": 441989,
+      "size_work": 441989,
+      "log": ""
+    },
+    "backend/data/bmstu-2026/data/program_offerings.jsonl": {
+      "expected_pin": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "working_sha": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "pin_blob_sha": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "head_blob_sha": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "working_eq_pin": true,
+      "working_eq_head": true,
+      "size_pin": 281513,
+      "size_head": 281513,
+      "size_work": 281513,
+      "log": ""
+    },
+    "backend/services/api/src/andromeda_api/application/classification/taxonomy.py": {
+      "expected_pin": "db9f61f77251044aa611eae4cb9a3075e11e97da42dbb2462f6537fdf4bf3792",
+      "working_sha": "db9f61f77251044aa611eae4cb9a3075e11e97da42dbb2462f6537fdf4bf3792",
+      "pin_blob_sha": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+      "head_blob_sha": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+      "working_eq_pin": false,
+      "working_eq_head": false,
+      "size_pin": 6368,
+      "size_head": 6368,
+      "size_work": 6490,
+      "log": ""
+    },
+    "backend/domain/src/andromeda_ontology/ontology/discipline.py": {
+      "expected_pin": "c78042789716be117a9ea21a2a1902e779e160b563553eb1fd64ebbd4efeb79d",
+      "working_sha": "c78042789716be117a9ea21a2a1902e779e160b563553eb1fd64ebbd4efeb79d",
+      "pin_blob_sha": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+      "head_blob_sha": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+      "working_eq_pin": false,
+      "working_eq_head": false,
+      "size_pin": 10621,
+      "size_head": 10621,
+      "size_work": 10793,
+      "log": ""
+    }
+  }
+}

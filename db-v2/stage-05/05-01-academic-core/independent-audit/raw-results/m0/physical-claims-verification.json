@@ -1,0 +1,1124 @@
+{
+  "server_version_num": "160012",
+  "database": "andromeda_db2_test_auditbase",
+  "schemas": [
+    "cls",
+    "core",
+    "gov",
+    "idn",
+    "ing",
+    "prg",
+    "prv",
+    "pub"
+  ],
+  "tables_by_schema": {
+    "gov": 9,
+    "ing": 3,
+    "idn": 8,
+    "prv": 14,
+    "core": 15,
+    "cls": 3,
+    "prg": 19,
+    "pub": 8
+  },
+  "tables_total": 79,
+  "views_by_schema": {
+    "gov": 0,
+    "ing": 0,
+    "idn": 0,
+    "prv": 1,
+    "core": 0,
+    "cls": 0,
+    "prg": 0,
+    "pub": 0
+  },
+  "views": [
+    [
+      "prv.version_catalog"
+    ]
+  ],
+  "functions_total": 153,
+  "security_definer": 93,
+  "security_definer_without_search_path": [],
+  "public_execute": [],
+  "public_execute_count": 0,
+  "rls_enabled": 79,
+  "rls_policies": 0,
+  "table_privileges_app_roles": [],
+  "column_privileges_app_roles": [],
+  "sequence_privileges_app_roles": [],
+  "schema_privileges": [
+    [
+      "cls",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "cls",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "cls",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "cls",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "cls",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "core",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "core",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "core",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "core",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "core",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "gov",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "gov",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "gov",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "gov",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "gov",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "idn",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "idn",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "idn",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "idn",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "idn",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "ing",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "ing",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "ing",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "ing",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "ing",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "prg",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "prg",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "prg",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "prg",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "prg",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "prv",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "prv",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "prv",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "prv",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "prv",
+      "andromeda_db2_service",
+      true,
+      false
+    ],
+    [
+      "pub",
+      "andromeda_db2_editor",
+      true,
+      false
+    ],
+    [
+      "pub",
+      "andromeda_db2_importer",
+      true,
+      false
+    ],
+    [
+      "pub",
+      "andromeda_db2_reader",
+      true,
+      false
+    ],
+    [
+      "pub",
+      "andromeda_db2_reviewer",
+      true,
+      false
+    ],
+    [
+      "pub",
+      "andromeda_db2_service",
+      true,
+      false
+    ]
+  ],
+  "owners": [
+    [
+      "andromeda_db2_owner",
+      80
+    ]
+  ],
+  "constraints": [
+    [
+      "c",
+      187
+    ],
+    [
+      "f",
+      216
+    ],
+    [
+      "p",
+      79
+    ],
+    [
+      "t",
+      6
+    ],
+    [
+      "u",
+      27
+    ]
+  ],
+  "indexes": 126,
+  "triggers": 124,
+  "alembic_version": [
+    [
+      "0005_publication"
+    ]
+  ],
+  "meta_environment": [
+    [
+      "test",
+      "andromeda_db2_test_auditbase"
+    ]
+  ],
+  "function_execute_grants": [
+    [
+      "cls.create_taxonomy(p_token text, p_organization_id uuid, p_taxonomy_key text, p_name text, p_purpose text, p_publisher_ref text, p_status text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "cls.create_taxonomy_category(p_token text, p_organization_id uuid, p_taxonomy_version_id uuid, p_code text, p_name text, p_definition text, p_ordinal integer, p_parent_category_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "cls.create_taxonomy_version(p_token text, p_organization_id uuid, p_taxonomy_id uuid, p_version_label text, p_definition_digest text, p_published_at timestamp with time zone, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_campus_organization(p_token text, p_organization_id uuid, p_campus_id uuid, p_target_organization_id uuid, p_role text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_campus_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_name text, p_name_status text, p_address text, p_city text, p_region text, p_coordinates text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_designation(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_designation_value text, p_designation_kind text, p_language text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_external_organization_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_legal_name text, p_inn text, p_kpp text, p_ogrn text, p_organization_role text[], p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_joint_agreement_participant(p_token text, p_organization_id uuid, p_agreement_id uuid, p_participant_organization_id uuid, p_role text, p_access_scope text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_joint_agreement_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_title text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_org_unit_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_unit_type_code text, p_name text, p_official_code text, p_official_code_status text, p_status text, p_branch_status text, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.add_organization_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_official_name text, p_organization_kind text, p_legal_form text, p_official_site text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_campus(p_token text, p_organization_id uuid, p_name text, p_name_status text, p_address text, p_city text, p_region text, p_coordinates text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_external_organization(p_token text, p_organization_id uuid, p_legal_name text, p_inn text, p_kpp text, p_ogrn text, p_organization_role text[], p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_joint_agreement(p_token text, p_organization_id uuid, p_program_id uuid, p_title text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_org_relation(p_token text, p_organization_id uuid, p_relation_kind text, p_from_kind text, p_from_id uuid, p_to_kind text, p_to_id uuid, p_target_unknown boolean, p_verification_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_note text, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_org_unit(p_token text, p_organization_id uuid, p_unit_type_code text, p_name text, p_official_code text, p_official_code_status text, p_status text, p_branch_status text, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.create_organization(p_token text, p_organization_id uuid, p_official_name text, p_organization_kind text, p_legal_form text, p_official_site text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "core.retract_org_relation(p_token text, p_organization_id uuid, p_relation_id uuid)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "gov.access_allowed(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.access_decision(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.authorize_joint(p_token text, p_operation text, p_org_ids uuid[], p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.capture_lease(p_token text, p_organization_id uuid)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.create_decision(p_token text, p_organization_id uuid, p_decision_kind text, p_target_refs text[], p_rationale text, p_evidence_refs text[], p_before_value text, p_after_value text, p_idempotency_key text)",
+      [
+        "andromeda_db2_reviewer"
+      ]
+    ],
+    [
+      "gov.create_grant(p_token text, p_admin_organization_id uuid, p_organization_scope text, p_module_scope text, p_object_scope text, p_operation_scope text, p_release_scope text, p_data_status_scope text, p_actor_id uuid, p_role_code text, p_permission_code text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_decision_id uuid)",
+      [
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.current_epoch(organization_id uuid)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.emit_gate(p_token text, p_lease_epoch bigint, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.require_permission(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "gov.revoke_grant(p_token text, p_admin_organization_id uuid, p_grant_id uuid, p_reason text)",
+      [
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "idn.canonical_identity(p_kind text, p_id uuid)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "idn.confirm_match(p_token text, p_organization_id uuid, p_match_id uuid, p_decision_id uuid)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.merge_identity(p_token text, p_organization_id uuid, p_source_kind text, p_source_id uuid, p_target_kind text, p_target_id uuid, p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.propose_match(p_token text, p_organization_id uuid, p_target_kind text, p_target_id uuid, p_candidate_kind text, p_candidate_id uuid, p_method text, p_confidence numeric, p_evidence_kind text, p_evidence_id uuid, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.recode_external_identifier(p_token text, p_organization_id uuid, p_identifier_id uuid, p_new_value text, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.register_external_identifier(p_token text, p_organization_id uuid, p_scheme text, p_issuer text, p_publisher_kind text, p_publisher_id uuid, p_organization_scope_id uuid, p_entity_type text, p_value text, p_subject_kind text, p_subject_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_verification_status text, p_observation_id uuid, p_resolution_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.reject_match(p_token text, p_organization_id uuid, p_match_id uuid, p_decision_id uuid)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.rename_entity(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_designation_value text, p_designation_kind text, p_language text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.resolve_identity_at(p_kind text, p_id uuid, p_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor",
+        "andromeda_db2_importer",
+        "andromeda_db2_reader",
+        "andromeda_db2_reviewer",
+        "andromeda_db2_service"
+      ]
+    ],
+    [
+      "idn.split_identity(p_token text, p_organization_id uuid, p_source_kind text, p_source_id uuid, p_target_ids uuid[], p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "idn.unmerge_identity(p_token text, p_organization_id uuid, p_merge_change_id uuid, p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "ing.begin_ingestion_run(p_token text, p_organization_id uuid, p_run_key text, p_source_revision text, p_payload_digest text)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "ing.finish_ingestion_run(p_token text, p_organization_id uuid, p_run_id uuid, p_status text, p_counts jsonb, p_errors text[])",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "ing.quarantine_row(p_token text, p_organization_id uuid, p_run_id uuid, p_family text, p_source_line integer, p_external_key text, p_reason text, p_raw_payload jsonb, p_observation_id uuid)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prg.add_direction_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_level_code text, p_official_code text, p_name text, p_classifier_entry_id uuid, p_qualification_label_observed text, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_implementation_campus(p_token text, p_organization_id uuid, p_implementation_id uuid, p_campus_id uuid, p_relation_role text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_implementation_participant(p_token text, p_organization_id uuid, p_implementation_id uuid, p_participant_organization_id uuid, p_role text, p_access_scope text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_implementation_unit(p_token text, p_organization_id uuid, p_implementation_id uuid, p_org_unit_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_implementation_version(p_token text, p_organization_id uuid, p_implementation_id uuid, p_admission_year integer, p_profile_id uuid, p_study_form text, p_study_form_status text, p_language text, p_language_status text, p_delivery_mode text, p_duration_months integer, p_duration_text text, p_campus_state text, p_standard_id uuid, p_standard_state text, p_joint_agreement_id uuid, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_profile_version(p_token text, p_organization_id uuid, p_profile_id uuid, p_name text, p_profile_code text, p_profile_code_status text, p_profile_kind text, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_program_owner(p_token text, p_organization_id uuid, p_program_id uuid, p_owner_organization_id uuid, p_role text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_program_unit(p_token text, p_organization_id uuid, p_program_id uuid, p_org_unit_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.add_program_version(p_token text, p_organization_id uuid, p_program_id uuid, p_name text, p_program_kind text, p_status text, p_first_admission_year integer, p_description text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_classifier_entry(p_token text, p_organization_id uuid, p_classifier_key text, p_classifier_version text, p_code text, p_name text, p_level_code text, p_standard_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_direction(p_token text, p_organization_id uuid, p_level_code text, p_official_code text, p_name text, p_classifier_entry_id uuid, p_qualification_label_observed text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_education_standard(p_token text, p_organization_id uuid, p_standard_code text, p_version_label text, p_standard_name text, p_level_code text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_implementation(p_token text, p_organization_id uuid, p_program_id uuid, p_admission_year integer, p_profile_id uuid, p_study_form text, p_study_form_status text, p_language text, p_language_status text, p_delivery_mode text, p_duration_months integer, p_duration_text text, p_campus_state text, p_standard_id uuid, p_standard_state text, p_joint_agreement_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_joint_program(p_token text, p_organization_id uuid, p_direction_id uuid, p_name text, p_partner_organization_ids uuid[], p_agreement_title text, p_document_edition_id uuid, p_first_admission_year integer, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_profile(p_token text, p_organization_id uuid, p_program_id uuid, p_name text, p_profile_code text, p_profile_code_status text, p_profile_kind text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_program(p_token text, p_organization_id uuid, p_direction_id uuid, p_name text, p_program_kind text, p_status text, p_first_admission_year integer, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.create_program_relation(p_token text, p_organization_id uuid, p_source_program_id uuid, p_target_program_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_source_ref text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prg.read_joint_implementation(p_token text, p_implementation_id uuid)",
+      [
+        "andromeda_db2_reader"
+      ]
+    ],
+    [
+      "prg.rename_program(p_token text, p_organization_id uuid, p_program_id uuid, p_new_name text, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prv.accept_fact(p_token text, p_organization_id uuid, p_canonical_target_kind text, p_canonical_target_id uuid, p_canonical_version_id uuid, p_predicate text, p_claim_ids uuid[], p_scope_kind text, p_scope_id uuid, p_decision_id uuid, p_policy_ref text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "prv.ingest_artifact(p_token text, p_organization_id uuid, p_source_id uuid, p_requested_url text, p_final_url text, p_fetched_at timestamp with time zone, p_content_type text, p_payload bytea, p_storage_status text, p_artifact_kind text)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.link_evidence(p_token text, p_organization_id uuid, p_claim_id uuid, p_observation_id uuid, p_fragment_id uuid, p_evidence_role text, p_strength text, p_quoted_text text, p_availability_status text)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.record_claim(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_predicate text, p_value_text text, p_value_number numeric, p_value_boolean boolean, p_value_date date, p_value_json jsonb, p_epistemic_status text, p_observation_id uuid, p_version text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_asserted_at timestamp with time zone)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.record_observation(p_token text, p_organization_id uuid, p_artifact_id uuid, p_edition_id uuid, p_locator_type text, p_locator_value text, p_raw_value text, p_dataset_name text, p_extraction_method text, p_observed_at timestamp with time zone, p_extraction_status text, p_epistemic_status text, p_adapter_version text, p_availability_status text)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.register_document_edition(p_token text, p_organization_id uuid, p_artifact_id uuid, p_issuer_kind text, p_issuer_id uuid, p_title text, p_document_type text, p_document_number text, p_series text, p_language text, p_edition_label text, p_publication_date date)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.register_source(p_token text, p_organization_id uuid, p_source_key text, p_name text, p_source_type text, p_authority_level text, p_publisher_kind text, p_publisher_id uuid)",
+      [
+        "andromeda_db2_importer"
+      ]
+    ],
+    [
+      "prv.retract_fact(p_token text, p_organization_id uuid, p_receipt_id uuid, p_decision_id uuid)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "pub.activate_release(p_token text, p_release_id uuid, p_reason text, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "pub.add_release_entry(p_token text, p_release_id uuid, p_component_kind text, p_row_version_ref uuid)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "pub.create_release(p_token text, p_organization_id uuid, p_channel text, p_release_key text, p_source_bundle_digest text, p_supersedes_release_id uuid, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "pub.read_active_release(p_token text, p_organization_id uuid, p_channel text)",
+      [
+        "andromeda_db2_reader"
+      ]
+    ],
+    [
+      "pub.read_release(p_token text, p_release_id uuid)",
+      [
+        "andromeda_db2_reader"
+      ]
+    ],
+    [
+      "pub.read_release_at(p_token text, p_organization_id uuid, p_channel text, p_at timestamp with time zone)",
+      [
+        "andromeda_db2_reader"
+      ]
+    ],
+    [
+      "pub.retract_release(p_token text, p_release_id uuid, p_reason text, p_decision_id uuid, p_idempotency_key text)",
+      [
+        "andromeda_db2_editor"
+      ]
+    ],
+    [
+      "pub.validate_release(p_token text, p_release_id uuid, p_policy_key text, p_policy_version text, p_decision_id uuid, p_idempotency_key text)",
+      [
+        "andromeda_db2_reviewer"
+      ]
+    ],
+    [
+      "pub.verify_release(p_token text, p_release_id uuid)",
+      [
+        "andromeda_db2_reader"
+      ]
+    ]
+  ],
+  "security_definer_functions": [
+    [
+      "cls.create_taxonomy(p_token text, p_organization_id uuid, p_taxonomy_key text, p_name text, p_purpose text, p_publisher_ref text, p_status text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "cls.create_taxonomy_category(p_token text, p_organization_id uuid, p_taxonomy_version_id uuid, p_code text, p_name text, p_definition text, p_ordinal integer, p_parent_category_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "cls.create_taxonomy_version(p_token text, p_organization_id uuid, p_taxonomy_id uuid, p_version_label text, p_definition_digest text, p_published_at timestamp with time zone, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_campus_organization(p_token text, p_organization_id uuid, p_campus_id uuid, p_target_organization_id uuid, p_role text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_campus_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_name text, p_name_status text, p_address text, p_city text, p_region text, p_coordinates text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_designation(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_designation_value text, p_designation_kind text, p_language text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_external_organization_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_legal_name text, p_inn text, p_kpp text, p_ogrn text, p_organization_role text[], p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_joint_agreement_participant(p_token text, p_organization_id uuid, p_agreement_id uuid, p_participant_organization_id uuid, p_role text, p_access_scope text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_joint_agreement_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_title text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_org_unit_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_unit_type_code text, p_name text, p_official_code text, p_official_code_status text, p_status text, p_branch_status text, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.add_organization_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_official_name text, p_organization_kind text, p_legal_form text, p_official_site text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_version_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_campus(p_token text, p_organization_id uuid, p_name text, p_name_status text, p_address text, p_city text, p_region text, p_coordinates text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_external_organization(p_token text, p_organization_id uuid, p_legal_name text, p_inn text, p_kpp text, p_ogrn text, p_organization_role text[], p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_joint_agreement(p_token text, p_organization_id uuid, p_program_id uuid, p_title text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_org_relation(p_token text, p_organization_id uuid, p_relation_kind text, p_from_kind text, p_from_id uuid, p_to_kind text, p_to_id uuid, p_target_unknown boolean, p_verification_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_note text, p_supersedes_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_org_unit(p_token text, p_organization_id uuid, p_unit_type_code text, p_name text, p_official_code text, p_official_code_status text, p_status text, p_branch_status text, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.create_organization(p_token text, p_organization_id uuid, p_official_name text, p_organization_kind text, p_legal_form text, p_official_site text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "core.retract_org_relation(p_token text, p_organization_id uuid, p_relation_id uuid)"
+    ],
+    [
+      "gov._access_reason(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov._grant_epoch_sync()"
+    ],
+    [
+      "gov._resolve_session(token text)"
+    ],
+    [
+      "gov.access_allowed(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov.access_decision(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov.authorize_joint(p_token text, p_operation text, p_org_ids uuid[], p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov.capture_lease(p_token text, p_organization_id uuid)"
+    ],
+    [
+      "gov.create_decision(p_token text, p_organization_id uuid, p_decision_kind text, p_target_refs text[], p_rationale text, p_evidence_refs text[], p_before_value text, p_after_value text, p_idempotency_key text)"
+    ],
+    [
+      "gov.create_grant(p_token text, p_admin_organization_id uuid, p_organization_scope text, p_module_scope text, p_object_scope text, p_operation_scope text, p_release_scope text, p_data_status_scope text, p_actor_id uuid, p_role_code text, p_permission_code text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_decision_id uuid)"
+    ],
+    [
+      "gov.current_epoch(organization_id uuid)"
+    ],
+    [
+      "gov.emit_gate(p_token text, p_lease_epoch bigint, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov.ensure_epoch(organization_id uuid)"
+    ],
+    [
+      "gov.ensure_global_epoch()"
+    ],
+    [
+      "gov.require_permission(p_token text, p_operation text, p_org_id uuid, p_module text, p_object_kind text, p_object_key text, p_release_key text, p_data_status text)"
+    ],
+    [
+      "gov.revoke_grant(p_token text, p_admin_organization_id uuid, p_grant_id uuid, p_reason text)"
+    ],
+    [
+      "idn.canonical_identity(p_kind text, p_id uuid)"
+    ],
+    [
+      "idn.confirm_match(p_token text, p_organization_id uuid, p_match_id uuid, p_decision_id uuid)"
+    ],
+    [
+      "idn.merge_identity(p_token text, p_organization_id uuid, p_source_kind text, p_source_id uuid, p_target_kind text, p_target_id uuid, p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)"
+    ],
+    [
+      "idn.propose_match(p_token text, p_organization_id uuid, p_target_kind text, p_target_id uuid, p_candidate_kind text, p_candidate_id uuid, p_method text, p_confidence numeric, p_evidence_kind text, p_evidence_id uuid, p_idempotency_key text)"
+    ],
+    [
+      "idn.recode_external_identifier(p_token text, p_organization_id uuid, p_identifier_id uuid, p_new_value text, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "idn.register_external_identifier(p_token text, p_organization_id uuid, p_scheme text, p_issuer text, p_publisher_kind text, p_publisher_id uuid, p_organization_scope_id uuid, p_entity_type text, p_value text, p_subject_kind text, p_subject_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_verification_status text, p_observation_id uuid, p_resolution_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "idn.reject_match(p_token text, p_organization_id uuid, p_match_id uuid, p_decision_id uuid)"
+    ],
+    [
+      "idn.rename_entity(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_designation_value text, p_designation_kind text, p_language text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "idn.resolve_identity_at(p_kind text, p_id uuid, p_at timestamp with time zone)"
+    ],
+    [
+      "idn.split_identity(p_token text, p_organization_id uuid, p_source_kind text, p_source_id uuid, p_target_ids uuid[], p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)"
+    ],
+    [
+      "idn.unmerge_identity(p_token text, p_organization_id uuid, p_merge_change_id uuid, p_decision_id uuid, p_effective_at timestamp with time zone, p_idempotency_key text)"
+    ],
+    [
+      "ing.begin_ingestion_run(p_token text, p_organization_id uuid, p_run_key text, p_source_revision text, p_payload_digest text)"
+    ],
+    [
+      "ing.finish_ingestion_run(p_token text, p_organization_id uuid, p_run_id uuid, p_status text, p_counts jsonb, p_errors text[])"
+    ],
+    [
+      "ing.idempotent_fail(p_scope text, p_key text)"
+    ],
+    [
+      "ing.idempotent_finish(p_scope text, p_key text, p_result jsonb)"
+    ],
+    [
+      "ing.idempotent_lookup(p_scope text, p_key text, p_digest text)"
+    ],
+    [
+      "ing.quarantine_row(p_token text, p_organization_id uuid, p_run_id uuid, p_family text, p_source_line integer, p_external_key text, p_reason text, p_raw_payload jsonb, p_observation_id uuid)"
+    ],
+    [
+      "prg.add_direction_version(p_token text, p_organization_id uuid, p_entity_id uuid, p_level_code text, p_official_code text, p_name text, p_classifier_entry_id uuid, p_qualification_label_observed text, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_implementation_campus(p_token text, p_organization_id uuid, p_implementation_id uuid, p_campus_id uuid, p_relation_role text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_implementation_participant(p_token text, p_organization_id uuid, p_implementation_id uuid, p_participant_organization_id uuid, p_role text, p_access_scope text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_implementation_unit(p_token text, p_organization_id uuid, p_implementation_id uuid, p_org_unit_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_implementation_version(p_token text, p_organization_id uuid, p_implementation_id uuid, p_admission_year integer, p_profile_id uuid, p_study_form text, p_study_form_status text, p_language text, p_language_status text, p_delivery_mode text, p_duration_months integer, p_duration_text text, p_campus_state text, p_standard_id uuid, p_standard_state text, p_joint_agreement_id uuid, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_profile_version(p_token text, p_organization_id uuid, p_profile_id uuid, p_name text, p_profile_code text, p_profile_code_status text, p_profile_kind text, p_status text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_program_owner(p_token text, p_organization_id uuid, p_program_id uuid, p_owner_organization_id uuid, p_role text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_program_unit(p_token text, p_organization_id uuid, p_program_id uuid, p_org_unit_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.add_program_version(p_token text, p_organization_id uuid, p_program_id uuid, p_name text, p_program_kind text, p_status text, p_first_admission_year integer, p_description text, p_supersedes_version_id uuid, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.assert_program_integrity(p_program_id uuid)"
+    ],
+    [
+      "prg.create_classifier_entry(p_token text, p_organization_id uuid, p_classifier_key text, p_classifier_version text, p_code text, p_name text, p_level_code text, p_standard_id uuid, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_direction(p_token text, p_organization_id uuid, p_level_code text, p_official_code text, p_name text, p_classifier_entry_id uuid, p_qualification_label_observed text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_education_standard(p_token text, p_organization_id uuid, p_standard_code text, p_version_label text, p_standard_name text, p_level_code text, p_document_edition_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_implementation(p_token text, p_organization_id uuid, p_program_id uuid, p_admission_year integer, p_profile_id uuid, p_study_form text, p_study_form_status text, p_language text, p_language_status text, p_delivery_mode text, p_duration_months integer, p_duration_text text, p_campus_state text, p_standard_id uuid, p_standard_state text, p_joint_agreement_id uuid, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_joint_program(p_token text, p_organization_id uuid, p_direction_id uuid, p_name text, p_partner_organization_ids uuid[], p_agreement_title text, p_document_edition_id uuid, p_first_admission_year integer, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_profile(p_token text, p_organization_id uuid, p_program_id uuid, p_name text, p_profile_code text, p_profile_code_status text, p_profile_kind text, p_status text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_program(p_token text, p_organization_id uuid, p_direction_id uuid, p_name text, p_program_kind text, p_status text, p_first_admission_year integer, p_description text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.create_program_relation(p_token text, p_organization_id uuid, p_source_program_id uuid, p_target_program_id uuid, p_relation_type text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_status text, p_source_ref text, p_observation_id uuid, p_decision_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.read_joint_implementation(p_token text, p_implementation_id uuid)"
+    ],
+    [
+      "prg.rename_program(p_token text, p_organization_id uuid, p_program_id uuid, p_new_name text, p_decision_id uuid, p_observation_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prg.trg_joint_agreement_integrity()"
+    ],
+    [
+      "prg.trg_program_owner_integrity()"
+    ],
+    [
+      "prg.trg_program_version_integrity()"
+    ],
+    [
+      "prv.accept_fact(p_token text, p_organization_id uuid, p_canonical_target_kind text, p_canonical_target_id uuid, p_canonical_version_id uuid, p_predicate text, p_claim_ids uuid[], p_scope_kind text, p_scope_id uuid, p_decision_id uuid, p_policy_ref text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_idempotency_key text, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prv.assert_receipt(p_receipt_id uuid)"
+    ],
+    [
+      "prv.ingest_artifact(p_token text, p_organization_id uuid, p_source_id uuid, p_requested_url text, p_final_url text, p_fetched_at timestamp with time zone, p_content_type text, p_payload bytea, p_storage_status text, p_artifact_kind text)"
+    ],
+    [
+      "prv.link_evidence(p_token text, p_organization_id uuid, p_claim_id uuid, p_observation_id uuid, p_fragment_id uuid, p_evidence_role text, p_strength text, p_quoted_text text, p_availability_status text)"
+    ],
+    [
+      "prv.record_claim(p_token text, p_organization_id uuid, p_subject_kind text, p_subject_id uuid, p_predicate text, p_value_text text, p_value_number numeric, p_value_boolean boolean, p_value_date date, p_value_json jsonb, p_epistemic_status text, p_observation_id uuid, p_version text, p_valid_from date, p_valid_to date, p_valid_from_open boolean, p_valid_to_open boolean, p_supersedes_id uuid, p_asserted_at timestamp with time zone)"
+    ],
+    [
+      "prv.record_observation(p_token text, p_organization_id uuid, p_artifact_id uuid, p_edition_id uuid, p_locator_type text, p_locator_value text, p_raw_value text, p_dataset_name text, p_extraction_method text, p_observed_at timestamp with time zone, p_extraction_status text, p_epistemic_status text, p_adapter_version text, p_availability_status text)"
+    ],
+    [
+      "prv.register_document_edition(p_token text, p_organization_id uuid, p_artifact_id uuid, p_issuer_kind text, p_issuer_id uuid, p_title text, p_document_type text, p_document_number text, p_series text, p_language text, p_edition_label text, p_publication_date date)"
+    ],
+    [
+      "prv.register_source(p_token text, p_organization_id uuid, p_source_key text, p_name text, p_source_type text, p_authority_level text, p_publisher_kind text, p_publisher_id uuid)"
+    ],
+    [
+      "prv.require_provenance(p_observation_id uuid, p_decision_id uuid, p_organization_id uuid, p_recorded_at timestamp with time zone)"
+    ],
+    [
+      "prv.retract_fact(p_token text, p_organization_id uuid, p_receipt_id uuid, p_decision_id uuid)"
+    ],
+    [
+      "prv.trg_accept_fact_assert()"
+    ],
+    [
+      "pub.activate_release(p_token text, p_release_id uuid, p_reason text, p_idempotency_key text)"
+    ],
+    [
+      "pub.add_release_entry(p_token text, p_release_id uuid, p_component_kind text, p_row_version_ref uuid)"
+    ],
+    [
+      "pub.create_release(p_token text, p_organization_id uuid, p_channel text, p_release_key text, p_source_bundle_digest text, p_supersedes_release_id uuid, p_idempotency_key text)"
+    ],
+    [
+      "pub.read_active_release(p_token text, p_organization_id uuid, p_channel text)"
+    ],
+    [
+      "pub.read_release(p_token text, p_release_id uuid)"
+    ],
+    [
+      "pub.read_release_at(p_token text, p_organization_id uuid, p_channel text, p_at timestamp with time zone)"
+    ],
+    [
+      "pub.retract_release(p_token text, p_release_id uuid, p_reason text, p_decision_id uuid, p_idempotency_key text)"
+    ],
+    [
+      "pub.validate_release(p_token text, p_release_id uuid, p_policy_key text, p_policy_version text, p_decision_id uuid, p_idempotency_key text)"
+    ],
+    [
+      "pub.verify_release(p_token text, p_release_id uuid)"
+    ]
+  ],
+  "orm_table_count": 79,
+  "orm_tables_missing_in_db": [],
+  "db_tables_missing_in_orm": [],
+  "orm_column_mismatches": []
+}
