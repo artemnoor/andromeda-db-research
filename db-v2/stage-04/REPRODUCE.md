@@ -20,6 +20,7 @@ python db-v2/stage-04/tests/mutations.py
 python db-v2/stage-04/validation/contract_checks.py
 python db-v2/stage-04/validation/lab.py
 python db-v2/stage-04/adapters/bmstu.py
+python db-v2/stage-04/adapters/bmstu041.py
 python db-v2/stage-04/adapters/universities.py
 python db-v2/stage-04/adapters/taxonomy.py
 python db-v2/stage-04/tests/transactions.py
@@ -27,6 +28,7 @@ python db-v2/stage-04/tests/extensions.py
 python db-v2/stage-04/tests/runtime041.py
 python db-v2/stage-04/benchmarks/derived.py
 python db-v2/stage-04/validation/recovery.py
+python db-v2/stage-04/tests/recovery041.py
 python db-v2/stage-04/benchmarks/pilot.py
 python db-v2/stage-04/validation/traceability.py
 ```

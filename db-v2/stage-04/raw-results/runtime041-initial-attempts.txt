@@ -3,3 +3,7 @@ Sanitized development attempts on the disposable PG16.12 cluster.
 2. PL/pgSQL syntax near THEN in 30-seats.sql. Renamed the variable conflicting with the SQL keyword OVERLAPS.
 3. Ambiguous scope in calculate_seats. Qualified the input parameter.
 4. Corrected runtime passed. Subsequent coverage and evidence metadata were added and rerun independently.
+5. Composite variable mixed with scalar SELECT targets in the corpus approval. Extracted targets as text[].
+6. Approval checksum was ambiguous between a parameter and a table field. Renamed the local value.
+7. Actual BMSTU direction FK failed for a requirement referencing an unlisted direction. Preserved raw key as observation and kept the FK nullable.
+8. The historical tiebreak rank is Roman notation, not an integer. Retained the original I/II/III representation and parsed canonical ordinals separately.

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import threading
+import time
 
 from psycopg.types.json import Jsonb
 
@@ -89,8 +90,10 @@ def facts(admin, sessions):
         conn.execute(write,(ORG,"program","capacity","v2","[2026-05-01,2027-01-01)",Jsonb(13),"facts-source"))
         conn.execute(write,(ORG,"program","capacity","unknown",None,Jsonb(90),"facts-source"))
     with sessions.connect("editor") as conn:
-        for version,n in (("v2",13),("unknown",90)):
-            assert success(conn,receipt,(ORG,"program","capacity",version,hashlib.sha256(str(n).encode()).hexdigest()))[0]
+        successor=(ORG,"program","capacity","v2",hashlib.sha256(b"13").hexdigest())
+        expect(conn,receipt,successor,"23514")
+        assert success(conn,"SELECT a041.accept_fact(%s,%s,%s,%s,%s,'v1')",successor)[0]==successor[-1]
+        assert success(conn,receipt,(ORG,"program","capacity","unknown",hashlib.sha256(b"90").hexdigest()))[0]
     with sessions.connect("reader") as conn:
         old=success(conn,"SELECT a041.fact_at(%s,'program','capacity',%s,%s)",(ORG,DAY,first))[0]
         latest=success(conn,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(ORG,DAY))[0]
@@ -129,17 +132,44 @@ def extensions(admin,sessions):
 
 def seats(admin,sessions):
     scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",SCOPE_ARGS)[0]
+    new_scope_args=(*SCOPE_ARGS[:-2],"corpus-v2","alloc-v2")
+    new_scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",new_scope_args)[0]
     rows=[dict(id=id,target=target,quantity=qty,kind=kind,beneficiaries=["A","B"] if id=="P1" else [target])
           for id,target,qty,kind in (
         ("P1","A",10,"pool"),("P2","B",20,"pool"),
         ("D1","A",3,"dedicated"),("D2","B",5,"dedicated"),("O1","A",2,"observed"),("O2","B",4,"observed"))]
     pairs=[dict(l=l,r=r,relation="disjoint") for l,r in (("P1","P2"),("D1","D2"),("O1","O2"))]
-    doc=json.dumps(dict(scope=scope_json,distributions=rows,relations=pairs),sort_keys=True).encode()
+    doc=json.dumps(dict(scope=scope_json,distributions=rows,relations=pairs,coverage={"A":3,"B":4}),
+                   sort_keys=True).encode()
     with sessions.connect("importer") as conn:
         digest=evidence(conn,"seat-source",doc)
         expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"42501")
         conn.execute(f"SELECT a041.load_corpus(%s,'C','seat-source',{SCOPE})",(ORG,*SCOPE_ARGS))
         expect(conn,f"SELECT a041.load_corpus(%s,'C2','seat-source',{SCOPE})",(ORG,*SCOPE_ARGS[:7],"paid",*SCOPE_ARGS[8:]),"P0001")
+        equal_pools=[dict(row,quantity=10) if row["id"]=="P2" else row for row in rows]
+        conflict=json.dumps(dict(scope=scope_json,distributions=equal_pools,coverage={"A":3,"B":4},
+                relations=[*pairs,dict(l="P2",r="P1",relation="equal")])).encode()
+        evidence(conn,"seat-conflict",conflict)
+        expect(conn,f"SELECT a041.load_corpus(%s,'bad','seat-conflict',{SCOPE})",(ORG,*SCOPE_ARGS),"P0001")
+        parent=dict(id="P3",target="A",quantity=15,kind="pool")
+        overfull=json.dumps(dict(scope=scope_json,distributions=[*equal_pools,parent],coverage={"A":4,"B":4},
+                relations=[*pairs,dict(l="P1",r="P3",relation="subset"),dict(l="P2",r="P3",relation="subset")])).encode()
+        evidence(conn,"seat-overfull",overfull)
+        expect(conn,f"SELECT a041.load_corpus(%s,'overfull','seat-overfull',{SCOPE})",(ORG,*SCOPE_ARGS),"P0001")
+        # Every pair of children fits in 25, but the three together require 30.
+        complex_rows=[*equal_pools,dict(id="P3",target="A",quantity=10,kind="pool",beneficiaries=["A"]),
+                      dict(id="P4",target="B",quantity=25,kind="pool",beneficiaries=["B"])]
+        complex_relations=[*pairs,dict(l="P1",r="P3",relation="disjoint"),dict(l="P2",r="P3",relation="disjoint"),
+                           *(dict(l=child,r="P4",relation="subset") for child in ("P1","P2","P3"))]
+        complex_body=json.dumps(dict(scope=new_scope_json,distributions=complex_rows,
+                              coverage={"A":4,"B":5},relations=complex_relations)).encode()
+        complex_digest=evidence(conn,"seat-complex",complex_body)
+        conn.execute(f"SELECT a041.load_corpus(%s,'complex','seat-complex',{SCOPE})",(ORG,*new_scope_args))
+    with sessions.connect("reviewer") as conn:
+        expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"P0001")
+    admin.execute("INSERT INTO r041.proof_anchor VALUES (%s,'seat-source',%s),(%s,'seat-complex',%s)",
+                  (ORG,digest,ORG,complex_digest))
+    admin.commit()
     with sessions.connect("reviewer") as conn:
         expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,"0"*64),"P0001")
         conn.execute("SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest))
@@ -154,11 +184,23 @@ def seats(admin,sessions):
         expect(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v2"),"P0001")
         expect(conn,"UPDATE r041.distribution SET quantity=700",state="42501")
     with sessions.connect("reviewer") as conn:
+        conn.execute("SELECT a041.confirm_corpus(%s,'complex',%s)",(ORG,complex_digest))
+        expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"P0001")
+    with sessions.connect("reader") as conn:
+        triple=success(conn,call.replace("'C'","'complex'"),
+            (ORG,*new_scope_args,"accessible_competition_capacity",["A","B"],DAY,"seat-aggregation-v3"))[0]
+        assert triple=={"status":"indeterminate","value":None,"reason":"subset_consistency_unproven"}
+        old_after_activation=success(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v3"))[0]
+        assert old_after_activation["value"] is None
+    with sessions.connect("reviewer") as conn:
         conn.execute("SELECT a041.revoke_corpus(%s,'C')",(ORG,))
     with sessions.connect("reader") as conn:
         after=success(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v3"))[0]
         assert after["status"]=="indeterminate"
-    return {"cases":observations,"after_revocation":after,"source_digest":digest}
+    return {"cases":observations,"after_revocation":after,"source_digest":digest,
+            "reverse_equal_disjoint_rejected":True,"overfull_disjoint_children_rejected":True,
+            "unanchored_checksum_rejected":True,"three_child_fixture":triple,
+            "old_corpus_no_exact_after_new_activation":True}
 
 
 def publication(admin,sessions):
@@ -166,12 +208,18 @@ def publication(admin,sessions):
     admin.execute("INSERT INTO r041.policy VALUES (%s,'catalog','policy-1',%s)",(ORG,list(kinds)))
     admin.execute("INSERT INTO r041.policy_head VALUES (%s,'catalog','policy-1')",(ORG,))
     with admin.cursor() as cur:
+        cur.executemany("INSERT INTO r041.policy_requirement VALUES (%s,'catalog','policy-1',%s,'v1',%s)",
+            [(ORG,k,list(kinds[:i])) for i,k in enumerate(kinds)])
         cur.executemany("INSERT INTO r041.publication_component VALUES (%s,%s,%s,'v1','facts-source',%s)",
             [(ORG,k,k,list(kinds[:i])) for i,k in enumerate(kinds)])
+    admin.execute("""INSERT INTO r041.publication_component
+                  VALUES (%s,'reference-outdated','reference-data','old','facts-source',ARRAY['organization'])""",(ORG,))
     admin.commit()
     prepare="SELECT a041.prepare_release(%s,'catalog',%s,%s)"
     with sessions.connect("editor") as conn:
         expect(conn,prepare,(ORG,"small",["organization"]),"23514")
+        expect(conn,prepare,(ORG,"bad-policy",["organization","reference-outdated",*kinds[2:]]),"23514")
+        expect(conn,prepare,(ORG,"mixed-versions",[*kinds,"reference-outdated"]),"23514")
         expect(conn,"SELECT a041.prepare_release(%s,'missing','v1',ARRAY['organization'])",(ORG,),"P0001")
         d1=success(conn,prepare,(ORG,"v1",list(kinds)))[0]
         d2=success(conn,prepare,(ORG,"v2",list(reversed(kinds))))[0]
@@ -182,6 +230,15 @@ def publication(admin,sessions):
         expect(conn,"UPDATE r041.release_head SET version='v2'",state="42501")
         expect(conn,"SELECT a041.activate(%s,'catalog','v2','x')",(ORG,),"P0001")
         assert success(conn,"SELECT a041.activate(%s,'catalog','v1','activate-1')",(ORG,))[0]=="v1"
+    with sessions.connect("reader") as conn:
+        assert success(conn,"SELECT a041.deliver(%s,'catalog','v1','cache')",(ORG,))[0]["status"]=="not_ready"
+    apply="SELECT a041.apply_projection(%s,'catalog',%s)"
+    with sessions.connect("projector") as conn:
+        assert success(conn,apply,(ORG,"activate-1"))[0]=="applied"
+        conn.rollback()
+    assert success(admin,"SELECT count(*) FROM r041.projected_event")[0]==0
+    with sessions.connect("projector") as conn:
+        assert success(conn,apply,(ORG,"activate-1"))[0]=="applied"
     with sessions.connect("reviewer") as conn:
         success(conn,review,(ORG,"v2",d2))
     with sessions.connect("publisher") as conn:
@@ -190,15 +247,53 @@ def publication(admin,sessions):
     with sessions.connect("reader") as conn:
         before=success(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,))[0]
         assert before=="v1"
+        assert success(conn,"SELECT a041.deliver(%s,'catalog','v2','cache')",(ORG,))[0]["status"]=="stale"
+        assert success(conn,"SELECT a041.deliver(%s,'catalog','v1','search','curric')",(ORG,))[0]["items"]==["curriculum"]
+        assert len(success(conn,"SELECT a041.deliver(%s,'catalog','v1','export','',0,2)",(ORG,))[0]["items"])==2
+        expect(conn,"SELECT a041.deliver(%s,'catalog','v1','cache')",(OTHER,),"42501")
+        expect(conn,"SET ROLE s041_owner",state="42501")
+    with sessions.connect("projector") as conn:
+        assert success(conn,apply,(ORG,"activate-2"))[0]=="stale"
+        assert success(conn,apply,(ORG,"rollback"))[0]=="applied"
+        assert success(conn,apply,(ORG,"rollback"))[0]=="applied"
     with sessions.connect("reviewer") as conn:
         conn.execute("SELECT a041.revoke_release(%s,'catalog','v1')",(ORG,))
     with sessions.connect("reader") as conn:
         assert success(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,))[0] is None
+        assert success(conn,"SELECT a041.deliver(%s,'catalog','v1','export','',2,2)",(ORG,))[0]["status"]=="stale"
         conn.rollback()
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
         assert expect(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,),"25001")
     assert success(admin,"SELECT count(*) FROM r041.release_event")[0]==3
-    return {"required_kinds":list(kinds),"deduplicated_activation_events":3,"rollback":before,"revoked_read":None}
+    assert success(admin,"SELECT count(*) FROM r041.projected_event")[0]==3
+    return {"required_kinds":list(kinds),"deduplicated_activation_events":3,"rollback":before,
+            "revoked_read":None,"projection_event_counts":{"applied":2,"stale":1},
+            "projector_rollback_zero_effect":True,"fresh_search_and_export":True,"old_export_chunk_denied":True}
+
+
+def revoke_during_read(admin, sessions):
+    with sessions.connect("reader") as reader, ThreadPoolExecutor(max_workers=1) as pool:
+        admin.execute("""UPDATE r041.access SET validity=tstzrange(clock_timestamp()-interval '2 hours',
+                       clock_timestamp()-interval '1 hour') WHERE actor='test041_reader'""")
+        admin.commit()
+        expect(reader,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(ORG,DAY),"42501")
+        admin.execute("UPDATE r041.access SET validity=tstzrange(NULL,NULL) WHERE actor='test041_reader'")
+        admin.commit()
+        pid=success(reader,"SELECT pg_backend_pid()")[0]
+        assert success(reader,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(ORG,DAY))[0]==13
+        reader.commit()
+        admin.execute("DELETE FROM r041.access WHERE actor='test041_reader' AND organization=%s",(ORG,))
+        task=pool.submit(expect,reader,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(ORG,DAY),"42501")
+        deadline=time.monotonic()+3
+        waiting=False
+        while time.monotonic()<deadline:
+            if success(admin,"SELECT cardinality(pg_blocking_pids(%s))",(pid,))[0]>0:
+                waiting=True
+                break
+            time.sleep(.025)
+        admin.commit()
+        assert waiting and task.result(timeout=5)=="42501"
+    return {"read_waited_for_concurrent_revoke":True,"post_commit":"42501","expired_grant":"42501"}
 
 
 def main():
@@ -207,6 +302,7 @@ def main():
         sessions=Sessions(cluster,admin,[ORG,OTHER])
         result={"EX-20":facts(admin,sessions),"EX-26":extensions(admin,sessions),
                 "EX-21":seats(admin,sessions),"EX-22":publication(admin,sessions)}
+        result["D04-10"]=revoke_during_read(admin,sessions)
     (P/"raw-results/runtime041.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(result,indent=2))
 

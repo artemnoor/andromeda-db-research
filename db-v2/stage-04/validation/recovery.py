@@ -55,13 +55,13 @@ def restore_copy(source, backup, archive, name):
     return standby
 
 
-def await_promotion(cluster, expected):
+def await_promotion(cluster, expected, read_state=state):
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
         try:
             with cluster.connect(autocommit=True) as conn:
                 if success(conn, "SELECT pg_is_in_recovery()") == (False,):
-                    assert state(conn) == expected
+                    assert read_state(conn) == expected
                     return
         except psycopg.OperationalError:
             if not (cluster.data / "postmaster.pid").exists():

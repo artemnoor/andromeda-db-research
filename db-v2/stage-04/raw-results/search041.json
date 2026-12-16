@@ -1,0 +1,159 @@
+{
+  "tool": "Stage 09 SemanticSearch pinned E5",
+  "passages": 9,
+  "queries": 14,
+  "known_reference_queries": 11,
+  "matched_top1": {
+    "scored_e5": 10,
+    "fts_top": 0,
+    "token_top": 3
+  },
+  "unknown_reference_queries": 3,
+  "unknown_abstention_policy": "explicit caller-supplied scope in fixture",
+  "model_load_seconds": 78.1051249000011,
+  "prepare_passages_seconds": 0.20497810002416372,
+  "prepared_vectors_bytes": 13824,
+  "revoked_reader_excluded_before_model": true,
+  "samples": [
+    {
+      "id": 1,
+      "expected": "bmstu-places",
+      "ungated_e5": "bmstu-places",
+      "ungated_score": 0.921577,
+      "scored_e5": "bmstu-places",
+      "fts_top": null,
+      "token_top": "bmstu-places",
+      "query_embed_ms": 18.833500100299716
+    },
+    {
+      "id": 2,
+      "expected": "bmstu-places",
+      "ungated_e5": "itmo-plan",
+      "ungated_score": 0.792256,
+      "scored_e5": "itmo-plan",
+      "fts_top": null,
+      "token_top": "etu-plans",
+      "query_embed_ms": 19.843499991111457
+    },
+    {
+      "id": 3,
+      "expected": "bmstu-exams",
+      "ungated_e5": "bmstu-exams",
+      "ungated_score": 0.838708,
+      "scored_e5": "bmstu-exams",
+      "fts_top": null,
+      "token_top": "etu-tuition",
+      "query_embed_ms": 18.209400004707277
+    },
+    {
+      "id": 4,
+      "expected": "urfu-hours",
+      "ungated_e5": "urfu-hours",
+      "ungated_score": 0.919971,
+      "scored_e5": "urfu-hours",
+      "fts_top": null,
+      "token_top": "urfu-hours",
+      "query_embed_ms": 23.110700072720647
+    },
+    {
+      "id": 5,
+      "expected": "urfu-hours",
+      "ungated_e5": "urfu-hours",
+      "ungated_score": 0.864309,
+      "scored_e5": "urfu-hours",
+      "fts_top": null,
+      "token_top": "etu-plans",
+      "query_embed_ms": 19.62379994802177
+    },
+    {
+      "id": 6,
+      "expected": "itmo-plan",
+      "ungated_e5": "itmo-plan",
+      "ungated_score": 0.819746,
+      "scored_e5": "itmo-plan",
+      "fts_top": null,
+      "token_top": "itmo-plan",
+      "query_embed_ms": 21.175400004722178
+    },
+    {
+      "id": 7,
+      "expected": "etu-tuition",
+      "ungated_e5": "etu-tuition",
+      "ungated_score": 0.914254,
+      "scored_e5": "etu-tuition",
+      "fts_top": null,
+      "token_top": "etu-plans",
+      "query_embed_ms": 19.206900033168495
+    },
+    {
+      "id": 8,
+      "expected": "etu-plans",
+      "ungated_e5": "etu-plans",
+      "ungated_score": 0.836268,
+      "scored_e5": "etu-plans",
+      "fts_top": null,
+      "token_top": "etu-tuition",
+      "query_embed_ms": 19.966799998655915
+    },
+    {
+      "id": 9,
+      "expected": "synthetic-conflict",
+      "ungated_e5": "synthetic-conflict",
+      "ungated_score": 0.832187,
+      "scored_e5": "synthetic-conflict",
+      "fts_top": null,
+      "token_top": "bmstu-places",
+      "query_embed_ms": 19.70420009456575
+    },
+    {
+      "id": 10,
+      "expected": "synthetic-recovery",
+      "ungated_e5": "synthetic-recovery",
+      "ungated_score": 0.853341,
+      "scored_e5": "synthetic-recovery",
+      "fts_top": null,
+      "token_top": "bmstu-exams",
+      "query_embed_ms": 17.24289997946471
+    },
+    {
+      "id": 11,
+      "expected": "synthetic-international",
+      "ungated_e5": "synthetic-international",
+      "ungated_score": 0.839354,
+      "scored_e5": "synthetic-international",
+      "fts_top": null,
+      "token_top": "itmo-plan",
+      "query_embed_ms": 20.821299985982478
+    },
+    {
+      "id": 12,
+      "expected": null,
+      "ungated_e5": "etu-plans",
+      "ungated_score": 0.844722,
+      "scored_e5": null,
+      "fts_top": null,
+      "token_top": "etu-plans",
+      "query_embed_ms": 18.78819998819381
+    },
+    {
+      "id": 13,
+      "expected": null,
+      "ungated_e5": "urfu-hours",
+      "ungated_score": 0.806766,
+      "scored_e5": null,
+      "fts_top": null,
+      "token_top": "etu-plans",
+      "query_embed_ms": 16.002299962565303
+    },
+    {
+      "id": 14,
+      "expected": null,
+      "ungated_e5": "urfu-hours",
+      "ungated_score": 0.748649,
+      "scored_e5": null,
+      "fts_top": null,
+      "token_top": "urfu-hours",
+      "query_embed_ms": 17.811099998652935
+    }
+  ]
+}

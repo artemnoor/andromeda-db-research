@@ -17,8 +17,10 @@ CREATE TABLE r041.fact_version (
 CREATE TABLE r041.receipt (
     organization text, subject text, predicate text, version text,
     digest text NOT NULL, accepted_at timestamptz NOT NULL DEFAULT clock_timestamp(), actor name NOT NULL,
+    predecessor text,
     PRIMARY KEY (organization,subject,predicate,version),
-    FOREIGN KEY (organization,subject,predicate,version) REFERENCES r041.fact_version
+    FOREIGN KEY (organization,subject,predicate,version) REFERENCES r041.fact_version,
+    FOREIGN KEY (organization,subject,predicate,predecessor) REFERENCES r041.receipt
 );
 CREATE TRIGGER fact_immutable BEFORE UPDATE OR DELETE ON r041.fact_version
 FOR EACH ROW EXECUTE FUNCTION r041.immutable();
@@ -42,20 +44,41 @@ BEGIN
         RAISE EXCEPTION 'canonical version replay conflict' USING ERRCODE='23514';
     END IF;
 END $$;
-CREATE FUNCTION a041.accept_fact(org text, subj text, pred text, ver text, expected text)
+CREATE FUNCTION a041.accept_fact(org text, subj text, pred text, ver text, expected text, previous text DEFAULT NULL)
 RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE actual text;
+DECLARE actual text; period daterange; accepted_version text; latest_overlap text;
 BEGIN
     PERFORM r041.authorize(org,'edit');
-    SELECT r041.digest(f.value) INTO STRICT actual FROM r041.fact_version f
+    PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array('fact',org,subj,pred)::text,0));
+    SELECT r041.digest(f.value),f.effective INTO STRICT actual,period FROM r041.fact_version f
         JOIN r041.predicate p ON p.id=f.predicate
         WHERE (f.organization,f.subject,f.predicate,f.version)=(org,subj,pred,ver)
         AND jsonb_typeof(f.value)=CASE p.value_kind WHEN 'text' THEN 'string' ELSE p.value_kind END;
     IF expected IS DISTINCT FROM actual THEN
         RAISE EXCEPTION 'canonical digest mismatch' USING ERRCODE='23514';
     END IF;
-    INSERT INTO r041.receipt(organization,subject,predicate,version,digest,actor)
-        VALUES (org,subj,pred,ver,actual,session_user) ON CONFLICT DO NOTHING;
+    SELECT predecessor INTO accepted_version FROM r041.receipt r
+        WHERE (r.organization,r.subject,r.predicate,r.version)=(org,subj,pred,ver);
+    IF FOUND THEN
+        IF accepted_version IS DISTINCT FROM previous THEN
+            RAISE EXCEPTION 'fact replay changed predecessor' USING ERRCODE='23514';
+        END IF;
+        RETURN actual;
+    END IF;
+    SELECT r.version INTO latest_overlap FROM r041.receipt r JOIN r041.fact_version f
+       USING (organization,subject,predicate,version)
+       WHERE (r.organization,r.subject,r.predicate)=(org,subj,pred) AND f.effective && period
+       ORDER BY r.accepted_at DESC,r.version DESC LIMIT 1;
+    IF latest_overlap IS DISTINCT FROM previous THEN
+        RAISE EXCEPTION 'overlapping accepted fact requires current predecessor' USING ERRCODE='23514';
+    END IF;
+    IF previous IS NOT NULL AND NOT EXISTS (
+        SELECT 1 FROM r041.fact_version f WHERE (f.organization,f.subject,f.predicate,f.version)=(org,subj,pred,previous)
+                            AND f.effective @> period) THEN
+        RAISE EXCEPTION 'correction spans beyond its predecessor period' USING ERRCODE='23514';
+    END IF;
+    INSERT INTO r041.receipt(organization,subject,predicate,version,digest,actor,predecessor)
+        VALUES (org,subj,pred,ver,actual,session_user,previous);
     RETURN actual;
 END $$;
 CREATE FUNCTION a041.fact_at(org text, subj text, pred text, valid_on date, knowledge_at timestamptz)

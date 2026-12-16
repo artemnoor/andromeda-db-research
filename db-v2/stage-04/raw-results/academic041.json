@@ -1,0 +1,26 @@
+{
+  "same_national_code_in_two_organizations": true,
+  "cohort_specific_curriculum": {
+    "plan": "plan-v1",
+    "items": [
+      {
+        "unit": "academic_hour",
+        "label": "known",
+        "semester": 1,
+        "workload": 0
+      },
+      {
+        "unit": null,
+        "label": "unknown",
+        "semester": 2,
+        "workload": null
+      }
+    ],
+    "evidence": "fixture-plan"
+  },
+  "joint_program_single_scope_denial": true,
+  "joint_program_two_grants": true,
+  "joint_program_expired_hidden": true,
+  "saved_guidance_subject_scope_expiry_revocation": true,
+  "data_kind": "synthetic"
+}

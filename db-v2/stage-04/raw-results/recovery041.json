@@ -1,0 +1,11 @@
+{
+  "logical_bytes": 287627,
+  "logical_restore_seconds": 0.7993240000214428,
+  "pitr_seconds_to_verified_promotion": 3.5654408000409603,
+  "pitr_lsn": "0/40007F0",
+  "excluded_later_release_revocations": 1,
+  "runtime_scram_permissions_restored": true,
+  "canonical_manifest_digest_match": true,
+  "projection_rebuilt": true,
+  "evidence_reimport_idempotent": true
+}

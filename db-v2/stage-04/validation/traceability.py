@@ -20,6 +20,86 @@ RECOVERY = "raw-results/recovery.json"
 DERIVED = "raw-results/derived.json"
 AUDITOR = "raw-results/auditor-baseline.json"
 EXTENSIONS = "raw-results/extensions.json"
+RUNTIME041 = "raw-results/runtime041.json"
+BMSTU041 = "raw-results/bmstu041.json"
+RECOVERY041 = "raw-results/recovery041.json"
+ACADEMIC041 = "raw-results/academic041.json"
+SEARCH041 = "raw-results/search041.json"
+
+REMEDIATION = {
+    20: ("Runtime refuses forged metadata and direct receipt writes; digest, rollback, replay, and retrospective predecessor exercised.",
+         "Real canonical owners and full structured value coverage pending."),
+    21: ("All seven kinds called through SCRAM API; accepted checksum anchored, conflicting set evidence refused, complex containment abstains.",
+         "General subset consistency, all proof states and official trusted acquisition pending."),
+    22: ("Trusted versioned policy, immutable manifests, review races, rollback, stale projection and revoke exercised through real roles.",
+         "Full academic policy registry and concurrent activation matrix pending."),
+    26: ("Range exclusion, stale replacement, rollback to a new version, direct writes and replay checked.",
+         "Additional units, relation extensions and multiple definition contexts still partial."),
+}
+SC041 = {
+    10: (BMSTU041,"All pool links and real Stage 02 oracle replay; v3 fixture shares one pool across two targets."),
+    11: (BMSTU041,"Joint all-pools estimate stays indeterminate with lower bound 173."),
+    26: (RECOVERY041,"A real guarded release survives PITR; SCRAM rights, manifest and projection rebuild checked."),
+    23: (SEARCH041,"Pinned E5 prepared vectors and revoked-reader gate tested; stale-token distributed case pending."),
+    29: (ACADEMIC041,"Two eligible organizations required for synthetic joint agreement; official agreement missing."),
+    32: (RUNTIME041,"Runtime rejects digest mismatch and direct writes; canonical history read returns the referenced value."),
+    33: (RUNTIME041,"Trusted source anchor, census, scope, contradiction, and revocation tests; full v3 proof state matrix pending."),
+    34: (RUNTIME041,"Database policy is required; cross-version and inconsistent activation refused; rollback replay tested."),
+    40: (RUNTIME041,"Single-property typed replacement is serialized; overlap, stale and wrong-context correction rejected."),
+}
+COMP041 = {
+    "core.joint_agreement":("r041.joint_program",ACADEMIC041),
+    "prg.implementation":("r041.program_variant",ACADEMIC041),
+    "prg.program":("r041.academic_program and lab.program",ACADEMIC041),
+    "car.saved_result":("r041.saved_guidance",ACADEMIC041),
+    "cur.curriculum_plan":("r041.curriculum_version and lab.plan",ACADEMIC041),
+    "cur.plan_component":("r041.curriculum_item and lab.plan_item",ACADEMIC041),
+    "prg.direction":("bm041.direction",BMSTU041),
+    "adm.entrance_exam":("bm041.exam",BMSTU041),
+    "adm.requirement_rule_set":("bm041.requirement",BMSTU041),
+    "adm.requirement_node":("bm041.requirement_node",BMSTU041),
+    "adm.achievement_rule":("bm041.achievement",BMSTU041),
+    "cur.discipline":("bm041.course",BMSTU041),
+    "cur.curriculum_revision":("bm041.plan_identity_evidence",BMSTU041),
+    "prv.observation":("bm041.source_row; original edition bytes",BMSTU041),
+    "prv.accepted_fact":("r041.fact_version and r041.receipt",RUNTIME041),
+    "prv.completeness_proof":("r041.proof_anchor and r041.seat_approval",RUNTIME041),
+    "adm.seat_allocation":("r041.distribution",RUNTIME041),
+    "adm.allocation_relation":("r041.distribution_relation",RUNTIME041),
+    "adm.seat_aggregate":("a041.calculate_seats",RUNTIME041),
+    "pub.release":("r041.release and r041.policy",RUNTIME041),
+    "pub.release_manifest_entry":("r041.publication_component",RUNTIME041),
+    "pub.release_validation":("r041.release_review",RUNTIME041),
+    "pub.release_activation":("r041.release_head and r041.release_event",RUNTIME041),
+    "pub.publication_event":("r041.release_event and r041.projected_event",RUNTIME041),
+    "gov.permission_grant":("r041.access and a041.deliver",RUNTIME041),
+    "search.embedding":("Prepared normalized E5 vectors",SEARCH041),
+    "ext.typed_extension_value":("r041.extension_value",RUNTIME041),
+    "ext.extension_definition":("r041.extension_definition",RUNTIME041),
+}
+VERIFY041 = {
+    "REQ-PRG-04":("PARTIAL",ACADEMIC041,"Synthetic same-code variants and dual-agreement permission; real joint program absent."),
+    "REQ-CUR-02":("PARTIAL",ACADEMIC041,"Explicit cohort read via app role with known zero distinct from unknown."),
+    "REQ-CAR-04":("PARTIAL",ACADEMIC041,"Versioned saved outcome with owner, expiry and revoke; retention schedule and physical purge pending."),
+    "INV-ADM-001":("PARTIAL",RUNTIME041,"Twelve-dimension scope equality and campaign fixture checked."),
+    "INV-ADM-002":("PARTIAL",RUNTIME041,"Disjoint union, equality contradiction and unsupported containment tested."),
+    "INV-ADM-003":("PARTIAL",BMSTU041,"81 real trees round-trip including leaves and OR count. Exception evaluator pending."),
+    "INV-ADM-006":("PASS",BMSTU041,"SQL and Stage 02 agree on physical pool rows and link cardinality without multiplying places."),
+    "INV-ADM-007":("PASS",BMSTU041,"32 stated zeros and 50 unknown quantities preserved and separately observed."),
+    "INV-PRV-001":("PARTIAL",RUNTIME041,"Canonical digest and immutable receipt under independent runtime grants."),
+    "INV-TMP-002":("PARTIAL",RUNTIME041,"Historical and current values differ correctly for a verified one-predecessor correction."),
+    "INV-PUB-001":("PARTIAL",RUNTIME041,"Runtime primary-key head and immutable manifest; multi-organization fixture incomplete."),
+    "INV-PUB-002":("PARTIAL",RECOVERY041,"Historical release restored with verified authorization and immutable artifact digest."),
+    "INV-EXT-001":("PARTIAL",RUNTIME041,"Single numeric property with explicit context version and range exclusion."),
+    "INV-EXT-002":("PARTIAL",RUNTIME041,"Closed historical range preserved after concurrent replacement and restore-as-new."),
+    "REQ-ADM-04":("PARTIAL",BMSTU041,"Source trees and ranks round-trip; exception application incomplete."),
+    "REQ-ADM-06":("PARTIAL",RUNTIME041,"Pools/dedicated/observed scoped fixtures and role boundary tested."),
+    "REQ-ADM-07":("PARTIAL",RUNTIME041+";"+BMSTU041,"Seven query inputs, safe indeterminate for unsupported corpus, BMSTU conservative oracle."),
+    "REQ-PRV-04":("PASS",RUNTIME041+";"+BMSTU041,"Unanchored, revoked, missing-corpus coverage and real unknown union return no exact value."),
+    "REQ-UNC-02":("PASS",RUNTIME041+";"+BMSTU041,"Explicit partial bounds and indeterminate output, persisted evidence kept separate."),
+    "REQ-PUB-01":("PARTIAL",RUNTIME041,"Separate prepare/review/activate, policy versions and replay exercised."),
+    "REQ-PUB-03":("PARTIAL",RECOVERY041,"Publication event and manifest retained across restored history; formal decisions incomplete."),
+}
 
 # Status is assigned to the original criterion, not to the evidence file or test process.
 EX = [
@@ -156,10 +236,33 @@ def experiments():
                   independent_oracle=fields[5],parameters=fields[6],expected=fields[8],base_sha=BASE,
                   environment="environment.md; PostgreSQL 16.12 for DB trials", command=f"python db-v2/stage-04/{cmd}",
                   actual=actual,raw=evidence,metrics=evidence,limitations=limit,status=status)
+        body["baseline_stage04_status"]=status
+        if number in REMEDIATION and (STAGE/RUNTIME041).exists():
+            trial,residual=REMEDIATION[number]
+            body.update(status="PARTIAL",actual=trial,limitations=residual,
+                        command="python db-v2/stage-04/tests/runtime041.py")
+            body["raw"] += ";"+RUNTIME041
+        if number in (2,3,4,21) and (STAGE/BMSTU041).exists():
+            body["raw"] += ";"+BMSTU041
+        if number==11 and (STAGE/RECOVERY041).exists():
+            body.update(actual="Second recovery of guarded release verified SCRAM rights, manifest and projection.",
+                        limitations="Independent production archive and full source-loss matrix pending.",
+                        command="python db-v2/stage-04/tests/recovery041.py")
+            body["raw"] += ";"+RECOVERY041
+        if number==12 and (STAGE/SEARCH041).exists():
+            body.update(actual="Pinned E5, lexical and FTS ranked a frozen Russian set after gated PostgreSQL read.",
+                        limitations="Small labeled fixture, caller-supplied scope; no broad recall/precision or vector deployment study.",
+                        command="python db-v2/stage-04/tests/search041.py")
+            body["raw"] += ";"+SEARCH041
+        if number==16:
+            for f in ("raw-results/benchmark-stage041-full-100.json","raw-results/benchmark-stage041-full-30.json",
+                      "raw-results/benchmark-stage041-paired.json"):
+                if (STAGE/f).is_file():
+                    body["raw"] += ";"+f
         long=STAGE/"raw-results/benchmark-one-long-window.json"
         if number in (16,28) and long.exists():
             body["raw"] += ";raw-results/benchmark-one-long-window.json"
-            body["metrics"]=body["raw"]
+        body["metrics"]=body["raw"]
         body["defects"]={19:"D04-06",20:"D04-04",21:"D04-01;D04-02;D04-03;D04-08",
                          22:"D04-05",23:"D04-10",26:"D04-12"}.get(number,"")
         runs.append(body)
@@ -181,12 +284,18 @@ def matrices():
             candidates=sorted(c for c in COMPONENTS
                               if re.search(r"(?<![\w.])"+re.escape(c)+r"(?!\w)",row.get("logical_components")
                                            or row.get("logical_component","")))
+            observed=VERIFY041.get(row[key])
+            if observed and not all((STAGE/path).exists() for path in observed[1].split(";")):
+                observed=None
             result.append({key:row[key],"upstream_record":f"../stage-03/{source}",
                            "candidate_components":";".join(candidates),
-                           "stage04_evidence":"component-representation.csv" if candidates else "",
-                           "status":"PARTIAL" if candidates else "BLOCKED",
-                           "limitations":"Shared component evidence only; criterion is not individually verified."
-                           if candidates else "No individually verified Stage 04 result; consult the upstream criterion."})
+                           "stage04_evidence":observed[1] if observed else "component-representation.csv" if candidates else "",
+                           "status":observed[0] if observed else "PARTIAL" if candidates else "BLOCKED",
+                           "limitations":observed[2] if observed else (
+                               "Criterion not separately executed: "+(row.get("verification_method")
+                                   or row.get("stage04_validation") or row.get("required_stage04_validation")
+                                   or row.get("required_stage04_test") or row.get("description") or row.get("title",""))
+                           )})
         assert len({r[key] for r in result})==size
         write(output,result,size)
 
@@ -196,6 +305,9 @@ def manifest_tables():
     for row in read(UPSTREAM,"logical-entities.csv"):
         key=row["logical_id"]
         physical=COMPONENTS.get(key,"")
+        added=COMP041.get(key)
+        if added and (STAGE/added[1]).exists():
+            physical=added[0]
         kind=row["representation_kind"]
         reason = "Subset represented with PostgreSQL objects; full attribute parity unverified."
         if physical.startswith("isolated "):
@@ -208,12 +320,19 @@ def manifest_tables():
                 "optional_extension":"Optional typed boundary; no specific component instance or contract tested.",
             }.get(kind,"Storage or mechanism omitted from the current experimental implementation; needs a dedicated trial.")
         data.append({"logical_id":key,"representation_kind":kind,"storage_responsibility":row["storage_responsibility"],
-                     "candidate_object":physical,"status":"PARTIAL" if physical else "BLOCKED","scope":reason})
+                     "candidate_object":physical,"status":"PARTIAL" if physical else "BLOCKED","scope":reason,
+                     "stage041_evidence":added[1] if added and (STAGE/added[1]).exists() else ""})
     write("component-representation.csv",data,101)
     out=[]
     for row in read(UPSTREAM,"stage04-scenarios.csv"):
         n=int(row["scenario_id"].split("-")[1])
         status,evidence,actual=SC[n]
+        row["baseline_stage04_status"]=status
+        added=SC041.get(n)
+        if added and (STAGE/added[0]).exists():
+            status="PARTIAL"
+            evidence=";".join(filter(None,(evidence,added[0])))
+            actual=added[1]
         row.update(status=status,evidence=evidence,actual_result=actual,verification_level="Stage 04 score applies to stated scope")
         out.append(row)
     write("scenario-results.csv",out,42)
@@ -245,4 +364,5 @@ if __name__=="__main__":
     matrices()
     manifest_tables()
     verify()
-    print(json.dumps({"experiments":counts,"scenarios":dict(Counter(r[0] for r in SC.values()))},indent=2))
+    print(json.dumps({"experiments":counts,"scenarios":dict(Counter(
+        r["status"] for r in read(STAGE,"scenario-results.csv")))},indent=2))

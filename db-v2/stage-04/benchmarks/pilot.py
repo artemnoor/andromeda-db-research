@@ -132,6 +132,7 @@ def main():
     parser.add_argument("--stage041-size", type=int, choices=(30,100))
     parser.add_argument("--stage041-repeats", type=int, choices=(1,2,3), default=1)
     parser.add_argument("--stage041-pilot", action="store_true")
+    parser.add_argument("--stage041-paired", action="store_true", help="Alternating short diagnostic, not S15 acceptance")
     opts = parser.parse_args()
     sizes, rate, warmup, window, workers = ((10,), 20, 600, 300, 32) if opts.full_window else (
         (1, 10, 30, 100), 100, 1, 3, 4)
@@ -140,6 +141,11 @@ def main():
         sizes=(opts.stage041_size,)*opts.stage041_repeats
         rate,warmup,window,workers=(100,1,10,32) if opts.stage041_pilot else (100,600,300,32)
         profile=f"stage041-{'pilot' if opts.stage041_pilot else 'full'}-{opts.stage041_size}"
+    if opts.stage041_paired:
+        sizes=(30,100,100,30,30,100)
+        rate,warmup,window,workers=(100,1,10,32)
+        profile="stage041-paired"
+    sampled=opts.stage041_size or opts.stage041_paired
     results = []
     for size in sizes:
         with isolated() as cluster, cluster.connect(autocommit=True) as control:
@@ -153,21 +159,21 @@ def main():
             samples=[]
             stop=threading.Event()
             observer=threading.Thread(target=observe_window,args=(cluster,stop,samples))
-            if opts.stage041_size:
+            if sampled:
                 observer.start()
             try:
                 rows, elapsed = phase(cluster, size=size, rate=rate, secs=window, workers=workers, phase_id=1)
             finally:
                 stop.set()
-                if opts.stage041_size:
+                if sampled:
                     observer.join(timeout=20)
-            if opts.stage041_size and not samples:
+            if sampled and not samples:
                 raise RuntimeError("no resource readings")
             wal, size_after = success(control, """SELECT pg_wal_lsn_diff(pg_current_wal_insert_lsn(),%s)::bigint,
                                                    pg_database_size(current_database())""", (before,))
             written = success(control, """SELECT count(*) FROM lab.bench_projection WHERE id>=10000000""")[0]
             assert written == sum(r[1] == "transaction" and r[-2] for r in rows)
-            suffix=f"{size}-r{len(results)+1}" if opts.stage041_size else str(size)
+            suffix=f"{size}-r{len(results)+1}" if sampled else str(size)
             path = STAGE / "raw-results" / f"benchmark-{profile}-{suffix}.csv.gz"
             with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream)

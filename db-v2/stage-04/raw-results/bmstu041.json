@@ -1,0 +1,107 @@
+{
+  "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "archive": {
+    "rows": 22024,
+    "files": 28,
+    "bytes": 34466641,
+    "sha_matches_python": true
+  },
+  "baseline_typed_rows": 18186,
+  "previously_unnormalized_rows": 3838,
+  "new_typed_input_rows": {
+    "direction": 53,
+    "exam": 11,
+    "requirement": 81,
+    "achievement": 31,
+    "offer_requirement": 206,
+    "course": 750
+  },
+  "typed_input_rows_added": 1132,
+  "additional_child_rows": {
+    "exam_option": 284,
+    "requirement_node": 405,
+    "plan_identity_evidence": 152
+  },
+  "verified_requirement_tree_round_trips": 81,
+  "preserved_only_previous_residual": 2706,
+  "offerings_without_confirmed_program": 21,
+  "pool_membership_links": 2571,
+  "unknown_pool_capacities": 50,
+  "sum_rows_only": 7356,
+  "pool_set_evidence": {
+    "asserted_equality": 0,
+    "asserted_disjointness": 0,
+    "asserted_subset": 0
+  },
+  "real_aggregate": {
+    "value": null,
+    "status": "indeterminate",
+    "lower_bound": 173,
+    "upper_bound": null,
+    "reason": "no independent completeness or relationships for union; unlike scopes cannot be combined"
+  },
+  "plan_doc_editions": 0,
+  "plan_rows": 152,
+  "exam_rules_unresolved_direction": 6,
+  "pool_scalar_locators": 582,
+  "pool_list_locators": 358,
+  "relationships": {
+    "direction_has_department": {
+      "rows": 110,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "profile_is_issued_by_department": {
+      "rows": 152,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "profile_belongs_to_direction": {
+      "rows": 152,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "profile_has_profile_specific_curriculum": {
+      "rows": 152,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "offering_involves_department_as_printed": {
+      "rows": 135,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "offering_competes_in_pool": {
+      "rows": 2571,
+      "missing_source": 0,
+      "missing_target": 0
+    },
+    "offering_has_direction_exam_requirement": {
+      "rows": 206,
+      "missing_source": 0,
+      "missing_target": 0
+    }
+  },
+  "stage02_oracle": {
+    "status_counts": {
+      "exact": 890,
+      "indeterminate": 50
+    },
+    "real_union": {
+      "status": "indeterminate",
+      "value": null,
+      "lower_bound": 173,
+      "upper_bound": null,
+      "completeness": "unknown",
+      "included_count": 940,
+      "excluded_count": 0,
+      "uncertain_count": 0,
+      "reasons": [
+        "unresolved_overlap_between_maximal_allocations"
+      ]
+    },
+    "offering_counts": {
+      "indeterminate": 127
+    }
+  }
+}

@@ -6,8 +6,10 @@ from psycopg import sql
 
 from lab import HERE, deploy
 
-ACTIONS={"importer":"ingest","editor":"edit","reviewer":"review","publisher":"publish","reader":"read"}
-GROUPS={"importer":"import","editor":"editor","reviewer":"review","publisher":"publish","reader":"reader"}
+ACTIONS={"importer":"ingest","editor":"edit","reviewer":"review","publisher":"publish","reader":"read",
+         "projector":"project"}
+GROUPS={"importer":"import","editor":"editor","reviewer":"review","publisher":"publish","reader":"reader",
+        "projector":"project"}
 
 
 def deploy_runtime(conn):

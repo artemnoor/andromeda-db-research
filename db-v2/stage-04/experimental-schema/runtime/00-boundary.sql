@@ -10,7 +10,8 @@ REVOKE ALL ON SCHEMA public, proto, lab FROM PUBLIC;
 CREATE TABLE r041.organization (id text PRIMARY KEY);
 CREATE TABLE r041.access (
     actor name NOT NULL, organization text REFERENCES r041.organization NOT NULL,
-    capability text NOT NULL CHECK (capability IN ('ingest','edit','review','publish','read')),
+    capability text NOT NULL CHECK (capability IN ('ingest','edit','review','publish','read','project')),
+    validity tstzrange NOT NULL DEFAULT tstzrange(NULL,NULL) CHECK (NOT isempty(validity)),
     PRIMARY KEY (actor,organization,capability)
 );
 CREATE FUNCTION r041.authorize(org text, action text) RETURNS void
@@ -22,7 +23,7 @@ BEGIN
     -- Serialize grants/revokes and emission for this organization until commit.
     PERFORM pg_advisory_xact_lock_shared(hashtextextended('a041-access:' || org,0));
     IF NOT EXISTS (SELECT 1 FROM r041.access WHERE actor=session_user AND organization=org
-                  AND capability=action) THEN
+                  AND capability=action AND validity @> clock_timestamp()) THEN
         RAISE insufficient_privilege USING MESSAGE='organization capability is required';
     END IF;
 END $$;

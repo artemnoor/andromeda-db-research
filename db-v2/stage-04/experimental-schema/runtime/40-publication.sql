@@ -10,6 +10,15 @@ CREATE TABLE r041.policy_head (
 );
 CREATE TRIGGER policy_immutable BEFORE UPDATE OR DELETE ON r041.policy
 FOR EACH ROW EXECUTE FUNCTION r041.immutable();
+CREATE TABLE r041.policy_requirement (
+    organization text, channel text, policy_version text, kind text,
+    required_version text NOT NULL, dependent_kinds text[] NOT NULL,
+    PRIMARY KEY (organization,channel,policy_version,kind),
+    FOREIGN KEY (organization,channel,policy_version) REFERENCES r041.policy,
+    CHECK (array_position(dependent_kinds,NULL) IS NULL)
+);
+CREATE TRIGGER policy_requirement_immutable BEFORE UPDATE OR DELETE ON r041.policy_requirement
+FOR EACH ROW EXECUTE FUNCTION r041.immutable();
 CREATE TABLE r041.publication_component (
     organization text REFERENCES r041.organization, id text, kind text NOT NULL, version text NOT NULL,
     evidence text NOT NULL, dependencies text[] NOT NULL CHECK (array_position(dependencies,NULL) IS NULL),
@@ -67,6 +76,25 @@ BEGIN
        OR EXISTS (SELECT 1 FROM r041.publication_component c WHERE c.organization=org AND c.id=ANY(items)
                   AND NOT c.dependencies <@ items) THEN
         RAISE EXCEPTION 'incomplete or non-closed manifest' USING ERRCODE='23514';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM unnest(required) kind(id) WHERE NOT EXISTS (
+            SELECT 1 FROM r041.policy_requirement p JOIN r041.publication_component c
+                ON (c.organization,c.kind,c.version)=(p.organization,p.kind,p.required_version)
+            WHERE (p.organization,p.channel,p.policy_version,p.kind)=(org,ch,policy_ver,kind.id)
+            AND c.id=ANY(items) AND p.dependent_kinds <@ ARRAY(
+                SELECT dep.kind FROM r041.publication_component dep
+                WHERE dep.organization=org AND dep.id=ANY(c.dependencies)))) THEN
+        RAISE EXCEPTION 'manifest version or dependency policy mismatch' USING ERRCODE='23514';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM r041.publication_component c WHERE c.organization=org AND c.id=ANY(items)
+          AND NOT EXISTS (SELECT 1 FROM r041.policy_requirement p WHERE
+             (p.organization,p.channel,p.policy_version,p.kind,p.required_version)
+                     =(org,ch,policy_ver,c.kind,c.version)
+             AND p.dependent_kinds <@ ARRAY(SELECT d.kind FROM r041.publication_component d
+                       WHERE d.organization=org AND d.id=ANY(c.dependencies)))) THEN
+        RAISE EXCEPTION 'manifest contains an unapproved version or dependency' USING ERRCODE='23514';
     END IF;
     RETURN r041.digest(jsonb_build_array(org,ch,policy_ver,manifest));
 END $$;
@@ -136,6 +164,7 @@ CREATE FUNCTION a041.emit_release(org text,ch text) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 BEGIN
     PERFORM r041.authorize(org,'read');
+    PERFORM pg_advisory_xact_lock_shared(hashtextextended(jsonb_build_array('release',org,ch)::text,0));
     RETURN (SELECT h.version FROM r041.release_head h JOIN r041.release r USING (organization,channel,version)
               JOIN r041.policy_head p ON (p.organization,p.channel,p.version)=(r.organization,r.channel,r.policy_version)
               WHERE (h.organization,h.channel)=(org,ch));

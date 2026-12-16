@@ -12,11 +12,11 @@
     "without_predecessor": "23P01",
     "race": [
       {
-        "value": "v2a"
-      },
-      {
         "error": "23514",
         "message": "stale or invalid predecessor"
+      },
+      {
+        "value": "v2b"
       }
     ],
     "history": [
@@ -27,10 +27,10 @@
         10
       ],
       [
-        "v2a",
+        "v2b",
         "2026-02-01",
         "2026-03-01",
-        11
+        12
       ],
       [
         "v3",
@@ -47,24 +47,24 @@
         "rule": "seat-aggregation-v3",
         "value": 10,
         "status": "exact",
-        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
         "included_allocations": [
           "P1"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
       },
       "accessible_competition_capacity": {
         "rule": "seat-aggregation-v3",
         "value": 30,
         "status": "exact",
-        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
         "included_allocations": [
           "P1",
           "P2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
       },
       "dedicated_allocation": {
         "value": null,
@@ -74,13 +74,13 @@
         "rule": "seat-aggregation-v3",
         "value": 8,
         "status": "exact",
-        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
         "included_allocations": [
           "D1",
           "D2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
       },
       "aggregate_capacity": {
         "rule": "seat-aggregation-v3",
@@ -93,24 +93,24 @@
         "rule": "seat-aggregation-v3",
         "value": 6,
         "status": "exact",
-        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
         "included_allocations": [
           "O1",
           "O2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
       },
       "single_allocation": {
         "rule": "seat-aggregation-v3",
         "value": 3,
         "status": "exact",
-        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
         "included_allocations": [
           "D1"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
       }
     },
     "after_revocation": {
@@ -118,7 +118,16 @@
       "reason": "revoked",
       "status": "indeterminate"
     },
-    "source_digest": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c"
+    "source_digest": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+    "reverse_equal_disjoint_rejected": true,
+    "overfull_disjoint_children_rejected": true,
+    "unanchored_checksum_rejected": true,
+    "three_child_fixture": {
+      "value": null,
+      "reason": "subset_consistency_unproven",
+      "status": "indeterminate"
+    },
+    "old_corpus_no_exact_after_new_activation": true
   },
   "EX-22": {
     "required_kinds": [
@@ -131,6 +140,18 @@
     ],
     "deduplicated_activation_events": 3,
     "rollback": "v1",
-    "revoked_read": null
+    "revoked_read": null,
+    "projection_event_counts": {
+      "applied": 2,
+      "stale": 1
+    },
+    "projector_rollback_zero_effect": true,
+    "fresh_search_and_export": true,
+    "old_export_chunk_denied": true
+  },
+  "D04-10": {
+    "read_waited_for_concurrent_revoke": true,
+    "post_commit": "42501",
+    "expired_grant": "42501"
   }
 }

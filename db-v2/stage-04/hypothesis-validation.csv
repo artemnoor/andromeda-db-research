@@ -1,49 +1,49 @@
 hypothesis_id,upstream_record,candidate_components,stage04_evidence,status,limitations
-H01.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H01.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H01.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H02.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H02.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H03.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H03.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H04.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H04.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H05.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H05.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H06.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H06.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H07.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H07.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H08.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H08.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H09.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H09.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H09.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H10.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H10.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H11.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H11.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H12.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H12.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H12.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H13.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H13.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H14.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H14.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H15.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H15.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H15.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H16.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H16.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H16.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H17.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H17.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H17.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H18.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H18.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H19.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H19.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H20.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H20.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H21.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
-H21.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+H01.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: T45/new university; manual review effort; reuse/conflict cases
+H01.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Negative tie-group display; no auto merge test
+H01.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Reverse groups 2/10/50; preserve edits; time measurement
+H02.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Bulk insert/copy overhead; constraint bypass paths; perf on target volume
+H02.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Permutation determinism; wrong-package negative; volume
+H03.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Batch header change scope isolation; rollback/rollback with new edit
+H03.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 12 missing-context cases; API validation; unknown/expired
+H04.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Boundary/known_at matrix; real volume/WAL/storage; PG16
+H04.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Replay 0..N events; restore; idempotency; storage
+H05.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Only provenance capture experiment if needed
+H05.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Only if provenance query latency bottleneck proven
+H06.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Same document number two issuers; permutation; conflict
+H06.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 20 replacement pairs/20 ambiguous; permutation; policy version
+H07.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: All AP fixtures/API; missing coverage; unknown relations; real BMSTU
+H07.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 74/75/76 operator change; exception change; old version replay
+H08.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Eight authors concurrent; stale base; retry; S19
+H08.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S19 five editors; conflict rates; lock alternatives
+H09.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 1%/10%/100% changes vs full oracle; projection freshness/access
+H09.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Handler stop/duplicate 3x; no double apply; recovery
+H09.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 100 universities/500 changes; manifest equality; cross-org joint program
+H10.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 48 comparisons across 8 channels/3 roles; negative bypass; owner/SECURITY DEFINER threat
+H10.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Delayed rebuild 60s/100 queries post revoke; cache/search/export
+H11.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: PITR restore; missing PDF detection; 3 restores; RPO/RTO drills
+H11.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Rebuild same package twice; digest equality; idempotent double apply
+H12.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,"Criterion not separately executed: If considered, measure type/constraint extraction/ER staffing; Stage04"
+H12.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S10 extension scenarios; unapproved negative; search/access
+H12.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: T45 new university blind; adapter contract; old consumers unchanged
+H13.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Permutation/duplicate terms; rename label; filter stability
+H13.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: 20 concurrent proposals; human duplicate search time
+H14.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: New layouts; failed selector isolation; T45
+H14.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Measure manual minutes/layouts if proposed
+H15.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Adversarial extra sections/footnotes; false acceptance negative
+H15.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,"Criterion not separately executed: If used, compare candidates only; no auto truth"
+H15.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Layout-specific evaluation if needed
+H16.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Only if chosen physical search option; compare
+H16.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Search quality/unknown refusal/access/revocation/load/stale vectors; real corpus
+H16.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Optional comparison only if needed
+H17.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Projection contract tests; full recompute equality
+H17.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Physical index benchmarks Stage05
+H17.3,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Physical key benchmark Stage05
+H18.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Migration dry-run/rollback; reads before switch; locks
+H18.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Old filter/link compatibility; latency overhead
+H19.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S17 rates/workloads
+H19.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S17/routing experiment
+H20.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Graph depth/branching load; access per path
+H20.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: Measure WAL/write cost (~36%) vs latency; access revocation
+H21.1,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S19 five editors; editor.html logs
+H21.2,../stage-03/hypothesis-adoption.csv,,,BLOCKED,Criterion not separately executed: S19 five editors; error detection
