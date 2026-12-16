@@ -1,0 +1,1 @@
+M1-M3 pytest: 10 passed in 31.96s (PostgreSQL 16.12 disposable cluster)

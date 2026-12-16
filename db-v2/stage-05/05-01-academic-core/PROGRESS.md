@@ -5,7 +5,7 @@
 | M0 — входной контроль | PASS | SHA/версии/checksums проверены; PG 16.12 изолирован; `core043.py` и `independent043.py` воспроизведены | `evidence/m0-input-control.md`, `raw-results/m0/` |
 | M1 — физический фундамент | PASS | `0001_foundation`: схемы gov/ing/idn/prv, guard окружения/БД/маркера/PG16.12, temporal/provenance/auth/idempotency; pytest M1 4 passed | `backend/db_v2` (product), `raw-results/m1/` |
 | M2 — организационное ядро | PASS | `0002_org_core`: organization/external_organization/org_unit/campus/designation/typed org_relation/joint_agreement/campus_organization; временные циклы + advisory lock; pytest M2 3 passed (вкл. конкурентный A→B/B→A) | `backend/db_v2` (product), `raw-results/m2/` |
-| M3 — академические программы | PLANNED | — | — |
+| M3 — академические программы | PASS | `0003_academic`: taxonomy/version/category, classifier_entry, education_standard, direction, program/profile/implementation, program_owner/unit/implementation_unit/campus/participant/relation; неизвестные значения; joint-программа/реализация; pytest M3 3 passed | `backend/db_v2` (product), `raw-results/m3/` |
 | M4 — идентичность и история | PLANNED | — | — |
 | M5 — импорт и первый выпуск | PLANNED | — | — |
 | M6 — интеграционные испытания и приёмка | PLANNED | — | — |
