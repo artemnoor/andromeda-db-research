@@ -1,0 +1,1 @@
+M1+M2 pytest: 7 passed in 25.05s (PostgreSQL 16.12 disposable cluster)

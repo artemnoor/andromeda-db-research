@@ -1,8 +1,8 @@
 # Stage 05.1 — TASK_STATE
 
-- Текущий блок: M2 — организационное ядро.
-- Завершено: M0, M1.
-- Следующий шаг: реализовать `0002_org_core` (core.organization/external_organization/org_unit/campus/designation/org_relation/joint_agreement/campus_organization), версии с provenance, циклы с учётом времени и advisory-lock, тесты M2; закоммитить.
+- Текущий блок: M3 — академические программы.
+- Завершено: M0, M1, M2.
+- Следующий шаг: реализовать `0003_academic` (cls taxonomy/version/category, prg classifier_entry/education_level/study_form/direction/education_standard/program/profile/implementation + связи program_owner/program_unit/implementation_unit/implementation_campus/participant/program_relation, циклы taxonomy/successor, joint-программа, неизвестные значения), модели, тесты M3; закоммитить.
 - Открытые риски: объём SQL-функций и строгое разделение ролей; необходимость bootstrap-ролей вне миграций; commit visibility window (recorded_at ≠ commit) остаётся документированным ограничением.
 - Репозитории:
   - research: `D:\andromeda-stage05-research` (`db-v2/stage-05-physical-implementation`), база `49935b7`.
