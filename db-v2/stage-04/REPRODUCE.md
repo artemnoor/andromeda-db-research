@@ -24,6 +24,7 @@ python db-v2/stage-04/adapters/universities.py
 python db-v2/stage-04/adapters/taxonomy.py
 python db-v2/stage-04/tests/transactions.py
 python db-v2/stage-04/tests/extensions.py
+python db-v2/stage-04/tests/runtime041.py
 python db-v2/stage-04/benchmarks/derived.py
 python db-v2/stage-04/validation/recovery.py
 python db-v2/stage-04/benchmarks/pilot.py

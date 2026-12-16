@@ -1,0 +1,136 @@
+{
+  "EX-20": {
+    "direct_receipt": "42501",
+    "rollback_deleted_receipt": true,
+    "concurrent_receipts": 1,
+    "historical": 12,
+    "latest": 13,
+    "unknown_period_excluded": true,
+    "test_versions": 3
+  },
+  "EX-26": {
+    "without_predecessor": "23P01",
+    "race": [
+      {
+        "value": "v2a"
+      },
+      {
+        "error": "23514",
+        "message": "stale or invalid predecessor"
+      }
+    ],
+    "history": [
+      [
+        "v1",
+        "2026-01-01",
+        "2026-02-01",
+        10
+      ],
+      [
+        "v2a",
+        "2026-02-01",
+        "2026-03-01",
+        11
+      ],
+      [
+        "v3",
+        "2026-03-01",
+        null,
+        10
+      ]
+    ],
+    "status_model": "effective period"
+  },
+  "EX-21": {
+    "cases": {
+      "pool_capacity": {
+        "rule": "seat-aggregation-v3",
+        "value": 10,
+        "status": "exact",
+        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "included_allocations": [
+          "P1"
+        ],
+        "completeness_proof_ref": "C",
+        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+      },
+      "accessible_competition_capacity": {
+        "rule": "seat-aggregation-v3",
+        "value": 30,
+        "status": "exact",
+        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "included_allocations": [
+          "P1",
+          "P2"
+        ],
+        "completeness_proof_ref": "C",
+        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+      },
+      "dedicated_allocation": {
+        "value": null,
+        "status": "indeterminate"
+      },
+      "sum_dedicated_allocations": {
+        "rule": "seat-aggregation-v3",
+        "value": 8,
+        "status": "exact",
+        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "included_allocations": [
+          "D1",
+          "D2"
+        ],
+        "completeness_proof_ref": "C",
+        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+      },
+      "aggregate_capacity": {
+        "rule": "seat-aggregation-v3",
+        "value": null,
+        "status": "partial_lower_bound",
+        "lower_bound": 20,
+        "upper_bound": 38
+      },
+      "observed_enrollment": {
+        "rule": "seat-aggregation-v3",
+        "value": 6,
+        "status": "exact",
+        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "included_allocations": [
+          "O1",
+          "O2"
+        ],
+        "completeness_proof_ref": "C",
+        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+      },
+      "single_allocation": {
+        "rule": "seat-aggregation-v3",
+        "value": 3,
+        "status": "exact",
+        "corpus_checksum": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c",
+        "included_allocations": [
+          "D1"
+        ],
+        "completeness_proof_ref": "C",
+        "completeness_proof_digest": "be46117487aff7ba62766b9f4ca2e33e2019c88a2c3d422aecbbfb1e5a976484"
+      }
+    },
+    "after_revocation": {
+      "value": null,
+      "reason": "revoked",
+      "status": "indeterminate"
+    },
+    "source_digest": "94f99fe2b46d661adea30ed310ab5843c5b770e140d0253f45943c855d08824c"
+  },
+  "EX-22": {
+    "required_kinds": [
+      "organization",
+      "reference-data",
+      "program",
+      "offering",
+      "admission-policy",
+      "curriculum"
+    ],
+    "deduplicated_activation_events": 3,
+    "rollback": "v1",
+    "revoked_read": null
+  }
+}

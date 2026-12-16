@@ -1,0 +1,215 @@
+"""Exercise four original FAILs through authenticated SCRAM runtime connections."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+import sys
+import threading
+
+from psycopg.types.json import Jsonb
+
+P=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(P/"validation"))
+from cluster import isolated
+from lab import SCOPE, rejected, success
+from runtime041 import deploy_runtime, Sessions
+
+ORG="university-a"
+OTHER="university-b"
+DAY=date(2026,6,6)
+SCOPE_ARGS=("campaign",["A","B"],"[2026-01-01,2027-01-01)",ORG,"main","bachelor",
+            "full-time","budget","general","exam","corpus-v1","alloc-v1")
+KINDS=("pool_capacity","accessible_competition_capacity","dedicated_allocation","sum_dedicated_allocations",
+       "aggregate_capacity","observed_enrollment","single_allocation")
+
+
+def expect(conn, statement, params=(), state=None):
+    observed=rejected(conn,statement,params)
+    if state:
+        assert observed["sqlstate"]==state, observed
+    return observed["sqlstate"]
+
+
+def evidence(conn, edition, payload):
+    digest=hashlib.sha256(payload).hexdigest()
+    assert success(conn,"SELECT a041.ingest_evidence(%s,%s,%s,%s,%s,%s)",
+                   (ORG,edition,edition,"https://example.test/record",payload,digest))[0]==digest
+    return digest
+
+
+def race(sessions, role, statement, param_sets):
+    barrier=threading.Barrier(len(param_sets))
+
+    def apply(params):
+        import psycopg
+        with sessions.connect(role) as conn:
+            barrier.wait(timeout=10)
+            try:
+                reply=success(conn,statement,params)
+                conn.commit()
+                return {"value": reply[0]}
+            except psycopg.Error as error:
+                return {"error": error.sqlstate,"message":error.diag.message_primary}
+
+    with ThreadPoolExecutor(max_workers=len(param_sets)) as pool:
+        return list(pool.map(apply,param_sets))
+
+
+def facts(admin, sessions):
+    admin.execute("INSERT INTO r041.subject VALUES (%s,'program'),(%s,'program')",(ORG,OTHER))
+    admin.execute("INSERT INTO r041.predicate VALUES ('capacity','number'),('label','text')")
+    admin.commit()
+    with sessions.connect("importer") as conn:
+        evidence(conn,"facts-source",b"fixture official edition surrogate")
+        write="SELECT a041.import_fact(%s,%s,%s,%s,%s,%s,%s)"
+        args=(ORG,"program","capacity","v1","[2026-01-01,2027-01-01)",Jsonb(12),"facts-source")
+        q=expect(conn,"INSERT INTO r041.receipt DEFAULT VALUES",state="42501")
+        expect(conn,write,(ORG,"program","capacity","bad","[2026-01-01,2027-01-01)",Jsonb("12"),"facts-source"),"23514")
+        conn.execute(write,args)
+        conn.execute(write,args)
+        expect(conn,write,(OTHER,*args[1:]),"42501")
+    receipt="SELECT a041.accept_fact(%s,%s,%s,%s,%s)"
+    digest=hashlib.sha256(b"12").hexdigest()
+    args=(ORG,"program","capacity","v1",digest)
+    with sessions.connect("editor") as conn:
+        expect(conn,receipt,(*args[:-1],"0"*64),"23514")
+        expect(conn,receipt,(ORG,"program","label","v1",digest),"P0002")
+        expect(conn,receipt,(ORG,"missing","capacity","v1",digest),"P0002")
+        expect(conn,receipt,(OTHER,*args[1:]),"42501")
+        expect(conn,"UPDATE r041.receipt SET digest='changed'",state="42501")
+        expect(conn,"INSERT INTO proto.accepted_fact_receipt DEFAULT VALUES",state="42501")
+        assert success(conn,receipt,args)[0]==digest
+        conn.rollback()
+    assert success(admin,"SELECT count(*) FROM r041.receipt")[0]==0
+    history=race(sessions,"editor",receipt,[args,args])
+    assert history==[{"value":digest}]*2,history
+    first=success(admin,"SELECT accepted_at FROM r041.receipt")[0]
+    with sessions.connect("importer") as conn:
+        conn.execute(write,(ORG,"program","capacity","v2","[2026-05-01,2027-01-01)",Jsonb(13),"facts-source"))
+        conn.execute(write,(ORG,"program","capacity","unknown",None,Jsonb(90),"facts-source"))
+    with sessions.connect("editor") as conn:
+        for version,n in (("v2",13),("unknown",90)):
+            assert success(conn,receipt,(ORG,"program","capacity",version,hashlib.sha256(str(n).encode()).hexdigest()))[0]
+    with sessions.connect("reader") as conn:
+        old=success(conn,"SELECT a041.fact_at(%s,'program','capacity',%s,%s)",(ORG,DAY,first))[0]
+        latest=success(conn,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(ORG,DAY))[0]
+        expect(conn,"SELECT a041.fact_at(%s,'program','capacity',%s,NULL)",(ORG,DAY),"P0001")
+        expect(conn,"SELECT a041.latest_fact(%s,'program','capacity',%s)",(OTHER,DAY),"42501")
+    assert (old,latest)==(12,13)
+    assert success(admin,"SELECT count(*) FROM r041.receipt WHERE version='v1'")[0]==1
+    return {"direct_receipt":q,"rollback_deleted_receipt":True,"concurrent_receipts":1,
+            "historical":old,"latest":latest,"unknown_period_excluded":True,"test_versions":3}
+
+
+def extensions(admin,sessions):
+    admin.execute("INSERT INTO r041.extension_definition VALUES (%s,'hours','ctx-1'),(%s,'hours','ctx-2')",(ORG,ORG))
+    admin.commit()
+    call="SELECT a041.replace_extension(%s,'program','hours',%s,%s,%s,%s,%s)"
+    with sessions.connect("editor") as conn:
+        success(conn,call,(ORG,"ctx-1","v1",None,"2026-01-01",10))
+        missing=expect(conn,call,(ORG,"ctx-1","bad",None,"2026-02-01",99),"23P01")
+        expect(conn,call,(ORG,"ctx-2","bad","v1","2026-02-01",99),"23514")
+        expect(conn,"UPDATE r041.extension_value SET effective=daterange('2026-01-01',NULL)",state="42501")
+        expect(conn,"UPDATE r041.extension_definition SET context_version='forged'",state="42501")
+    race_result=race(sessions,"editor",call,[(ORG,"ctx-1",rev,"v1","2026-02-01",hours)
+                                          for rev,hours in (("v2a",11),("v2b",12))])
+    winners=[r["value"] for r in race_result if "value" in r]
+    assert len(winners)==1,race_result
+    winner=winners[0]
+    with sessions.connect("editor") as conn:
+        success(conn,call,(ORG,"ctx-1","v3",winner,"2026-03-01",10))
+        success(conn,call,(ORG,"ctx-1","v3",winner,"2026-03-01",10))
+        expect(conn,call,(ORG,"ctx-1","v3",winner,"2026-03-01",31),"23514")
+    rows=admin.execute("""SELECT revision,lower(effective)::text,upper(effective)::text,value::int
+                         FROM r041.extension_value ORDER BY lower(effective)""").fetchall()
+    assert len(rows)==3 and rows[0][2]==rows[1][1] and rows[1][2]==rows[2][1] and rows[2][3]==10
+    return {"without_predecessor":missing,"race":race_result,"history":rows,"status_model":"effective period"}
+
+
+def seats(admin,sessions):
+    scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",SCOPE_ARGS)[0]
+    rows=[dict(id=id,target=target,quantity=qty,kind=kind,beneficiaries=["A","B"] if id=="P1" else [target])
+          for id,target,qty,kind in (
+        ("P1","A",10,"pool"),("P2","B",20,"pool"),
+        ("D1","A",3,"dedicated"),("D2","B",5,"dedicated"),("O1","A",2,"observed"),("O2","B",4,"observed"))]
+    pairs=[dict(l=l,r=r,relation="disjoint") for l,r in (("P1","P2"),("D1","D2"),("O1","O2"))]
+    doc=json.dumps(dict(scope=scope_json,distributions=rows,relations=pairs),sort_keys=True).encode()
+    with sessions.connect("importer") as conn:
+        digest=evidence(conn,"seat-source",doc)
+        expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"42501")
+        conn.execute(f"SELECT a041.load_corpus(%s,'C','seat-source',{SCOPE})",(ORG,*SCOPE_ARGS))
+        expect(conn,f"SELECT a041.load_corpus(%s,'C2','seat-source',{SCOPE})",(ORG,*SCOPE_ARGS[:7],"paid",*SCOPE_ARGS[8:]),"P0001")
+    with sessions.connect("reviewer") as conn:
+        expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,"0"*64),"P0001")
+        conn.execute("SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest))
+    call=f"SELECT a041.calculate_seats(%s,'C',{SCOPE},%s,%s,%s,%s)"
+    observations={}
+    cases=[(["P1"],10),(["A","B"],30),(["A","B"],None),(["A","B"],8),(["A","B"],None),(["A","B"],6),(["D1"],3)]
+    with sessions.connect("reader") as conn:
+        for kind,(targets,oracle) in zip(KINDS,cases,strict=True):
+            result=success(conn,call,(ORG,*SCOPE_ARGS,kind,targets,DAY,"seat-aggregation-v3"))[0]
+            assert result["value"]==oracle,(kind,result)
+            observations[kind]=result
+        expect(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v2"),"P0001")
+        expect(conn,"UPDATE r041.distribution SET quantity=700",state="42501")
+    with sessions.connect("reviewer") as conn:
+        conn.execute("SELECT a041.revoke_corpus(%s,'C')",(ORG,))
+    with sessions.connect("reader") as conn:
+        after=success(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v3"))[0]
+        assert after["status"]=="indeterminate"
+    return {"cases":observations,"after_revocation":after,"source_digest":digest}
+
+
+def publication(admin,sessions):
+    kinds=("organization","reference-data","program","offering","admission-policy","curriculum")
+    admin.execute("INSERT INTO r041.policy VALUES (%s,'catalog','policy-1',%s)",(ORG,list(kinds)))
+    admin.execute("INSERT INTO r041.policy_head VALUES (%s,'catalog','policy-1')",(ORG,))
+    with admin.cursor() as cur:
+        cur.executemany("INSERT INTO r041.publication_component VALUES (%s,%s,%s,'v1','facts-source',%s)",
+            [(ORG,k,k,list(kinds[:i])) for i,k in enumerate(kinds)])
+    admin.commit()
+    prepare="SELECT a041.prepare_release(%s,'catalog',%s,%s)"
+    with sessions.connect("editor") as conn:
+        expect(conn,prepare,(ORG,"small",["organization"]),"23514")
+        expect(conn,"SELECT a041.prepare_release(%s,'missing','v1',ARRAY['organization'])",(ORG,),"P0001")
+        d1=success(conn,prepare,(ORG,"v1",list(kinds)))[0]
+        d2=success(conn,prepare,(ORG,"v2",list(reversed(kinds))))[0]
+        assert d1==d2
+    review="SELECT a041.review_release(%s,'catalog',%s,%s)"
+    assert race(sessions,"reviewer",review,[(ORG,"v1",d1)]*2)==[{"value":""}]*2
+    with sessions.connect("publisher") as conn:
+        expect(conn,"UPDATE r041.release_head SET version='v2'",state="42501")
+        expect(conn,"SELECT a041.activate(%s,'catalog','v2','x')",(ORG,),"P0001")
+        assert success(conn,"SELECT a041.activate(%s,'catalog','v1','activate-1')",(ORG,))[0]=="v1"
+    with sessions.connect("reviewer") as conn:
+        success(conn,review,(ORG,"v2",d2))
+    with sessions.connect("publisher") as conn:
+        for version,key in (("v2","activate-2"),("v1","rollback"),("v1","rollback")):
+            assert success(conn,"SELECT a041.activate(%s,'catalog',%s,%s)",(ORG,version,key))[0]==version
+    with sessions.connect("reader") as conn:
+        before=success(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,))[0]
+        assert before=="v1"
+    with sessions.connect("reviewer") as conn:
+        conn.execute("SELECT a041.revoke_release(%s,'catalog','v1')",(ORG,))
+    with sessions.connect("reader") as conn:
+        assert success(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,))[0] is None
+        conn.rollback()
+        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+        assert expect(conn,"SELECT a041.emit_release(%s,'catalog')",(ORG,),"25001")
+    assert success(admin,"SELECT count(*) FROM r041.release_event")[0]==3
+    return {"required_kinds":list(kinds),"deduplicated_activation_events":3,"rollback":before,"revoked_read":None}
+
+
+def main():
+    with isolated() as cluster, cluster.connect() as admin:
+        deploy_runtime(admin)
+        sessions=Sessions(cluster,admin,[ORG,OTHER])
+        result={"EX-20":facts(admin,sessions),"EX-26":extensions(admin,sessions),
+                "EX-21":seats(admin,sessions),"EX-22":publication(admin,sessions)}
+    (P/"raw-results/runtime041.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8",newline="\n")
+    print(json.dumps(result,indent=2))
+
+
+if __name__=="__main__":
+    main()

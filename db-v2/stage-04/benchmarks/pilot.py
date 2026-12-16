@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import threading
 import time
 
 import psycopg
@@ -110,13 +111,35 @@ def runtime(cluster):
             "client_rss_bytes": psutil.Process().memory_info().rss}
 
 
+def observe_window(cluster, stop, observations):
+    psutil.cpu_percent()
+    with cluster.connect(autocommit=True) as conn:
+        while not stop.wait(1):
+            io=psutil.disk_io_counters()
+            waits=conn.execute("""SELECT coalesce(wait_event_type,'CPU'),count(*) FROM pg_stat_activity
+                WHERE backend_type='client backend' AND pid<>pg_backend_pid() AND state='active'
+                GROUP BY 1 ORDER BY 1""").fetchall()
+            observations.append({"utc":datetime.now(timezone.utc).isoformat(),
+                "host_cpu_percent":psutil.cpu_percent(),"host_available_memory":psutil.virtual_memory().available,
+                "host_io_read_bytes":io.read_bytes if io else None,
+                "host_io_write_bytes":io.write_bytes if io else None,
+                "active_waits":dict(waits), **runtime(cluster)})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full-window", action="store_true", help="One 10-university diagnostic repeat")
+    parser.add_argument("--stage041-size", type=int, choices=(30,100))
+    parser.add_argument("--stage041-repeats", type=int, choices=(1,2,3), default=1)
+    parser.add_argument("--stage041-pilot", action="store_true")
     opts = parser.parse_args()
     sizes, rate, warmup, window, workers = ((10,), 20, 600, 300, 32) if opts.full_window else (
         (1, 10, 30, 100), 100, 1, 3, 4)
     profile = "one-long-window" if opts.full_window else "pilot"
+    if opts.stage041_size:
+        sizes=(opts.stage041_size,)*opts.stage041_repeats
+        rate,warmup,window,workers=(100,1,10,32) if opts.stage041_pilot else (100,600,300,32)
+        profile=f"stage041-{'pilot' if opts.stage041_pilot else 'full'}-{opts.stage041_size}"
     results = []
     for size in sizes:
         with isolated() as cluster, cluster.connect(autocommit=True) as control:
@@ -127,12 +150,25 @@ def main():
             before, size_before = success(control, "SELECT pg_current_wal_insert_lsn(),pg_database_size(current_database())")
             resources_before = runtime(cluster)
             started = datetime.now(timezone.utc).isoformat()
-            rows, elapsed = phase(cluster, size=size, rate=rate, secs=window, workers=workers, phase_id=1)
+            samples=[]
+            stop=threading.Event()
+            observer=threading.Thread(target=observe_window,args=(cluster,stop,samples))
+            if opts.stage041_size:
+                observer.start()
+            try:
+                rows, elapsed = phase(cluster, size=size, rate=rate, secs=window, workers=workers, phase_id=1)
+            finally:
+                stop.set()
+                if opts.stage041_size:
+                    observer.join(timeout=20)
+            if opts.stage041_size and not samples:
+                raise RuntimeError("no resource readings")
             wal, size_after = success(control, """SELECT pg_wal_lsn_diff(pg_current_wal_insert_lsn(),%s)::bigint,
                                                    pg_database_size(current_database())""", (before,))
             written = success(control, """SELECT count(*) FROM lab.bench_projection WHERE id>=10000000""")[0]
             assert written == sum(r[1] == "transaction" and r[-2] for r in rows)
-            path = STAGE / "raw-results" / f"benchmark-{profile}-{size}.csv.gz"
+            suffix=f"{size}-r{len(results)+1}" if opts.stage041_size else str(size)
+            path = STAGE / "raw-results" / f"benchmark-{profile}-{suffix}.csv.gz"
             with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream)
                 writer.writerow(("phase", "i", "operation", "queue_ms", "from_due_ms", "service_ms", "correct", "error"))
@@ -143,6 +179,12 @@ def main():
                             "wal_bytes": wal, "database_before": size_before, "database_after": size_after,
                             "resources_before": resources_before, "resources_after": runtime(cluster),
                             "raw": path.name, **metrics(rows, elapsed)})
+            if samples:
+                result=results[-1]
+                result["resource_samples"]=samples
+                result["index_sizes"]=dict(control.execute("""SELECT c.relname,pg_relation_size(c.oid)
+                    FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                    WHERE n.nspname='lab' AND c.relname LIKE 'bench%' ORDER BY c.relname""").fetchall())
         (STAGE / "raw-results" / f"benchmark-{profile}.json").write_text(
             json.dumps(results, indent=2)+"\n", encoding="utf-8")
         print(profile, size, results[-1]["ops_per_second"], results[-1]["errors"],
