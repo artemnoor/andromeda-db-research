@@ -1,0 +1,393 @@
+{
+  "fixture_base": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "academic_data": {
+    "same_code_real_program_records": 2,
+    "real_multi_unit_offering": 3,
+    "full_selected_plan_item_counts": [
+      113,
+      84,
+      131
+    ],
+    "maximum_available_plan_rows": 131,
+    "classification_source_summary": {
+      "taxonomy": {
+        "taxonomy_key": "bmstu-subject-domain-16",
+        "taxonomy_version": "v1"
+      },
+      "program_count": 152,
+      "selected_plan_count": 130,
+      "total_curriculum_rows": 14916,
+      "classified_rows": 9330,
+      "assigned_rows": 13080,
+      "review_rows": 3750
+    }
+  },
+  "first_release": {
+    "components": {
+      "campaign": 1,
+      "campus": 1,
+      "classification": 4,
+      "direction": 3,
+      "implementation": 4,
+      "institution": 1,
+      "offering": 3,
+      "org_edge": 16,
+      "plan": 3,
+      "plan_content": 3,
+      "pool": 1,
+      "pool_offer": 1,
+      "profile": 5,
+      "program": 5,
+      "rule": 1,
+      "standard": 3,
+      "taxonomy": 2,
+      "tuition": 1,
+      "unit": 5
+    },
+    "manifest": "056017afd29f1f5901a342e4829ed35ce5a7abe80609465b3efecee59e37cff2",
+    "plans": [
+      {
+        "rows": 113,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "null_semesters": 4,
+        "null_forms": 7,
+        "blocks": 0,
+        "choice_groups": 0,
+        "document_status": "original_edition_unavailable"
+      },
+      {
+        "rows": 84,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "null_semesters": 1,
+        "null_forms": 1,
+        "blocks": 0,
+        "choice_groups": 0,
+        "document_status": "original_edition_unavailable"
+      },
+      {
+        "rows": 131,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "null_semesters": 1,
+        "null_forms": 4,
+        "blocks": 0,
+        "choice_groups": 0,
+        "document_status": "original_edition_unavailable"
+      }
+    ],
+    "classification": {
+      "high_confidence_needs_review": 1,
+      "approved": 3,
+      "cross_taxonomy_rejected": true,
+      "mismatched_input_digest_rejected": true
+    },
+    "prepare_and_review_seconds": 0.17704690003301948,
+    "catalog_seconds": 0.17092059995047748,
+    "session_settings_parity": true,
+    "comparison": [
+      {
+        "program": "program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+        "category": "01",
+        "taxonomy_key": "bmstu-subject-domain-16",
+        "taxonomy_version": "v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 2
+      },
+      {
+        "program": "program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+        "category": "mathematics_statistics",
+        "taxonomy_key": "taxonomy-22",
+        "taxonomy_version": "taxonomy-22.v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 2
+      },
+      {
+        "program": "program:bmstu:27.03.01:МТ4:27.03.01-61:source:1-2",
+        "category": "03",
+        "taxonomy_key": "bmstu-subject-domain-16",
+        "taxonomy_version": "v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 1
+      }
+    ]
+  },
+  "revision_release": {
+    "components": {
+      "campaign": 1,
+      "campus": 1,
+      "classification": 4,
+      "direction": 3,
+      "implementation": 5,
+      "institution": 2,
+      "offering": 3,
+      "org_edge": 16,
+      "plan": 3,
+      "plan_content": 3,
+      "pool": 1,
+      "pool_offer": 1,
+      "profile": 5,
+      "program": 5,
+      "rule": 1,
+      "standard": 3,
+      "taxonomy": 2,
+      "tuition": 1,
+      "unit": 5
+    },
+    "manifest": "9b36fa604df2231a8ed7e8bbed2a2f90717679f2322338b2b60dce6ffae3ce76",
+    "plans": [
+      {
+        "rows": 113,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "null_semesters": 4,
+        "null_forms": 7,
+        "blocks": 1,
+        "choice_groups": 1,
+        "document_status": "experimental_revision"
+      },
+      {
+        "rows": 84,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "null_semesters": 1,
+        "null_forms": 1,
+        "blocks": 0,
+        "choice_groups": 0,
+        "document_status": "original_edition_unavailable"
+      },
+      {
+        "rows": 131,
+        "semesters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "null_semesters": 1,
+        "null_forms": 4,
+        "blocks": 0,
+        "choice_groups": 0,
+        "document_status": "original_edition_unavailable"
+      }
+    ],
+    "classification": {
+      "high_confidence_needs_review": 1,
+      "approved": 3,
+      "cross_taxonomy_rejected": true,
+      "mismatched_input_digest_rejected": true
+    },
+    "comparison": [
+      {
+        "program": "program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+        "category": "04",
+        "taxonomy_key": "bmstu-subject-domain-16",
+        "taxonomy_version": "v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 2
+      },
+      {
+        "program": "program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+        "category": "computer_science_data",
+        "taxonomy_key": "taxonomy-22",
+        "taxonomy_version": "taxonomy-22.v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 2
+      },
+      {
+        "program": "program:bmstu:27.03.01:МТ4:27.03.01-61:source:1-2",
+        "category": "04",
+        "taxonomy_key": "bmstu-subject-domain-16",
+        "taxonomy_version": "v1",
+        "known_credit_items": 1,
+        "reviewed_occurrences": 1,
+        "credits_on_reviewed_rows": 1
+      }
+    ],
+    "stable_program_uuids": true,
+    "historical_valid_period_half_open": true,
+    "changed_release_hidden_at_previous_knowledge": true,
+    "revocation_rollback_parity": true,
+    "duplicate_named_occurrences_retained": true,
+    "multiple_control_forms_retained": true,
+    "synthetic_standard_references_document": true
+  },
+  "manifest_controls": {
+    "incomplete_rejected": true,
+    "wrong_exact_plan_revision_rejected": true,
+    "dangling_reference_rejected": true,
+    "overlapping_cycle_rejected": true,
+    "path_without_simultaneous_cycle_accepted": true
+  },
+  "concurrency": {
+    "rolled_back_activation_left_no_event": true,
+    "reader_waited_for_publisher": true,
+    "reader_rejected_old_release_after_commit": true,
+    "activation_key_conflict_rejected": true,
+    "concurrent_review_results": [
+      "P0001",
+      "accepted"
+    ],
+    "recorded_review_count": 1
+  },
+  "sides": {
+    "combined_parties_received_catalog": true,
+    "denied": {
+      "lead_only": 403,
+      "expired_party": 403,
+      "partner_only": 403,
+      "unrelated": 403
+    },
+    "stale_export_denied": true,
+    "cached_and_export_denied_after_partner_revoke": true,
+    "stream_stopped_after_first_frame_on_partner_revoke": true
+  },
+  "seat_and_rule": {
+    "official_single_pool_places": 2,
+    "all_pools": "indeterminate",
+    "rule_applicability_remains_unknown": true,
+    "scoped_synthetic_rule_states": [
+      "pass",
+      "fail",
+      "unknown"
+    ]
+  },
+  "typed_extensions": {
+    "persisted": [
+      [
+        "local.badge",
+        "v1",
+        1
+      ],
+      [
+        "local.credits",
+        "v1",
+        1
+      ],
+      [
+        "local.credits",
+        "v2",
+        1
+      ],
+      [
+        "local.label",
+        "v1",
+        2
+      ],
+      [
+        "local.plan",
+        "v1",
+        1
+      ]
+    ],
+    "concurrent_single": [
+      "23P01",
+      "accepted"
+    ],
+    "negative_cases": 9,
+    "typed_kinds": [
+      "numeric",
+      "text",
+      "boolean",
+      "relation"
+    ]
+  },
+  "universal_fact_version_rows": 0,
+  "related_public_sources": {
+    "itmo_current_sha256": "97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339",
+    "itmo_cells_checked": 80,
+    "itmo_fixture_matches": 5,
+    "urfu_document_sha256": "e105426f8c9591c6c099937186b904714fc6477d1792cd4e7329bbacb206ffe7",
+    "urfu_workload_hours": 11104,
+    "etu": {
+      "etu_source_sha256": "7af353a4650cb885ef79742f64a448372861939899b82e40293e5abaa431b0ea",
+      "etu_plan_and_intake_round_trip": [
+        [
+          "8513",
+          2026
+        ],
+        [
+          "8512",
+          2025
+        ],
+        [
+          "8895",
+          2024
+        ],
+        [
+          "8903",
+          2023
+        ]
+      ],
+      "etu_duration_months": 48,
+      "etu_plan_items_unknown": true
+    },
+    "scope": "comparison of public observations, not a released multi-university corpus"
+  }
+}

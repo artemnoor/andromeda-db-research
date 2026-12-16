@@ -1,25 +1,25 @@
-obligation_id,status_041,gate_a,gate_b,gate_c,gate_d,latest_evidence,residual_criterion
-OB-01,PARTIAL,no,no,no,yes,raw-results/universities041.json,Independent blind annotators and another held-out corpus.
-OB-02,PARTIAL,no,no,yes,yes,raw-results/http042.json;raw-results/independent042.json,"A dedicated host and remaining 20/500 qps, stress and three full repeat slots per profile."
-OB-03,PARTIAL,no,no,yes,yes,cost-model.md,Dated provider storage/network/compute price inputs and editorial labor observation.
-OB-04,PARTIAL,no,no,yes,yes,raw-results/transactions.json,"Five real consenting participants and recorded editorial time, errors and usability outcomes."
-OB-05,PARTIAL,no,yes,no,yes,raw-results/universities041.json,Original ITMO XLSX with Stage 02 SHA and full institutional plans/sources.
-OB-06,PARTIAL,no,yes,no,yes,raw-results/academic041.json,An officially published or authorized real joint-program agreement with roles and terms.
-OB-07,PARTIAL,no,yes,no,yes,raw-results/taxonomy.json,A verified purpose and independently annotated crosswalk for the two taxonomies.
-OB-08,PARTIAL,yes,yes,yes,yes,invariant-verification.csv,Uncovered canonical endpoints and specific negative fixture for each remaining invariant.
-OB-09,BLOCKED,no,no,yes,yes,,Explicitly authorized production-parity clone. Production is outside Stage 04 scope.
-OB-10,PARTIAL,no,no,yes,yes,raw-results/recovery041.json,Authorized isolated representative backup and measured archive/retention operations.
-OB-11,PARTIAL,no,no,yes,yes,raw-results/recovery041.json,"Dedicated failure corpus, workload repetitions and agreed RPO/RTO targets."
-OB-12,BLOCKED,no,no,yes,yes,,Permitted isolated Directus runtime and effective role/field configuration.
-OB-13,BLOCKED,no,no,yes,yes,,Permitted application/Playwright sandbox and captured policy fixtures.
-OB-14,PARTIAL,no,yes,no,yes,raw-results/taxonomy.json,Authorized row-level export at the historical 14915-row snapshot.
-OB-15,PARTIAL,yes,no,yes,yes,raw-results/runtime041.json,Independent access boundary and ownership matrix for every deployable process.
-OB-16,BLOCKED,no,no,yes,yes,,Runnable application POST endpoint with stated identity and quota policy.
-OB-17,PARTIAL,no,yes,yes,yes,raw-results/academic041.json,"Approved legal retention basis, physical erasure workflow and independent verification."
-OB-18,PARTIAL,yes,yes,no,yes,raw-results/integrated042.json,Authoritative source hierarchy and accepted conflict resolution examples.
-OB-19,PARTIAL,yes_structured_only,no,yes,yes,raw-results/http042.json;raw-results/independent042.json,"A larger blind query set, trusted evidence policy, multilingual negative cases and serving integration."
-OB-20,PARTIAL,no,yes,no,yes,raw-results/contract042.json,Dated edition/subject evidence and curator labels for absent historical periods.
-OB-21,BLOCKED,no,no,yes,yes,,"Authorized runtime/UI assets, role definitions, and deployment defaults."
-OB-22,PARTIAL,no,yes,no,yes,raw-results/contract042.json,Real candidate agreement and typed feature intake/compatibility assessment.
-OB-23,PARTIAL,yes_full_core,no,yes,yes,raw-results/integrated042.json,Full logical component/field coverage and realistic PostgreSQL connection matrix.
-OB-24,PARTIAL,no,no,yes,yes,cost-model.md,"Real rates and resource dimensions for vectors and archive, full workload matrix."
+obligation_id,status_041,gate_a,gate_b,gate_c,gate_d,latest_evidence,residual_criterion,stage043_block_impact
+OB-01,PARTIAL,no,no,no,yes,raw-results/universities041.json,Independent blind annotators and another held-out corpus.,05.8 и B: слепая разметка для переноса модели на новые вузы.
+OB-02,PARTIAL,no,no,yes,yes,raw-results/http042.json;raw-results/independent042.json,"A dedicated host and remaining 20/500 qps, stress and three full repeat slots per profile.","05.8 и C: нормативные долгие прогоны, повторы и стресс, условия локального допуска A от них не зависят."
+OB-03,PARTIAL,no,no,yes,yes,cost-model.md,Dated provider storage/network/compute price inputs and editorial labor observation.,05.8 и D: фактические тарифы для параметрического расчёта.
+OB-04,PARTIAL,no,no,yes,yes,raw-results/transactions.json,"Five real consenting participants and recorded editorial time, errors and usability outcomes.",05.5 и C: пять реальных редакторов после локального допуска.
+OB-05,PARTIAL,no,yes,no,yes,raw-results/universities041.json,Original ITMO XLSX with Stage 02 SHA and full institutional plans/sources.,B: полные исходные редакции ИТМО и УрФУ и многовузовская сверка.
+OB-06,PARTIAL,no,yes,no,yes,raw-results/academic041.json,An officially published or authorized real joint-program agreement with roles and terms.,05.1/05.6 и B: действительное соглашение и реальные области; в A проверен синтетический контроль.
+OB-07,PARTIAL,no,yes,no,yes,raw-results/taxonomy.json,A verified purpose and independently annotated crosswalk for the two taxonomies.,05.3 и B: исторические классификации и сопоставление таксономий по строкам.
+OB-08,PARTIAL,yes,yes,yes,yes,invariant-verification.csv,Uncovered canonical endpoints and specific negative fixture for each remaining invariant.,Uncovered canonical endpoints and specific negative fixture for each remaining invariant.
+OB-09,BLOCKED,no,no,yes,yes,,Explicitly authorized production-parity clone. Production is outside Stage 04 scope.,D: production parity отдельно от изолированного допуска.
+OB-10,PARTIAL,no,no,yes,yes,raw-results/recovery041.json,Authorized isolated representative backup and measured archive/retention operations.,Authorized isolated representative backup and measured archive/retention operations.
+OB-11,PARTIAL,no,no,yes,yes,raw-results/recovery041.json,"Dedicated failure corpus, workload repetitions and agreed RPO/RTO targets.","Dedicated failure corpus, workload repetitions and agreed RPO/RTO targets."
+OB-12,BLOCKED,no,no,yes,yes,,Permitted isolated Directus runtime and effective role/field configuration.,Permitted isolated Directus runtime and effective role/field configuration.
+OB-13,BLOCKED,no,no,yes,yes,,Permitted application/Playwright sandbox and captured policy fixtures.,Permitted application/Playwright sandbox and captured policy fixtures.
+OB-14,PARTIAL,no,yes,no,yes,raw-results/taxonomy.json,Authorized row-level export at the historical 14915-row snapshot.,"05.8 и B: исходные исторические классификации, включая спорные результаты."
+OB-15,PARTIAL,yes,no,yes,yes,raw-results/runtime041.json,Independent access boundary and ownership matrix for every deployable process.,Independent access boundary and ownership matrix for every deployable process.
+OB-16,BLOCKED,no,no,yes,yes,,Runnable application POST endpoint with stated identity and quota policy.,Runnable application POST endpoint with stated identity and quota policy.
+OB-17,PARTIAL,no,yes,yes,yes,raw-results/academic041.json,"Approved legal retention basis, physical erasure workflow and independent verification.","Approved legal retention basis, physical erasure workflow and independent verification."
+OB-18,PARTIAL,yes,yes,no,yes,raw-results/integrated042.json,Authoritative source hierarchy and accepted conflict resolution examples.,Authoritative source hierarchy and accepted conflict resolution examples.
+OB-19,PARTIAL,yes_structured_only,no,yes,yes,raw-results/http042.json;raw-results/independent042.json,"A larger blind query set, trusted evidence policy, multilingual negative cases and serving integration.",05.7: структурированная выдача подтверждена отдельно; E5 опционален до доказательства пользы и прав.
+OB-20,PARTIAL,no,yes,no,yes,raw-results/contract042.json,Dated edition/subject evidence and curator labels for absent historical periods.,05.4 и B: исторические NULL и полная семантика ретрокоррекции.
+OB-21,BLOCKED,no,no,yes,yes,,"Authorized runtime/UI assets, role definitions, and deployment defaults.","Authorized runtime/UI assets, role definitions, and deployment defaults."
+OB-22,PARTIAL,no,yes,no,yes,raw-results/contract042.json,Real candidate agreement and typed feature intake/compatibility assessment.,Real candidate agreement and typed feature intake/compatibility assessment.
+OB-23,PARTIAL,yes_full_core,no,yes,yes,raw-results/integrated042.json,Full logical component/field coverage and realistic PostgreSQL connection matrix.,"05.8/C/D: parity полного состава отдельно, PostgreSQL 16.12 развернут и проверен для 63 компонентов."
+OB-24,PARTIAL,no,no,yes,yes,cost-model.md,"Real rates and resource dimensions for vectors and archive, full workload matrix.",05.8 и D: реальные ставки хранения и измеренный объём.

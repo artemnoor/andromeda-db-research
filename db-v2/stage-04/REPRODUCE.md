@@ -1,5 +1,17 @@
 # Воспроизведение Stage 04
 
+## Stage 04.3
+
+Подготовьте PostgreSQL 16.12, Python и источники по Stage 04.2 ниже. Для основного прогона нужны ANDROMEDA_PRODUCT_ROOT, ANDROMEDA_OFFICIAL_042, ANDROMEDA_UNIVERSITY_DOCS, PG_BIN и ANDROMEDA_STAGE04_TMP. Для независимого синтетического прогона достаточно PG_BIN и ANDROMEDA_STAGE04_TMP.
+
+    python db-v2/stage-04/validation/preflight.py --verify
+    python db-v2/stage-04/tests/core043.py
+    python db-v2/stage-04/tests/independent043.py
+    python db-v2/stage-04/tests/recovery043.py
+    python db-v2/stage-04/validation/readiness043.py
+
+Команды запускают отдельные базы и перезаписывают только журналы прогона в рабочей копии. Для исходных контрпримеров сохранены журналы до исправлений. Длинные нагрузочные окна проверяются по опубликованным журналам предыдущего этапа.
+
 ## Stage 04.2
 
 Соберите пакет в свежем checkout и проверьте его контрольные суммы до запуска. Дополнительно установите `beautifulsoup4==4.14.3`. Используйте версию продукта `70d780f3d0c59f3ca2b6b8428136d039af93cfd7`. Сохраните во внешний каталог четыре ответа источников под указанными именами. У двух PDF адаптер сверяет SHA с закреплённым корпусом. Текущие HTML и JSON могут ротироваться; несовпадение или изменение заявленного тарифа требуется зафиксировать отдельно.

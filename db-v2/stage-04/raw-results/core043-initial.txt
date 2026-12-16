@@ -1,0 +1,8 @@
+Stage 04.3 failed checkpoints, sanitized.
+71-core-shapes: composite FK initially used the single-column evidence PK. Explicit organization/id keys fixed deployment.
+a041.extract_academic replay: ambiguous provenance parameter caused 42702. Explicit parameter name fixed replay.
+Initial academic release: 15 s SQL statement timeout in release guard when joining rendered canonical documents. Fixed by checking typed subject and key relations without rendering document payloads.
+First closure after that change: 23514 incompatible academic components: plan content. The public BMSTU records show 2025 for the plan and 2026 for the linked offer. Retaining separate implementations made the observed cohorts representable.
+First catalog after fixing the cohort: 15 s SQL statement timeout in snapshot when joining the inline canonical view. The catalog now renders and validates each selected item separately and bounds materialization.
+Stage 04.3 HTTP test initially submitted a non-ASCII path with unescaped Cyrillic. Correct UTF-8 percent encoding fixed the test harness.
+Composite participant-binding FK initially targeted the wrong candidate key arity. Explicit foreign target columns fixed deployment.

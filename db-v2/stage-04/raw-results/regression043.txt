@@ -1,0 +1,7 @@
+Stage 04.3 focused regression of Stage 04.2 on disposable PostgreSQL 16.12.
+PASS integrated042
+PASS domain042
+PASS contract042
+PASS proofs042
+PASS http_delivery042
+Stage 04.2 published source artifacts were retained. No long load run was repeated.

@@ -50,7 +50,8 @@ def interval_protocol(cluster, admin):
             "historical": [10, 20], "latest_with_boundaries": [10, 30, 30, 20]}
 
 
-def extensions(sessions, admin):
+def extensions(sessions, admin, program_ref="typed/program-real", plan_ref="typed/plan-real",
+               pool_ref="typed/pool-real"):
     q = "INSERT INTO r042.extension_definition VALUES (%s,%s,%s,%s,'program',%s,%s,%s,%s)"
     editor = sessions.credentials["editor"][0]
     with admin.transaction():
@@ -67,7 +68,7 @@ def extensions(sessions, admin):
     admin.commit()
     sql = "SELECT a041.put_typed_extension(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
 
-    def args(prop, *, ctx="v1", qty=None, unit=None, words=None, flag=None, related=None, component="typed/program-real"):
+    def args(prop, *, ctx="v1", qty=None, unit=None, words=None, flag=None, related=None, component=program_ref):
         return (ORG, component, f"local.{prop}", ctx, "[2026-01-01,2027-01-01)", qty, unit, words, flag, related)
 
     barrier = Barrier(2)
@@ -93,10 +94,10 @@ def extensions(sessions, admin):
         success(conn, sql, args("label", words="two"))
         assert rejected(conn, sql, args("label", words="one"))["sqlstate"] in {"23505", "23P01"}
         assert rejected(conn, sql, args("label", flag=True))["sqlstate"] == "23514"
-        assert rejected(conn, sql, args("badge", flag=True, component="typed/plan-real"))["sqlstate"] == "23514"
+        assert rejected(conn, sql, args("badge", flag=True, component=plan_ref))["sqlstate"] == "23514"
         success(conn, sql, args("badge", flag=False))
-        assert rejected(conn, sql, args("plan", related="typed/pool-real"))["sqlstate"] == "23514"
-        success(conn, sql, args("plan", related="typed/plan-real"))
+        assert rejected(conn, sql, args("plan", related=pool_ref))["sqlstate"] == "23514"
+        success(conn, sql, args("plan", related=plan_ref))
     with sessions.connect("other_editor") as conn:
         assert rejected(conn, sql, args("label", words="forbidden"))["sqlstate"] == "42501"
     with admin.transaction():

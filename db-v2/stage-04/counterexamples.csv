@@ -14,3 +14,8 @@ CE04-12,D04-12,insert successor for active single-valued extension with supersed
 CE04-13,D04-18,Changed places from 2 to 12 with the same PDF SHA,Only the independently anchored row yields exact,exact 12,SQLSTATE 23514 and narrow indeterminate; catalog source_observation,raw-results/independent042.json
 CE04-14,D04-19,Token or grant expires between database read and HTTP emission,Zero payload items after failed emit-time check,HTTP 200 and 5 items,HTTP 403 and zero items,raw-results/independent042.json
 CE04-15,D04-21,Read the published rule fixture with SQL DMY instead of default DateStyle,Same typed result and all five items,Five items under default and four under SQL DMY,Five identical items in both sessions,raw-results/domain042.json
+CE04-16,D04-22,Prepare then read a manifest with plan item payloads,Complete supported catalog read,15 s statement timeout,Full manifest and projected response,raw-results/core043-initial.txt;raw-results/core043.json
+CE04-17,D04-23,Attach plan for intake 2025 to 2026 implementation,Reject incompatible cohort,SQLSTATE 23514,Separate implementation for intake 2025 publishes,raw-results/core043-initial.txt;raw-results/core043.json
+CE04-18,D04-24,Request legacy joint catalog with lead-only grant,Deny all response routes,Cache and export each returned 15 identifiers,SQLSTATE 42501 for typed and legacy routes,raw-results/independent043.json
+CE04-19,D04-25,Bind unrelated scope to partner institution,Reject invalid scope mapping,accepted,SQLSTATE 23503,raw-results/independent043.json
+CE04-20,D04-26,Replay a timestamp from before commit,Do not claim historical wall-clock visibility,Event invisible to another connection,Recorded-event replay includes it after commit,raw-results/independent043.json

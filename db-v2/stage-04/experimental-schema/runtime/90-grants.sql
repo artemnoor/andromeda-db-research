@@ -49,10 +49,20 @@ GRANT EXECUTE ON FUNCTION a041.read_typed(text,text,int,int,text) TO s041_reader
 GRANT EXECUTE ON FUNCTION a041.attest_pool(text,text,int,text) TO s041_review;
 GRANT EXECUTE ON FUNCTION a041.narrow_pool(text,text,text) TO s041_reader;
 GRANT USAGE ON SCHEMA a041 TO s042_http;
-GRANT EXECUTE ON FUNCTION a041.web_read(text,text,text,int,int,text), a041.web_emit(text,text) TO s042_http;
+GRANT EXECUTE ON FUNCTION a041.web_read(text,text,text,int,int,text), a041.web_emit(text,text,text) TO s042_http;
 GRANT EXECUTE ON FUNCTION a041.evaluate_typed_rule(text,text,text,date,text,jsonb,jsonb,text[]),
     a041.take_guidance(text,text,text,text,text,text[],text), a041.read_guidance(text,text),
     a041.remove_guidance(text,text,boolean) TO s041_reader;
 GRANT UPDATE ON r042.extension_definition TO s041_owner;
 REVOKE INSERT ON r042.extension_definition, r042.extension_retired FROM s041_owner;
 GRANT EXECUTE ON FUNCTION a041.put_typed_extension(text,text,text,text,daterange,numeric,text,text,boolean,text) TO s041_editor;
+
+REVOKE ALL ON SCHEMA r043 FROM PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA r043 FROM PUBLIC;
+GRANT USAGE ON SCHEMA r043 TO s041_owner;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA r043 TO s041_owner;
+GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA r043 TO s041_owner;
+GRANT EXECUTE ON FUNCTION a041.extract_academic(text,text,text,text,int,text,int[],text) TO s041_import;
+GRANT EXECUTE ON FUNCTION a041.approve_classification(text,text,text,text) TO s041_review;
+GRANT EXECUTE ON FUNCTION a041.historical_academic(text,text,timestamptz,date), a041.academic_comparison(text,text) TO s041_reader;
+REVOKE INSERT ON r043.institution_scope FROM s041_owner;

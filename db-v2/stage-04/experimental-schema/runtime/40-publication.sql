@@ -222,10 +222,13 @@ BEGIN
 END $$;
 CREATE FUNCTION a041.emit_release(org text,ch text) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE live text;
 BEGIN
     PERFORM r041.authorize(org,'read');
     PERFORM pg_advisory_xact_lock_shared(hashtextextended(jsonb_build_array('release',org,ch)::text,0));
-    RETURN (SELECT h.version FROM r041.release_head h JOIN r041.release r USING (organization,channel,version)
-              JOIN r041.policy_head p ON (p.organization,p.channel,p.version)=(r.organization,r.channel,r.policy_version)
-              WHERE (h.organization,h.channel)=(org,ch));
+    SELECT h.version INTO live FROM r041.release_head h JOIN r041.release r USING (organization,channel,version)
+        JOIN r041.policy_head p ON (p.organization,p.channel,p.version)=(r.organization,r.channel,r.policy_version)
+        WHERE (h.organization,h.channel)=(org,ch);
+    IF ch='academic' AND live IS NOT NULL THEN PERFORM r043.authorize_sides(org,live,session_user); END IF;
+    RETURN live;
 END $$;

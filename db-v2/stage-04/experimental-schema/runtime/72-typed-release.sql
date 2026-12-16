@@ -1,9 +1,10 @@
 CREATE SCHEMA r042;
 CREATE TABLE r042.revision (
     organization text REFERENCES r041.organization NOT NULL, id text NOT NULL,
-    kind text NOT NULL CHECK (kind IN ('program','tuition','plan','rule','pool')),
+    kind text NOT NULL CHECK (kind IN ('program','tuition','plan','rule','pool','institution','unit','campus','direction','profile','standard','implementation','campaign','offering','org_edge','pool_offer','plan_content','taxonomy','classification')),
     subject text NOT NULL, evidence text NOT NULL, line_number int NOT NULL CHECK(line_number>0),
-    official_evidence text, provenance text NOT NULL CHECK(provenance IN ('bundle','experimental')),
+    official_evidence text, provenance text NOT NULL CHECK(provenance IN ('bundle','experimental') OR (provenance='derived_experiment' AND kind='classification')),
+    recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     PRIMARY KEY (organization,id),
     FOREIGN KEY (organization,evidence) REFERENCES r041.evidence(organization,id),
     FOREIGN KEY (organization,official_evidence) REFERENCES r041.evidence(organization,id)
@@ -182,6 +183,11 @@ CREATE VIEW r042.canonical AS
                        FROM r042.achievement x WHERE (x.organization,x.revision)=(a.organization,a.revision)))
          FROM r042.admission_rule a
      UNION ALL SELECT s.organization,s.revision,to_jsonb(s)-ARRAY['organization','revision'] FROM r042.pool s
+     UNION ALL SELECT k.organization,k.revision,k.value ||
+          jsonb_build_object('valid_period',r043.render_period(o.valid_period),'original_source_digest',e.digest,
+                             'original_source_lines',to_jsonb(o.source_lines))
+       FROM r043.payload k JOIN r043.observation o USING(organization,revision)
+       JOIN r041.evidence e ON (e.organization,e.id)=(o.organization,o.original_evidence)
  ) v ON (v.organization,v.revision)=(r.organization,r.id);
 
 CREATE FUNCTION a041.inspect_typed(org text, rev text) RETURNS jsonb
@@ -195,6 +201,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE actual text; author name;
 BEGIN
     PERFORM r041.authorize(org,'review');
+    PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array('typed-review',org,rev)::text,0));
     SELECT c.digest,e.importer INTO STRICT actual,author FROM r042.canonical c
         JOIN r041.evidence e ON (e.organization,e.id)=(c.organization,c.evidence)
         WHERE (c.organization,c.id)=(org,rev);
@@ -248,28 +255,55 @@ BEGIN
         RAISE EXCEPTION 'academic release requires canonical typed receipts' USING ERRCODE='23514';
     END IF;
     IF EXISTS (
-        SELECT 1 FROM r042.publication p JOIN r042.canonical c ON (c.organization,c.id)=(p.organization,p.revision)
+        SELECT 1 FROM r042.publication p JOIN r042.revision c ON (c.organization,c.id)=(p.organization,p.revision)
         WHERE p.organization=NEW.organization AND p.component=ANY(NEW.components)
         GROUP BY c.kind,c.subject HAVING count(*)>1
     ) THEN RAISE EXCEPTION 'conflicting versions in a release' USING ERRCODE='23514'; END IF;
-    IF (SELECT count(DISTINCT r.provenance) FROM r042.publication p JOIN r042.revision r
+    IF (SELECT count(DISTINCT r.provenance) FILTER (WHERE r.provenance<>'derived_experiment') FROM r042.publication p JOIN r042.revision r
             ON (r.organization,r.id)=(p.organization,p.revision)
         WHERE p.organization=NEW.organization AND p.component=ANY(NEW.components))>1
         THEN RAISE EXCEPTION 'release mixes real and experimental observations' USING ERRCODE='23514'; END IF;
     IF EXISTS (
-        SELECT 1 FROM r042.publication p JOIN r042.canonical c ON (c.organization,c.id)=(p.organization,p.revision)
-        WHERE p.organization=NEW.organization AND p.component=ANY(NEW.components) AND c.kind IN ('plan','rule','tuition')
-          AND NOT EXISTS (
-          SELECT 1 FROM r042.publication pp JOIN r042.canonical pc ON (pc.organization,pc.id)=(pp.organization,pp.revision)
-          WHERE pp.organization=p.organization AND pp.component=ANY(NEW.components) AND pc.kind='program'
-              AND CASE WHEN c.kind='plan' THEN c.payload->>'program'=pc.subject
-              ELSE c.payload->>'direction'=pc.payload->>'direction' END)
+        WITH selected AS MATERIALIZED (
+            SELECT r.id,r.kind,r.subject FROM r042.publication p JOIN r042.revision r
+              ON (r.organization,r.id)=(p.organization,p.revision)
+            WHERE p.organization=NEW.organization AND p.component=ANY(NEW.components)
+        ), required AS (
+            SELECT 'program' AS kind,x.program AS subject FROM selected s JOIN r042.plan x
+                ON (x.organization,x.revision)=(NEW.organization,s.id)
+            UNION ALL
+            SELECT 'direction',x.direction FROM selected s JOIN r042.admission_rule x
+                ON (x.organization,x.revision)=(NEW.organization,s.id)
+            UNION ALL
+            SELECT 'direction',x.direction FROM selected s JOIN r042.tuition x
+                ON (x.organization,x.revision)=(NEW.organization,s.id)
+        )
+        SELECT 1 FROM required r WHERE NOT EXISTS (
+            SELECT 1 FROM selected p JOIN r042.program x ON (x.organization,x.revision)=(NEW.organization,p.id)
+            WHERE CASE WHEN r.kind='program' THEN r.subject=p.subject ELSE r.subject=x.direction END
+        )
     ) THEN RAISE EXCEPTION 'typed dependency incompatible with academic release' USING ERRCODE='23514'; END IF;
     RETURN NEW;
 END $$;
 CREATE TRIGGER academic_release_guard BEFORE INSERT ON r041.release FOR EACH ROW EXECUTE FUNCTION r042.release_guard();
 
-CREATE FUNCTION r042.snapshot(org text, ver text, offset_rows int, page_size int, term text)
+CREATE FUNCTION r042.checked_item(org text, version_id text) RETURNS jsonb
+LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp SET jit TO off SET TimeZone TO 'UTC' AS $$
+DECLARE item r042.canonical; opaque uuid;
+BEGIN
+    SELECT c.* INTO STRICT item FROM r042.canonical c WHERE (c.organization,c.id)=(org,version_id);
+    IF NOT EXISTS (SELECT 1 FROM r042.receipt r WHERE (r.organization,r.revision,r.digest)=(org,version_id,item.digest)) THEN
+        RAISE EXCEPTION 'published canonical value does not match receipt' USING ERRCODE='23514';
+    END IF;
+    SELECT i.id INTO STRICT opaque FROM r043.identity i WHERE (i.organization,i.kind,i.source_key)=(org,item.kind,item.subject);
+    RETURN jsonb_build_object('kind',item.kind,'subject',item.subject,'revision',item.id,
+        'canonical',item.payload,'digest',item.digest,'identity',opaque,'source_digest',item.source_digest,
+        'official_digest',item.official_digest,'source_line',item.line_number,'provenance',item.provenance,
+        'recorded_at',item.recorded_at)
+        || CASE WHEN item.kind='pool' THEN jsonb_build_object('quantity_status','source_observation') ELSE '{}'::jsonb END;
+END $$;
+
+CREATE FUNCTION r042.snapshot(org text, ver text, offset_rows int, page_size int, term text, caller name DEFAULT session_user)
 RETURNS jsonb LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE active text; items jsonb;
 BEGIN
@@ -278,20 +312,22 @@ BEGIN
         JOIN r041.policy_head p ON (p.organization,p.channel,p.version)=(r.organization,r.channel,r.policy_version)
         WHERE (h.organization,h.channel)=(org,'academic');
     IF active IS NULL OR ver IS DISTINCT FROM active THEN RETURN jsonb_build_object('status','stale'); END IF;
+    PERFORM r043.authorize_sides(org,ver,caller);
     IF NOT EXISTS (SELECT 1 FROM r041.projection p WHERE (p.organization,p.channel,p.version)=(org,'academic',ver))
        THEN RETURN jsonb_build_object('status','not_ready'); END IF;
-    SELECT jsonb_agg(item ORDER BY id COLLATE "C") INTO items
-    FROM (SELECT p.component AS id,jsonb_build_object('kind',c.kind,'subject',c.subject,'revision',c.id,
-                 'canonical',c.payload,'digest',c.digest,'source_digest',c.source_digest,
-                 'official_digest',c.official_digest,'source_line',c.line_number,'provenance',c.provenance)
-                 || CASE WHEN c.kind='pool' THEN jsonb_build_object('quantity_status','source_observation')
-                         ELSE '{}'::jsonb END AS item
-          FROM r041.projection q JOIN r042.publication p ON p.organization=q.organization AND p.component=ANY(q.components)
-          JOIN r042.canonical c ON (c.organization,c.id)=(p.organization,p.revision)
-          JOIN r042.receipt r ON (r.organization,r.revision,r.digest)=(c.organization,c.id,c.digest)
-          WHERE (q.organization,q.channel,q.version)=(org,'academic',ver)
-              AND (term='' OR strpos(lower(c.payload::text),lower(term))>0)
-          ORDER BY p.component COLLATE "C" OFFSET offset_rows LIMIT page_size) page;
+    WITH selected AS MATERIALIZED (
+        SELECT p.component,p.revision FROM r041.projection q JOIN r042.publication p
+            ON p.organization=q.organization AND p.component=ANY(q.components)
+        WHERE (q.organization,q.channel,q.version)=(org,'academic',ver)
+        ORDER BY p.component COLLATE "C"
+    ), documents AS MATERIALIZED (
+        SELECT s.component,r042.checked_item(org,s.revision) item FROM selected s
+        ORDER BY s.component COLLATE "C"
+        LIMIT CASE WHEN term='' THEN offset_rows::bigint+page_size ELSE NULL END
+    )
+    SELECT jsonb_agg(item ORDER BY component COLLATE "C") INTO items
+    FROM (SELECT * FROM documents WHERE term='' OR strpos(lower((item->'canonical')::text),lower(term))>0
+          ORDER BY component COLLATE "C" OFFSET offset_rows LIMIT page_size) page;
     RETURN jsonb_build_object('status','ok','version',ver,'items',coalesce(items,'[]'::jsonb));
 END $$;
 CREATE FUNCTION a041.read_typed(org text, ver text, offset_rows int DEFAULT 0, page_size int DEFAULT 25, term text DEFAULT '')

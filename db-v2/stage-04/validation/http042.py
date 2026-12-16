@@ -9,7 +9,7 @@ from urllib.parse import parse_qs,urlsplit
 import psycopg
 
 SQL="SELECT a041.web_read(%s,%s,%s,%s,%s,%s)"
-EMIT="SELECT a041.web_emit(%s,%s)"
+EMIT="SELECT a041.web_emit(%s,%s,%s)"
 
 
 class Pool:
@@ -114,7 +114,7 @@ class DeliveryHandler(BaseHTTPRequestHandler):
                 if self.server.before_send:
                     self.server.before_send(mode)
                 etag='"'+hashlib.sha256(payload(body)).hexdigest()+'"' if status==200 else None
-                conn.execute(EMIT,(checksum,params[0]))
+                conn.execute(EMIT,(checksum,*params[:2]))
                 if etag and self.headers.get("If-None-Match")==etag:
                     self.respond(304,etag=etag)
                 else:
@@ -131,7 +131,7 @@ class DeliveryHandler(BaseHTTPRequestHandler):
             try:
                 with self.server.pool.checkout() as conn:
                     value=conn.execute(SQL,(checksum,org,ver,position,limit,term)).fetchone()[0]
-                    conn.execute(EMIT,(checksum,org))
+                    conn.execute(EMIT,(checksum,org,ver))
                     if not started:
                         if value["status"]!="ok":
                             self.respond(409 if value["status"]=="stale" else 503,value)

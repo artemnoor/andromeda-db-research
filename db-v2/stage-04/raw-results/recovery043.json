@@ -1,0 +1,10 @@
+{
+  "logical_dump_bytes": 3178894,
+  "logical_restore_seconds": 2.2962048000190407,
+  "pitr_seconds": 4.99052810005378,
+  "target_lsn": "0/3CC7DD0",
+  "excluded_later_revocations": 1,
+  "canonical_rows": 63,
+  "source_manifest_receipt_parity": true,
+  "projection_rebuild_parity": true
+}
