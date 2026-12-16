@@ -1,0 +1,20 @@
+source_family,rows,disposition,prerequisite,function_affected
+admission_document_pages,74,archive,Редакция и локатор,Полная навигация по доказательствам
+admission_documents,17,archive,Версия документа и владелец,Нормативный каталог документов
+admission_exam_source_rows,118,raw_derivation,Сопоставление дополнительных условий,Проверка всех правил
+admission_information_page_facts,1,candidate,Разметка утверждения,Расширенная справка о приёме
+admission_information_source_tables,4,archive,Связь таблицы и редакции документа,Навигация по доказательствам
+admission_plan_source_rows,165,raw_derivation,Область строки и связи множеств,Точный агрегат мест
+admission_result_sources,24,archive,Итоговый статус и период,Сверка результатов
+admission_statistics,318,candidate,"Единица, область, стадия и полнота",Сопоставимые показатели
+campaign_dates,37,candidate,"Зона, тип и стадия срока",Календарь кампании
+funding_types,2,vocabulary,Версия и стабильная ссылка,Полная матрица финансирования
+historical_admission_statistics,889,candidate,"Редакция, единица, область и итоговый статус",Сопоставимый исторический ряд
+quota_types,5,vocabulary,Период действия и основание,Полное сопоставление квот
+tuition,340,typed_observation,"Валюта, год, направление и категория сохранены. Область применения и оригинальные редакции отдельно",Миграция всех тарифов и публикация
+tuition_source_tables,11,archive,"Связь страницы, таблицы и редакции",Документальная проверка всех тарифов
+relationships/direction_has_department,110,candidate,Проверка двух идентификаторов и предметной области связи,Организационные и учебные связи выпуска
+relationships/offering_involves_department_as_printed,135,candidate,Проверка двух идентификаторов и предметной области связи,Организационные и учебные связи выпуска
+relationships/profile_belongs_to_direction,152,candidate,Проверка двух идентификаторов и предметной области связи,Организационные и учебные связи выпуска
+relationships/profile_has_profile_specific_curriculum,152,candidate,Проверка двух идентификаторов и предметной области связи,Организационные и учебные связи выпуска
+relationships/profile_is_issued_by_department,152,candidate,Проверка двух идентификаторов и предметной области связи,Организационные и учебные связи выпуска

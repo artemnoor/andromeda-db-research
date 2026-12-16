@@ -24,6 +24,7 @@ CREATE TABLE r042.plan (
 );
 CREATE TABLE r042.admission_rule (
     organization text, revision text, campaign text NOT NULL, direction text NOT NULL, applicant_category text NOT NULL,
+    effective daterange CHECK(NOT isempty(effective)),
     PRIMARY KEY(organization,revision), FOREIGN KEY (organization,revision) REFERENCES r042.revision
 );
 CREATE TABLE r042.rule_node (
@@ -40,6 +41,18 @@ CREATE TABLE r042.pool (
     organization text, revision text, campaign text NOT NULL, direction text NOT NULL,
     funding text NOT NULL, quota text NOT NULL, scope_level text NOT NULL, quantity int CHECK(quantity>=0),
     PRIMARY KEY(organization,revision), FOREIGN KEY (organization,revision) REFERENCES r042.revision
+);
+CREATE TABLE r042.rule_exception (
+    organization text, revision text, id text, target int[] NOT NULL,
+    category text NOT NULL, priority int NOT NULL, period daterange NOT NULL CHECK(NOT isempty(period)),
+    condition_key text, waiver boolean NOT NULL, minimum int CHECK(minimum BETWEEN 0 AND 100),
+    PRIMARY KEY (organization,revision,id),
+    FOREIGN KEY (organization,revision,target) REFERENCES r042.rule_node,
+    CHECK (waiver=(minimum IS NULL))
+);
+CREATE TABLE r042.achievement (
+    organization text, revision text, id text, points int NOT NULL CHECK(points>=0),
+    PRIMARY KEY(organization,revision,id), FOREIGN KEY (organization,revision) REFERENCES r042.admission_rule
 );
 CREATE TABLE r042.receipt (
     organization text, revision text, digest text NOT NULL,
@@ -61,7 +74,8 @@ CREATE TABLE r042.publication (
 DO $$
 DECLARE relation text;
 BEGIN
-    FOREACH relation IN ARRAY ARRAY['revision','program','tuition','plan','admission_rule','rule_node','pool','receipt','review','publication']
+    FOREACH relation IN ARRAY ARRAY['revision','program','tuition','plan','admission_rule','rule_node','pool',
+        'rule_exception','achievement','receipt','review','publication']
     LOOP
         EXECUTE format('CREATE TRIGGER immutable BEFORE UPDATE OR DELETE ON r042.%I
                         FOR EACH ROW EXECUTE FUNCTION r041.immutable()',relation);
@@ -123,14 +137,31 @@ BEGIN
            (row_data->>'start_year')::int,row_data->>'source_version');
     WHEN 'rule' THEN
         INSERT INTO r042.admission_rule VALUES
-            (org,rev,row_data->>'campaign_key',row_data->>'direction_key',row_data->>'applicant_category_text');
+            (org,rev,row_data->>'campaign_key',row_data->>'direction_key',row_data->>'applicant_category_text',
+             (row_data->>'effective_period')::daterange);
         PERFORM r042.observe_node(org,rev,row_data->'requirement_tree','{}',NULL);
+        INSERT INTO r042.rule_exception
+            SELECT org,rev,x.id,x.target,x.category,x.priority,x.period,x.condition_key,x.waiver,x.minimum
+            FROM jsonb_to_recordset(coalesce(row_data->'typed_exceptions','[]')) x(
+                id text,target int[],category text,priority int,period daterange,condition_key text,waiver boolean,minimum int);
+        IF EXISTS (SELECT 1 FROM r042.rule_exception x JOIN r042.rule_node n
+            ON (n.organization,n.revision,n.path)=(x.organization,x.revision,x.target)
+            WHERE (x.organization,x.revision)=(org,rev) AND (n.op<>'exam' OR x.minimum>n.score)) THEN
+            RAISE EXCEPTION 'exception requires an exam and cannot increase its minimum' USING ERRCODE='23514';
+        END IF;
+        INSERT INTO r042.achievement SELECT org,rev,x.id,x.points
+            FROM jsonb_to_recordset(coalesce(row_data->'typed_achievements','[]')) x(id text,points int);
     WHEN 'pool' THEN INSERT INTO r042.pool VALUES
         (org,rev,row_data->>'linked_campaign_key',row_data->>'direction_code',row_data->>'funding_type',
            row_data->>'quota_type',row_data->>'scope_level',(row_data->>'places')::int);
     END CASE;
     RETURN object_key;
 END $$;
+
+CREATE FUNCTION r042.period_text(period daterange) RETURNS text
+LANGUAGE sql STABLE STRICT SET search_path=pg_catalog,pg_temp SET DateStyle TO 'ISO, YMD' AS $$
+    SELECT period::text
+$$;
 
 CREATE VIEW r042.canonical AS
  SELECT r.*,e.digest source_digest,o.digest official_digest,v.payload,
@@ -142,8 +173,13 @@ CREATE VIEW r042.canonical AS
      UNION ALL SELECT t.organization,t.revision,to_jsonb(t)-ARRAY['organization','revision'] FROM r042.tuition t
      UNION ALL SELECT x.organization,x.revision,to_jsonb(x)-ARRAY['organization','revision'] FROM r042.plan x
      UNION ALL SELECT a.organization,a.revision,to_jsonb(a)-ARRAY['organization','revision'] ||
-         jsonb_build_object('nodes',(SELECT jsonb_agg(to_jsonb(n)-ARRAY['organization','revision'] ORDER BY n.path)
-                                     FROM r042.rule_node n WHERE (n.organization,n.revision)=(a.organization,a.revision)))
+         jsonb_build_object('effective',r042.period_text(a.effective),'nodes',(SELECT jsonb_agg(to_jsonb(n)-ARRAY['organization','revision'] ORDER BY n.path)
+                                     FROM r042.rule_node n WHERE (n.organization,n.revision)=(a.organization,a.revision)),
+             'exceptions',(SELECT jsonb_agg(to_jsonb(x)-ARRAY['organization','revision'] ||
+                        jsonb_build_object('period',r042.period_text(x.period)) ORDER BY x.id COLLATE "C")
+                       FROM r042.rule_exception x WHERE (x.organization,x.revision)=(a.organization,a.revision)),
+             'achievements',(SELECT jsonb_agg(to_jsonb(x)-ARRAY['organization','revision'] ORDER BY x.id COLLATE "C")
+                       FROM r042.achievement x WHERE (x.organization,x.revision)=(a.organization,a.revision)))
          FROM r042.admission_rule a
      UNION ALL SELECT s.organization,s.revision,to_jsonb(s)-ARRAY['organization','revision'] FROM r042.pool s
  ) v ON (v.organization,v.revision)=(r.organization,r.id);
@@ -247,7 +283,9 @@ BEGIN
     SELECT jsonb_agg(item ORDER BY id COLLATE "C") INTO items
     FROM (SELECT p.component AS id,jsonb_build_object('kind',c.kind,'subject',c.subject,'revision',c.id,
                  'canonical',c.payload,'digest',c.digest,'source_digest',c.source_digest,
-                 'official_digest',c.official_digest,'source_line',c.line_number,'provenance',c.provenance) AS item
+                 'official_digest',c.official_digest,'source_line',c.line_number,'provenance',c.provenance)
+                 || CASE WHEN c.kind='pool' THEN jsonb_build_object('quantity_status','source_observation')
+                         ELSE '{}'::jsonb END AS item
           FROM r041.projection q JOIN r042.publication p ON p.organization=q.organization AND p.component=ANY(q.components)
           JOIN r042.canonical c ON (c.organization,c.id)=(p.organization,p.revision)
           JOIN r042.receipt r ON (r.organization,r.revision,r.digest)=(c.organization,c.id,c.digest)

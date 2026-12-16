@@ -1,0 +1,16 @@
+{
+  "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "original_residual": 2706,
+  "typed_tuition_observations": 340,
+  "archive_or_needs_domain_mapping": 2366,
+  "typed_tuition_fields": [
+    "external_key",
+    "direction_key",
+    "annual_amount_rub",
+    "currency",
+    "study_year_label",
+    "study_level_or_table_category"
+  ],
+  "tuition_distinct_direction_keys_absent_in_reference": 49,
+  "promoted_to_canonical_release": 0
+}

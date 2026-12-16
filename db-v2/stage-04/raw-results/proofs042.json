@@ -1,0 +1,105 @@
+{
+  "proof_state_matrix": {
+    "complete": {
+      "normative_python": "accepted",
+      "prototype_sql": "accepted"
+    },
+    "partial": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    },
+    "unknown": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    },
+    "contradictory": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    },
+    "expired": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    },
+    "superseded": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    },
+    "not_applicable": {
+      "normative_python": "exact_without_complete_proof",
+      "prototype_sql": "P0001"
+    }
+  },
+  "guarded_runtime_seven_kinds": {
+    "pool_capacity": {
+      "rule": "seat-aggregation-v3",
+      "value": 10,
+      "status": "exact",
+      "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+      "included_allocations": [
+        "P1"
+      ],
+      "completeness_proof_ref": "C",
+      "completeness_proof_digest": "a3a459fa9521d4b84d783497e15865f06c510f2ea2c90409bcd9e36d52c92b8b"
+    },
+    "accessible_competition_capacity": {
+      "rule": "seat-aggregation-v3",
+      "value": 30,
+      "status": "exact",
+      "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+      "included_allocations": [
+        "P1",
+        "P2"
+      ],
+      "completeness_proof_ref": "C",
+      "completeness_proof_digest": "a3a459fa9521d4b84d783497e15865f06c510f2ea2c90409bcd9e36d52c92b8b"
+    },
+    "dedicated_allocation": {
+      "value": null,
+      "status": "indeterminate"
+    },
+    "sum_dedicated_allocations": {
+      "rule": "seat-aggregation-v3",
+      "value": 8,
+      "status": "exact",
+      "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+      "included_allocations": [
+        "D1",
+        "D2"
+      ],
+      "completeness_proof_ref": "C",
+      "completeness_proof_digest": "a3a459fa9521d4b84d783497e15865f06c510f2ea2c90409bcd9e36d52c92b8b"
+    },
+    "aggregate_capacity": {
+      "rule": "seat-aggregation-v3",
+      "value": null,
+      "status": "partial_lower_bound",
+      "lower_bound": 20,
+      "upper_bound": 38
+    },
+    "observed_enrollment": {
+      "rule": "seat-aggregation-v3",
+      "value": 6,
+      "status": "exact",
+      "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+      "included_allocations": [
+        "O1",
+        "O2"
+      ],
+      "completeness_proof_ref": "C",
+      "completeness_proof_digest": "a3a459fa9521d4b84d783497e15865f06c510f2ea2c90409bcd9e36d52c92b8b"
+    },
+    "single_allocation": {
+      "rule": "seat-aggregation-v3",
+      "value": 3,
+      "status": "exact",
+      "corpus_checksum": "0f06b86a5cce7a4f054ad6fc65834e2ee76b94e3cceff6c9164fe6a36f1b5e30",
+      "included_allocations": [
+        "D1"
+      ],
+      "completeness_proof_ref": "C",
+      "completeness_proof_digest": "a3a459fa9521d4b84d783497e15865f06c510f2ea2c90409bcd9e36d52c92b8b"
+    }
+  },
+  "prototype_checks_quantity_independently": false,
+  "narrow_official_result": "raw-results/integrated042.json"
+}

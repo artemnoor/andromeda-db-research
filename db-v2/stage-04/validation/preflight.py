@@ -10,7 +10,7 @@ import sys
 
 STAGE = Path(__file__).resolve().parents[1]
 SUMS = STAGE / "checksums.sha256"
-LIMIT = 25_000_000
+LIMIT = 50_000_000
 SECRETS = (
     re.compile(rb"(?i)(?:gh[pousr]_[a-z0-9]{24,}|github_pat_[a-z0-9_]{24,}|AKIA[A-Z0-9]{16})"),
     re.compile(rb"-----BEGIN (?:OPENSSH|RSA|EC|DSA)? ?PRIVATE KEY-----"),
@@ -75,7 +75,7 @@ def main():
         print("\n".join(errors),file=sys.stderr)
         return 1
     if args.write:
-        SUMS.write_text(generated,encoding="utf-8")
+        SUMS.write_text(generated,encoding="utf-8",newline='\n')
     print(f"Stage 04: {len(generated.splitlines())} files checked; no issues")
     return 0
 

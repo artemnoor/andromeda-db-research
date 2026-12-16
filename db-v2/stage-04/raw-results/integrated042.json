@@ -1,4 +1,9 @@
 {
+  "typed_activation_race": {
+    "concurrent_activations_committed": 2,
+    "active_heads": 1,
+    "head_matches_activation_history": true
+  },
   "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
   "official_scope": {
     "pool_places": 2,
@@ -35,11 +40,11 @@
   "typed_receipts": 10,
   "generic_fact_version_rows": 0,
   "manifest_digests": [
-    "766b78618d7f34b15c2ccce3b7011742d7df61fdd741fa0f00c010047895e329",
-    "26c8517147aeb6e5b94c5b54d6c09aaa7606321f4db2bf8397f5ef7a692f2d1b"
+    "fbe721a6b978b7f6bd86a369664e0fb6178934af4bf67c1a357b2c22e7f82ef8",
+    "8a02a617470b5d9a222b68dda80a7c0d2ac93c38ba161a86c740dfa9022e6943"
   ],
   "real_release_restore_parity": true,
   "release_requires_projection": true,
   "typed_answers_before_and_after": true,
-  "elapsed_seconds": 7.28169259999413
+  "elapsed_seconds": 11.142428799998015
 }

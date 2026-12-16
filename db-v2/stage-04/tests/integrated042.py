@@ -1,9 +1,11 @@
 """Deploy and reproduce the real typed release, independent official controls and rollback."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from threading import Barrier
 import time
 
 STAGE=Path(__file__).resolve().parents[1]
@@ -106,19 +108,51 @@ def setup(cluster,admin):
         assert rejected(conn,"UPDATE r042.tuition SET amount=1")["sqlstate"]=="42501"
     admin.execute("INSERT INTO r041.proof_anchor(organization,edition,checksum) VALUES (%s,'official-pool',%s)",
                   (ORG,digest(officials["pool"])))
+    location="page {page} / table {table} / row {row}".format(**oracle["pool_document_locator"])
+    admin.execute("""INSERT INTO r042.pool_row_anchor
+        SELECT organization,'official-pool',official_digest,subject,digest,%s,%s
+        FROM r042.canonical WHERE (organization,id)=(%s,'pool-real')""",
+        (oracle["pool_places"],location,ORG))
     admin.commit()
     with sessions.connect("reviewer") as conn:
-        conn.execute("SELECT a041.attest_pool(%s,'pool-real',%s,'page 3 / table 1 / row 6')",(ORG,oracle["pool_places"]))
+        assert rejected(conn,"SELECT a041.attest_pool(%s,'pool-real',%s,'page 3 / table 1 / row 7')",
+                        (ORG,oracle["pool_places"]))["sqlstate"]=="23514"
+        conn.execute("SELECT a041.attest_pool(%s,'pool-real',%s,%s)",(ORG,oracle["pool_places"],location))
     real=prepare(sessions,"real","official-slice")
     other=prepare(sessions,"control","changed-fixture")
     assert real!=other
     return sessions,rows,oracle,[real,other]
 
 
+def concurrent_activation(sessions, admin):
+    barrier=Barrier(2)
+    versions=("changed-fixture","official-slice")
+
+    def activate_at_once(job):
+        version,key=job
+        barrier.wait(timeout=8)
+        activate(sessions,version,key)
+        return version
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        committed=list(pool.map(activate_at_once,zip(versions,("race-a","race-b"),strict=True)))
+    assert committed==list(versions)
+    heads=admin.execute("SELECT version FROM r041.release_head WHERE organization=%s AND channel=%s",
+                        (ORG,CHANNEL)).fetchall()
+    assert len(heads)==1 and heads[0][0] in versions
+    history=admin.execute("SELECT previous,version FROM r041.release_event WHERE organization=%s AND channel=%s",
+                          (ORG,CHANNEL)).fetchall()
+    assert len(history)==2
+    first=next(version for previous,version in history if previous is None)
+    assert (first,heads[0][0]) in history
+    return {"concurrent_activations_committed":2,"active_heads":1,"head_matches_activation_history":True}
+
+
 def main():
     start=time.perf_counter()
     with isolated() as cluster,cluster.connect() as admin:
         sessions,rows,oracle,manifests=setup(cluster,admin)
+        race=concurrent_activation(sessions,admin)
         activate(sessions,"official-slice","real-first")
         assert read(sessions,"official-slice")=={"status":"not_ready"}
         project(sessions,"real-first")
@@ -148,7 +182,7 @@ def main():
         assert read(sessions,"official-slice")==initial
         assert success(admin,"SELECT count(*) FROM r041.fact_version")== (0,)
         assert success(admin,"SELECT count(*) FROM r042.receipt")== (10,)
-        result={"source_revision":SOURCE_REVISION,"official_scope":oracle,
+        result={"typed_activation_race":race,"source_revision":SOURCE_REVISION,"official_scope":oracle,
                 "typed_facts":list(FAMILIES),"different_payload_after_experimental_revision":len(FAMILIES),
                 "typed_receipts":10,"generic_fact_version_rows":0,"manifest_digests":manifests,
                 "real_release_restore_parity":True,"release_requires_projection":True,

@@ -1,0 +1,25 @@
+{
+  "scram_actor_separate": true,
+  "http_statuses": {
+    "missing_auth": 401,
+    "wrong_scope": 403,
+    "unbuilt": 503,
+    "stale_release": 409,
+    "allowed_cache": 304
+  },
+  "revoked_cache": 403,
+  "revoke_before_read": 403,
+  "physical_send_holds_lock": true,
+  "stream_chunks_before_revoke": 1,
+  "stream_chunks_after_revoke": 0,
+  "regression": {
+    "requests": 40,
+    "clients": 4,
+    "scram_pool_connections": 2,
+    "p50_ms": 15.582050022203475,
+    "p95_ms": 32.78649994172156,
+    "p99_ms": 33.45740004442632,
+    "throughput_per_second": 205.87177167678422,
+    "errors": 0
+  }
+}

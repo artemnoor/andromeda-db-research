@@ -1,0 +1,68 @@
+{
+  "current": {
+    "postgres": "16.12",
+    "provenance": {
+      "pdf_places": 2,
+      "legitimate_narrow": 2,
+      "aggregate_status": "indeterminate",
+      "importer_attestation_sqlstate": "42501",
+      "wrong_locator_sqlstate": "23514",
+      "mismatch_with_stored_value_sqlstate": "23514",
+      "altered_payload_attestation_sqlstate": "23514",
+      "altered_payload_status": "indeterminate",
+      "altered_payload_value": null,
+      "catalog_quantity_status": "source_observation",
+      "catalog_observation_quantity": 12,
+      "catalog_observation_provenance": "bundle",
+      "rollback_matches": true
+    },
+    "http": {
+      "forbidden_principal_and_org": 403,
+      "superseded_release": 409,
+      "identity_expiry": {
+        "status_after_gate_expiry": 403,
+        "catalog_items_emitted": 0,
+        "next_request_status": 403
+      },
+      "grant_expiry": {
+        "status_after_gate_expiry": 403,
+        "catalog_items_emitted": 0,
+        "next_request_status": 403
+      },
+      "stream_identity_expiry": {
+        "items_before_expiry": 1,
+        "items_after_expiry": 0,
+        "last_frame": "denied"
+      }
+    }
+  },
+  "initial": {
+    "postgres": "16.12",
+    "provenance": {
+      "pdf_places": 2,
+      "legitimate_narrow": 2,
+      "aggregate_status": "indeterminate",
+      "importer_attestation_sqlstate": "42501",
+      "wrong_locator_sqlstate": "23514",
+      "mismatch_with_stored_value_sqlstate": "23514",
+      "altered_payload_attestation_sqlstate": null,
+      "altered_payload_status": "exact",
+      "altered_payload_value": 12,
+      "rollback_matches": true
+    },
+    "http": {
+      "forbidden_principal_and_org": 403,
+      "superseded_release": 409,
+      "identity_expiry": {
+        "status_after_gate_expiry": 200,
+        "catalog_items_emitted": 5,
+        "next_request_status": 403
+      },
+      "grant_expiry": {
+        "status_after_gate_expiry": 200,
+        "catalog_items_emitted": 5,
+        "next_request_status": 403
+      }
+    }
+  }
+}

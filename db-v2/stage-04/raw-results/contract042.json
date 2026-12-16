@@ -1,0 +1,56 @@
+{
+  "corrections": {
+    "wide_rejected": true,
+    "failed_second_segment_rolls_back_first": true,
+    "historical": [
+      10,
+      20
+    ],
+    "latest_with_boundaries": [
+      10,
+      30,
+      30,
+      20
+    ]
+  },
+  "typed_extensions": {
+    "persisted": [
+      [
+        "local.badge",
+        "v1",
+        1
+      ],
+      [
+        "local.credits",
+        "v1",
+        1
+      ],
+      [
+        "local.credits",
+        "v2",
+        1
+      ],
+      [
+        "local.label",
+        "v1",
+        2
+      ],
+      [
+        "local.plan",
+        "v1",
+        1
+      ]
+    ],
+    "concurrent_single": [
+      "23P01",
+      "accepted"
+    ],
+    "negative_cases": 9,
+    "typed_kinds": [
+      "numeric",
+      "text",
+      "boolean",
+      "relation"
+    ]
+  }
+}

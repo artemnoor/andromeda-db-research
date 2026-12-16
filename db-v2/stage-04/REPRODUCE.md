@@ -1,5 +1,30 @@
 # Воспроизведение Stage 04
 
+## Stage 04.2
+
+Соберите пакет в свежем checkout и проверьте его контрольные суммы до запуска. Дополнительно установите `beautifulsoup4==4.14.3`. Используйте версию продукта `70d780f3d0c59f3ca2b6b8428136d039af93cfd7`. Сохраните во внешний каталог четыре ответа источников под указанными именами. У двух PDF адаптер сверяет SHA с закреплённым корпусом. Текущие HTML и JSON могут ротироваться; несовпадение или изменение заявленного тарифа требуется зафиксировать отдельно.
+
+```powershell
+$env:ANDROMEDA_OFFICIAL_042 = (Resolve-Path official042).Path
+curl.exe --fail --location https://api.www.bmstu.ru/file/124757/download -o "$env:ANDROMEDA_OFFICIAL_042/pools.pdf"
+curl.exe --fail --location https://api.www.bmstu.ru/file/123748/download -o "$env:ANDROMEDA_OFFICIAL_042/exams.pdf"
+curl.exe --fail --location https://isot.bmstu.ru/edu/cost -o "$env:ANDROMEDA_OFFICIAL_042/tuition.html"
+curl.exe --fail --location https://api.www.bmstu.ru/majors/prikladnaa-matematika-i-informatika-010302 -o "$env:ANDROMEDA_OFFICIAL_042/program.json"
+
+python db-v2/stage-04/validation/preflight.py --verify
+python db-v2/stage-04/tests/integrated042.py
+python db-v2/stage-04/tests/domain042.py
+python db-v2/stage-04/tests/contract042.py
+python db-v2/stage-04/tests/proofs042.py
+python db-v2/stage-04/tests/residual042.py
+python db-v2/stage-04/tests/http_delivery042.py
+python db-v2/stage-04/tests/independent042.py
+python db-v2/stage-04/tests/recovery042.py
+python db-v2/stage-04/validation/readiness042.py
+```
+
+Переменные для продукта, PostgreSQL и временного каталога описаны ниже. Пересозданные замеры изменяют рабочую копию свежего checkout. Для 100 вузов и 500 операций/с полное одиночное окно запускается отдельно командой `python db-v2/stage-04/benchmarks/pilot.py --stage042-high-rate`. Проверка контрольных сумм только валидирует опубликованные логи этого окна.
+
 Требуются Git, Python 3.11, PostgreSQL 16.12 и свободное место во временном каталоге для двух копий маленького кластера. В Windows для PITR доступность `py -3` проверяется отдельно. Установите зависимости в отдельной среде.
 
 ```powershell

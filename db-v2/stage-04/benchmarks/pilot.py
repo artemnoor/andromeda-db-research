@@ -133,7 +133,10 @@ def main():
     parser.add_argument("--stage041-repeats", type=int, choices=(1,2,3), default=1)
     parser.add_argument("--stage041-pilot", action="store_true")
     parser.add_argument("--stage041-paired", action="store_true", help="Alternating short diagnostic, not S15 acceptance")
+    parser.add_argument("--stage042-high-rate", action="store_true", help="One 100-university full-window run at 500 ops/s")
     opts = parser.parse_args()
+    if opts.stage042_high_rate and (opts.stage041_size or opts.stage041_paired or opts.full_window):
+        parser.error("--stage042-high-rate selects its own profile")
     sizes, rate, warmup, window, workers = ((10,), 20, 600, 300, 32) if opts.full_window else (
         (1, 10, 30, 100), 100, 1, 3, 4)
     profile = "one-long-window" if opts.full_window else "pilot"
@@ -145,7 +148,10 @@ def main():
         sizes=(30,100,100,30,30,100)
         rate,warmup,window,workers=(100,1,10,32)
         profile="stage041-paired"
-    sampled=opts.stage041_size or opts.stage041_paired
+    if opts.stage042_high_rate:
+        sizes,rate,warmup,window,workers=(100,),500,600,300,32
+        profile="stage042-high-rate"
+    sampled=opts.stage041_size or opts.stage041_paired or opts.stage042_high_rate
     results = []
     for size in sizes:
         with isolated() as cluster, cluster.connect(autocommit=True) as control:

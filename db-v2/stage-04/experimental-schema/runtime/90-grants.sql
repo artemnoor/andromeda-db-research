@@ -4,6 +4,10 @@ REVOKE ALL ON SCHEMA r042 FROM PUBLIC;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA r042 FROM PUBLIC;
 GRANT USAGE ON SCHEMA r042 TO s041_owner;
 GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA r042 TO s041_owner;
+REVOKE INSERT ON r042.pool_row_anchor, r042.test_version, r042.test_option, r042.sealed_test_version,
+    r042.algorithm_version, r042.classification FROM s041_owner;
+GRANT UPDATE ON r042.http_identity TO s041_owner;
+GRANT UPDATE, DELETE ON r042.guidance_attempt TO s041_owner;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA r042 TO s041_owner;
 GRANT USAGE ON SCHEMA a041 TO s041_import,s041_editor,s041_review,s041_publish,s041_reader,s041_project;
 -- SECURITY DEFINER routines run as a non-login role distinct from cluster administration.
@@ -44,3 +48,11 @@ GRANT EXECUTE ON FUNCTION a041.accept_typed(text,text,text),a041.stage_typed(tex
 GRANT EXECUTE ON FUNCTION a041.read_typed(text,text,int,int,text) TO s041_reader;
 GRANT EXECUTE ON FUNCTION a041.attest_pool(text,text,int,text) TO s041_review;
 GRANT EXECUTE ON FUNCTION a041.narrow_pool(text,text,text) TO s041_reader;
+GRANT USAGE ON SCHEMA a041 TO s042_http;
+GRANT EXECUTE ON FUNCTION a041.web_read(text,text,text,int,int,text), a041.web_emit(text,text) TO s042_http;
+GRANT EXECUTE ON FUNCTION a041.evaluate_typed_rule(text,text,text,date,text,jsonb,jsonb,text[]),
+    a041.take_guidance(text,text,text,text,text,text[],text), a041.read_guidance(text,text),
+    a041.remove_guidance(text,text,boolean) TO s041_reader;
+GRANT UPDATE ON r042.extension_definition TO s041_owner;
+REVOKE INSERT ON r042.extension_definition, r042.extension_retired FROM s041_owner;
+GRANT EXECUTE ON FUNCTION a041.put_typed_extension(text,text,text,text,daterange,numeric,text,text,boolean,text) TO s041_editor;

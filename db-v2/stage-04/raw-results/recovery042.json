@@ -1,0 +1,13 @@
+{
+  "logical_bytes": 1499955,
+  "logical_rto_seconds": 1.6484054999891669,
+  "pitr_rto_seconds": 4.412607599981129,
+  "pitr_target_lsn": "0/5000F48",
+  "controlled_rpo_transactions": 1,
+  "controlled_target_to_later_commit_seconds": 0.044524,
+  "live_source_revoked_before_restore": true,
+  "typed_receipts_manifests_source_digests_parity": true,
+  "restored_scram_reader_only": true,
+  "narrow_pool_after_restore": 2,
+  "rebuild_parity": true
+}

@@ -1,0 +1,3 @@
+PostgreSQL 16.12, same published rule fixture and read role.
+Default DateStyle returned 5 items. SQL, DMY returned 4 items. Identical read: false.
+The typed rule's date range rendering modified the recomputed digest.

@@ -1,0 +1,64 @@
+{
+  "rule_controls": {
+    "date_style_invariant": true,
+    "waiver_and_lower": {
+      "status": "pass",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "waiver_does_not_apply": {
+      "status": "fail",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "unknown_waiver": {
+      "status": "unknown",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "equal_priority_disagreement": {
+      "status": "unknown",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "or_alternate": {
+      "status": "pass",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "at_least_failed": {
+      "status": "fail",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "at_least_unknown": {
+      "status": "unknown",
+      "rule_revision": "rule-rules",
+      "achievement_points": 3
+    },
+    "other_category": {
+      "status": "not_applicable"
+    },
+    "end_exclusive": {
+      "status": "not_applicable"
+    },
+    "invalid_scores": "22023"
+  },
+  "guidance": {
+    "historical": {
+      "test": "test-1",
+      "score": 5,
+      "version": "official-slice",
+      "algorithm": "algorithm-1",
+      "classification": "technical",
+      "recommendation": "typed/program-real"
+    },
+    "tampered_digest_rejected": true,
+    "unknown_option_rejected": true,
+    "sealed_test_options": true,
+    "foreign_component_rejected": true,
+    "foreign_actor_denied": true,
+    "revoked": true,
+    "deleted": true
+  }
+}
