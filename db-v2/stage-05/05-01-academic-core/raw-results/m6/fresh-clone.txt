@@ -1,0 +1,1 @@
+Fresh clone smoke (2026-12-17): product clone 8d1da8f, research clone 9d983d6; full pytest on fresh product clone: 25 passed in 117.37s; git status clean; PG 16.12 disposable cluster.
