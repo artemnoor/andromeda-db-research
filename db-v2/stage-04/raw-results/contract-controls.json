@@ -1,0 +1,36 @@
+{
+  "receipt_without_reader": {
+    "baseline": {
+      "accepted": true,
+      "status": "accepted"
+    },
+    "strict": {
+      "rejected": "canonical reader required"
+    },
+    "missing_canonical": {
+      "rejected": "canonical_version_missing"
+    }
+  },
+  "manifest_without_policy": {
+    "baseline": {
+      "accepted": true,
+      "status": null
+    },
+    "strict": {
+      "rejected": "manifest_incomplete"
+    }
+  },
+  "knowledge_time": {
+    "baseline": {
+      "accepted": true,
+      "status": "known"
+    },
+    "strict_missing": {
+      "rejected": "knowledge time required"
+    },
+    "strict_before_record": {
+      "accepted": true,
+      "status": "unknown"
+    }
+  }
+}

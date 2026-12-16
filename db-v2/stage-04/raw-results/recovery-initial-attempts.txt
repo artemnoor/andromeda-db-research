@@ -1,0 +1,4 @@
+Initial runner attempts. Sanitized observations transcribed from the locally captured tool results.
+Attempt 1: pg_ctl startup exited with return code 1 while starting the PITR copy; original harness deleted the temporary cluster before its server log was retained.
+Attempt 2: PostgreSQL closed the recovery-copy connection before promotion; pg_ctl stop then returned 1 for the already stopped copy.
+Attempt 3: external Python-based WAL copy and bounded promotion wait. Named target reached. Required WAL removed for negative control; recovery rejected that target. See recovery.json.

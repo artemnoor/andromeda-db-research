@@ -1,0 +1,25 @@
+{
+  "category_counts": [
+    16,
+    22
+  ],
+  "overlapping_literal_codes": 0,
+  "public_profile_projection": {
+    "taxonomy": {
+      "taxonomy_key": "bmstu-subject-domain-16",
+      "taxonomy_version": "v1"
+    },
+    "program_count": 152,
+    "selected_plan_count": 130,
+    "total_curriculum_rows": 14916,
+    "classified_rows": 9330,
+    "assigned_rows": 13080,
+    "review_rows": 3750
+  },
+  "synthetic_rows": 14915,
+  "synthetic_needs_review": 4240,
+  "insert_seconds": 0.1377459999639541,
+  "cross_taxonomy_rejected": true,
+  "silent_review_promotion_rejected": true,
+  "historical_row_level_migration": "blocked: identified 14915-row source not furnished"
+}

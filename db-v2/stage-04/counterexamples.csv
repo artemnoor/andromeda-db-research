@@ -1,0 +1,13 @@
+id,defect,trial,expected,initial_observation,current_observation,evidence
+CE04-01,D04-01,budget proof with paid aggregate context,Reject source scope mismatch,Python accepts,SQL candidate rejects,raw-results/auditor-baseline.json;raw-results/lab.json
+CE04-02,D04-02,digest changed without changing number,Reject digest,PG commits,PG candidate rejects,raw-results/auditor-baseline.json;raw-results/lab.json
+CE04-03,D04-02,empty or strict subset targets,Reject empty and unsupported subset,PG commits both,PG candidate requires explicit equal target set,raw-results/auditor-baseline.json;raw-results/lab.json
+CE04-04,D04-03,value changed independently of metadata,Reject invalid number,Python and PG accept,PG candidate disagrees with canonical membership,raw-results/auditor-baseline.json;raw-results/lab.json
+CE04-05,D04-03,new exact declared legacy v2,Reject new legacy rule,Python and PG accept,PG candidate CHECK rejects,raw-results/auditor-baseline.json;raw-results/lab.json
+CE04-06,D04-04,receipt with fictitious target and version without reader,Reject unavailable canonical evidence,Python accepts,Experimental boundary rejects,raw-results/contract-controls.json
+CE04-07,D04-05,activate release with one required node and no authoritative set,Reject missing component,Python accepts,Experimental boundary rejects,raw-results/contract-controls.json
+CE04-08,D04-06,known-time omitted with future-recorded version,History rejects missing knowledge or returns unknown before event,Python latest returns known,Explicit history rejects omission and returns unknown before event,raw-results/contract-controls.json
+CE04-09,D04-07,mutant removes guard but other guard still rejects,Separate rejection-code observation,Old total conflates actual effects,2 of 35 error-code-only on exercised fixtures,raw-results/mutation-observability.json
+CE04-10,D04-08,two targets and empty owner-sealed census with backdating,No exact without target-level survey,Independent PG accepted exact zero,Three separate PG controls reject,evidence/independent-review.md;raw-results/lab.json
+CE04-11,D04-10,read from open RR after another connection revokes,Disallow emission despite stale snapshot,RR retains old row,RR emit rejected and RC denied after commit,raw-results/transactions.json
+CE04-12,D04-12,insert successor for active single-valued extension with supersedes,One active value and previous version retained,Two committed accepted values,Experimental guard requires closed same-scope predecessor,raw-results/extensions.json

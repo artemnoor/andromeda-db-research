@@ -1,0 +1,28 @@
+{
+  "scope_budget_proves_paid_python": true,
+  "wrong_number_python": true,
+  "legacy_as_new_python": true,
+  "broader_targets_python": false,
+  "committed_sql_rows": [
+    [
+      "empty-targets",
+      999
+    ],
+    [
+      "legacy",
+      999
+    ],
+    [
+      "target-subset",
+      60
+    ],
+    [
+      "wrong-digest",
+      60
+    ],
+    [
+      "wrong-value",
+      999
+    ]
+  ]
+}

@@ -1,0 +1,883 @@
+{
+  "asset_keys": 283,
+  "asset_keys_with_multiple_source_pairs": 0,
+  "tables": {
+    "universities": {
+      "rows": 1,
+      "fields": [
+        "external_key",
+        "name"
+      ],
+      "excluded_source_fields": [
+        "city",
+        "code",
+        "identity_source_note",
+        "official_site",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "departments": {
+      "rows": 77,
+      "fields": [
+        "external_key",
+        "university_key",
+        "code",
+        "name"
+      ],
+      "excluded_source_fields": [
+        "address",
+        "alternate_catalog_records",
+        "campus_scope",
+        "description",
+        "faculty_name",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "educational_programs": {
+      "rows": 152,
+      "fields": [
+        "external_key",
+        null,
+        "department_key",
+        "direction_code",
+        "name"
+      ],
+      "excluded_source_fields": [
+        "campus_scope",
+        "catalog_course_names",
+        "catalog_page_url",
+        "code",
+        "department_code",
+        "description",
+        "direction_key",
+        "source_artifact_key",
+        "source_card_position",
+        "source_code",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "study_plan_url"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "admission_campaigns": {
+      "rows": 1,
+      "fields": [
+        "external_key",
+        "university_key",
+        "year"
+      ],
+      "excluded_source_fields": [
+        "date_note",
+        "date_source_urls",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "title"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "program_offerings": {
+      "rows": 127,
+      "fields": [
+        "external_key",
+        "campaign_key",
+        "educational_program_key",
+        "study_form",
+        "language",
+        "source_artifact_key"
+      ],
+      "excluded_source_fields": [
+        "budget_places_at_department",
+        "campaign_year",
+        "campus_scope",
+        "catalog_join_status",
+        "department_code",
+        "department_code_in_document",
+        "department_codes_in_document",
+        "department_key",
+        "department_keys_in_document",
+        "department_name_in_document",
+        "department_rows_in_document",
+        "direction_code",
+        "direction_codes_in_document",
+        "direction_key",
+        "paid_places_at_department",
+        "program_name_in_document",
+        "seat_scope_in_document",
+        "separate_quota_places_direction",
+        "source_authority",
+        "source_authority_note",
+        "source_locator",
+        "source_retrieved_at",
+        "source_row",
+        "source_sha256",
+        "source_url",
+        "special_quota_places_direction",
+        "study_duration_label"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "competition_pools": {
+      "rows": 940,
+      "fields": [
+        "external_key",
+        "linked_campaign_key",
+        "funding_type",
+        "quota_type",
+        "places",
+        "source_artifact_key",
+        "source_locator"
+      ],
+      "excluded_source_fields": [
+        "campaign_year",
+        "campus_label_in_document",
+        "conflicting_reported_places",
+        "department_code",
+        "direction_code",
+        "places_by_source_row",
+        "program_offering_key",
+        "scope_level",
+        "source_authority",
+        "source_locators",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "target_organization",
+        "target_organization_inn",
+        "target_organization_kpp",
+        "target_organization_ogrn",
+        "target_region"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "pool_links": {
+      "rows": 2571,
+      "fields": [
+        "external_key",
+        "target_key",
+        "source_key",
+        "source_artifact_key",
+        "evidence_kind"
+      ],
+      "excluded_source_fields": [
+        "relation_type",
+        "source_url"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "study_plans": {
+      "rows": 152,
+      "fields": [
+        "external_key",
+        "program_key",
+        "semester_count",
+        "status",
+        "source_version",
+        "source_artifact_key"
+      ],
+      "excluded_source_fields": [
+        "document_url",
+        "download_url",
+        "duration",
+        "education_year",
+        "error",
+        "header_code_relation",
+        "header_profile_code",
+        "header_profile_codes",
+        "items",
+        "overall_academic",
+        "overall_astronomical",
+        "profile_code",
+        "profile_identity_check",
+        "profile_link_association",
+        "profile_name_in_plan",
+        "semester_totals",
+        "shared_catalog_link_profile_keys",
+        "source_artifact_keys",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "start_year",
+        "study_form",
+        "study_plan_url"
+      ],
+      "unresolved_foreign_keys": 0
+    },
+    "curriculum_items": {
+      "rows": 14165,
+      "fields": [
+        "external_key",
+        "curriculum_key",
+        "discipline",
+        "semester",
+        "hours",
+        "credits",
+        "assessment_type",
+        "source_artifact_key"
+      ],
+      "excluded_source_fields": [
+        "audited_hours",
+        "audited_hours_semester",
+        "chair",
+        "course",
+        "department",
+        "direction_code",
+        "direction_name",
+        "download_url",
+        "duration",
+        "education_year",
+        "faculty",
+        "form",
+        "is_data_row",
+        "labs",
+        "lectures",
+        "observed_at",
+        "practices",
+        "program_code",
+        "program_key",
+        "program_profile",
+        "program_profile_code",
+        "qualification",
+        "record_id",
+        "record_type",
+        "row_no",
+        "self_study",
+        "semester_weeks",
+        "source_document_url",
+        "source_id",
+        "source_retrieved_at",
+        "source_scope",
+        "source_sha256",
+        "source_url",
+        "study_plan_url",
+        "total_credits",
+        "total_hours",
+        "total_labs",
+        "total_lectures",
+        "total_practices",
+        "total_self_study"
+      ],
+      "unresolved_foreign_keys": 0
+    }
+  },
+  "pool_control": {
+    "pools": 940,
+    "known_quantities": 890,
+    "zero": 32,
+    "sum_of_rows": 7356,
+    "links": 2571,
+    "naive_link_sum": 10758
+  },
+  "total_capacity": {
+    "status": "indeterminate",
+    "value": null,
+    "reason": "missing inter-pool set relations and corpus completeness"
+  },
+  "product_sha": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "all_files": {
+    "admission_campaigns": {
+      "rows": 1,
+      "lf_sha256": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8",
+      "field_names": [
+        "date_note",
+        "date_source_urls",
+        "external_key",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "title",
+        "university_key",
+        "year"
+      ]
+    },
+    "admission_document_pages": {
+      "rows": 74,
+      "lf_sha256": "fdecdb74b9452fff9ed500c345eaae44e20503be866c2585e85ba234e3ba10ab",
+      "field_names": [
+        "document_key",
+        "external_key",
+        "page",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "text",
+        "title"
+      ]
+    },
+    "admission_documents": {
+      "rows": 17,
+      "lf_sha256": "bce46d32ae6561771fceab84dd74ff7818325d2fa0b1889d49c87f10484c5ed0",
+      "field_names": [
+        "captured",
+        "document_id",
+        "external_key",
+        "group",
+        "scope_tag",
+        "source_artifact_key",
+        "source_file_included",
+        "source_omission_note",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "title"
+      ]
+    },
+    "admission_exam_requirements": {
+      "rows": 81,
+      "lf_sha256": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d",
+      "field_names": [
+        "applicant_category_text",
+        "campaign_key",
+        "direction_code",
+        "direction_key",
+        "exams",
+        "external_key",
+        "requirement_set_key",
+        "requirement_tree",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_row",
+        "source_sha256",
+        "source_url",
+        "validation"
+      ]
+    },
+    "admission_exam_source_rows": {
+      "rows": 118,
+      "lf_sha256": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220",
+      "field_names": [
+        "applicant_category_text",
+        "cells",
+        "direction_code",
+        "exams",
+        "external_key",
+        "page",
+        "requirement_tree",
+        "row",
+        "row_kind",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_row",
+        "source_sha256",
+        "source_url",
+        "table"
+      ]
+    },
+    "admission_information_page_facts": {
+      "rows": 1,
+      "lf_sha256": "f8fde29e9c099098e9c3c0c4b113a924128a37dc53c10b9f4bd56870bbf2fe9a",
+      "field_names": [
+        "candidate_pii_filter",
+        "external_key",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_type",
+        "source_url",
+        "visible_text"
+      ]
+    },
+    "admission_information_source_tables": {
+      "rows": 4,
+      "lf_sha256": "07d2470e6c759eccc94de7915cb13ae3eea2f40d2232d73d5b07b3b004e727f1",
+      "field_names": [
+        "external_key",
+        "rows",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "table_number"
+      ]
+    },
+    "admission_plan_source_rows": {
+      "rows": 165,
+      "lf_sha256": "23f8bcc7c37f576a66058fe1b456d1bb9aa80230ed5973d1378cdd9c5a5733f2",
+      "field_names": [
+        "campus_scope",
+        "cells",
+        "department_code_in_document",
+        "direction_code_in_document",
+        "direction_code_in_source_cell",
+        "external_key",
+        "included_in_moscow_offers",
+        "normalized_offering_key",
+        "program_name_in_document",
+        "program_start_locator",
+        "row_kind",
+        "source_artifact_key",
+        "source_authority",
+        "source_locator",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "admission_result_sources": {
+      "rows": 24,
+      "lf_sha256": "83cedd30a39557979ad12a1649ed369d85521690c11d92b419a53bf56ef0f5a4",
+      "field_names": [
+        "classification",
+        "external_key",
+        "omission_reason",
+        "retrieved_at",
+        "sha256",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "stored",
+        "title"
+      ]
+    },
+    "admission_statistics": {
+      "rows": 318,
+      "lf_sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4",
+      "field_names": [
+        "admission_stage",
+        "admission_year",
+        "admitted_count",
+        "competition_type",
+        "direction_code",
+        "external_key",
+        "funding_type",
+        "score",
+        "snapshot_date",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "status",
+        "study_form"
+      ]
+    },
+    "campaign_dates": {
+      "rows": 37,
+      "lf_sha256": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572",
+      "field_names": [
+        "campaign_year",
+        "context",
+        "date",
+        "date_text",
+        "external_key",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "time"
+      ]
+    },
+    "competition_pools": {
+      "rows": 940,
+      "lf_sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f",
+      "field_names": [
+        "campaign_year",
+        "campus_label_in_document",
+        "conflicting_reported_places",
+        "department_code",
+        "direction_code",
+        "external_key",
+        "funding_type",
+        "linked_campaign_key",
+        "places",
+        "places_by_source_row",
+        "program_offering_key",
+        "quota_type",
+        "scope_level",
+        "source_artifact_key",
+        "source_authority",
+        "source_locator",
+        "source_locators",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "target_organization",
+        "target_organization_inn",
+        "target_organization_kpp",
+        "target_organization_ogrn",
+        "target_region"
+      ]
+    },
+    "courses": {
+      "rows": 750,
+      "lf_sha256": "6ba872bb81e38600370f0fee25e394dfdbaa2069a80f2f08e43b2bbad194da4b",
+      "field_names": [
+        "description",
+        "description_status",
+        "external_key",
+        "name",
+        "profile_key",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "curriculum_items": {
+      "rows": 14165,
+      "lf_sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004",
+      "field_names": [
+        "assessment_type",
+        "audited_hours",
+        "audited_hours_semester",
+        "chair",
+        "course",
+        "credits",
+        "curriculum_key",
+        "department",
+        "direction_code",
+        "direction_name",
+        "discipline",
+        "download_url",
+        "duration",
+        "education_year",
+        "external_key",
+        "faculty",
+        "form",
+        "hours",
+        "is_data_row",
+        "labs",
+        "lectures",
+        "observed_at",
+        "practices",
+        "program_code",
+        "program_key",
+        "program_profile",
+        "program_profile_code",
+        "qualification",
+        "record_id",
+        "record_type",
+        "row_no",
+        "self_study",
+        "semester",
+        "semester_weeks",
+        "source_artifact_key",
+        "source_document_url",
+        "source_id",
+        "source_retrieved_at",
+        "source_scope",
+        "source_sha256",
+        "source_url",
+        "study_plan_url",
+        "total_credits",
+        "total_hours",
+        "total_labs",
+        "total_lectures",
+        "total_practices",
+        "total_self_study"
+      ]
+    },
+    "departments": {
+      "rows": 77,
+      "lf_sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "field_names": [
+        "address",
+        "alternate_catalog_records",
+        "campus_scope",
+        "code",
+        "description",
+        "external_key",
+        "faculty_name",
+        "name",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "university_key"
+      ]
+    },
+    "directions": {
+      "rows": 53,
+      "lf_sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "field_names": [
+        "catalog_course_names",
+        "catalog_page_url",
+        "code",
+        "degree_label_catalog",
+        "description",
+        "duration_label_catalog",
+        "duration_months",
+        "external_key",
+        "name",
+        "qualification_label",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "university_key"
+      ]
+    },
+    "educational_programs": {
+      "rows": 152,
+      "lf_sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "field_names": [
+        "campus_scope",
+        "catalog_course_names",
+        "catalog_page_url",
+        "code",
+        "department_code",
+        "department_key",
+        "description",
+        "direction_code",
+        "direction_key",
+        "external_key",
+        "name",
+        "source_artifact_key",
+        "source_card_position",
+        "source_code",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "study_plan_url"
+      ]
+    },
+    "exams": {
+      "rows": 11,
+      "lf_sha256": "baac526da010b56f0bb83bfb505c0c879b685d7e188190f9b717ac29580a0840",
+      "field_names": [
+        "code",
+        "external_key",
+        "name",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "funding_types": {
+      "rows": 2,
+      "lf_sha256": "9291be356facc2cb4a8ed36b96d3c538b7d34fc84a114e591320b89cc6a244f7",
+      "field_names": [
+        "code",
+        "external_key",
+        "name",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "historical_admission_statistics": {
+      "rows": 889,
+      "lf_sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c",
+      "field_names": [
+        "admission_year",
+        "admitted_count",
+        "average_score",
+        "campus_scope",
+        "department_code",
+        "department_key",
+        "direction_code",
+        "direction_key",
+        "external_key",
+        "finality_note",
+        "funding_type",
+        "funding_type_key",
+        "maximum_score",
+        "minimum_score",
+        "outcome_type",
+        "scope_label",
+        "scope_type",
+        "snapshot_date",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "study_form"
+      ]
+    },
+    "individual_achievement_policies": {
+      "rows": 31,
+      "lf_sha256": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561",
+      "field_names": [
+        "achievement_name",
+        "additional_points",
+        "campaign_key",
+        "campaign_year",
+        "external_key",
+        "required_document",
+        "row_number",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "program_offerings": {
+      "rows": 127,
+      "lf_sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "field_names": [
+        "budget_places_at_department",
+        "campaign_key",
+        "campaign_year",
+        "campus_scope",
+        "catalog_join_status",
+        "department_code",
+        "department_code_in_document",
+        "department_codes_in_document",
+        "department_key",
+        "department_keys_in_document",
+        "department_name_in_document",
+        "department_rows_in_document",
+        "direction_code",
+        "direction_codes_in_document",
+        "direction_key",
+        "educational_program_key",
+        "external_key",
+        "language",
+        "paid_places_at_department",
+        "program_name_in_document",
+        "seat_scope_in_document",
+        "separate_quota_places_direction",
+        "source_artifact_key",
+        "source_authority",
+        "source_authority_note",
+        "source_locator",
+        "source_retrieved_at",
+        "source_row",
+        "source_sha256",
+        "source_url",
+        "special_quota_places_direction",
+        "study_duration_label",
+        "study_form"
+      ]
+    },
+    "quota_types": {
+      "rows": 5,
+      "lf_sha256": "9f926cec6c2d82cdae29bda51f9621a720974fb2352cf1d7982feaaee552830a",
+      "field_names": [
+        "code",
+        "external_key",
+        "name",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    },
+    "relationships": {
+      "rows": 3478,
+      "lf_sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+      "field_names": [
+        "evidence_kind",
+        "external_key",
+        "relation_type",
+        "source_artifact_key",
+        "source_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "target_key"
+      ]
+    },
+    "study_plans": {
+      "rows": 152,
+      "lf_sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1",
+      "field_names": [
+        "document_url",
+        "download_url",
+        "duration",
+        "education_year",
+        "error",
+        "external_key",
+        "header_code_relation",
+        "header_profile_code",
+        "header_profile_codes",
+        "items",
+        "overall_academic",
+        "overall_astronomical",
+        "profile_code",
+        "profile_identity_check",
+        "profile_link_association",
+        "profile_name_in_plan",
+        "program_key",
+        "semester_count",
+        "semester_totals",
+        "shared_catalog_link_profile_keys",
+        "source_artifact_key",
+        "source_artifact_keys",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "source_version",
+        "start_year",
+        "status",
+        "study_form",
+        "study_plan_url"
+      ]
+    },
+    "tuition": {
+      "rows": 340,
+      "lf_sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a",
+      "field_names": [
+        "amount_values",
+        "annual_amount_rub",
+        "campus_scope",
+        "currency",
+        "direction_code",
+        "direction_key",
+        "direction_name",
+        "external_key",
+        "raw_cells",
+        "source_artifact_key",
+        "source_locator",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "study_level_or_table_category",
+        "study_year_label"
+      ]
+    },
+    "tuition_source_tables": {
+      "rows": 11,
+      "lf_sha256": "bc2ef0591f0c008024002b5634b1559ae9506be48de3f3085eb20ef371fa45f6",
+      "field_names": [
+        "external_key",
+        "rows",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url",
+        "study_year_label",
+        "table_category",
+        "table_number"
+      ]
+    },
+    "universities": {
+      "rows": 1,
+      "lf_sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "field_names": [
+        "city",
+        "code",
+        "external_key",
+        "identity_source_note",
+        "name",
+        "official_site",
+        "source_artifact_key",
+        "source_retrieved_at",
+        "source_sha256",
+        "source_url"
+      ]
+    }
+  },
+  "wall_seconds": 6.714184699929319,
+  "source_rows": 22024,
+  "typed_input_rows": 18186
+}

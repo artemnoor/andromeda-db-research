@@ -1,0 +1,97 @@
+conceptual_entity_id,upstream_record,candidate_components,stage04_evidence,status,limitations
+ORG-001,../stage-03/conceptual-to-logical.csv,core.organization,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ORG-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ORG-003,../stage-03/conceptual-to-logical.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ORG-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ORG-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ORG-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ORG-007,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ORG-008,../stage-03/conceptual-to-logical.csv,idn.external_identifier,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ORG-009,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-003,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-005,../stage-03/conceptual-to-logical.csv,prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRG-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-007,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRG-008,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-001,../stage-03/conceptual-to-logical.csv,adm.campaign,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-003,../stage-03/conceptual-to-logical.csv,adm.offering,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-021,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-007,../stage-03/conceptual-to-logical.csv,adm.competition_pool,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-008,../stage-03/conceptual-to-logical.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-009,../stage-03/conceptual-to-logical.csv,adm.allocation_relation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-010,../stage-03/conceptual-to-logical.csv,adm.seat_aggregate,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+ADM-011,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-012,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-013,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-014,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-015,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-016,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-017,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-018,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-019,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+ADM-020,../stage-03/conceptual-to-logical.csv,adm.offering_pool_participation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CUR-001,../stage-03/conceptual-to-logical.csv,cur.curriculum_plan,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CUR-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-003,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-007,../stage-03/conceptual-to-logical.csv,cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CUR-008,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-009,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-010,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CUR-011,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CLS-001,../stage-03/conceptual-to-logical.csv,cls.taxonomy,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CLS-002,../stage-03/conceptual-to-logical.csv,cls.taxonomy_version,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CLS-003,../stage-03/conceptual-to-logical.csv,cls.taxonomy_category,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CLS-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CLS-005,../stage-03/conceptual-to-logical.csv,cls.classification_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRV-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-002,../stage-03/conceptual-to-logical.csv,prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRV-003,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-007,../stage-03/conceptual-to-logical.csv,prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRV-008,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-009,../stage-03/conceptual-to-logical.csv,prv.contradiction,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRV-010,../stage-03/conceptual-to-logical.csv,prv.accepted_fact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PRV-011,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PRV-012,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+IDN-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+IDN-002,../stage-03/conceptual-to-logical.csv,idn.identity_change,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CAR-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-003,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-004,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-007,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-008,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-009,../stage-03/conceptual-to-logical.csv,car.saved_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+CAR-010,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+CAR-011,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-003,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-004,../stage-03/conceptual-to-logical.csv,gov.editorial_proposal,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+GOV-005,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-006,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-007,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-008,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-009,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+GOV-010,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+PUB-001,../stage-03/conceptual-to-logical.csv,pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PUB-002,../stage-03/conceptual-to-logical.csv,pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+PUB-003,../stage-03/conceptual-to-logical.csv,pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+EXT-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+EXT-002,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+EXT-003,../stage-03/conceptual-to-logical.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+EVT-001,../stage-03/conceptual-to-logical.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.

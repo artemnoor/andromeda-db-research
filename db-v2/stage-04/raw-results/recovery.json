@@ -1,0 +1,71 @@
+{
+  "logical": {
+    "rto_restore_rebuild_reconcile_seconds": 0.5212515000021085,
+    "dump_bytes": 180519,
+    "rpo_measured_commits": 0,
+    "missing_source_detected": true,
+    "reimport_restored_parity": true,
+    "state": {
+      "facts": [
+        [
+          "before",
+          "before"
+        ]
+      ],
+      "manifest": [
+        [
+          "baseline",
+          "source"
+        ]
+      ],
+      "missing_source": null,
+      "projection": [
+        [
+          "before"
+        ]
+      ],
+      "reader_grant": true
+    }
+  },
+  "pitr": {
+    "archived_segments": 2,
+    "target_wal": "000000010000000000000003",
+    "restore_lsn": "0/3022190",
+    "rto_seconds_including_stop": 3.6960153999971226,
+    "rpo_intentionally_excluded_commits": 1,
+    "target_to_later_commit_seconds": 0.001,
+    "state_at_target": {
+      "facts": [
+        [
+          "before",
+          "before"
+        ],
+        [
+          "target",
+          "target"
+        ]
+      ],
+      "manifest": [
+        [
+          "baseline",
+          "source"
+        ],
+        [
+          "target",
+          "source"
+        ]
+      ],
+      "missing_source": null,
+      "projection": [
+        [
+          "before"
+        ],
+        [
+          "target"
+        ]
+      ],
+      "reader_grant": true
+    }
+  },
+  "missing_wal": "recovery ended before configured recovery target was reached"
+}

@@ -1,0 +1,34 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+...........................F............................................ [ 86%]
+..............................................                           [100%]
+================================== FAILURES ===================================
+__________ test_itmo_curriculum_fixture_matches_official_spreadsheet __________
+
+    @pytest.mark.skipif(not ITMO_XLSX or not ITMO_XLSX.exists(), reason="official ITMO curriculum xlsx not provided")
+    def test_itmo_curriculum_fixture_matches_official_spreadsheet():
+>       assert _sha256(ITMO_XLSX) == "1fd89e716670c319ddbf9473c2236588dbba7d0b03bedf4113b67d9befc52bad"
+E       AssertionError: assert '97e8448c427a...46510934ba339' == '1fd89e716670...67d9befc52bad'
+E
+E         - 1fd89e716670c319ddbf9473c2236588dbba7d0b03bedf4113b67d9befc52bad
+E         + 97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339
+
+tests\test_real_university_sources.py:33: AssertionError
+============================== warnings summary ===============================
+tests/test_real_university_sources.py::test_urfu_curriculum_fixture_matches_official_pdf
+tests/test_real_university_sources.py::test_urfu_curriculum_fixture_matches_official_pdf
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_real_university_sources.py::test_urfu_curriculum_fixture_matches_official_pdf
+tests/test_real_university_sources.py::test_urfu_curriculum_fixture_matches_official_pdf
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_real_university_sources.py::test_urfu_curriculum_fixture_matches_official_pdf
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_real_university_sources.py::test_itmo_curriculum_fixture_matches_official_spreadsheet
+1 failed, 333 passed, 5 warnings in 20.74s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

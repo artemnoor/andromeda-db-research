@@ -1,0 +1,849 @@
+{
+  "counts": {
+    "error_code_only_in_fixture": 2,
+    "acceptance_changed": 21,
+    "observable_assertion": 12
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "description": "omit required query_kind presence check",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_query_kind",
+            "actual_code": "missing_query_kind",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "error_code_only_in_fixture",
+        "observations": [
+          {
+            "expected_code": "missing_query_kind",
+            "actual_code": "unsupported_query_kind",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M02",
+      "description": "accept unsupported query_kind",
+      "upstream_class": "ERROR_CONTRACT_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "unsupported_query_kind",
+            "actual_code": "unsupported_query_kind",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "unsupported_query_kind",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M03",
+      "description": "accept missing campaign_ref context",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_query_context:campaign_ref",
+            "actual_code": "missing_query_context:campaign_ref",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "missing_query_context:campaign_ref",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M04",
+      "description": "skip as_of date validation",
+      "upstream_class": "ERROR_CONTRACT_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "invalid_query_context:as_of",
+            "actual_code": "invalid_query_context:as_of",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "invalid_query_context:as_of",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M05",
+      "description": "allow exact without coverage completeness",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "exact_without_coverage_completeness",
+            "actual_code": "exact_without_coverage_completeness",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "error_code_only_in_fixture",
+        "observations": [
+          {
+            "expected_code": "exact_without_coverage_completeness",
+            "actual_code": "exact_with_missing_targets",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "exact_without_coverage_completeness",
+            "actual_code": "exact_without_coverage_completeness",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "exact_without_coverage_completeness",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "M06",
+      "description": "allow numeric value for non-exact status",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "value_not_allowed_for_status",
+            "actual_code": "value_not_allowed_for_status",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "value_not_allowed_for_status",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M07",
+      "description": "confirm identity match without decision",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "actual_code": "missing_decision",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M08",
+      "description": "allow proposed candidate to mutate canonical identity",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "proposed_mutates_canonical",
+            "actual_code": "proposed_mutates_canonical",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "proposed_mutates_canonical",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M09",
+      "description": "accept reversed temporal interval",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "invalid_interval",
+            "actual_code": "invalid_interval",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "invalid_interval",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M10",
+      "description": "allow knowledge query to ignore recorded_at future visibility",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "future/unrecorded version leaked into known_at result: {'status': 'known', 'value': 500000, 'assertions': ['v1'], 'knowledge_unknown_ids': []}"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M11",
+      "description": "accept fact without decision",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "actual_code": "missing_decision",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M12",
+      "description": "ignore idempotency payload conflict",
+      "upstream_class": "TRANSACTION_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "idempotency_conflict",
+            "actual_code": "idempotency_conflict",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "idempotency_conflict",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M13",
+      "description": "allow revoked access grant",
+      "upstream_class": "SECURITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "revoked grant still allowed"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M14",
+      "description": "accept stale editorial base version",
+      "upstream_class": "TRANSACTION_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "stale_base_version",
+            "actual_code": "stale_base_version",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "stale_base_version",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M15",
+      "description": "approve extension without decision",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "actual_code": "missing_decision",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "missing_decision",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M16",
+      "description": "accept extension typed value type mismatch",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "type_mismatch",
+            "actual_code": "type_mismatch",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "type_mismatch",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M17",
+      "description": "activate draft release",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "release_not_validated",
+            "actual_code": "release_not_validated",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "error_code_only_in_fixture",
+        "observations": [
+          {
+            "expected_code": "release_not_validated",
+            "actual_code": "validation_count_mismatch",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "release_not_validated",
+            "actual_code": "release_not_validated",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "release_not_validated",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "M18",
+      "description": "treat stale projection as fresh",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "stale projection treated fresh"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M19",
+      "description": "accept temporal order violation",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "temporal_order_violation",
+            "actual_code": "temporal_order_violation",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "temporal_order_violation",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M20",
+      "description": "accept subset relation without direction",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "missing_subset_direction",
+            "actual_code": "missing_subset_direction",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "missing_subset_direction",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M21",
+      "description": "treat unknown valid period as active/infinity",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "unknown period treated as active/infinity: {'status': 'known', 'value': 123, 'assertions': ['u1'], 'knowledge_unknown_ids': []}"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M22",
+      "description": "treat implicit NULL boundary as explicit open start",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "implicit NULL boundary treated as open_start: {'status': 'known', 'value': 456, 'assertions': ['u2'], 'knowledge_unknown_ids': []}"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M23",
+      "description": "allow stored accepted_value on receipt",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "stored_independent_value_forbidden",
+            "actual_code": "stored_independent_value_forbidden",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "stored_independent_value_forbidden",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M24",
+      "description": "accept receipt whose digest differs from canonical version",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "canonical_value_mismatch",
+            "actual_code": "canonical_value_mismatch",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "canonical_value_mismatch",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M25",
+      "description": "allow v3 exact without completeness proof",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "exact_without_completeness_proof",
+            "actual_code": "exact_without_completeness_proof",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "exact_without_completeness_proof",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M26",
+      "description": "allow non-complete completeness proof to satisfy exact",
+      "upstream_class": "SEMANTIC_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "exact_without_complete_proof",
+            "actual_code": "exact_without_complete_proof",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "exact_without_complete_proof",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M27",
+      "description": "allow expired completeness proof to satisfy exact",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "completeness_proof_expired",
+            "actual_code": "completeness_proof_expired",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "acceptance_changed",
+        "observations": [
+          {
+            "expected_code": "completeness_proof_expired",
+            "accepted": true
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M28",
+      "description": "allow release activation without validation record",
+      "upstream_class": "TRANSACTION_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": [
+          {
+            "expected_code": "validation_missing",
+            "actual_code": "validation_missing",
+            "accepted": false
+          }
+        ]
+      },
+      "mutant": {
+        "outcome": "error_code_only_in_fixture",
+        "observations": [
+          {
+            "expected_code": "validation_missing",
+            "actual_code": "invalid_release_validation",
+            "accepted": false
+          }
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M29",
+      "description": "ignore manifest reference closure",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "dangling manifest reference accepted"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M30",
+      "description": "allow omitted/unknown request scope",
+      "upstream_class": "SECURITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "omitted request scope allowed"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M31",
+      "description": "ignore grant valid_period expiry/future",
+      "upstream_class": "SECURITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "expired grant valid_period allowed"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M32",
+      "description": "accept client-claimed identity source",
+      "upstream_class": "SECURITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "client-claimed identity allowed"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M33",
+      "description": "allow emit after stale authorization epoch",
+      "upstream_class": "TRANSACTION_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "stale epoch emission allowed: True"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M34",
+      "description": "mark outbox event processed without effect",
+      "upstream_class": "TRANSACTION_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "outbox state invalid: res=applied, processed={'ev1': {'status': 'processed', 'effect_ref': 'ev1'}}, effects={}"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    },
+    {
+      "id": "M35",
+      "description": "accept overlapping external identifier without editorial decision",
+      "upstream_class": "INTEGRITY_MUTATION",
+      "baseline": {
+        "outcome": "no_observed_change",
+        "observations": []
+      },
+      "mutant": {
+        "outcome": "observable_assertion",
+        "observations": [
+          "overlap without editorial decision accepted: {'classification': 'disjoint_new', 'accepted': True, 'action': 'reject_or_editorial_decision', 'existing_ref': 'E1', 'conflict': True}"
+        ]
+      },
+      "isolated_baseline": null,
+      "isolated_mutant": null
+    }
+  ]
+}

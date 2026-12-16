@@ -1,0 +1,37 @@
+# Воспроизведение Stage 04
+
+Требуются Git, Python 3.11, PostgreSQL 16.12 и свободное место во временном каталоге для двух копий маленького кластера. В Windows для PITR доступность `py -3` проверяется отдельно. Установите зависимости в отдельной среде.
+
+```powershell
+python -m pip install pytest==8.3.4 hypothesis==6.125.1 jsonschema==4.25.1 openpyxl==3.1.5 PyMuPDF==1.25.1 'psycopg[binary]==3.3.4' psutil==7.2.2
+git clone --branch db-v2/stage-04-experimental-validation https://github.com/artemnoor/andromeda-db-research.git research
+git clone --branch v1.0.1 --depth 1 https://github.com/artemnoor/andromeda.git product-v101
+$env:ANDROMEDA_PRODUCT_ROOT = (Resolve-Path product-v101).Path
+$env:ANDROMEDA_UNIVERSITY_DOCS = (Resolve-Path university-docs).Path
+$env:PG_BIN = '<postgresql-16.12-bin>'
+$env:ANDROMEDA_STAGE04_TMP = '<ASCII-scratch>'
+$env:ANDROMEDA_STAGE03_PG_TMP = $env:ANDROMEDA_STAGE04_TMP
+$env:PYTHONUTF8 = '1'
+cd research
+python db-v2/stage-04/validation/preflight.py --verify
+python db-v2/stage-04/validation/baseline.py
+python db-v2/stage-04/tests/auditor.py
+python db-v2/stage-04/tests/mutations.py
+python db-v2/stage-04/validation/contract_checks.py
+python db-v2/stage-04/validation/lab.py
+python db-v2/stage-04/adapters/bmstu.py
+python db-v2/stage-04/adapters/universities.py
+python db-v2/stage-04/adapters/taxonomy.py
+python db-v2/stage-04/tests/transactions.py
+python db-v2/stage-04/tests/extensions.py
+python db-v2/stage-04/benchmarks/derived.py
+python db-v2/stage-04/validation/recovery.py
+python db-v2/stage-04/benchmarks/pilot.py
+python db-v2/stage-04/validation/traceability.py
+```
+
+При первом шаге подготовьте внешний каталог university-docs. ИТМО и УрФУ берутся по EV-028/EV-029 из [реестра Stage 02](../stage-02/evidence-register.csv). Имена `itmo_ai360_plan.xlsx`, `urfu_biology_plan_00113713.pdf`, `etu_program.json` и `etu_tuition.pdf` ожидает адаптер. Ссылки ЛЭТИ и полученные SHA в [университетских доказательствах](raw-results/universities.json). Текущий экспорт ИТМО приводит к одному воспроизводимому падению хеш-проверки. Для точных 334/334 нужен архивный XLSX с прежним хешем, указанным в реестре. Дополнительная проверка текущего экспорта проверяет содержимое, сохраняя различие файлов.
+
+Каждый запуск с PostgreSQL создаёт новый временный кластер. Нормальное завершение останавливает его и убирает каталог. По умолчанию тесты не принимают произвольный DSN. Результаты записываются поверх файлов собственного тестового checkout, поэтому целостность опубликованного пакета проверяется до повторного запуска. PG16.12 можно запустить на Windows нативно, Docker не требуется.
+
+Для длинного диагностического окна запустите `python db-v2/stage-04/benchmarks/pilot.py --full-window`. Один такой запуск длится около 15 минут и не заменяет матрицу [протокола](experimental-protocol.md). `preflight.py --verify` проверяет опубликованные байты и ссылки, а не переисполняет окно.

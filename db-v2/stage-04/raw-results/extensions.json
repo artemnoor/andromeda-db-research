@@ -1,0 +1,32 @@
+{
+  "initial_committed": [
+    [
+      "new",
+      "accepted"
+    ],
+    [
+      "old",
+      "accepted"
+    ]
+  ],
+  "after_atomic_close_then_replace": [
+    [
+      "v1",
+      "superseded"
+    ],
+    [
+      "v2",
+      "accepted"
+    ]
+  ],
+  "wrong_scope": {
+    "rejected": true,
+    "sqlstate": "P0001",
+    "message": "extension predecessor must be closed in the same scope"
+  },
+  "old_still_active_rejected": {
+    "rejected": true,
+    "sqlstate": "P0001",
+    "message": "extension predecessor must be closed in the same scope"
+  }
+}

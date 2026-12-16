@@ -1,0 +1,88 @@
+scenario_id,upstream_record,candidate_components,stage04_evidence,status,limitations
+T01,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T02,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T03,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T04,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T05,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T06,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T07,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T08,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T09,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T10,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T11,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T12,../stage-03/research-scenario-mapping.csv,prv.accepted_fact;prv.claim;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T13,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T14,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T15,../stage-03/research-scenario-mapping.csv,prv.contradiction,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T16,../stage-03/research-scenario-mapping.csv,ext.extension_definition;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T17,../stage-03/research-scenario-mapping.csv,prv.claim;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T18,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T19,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T20,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T21,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T22,../stage-03/research-scenario-mapping.csv,prv.accepted_fact;prv.claim;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T23,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T24,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T25,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T26,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T27,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T28,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T29,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T30,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T31,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T32,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T33,../stage-03/research-scenario-mapping.csv,prv.accepted_fact;prv.claim;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T34,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T35,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T36,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T37,../stage-03/research-scenario-mapping.csv,prv.source_artifact;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T38,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T39,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T40,../stage-03/research-scenario-mapping.csv,prv.claim;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T41,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T42,../stage-03/research-scenario-mapping.csv,ext.extension_definition;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T43,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T44,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T45,../stage-03/research-scenario-mapping.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T46,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T47,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T48,../stage-03/research-scenario-mapping.csv,prv.contradiction,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T49,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T50,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T51,../stage-03/research-scenario-mapping.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T52,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T53,../stage-03/research-scenario-mapping.csv,cls.classification_result;prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T54,../stage-03/research-scenario-mapping.csv,cls.classification_result;prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T55,../stage-03/research-scenario-mapping.csv,idn.external_identifier;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T56,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T57,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T58,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T59,../stage-03/research-scenario-mapping.csv,cls.classification_result;prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T60,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T61,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T62,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T63,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T64,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T65,../stage-03/research-scenario-mapping.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T66,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+T67,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+T68,../stage-03/research-scenario-mapping.csv,ext.extension_definition;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S01,../stage-03/research-scenario-mapping.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S02,../stage-03/research-scenario-mapping.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S03,../stage-03/research-scenario-mapping.csv,adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S04,../stage-03/research-scenario-mapping.csv,prv.accepted_fact;prv.claim;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S05,../stage-03/research-scenario-mapping.csv,prv.claim;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S06,../stage-03/research-scenario-mapping.csv,prv.claim;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S07,../stage-03/research-scenario-mapping.csv,pub.publication_event;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S08,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+S09,../stage-03/research-scenario-mapping.csv,prv.source_artifact;pub.release;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S10,../stage-03/research-scenario-mapping.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S11,../stage-03/research-scenario-mapping.csv,idn.external_identifier;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S12,../stage-03/research-scenario-mapping.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+S13,../stage-03/research-scenario-mapping.csv,cls.classification_result;prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S14,../stage-03/research-scenario-mapping.csv,prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S15,../stage-03/research-scenario-mapping.csv,cur.curriculum_plan;cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S16,../stage-03/research-scenario-mapping.csv,cur.curriculum_plan;cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S17,../stage-03/research-scenario-mapping.csv,cls.classification_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S18,../stage-03/research-scenario-mapping.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+S19,../stage-03/research-scenario-mapping.csv,gov.editorial_proposal,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.

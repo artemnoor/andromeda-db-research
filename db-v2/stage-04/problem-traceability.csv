@@ -1,0 +1,30 @@
+problem_id,upstream_record,candidate_components,stage04_evidence,status,limitations
+P-01,../stage-03/problem-traceability.csv,pub.release;pub.release_activation;pub.release_manifest_entry,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-03,../stage-03/problem-traceability.csv,prv.source_artifact;pub.release;search.search_document,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-04,../stage-03/problem-traceability.csv,adm.allocation_relation;adm.competition_pool;adm.offering_pool_participation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-05,../stage-03/problem-traceability.csv,prv.accepted_fact;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-06,../stage-03/problem-traceability.csv,idn.external_identifier;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-07,../stage-03/problem-traceability.csv,core.org_unit;cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-08,../stage-03/problem-traceability.csv,cls.classification_result;cls.taxonomy;cls.taxonomy_category;cls.taxonomy_version,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-09,../stage-03/problem-traceability.csv,adm.seat_allocation;prv.accepted_fact;prv.claim;pub.release_activation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-10,../stage-03/problem-traceability.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-11,../stage-03/problem-traceability.csv,prv.accepted_fact;prv.contradiction,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-13,../stage-03/problem-traceability.csv,car.saved_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-14,../stage-03/problem-traceability.csv,gov.permission_grant;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-15,../stage-03/problem-traceability.csv,gov.permission_grant;pub.release;search.search_document,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-16,../stage-03/problem-traceability.csv,pub.release;pub.release_manifest_entry;search.search_document,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-17,../stage-03/problem-traceability.csv,core.organization;ext.extension_definition;ext.typed_extension_value;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-18,../stage-03/problem-traceability.csv,adm.competition_pool;adm.offering;adm.seat_allocation;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-19,../stage-03/problem-traceability.csv,gov.editorial_proposal;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-20,../stage-03/problem-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+P-21,../stage-03/problem-traceability.csv,car.saved_result;cls.classification_result;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-22,../stage-03/problem-traceability.csv,adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-25,../stage-03/problem-traceability.csv,adm.seat_aggregate,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-26,../stage-03/problem-traceability.csv,car.saved_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-27,../stage-03/problem-traceability.csv,car.saved_result;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-28,../stage-03/problem-traceability.csv,car.saved_result;gov.permission_grant;ing.idempotency_record,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-29,../stage-03/problem-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+P-30,../stage-03/problem-traceability.csv,prv.source_artifact;pub.release;pub.release_manifest_entry,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-31,../stage-03/problem-traceability.csv,gov.editorial_proposal;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-32,../stage-03/problem-traceability.csv,car.saved_result;ing.idempotency_record,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+P-33,../stage-03/problem-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.

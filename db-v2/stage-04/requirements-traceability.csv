@@ -1,0 +1,67 @@
+requirement_id,upstream_record,candidate_components,stage04_evidence,status,limitations
+REQ-SCOPE-01,../stage-03/requirements-traceability.csv,prv.accepted_fact;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-SCOPE-02,../stage-03/requirements-traceability.csv,core.organization,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ORG-01,../stage-03/requirements-traceability.csv,core.org_unit;core.organization,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ORG-02,../stage-03/requirements-traceability.csv,core.org_unit;core.organization;idn.external_identifier;idn.identity_change,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ORG-03,../stage-03/requirements-traceability.csv,core.org_unit;ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ORG-04,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-ORG-05,../stage-03/requirements-traceability.csv,prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ORG-06,../stage-03/requirements-traceability.csv,core.org_unit,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRG-01,../stage-03/requirements-traceability.csv,prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRG-02,../stage-03/requirements-traceability.csv,idn.external_identifier,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRG-03,../stage-03/requirements-traceability.csv,adm.offering;core.org_unit;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRG-04,../stage-03/requirements-traceability.csv,core.organization;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRG-05,../stage-03/requirements-traceability.csv,prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-01,../stage-03/requirements-traceability.csv,adm.campaign,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-02,../stage-03/requirements-traceability.csv,adm.competition_pool;adm.offering;adm.offering_pool_participation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-03,../stage-03/requirements-traceability.csv,adm.competition_pool,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-04,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-ADM-05,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-ADM-06,../stage-03/requirements-traceability.csv,adm.allocation_relation;adm.competition_pool;adm.seat_allocation;prv.completeness_proof,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-07,../stage-03/requirements-traceability.csv,adm.allocation_relation;adm.offering_pool_participation;adm.seat_aggregate;adm.seat_allocation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-ADM-08,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-ADM-09,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-CUR-01,../stage-03/requirements-traceability.csv,cur.curriculum_plan,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CUR-02,../stage-03/requirements-traceability.csv,cur.curriculum_plan,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CUR-03,../stage-03/requirements-traceability.csv,cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CUR-04,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-CUR-05,../stage-03/requirements-traceability.csv,cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CUR-06,../stage-03/requirements-traceability.csv,cur.plan_component,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CUR-07,../stage-03/requirements-traceability.csv,ext.extension_definition,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CLS-01,../stage-03/requirements-traceability.csv,cls.taxonomy;cls.taxonomy_category;cls.taxonomy_version,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CLS-02,../stage-03/requirements-traceability.csv,cls.classification_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CLS-03,../stage-03/requirements-traceability.csv,cls.classification_result;cls.taxonomy;cls.taxonomy_category,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-01,../stage-03/requirements-traceability.csv,ing.idempotency_record;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-02,../stage-03/requirements-traceability.csv,prv.accepted_fact;prv.claim;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-03,../stage-03/requirements-traceability.csv,prv.claim;prv.contradiction;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-04,../stage-03/requirements-traceability.csv,prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-05,../stage-03/requirements-traceability.csv,prv.accepted_fact;prv.claim;prv.contradiction;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PRV-06,../stage-03/requirements-traceability.csv,prv.accepted_fact;prv.contradiction,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-IDN-01,../stage-03/requirements-traceability.csv,idn.external_identifier,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-IDN-02,../stage-03/requirements-traceability.csv,idn.external_identifier;idn.identity_change,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-IDN-03,../stage-03/requirements-traceability.csv,idn.identity_change,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-TMP-01,../stage-03/requirements-traceability.csv,prv.accepted_fact;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-TMP-02,../stage-03/requirements-traceability.csv,adm.campaign;adm.offering;adm.seat_aggregate;adm.seat_allocation;cls.taxonomy_version;cur.curriculum_plan;prv.accepted_fact;prv.claim;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-TMP-03,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-UNC-01,../stage-03/requirements-traceability.csv,adm.seat_allocation;cls.classification_result;cur.plan_component;prv.claim,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-UNC-02,../stage-03/requirements-traceability.csv,adm.allocation_relation;adm.seat_aggregate;adm.seat_allocation;cls.classification_result;prv.source_artifact,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CAR-01,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-CAR-02,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-CAR-03,../stage-03/requirements-traceability.csv,pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CAR-04,../stage-03/requirements-traceability.csv,car.saved_result,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CAR-05,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-GOV-01,../stage-03/requirements-traceability.csv,gov.permission_grant,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-GOV-02,../stage-03/requirements-traceability.csv,gov.editorial_proposal;gov.permission_grant;ing.idempotency_record;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-GOV-03,../stage-03/requirements-traceability.csv,gov.editorial_proposal,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-GOV-04,../stage-03/requirements-traceability.csv,car.saved_result;gov.permission_grant,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-GOV-05,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-PUB-01,../stage-03/requirements-traceability.csv,pub.publication_event;pub.release;pub.release_activation;pub.release_manifest_entry;pub.release_validation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PUB-02,../stage-03/requirements-traceability.csv,car.saved_result;prv.accepted_fact;pub.publication_event;pub.release;pub.release_activation;pub.release_manifest_entry;pub.release_validation,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-PUB-03,../stage-03/requirements-traceability.csv,pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-EXT-01,../stage-03/requirements-traceability.csv,ext.extension_definition;ext.typed_extension_value,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-EXT-02,../stage-03/requirements-traceability.csv,,,BLOCKED,No individually verified Stage 04 result; consult the upstream criterion.
+REQ-EXT-03,../stage-03/requirements-traceability.csv,ext.extension_definition;ext.typed_extension_value,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-CONS-01,../stage-03/requirements-traceability.csv,car.saved_result;core.org_unit;cur.plan_component;prg.program;prv.accepted_fact;pub.publication_event,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-A-01,../stage-03/requirements-traceability.csv,adm.competition_pool;adm.offering;adm.seat_allocation;cur.curriculum_plan;prg.program,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-A-02,../stage-03/requirements-traceability.csv,car.saved_result;gov.editorial_proposal;pub.release,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.
+REQ-C-01,../stage-03/requirements-traceability.csv,search.search_document,component-representation.csv,PARTIAL,Shared component evidence only; criterion is not individually verified.

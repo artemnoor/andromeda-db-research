@@ -1,0 +1,8 @@
+{
+  "scope": ["C1", ["P1", "P2"], "[2026-01-01,2027-01-01)", "ORG", "main", "bachelor", "full-time", "budget", "general", "exam", "corpus-1", "allocations-1"],
+  "effective_on": "2026-06-01",
+  "confirmed": "2026-05-01T00:00:00Z",
+  "expires": "2099-01-01T00:00:00Z",
+  "computed": "2026-06-02T00:00:00Z",
+  "members": {"P1": ["s1", "s2", "s3"], "P2": ["s3", "s4"]}
+}

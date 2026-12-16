@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "issues": [],
+  "issue_count": 0,
+  "counts": {
+    "modules": 16,
+    "components": 101,
+    "logical_relationships": 207,
+    "conceptual_projection": 96,
+    "invariant_rows": 50,
+    "requirement_rows": 66,
+    "problem_rows": 29,
+    "hypothesis_rows": 48,
+    "compatibility_rows": 20,
+    "obligations": 24,
+    "scenarios": 42
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "server_version": "16.12",
+  "deploy_wall_seconds_including_init": 5.205266800010577,
+  "base_table_counts": [
+    [
+      "lab",
+      17
+    ],
+    [
+      "proto",
+      34
+    ]
+  ],
+  "seat_proof": {
+    "independent_set_oracle": 4,
+    "naive_sum": 5,
+    "api": [
+      "exact",
+      4,
+      "6424df18b992a2f3e77155b6a7d2770d6f2c5201c0b220ff552b62fb4e8c91a0"
+    ],
+    "digest_matches_python": true,
+    "digest_under_changed_session_format": true,
+    "rejected": {
+      "presealed": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "new snapshot must start unsealed"
+      },
+      "missing_census": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "snapshot census is missing or disagrees with membership"
+      },
+      "wrong_number": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "numeric result disagrees with canonical membership"
+      },
+      "wrong_digest": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof digest mismatch"
+      },
+      "legacy_as_new": {
+        "rejected": true,
+        "sqlstate": "23514",
+        "message": "new row for relation \"seat_result\" violates check constraint \"seat_result_rule_version_check\""
+      },
+      "expired": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof outside its validity interval"
+      },
+      "backdated_before_effective_date": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof outside its validity interval"
+      },
+      "late_membership": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "membership out of scope or sealed"
+      },
+      "campaign": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "targets": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "effective_period": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "organization": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "stage": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "education_level": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "study_form": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "funding": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "quota": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "entry_basis": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "corpus_version": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      },
+      "allocation_version": {
+        "rejected": true,
+        "sqlstate": "P0001",
+        "message": "proof or snapshot scope mismatch"
+      }
+    },
+    "revocation_committed_api_hidden_history_retained": true
+  }
+}

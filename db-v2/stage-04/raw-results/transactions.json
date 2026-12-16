@@ -1,0 +1,67 @@
+{
+  "concurrency": {
+    "same_payload_outcomes": [
+      "replay",
+      "replay",
+      "replay",
+      "replay",
+      "new"
+    ],
+    "mixed_payload_outcomes": [
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "new"
+    ],
+    "winning_group": "different",
+    "committed_effects": 1,
+    "pre_commit_failure_retry": "new",
+    "post_commit_retry": "replay"
+  },
+  "five_editors": {
+    "simulated_editors": [
+      [
+        101,
+        false
+      ],
+      [
+        102,
+        false
+      ],
+      [
+        103,
+        true
+      ],
+      [
+        104,
+        false
+      ],
+      [
+        105,
+        false
+      ]
+    ],
+    "committed_version_value": [
+      2,
+      103
+    ],
+    "human_sessions": 0
+  },
+  "access": {
+    "old_snapshot_after_revoke": [
+      1
+    ],
+    "fresh_after_revoke": null,
+    "fresh_emit": "denied:revoked",
+    "old_emit": "stale_snapshot_emit_forbidden",
+    "cross_org": "denied",
+    "expired": "denied",
+    "future": "denied",
+    "unknown_context": "denied",
+    "direct_grant_table": "denied",
+    "authorization_version_committed": 2,
+    "fresh_emit_rechecks": 100
+  }
+}

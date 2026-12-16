@@ -1,0 +1,262 @@
+[
+  {
+    "universities": 1,
+    "started_utc": "2026-12-16T00:41:43.272138+00:00",
+    "rate": 100,
+    "workers": 4,
+    "warmup_seconds": 1,
+    "window_seconds": 3,
+    "measured_elapsed_seconds": 2.9918497999897227,
+    "wal_bytes": 18984,
+    "database_before": 10238999,
+    "database_after": 10238999,
+    "resources_before": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 99942400,
+      "client_rss_bytes": 38539264
+    },
+    "resources_after": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 100122624,
+      "client_rss_bytes": 38932480
+    },
+    "raw": "benchmark-pilot-1.csv.gz",
+    "ops_per_second": 100.27241340826352,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 1.4363998780027032,
+    "by_operation": {
+      "aggregate": {
+        "n": 30,
+        "p50_ms": 0.6686999695375562,
+        "p95_ms": 1.4733999269083142,
+        "p99_ms": 1.508799847215414
+      },
+      "card": {
+        "n": 90,
+        "p50_ms": 0.8052999619394541,
+        "p95_ms": 1.4269999228417873,
+        "p99_ms": 3.4883999032899737
+      },
+      "compare": {
+        "n": 60,
+        "p50_ms": 0.8132000220939517,
+        "p95_ms": 1.5128999948501587,
+        "p99_ms": 3.575099864974618
+      },
+      "fts": {
+        "n": 60,
+        "p50_ms": 0.9336998919025064,
+        "p95_ms": 1.5339999226853251,
+        "p99_ms": 2.0007998682558537
+      },
+      "substring": {
+        "n": 30,
+        "p50_ms": 0.7093999302014709,
+        "p95_ms": 1.462999964132905,
+        "p99_ms": 1.7360999481752515
+      },
+      "transaction": {
+        "n": 30,
+        "p50_ms": 2.1615999285131693,
+        "p95_ms": 6.859299959614873,
+        "p99_ms": 7.588399923406541
+      }
+    }
+  },
+  {
+    "universities": 10,
+    "started_utc": "2026-12-16T00:41:54.204511+00:00",
+    "rate": 100,
+    "workers": 4,
+    "warmup_seconds": 1,
+    "window_seconds": 3,
+    "measured_elapsed_seconds": 2.99201509996783,
+    "wal_bytes": 19008,
+    "database_before": 10476567,
+    "database_after": 10476567,
+    "resources_before": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 100007936,
+      "client_rss_bytes": 39669760
+    },
+    "resources_after": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 100196352,
+      "client_rss_bytes": 39800832
+    },
+    "raw": "benchmark-pilot-10.csv.gz",
+    "ops_per_second": 100.2668736542224,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 1.0395998833701015,
+    "by_operation": {
+      "aggregate": {
+        "n": 30,
+        "p50_ms": 0.7938998751342297,
+        "p95_ms": 1.224899897351861,
+        "p99_ms": 1.276699942536652
+      },
+      "card": {
+        "n": 90,
+        "p50_ms": 0.7825999055057764,
+        "p95_ms": 1.4446999412029982,
+        "p99_ms": 4.068899899721146
+      },
+      "compare": {
+        "n": 60,
+        "p50_ms": 0.879499944858253,
+        "p95_ms": 1.4057999942451715,
+        "p99_ms": 4.1140998946502805
+      },
+      "fts": {
+        "n": 60,
+        "p50_ms": 1.1930998880416155,
+        "p95_ms": 1.5245999675244093,
+        "p99_ms": 1.7047999426722527
+      },
+      "substring": {
+        "n": 30,
+        "p50_ms": 1.0204999707639217,
+        "p95_ms": 1.4013999607414007,
+        "p99_ms": 1.4188999775797129
+      },
+      "transaction": {
+        "n": 30,
+        "p50_ms": 2.0571999484673142,
+        "p95_ms": 6.4362999983131886,
+        "p99_ms": 7.089199963957071
+      }
+    }
+  },
+  {
+    "universities": 30,
+    "started_utc": "2026-12-16T00:42:05.331945+00:00",
+    "rate": 100,
+    "workers": 4,
+    "warmup_seconds": 1,
+    "window_seconds": 3,
+    "measured_elapsed_seconds": 2.9991621000226587,
+    "wal_bytes": 19008,
+    "database_before": 10877975,
+    "database_after": 10877975,
+    "resources_before": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 123932672,
+      "client_rss_bytes": 39862272
+    },
+    "resources_after": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 124022784,
+      "client_rss_bytes": 40079360
+    },
+    "raw": "benchmark-pilot-30.csv.gz",
+    "ops_per_second": 100.02793780227267,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 6.093200063332915,
+    "by_operation": {
+      "aggregate": {
+        "n": 30,
+        "p50_ms": 0.9023998863995075,
+        "p95_ms": 1.3725999742746353,
+        "p99_ms": 1.4276000438258052
+      },
+      "card": {
+        "n": 90,
+        "p50_ms": 0.9043999016284943,
+        "p95_ms": 1.6265999292954803,
+        "p99_ms": 4.03129996266216
+      },
+      "compare": {
+        "n": 60,
+        "p50_ms": 0.9775999933481216,
+        "p95_ms": 1.521000056527555,
+        "p99_ms": 4.195399931631982
+      },
+      "fts": {
+        "n": 60,
+        "p50_ms": 1.2032000813633204,
+        "p95_ms": 1.8619999755173922,
+        "p99_ms": 4.518400062806904
+      },
+      "substring": {
+        "n": 30,
+        "p50_ms": 1.0460999328643084,
+        "p95_ms": 1.678299973718822,
+        "p99_ms": 6.8240000400692225
+      },
+      "transaction": {
+        "n": 30,
+        "p50_ms": 2.733200090005994,
+        "p95_ms": 8.685700013302267,
+        "p99_ms": 9.158000000752509
+      }
+    }
+  },
+  {
+    "universities": 100,
+    "started_utc": "2026-12-16T00:42:27.224601+00:00",
+    "rate": 100,
+    "workers": 4,
+    "warmup_seconds": 1,
+    "window_seconds": 3,
+    "measured_elapsed_seconds": 2.992330800043419,
+    "wal_bytes": 19008,
+    "database_before": 12344343,
+    "database_after": 12344343,
+    "resources_before": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 129216512,
+      "client_rss_bytes": 40091648
+    },
+    "resources_after": {
+      "postgres_process_count": 7,
+      "postgres_sum_rss_bytes": 129327104,
+      "client_rss_bytes": 40116224
+    },
+    "raw": "benchmark-pilot-100.csv.gz",
+    "ops_per_second": 100.25629519157674,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 146.81419997941703,
+    "by_operation": {
+      "aggregate": {
+        "n": 30,
+        "p50_ms": 1.1317000025883317,
+        "p95_ms": 1.8269000574946404,
+        "p99_ms": 1.892999978736043
+      },
+      "card": {
+        "n": 90,
+        "p50_ms": 1.0219999821856618,
+        "p95_ms": 2.9266999335959554,
+        "p99_ms": 67.7467999048531
+      },
+      "compare": {
+        "n": 60,
+        "p50_ms": 0.9859000565484166,
+        "p95_ms": 3.7628000136464834,
+        "p99_ms": 147.20470004249364
+      },
+      "fts": {
+        "n": 60,
+        "p50_ms": 1.3879999751225114,
+        "p95_ms": 2.1051999647170305,
+        "p99_ms": 28.290500049479306
+      },
+      "substring": {
+        "n": 30,
+        "p50_ms": 1.0946999536827207,
+        "p95_ms": 7.591700064949691,
+        "p99_ms": 107.53199993632734
+      },
+      "transaction": {
+        "n": 30,
+        "p50_ms": 2.495700027793646,
+        "p95_ms": 86.9302999926731,
+        "p99_ms": 186.5742999361828
+      }
+    }
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "urfu_sha256": "e105426f8c9591c6c099937186b904714fc6477d1792cd4e7329bbacb206ffe7",
+  "urfu_pages": 5,
+  "urfu_plan": "9285/v1",
+  "urfu_workload_hours": 11104,
+  "etu_tariff_source_sha256": "1ec97aaeabd7117daa6a0e9e47d922483af5a8a021f911b57ebdda8b9cb2b7be",
+  "etu_tuition_per_semester_rub": 180000,
+  "etu_card_sha256": "7af353a4650cb885ef79742f64a448372861939899b82e40293e5abaa431b0ea",
+  "etu_public_source": "https://digital.etu.ru/trajectories/api/integrations/data-access/programs/01-03-02-prikladnaya-matematika-i-informatika-matematicheskie-metody-v-informatsionnyh-tehnologiyah",
+  "etu_tuition_source": "https://new.etu.ru/assets/files/studentam/platnoe-obuchenie/prikaz_nood_0361_ot_02.06.2026_ob_utverghdenii_stoimosti_okazaniya_pou_dlya_studentov_1go_kursa_v_2026-2027_uch._g.pdf",
+  "itmo_xlsx_sha256": "97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339",
+  "itmo_fixture_matches": 5,
+  "itmo_fixture_count": 5,
+  "itmo_nonempty_cells": 80,
+  "etu_typed_roundtrip_plans": [
+    [
+      "8513",
+      "2026-2027"
+    ],
+    [
+      "8512",
+      "2025-2026"
+    ],
+    [
+      "8895",
+      "2024-2025"
+    ],
+    [
+      "8903",
+      "2023-2024"
+    ]
+  ],
+  "etu_missing_or_unmapped_in_current_ddl": [
+    "results of admission and limits of competition pools",
+    "duration and level in lab.program, profile identity, study year vs document version",
+    "tuition amount and money period in canonical admissions schema",
+    "plan details absent from the source card"
+  ],
+  "source_mapping_note": "ITMO nonempty cells remain source-observed titles; only fixture matches are validated disciplines"
+}

@@ -1,0 +1,25 @@
+{
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.19045-SP0",
+  "logical_cpus": 12,
+  "free_bytes": 1967890432,
+  "dependencies": {
+    "pytest": "8.3.4",
+    "hypothesis": "6.125.1",
+    "jsonschema": "4.25.1",
+    "openpyxl": "3.1.5",
+    "PyMuPDF": "1.25.1",
+    "psycopg": "3.3.4",
+    "psutil": "7.2.2"
+  },
+  "product": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "exit_codes": {
+    "stage02-checksums": 0,
+    "stage02-model": 0,
+    "stage02-pytest": 1,
+    "stage03-checksums": 0,
+    "stage03-model": 0,
+    "stage03-pytest": 0,
+    "stage03-smoke": 0
+  }
+}

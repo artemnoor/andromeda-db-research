@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-16T00:48:51.603436+00:00",
+  "prototype": "stage-03.1 isolated PostgreSQL logical-mechanism smoke",
+  "postgres_binary_dir": "<local-pg-bin>",
+  "postgres_version": "16.12",
+  "postgres_version_note": "Started isolated local PostgreSQL server; version recorded from SHOW server_version. Product target is PostgreSQL 16.12; this smoke is a prototype, not final schema/migration/performance/production parity.",
+  "is_pg16_12": true,
+  "schema_file": "prototypes/pg_smoke_schema.sql",
+  "cluster_removed": true,
+  "errors": [],
+  "checks_total": 18,
+  "checks_ok": 18,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "external_identifier_overlap_and_reuse",
+      "ok": true,
+      "detail": "new_scope/replay/overlap conflict/reuse_after_period/unknown review/editorial decision verified; count=4"
+    },
+    {
+      "check": "bitemporal_unknown_and_receipt",
+      "ok": true,
+      "detail": "bitemporal known_at 500000/520000, unknown period not infinity, explicit open vs implicit unknown, observed fallback none; receipt has no accepted_value column, derived read/value digest verified, mismatched digest rejected"
+    },
+    {
+      "check": "conflicting_claims_preserved",
+      "ok": true,
+      "detail": "both conflicting claims retained; resolved contradiction requires decision_ref"
+    },
+    {
+      "check": "identity_merge_unmerge_split",
+      "ok": true,
+      "detail": "merge A->B, cycle/self rejected, unmerge restored A, split B->B1/B2 applied and idempotent replay; IDs retained"
+    },
+    {
+      "check": "release_validation_activation_immutability",
+      "ok": true,
+      "detail": "immutable content/validation append-only; manifest OLD+NEW guards; failed validation retained; activations act-1,act-2,act-3; one active (R1 rollback); release status validated; outbox 3; rollback no partial"
+    },
+    {
+      "check": "seat_v3_completeness_proof_and_stage02_reference",
+      "ok": true,
+      "detail": "completeness proof schema/status constraints and v3 exact proof binding verified; v2 legacy exact accepted; Stage02 AP-01b/AP-26 unchanged"
+    },
+    {
+      "check": "extension_registry_strengthened",
+      "ok": true,
+      "detail": "proposed->approved transition, decision required, content immutable; core_conflict/applies_to/type/unit/owner/cardinality/archive/duplicate rejected; typed value accepted"
+    },
+    {
+      "check": "access_fail_closed_revocation_epoch",
+      "ok": true,
+      "detail": "RLS explicit allow=1; expired/future/unknown/omitted fail closed; unrestricted allows explicit only; not_applicable semantics; RR emit forbidden; revoke epoch=2; post-revoke RLS=0 and emit denied:revoked; owner sees 4"
+    },
+    {
+      "check": "saved_result_digest_revocation",
+      "ok": true,
+      "detail": "server-side canonical digest CHECK rejects tampered payload digest; revoke requires revoked_at"
+    },
+    {
+      "check": "editorial_optimistic_cas_5_editors",
+      "ok": true,
+      "detail": "5 editors with same base version: exactly 1 CAS update succeeded, 4 stale rejected; version=1"
+    },
+    {
+      "check": "projection_freshness_auth_version",
+      "ok": true,
+      "detail": "fresh doc visible only for matching auth_version; auth bump or stale status => 0 rows"
+    },
+    {
+      "check": "idempotency_atomic_and_long_states",
+      "ok": true,
+      "detail": "local new/replay/conflict; one record/effect; failed effect rollback no reservation and retry new; long command allowed/retryable/terminal transitions and immutability verified"
+    },
+    {
+      "check": "outbox_effect_processed_atomic",
+      "ok": true,
+      "detail": "outbox effect+processed_event applied together; duplicate returns duplicate; effect failure leaves neither; direct processed without effect rejected"
+    },
+    {
+      "check": "concurrent_publication_activation",
+      "ok": true,
+      "detail": "two concurrent activations serialized by advisory xact lock: both committed, history 2, exactly one active, one completed, outbox 2"
+    },
+    {
+      "check": "concurrent_identity_merge_cycle",
+      "ok": true,
+      "detail": "concurrent reciprocal merges serialized: one applied, one rejected (cycle/already_merged), exactly one merged object, no cycle"
+    },
+    {
+      "check": "concurrent_idempotent_command",
+      "ok": true,
+      "detail": "concurrent same key serialized by insert-on-conflict: first new/second replay, exactly one effect and one record"
+    },
+    {
+      "check": "concurrent_revoke_emit_gate_lock",
+      "ok": true,
+      "detail": "revoke waited for in-flight shared emit lock (elapsed 0.98s), then committed; post-revoke gate=denied:revoked"
+    },
+    {
+      "check": "completeness_proof_negative_statuses",
+      "ok": true,
+      "detail": "superseded/contradictory completeness proofs cannot enable v3 exact; proof CHECK constraints enforced on insert"
+    }
+  ],
+  "reference_aggregator_results": {
+    "AP-01b": [
+      {
+        "query_kind": "pool_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "dedicated_allocation",
+        "status": "exact",
+        "value": 60,
+        "lower_bound": 60
+      },
+      {
+        "query_kind": "dedicated_allocation",
+        "status": "exact",
+        "value": 40,
+        "lower_bound": 40
+      },
+      {
+        "query_kind": "sum_dedicated_allocations",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "exact",
+        "value": 100,
+        "lower_bound": 100
+      }
+    ],
+    "AP-26": [
+      {
+        "query_kind": "sum_dedicated_allocations",
+        "status": "partial_lower_bound",
+        "value": null,
+        "lower_bound": 60
+      },
+      {
+        "query_kind": "aggregate_capacity",
+        "status": "partial_lower_bound",
+        "value": null,
+        "lower_bound": 60
+      }
+    ]
+  },
+  "note": "Prototype smoke only; not final schema, not migration, not performance test; all data synthetic/prototype."
+}

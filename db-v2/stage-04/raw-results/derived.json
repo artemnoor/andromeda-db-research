@@ -1,0 +1,66 @@
+[
+  {
+    "universities": 1,
+    "changed_rows": 500,
+    "canonical_rows": 500,
+    "graph_reachable": 101,
+    "oracle_parity": true,
+    "database_bytes": 8256535,
+    "incremental": {
+      "wall_ms": 2.523000002838671,
+      "wal_bytes": 74136
+    },
+    "rebuild": {
+      "wall_ms": 4.886900074779987,
+      "wal_bytes": 75400
+    }
+  },
+  {
+    "universities": 10,
+    "changed_rows": 500,
+    "canonical_rows": 5000,
+    "graph_reachable": 101,
+    "oracle_parity": true,
+    "database_bytes": 8608791,
+    "incremental": {
+      "wall_ms": 3.0526999616995454,
+      "wal_bytes": 74800
+    },
+    "rebuild": {
+      "wall_ms": 5.453799967654049,
+      "wal_bytes": 75920
+    }
+  },
+  {
+    "universities": 30,
+    "changed_rows": 500,
+    "canonical_rows": 15000,
+    "graph_reachable": 101,
+    "oracle_parity": true,
+    "database_bytes": 9362455,
+    "incremental": {
+      "wall_ms": 4.123499966226518,
+      "wal_bytes": 74800
+    },
+    "rebuild": {
+      "wall_ms": 10.888000018894672,
+      "wal_bytes": 77312
+    }
+  },
+  {
+    "universities": 100,
+    "changed_rows": 500,
+    "canonical_rows": 50000,
+    "graph_reachable": 101,
+    "oracle_parity": true,
+    "database_bytes": 12041239,
+    "incremental": {
+      "wall_ms": 12.810399988666177,
+      "wal_bytes": 75232
+    },
+    "rebuild": {
+      "wall_ms": 24.182199966162443,
+      "wal_bytes": 82368
+    }
+  }
+]
