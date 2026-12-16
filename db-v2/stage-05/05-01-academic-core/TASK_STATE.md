@@ -1,8 +1,8 @@
 # Stage 05.1 — TASK_STATE
 
-- Текущий блок: M1 — физический фундамент.
-- Завершено: M0.
-- Следующий шаг: реализовать `backend/db_v2` каркас, Alembic-цепочку от `0001_foundation`, модели и тесты фундамента; прогнать на изолированном PostgreSQL 16.12; закоммитить.
+- Текущий блок: M2 — организационное ядро.
+- Завершено: M0, M1.
+- Следующий шаг: реализовать `0002_org_core` (core.organization/external_organization/org_unit/campus/designation/org_relation/joint_agreement/campus_organization), версии с provenance, циклы с учётом времени и advisory-lock, тесты M2; закоммитить.
 - Открытые риски: объём SQL-функций и строгое разделение ролей; необходимость bootstrap-ролей вне миграций; commit visibility window (recorded_at ≠ commit) остаётся документированным ограничением.
 - Репозитории:
   - research: `D:\andromeda-stage05-research` (`db-v2/stage-05-physical-implementation`), база `49935b7`.
