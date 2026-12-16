@@ -1,0 +1,1 @@
+M5 tests: test_m5_import.py 2 passed (20.23s), test_m5_release.py 2 passed (first full release 40.22s, tamper/incomplete 21.63s) on PostgreSQL 16.12
