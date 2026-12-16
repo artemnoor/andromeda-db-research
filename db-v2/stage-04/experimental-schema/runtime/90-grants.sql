@@ -18,9 +18,11 @@ GRANT EXECUTE ON FUNCTION a041.ingest_evidence(text,text,text,text,bytea,text),
     a041.load_corpus(text,text,text,lab.admission_scope) TO s041_import;
 GRANT EXECUTE ON FUNCTION a041.accept_fact(text,text,text,text,text,text),
     a041.replace_extension(text,text,text,text,text,text,date,numeric),
-    a041.prepare_release(text,text,text,text[]) TO s041_editor;
+    a041.prepare_release(text,text,text,text[]),
+    a041.propose_fact(text,text,text,text,text,text,text),a041.apply_proposal(text,text) TO s041_editor;
 GRANT EXECUTE ON FUNCTION a041.confirm_corpus(text,text,text),a041.revoke_corpus(text,text),
-    a041.review_release(text,text,text,text),a041.revoke_release(text,text,text) TO s041_review;
+    a041.review_release(text,text,text,text),a041.revoke_release(text,text,text),
+    a041.decide_proposal(text,text,text) TO s041_review;
 GRANT EXECUTE ON FUNCTION a041.activate(text,text,text,text) TO s041_publish;
 GRANT EXECUTE ON FUNCTION a041.apply_projection(text,text,text),a041.rebuild_projection(text,text) TO s041_project;
 GRANT EXECUTE ON FUNCTION a041.fact_at(text,text,text,date,timestamptz),a041.latest_fact(text,text,text,date),

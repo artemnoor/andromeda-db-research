@@ -19,6 +19,61 @@ CREATE TABLE r041.policy_requirement (
 );
 CREATE TRIGGER policy_requirement_immutable BEFORE UPDATE OR DELETE ON r041.policy_requirement
 FOR EACH ROW EXECUTE FUNCTION r041.immutable();
+CREATE TABLE r041.policy_seal (
+    organization text, channel text, version text, digest text NOT NULL,
+    PRIMARY KEY (organization,channel,version),
+    FOREIGN KEY (organization,channel,version) REFERENCES r041.policy
+);
+CREATE TRIGGER policy_seal_immutable BEFORE UPDATE OR DELETE ON r041.policy_seal
+FOR EACH ROW EXECUTE FUNCTION r041.immutable();
+CREATE FUNCTION r041.policy_rule_insert() RETURNS trigger LANGUAGE plpgsql
+SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    PERFORM 1 FROM r041.policy p WHERE (p.organization,p.channel,p.version)=
+        (NEW.organization,NEW.channel,NEW.policy_version) FOR UPDATE;
+    IF EXISTS (SELECT 1 FROM r041.policy_seal s WHERE (s.organization,s.channel,s.version)=
+        (NEW.organization,NEW.channel,NEW.policy_version)) THEN
+        RAISE EXCEPTION 'policy already sealed' USING ERRCODE='55000';
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER policy_rule_insert BEFORE INSERT ON r041.policy_requirement
+FOR EACH ROW EXECUTE FUNCTION r041.policy_rule_insert();
+CREATE FUNCTION r041.seal_policy(org text,ch text,ver text) RETURNS text
+LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
+DECLARE required text[]; actual text[]; rules jsonb; seal text;
+BEGIN
+    SELECT p.required_kinds INTO STRICT required FROM r041.policy p
+        WHERE (p.organization,p.channel,p.version)=(org,ch,ver) FOR UPDATE;
+    SELECT array_agg(p.kind),jsonb_agg(jsonb_build_array(p.kind,p.required_version,p.dependent_kinds)
+                         ORDER BY p.kind COLLATE "C")
+        INTO actual,rules FROM r041.policy_requirement p WHERE (p.organization,p.channel,p.policy_version)=(org,ch,ver);
+    IF actual IS NULL OR NOT (required <@ actual AND actual <@ required) THEN
+        RAISE EXCEPTION 'mandatory rules must cover the policy exactly' USING ERRCODE='23514';
+    END IF;
+    seal:=r041.digest(jsonb_build_array(org,ch,ver,rules));
+    INSERT INTO r041.policy_seal VALUES (org,ch,ver,seal) ON CONFLICT DO NOTHING;
+    RETURN seal;
+END $$;
+CREATE FUNCTION r041.policy_head_guard() RETURNS trigger LANGUAGE plpgsql
+SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    IF TG_OP='DELETE' THEN
+        PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array('release',OLD.organization,OLD.channel)::text,0));
+        RETURN OLD;
+    END IF;
+    IF TG_OP='UPDATE' AND (OLD.organization,OLD.channel) IS DISTINCT FROM (NEW.organization,NEW.channel) THEN
+        RAISE EXCEPTION 'policy scope cannot move' USING ERRCODE='23514';
+    END IF;
+    PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array('release',NEW.organization,NEW.channel)::text,0));
+    IF NOT EXISTS (SELECT 1 FROM r041.policy_seal s WHERE (s.organization,s.channel,s.version)=
+        (NEW.organization,NEW.channel,NEW.version)) THEN
+        RAISE EXCEPTION 'policy must be sealed before activation' USING ERRCODE='23514';
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER policy_head_guard BEFORE INSERT OR UPDATE OR DELETE ON r041.policy_head
+FOR EACH ROW EXECUTE FUNCTION r041.policy_head_guard();
 CREATE TABLE r041.publication_component (
     organization text REFERENCES r041.organization, id text, kind text NOT NULL, version text NOT NULL,
     evidence text NOT NULL, dependencies text[] NOT NULL CHECK (array_position(dependencies,NULL) IS NULL),
@@ -62,9 +117,11 @@ CREATE TRIGGER release_event_immutable BEFORE UPDATE OR DELETE ON r041.release_e
 FOR EACH ROW EXECUTE FUNCTION r041.immutable();
 CREATE FUNCTION r041.manifest_digest(org text, ch text, policy_ver text, items text[]) RETURNS text
 LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE required text[]; actual text[]; manifest jsonb; valid_count bigint;
+DECLARE required text[]; actual text[]; manifest jsonb; valid_count bigint; policy_digest text;
 BEGIN
-    SELECT p.required_kinds INTO required FROM r041.policy p JOIN r041.policy_head h USING (organization,channel,version)
+    SELECT p.required_kinds,s.digest INTO required,policy_digest FROM r041.policy p
+       JOIN r041.policy_head h USING (organization,channel,version)
+       JOIN r041.policy_seal s USING (organization,channel,version)
        WHERE p.organization=org AND p.channel=ch AND p.version=policy_ver FOR SHARE OF h;
     IF required IS NULL THEN RAISE EXCEPTION 'missing or superseded policy'; END IF;
     SELECT array_agg(DISTINCT c.kind),count(*),
@@ -96,7 +153,7 @@ BEGIN
                        WHERE d.organization=org AND d.id=ANY(c.dependencies)))) THEN
         RAISE EXCEPTION 'manifest contains an unapproved version or dependency' USING ERRCODE='23514';
     END IF;
-    RETURN r041.digest(jsonb_build_array(org,ch,policy_ver,manifest));
+    RETURN r041.digest(jsonb_build_array(org,ch,policy_ver,policy_digest,manifest));
 END $$;
 CREATE FUNCTION r041.release_lock(org text,ch text) RETURNS void
 LANGUAGE sql SECURITY INVOKER SET search_path=pg_catalog,pg_temp AS $$

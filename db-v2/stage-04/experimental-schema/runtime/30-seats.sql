@@ -41,9 +41,14 @@ CREATE TABLE r041.corpus_revocation (
 CREATE TABLE r041.corpus_head (
     scope_family jsonb PRIMARY KEY, corpus text NOT NULL UNIQUE REFERENCES r041.seat_corpus
 );
+CREATE FUNCTION r041.scope_document(scope lab.admission_scope) RETURNS jsonb
+LANGUAGE sql STABLE STRICT SET search_path=pg_catalog,pg_temp
+SET DateStyle='ISO, YMD' SET TimeZone='UTC' AS $$
+    SELECT to_jsonb(scope)
+$$;
 CREATE FUNCTION r041.scope_family(scope lab.admission_scope) RETURNS jsonb
 LANGUAGE sql STABLE STRICT SET search_path=pg_catalog,pg_temp AS $$
-    SELECT to_jsonb(scope)-ARRAY['corpus_version','allocation_version']
+    SELECT r041.scope_document(scope)-ARRAY['corpus_version','allocation_version']
 $$;
 CREATE FUNCTION a041.load_corpus(org text, cid text, eid text, scope lab.admission_scope)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
@@ -54,7 +59,7 @@ BEGIN
         WHERE id=eid AND organization=org;
     IF jsonb_typeof(doc->'distributions') IS DISTINCT FROM 'array'
        OR jsonb_typeof(doc->'relations') IS DISTINCT FROM 'array'
-       OR doc->'scope' IS DISTINCT FROM to_jsonb(scope) THEN
+       OR doc->'scope' IS DISTINCT FROM r041.scope_document(scope) THEN
         RAISE EXCEPTION 'corpus scope and collection arrays must be declared in the evidence payload';
     END IF;
     INSERT INTO r041.seat_corpus VALUES (org,cid,eid,scope) ON CONFLICT DO NOTHING;
@@ -159,13 +164,14 @@ CREATE FUNCTION a041.calculate_seats(org text, cid text, scope lab.admission_sco
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE authoritative boolean; selection text[]; expected_kind text; approval r041.seat_approval;
         low numeric; high numeric; missing integer; n integer; total numeric;
-        has_unproved_overlap boolean; superset numeric;
+        has_unproved_overlap boolean; equivalent_size numeric;
 BEGIN
     PERFORM r041.authorize(org,'read');
     IF rule IS DISTINCT FROM 'seat-aggregation-v3' OR query_kind IS NULL
        OR query_kind NOT IN ('pool_capacity','accessible_competition_capacity','dedicated_allocation',
          'sum_dedicated_allocations','aggregate_capacity','observed_enrollment','single_allocation')
        OR cardinality(target_ids) IS NULL OR cardinality(target_ids)=0 OR array_position(target_ids,NULL) IS NOT NULL
+       OR cardinality(target_ids)<>(SELECT count(DISTINCT id) FROM unnest(target_ids) t(id))
        OR as_of IS NULL OR NOT coalesce(lab.valid_scope(scope),false)
        OR NOT as_of <@ (scope).effective_period THEN
         RAISE EXCEPTION 'invalid seat request';
@@ -186,7 +192,7 @@ BEGIN
            IS DISTINCT FROM (scope).targets THEN
         RAISE EXCEPTION 'proof target mismatch';
     END IF;
-    IF query_kind IN ('single_allocation','pool_capacity') AND cardinality(target_ids)<>1 THEN
+    IF query_kind='single_allocation' AND cardinality(target_ids)<>1 THEN
         RAISE EXCEPTION 'single allocation required';
     END IF;
     expected_kind := CASE query_kind
@@ -204,7 +210,8 @@ BEGIN
                 THEN d.beneficiaries && target_ids
             ELSE d.target=ANY(target_ids) OR d.beneficiaries && target_ids
         END;
-    IF n=0 OR missing>0 OR (query_kind='dedicated_allocation' AND n<>1) THEN
+    IF n=0 OR missing>0 OR (query_kind='dedicated_allocation' AND n<>1)
+       OR (query_kind='pool_capacity' AND n<>cardinality(target_ids)) THEN
         RETURN jsonb_build_object('status','indeterminate','value',NULL);
     END IF;
     IF query_kind NOT IN ('single_allocation','pool_capacity') AND EXISTS (
@@ -225,17 +232,16 @@ BEGIN
         WHERE l.id<r.id AND NOT EXISTS (SELECT 1 FROM r041.distribution_relation x WHERE x.corpus=cid
             AND x.relation='disjoint' AND ((x.left_id,x.right_id)=(l.id,r.id) OR (x.left_id,x.right_id)=(r.id,l.id))))
         INTO has_unproved_overlap;
-    SELECT max(d.quantity) INTO superset FROM r041.distribution d WHERE d.corpus=cid AND d.id=ANY(selection)
+    SELECT max(d.quantity) INTO equivalent_size FROM r041.distribution d WHERE d.corpus=cid AND d.id=ANY(selection)
         AND NOT EXISTS (SELECT 1 FROM unnest(selection) other(id) WHERE other.id<>d.id
-            AND NOT EXISTS (SELECT 1 FROM r041.distribution_relation x WHERE x.corpus=cid AND
-                ((x.left_id,x.right_id)=(other.id,d.id) AND x.relation IN ('subset','equal'))
-                OR (x.corpus=cid AND (x.left_id,x.right_id)=(d.id,other.id) AND x.relation='equal')));
-    total := CASE WHEN n=1 OR NOT has_unproved_overlap THEN high ELSE superset END;
+            AND NOT EXISTS (SELECT 1 FROM r041.distribution_relation x WHERE x.corpus=cid AND x.relation='equal'
+                AND ((x.left_id,x.right_id)=(other.id,d.id) OR (x.left_id,x.right_id)=(d.id,other.id))));
+    total := CASE WHEN n=1 OR NOT has_unproved_overlap THEN high ELSE equivalent_size END;
     IF authoritative AND total IS NOT NULL THEN
         RETURN jsonb_build_object('status','exact','value',total,'rule',rule,
             'completeness_proof_ref',cid,'corpus_checksum',approval.source_digest,
             'completeness_proof_digest',r041.digest(jsonb_build_array(cid,approval.source_digest,
-                 to_jsonb(scope),approval.reviewer,extract(epoch FROM approval.confirmed_at))),
+                 r041.scope_document(scope),approval.reviewer,extract(epoch FROM approval.confirmed_at))),
             'included_allocations',to_jsonb(ARRAY(SELECT x FROM unnest(selection) t(x) ORDER BY x COLLATE "C")));
     END IF;
     RETURN jsonb_build_object('status','partial_lower_bound','value',NULL,'lower_bound',low,

@@ -12,11 +12,11 @@
     "without_predecessor": "23P01",
     "race": [
       {
-        "error": "23514",
-        "message": "stale or invalid predecessor"
+        "value": "v2a"
       },
       {
-        "value": "v2b"
+        "error": "23514",
+        "message": "stale or invalid predecessor"
       }
     ],
     "history": [
@@ -27,10 +27,10 @@
         10
       ],
       [
-        "v2b",
+        "v2a",
         "2026-02-01",
         "2026-03-01",
-        12
+        11
       ],
       [
         "v3",
@@ -52,7 +52,7 @@
           "P1"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
+        "completeness_proof_digest": "274982d9ea9459c4cff380ba5b6913312141502e8d082d17ff553f7f5b257df4"
       },
       "accessible_competition_capacity": {
         "rule": "seat-aggregation-v3",
@@ -64,7 +64,7 @@
           "P2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
+        "completeness_proof_digest": "274982d9ea9459c4cff380ba5b6913312141502e8d082d17ff553f7f5b257df4"
       },
       "dedicated_allocation": {
         "value": null,
@@ -80,7 +80,7 @@
           "D2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
+        "completeness_proof_digest": "274982d9ea9459c4cff380ba5b6913312141502e8d082d17ff553f7f5b257df4"
       },
       "aggregate_capacity": {
         "rule": "seat-aggregation-v3",
@@ -99,7 +99,7 @@
           "O2"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
+        "completeness_proof_digest": "274982d9ea9459c4cff380ba5b6913312141502e8d082d17ff553f7f5b257df4"
       },
       "single_allocation": {
         "rule": "seat-aggregation-v3",
@@ -110,7 +110,7 @@
           "D1"
         ],
         "completeness_proof_ref": "C",
-        "completeness_proof_digest": "12888ddb4836f36cd90da0bbf5814947d3417df86051323e77397192b93b8ba4"
+        "completeness_proof_digest": "274982d9ea9459c4cff380ba5b6913312141502e8d082d17ff553f7f5b257df4"
       }
     },
     "after_revocation": {
@@ -127,7 +127,10 @@
       "reason": "subset_consistency_unproven",
       "status": "indeterminate"
     },
-    "old_corpus_no_exact_after_new_activation": true
+    "old_corpus_no_exact_after_new_activation": true,
+    "multi_pool_exact": 30,
+    "single_dedicated_exact": 3,
+    "session_settings_do_not_change_digest": true
   },
   "EX-22": {
     "required_kinds": [
@@ -147,7 +150,21 @@
     },
     "projector_rollback_zero_effect": true,
     "fresh_search_and_export": true,
-    "old_export_chunk_denied": true
+    "old_export_chunk_denied": true,
+    "unsealed_policy_refused": true,
+    "sealed_policy_late_insert_refused": true
+  },
+  "editorial": {
+    "sole_application": true,
+    "reviewer_separate": true,
+    "conflicting_approval_rejected": true,
+    "receipt_read_matches": true
+  },
+  "S19": {
+    "independent_authenticated_editors": 5,
+    "committed": 1,
+    "stale": 4,
+    "real_participants": 0
   },
   "D04-10": {
     "read_waited_for_concurrent_revoke": true,

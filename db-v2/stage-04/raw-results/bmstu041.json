@@ -23,6 +23,11 @@
     "plan_identity_evidence": 152
   },
   "verified_requirement_tree_round_trips": 81,
+  "exam_threshold_sql_results": {
+    "pass": 81,
+    "unknown": 81,
+    "fail": 81
+  },
   "preserved_only_previous_residual": 2706,
   "offerings_without_confirmed_program": 21,
   "pool_membership_links": 2571,

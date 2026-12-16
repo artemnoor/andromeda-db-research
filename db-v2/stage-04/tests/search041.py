@@ -36,6 +36,7 @@ def run(model):
               VALUES ('search',%s,'042','https://example.test/fixture',convert_to('fixture','UTF8'))""",(ORG,))
         control.execute("INSERT INTO r041.policy VALUES (%s,'catalog','p',ARRAY['search'])",(ORG,))
         control.execute("INSERT INTO r041.policy_requirement VALUES (%s,'catalog','p','search','1','{}')",(ORG,))
+        control.execute("SELECT r041.seal_policy(%s,'catalog','p')",(ORG,))
         control.execute("INSERT INTO r041.policy_head VALUES (%s,'catalog','p')",(ORG,))
         control.execute("""CREATE TEMP TABLE documents(id text PRIMARY KEY, body text)""")
         with control.cursor() as cur:

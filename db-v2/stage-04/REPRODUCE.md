@@ -22,10 +22,12 @@ python db-v2/stage-04/validation/lab.py
 python db-v2/stage-04/adapters/bmstu.py
 python db-v2/stage-04/adapters/bmstu041.py
 python db-v2/stage-04/adapters/universities.py
+python db-v2/stage-04/adapters/universities041.py
 python db-v2/stage-04/adapters/taxonomy.py
 python db-v2/stage-04/tests/transactions.py
 python db-v2/stage-04/tests/extensions.py
 python db-v2/stage-04/tests/runtime041.py
+python db-v2/stage-04/tests/academic041.py
 python db-v2/stage-04/benchmarks/derived.py
 python db-v2/stage-04/validation/recovery.py
 python db-v2/stage-04/tests/recovery041.py
@@ -38,3 +40,9 @@ python db-v2/stage-04/validation/traceability.py
 Каждый запуск с PostgreSQL создаёт новый временный кластер. Нормальное завершение останавливает его и убирает каталог. По умолчанию тесты не принимают произвольный DSN. Результаты записываются поверх файлов собственного тестового checkout, поэтому целостность опубликованного пакета проверяется до повторного запуска. PG16.12 можно запустить на Windows нативно, Docker не требуется.
 
 Для длинного диагностического окна запустите `python db-v2/stage-04/benchmarks/pilot.py --full-window`. Один такой запуск длится около 15 минут и не заменяет матрицу [протокола](experimental-protocol.md). `preflight.py --verify` проверяет опубликованные байты и ссылки, а не переисполняет окно.
+
+Stage 04.1. `--stage041-size 100` и `--stage041-size 30` запускают по одному 600+300-секундному окну при 100 операций/с и 32 клиентах. `--stage041-paired` выполняет три коротких прогона на размер в чередующемся порядке. Короткие окна не засчитываются как S15. Сэмплер сохраняет нагрузку хоста, суммарную RSS процессов, IO, размеры индексов, WAL, типы ожидания активных сессий и семантический оракул.
+
+Короткий ступенчатый профиль S16 воспроизводится `python db-v2/stage-04/benchmarks/stress041.py`. Эффекты сверяются после каждого окна.
+
+Для E5 укажите `ANDROMEDA_E5_LOCAL` на локальный каталог модели `intfloat/multilingual-e5-small` ревизии `614241f622f53c4eeff9890bdc4f31cfecc418b3`, включите `HF_HUB_OFFLINE=1` и запустите `python db-v2/stage-04/tests/search041.py`. Скрипт использует локальные `transformers` и `torch`, проверяет SHA по [исходному манифесту](../../stage-07/input/multilingual-e5-small.json) и не использует удалённый сервис inference.

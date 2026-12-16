@@ -1,0 +1,28 @@
+{
+  "etu_source_sha256": "7af353a4650cb885ef79742f64a448372861939899b82e40293e5abaa431b0ea",
+  "etu_plan_and_intake_round_trip": [
+    [
+      "8513",
+      2026
+    ],
+    [
+      "8512",
+      2025
+    ],
+    [
+      "8895",
+      2024
+    ],
+    [
+      "8903",
+      2023
+    ]
+  ],
+  "etu_duration_months": 48,
+  "etu_plan_items_unknown": true,
+  "itmo_current_sha256": "97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339",
+  "itmo_cells": 80,
+  "itmo_fixture_matches": 5,
+  "urfu_document_sha256": "e105426f8c9591c6c099937186b904714fc6477d1792cd4e7329bbacb206ffe7",
+  "urfu_hours": 11104
+}

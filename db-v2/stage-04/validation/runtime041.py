@@ -32,13 +32,16 @@ class Sessions:
         for org in organizations:
             admin.execute("INSERT INTO r041.organization VALUES (%s)",(org,))
         for name,action in ACTIONS.items():
-            actor=f"test041_{name}"
-            password=secrets.token_urlsafe(24)
-            admin.execute(sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(sql.Identifier(actor),sql.Literal(password)))
-            admin.execute(sql.SQL("GRANT {} TO {}").format(sql.Identifier(f"s041_{GROUPS[name]}"),sql.Identifier(actor)))
-            admin.execute("INSERT INTO r041.access VALUES (%s,%s,%s)",(actor,organizations[0],action))
-            self.credentials[name]=(actor,password)
+            self.grant_actor(admin,name,GROUPS[name],action,organizations[0])
         admin.commit()
+
+    def grant_actor(self,admin,name,group,action,organization):
+        actor=f"test041_{name}"
+        password=secrets.token_urlsafe(24)
+        admin.execute(sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(sql.Identifier(actor),sql.Literal(password)))
+        admin.execute(sql.SQL("GRANT {} TO {}").format(sql.Identifier(f"s041_{group}"),sql.Identifier(actor)))
+        admin.execute("INSERT INTO r041.access(actor,organization,capability) VALUES (%s,%s,%s)",(actor,organization,action))
+        self.credentials[name]=(actor,password)
 
     def connect(self,name,*,autocommit=False):
         user,password=self.credentials[name]

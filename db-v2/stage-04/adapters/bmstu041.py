@@ -80,6 +80,24 @@ def check_trees(conn, source):
     return len(source)
 
 
+def check_exam_thresholds(conn, source):
+    observations=Counter()
+    with conn.cursor() as cur:
+        for row in source:
+            requirement=row["external_key"]
+            marks={e["exam_key"]:max(f["minimum_score"] for f in row["exams"] if f["exam_key"]==e["exam_key"])
+                   for e in row["exams"]}
+            all_pass=cur.execute("SELECT bm041.evaluate_requirement(%s,ARRAY[]::int[],%s)",
+                                 (requirement,Jsonb(marks))).fetchone()[0]
+            unknown=cur.execute("SELECT bm041.evaluate_requirement(%s,ARRAY[]::int[],'{}')",
+                                (requirement,)).fetchone()[0]
+            all_fail=cur.execute("SELECT bm041.evaluate_requirement(%s,ARRAY[]::int[],%s)",
+                                 (requirement,Jsonb(dict.fromkeys(marks,0)))).fetchone()[0]
+            assert (all_pass,unknown,all_fail)==("pass","unknown","fail"),requirement
+            observations.update((all_pass,unknown,all_fail))
+    return dict(observations)
+
+
 def more_tables(conn,data):
     source=data["admission_exam_requirements"]
     names={r["external_key"] for r in data["educational_programs"]}
@@ -111,6 +129,7 @@ def more_tables(conn,data):
     conn.commit()
     assert sizes["offer_requirement"]==206 and sizes["exam_option"]==284
     sizes["verified_requirement_trees"]=check_trees(conn,source)
+    sizes["exam_threshold_observations"]=check_exam_thresholds(conn,source)
     return sizes
 
 
@@ -169,6 +188,7 @@ def main():
             "typed_input_rows_added":sum(new_normalized.values()),
             "additional_child_rows":{k:sizes[k] for k in ("exam_option","requirement_node","plan_identity_evidence")},
             "verified_requirement_tree_round_trips":sizes["verified_requirement_trees"],
+            "exam_threshold_sql_results":sizes["exam_threshold_observations"],
             "preserved_only_previous_residual":previously_unmapped-sum(new_normalized.values()),**analysis}
     (STAGE/"raw-results/bmstu041.json").write_text(json.dumps(output,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(output,indent=2))

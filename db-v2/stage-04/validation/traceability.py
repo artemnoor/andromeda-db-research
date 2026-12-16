@@ -25,6 +25,8 @@ BMSTU041 = "raw-results/bmstu041.json"
 RECOVERY041 = "raw-results/recovery041.json"
 ACADEMIC041 = "raw-results/academic041.json"
 SEARCH041 = "raw-results/search041.json"
+UNIVERSITIES041 = "raw-results/universities041.json"
+EXCEPTIONS041 = "raw-results/requirements-exceptions041.txt"
 
 REMEDIATION = {
     20: ("Runtime refuses forged metadata and direct receipt writes; digest, rollback, replay, and retrospective predecessor exercised.",
@@ -39,6 +41,7 @@ REMEDIATION = {
 SC041 = {
     10: (BMSTU041,"All pool links and real Stage 02 oracle replay; v3 fixture shares one pool across two targets."),
     11: (BMSTU041,"Joint all-pools estimate stays indeterminate with lower bound 173."),
+    13: (EXCEPTIONS041,"Five Stage 02 reference checks passed; integrated exception interpreter pending."),
     26: (RECOVERY041,"A real guarded release survives PITR; SCRAM rights, manifest and projection rebuild checked."),
     23: (SEARCH041,"Pinned E5 prepared vectors and revoked-reader gate tested; stale-token distributed case pending."),
     29: (ACADEMIC041,"Two eligible organizations required for synthetic joint agreement; official agreement missing."),
@@ -58,10 +61,14 @@ COMP041 = {
     "adm.entrance_exam":("bm041.exam",BMSTU041),
     "adm.requirement_rule_set":("bm041.requirement",BMSTU041),
     "adm.requirement_node":("bm041.requirement_node",BMSTU041),
+    "adm.requirement_evaluation":("bm041.evaluate_requirement on 81 reconstructed trees",BMSTU041),
     "adm.achievement_rule":("bm041.achievement",BMSTU041),
     "cur.discipline":("bm041.course",BMSTU041),
     "cur.curriculum_revision":("bm041.plan_identity_evidence",BMSTU041),
+    "cur.cohort":("r041.curriculum_version.cohort_year read control",UNIVERSITIES041),
     "prv.observation":("bm041.source_row; original edition bytes",BMSTU041),
+    "prv.document_edition":("r041.evidence immutable edition and verified content digest",RUNTIME041),
+    "prv.source":("r041.evidence.source_uri plus corpus anchor",RUNTIME041),
     "prv.accepted_fact":("r041.fact_version and r041.receipt",RUNTIME041),
     "prv.completeness_proof":("r041.proof_anchor and r041.seat_approval",RUNTIME041),
     "adm.seat_allocation":("r041.distribution",RUNTIME041),
@@ -73,6 +80,13 @@ COMP041 = {
     "pub.release_activation":("r041.release_head and r041.release_event",RUNTIME041),
     "pub.publication_event":("r041.release_event and r041.projected_event",RUNTIME041),
     "gov.permission_grant":("r041.access and a041.deliver",RUNTIME041),
+    "gov.editorial_proposal":("r041.proposal and a041.propose_fact",RUNTIME041),
+    "gov.editorial_review":("r041.proposal_decision reviewer boundary",RUNTIME041),
+    "gov.editorial_decision":("r041.proposal_decision append-only decision",RUNTIME041),
+    "gov.proposal_event":("r041.proposal_application append-only effect",RUNTIME041),
+    "gov.actor":("SCRAM session_user demonstrator; canonical identity registry still pending",RUNTIME041),
+    "gov.role":("Non-login PostgreSQL role groups",RUNTIME041),
+    "gov.permission":("r041.access.capability controlled names",RUNTIME041),
     "search.embedding":("Prepared normalized E5 vectors",SEARCH041),
     "ext.typed_extension_value":("r041.extension_value",RUNTIME041),
     "ext.extension_definition":("r041.extension_definition",RUNTIME041),
@@ -99,6 +113,19 @@ VERIFY041 = {
     "REQ-UNC-02":("PASS",RUNTIME041+";"+BMSTU041,"Explicit partial bounds and indeterminate output, persisted evidence kept separate."),
     "REQ-PUB-01":("PARTIAL",RUNTIME041,"Separate prepare/review/activate, policy versions and replay exercised."),
     "REQ-PUB-03":("PARTIAL",RECOVERY041,"Publication event and manifest retained across restored history; formal decisions incomplete."),
+}
+COMPONENT_DEPENDENCY = {
+    "core":"Needs a canonical organization/campus registry and versioned identity/relationship rules.",
+    "prg":"Needs a versioned classifier/standard and program identity or explicit program relation evidence.",
+    "adm":"Needs a normalized admission offer/rule boundary plus verified dates, applicant categories and exception semantics.",
+    "cur":"Needs a retrieved versioned original plan and deterministic mapping of levels/blocks/workload/choice.",
+    "cls":"Needs permissions to obtain historical input records and their classification/review provenance.",
+    "prv":"Needs source editions, section/locator provenance and editorial priority on authoritative documents.",
+    "idn":"Needs adjudicated identity candidates and real linkage history, not identifier similarity alone.",
+    "ing":"Needs ingestion command attribution, checkpoint stages and re-run coupling to canonical writes.",
+    "gov":"Needs typed proposal/review lifecycle and separate organizational/editorial roles and policies.",
+    "car":"Needs versioned questionnaire/algorithm evidence and production-grade consent/retention context.",
+    "ext":"Needs explicit semantic approval, typed registry/endpoint definitions and period-valid conflict checks.",
 }
 
 # Status is assigned to the original criterion, not to the evidence file or test process.
@@ -206,6 +233,32 @@ OB_EVIDENCE = {
 # Physical, data migration, operations, production impacts in the context of this decision.
 OB_IMPACT = ("0001","1011","0011","0011","0101","0101","0101","1111","0011","0011","0011","0011",
              "0011","0101","1011","0011","0111","1101","0011","0101","0011","0101","1111","0011")
+OB041 = {
+    1:(UNIVERSITIES041,"Independent blind annotators and another held-out corpus.","adapters/universities041.py"),
+    2:("raw-results/benchmark-stage041-full-100.json","A dedicated host and remaining 20/500 qps, stress and three full repeat slots per profile.","benchmarks/pilot.py --stage041-size 100 --stage041-repeats 3"),
+    3:("cost-model.md","Dated provider storage/network/compute price inputs and editorial labor observation.","benchmarks/pilot.py --stage041-size 100"),
+    4:(TX,"Five real consenting participants and recorded editorial time, errors and usability outcomes.","tests/transactions.py"),
+    5:(UNIVERSITIES041,"Original ITMO XLSX with Stage 02 SHA and full institutional plans/sources.","adapters/universities041.py"),
+    6:(ACADEMIC041,"An officially published or authorized real joint-program agreement with roles and terms.","tests/academic041.py"),
+    7:(TAX,"A verified purpose and independently annotated crosswalk for the two taxonomies.","adapters/taxonomy.py"),
+    8:("invariant-verification.csv","Uncovered canonical endpoints and specific negative fixture for each remaining invariant.","validation/traceability.py"),
+    9:("","Explicitly authorized production-parity clone. Production is outside Stage 04 scope.","validation/baseline.py"),
+    10:(RECOVERY041,"Authorized isolated representative backup and measured archive/retention operations.","tests/recovery041.py"),
+    11:(RECOVERY041,"Dedicated failure corpus, workload repetitions and agreed RPO/RTO targets.","tests/recovery041.py"),
+    12:("","Permitted isolated Directus runtime and effective role/field configuration.","tests/runtime041.py"),
+    13:("","Permitted application/Playwright sandbox and captured policy fixtures.","tests/runtime041.py"),
+    14:(TAX,"Authorized row-level export at the historical 14915-row snapshot.","adapters/taxonomy.py"),
+    15:(RUNTIME041,"Independent access boundary and ownership matrix for every deployable process.","tests/runtime041.py"),
+    16:("","Runnable application POST endpoint with stated identity and quota policy.","tests/academic041.py"),
+    17:(ACADEMIC041,"Approved legal retention basis, physical erasure workflow and independent verification.","tests/academic041.py"),
+    18:(BMSTU041,"Authoritative source hierarchy and accepted conflict resolution examples.","adapters/bmstu041.py"),
+    19:(SEARCH041,"A larger blind query set, trusted evidence policy, multilingual negative cases and serving integration.","tests/search041.py"),
+    20:(BMSTU041,"Dated edition/subject evidence and curator labels for absent historical periods.","adapters/bmstu041.py"),
+    21:("","Authorized runtime/UI assets, role definitions, and deployment defaults.","tests/runtime041.py"),
+    22:(ACADEMIC041,"Real candidate agreement and typed feature intake/compatibility assessment.","tests/academic041.py"),
+    23:(RUNTIME041,"Full logical component/field coverage and realistic PostgreSQL connection matrix.","tests/runtime041.py"),
+    24:("cost-model.md","Real rates and resource dimensions for vectors and archive, full workload matrix.","benchmarks/pilot.py --stage041-size 100"),
+}
 
 
 def read(directory, filename):
@@ -244,6 +297,8 @@ def experiments():
             body["raw"] += ";"+RUNTIME041
         if number in (2,3,4,21) and (STAGE/BMSTU041).exists():
             body["raw"] += ";"+BMSTU041
+        if number in (4,18) and (STAGE/UNIVERSITIES041).exists():
+            body["raw"] += ";"+UNIVERSITIES041
         if number==11 and (STAGE/RECOVERY041).exists():
             body.update(actual="Second recovery of guarded release verified SCRAM rights, manifest and projection.",
                         limitations="Independent production archive and full source-loss matrix pending.",
@@ -256,7 +311,7 @@ def experiments():
             body["raw"] += ";"+SEARCH041
         if number==16:
             for f in ("raw-results/benchmark-stage041-full-100.json","raw-results/benchmark-stage041-full-30.json",
-                      "raw-results/benchmark-stage041-paired.json"):
+                      "raw-results/benchmark-stage041-paired.json","raw-results/benchmark-stage041-burst.json"):
                 if (STAGE/f).is_file():
                     body["raw"] += ";"+f
         long=STAGE/"raw-results/benchmark-one-long-window.json"
@@ -318,7 +373,8 @@ def manifest_tables():
                 "derived_view":"Can be derived from its Stage 03 source dependencies; candidate algorithm unimplemented.",
                 "deferred_component":"Explicitly deferred in the accepted architecture.",
                 "optional_extension":"Optional typed boundary; no specific component instance or contract tested.",
-            }.get(kind,"Storage or mechanism omitted from the current experimental implementation; needs a dedicated trial.")
+            }.get(kind,COMPONENT_DEPENDENCY.get(key.split(".")[0],
+                         "Requires separately verified source and runtime contract."))
         data.append({"logical_id":key,"representation_kind":kind,"storage_responsibility":row["storage_responsibility"],
                      "candidate_object":physical,"status":"PARTIAL" if physical else "BLOCKED","scope":reason,
                      "stage041_evidence":added[1] if added and (STAGE/added[1]).exists() else ""})
@@ -341,6 +397,12 @@ def manifest_tables():
         row["upstream_current_status"]=row.pop("current_status")
         row["stage04_status"]="PARTIAL" if number in OB_EVIDENCE else "BLOCKED"
         row["evidence"]=OB_EVIDENCE.get(number,"")
+        observed,resource,command=OB041[number]
+        if observed and (STAGE/observed).is_file():
+            row["stage04_status"]="PARTIAL"
+            row["evidence"]=observed
+        row["remaining_resource"]=resource
+        row["continuation_control"]=f"python db-v2/stage-04/{command}"
         for field,value in zip(("physical_implementation","data_migration","operations","production"),
                                OB_IMPACT[number-1],strict=True):
             row[f"stage04_blocks_{field}"]="yes" if value=="1" else "no"

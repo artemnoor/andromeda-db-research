@@ -1,0 +1,432 @@
+[
+  {
+    "universities": 100,
+    "rate": 100,
+    "workers": 32,
+    "warmup_seconds_first_level": 5,
+    "window_seconds": 15,
+    "start_utc": "2026-12-16T01:49:11.301035+00:00",
+    "wall_seconds": 15.000373699935153,
+    "wal_bytes": 82520,
+    "resource_samples": [
+      {
+        "utc": "2026-12-16T01:49:12.352992+00:00",
+        "host_cpu_percent": 53.8,
+        "host_available_memory": 2051063808,
+        "host_io_read_bytes": 5734584765952,
+        "host_io_write_bytes": 1246475497984,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 670425088,
+        "client_rss_bytes": 41742336
+      },
+      {
+        "utc": "2026-12-16T01:49:13.395270+00:00",
+        "host_cpu_percent": 21.8,
+        "host_available_memory": 2041892864,
+        "host_io_read_bytes": 5734584765952,
+        "host_io_write_bytes": 1246476280320,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 692588544,
+        "client_rss_bytes": 41844736
+      },
+      {
+        "utc": "2026-12-16T01:49:14.426978+00:00",
+        "host_cpu_percent": 15.8,
+        "host_available_memory": 2049691648,
+        "host_io_read_bytes": 5734584831488,
+        "host_io_write_bytes": 1246476808704,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 695218176,
+        "client_rss_bytes": 41926656
+      },
+      {
+        "utc": "2026-12-16T01:49:15.463889+00:00",
+        "host_cpu_percent": 12.7,
+        "host_available_memory": 2066812928,
+        "host_io_read_bytes": 5734584831488,
+        "host_io_write_bytes": 1246476890624,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 697683968,
+        "client_rss_bytes": 41811968
+      },
+      {
+        "utc": "2026-12-16T01:49:16.493046+00:00",
+        "host_cpu_percent": 12.9,
+        "host_available_memory": 2088378368,
+        "host_io_read_bytes": 5734584839680,
+        "host_io_write_bytes": 1246477382144,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 700030976,
+        "client_rss_bytes": 41893888
+      },
+      {
+        "utc": "2026-12-16T01:49:17.530083+00:00",
+        "host_cpu_percent": 13.8,
+        "host_available_memory": 2082197504,
+        "host_io_read_bytes": 5734584856064,
+        "host_io_write_bytes": 1246477754880,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 701362176,
+        "client_rss_bytes": 42057728
+      },
+      {
+        "utc": "2026-12-16T01:49:18.551222+00:00",
+        "host_cpu_percent": 14.5,
+        "host_available_memory": 2076246016,
+        "host_io_read_bytes": 5734592295424,
+        "host_io_write_bytes": 1246478209536,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 702410752,
+        "client_rss_bytes": 42070016
+      },
+      {
+        "utc": "2026-12-16T01:49:19.589147+00:00",
+        "host_cpu_percent": 18.9,
+        "host_available_memory": 2055086080,
+        "host_io_read_bytes": 5734596384768,
+        "host_io_write_bytes": 1246479368704,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 703504384,
+        "client_rss_bytes": 42246144
+      },
+      {
+        "utc": "2026-12-16T01:49:20.624657+00:00",
+        "host_cpu_percent": 22.8,
+        "host_available_memory": 2060591104,
+        "host_io_read_bytes": 5734596708352,
+        "host_io_write_bytes": 1246480617984,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 705933312,
+        "client_rss_bytes": 42352640
+      },
+      {
+        "utc": "2026-12-16T01:49:21.648281+00:00",
+        "host_cpu_percent": 11.2,
+        "host_available_memory": 2059366400,
+        "host_io_read_bytes": 5734596708352,
+        "host_io_write_bytes": 1246481269248,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 708284416,
+        "client_rss_bytes": 42356736
+      },
+      {
+        "utc": "2026-12-16T01:49:22.683660+00:00",
+        "host_cpu_percent": 10.9,
+        "host_available_memory": 2072993792,
+        "host_io_read_bytes": 5734596773888,
+        "host_io_write_bytes": 1246481777152,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 709677056,
+        "client_rss_bytes": 42426368
+      },
+      {
+        "utc": "2026-12-16T01:49:23.716883+00:00",
+        "host_cpu_percent": 10.4,
+        "host_available_memory": 2067496960,
+        "host_io_read_bytes": 5734596773888,
+        "host_io_write_bytes": 1246481994240,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 710578176,
+        "client_rss_bytes": 42426368
+      },
+      {
+        "utc": "2026-12-16T01:49:24.753293+00:00",
+        "host_cpu_percent": 11.2,
+        "host_available_memory": 2071494656,
+        "host_io_read_bytes": 5734596773888,
+        "host_io_write_bytes": 1246482440704,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 711254016,
+        "client_rss_bytes": 42430464
+      },
+      {
+        "utc": "2026-12-16T01:49:25.775081+00:00",
+        "host_cpu_percent": 13.4,
+        "host_available_memory": 2068676608,
+        "host_io_read_bytes": 5734596839424,
+        "host_io_write_bytes": 1246482743808,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 712261632,
+        "client_rss_bytes": 42430464
+      }
+    ],
+    "raw": "benchmark-stage041-burst-100.csv.gz",
+    "ops_per_second": 99.99750872916484,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 13.364399899728596,
+    "by_operation": {
+      "aggregate": {
+        "n": 150,
+        "p50_ms": 1.0911999270319939,
+        "p95_ms": 1.9137999042868614,
+        "p99_ms": 5.802599829621613
+      },
+      "card": {
+        "n": 450,
+        "p50_ms": 0.8799999486654997,
+        "p95_ms": 1.9089998677372932,
+        "p99_ms": 10.387899936176836
+      },
+      "compare": {
+        "n": 300,
+        "p50_ms": 1.0510998545214534,
+        "p95_ms": 1.8408999312669039,
+        "p99_ms": 7.711799931712449
+      },
+      "fts": {
+        "n": 300,
+        "p50_ms": 1.3506999239325523,
+        "p95_ms": 2.3564998991787434,
+        "p99_ms": 17.36539986450225
+      },
+      "substring": {
+        "n": 150,
+        "p50_ms": 1.0120999068021774,
+        "p95_ms": 1.9106999970972538,
+        "p99_ms": 14.659199863672256
+      },
+      "transaction": {
+        "n": 150,
+        "p50_ms": 2.52739991992712,
+        "p95_ms": 7.817299920134246,
+        "p99_ms": 21.944899926893413
+      }
+    }
+  },
+  {
+    "universities": 100,
+    "rate": 500,
+    "workers": 32,
+    "warmup_seconds_first_level": 5,
+    "window_seconds": 15,
+    "start_utc": "2026-12-16T01:49:26.724277+00:00",
+    "wall_seconds": 15.002243399969302,
+    "wal_bytes": 409808,
+    "resource_samples": [
+      {
+        "utc": "2026-12-16T01:49:27.778048+00:00",
+        "host_cpu_percent": 39.0,
+        "host_available_memory": 2067013632,
+        "host_io_read_bytes": 5734597007360,
+        "host_io_write_bytes": 1246483657216,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 697716736,
+        "client_rss_bytes": 42872832
+      },
+      {
+        "utc": "2026-12-16T01:49:28.810350+00:00",
+        "host_cpu_percent": 15.0,
+        "host_available_memory": 2066821120,
+        "host_io_read_bytes": 5734597072896,
+        "host_io_write_bytes": 1246484275712,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 706646016,
+        "client_rss_bytes": 43958272
+      },
+      {
+        "utc": "2026-12-16T01:49:29.838359+00:00",
+        "host_cpu_percent": 14.1,
+        "host_available_memory": 2075209728,
+        "host_io_read_bytes": 5734597105664,
+        "host_io_write_bytes": 1246484787712,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 712990720,
+        "client_rss_bytes": 44064768
+      },
+      {
+        "utc": "2026-12-16T01:49:30.867982+00:00",
+        "host_cpu_percent": 13.3,
+        "host_available_memory": 2067329024,
+        "host_io_read_bytes": 5734597443584,
+        "host_io_write_bytes": 1246485541376,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 718848000,
+        "client_rss_bytes": 43102208
+      },
+      {
+        "utc": "2026-12-16T01:49:31.901563+00:00",
+        "host_cpu_percent": 14.6,
+        "host_available_memory": 2073350144,
+        "host_io_read_bytes": 5734597488640,
+        "host_io_write_bytes": 1246485983744,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 723640320,
+        "client_rss_bytes": 43204608
+      },
+      {
+        "utc": "2026-12-16T01:49:32.931765+00:00",
+        "host_cpu_percent": 13.7,
+        "host_available_memory": 2066960384,
+        "host_io_read_bytes": 5734597554176,
+        "host_io_write_bytes": 1246486974976,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 726966272,
+        "client_rss_bytes": 43364352
+      },
+      {
+        "utc": "2026-12-16T01:49:33.965154+00:00",
+        "host_cpu_percent": 15.3,
+        "host_available_memory": 2065612800,
+        "host_io_read_bytes": 5734597554176,
+        "host_io_write_bytes": 1246487699968,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 729333760,
+        "client_rss_bytes": 43495424
+      },
+      {
+        "utc": "2026-12-16T01:49:35.002450+00:00",
+        "host_cpu_percent": 16.1,
+        "host_available_memory": 2062077952,
+        "host_io_read_bytes": 5734597590528,
+        "host_io_write_bytes": 1246488191488,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 731295744,
+        "client_rss_bytes": 43626496
+      },
+      {
+        "utc": "2026-12-16T01:49:36.034218+00:00",
+        "host_cpu_percent": 15.6,
+        "host_available_memory": 2062606336,
+        "host_io_read_bytes": 5734597598720,
+        "host_io_write_bytes": 1246488658432,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 731713536,
+        "client_rss_bytes": 43696128
+      },
+      {
+        "utc": "2026-12-16T01:49:37.071395+00:00",
+        "host_cpu_percent": 13.1,
+        "host_available_memory": 2075824128,
+        "host_io_read_bytes": 5734597668352,
+        "host_io_write_bytes": 1246489539072,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 732323840,
+        "client_rss_bytes": 43855872
+      },
+      {
+        "utc": "2026-12-16T01:49:38.107354+00:00",
+        "host_cpu_percent": 14.2,
+        "host_available_memory": 2080530432,
+        "host_io_read_bytes": 5734597713408,
+        "host_io_write_bytes": 1246490087936,
+        "active_waits": {
+          "CPU": 1
+        },
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 732905472,
+        "client_rss_bytes": 43986944
+      },
+      {
+        "utc": "2026-12-16T01:49:39.136500+00:00",
+        "host_cpu_percent": 10.6,
+        "host_available_memory": 2076241920,
+        "host_io_read_bytes": 5734597713408,
+        "host_io_write_bytes": 1246490587648,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 733818880,
+        "client_rss_bytes": 44118016
+      },
+      {
+        "utc": "2026-12-16T01:49:40.168614+00:00",
+        "host_cpu_percent": 16.6,
+        "host_available_memory": 2070962176,
+        "host_io_read_bytes": 5734598053376,
+        "host_io_write_bytes": 1246491656704,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 734388224,
+        "client_rss_bytes": 44249088
+      },
+      {
+        "utc": "2026-12-16T01:49:41.197744+00:00",
+        "host_cpu_percent": 13.3,
+        "host_available_memory": 2069049344,
+        "host_io_read_bytes": 5734598053376,
+        "host_io_write_bytes": 1246492414464,
+        "active_waits": {},
+        "postgres_process_count": 40,
+        "postgres_sum_rss_bytes": 734883840,
+        "client_rss_bytes": 44314624
+      }
+    ],
+    "raw": "benchmark-stage041-burst-500.csv.gz",
+    "ops_per_second": 499.9252311834473,
+    "errors": 0,
+    "semantic_mismatches": 0,
+    "max_queue_delay_ms": 12.854199972935021,
+    "by_operation": {
+      "aggregate": {
+        "n": 750,
+        "p50_ms": 0.5999000277370214,
+        "p95_ms": 1.2116999132558703,
+        "p99_ms": 13.154399930499494
+      },
+      "card": {
+        "n": 2250,
+        "p50_ms": 0.5303999641910195,
+        "p95_ms": 1.1105999583378434,
+        "p99_ms": 8.81239993032068
+      },
+      "compare": {
+        "n": 1500,
+        "p50_ms": 0.6429000059142709,
+        "p95_ms": 1.2650999706238508,
+        "p99_ms": 8.966299938037992
+      },
+      "fts": {
+        "n": 1500,
+        "p50_ms": 0.8830999722704291,
+        "p95_ms": 1.4921999536454678,
+        "p99_ms": 11.878299992531538
+      },
+      "substring": {
+        "n": 750,
+        "p50_ms": 0.6103998748585582,
+        "p95_ms": 1.2070998782292008,
+        "p99_ms": 13.23209994006902
+      },
+      "transaction": {
+        "n": 750,
+        "p50_ms": 1.6171999741345644,
+        "p95_ms": 2.554499893449247,
+        "p99_ms": 13.198999920859933
+      }
+    }
+  }
+]

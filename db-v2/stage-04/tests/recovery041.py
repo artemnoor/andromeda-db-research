@@ -41,12 +41,13 @@ def run(source):
         sessions=Sessions(source,conn,[ORG])
         assert load(sessions)==hashlib.sha256(PAYLOAD).hexdigest()
         conn.execute("INSERT INTO r041.policy VALUES (%s,'test','p1',%s)",(ORG,KINDS))
-        conn.execute("INSERT INTO r041.policy_head VALUES (%s,'test','p1')",(ORG,))
         with conn.cursor() as cur:
             cur.executemany("INSERT INTO r041.policy_requirement VALUES (%s,'test','p1',%s,'v1',%s)",
                             [(ORG,k,KINDS[:i]) for i,k in enumerate(KINDS)])
             cur.executemany("INSERT INTO r041.publication_component VALUES (%s,%s,%s,'v1',%s,%s)",
                             [(ORG,k,k,EDITION,KINDS[:i]) for i,k in enumerate(KINDS)])
+        conn.execute("SELECT r041.seal_policy(%s,'test','p1')",(ORG,))
+        conn.execute("INSERT INTO r041.policy_head VALUES (%s,'test','p1')",(ORG,))
         with sessions.connect("editor") as editor:
             digest=success(editor,"SELECT a041.prepare_release(%s,'test','r1',%s)",(ORG,KINDS))[0]
         with sessions.connect("reviewer") as reviewer:

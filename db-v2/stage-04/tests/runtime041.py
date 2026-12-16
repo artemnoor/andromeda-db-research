@@ -39,12 +39,13 @@ def evidence(conn, edition, payload):
     return digest
 
 
-def race(sessions, role, statement, param_sets):
+def race(sessions, role, statement, param_sets, accounts=None):
     barrier=threading.Barrier(len(param_sets))
 
-    def apply(params):
+    def apply(request):
         import psycopg
-        with sessions.connect(role) as conn:
+        actor,params=request
+        with sessions.connect(actor) as conn:
             barrier.wait(timeout=10)
             try:
                 reply=success(conn,statement,params)
@@ -54,7 +55,7 @@ def race(sessions, role, statement, param_sets):
                 return {"error": error.sqlstate,"message":error.diag.message_primary}
 
     with ThreadPoolExecutor(max_workers=len(param_sets)) as pool:
-        return list(pool.map(apply,param_sets))
+        return list(pool.map(apply,zip(accounts or [role]*len(param_sets),param_sets,strict=True)))
 
 
 def facts(admin, sessions):
@@ -132,6 +133,8 @@ def extensions(admin,sessions):
 
 def seats(admin,sessions):
     scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",SCOPE_ARGS)[0]
+    dedicated_scope_args=(*SCOPE_ARGS[:1],["A"],*SCOPE_ARGS[2:])
+    dedicated_scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",dedicated_scope_args)[0]
     new_scope_args=(*SCOPE_ARGS[:-2],"corpus-v2","alloc-v2")
     new_scope_json=success(admin,f"SELECT to_jsonb({SCOPE})",new_scope_args)[0]
     rows=[dict(id=id,target=target,quantity=qty,kind=kind,beneficiaries=["A","B"] if id=="P1" else [target])
@@ -165,14 +168,20 @@ def seats(admin,sessions):
                               coverage={"A":4,"B":5},relations=complex_relations)).encode()
         complex_digest=evidence(conn,"seat-complex",complex_body)
         conn.execute(f"SELECT a041.load_corpus(%s,'complex','seat-complex',{SCOPE})",(ORG,*new_scope_args))
+        dedicated_body=json.dumps(dict(scope=dedicated_scope_json,distributions=[rows[2]],
+                                       coverage={"A":1},relations=[])).encode()
+        dedicated_digest=evidence(conn,"seat-dedicated",dedicated_body)
+        conn.execute(f"SELECT a041.load_corpus(%s,'D','seat-dedicated',{SCOPE})",(ORG,*dedicated_scope_args))
     with sessions.connect("reviewer") as conn:
         expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"P0001")
     admin.execute("INSERT INTO r041.proof_anchor VALUES (%s,'seat-source',%s),(%s,'seat-complex',%s)",
                   (ORG,digest,ORG,complex_digest))
+    admin.execute("INSERT INTO r041.proof_anchor VALUES (%s,'seat-dedicated',%s)",(ORG,dedicated_digest))
     admin.commit()
     with sessions.connect("reviewer") as conn:
         expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,"0"*64),"P0001")
         conn.execute("SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest))
+        conn.execute("SELECT a041.confirm_corpus(%s,'D',%s)",(ORG,dedicated_digest))
     call=f"SELECT a041.calculate_seats(%s,'C',{SCOPE},%s,%s,%s,%s)"
     observations={}
     cases=[(["P1"],10),(["A","B"],30),(["A","B"],None),(["A","B"],8),(["A","B"],None),(["A","B"],6),(["D1"],3)]
@@ -183,6 +192,14 @@ def seats(admin,sessions):
             observations[kind]=result
         expect(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1"],DAY,"seat-aggregation-v2"),"P0001")
         expect(conn,"UPDATE r041.distribution SET quantity=700",state="42501")
+        multi_pool=success(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1","P2"],DAY,"seat-aggregation-v3"))[0]
+        assert multi_pool["value"]==30
+        single_dedicated=success(conn,call.replace("'C'","'D'"),
+            (ORG,*dedicated_scope_args,"dedicated_allocation",["A"],DAY,"seat-aggregation-v3"))[0]
+        assert single_dedicated["value"]==3
+        conn.execute("SET LOCAL DateStyle TO 'SQL, DMY'")
+        conn.execute("SET LOCAL TimeZone TO 'Pacific/Honolulu'")
+        assert success(conn,call,(ORG,*SCOPE_ARGS,"pool_capacity",["P1","P2"],DAY,"seat-aggregation-v3"))[0]==multi_pool
     with sessions.connect("reviewer") as conn:
         conn.execute("SELECT a041.confirm_corpus(%s,'complex',%s)",(ORG,complex_digest))
         expect(conn,"SELECT a041.confirm_corpus(%s,'C',%s)",(ORG,digest),"P0001")
@@ -200,18 +217,22 @@ def seats(admin,sessions):
     return {"cases":observations,"after_revocation":after,"source_digest":digest,
             "reverse_equal_disjoint_rejected":True,"overfull_disjoint_children_rejected":True,
             "unanchored_checksum_rejected":True,"three_child_fixture":triple,
-            "old_corpus_no_exact_after_new_activation":True}
+            "old_corpus_no_exact_after_new_activation":True,"multi_pool_exact":multi_pool["value"],
+            "single_dedicated_exact":single_dedicated["value"],"session_settings_do_not_change_digest":True}
 
 
 def publication(admin,sessions):
     kinds=("organization","reference-data","program","offering","admission-policy","curriculum")
     admin.execute("INSERT INTO r041.policy VALUES (%s,'catalog','policy-1',%s)",(ORG,list(kinds)))
-    admin.execute("INSERT INTO r041.policy_head VALUES (%s,'catalog','policy-1')",(ORG,))
+    expect(admin,"INSERT INTO r041.policy_head VALUES (%s,'catalog','policy-1')",(ORG,),"23514")
     with admin.cursor() as cur:
         cur.executemany("INSERT INTO r041.policy_requirement VALUES (%s,'catalog','policy-1',%s,'v1',%s)",
             [(ORG,k,list(kinds[:i])) for i,k in enumerate(kinds)])
         cur.executemany("INSERT INTO r041.publication_component VALUES (%s,%s,%s,'v1','facts-source',%s)",
             [(ORG,k,k,list(kinds[:i])) for i,k in enumerate(kinds)])
+    admin.execute("SELECT r041.seal_policy(%s,'catalog','policy-1')",(ORG,))
+    admin.execute("INSERT INTO r041.policy_head VALUES (%s,'catalog','policy-1')",(ORG,))
+    expect(admin,"INSERT INTO r041.policy_requirement VALUES (%s,'catalog','policy-1','late','v1','{}')",(ORG,),"55000")
     admin.execute("""INSERT INTO r041.publication_component
                   VALUES (%s,'reference-outdated','reference-data','old','facts-source',ARRAY['organization'])""",(ORG,))
     admin.commit()
@@ -268,7 +289,8 @@ def publication(admin,sessions):
     assert success(admin,"SELECT count(*) FROM r041.projected_event")[0]==3
     return {"required_kinds":list(kinds),"deduplicated_activation_events":3,"rollback":before,
             "revoked_read":None,"projection_event_counts":{"applied":2,"stale":1},
-            "projector_rollback_zero_effect":True,"fresh_search_and_export":True,"old_export_chunk_denied":True}
+            "projector_rollback_zero_effect":True,"fresh_search_and_export":True,"old_export_chunk_denied":True,
+            "unsealed_policy_refused":True,"sealed_policy_late_insert_refused":True}
 
 
 def revoke_during_read(admin, sessions):
@@ -296,12 +318,55 @@ def revoke_during_read(admin, sessions):
     return {"read_waited_for_concurrent_revoke":True,"post_commit":"42501","expired_grant":"42501"}
 
 
+def editorial(admin,sessions):
+    digest=hashlib.sha256(b'"fixture"').hexdigest()
+    with sessions.connect("importer") as conn:
+        conn.execute("""SELECT a041.import_fact(%s,'program','label','proposal-v1',
+                      '[2026-01-01,2027-01-01)',%s,'facts-source')""",(ORG,Jsonb("fixture")))
+    with sessions.connect("editor") as conn:
+        expect(conn,"SELECT a041.apply_proposal(%s,'q')",(ORG,),"P0002")
+        for _ in range(2):
+            assert success(conn,"SELECT a041.propose_fact(%s,'q','program','label','proposal-v1',%s)",(ORG,digest))[0]==digest
+        expect(conn,"SELECT a041.decide_proposal(%s,'q','approve')",(ORG,),"42501")
+    with sessions.connect("reviewer") as conn:
+        assert success(conn,"SELECT a041.decide_proposal(%s,'q','approve')",(ORG,))[0]=="approve"
+        expect(conn,"SELECT a041.decide_proposal(%s,'q','reject')",(ORG,),"23514")
+    with sessions.connect("editor") as conn:
+        for _ in range(2):
+            assert success(conn,"SELECT a041.apply_proposal(%s,'q')",(ORG,))[0]==digest
+    with sessions.connect("reader") as conn:
+        assert success(conn,"SELECT a041.latest_fact(%s,'program','label',%s)",(ORG,DAY))[0]=="fixture"
+    assert success(admin,"SELECT count(*) FROM r041.proposal_application")[0]==1
+    return {"sole_application":True,"reviewer_separate":True,"conflicting_approval_rejected":True,
+            "receipt_read_matches":True}
+
+
+def simulate_editors(admin,sessions):
+    accounts=[f"editor_{n}" for n in range(5)]
+    for account in accounts:
+        sessions.grant_actor(admin,account,"editor","edit",ORG)
+    admin.execute("INSERT INTO r041.extension_definition VALUES (%s,'hours','editor-race')",(ORG,))
+    admin.commit()
+    call="SELECT a041.replace_extension(%s,'program','hours','editor-race',%s,%s,%s,%s)"
+    with sessions.connect("editor") as conn:
+        success(conn,call,(ORG,"baseline",None,"2026-01-01",10))
+    result=race(sessions,None,call,
+                [(ORG,f"candidate-{i}","baseline","2026-04-01",20+i) for i in range(len(accounts))],accounts)
+    assert sum("value" in item for item in result)==1 and sum(item.get("error")=="23514" for item in result)==4
+    revision,actor=success(admin,"""SELECT revision,actor FROM r041.extension_value
+                                  WHERE context_version='editor-race' AND upper_inf(effective)""")
+    assert actor==f"test041_editor_{revision[-1]}"
+    return {"independent_authenticated_editors":len(accounts),"committed":1,"stale":4,"real_participants":0}
+
+
 def main():
     with isolated() as cluster, cluster.connect() as admin:
         deploy_runtime(admin)
         sessions=Sessions(cluster,admin,[ORG,OTHER])
         result={"EX-20":facts(admin,sessions),"EX-26":extensions(admin,sessions),
                 "EX-21":seats(admin,sessions),"EX-22":publication(admin,sessions)}
+        result["editorial"]=editorial(admin,sessions)
+        result["S19"]=simulate_editors(admin,sessions)
         result["D04-10"]=revoke_during_read(admin,sessions)
     (P/"raw-results/runtime041.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(result,indent=2))

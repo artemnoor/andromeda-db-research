@@ -1,7 +1,7 @@
 {
-  "logical_bytes": 287627,
-  "logical_restore_seconds": 0.7993240000214428,
-  "pitr_seconds_to_verified_promotion": 3.5654408000409603,
+  "logical_bytes": 311436,
+  "logical_restore_seconds": 0.9419004999799654,
+  "pitr_seconds_to_verified_promotion": 3.6952212000032887,
   "pitr_lsn": "0/40007F0",
   "excluded_later_release_revocations": 1,
   "runtime_scram_permissions_restored": true,
