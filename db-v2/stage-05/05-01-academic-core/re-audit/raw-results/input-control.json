@@ -1,0 +1,115 @@
+{
+  "deploy": {
+    "alembic_version": "0006_remediation",
+    "clean_migrate_rc": 0,
+    "guard_rejects": {
+      "bad_database_name": {
+        "rc": 1,
+        "rejected": true
+      },
+      "non_loopback": {
+        "rc": 1,
+        "rejected": true
+      },
+      "production_env": {
+        "rc": 1,
+        "rejected": true
+      }
+    },
+    "repeat_migrate_rc": 0,
+    "schema_fingerprint_equal_clean_vs_template": true
+  },
+  "migration_0006_present": true,
+  "migrations_0001_0005_blobs": {
+    "backend/db_v2/andromeda_db2/migrations/versions/0001_foundation.py": "43a85721f785a4d24f595c92e6960871c7c4b9c0",
+    "backend/db_v2/andromeda_db2/migrations/versions/0002_org_core.py": "e9b2785d24cbebb3032d2cc7f678d77ce65093b8",
+    "backend/db_v2/andromeda_db2/migrations/versions/0003_academic.py": "6dd0e9ddd72d9fad986c569f6ad8bfe0f2346205",
+    "backend/db_v2/andromeda_db2/migrations/versions/0004_identity_provenance.py": "382481fc22442a8c5924c2651beb6f805e6f7276",
+    "backend/db_v2/andromeda_db2/migrations/versions/0005_publication.py": "2f6857755ea01da89ccba6e1f319ac72a8321873",
+    "backend/db_v2/andromeda_db2/sql/0001_foundation.sql": "0cacc73586a9db06fa5bc2839bf6066439eda7cd",
+    "backend/db_v2/andromeda_db2/sql/0002_org_core.sql": "105221fc48b64e0d1187b8f0cb7d1446e641e742",
+    "backend/db_v2/andromeda_db2/sql/0003_academic.sql": "f8808afeb5e128120861be68feaa0b98939b964d",
+    "backend/db_v2/andromeda_db2/sql/0004_identity_provenance.sql": "163f08512dca43c97b6630b4354faf85ed589bc8",
+    "backend/db_v2/andromeda_db2/sql/0005_publication.sql": "eb39ddfa73109fbec06de5ac672fbc61f273cd8e"
+  },
+  "migrations_0001_0005_unchanged": true,
+  "remediation_diff_files": [
+    "M\t.gitattributes",
+    "M\tbackend/db_v2/README.md",
+    "M\tbackend/db_v2/andromeda_db2/adapters/bmstu.py",
+    "A\tbackend/db_v2/andromeda_db2/migrations/autogen.py",
+    "M\tbackend/db_v2/andromeda_db2/migrations/env.py",
+    "A\tbackend/db_v2/andromeda_db2/migrations/versions/0006_remediation.py",
+    "M\tbackend/db_v2/andromeda_db2/models/academic.py",
+    "M\tbackend/db_v2/andromeda_db2/models/foundation.py",
+    "M\tbackend/db_v2/andromeda_db2/models/identity.py",
+    "M\tbackend/db_v2/andromeda_db2/models/publication.py",
+    "A\tbackend/db_v2/andromeda_db2/models/schema-contract.json",
+    "A\tbackend/db_v2/andromeda_db2/sql/0006_remediation.sql",
+    "M\tbackend/db_v2/tests/helpers.py",
+    "A\tbackend/db_v2/tests/remediation_helpers.py",
+    "M\tbackend/db_v2/tests/test_m1_provenance.py",
+    "M\tbackend/db_v2/tests/test_m2_org_core.py",
+    "M\tbackend/db_v2/tests/test_m3_academic.py",
+    "M\tbackend/db_v2/tests/test_m4_identity_provenance.py",
+    "M\tbackend/db_v2/tests/test_m5_import.py",
+    "M\tbackend/db_v2/tests/test_m5_release.py",
+    "M\tbackend/db_v2/tests/test_m6_deployment.py",
+    "M\tbackend/db_v2/tests/test_m6_provenance_publication.py",
+    "M\tbackend/db_v2/tests/test_m6_security.py",
+    "A\tbackend/db_v2/tests/test_remediation_concurrency.py",
+    "A\tbackend/db_v2/tests/test_remediation_import_repro.py",
+    "A\tbackend/db_v2/tests/test_remediation_migration_upgrade.py",
+    "A\tbackend/db_v2/tests/test_remediation_orm_contract.py",
+    "A\tbackend/db_v2/tests/test_remediation_performance.py",
+    "A\tbackend/db_v2/tests/test_remediation_publication.py",
+    "A\tbackend/db_v2/tests/test_remediation_security.py"
+  ],
+  "remediation_diff_only_db_v2_or_gitattributes": true,
+  "remediation_diff_stat": "30 files changed, 9564 insertions(+), 51 deletions(-)",
+  "schema_inventory": {
+    "app_role_column_privileges": 0,
+    "app_role_sequence_privileges": 0,
+    "app_role_table_privileges": 0,
+    "checked_api_grants": {
+      "idn.canonical_identity_checked_reader": true,
+      "prv.accepted_fact_at_checked_reader": true,
+      "prv.canonical_version_at_checked_reader": true,
+      "pub.set_release_coverage_editor": true,
+      "pub.set_release_coverage_reader": false
+    },
+    "constraints": {
+      "check": 189,
+      "fk": 216,
+      "pk": 79,
+      "unique": 27
+    },
+    "functions": 170,
+    "indexes": 135,
+    "provenance_org_columns_present": 8,
+    "prv_immutability_triggers_enabled": 8,
+    "public_execute": 0,
+    "release_coverage_columns_present": 3,
+    "remediation_report_table": 1,
+    "revoked_unchecked_helpers": {
+      "idn.canonical_identity_reader": false,
+      "prv.assert_receipt_reader": false,
+      "prv.canonical_version_at_reader": false
+    },
+    "rls_enabled_tables": 79,
+    "rls_forced_tables": 0,
+    "secdef_without_safe_search_path": 0,
+    "security_definer": 102,
+    "tables": 79,
+    "tables_not_owned_by_db2_owner": 0,
+    "views": 1
+  },
+  "versions": {
+    "initial_audit": "8b179039ef55f6ce20a91ba5f6bb8393d03c1093",
+    "product_head": "91ea1b6bb0a4df5ab4060fc0755f631302c85037",
+    "product_initial": "8d1da8f27a59a0ac05ca9dd5e997f64234e4b69a",
+    "product_remediated": "91ea1b6bb0a4df5ab4060fc0755f631302c85037",
+    "research_base": "69530c7ea92b43dd23d1712ee0dcd809e3e03231",
+    "research_head": "69530c7ea92b43dd23d1712ee0dcd809e3e03231"
+  }
+}

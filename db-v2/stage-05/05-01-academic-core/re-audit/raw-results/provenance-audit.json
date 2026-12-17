@@ -1,0 +1,540 @@
+{
+  "active_release_read": {
+    "coverage_kind": "full",
+    "entries": 1479,
+    "id": "fda4b293-93b5-4296-a020-39db16b1d628"
+  },
+  "all_receipts_assert_receipt_checked": 1459,
+  "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+  "complete_chain_count": 1459,
+  "counts": {
+    "accepted_fact_claims": 1459,
+    "accepted_fact_scopes": 1459,
+    "accepted_facts": 1459,
+    "activation_id": "6eb73bd1-842e-4e1b-85f4-15d1b0880131",
+    "canonical_total": 389,
+    "claims": 1459,
+    "evidence_links": 1459,
+    "external_identifiers": 390,
+    "observations": 412,
+    "quarantined_total": 21,
+    "relations": 226,
+    "release_entries": 1479,
+    "source_rows_total": 410,
+    "taxonomy_categories": 38,
+    "taxonomy_versions": 2
+  },
+  "entries_by_kind": [
+    {
+      "entries": 1,
+      "entries_with_any_receipt": 1,
+      "kind": "campus"
+    },
+    {
+      "entries": 153,
+      "entries_with_any_receipt": 0,
+      "kind": "designation"
+    },
+    {
+      "entries": 53,
+      "entries_with_any_receipt": 53,
+      "kind": "direction"
+    },
+    {
+      "entries": 106,
+      "entries_with_any_receipt": 106,
+      "kind": "implementation"
+    },
+    {
+      "entries": 106,
+      "entries_with_any_receipt": 0,
+      "kind": "implementation_campus"
+    },
+    {
+      "entries": 108,
+      "entries_with_any_receipt": 0,
+      "kind": "implementation_unit"
+    },
+    {
+      "entries": 226,
+      "entries_with_any_receipt": 0,
+      "kind": "org_relation"
+    },
+    {
+      "entries": 77,
+      "entries_with_any_receipt": 77,
+      "kind": "org_unit"
+    },
+    {
+      "entries": 1,
+      "entries_with_any_receipt": 1,
+      "kind": "organization"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 152,
+      "kind": "profile"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 152,
+      "kind": "program"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 0,
+      "kind": "program_owner"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 0,
+      "kind": "program_unit"
+    },
+    {
+      "entries": 38,
+      "entries_with_any_receipt": 38,
+      "kind": "taxonomy_category"
+    },
+    {
+      "entries": 2,
+      "entries_with_any_receipt": 2,
+      "kind": "taxonomy_version"
+    }
+  ],
+  "manifest_digest": "64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0",
+  "no_predicate_component_kinds": [
+    "designation",
+    "implementation_campus",
+    "implementation_unit",
+    "org_relation",
+    "program_owner",
+    "program_unit"
+  ],
+  "non_null_canonical_fields_without_predicate_receipt": {
+    "campus": {
+      "city": 1,
+      "name_status": 1
+    },
+    "direction": {
+      "level_code": 53,
+      "qualification_label_observed": 53
+    },
+    "implementation": {
+      "campus_state": 106,
+      "duration_text": 106,
+      "language_status": 106,
+      "profile_id": 106,
+      "program_id": 106,
+      "standard_state": 106,
+      "study_form_status": 106
+    },
+    "org_unit": {
+      "branch_status": 77,
+      "description": 77,
+      "official_code_status": 77,
+      "unit_type_code": 77
+    },
+    "organization": {
+      "official_site": 1,
+      "organization_kind": 1
+    },
+    "profile": {
+      "profile_code_status": 152,
+      "profile_kind": 152,
+      "program_id": 152,
+      "status": 152
+    },
+    "program": {
+      "description": 147
+    },
+    "taxonomy_category": {
+      "definition": 38,
+      "name": 38,
+      "ordinal": 38,
+      "taxonomy_version_id": 38
+    },
+    "taxonomy_version": {
+      "definition_digest": 2,
+      "published_at": 2,
+      "status": 2,
+      "taxonomy_id": 2
+    }
+  },
+  "receipts_by_kind": [
+    {
+      "distinct_predicates": 2,
+      "kind": "campus",
+      "receipts": 2
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "direction",
+      "receipts": 159
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "implementation",
+      "receipts": 265
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "org_unit",
+      "receipts": 231
+    },
+    {
+      "distinct_predicates": 2,
+      "kind": "organization",
+      "receipts": 2
+    },
+    {
+      "distinct_predicates": 2,
+      "kind": "profile",
+      "receipts": 304
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "program",
+      "receipts": 456
+    },
+    {
+      "distinct_predicates": 1,
+      "kind": "taxonomy_category",
+      "receipts": 38
+    },
+    {
+      "distinct_predicates": 1,
+      "kind": "taxonomy_version",
+      "receipts": 2
+    }
+  ],
+  "roundtrip": {
+    "checked": 1096,
+    "errors": [],
+    "ok": true
+  },
+  "sample_traces": [
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "56759fb0-6c4d-4d73-8f93-5c926be2f869",
+      "canonical_target_kind": "campus",
+      "canonical_value": "head_moscow",
+      "canonical_version_id": "d109dc8e-2202-4cd7-80e1-cc1eb89b5f7f",
+      "claim_id": "8d77609f-7dc5-4a09-a34a-70d6a5444f52",
+      "claim_predicate": "campus.name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:universities",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "campus",
+      "locator_type": "line",
+      "locator_value": "1",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "11059fef-c37a-49e4-ad4c-a8bffc685d6b",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:campus:location-scope:bmstu:head-moscow",
+      "predicate": "campus.name",
+      "raw_value_excerpt": "{\"city\": \"╨Ь╨╛╤Б╨║╨▓╨░\", \"code\": \"bmstu\", \"external_key\": \"university:bmstu\", \"identity_source_note\": \"Official name from the 2026 admission rules",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "111f07e5-5b32-4514-920f-8e976332b10d",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "5d1472d82276e4838a510075b6a2e7674a08553c26a44ffc4a345169f053d1bd",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "6145b31c-8a5e-4284-87a2-7b5284ab37d0",
+      "canonical_target_kind": "direction",
+      "canonical_value": "╨н╨║╨╛╨╜╨╛╨╝╨╕╨║╨░",
+      "canonical_version_id": "2e37c615-952b-47c9-802e-8c5ef7e17090",
+      "claim_id": "4a0f8057-e7d0-4bba-a92a-7d395fb65488",
+      "claim_predicate": "direction.name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:directions",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "direction",
+      "locator_type": "line",
+      "locator_value": "47",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "6997cc75-ab7c-43bc-ac55-b9ab9210d13b",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:direction:direction:bmstu:38.03.01",
+      "predicate": "direction.name",
+      "raw_value_excerpt": "{\"catalog_course_names\": [\"╨Ь╨░╤В╨╡╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╕╨╣ ╨░╨╜╨░╨╗╨╕╨╖\", \"╨Ш╨╜╤Д╨╛╤А╨╝╨░╤В╨╕╨║╨░\", \"╨Ы╨╕╨╜╨╡╨╣╨╜╨░╤П ╨░╨╗╨│╨╡╨▒╤А╨░ ╨╕ ╤Д╤Г╨╜╨║╤Ж╨╕╨╕ ╨╜╨╡╤Б╨║╨╛╨╗╤М╨║╨╕╤Е ╨┐╨╡╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е\", \"╨Я╤А╨░╨▓╨╛╨▓╨╡╨┤╨╡╨╜╨╕╨╡\", \"╨н╨║╨╛╨╜╨╛",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "0497c6e2-1c85-4598-b6e3-88b0c7d73326",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "e6b9e1a3b7259f1daa8b0122e5f50a877ae8777c5b5188e469342fcfdc1021ef",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "1cce4309-1947-4f6e-8087-275a11f20265",
+      "canonical_target_kind": "implementation",
+      "canonical_value": 2026,
+      "canonical_version_id": "bc7aea6c-c9ef-4d29-843a-704f60fb0581",
+      "claim_id": "0a341806-db0c-428b-9753-854d43d86f30",
+      "claim_predicate": "implementation.admission_year",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:program_offerings",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "implementation",
+      "locator_type": "line",
+      "locator_value": "1",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "7fd0bbe4-d6d0-4f8d-b2c4-e4221e8aad9f",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:implementation:offering:bmstu:2026:app8.1:p1:t1:r2",
+      "predicate": "implementation.admission_year",
+      "raw_value_excerpt": "{\"budget_places_at_department\": 34, \"campaign_key\": \"campaign:bmstu:2026\", \"campaign_year\": 2026, \"campus_scope\": \"head_moscow\", \"catalog_jo",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "067867cc-eee5-477a-8ad7-92e0f3516bb8",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab",
+      "value_digest_valid": true,
+      "value_type": "number"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "b8d2aba1-731a-4cf6-828a-7a4d39437df8",
+      "canonical_target_kind": "org_unit",
+      "canonical_value": "╨а╨╛╨▒╨╛╤В╨╛╤В╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╕╨╡ ╤Б╨╕╤Б╤В╨╡╨╝╤Л ╨╕ ╨╝╨╡╤Е╨░╤В╤А╨╛╨╜╨╕╨║╨░",
+      "canonical_version_id": "67a60c1c-9b95-4bb7-8c66-9ecb4b865042",
+      "claim_id": "64ef5cba-47b4-401b-96eb-ffd0b332f5c2",
+      "claim_predicate": "org_unit.name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:departments",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "org_unit",
+      "locator_type": "line",
+      "locator_value": "39",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "5c51a589-a57b-40da-93ae-a7dfa1dd4c02",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:org_unit:department:bmstu:╨б╨Ь7",
+      "predicate": "org_unit.name",
+      "raw_value_excerpt": "{\"address\": \"105005, ╨│. ╨Ь╨╛╤Б╨║╨▓╨░, ╤Г╨╗. ╨У╨╛╤Б╨┐╨╕╤В╨░╨╗╤М╨╜╤Л╨╣ ╨┐╨╡╤А., ╨┤. 10, ╨░╤Г╨┤. 208\", \"campus_scope\": \"head_moscow\", \"code\": \"╨б╨Ь7\", \"description\": \"╨Я╤А╨╛╨╡╨║",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "00582527-87e5-45d9-8fa8-0f902a75aae6",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "677bef75e51ef3825bd4597eefbd54c75f141c7445e1f2333cf301ad12c93ddf",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "07c5a69f-7ae0-5027-897e-9f82863e4ea7",
+      "canonical_target_kind": "organization",
+      "canonical_value": "╨Ь╨╛╤Б╨║╨╛╨▓╤Б╨║╨╕╨╣ ╨│╨╛╤Б╤Г╨┤╨░╤А╤Б╤В╨▓╨╡╨╜╨╜╤Л╨╣ ╤В╨╡╤Е╨╜╨╕╤З╨╡╤Б╨║╨╕╨╣ ╤Г╨╜╨╕╨▓╨╡╤А╤Б╨╕╤В╨╡╤В ╨╕╨╝╨╡╨╜╨╕ ╨Э.╨н. ╨С╨░╤Г╨╝╨░╨╜╨░ (╨╜╨░╤Ж╨╕╨╛╨╜╨░╨╗╤М╨╜╤Л╨╣ ╨╕╤Б╤Б╨╗╨╡╨┤╨╛╨▓╨░╤В╨╡╨╗╤М╤Б╨║╨╕╨╣ ╤Г╨╜╨╕╨▓╨╡╤А╤Б╨╕╤В╨╡╤В)",
+      "canonical_version_id": "787ca5d4-a987-44af-82c3-9905438aee4e",
+      "claim_id": "342ff7db-a87b-49af-90a1-4a23dfd68e8d",
+      "claim_predicate": "organization.official_name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:universities",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "organization",
+      "locator_type": "line",
+      "locator_value": "1",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "11059fef-c37a-49e4-ad4c-a8bffc685d6b",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:organization:university:bmstu",
+      "predicate": "organization.official_name",
+      "raw_value_excerpt": "{\"city\": \"╨Ь╨╛╤Б╨║╨▓╨░\", \"code\": \"bmstu\", \"external_key\": \"university:bmstu\", \"identity_source_note\": \"Official name from the 2026 admission rules",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "36228b89-90cc-4b61-b10d-44611f4f5d05",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "a70d7d1b49565788f90824481ac916b6086af81667de078e33efa6e5ec93df56",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "4820cd06-6c52-4899-8546-27efa5ff4f06",
+      "canonical_target_kind": "profile",
+      "canonical_value": "╨Я╤А╨╛╨╡╨║╤В╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡ ╤В╨╡╤Е╨╜╨╛╨╗╨╛╨│╨╕╨╣ ╨╕ ╨╛╨▒╨╛╤А╤Г╨┤╨╛╨▓╨░╨╜╨╕╤П ╨░╨▓╤В╨╛╨╝╨░╤В╨╕╨╖╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╤Е ╨╝╨╡╤В╨░╨╗╨╗╤Г╤А╨│╨╕╤З╨╡╤Б╨║╨╕╤Е ╨╝╨░╤И╨╕╨╜",
+      "canonical_version_id": "a7835dfd-8581-4512-8821-8de42af7f71e",
+      "claim_id": "9cb201df-babf-4001-a18e-1de9399d66e4",
+      "claim_predicate": "profile.name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:educational_programs",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "profile",
+      "locator_type": "line",
+      "locator_value": "81",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "beef6d10-b0ca-443e-84a8-2bbe0209d6c5",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:profile:program:bmstu:15.05.01:╨Ь╨в10:15.05.01-10:source:7-1",
+      "predicate": "profile.name",
+      "raw_value_excerpt": "{\"campus_scope\": \"head_moscow\", \"catalog_course_names\": [\"╨д╨╕╨╖╨╕╨║╨░ ╨╕ ╨╝╨╡╤Е╨░╨╜╨╕╨║╨░ ╨┐╨╗╨░╤Б╤В╨╕╤З╨╡╤Б╨║╨╕╤Е ╨┤╨╡╤Д╨╛╤А╨╝╨░╤Ж╨╕╨╣\", \"╨в╨╡╤Е╨╜╨╛╨╗╨╛╨│╨╕╤П ╨╖╨░╨│╨╛╤В╨╛╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨│╨╛ ╨┐╤А╨╛╨╕╨╖╨▓╨╛╨┤╤Б",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "010d75a6-b0c3-417b-b568-45f0d0b02b66",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "5e649d524ddecc03d941f2d0b75d4056f901ff687c58fc0aad019ae3ca30ab41",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "c55780f6-7985-4aa8-86ff-6c879a4a60d9",
+      "canonical_target_kind": "program",
+      "canonical_value": "╨Ы╨░╨╖╨╡╤А╨╜╤Л╨╡ ╨╕ ╨╛╨┐╤В╨╕╨║╨╛-╤Н╨╗╨╡╨║╤В╤А╨╛╨╜╨╜╤Л╨╡ ╨╕╨╜╤Д╨╛╤А╨╝╨░╤Ж╨╕╨╛╨╜╨╜╨╛-╨╕╨╖╨╝╨╡╤А╨╕╤В╨╡╨╗╤М╨╜╤Л╨╡ ╤Б╨╕╤Б╤В╨╡╨╝╤Л",
+      "canonical_version_id": "69cb66bc-11b5-4739-81ed-4dc2c83c1ebd",
+      "claim_id": "e2c97955-bfb4-4656-ac8c-5493ce9a19ee",
+      "claim_predicate": "program.name",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-2026:educational_programs",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "program",
+      "locator_type": "line",
+      "locator_value": "54",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "9bd94797-f584-407b-8a11-275c0a966d66",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:program:program:bmstu:12.05.01:╨а╨Ы2:12.05.01-01:source:1-1",
+      "predicate": "program.name",
+      "raw_value_excerpt": "{\"campus_scope\": \"head_moscow\", \"catalog_course_names\": [\"╨ж╨╕╤Д╤А╨╛╨▓╨░╤П ╨╛╨▒╤А╨░╨▒╨╛╤В╨║╨░ ╨╕╨╖╨╛╨▒╤А╨░╨╢╨╡╨╜╨╕╨╣\", \"╨Я╤А╨╕╨║╨╗╨░╨┤╨╜╨░╤П ╨│╨╛╨╗╨╛╨│╤А╨░╤Д╨╕╤П\", \"╨Я╤А╨╛╨╡╨║╤В╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡ ╨╛╨┐╤В╨╕╨║╨╛-╤Н",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "01fdb1c2-a9ba-4cea-983f-5e8edd3572f2",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "eb5ee0b3b11edd81a9f44369367df2a5fb0ec87bdf14a734001a0be60a100cd6",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "afd272ac-efc7-4ea2-8e9d-4960bba62dd6",
+      "canonical_target_kind": "taxonomy_category",
+      "canonical_value": "safety_defense_transport",
+      "canonical_version_id": "afd272ac-efc7-4ea2-8e9d-4960bba62dd6",
+      "claim_id": "545f645a-7700-4b8b-9093-518f87cd2806",
+      "claim_predicate": "taxonomy_category.code",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-taxonomy",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "taxonomy_category",
+      "locator_type": "file",
+      "locator_value": "backend/domain/src/andromeda_ontology/ontology/discipline.py",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "4054ccac-d3d7-423d-ad7f-07bfd42e2268",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:taxonomy_category:taxonomy-22:safety_defense_transport",
+      "predicate": "taxonomy_category.code",
+      "raw_value_excerpt": "\"\"\"Discipline identity and subject-area ontology semantics.\"\"\"\n\nfrom __future__ import annotations\n\nimport re\nimport unicodedata\nfrom datacl",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "081242c7-89e8-494e-a887-a2bae1b36f46",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "3e1bdd8175670974b06a201992dab0e138f3ba5e1b14e02753c4224febca5b68",
+      "value_digest_valid": true,
+      "value_type": "text"
+    },
+    {
+      "artifact_sha256_matches_payload": true,
+      "canonical_target_id": "bc4c410c-16a4-40c3-8b95-f531006d6dbc",
+      "canonical_target_kind": "taxonomy_version",
+      "canonical_value": "v1",
+      "canonical_version_id": "bc4c410c-16a4-40c3-8b95-f531006d6dbc",
+      "claim_id": "1d508c46-3f54-474d-b580-b28bf03e7e89",
+      "claim_predicate": "taxonomy_version.version_label",
+      "claim_value_matches_canonical": true,
+      "dataset_name": "bmstu-taxonomy",
+      "decision_kind": "accept",
+      "decision_organization_matches": true,
+      "decision_status": "effective",
+      "evidence_availability": "available",
+      "evidence_role": "supports",
+      "kind": "taxonomy_version",
+      "locator_type": "file",
+      "locator_value": "backend/services/api/src/andromeda_api/application/classification/taxonomy.py",
+      "manifest_entry_content_digest_matches": true,
+      "observation_epistemic_status": "known",
+      "observation_extraction_status": "ok",
+      "observation_id": "a05b60b5-6553-4f45-badb-34c11c5a237d",
+      "policy_ref": "bmstu-academic-core-05.1.1-v1:bmstu:70d780f3d0c59f3ca2b6b8428136d039af93cfd7:fact:taxonomy_version:bmstu-subject-domain-16:v1",
+      "predicate": "taxonomy_version.version_label",
+      "raw_value_excerpt": "\"\"\"User-defined BMSTU subject taxonomy and Jev choice criteria.\"\"\"\n\nfrom __future__ import annotations\n\nTAXONOMY_KEY = \"bmstu-subject-domain",
+      "raw_value_matches_source_line": true,
+      "receipt_id": "0bcdff53-5de1-4324-ac01-bc38b3d164b4",
+      "receipt_scope_ok": true,
+      "source_key": "bmstu-public-2026-bundle",
+      "subject_identity_ok": true,
+      "value_digest": "161078e42e8fef3ba4b9c984035baa2e431a50b31a18ac95614cc6820394af13",
+      "value_digest_valid": true,
+      "value_type": "text"
+    }
+  ],
+  "unknowns_preserved": {
+    "direction_level_not_stated": 53,
+    "direction_status_unknown": 53,
+    "implementation_campus_unverified": 0,
+    "implementation_language_null_not_stated": 106,
+    "implementation_standard_null_unverified": 106,
+    "implementation_study_form_null_not_stated": 53,
+    "org_unit_code_null_not_stated": 0,
+    "profile_code_null_not_stated": 0,
+    "program_first_admission_year_null": 152,
+    "program_status_unknown": 152,
+    "quarantine_reasons": {
+      "missing_program_reference": 21
+    },
+    "quarantine_rows": 21,
+    "unit_unknown_administrative_parent": 77
+  }
+}
