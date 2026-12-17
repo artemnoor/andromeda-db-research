@@ -40,3 +40,19 @@
   `release-verification.md`, `test-results.md`, `defects-and-fixes.csv`, `remaining-limitations.md`,
   `GO-NO-GO.md`, `REPRODUCE.md`, `ADR/` (ADR-001…007), `raw-results/m6/`, `evidence/physical-inventory-summary.json`.
 - Решение: **CONDITIONAL GO** для изолированного контура Stage 05.1; **NO-GO** для production и Stage 05.2/05.3.
+
+## Stage 05.1.1 — remediation после независимого аудита (2026-12-17)
+
+- Независимый аудит `8b179039ef55f6ce20a91ba5f6bb8393d03c1093` подтвердил 19 дефектов (F-01…F-19);
+  прежняя самооценка CONDITIONAL GO признана недействительной как основание для приёмки.
+- Product: ветка `db-v2/physical-implementation`, коммит `91ea1b6bb0a4df5ab4060fc0755f631302c85037`
+  (новая forward-only миграция `0006_remediation`; `0001…0005` неизменны); fresh clone:
+  **43 passed / 0 failed / 0 skipped** на PostgreSQL 16.12 (377.85 s), 0 skipped.
+- Реальный импорт: 1459 claims / 1459 evidence links / 1459 accepted_fact receipts, 0 NULL
+  organization_id; два чистых импорта дают одинаковый manifest_digest
+  `64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0`; benchmark >10k entries —
+  validate `3.32 → 5.05 → 13.08 s` для 1479 → 3479 → 10479.
+- Пакет remediation: [`remediation/`](remediation/README.md) — матрица 26 находок
+  (19 FIXED, 2 REFUTED_DOCUMENTED, 3 ACCEPTED_LIMITATION, 2 BLOCKED_EXTERNAL), отчёты, raw-results,
+  evidence. Решение: **NO self-GO**, результат передан независимой re-audition
+  ([`remediation/GO-NO-GO.md`](remediation/GO-NO-GO.md)); production NO-GO, Stage 05.2/05.3 не начинались.

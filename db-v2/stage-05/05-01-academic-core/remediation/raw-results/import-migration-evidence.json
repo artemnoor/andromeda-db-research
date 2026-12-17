@@ -1,0 +1,208 @@
+{
+  "fresh_import_release": {
+    "activation_release_id_matches": true,
+    "adapter_version": "bmstu-academic-core-05.1.1-v1",
+    "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+    "counts": {
+      "canonical_total": 389,
+      "external_identifiers": 390,
+      "observations_total": 410,
+      "provenance": {
+        "accepted_facts": 1459,
+        "claims": 1459,
+        "evidence_links": 1459
+      },
+      "quarantine_by_reason": {
+        "missing_program_reference": 21
+      },
+      "quarantined_total": 21,
+      "relations": 226,
+      "site_relations": 72,
+      "source_rows_total": 410,
+      "taxonomies": {
+        "bmstu-subject-domain-16": {
+          "category_count": 16,
+          "definition_digest": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+          "taxonomy_id": "48a3f133-3f31-430a-80d0-33f678b285a8",
+          "version": "v1",
+          "version_id": "bc4c410c-16a4-40c3-8b95-f531006d6dbc"
+        },
+        "taxonomy-22": {
+          "category_count": 22,
+          "definition_digest": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+          "taxonomy_id": "f221e77d-9383-4bf5-8018-7d57dccd98fb",
+          "version": "taxonomy-22.v1",
+          "version_id": "3d5c0017-914e-4941-8fe7-db54299d1150"
+        }
+      },
+      "unknown_admin_relations": 77,
+      "unknowns": {
+        "implementation_campus_unknown": 0,
+        "implementation_language_not_stated": 106,
+        "implementation_standard_unverified": 106,
+        "implementation_study_form_not_stated": 53,
+        "unit_campus_unknown": 5
+      }
+    },
+    "coverage_kind": "full",
+    "db_counts": {
+      "direction": 53,
+      "implementation": 106,
+      "org_relation": 226,
+      "org_unit": 77,
+      "organization": 1,
+      "program": 152,
+      "quarantine_item": 21,
+      "taxonomy_category": 38,
+      "taxonomy_version": 2
+    },
+    "db_provenance_chain": {
+      "accepted_facts": 1459,
+      "claims": 1459,
+      "complete_receipt_chains": 1459,
+      "evidence_links": 1459,
+      "null_claim_org": 0,
+      "null_evidence_org": 0,
+      "null_observation_org": 0,
+      "observations": 412
+    },
+    "entry_count": 1479,
+    "manifest_digest": "64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0",
+    "roundtrip": {
+      "checked": 1096,
+      "errors": 0,
+      "ok": true
+    },
+    "server_version": "16.12",
+    "server_version_num": "160012",
+    "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "validation_status": "passed"
+  },
+  "migration_upgrade": {
+    "immutability_triggers": [
+      {
+        "enabled": true,
+        "table": "claim",
+        "trigger": "claim_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "document",
+        "trigger": "document_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "document_edition",
+        "trigger": "document_edition_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "document_fragment",
+        "trigger": "document_fragment_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "evidence_link",
+        "trigger": "evidence_link_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "observation",
+        "trigger": "observation_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "source",
+        "trigger": "source_immutable"
+      },
+      {
+        "enabled": true,
+        "table": "source_artifact",
+        "trigger": "source_artifact_immutable"
+      }
+    ],
+    "immutability_triggers_enabled": true,
+    "legacy_release": {
+      "coverage_criteria": {},
+      "coverage_kind": "legacy_undeclared"
+    },
+    "report_rows": [
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {
+          "ambiguous_or_unresolved": 0
+        },
+        "table_name": "prv.observation"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.document_fragment"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.source_artifact"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.document_edition"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.document"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.source"
+      },
+      {
+        "affected_rows": 0,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.claim"
+      },
+      {
+        "affected_rows": 0,
+        "check_name": "backfill_organization_id",
+        "details": {},
+        "table_name": "prv.evidence_link"
+      },
+      {
+        "affected_rows": 0,
+        "check_name": "existing_negative_activation_interval",
+        "details": {
+          "constraint_added_not_valid": "release_activation_nonnegative_interval"
+        },
+        "table_name": "pub.release_activation"
+      },
+      {
+        "affected_rows": 1,
+        "check_name": "legacy_release_coverage_undeclared",
+        "details": {
+          "requires_explicit_revalidation": true
+        },
+        "table_name": "pub.release"
+      }
+    ],
+    "schema_inventory": {
+      "alembic_version": "0006_remediation",
+      "check_constraints": 189,
+      "foreign_keys": 216,
+      "functions": 170,
+      "indexes": 135,
+      "tables": 79,
+      "unique_constraints": 27,
+      "views_excluding_alembic": 1
+    }
+  }
+}

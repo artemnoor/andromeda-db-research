@@ -1,0 +1,6 @@
+# Sanitized baseline log (local workspace paths removed)
+# Baseline: original product commit 8d1da8f27a59a0ac05ca9dd5e997f64234e4b69a, 25 original tests
+# Environment: disposable local PostgreSQL 16.12 cluster, synthetic fixtures + pinned public BMSTU bundle
+# Result:
+25 passed in 126.91s (0:02:06)
+EXIT_CODE=0

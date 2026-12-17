@@ -1,0 +1,6 @@
+# Sanitized baseline log (local workspace paths removed)
+# Baseline: original product commit 8d1da8f27a59a0ac05ca9dd5e997f64234e4b69a,
+# independent audit reproduction suite 17 tests (audit commit 8b179039ef55f6ce20a91ba5f6bb8393d03c1093)
+# Result:
+17 passed in 86.25s (0:01:26)
+EXIT_CODE=0

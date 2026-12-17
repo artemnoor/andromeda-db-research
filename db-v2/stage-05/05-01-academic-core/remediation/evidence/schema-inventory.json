@@ -1,0 +1,53 @@
+{
+  "alembic_version": "0006_remediation",
+  "application_schemas": ["gov", "ing", "idn", "prv", "core", "cls", "prg", "pub"],
+  "tables": 79,
+  "views_excluding_alembic": 1,
+  "functions_including_trigger_functions": 170,
+  "indexes": 135,
+  "check_constraints": 189,
+  "unique_constraints": 27,
+  "foreign_keys": 216,
+  "baseline_audit_finding_counts": {
+    "tables": 79,
+    "checks": 187,
+    "indexes": 126,
+    "unique": 27,
+    "foreign_keys": 216
+  },
+  "remediation_indexes_added": [
+    "prv.observation(organization_id)",
+    "prv.claim(organization_id)",
+    "prv.accepted_fact(canonical_target_kind, canonical_version_id, predicate) WHERE status='accepted'",
+    "prv.evidence_link(claim_id, observation_id)",
+    "prv.claim(observation_id)",
+    "prv.accepted_fact_claim(claim_id)",
+    "prg.direction_version(entity_id, recorded_at DESC)",
+    "prg.education_standard_version(entity_id, recorded_at DESC)",
+    "core.joint_agreement_version(entity_id, recorded_at DESC)"
+  ],
+  "remediation_columns_added": {
+    "provenance_organization_id": [
+      "prv.source",
+      "prv.source_artifact",
+      "prv.document",
+      "prv.document_edition",
+      "prv.document_fragment",
+      "prv.observation",
+      "prv.claim",
+      "prv.evidence_link"
+    ],
+    "publication_coverage": [
+      "pub.release.coverage_kind",
+      "pub.release.coverage_criteria",
+      "pub.release.coverage_declared_at",
+      "pub.release_validation.coverage_kind",
+      "pub.release_validation.coverage_criteria",
+      "pub.release_validation.coverage_report",
+      "pub.release_validation.required_orgs",
+      "pub.release_validation.evaluated_at"
+    ]
+  },
+  "sql_migration_authority": true,
+  "orm_create_all_policy": "forbidden_for_deployment"
+}

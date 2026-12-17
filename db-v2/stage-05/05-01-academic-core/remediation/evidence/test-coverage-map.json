@@ -1,0 +1,81 @@
+{
+  "test_files": {
+    "test_remediation_publication.py": [
+      "test_remediation_f01_foreign_components_rejected_from_release",
+      "test_remediation_f02_required_orgs_is_complete_and_authorizes_all_routes",
+      "test_remediation_f03_full_manifest_completeness_and_bounded_slice",
+      "test_remediation_f04_f18_joint_agreement_manifest_and_scope"
+    ],
+    "test_remediation_security.py": [
+      "test_remediation_f05_cross_org_writes_blocked_and_authorized_joint_allowed",
+      "test_remediation_f06_grant_scope_boundaries",
+      "test_remediation_f07_receipt_integrity_and_checked_reads",
+      "test_remediation_f15_f16_f17_static_risks"
+    ],
+    "test_remediation_concurrency.py": [
+      "test_remediation_f08_activation_timestamp_after_lock_and_history",
+      "test_remediation_f08_activation_blocked_by_inflight_revocation",
+      "test_remediation_f08_validate_idempotency_payload_and_positive_retry",
+      "test_remediation_f08_retract_blocked_by_inflight_revocation",
+      "test_remediation_f09_unmerge_uses_effective_at_for_redirect"
+    ],
+    "test_remediation_import_repro.py": [
+      "test_remediation_f10_f19_pinned_source_lf_crlf_and_portability",
+      "test_remediation_f11_f12_two_fresh_imports_are_reproducible_with_receipts"
+    ],
+    "test_remediation_orm_contract.py": [
+      "test_orm_schema_contract_authority_and_alembic_guard"
+    ],
+    "test_remediation_performance.py": [
+      "test_remediation_f14_publication_scaling_over_10k_entries"
+    ],
+    "test_remediation_migration_upgrade.py": [
+      "test_remediation_migration_0005_to_0006_backfill_report_and_legacy_coverage"
+    ]
+  },
+  "finding_to_tests": {
+    "F-01": ["test_remediation_publication.py::test_remediation_f01_foreign_components_rejected_from_release"],
+    "F-02": [
+      "test_remediation_publication.py::test_remediation_f02_required_orgs_is_complete_and_authorizes_all_routes",
+      "test_remediation_publication.py::test_remediation_f04_f18_joint_agreement_manifest_and_scope"
+    ],
+    "F-03": ["test_remediation_publication.py::test_remediation_f03_full_manifest_completeness_and_bounded_slice"],
+    "F-04": ["test_remediation_publication.py::test_remediation_f04_f18_joint_agreement_manifest_and_scope"],
+    "F-05": ["test_remediation_security.py::test_remediation_f05_cross_org_writes_blocked_and_authorized_joint_allowed"],
+    "F-06": ["test_remediation_security.py::test_remediation_f06_grant_scope_boundaries"],
+    "F-07": ["test_remediation_security.py::test_remediation_f07_receipt_integrity_and_checked_reads"],
+    "F-08": [
+      "test_remediation_concurrency.py::test_remediation_f08_activation_timestamp_after_lock_and_history",
+      "test_remediation_concurrency.py::test_remediation_f08_activation_blocked_by_inflight_revocation",
+      "test_remediation_concurrency.py::test_remediation_f08_validate_idempotency_payload_and_positive_retry",
+      "test_remediation_concurrency.py::test_remediation_f08_retract_blocked_by_inflight_revocation"
+    ],
+    "F-09": ["test_remediation_concurrency.py::test_remediation_f09_unmerge_uses_effective_at_for_redirect"],
+    "F-10": ["test_remediation_import_repro.py::test_remediation_f10_f19_pinned_source_lf_crlf_and_portability"],
+    "F-11": ["test_remediation_import_repro.py::test_remediation_f11_f12_two_fresh_imports_are_reproducible_with_receipts"],
+    "F-12": [
+      "test_remediation_import_repro.py::test_remediation_f11_f12_two_fresh_imports_are_reproducible_with_receipts",
+      "test_m5_import.py::test_real_import_counts_quarantine_idempotency_and_roundtrip"
+    ],
+    "F-13": ["test_remediation_orm_contract.py::test_orm_schema_contract_authority_and_alembic_guard"],
+    "F-14": ["test_remediation_performance.py::test_remediation_f14_publication_scaling_over_10k_entries"],
+    "F-15": ["test_remediation_security.py::test_remediation_f15_f16_f17_static_risks"],
+    "F-16": [
+      "test_remediation_security.py::test_remediation_f15_f16_f17_static_risks",
+      "test_remediation_concurrency.py::test_remediation_f08_activation_blocked_by_inflight_revocation"
+    ],
+    "F-17": [
+      "test_remediation_security.py::test_remediation_f15_f16_f17_static_risks",
+      "test_remediation_migration_upgrade.py::test_remediation_migration_0005_to_0006_backfill_report_and_legacy_coverage"
+    ],
+    "F-18": ["test_remediation_publication.py::test_remediation_f04_f18_joint_agreement_manifest_and_scope"],
+    "F-19": ["test_remediation_import_repro.py::test_remediation_f10_f19_pinned_source_lf_crlf_and_portability"],
+    "REFUTED-01": ["docs: remediation/regression-results.md", "docs: raw-results/benchmark-f14.json"],
+    "REFUTED-02": ["test_remediation_orm_contract.py::test_orm_schema_contract_authority_and_alembic_guard", "docs: remediation/remaining-limitations.md"],
+    "KL-01": ["docs: remediation/remaining-limitations.md"],
+    "KL-02": ["docs: remediation/remaining-limitations.md"],
+    "KL-03": ["docs: remediation/remaining-limitations.md", "test_m5_import.py::test_real_import_counts_quarantine_idempotency_and_roundtrip"],
+    "BLOCKED-01": ["docs: remediation/remaining-limitations.md", "test_m6_recovery.py::test_pg_dump_restore_preserves_release_verification"],
+    "BLOCKED-02": ["docs: remediation/remaining-limitations.md"]
+  }
+}

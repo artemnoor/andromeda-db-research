@@ -1,0 +1,21 @@
+{
+  "fresh_clone_commit": "91ea1b6bb0a4df5ab4060fc0755f631302c85037",
+  "branch": "db-v2/physical-implementation",
+  "checkout": "single-branch clone of the committed product branch",
+  "postgresql": "16.12 (server_version_num=160012)",
+  "python": "3.11.9",
+  "command_summary": "python -m pytest backend/db_v2/tests -q",
+  "result": "43 passed",
+  "failures": 0,
+  "skipped": 0,
+  "duration_seconds": 377.85,
+  "warnings": 3,
+  "warning_classes": [
+    "SQLAlchemy SAWarning on Alembic compare_metadata dialect_options",
+    "Alembic notices for SQL-managed computed defaults on prv.source_artifact.sha256 and byte_size"
+  ],
+  "working_tree_clean": true,
+  "uses_local_absolute_paths": false,
+  "sanitized_log": "raw-results/final-product43.txt",
+  "benchmark_output": "raw-results/benchmark-f14.json"
+}

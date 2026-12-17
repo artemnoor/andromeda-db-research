@@ -18,3 +18,21 @@
   - product: `D:\andromeda-product-stage05` (`db-v2/physical-implementation`), база `70d780f`.
 - Запреты соблюдаются: production не опрашивается; существующий backend/frontend и миграции DB 1.0 не
   изменяются; Stage 05.2 не начинается; секреты/приватные дампы не публикуются.
+
+## Stage 05.1.1 remediation (2026-12-17) — актуальный статус
+
+- Независимый аудит `8b179039ef55f6ce20a91ba5f6bb8393d03c1093` подтвердил 19 дефектов (F-01…F-19) в
+  Stage 05.1; прежняя самооценка CONDITIONAL GO признана недействительной как основание для приёмки.
+- Remediation выполнена в product `db-v2/physical-implementation`, коммит
+  `91ea1b6bb0a4df5ab4060fc0755f631302c85037` (новая forward-only `0006_remediation`; `0001…0005` неизменны).
+- Fresh clone: **43 passed / 0 failed / 0 skipped** на PostgreSQL 16.12 (377.85 s); реальный импорт:
+  1459 claims / 1459 evidence links / 1459 accepted receipts, воспроизводимый
+  `manifest_digest=64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0`; upgrade 0005→0006
+  с данными PASS; benchmark 10479 entries PASS (validate 3.32→5.05→13.08 s для 1479→3479→10479).
+- Пакет: [`remediation/README.md`](remediation/README.md) (26 строк матрицы: 19 FIXED, 2
+  REFUTED_DOCUMENTED, 3 ACCEPTED_LIMITATION, 2 BLOCKED_EXTERNAL).
+- Решение: **NO self-GO** — результат передан на независимую re-audition
+  ([`remediation/GO-NO-GO.md`](remediation/GO-NO-GO.md)); production NO-GO, Stage 05.2/05.3 не начинались.
+- Открытые ограничения/блокеры: KL-01 commit visibility; KL-02 owner/DBA/сеть/outbox; KL-03 T45/
+  taxonomy-22/21 quarantine; BLOCKED-01 production parity/PITR/RPO/RTO; BLOCKED-02 слепая проверка/
+  реальное соглашение.

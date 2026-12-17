@@ -21,8 +21,13 @@
   `98f782942209a68457722121b4aa367ab518fe7b887be1aa32c5340f26c8894e`, `verify_release.valid=true`.
 - Второй выпуск: контролируемые изменения (наименование программы, подразделение, форма реализации),
   историческое чтение, конкурентная активация, rollback/retract, неизменяемость.
-- **Решение: CONDITIONAL GO** для изолированного контура; **NO-GO для production** и Stage 05.2/05.3
+- **Решение (историческая самооценка до аудита): CONDITIONAL GO** для изолированного контура; **NO-GO для production** и Stage 05.2/05.3
   (см. [`GO-NO-GO.md`](GO-NO-GO.md)).
+- **Статус после независимого аудита и remediation 05.1.1:** аудит `8b179039ef55f6ce20a91ba5f6bb8393d03c1093`
+  подтвердил 19 дефектов (F-01…F-19); remediation выполнена в product `91ea1b6bb0a4df5ab4060fc0755f631302c85037`
+  (0006_remediation, 43/43 тестов на fresh clone, воспроизводимый импорт с 1459 receipts). Финальный GO
+  не объявляется — итог передан на независимую re-audition; см. [`remediation/README.md`](remediation/README.md)
+  и [`remediation/GO-NO-GO.md`](remediation/GO-NO-GO.md).
 
 ## Обязательные артефакты
 

@@ -72,12 +72,17 @@
 
 ## 6. Производительность и масштаб
 
-- Полный выпуск из 1 479 записей валидируется/активируется за десятки секунд (~40 s в тесте на
-  одноразовом кластере); на существенно больших каталогах (десятки тысяч версий) не бенчмаркалось.
-- `canonical_entry`/`_collect_manifest_errors` вычисляют digest по каждой записи; возможна дальнейшая
-  оптимизация/materialized projection, но в Stage 05.1 она не требуется.
-- Схема не партиционирована и не оптимизирована под аналитические нагрузки;
-  `prv.version_catalog` — UNION ALL view, предназначенный для чтения, не для тяжёлой аналитики.
+- **Исправлено в remediation 05.1.1 (F-14/REFUTED-01):** прежняя оценка «~40 s» не
+  является универсальной. Измерения на финальном fresh-clone прогоне (одноразовый
+  PostgreSQL 16.12, Python 3.11.9): validate 1479 entries = 3.32 s, 3479 = 5.05 s,
+  10479 = 13.08 s; manifest_build 1479 = 2.95 s, 10479 = 22.40 s; digest 10479 = 0.142 s;
+  activate 1479 = 1.89 s; read 1479 = 1.00 s; verify 1479 = 1.58 s. Подробности и
+  методика — `remediation/regression-results.md` и `remediation/raw-results/benchmark-f14.json`.
+  Абсолютные значения зависят от стенда и не являются production SLO.
+- `canonical_entry`/`_collect_manifest_errors`/`_collect_provenance_errors` и digest
+  оптимизированы в 0006 (set-based проверки, индексы, отсутствие O(n²) duplicate-check);
+  схема по-прежнему не партиционирована и не оптимизирована под аналитические нагрузки;
+  `prv.version_catalog` — UNION ALL view для чтения, не для тяжёлой аналитики.
 
 ## 7. Миграции и совместимость
 
@@ -87,5 +92,10 @@
 - Guard жёстко проверяет PostgreSQL `server_version_num = 160012`, environment `{test, ci}`, точное
   имя БД, loopback и маркер `db2_meta.environment`. Это защищает от случайного запуска на production,
   но не заменяет инфраструктурные ограничения доступа.
-- Схема и модели SQLAlchemy покрывают все 79 таблиц; расхождений ORM/фактической БД в проверенном
-  объёме не выявлено (тесты используют интроспекцию и SQLAlchemy-модели).
+- **Исправлено в remediation 05.1.1 (F-13/REFUTED-02):** утверждение «расхождений ORM/фактической
+  БД не выявлено» было ложным: ORM metadata не содержит CHECK-ограничений и физических индексов.
+  Принят явный контракт: SQL-миграции — единственный DDL-источник (`models/schema-contract.json`,
+  `migrations/autogen.py::include_object`, parity-тест в `test_remediation_orm_contract.py`);
+  ORM покрывает все 79 таблиц/колонки, типы, PK/FK и отдельные UNIQUE, а CHECK/индексы остаются
+  SQL-managed исключениями; `create_all` запрещён для deployment. Детали —
+  `remediation/physical-schema-changes.md`.

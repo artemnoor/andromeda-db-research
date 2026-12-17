@@ -1,0 +1,24 @@
+{
+  "product_repository": "artemnoor/andromeda",
+  "product_branch": "db-v2/physical-implementation",
+  "product_commit": "91ea1b6bb0a4df5ab4060fc0755f631302c85037",
+  "product_parent_baseline": "8d1da8f27a59a0ac05ca9dd5e997f64234e4b69a",
+  "pinned_source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "research_repository": "artemnoor/andromeda-db-research",
+  "research_branch": "db-v2/stage-05-physical-implementation",
+  "research_base_commit": "57061821a54746625c260dff1893359045d4bb8e",
+  "independent_audit_commit": "8b179039ef55f6ce20a91ba5f6bb8393d03c1093",
+  "migration_head": "0006_remediation",
+  "adapter_version": "bmstu-academic-core-05.1.1-v1",
+  "added_migration": "backend/db_v2/andromeda_db2/sql/0006_remediation.sql",
+  "immutable_migrations": [
+    "0001_foundation",
+    "0002_org_core",
+    "0003_academic",
+    "0004_identity_provenance",
+    "0005_publication"
+  ],
+  "original_product_tests": 25,
+  "remediation_regression_tests": 18,
+  "total_product_tests": 43
+}

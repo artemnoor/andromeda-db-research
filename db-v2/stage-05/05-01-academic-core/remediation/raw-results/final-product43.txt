@@ -1,0 +1,12 @@
+# Sanitized final product test log (local workspace paths removed)
+# Product commit: 91ea1b6bb0a4df5ab4060fc0755f631302c85037
+# Fresh clone: product branch db-v2/physical-implementation, single-branch clone
+# Environment: disposable local PostgreSQL 16.12 (server_version_num=160012), Python 3.11.9
+# Tests: 25 original updated for normative changes + 18 remediation regression tests
+# Result:
+...........................................                              [100%]
+43 passed, 3 warnings in 377.85s (0:06:17)
+# Warnings are non-failing library notices only:
+# - SQLAlchemy SAWarning dialect_options validation on Alembic compare_metadata
+# - Alembic notice for computed defaults on prv.source_artifact.sha256/byte_size
+# No failures, no skips; benchmark metrics in raw-results/benchmark-f14.json

@@ -1,6 +1,15 @@
 # Stage 05.1 — решение GO / CONDITIONAL GO / NO-GO
 
-**Решение: CONDITIONAL GO — принять Stage 05.1 в изолированном контуре DB 2.0.
+> **Статус после независимого аудита и remediation 05.1.1:** прежняя самооценка
+> `CONDITIONAL GO` ниже признана недействительной как основание для приёмки: аудит
+> `8b179039ef55f6ce20a91ba5f6bb8393d03c1093` подтвердил 19 дефектов (F-01…F-19).
+> Remediation выполнена в product `91ea1b6bb0a4df5ab4060fc0755f631302c85037` (0006_remediation,
+> 43/43 тестов на fresh clone); **финальный GO не объявляется**, результат передан на
+> независимую re-audition. Актуальное решение и условия — в
+> [`remediation/GO-NO-GO.md`](remediation/GO-NO-GO.md). Production остаётся NO-GO,
+> Stage 05.2/05.3 не начинались.
+
+**Решение (историческая самооценка до аудита): CONDITIONAL GO — принять Stage 05.1 в изолированном контуре DB 2.0.
 NO-GO для production-развёртывания и для запуска Stage 05.2 без отдельного решения.**
 
 Дата: 2026-12-17. Ветки: research `db-v2/stage-05-physical-implementation` (от `49935b7`),

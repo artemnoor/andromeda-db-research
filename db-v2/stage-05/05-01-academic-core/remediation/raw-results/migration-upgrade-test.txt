@@ -1,0 +1,7 @@
+# Sanitized standalone upgrade test run (local workspace paths removed)
+# Command: python -m pytest backend/db_v2/tests/test_remediation_migration_upgrade.py -q
+# Result:
+1 passed in 12.27s
+# Covered: 0005_publication -> 0006_remediation upgrade with seeded organization/provenance/release,
+# backfill_organization_id report, unresolved=0, immutability triggers re-enabled,
+# legacy release coverage_kind=legacy_undeclared, explicit set_release_coverage, deterministic_uuid.
