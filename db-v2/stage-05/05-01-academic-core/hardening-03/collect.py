@@ -185,3 +185,50 @@ if __name__ == "__main__":
     )
     save("positive", positive)
     save("suites", suites("verified", 96))
+
+
+def sequential():
+    # Optional second pass without simultaneous suite processes.
+    folder = Path(sys.argv[2])
+    old = json.loads((OLD / "results/paired.json").read_text(encoding="utf-8"))["new"]
+    assert old["product"] == load("inventory")["base"]
+
+    def result(name):
+        prefix = folder / ("verified-" + name)
+        assert not prefix.with_suffix(".err").read_text(encoding="utf-8-sig").strip()
+        return json.loads(prefix.with_suffix(".out").read_text(encoding="utf-8-sig"))
+
+    current = result("bench")
+    large = result("large")
+    assert current["schema"] == "0011_hardening"
+    assert current["digest"] == old["probe"]["digest"] == load("bench")["digest"]
+    assert current["structural_rows"] == old["probe"]["structural_rows"]
+    assert (
+        large["validations"]
+        == old["benchmark"]["validations"]
+        == load("large")["validations"]
+    )
+    summary = {}
+    for version, probe, full in (
+        (old["product"], old["probe"], old["benchmark"]),
+        (load("inventory")["product"], current, large),
+    ):
+        summary[version] = {
+            k: probe[k]
+            for k in (
+                "schema",
+                "median_ms",
+                "import_seconds",
+                "digest",
+                "database_bytes",
+                "wal_bytes_import_publish",
+            )
+        }
+        summary[version]["timings_s"] = full["timings_s"]
+    summary["paired_ms"] = current["paired_ms"]
+    summary["basis_ms"] = current["basis_ms"]
+    save("sequential", summary)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2:
+    sequential()

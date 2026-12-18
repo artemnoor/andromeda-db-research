@@ -1,0 +1,39 @@
+id,severity,prior_independent,self_0513,reason,evidence,assessment_0011,reason_0011,evidence_0011
+F-01,P0,LOCAL,LOCAL,Чужие компоненты отклонены и штатный выпуск доступен,test_f01,LOCAL,Чужие компоненты отклонены и штатный выпуск доступен,test_f01
+F-02,P0,LOCAL,LOCAL,Учитываются A+B и предыдущие участники,test_f02 test_nf03,LOCAL,Учитываются A+B и предыдущие участники,test_f02 test_nf03
+F-03,P0,PARTIAL,LOCAL,Проверены смежные версии и точный состав,test_adjacent_validity test_nf01 test_f03,LOCAL,Проверены смежные версии и точный состав,test_adjacent_validity test_nf01 test_f03
+F-04,P1,LOCAL,LOCAL,"Участники соглашения проверены, см. NF-02",test_f04 test_nf02,LOCAL,"Участники соглашения проверены, см. NF-02",test_f04 test_nf02
+F-05,P0,LOCAL,LOCAL,"Регрессии с действительными смешанными ссылками закрыты, AC-13 открыт",test_f05 test_nf06 test_quarantine,LOCAL,"Регрессии с действительными смешанными ссылками закрыты, AC-13 открыт",test_f05 test_nf06 test_quarantine
+F-06,P0,LOCAL,LOCAL,Отрицательные и положительные границы грантов,test_f06,LOCAL,Отрицательные и положительные границы грантов,test_f06
+F-07,P0,LOCAL,LOCAL,"Значение, область и наличие supports проверены",test_f07 test_no_receipt,LOCAL,"Значение, область и наличие supports проверены",test_f07 test_no_receipt
+F-08,P0,LOCAL,LOCAL,"Гонки validate, активации и отзыва. Вывод ограничен pub",test_f08 test_nf01_nf08,LOCAL,"Гонки validate, активации и отзыва. Вывод ограничен pub",test_f08 test_nf01_nf08
+F-09,P1,LOCAL,LOCAL,Правки цели и время перенаправления после unmerge,test_f09,LOCAL,Правки цели и время перенаправления после unmerge,test_f09
+F-10,P1,LOCAL,LOCAL,Проверка закреплённого набора и подмены,test_f10,LOCAL,Проверка закреплённого набора и подмены,test_f10
+F-11,P1,LOCAL,LOCAL,Повторные импорты и обе версии сериализации подтверждены,test_f11 compatibility.json,LOCAL,Повторные импорты и обе версии сериализации подтверждены,test_f11 compatibility.json
+F-12,P1,LOCAL,LOCAL,Проверены все 1459 цепочек и 897 структурных оснований,results/import.json results/performance.json,LOCAL,Проверены все 1459 цепочек и 897 структурных оснований,results/import.json results/performance.json
+F-13,P1,LOCAL,LOCAL,Приоритет SQL и защита autogenerate проверены. Эквивалентность ORM неполная,test_f13,LOCAL,"Сверка ORM с ключами, индексами и нормализованным каталогом. Новое развёртывание без SAWarning",contracts.md
+F-14,P2,LOCAL,LOCAL,Бюджет full и сравнение двух порядков bounded,test_remediation_f14 results/performance.json,LOCAL,Бюджет full и сравнение двух порядков bounded,test_remediation_f14 results/performance.json
+F-15,P1,LOCAL,LOCAL,Общая цель split больше не принимается повторно другим разделением. Материализация открыта,test_f15 test_nf07,LOCAL,Строгое резервирование цели split и типизированная материализация для двух видов,identity.md
+F-16,P1,LOCAL,LOCAL,"Граница выдачи проверена, сетевое окно остаётся",test_f16,LOCAL,Обращение к TCP в транзакции emit_gate. Повтор отвергнут после отзыва,delivery.py
+F-17,P1,LOCAL,LOCAL,Свежие основания и восстановление спорных исторических связей проверены,test_f17 test_nf05 test_nf04_nf05,LOCAL,Свежие основания и восстановление спорных исторических связей проверены,test_f17 test_nf05 test_nf04_nf05
+F-18,P1,LOCAL,LOCAL,Участники совместной реализации и изменение состава,test_f04,LOCAL,Участники совместной реализации и изменение состава,test_f04
+F-19,P1,LOCAL,LOCAL,"LF и CRLF, явный отказ при подмене",test_f10,LOCAL,"LF и CRLF, явный отказ при подмене",test_f10
+REFUTED-01,P2,REFUTED,REFUTED,Универсальная оценка времени по-прежнему не подтверждена,results/performance.json,REFUTED,Универсальная оценка времени по-прежнему не подтверждена,results/performance.json
+REFUTED-02,P1,REFUTED,REFUTED,Полное совпадение ORM и SQL по-прежнему неверно,test_f13,REFUTED,Полное совпадение ORM и SQL по-прежнему неверно,test_f13
+KL-01,,LIMIT,LIMIT,"Новые выпуски имеют доказательство состава, прежнее время видимости остаётся неизвестным",test_late_commit test_0008_taxonomy,LIMIT,"Новые выпуски имеют доказательство состава, прежнее время видимости остаётся неизвестным",test_late_commit test_0008_taxonomy
+KL-02,,LIMIT,LIMIT,Проверки заканчиваются в БД. Сеть и полномочия DBA остаются за границей,test_f16 results/schema.json,LIMIT,"Отправленное в TCP нельзя отозвать. Кеши, внешние сети, DBA остаются за пределами модели",delivery.py
+KL-03,,LIMIT,LIMIT,T45 и исторический перенос остаются открытыми,results/import.json,LIMIT,T45 и исторический перенос остаются открытыми,results/import.json
+BLOCKED-01,,BLOCKED,BLOCKED,Локальное восстановление не доказывает PITR и production parity,test_pg_dump,PARTIAL,Физическая копия и PITR подтверждены на loopback. Удалённое хранилище и паритет production не проверены,results/pitr.json
+BLOCKED-02,,BLOCKED,BLOCKED,Совместная программа только синтетическая. Нет независимого второго корпуса,test_nf02_partner,PARTIAL,Срезы ИТМО и УрФУ загружены и опубликованы. Нет полного корпуса и реального межвузовского договора,results/slices.json
+NF-01,P1,LOCAL,LOCAL,Свободный текст и расхождение состава отклонены,test_nf01,LOCAL,Свободный текст и расхождение состава отклонены,test_nf01
+NF-02,P1,LOCAL,LOCAL,"Партнёр получает направление и транзитивные зависимости, проверен полный выпуск",test_nf02,LOCAL,"Партнёр получает направление и транзитивные зависимости, проверен полный выпуск",test_nf02
+NF-03,P1,LOCAL,LOCAL,A не меняет A+B без полномочий B,test_nf03,LOCAL,A не меняет A+B без полномочий B,test_nf03
+NF-04,P0,LOCAL,LOCAL,"5 × 1479 v1, преемник и откат при ошибке. Условия времени см. KL-01",test_nf04,LOCAL,"5 × 1479 v1, преемник и откат при ошибке. Условия времени см. KL-01",test_nf04
+NF-05,P1,LOCAL,LOCAL,"Спорное наследие требует решения, сохранён журнал кандидатов",test_nf05 test_nf04_nf05,LOCAL,"Спорное наследие требует решения, сохранён журнал кандидатов",test_nf05 test_nf04_nf05
+NF-06,P0,LOCAL,LOCAL,"Субъект, издатель, редакция, свидетельство и история перенаправления",test_nf06,LOCAL,"Субъект, издатель, редакция, свидетельство и история перенаправления",test_nf06
+NF-07,P1,LOCAL,LOCAL,"Новые цели резервируются атомарно, конкурентное пересечение откатывается",test_nf07,LOCAL,Права на источник и цель проверяются и при повторной материализации,identity.md
+NF-08,P2,LOCAL,LOCAL,"Новый критерий требует нового ключа, эквивалентный повтор разрешён",test_nf08 test_nf01_nf08,LOCAL,"Новый критерий требует нового ключа, эквивалентный повтор разрешён",test_nf08 test_nf01_nf08
+IA-01,P1,OPEN,LOCAL,Полный выпуск на дату и соседние версии двух типов,test_adjacent_validity,LOCAL,"Время участия и время документа разделены, обе стороны партнёрства проверены",test_partner_window
+IA-02,P1,OPEN,LOCAL,"Терминальный запуск неизменяем, старое расхождение обнаружено",test_terminal_replay test_finish_lock test_repeatable_read test_legacy_receipt,LOCAL,"Терминальный ответ сохранён, восстановлен старый running и проверены артефакты",ingest.md
+IA-03,P2,OPEN,LOCAL,Изолированные роли и четыре порядка запуска,results/suites.json,LOCAL,"Повтор, обратный и перемешанный порядок сверены с обычным по именам тестов",results/suites.json
+IA-04,,OPEN,LIMIT,"Новые составы воспроизводимы, исходная видимость старых данных недоказуема",test_late_commit test_0008_taxonomy compatibility.md,LIMIT,Проверка известной зоны и воспроизводимый состав новых выпусков. Утраченная видимость старых данных недоказуема,test_0008_taxonomy_original_writer_zone
