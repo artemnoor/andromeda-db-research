@@ -1,0 +1,250 @@
+{
+  "benchmark": {
+    "base_entries": 1479,
+    "server_version": "16.12",
+    "target_entries": 10479,
+    "timings_s": {
+      "activate_10479": 8.752900399966165,
+      "activate_1479": 3.4660238998476416,
+      "activate_3479": 4.278034900082275,
+      "create_designations_10479": 11.799235300160944,
+      "create_designations_3479": 3.884481100132689,
+      "create_release_10479": 0.015246500028297305,
+      "create_release_1479": 0.015430800151079893,
+      "create_release_3479": 0.01653139991685748,
+      "digest_10479": 0.23204610007815063,
+      "digest_1479": 0.038237000117078424,
+      "digest_3479": 0.07989770011045039,
+      "manifest_build_10479": 23.891286100028083,
+      "manifest_build_1479": 5.519061899976805,
+      "manifest_build_3479": 9.970400500111282,
+      "read_10479": 3.5131714998278767,
+      "read_1479": 1.748301099985838,
+      "read_3479": 1.9844686000142246,
+      "read_active_10479": 3.4477681999560446,
+      "read_active_1479": 1.4072216001804918,
+      "read_active_3479": 1.71083420002833,
+      "validate_10479": 21.11566360015422,
+      "validate_1479": 3.722311400109902,
+      "validate_3479": 4.7635441001039,
+      "verify_10479": 6.111695300089195,
+      "verify_1479": 2.6511581998784095,
+      "verify_3479": 3.4498225999996066
+    },
+    "validations": {
+      "10479": {
+        "coverage_kind": "full",
+        "entry_count": 10479,
+        "status": "passed"
+      },
+      "1479": {
+        "coverage_kind": "full",
+        "entry_count": 1479,
+        "status": "passed"
+      },
+      "3479": {
+        "coverage_kind": "full",
+        "entry_count": 3479,
+        "status": "passed"
+      }
+    }
+  },
+  "probe": {
+    "analyzed": {
+      "hits": 23241,
+      "hot": [
+        [
+          20361,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          15978,
+          "CTE Scan",
+          "-",
+          1459,
+          1459
+        ],
+        [
+          5174,
+          "Index Scan",
+          "evidence_link",
+          395,
+          4
+        ],
+        [
+          4988,
+          "CTE Scan",
+          "-",
+          1467,
+          734
+        ],
+        [
+          4377,
+          "Index Scan",
+          "claim",
+          1459,
+          1
+        ]
+      ],
+      "temp_blocks": 0
+    },
+    "broken_errors": 3,
+    "clean_errors": 0,
+    "database_bytes": 24378391,
+    "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+    "import_seconds": 22.58531460002996,
+    "initial": {
+      "hits": 62466,
+      "hot": [
+        [
+          33234,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          28762,
+          "CTE Scan",
+          "-",
+          1459,
+          1459
+        ],
+        [
+          5327,
+          "Index Scan",
+          "document_fragment",
+          1479,
+          1
+        ],
+        [
+          5291,
+          "Index Scan",
+          "document_fragment",
+          1467,
+          1
+        ],
+        [
+          4437,
+          "Index Scan",
+          "observation",
+          1479,
+          1
+        ]
+      ],
+      "temp_blocks": 0
+    },
+    "median_ms": {
+      "authorize_1": 0.9584,
+      "authorize_2": 1.0983,
+      "authorize_5": 1.7962,
+      "history": 2.7418,
+      "identity": 1.0977,
+      "provenance": 457.1113,
+      "release_orgs": 902.2536,
+      "snapshot": 102.8742
+    },
+    "plans": {
+      "provenance": {
+        "Shared Hit Blocks": 62478,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "release_orgs": {
+        "Shared Hit Blocks": 56668,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "snapshot": {
+        "Shared Hit Blocks": 9523,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    "postgres": "16.12",
+    "quarantine_cross_org": 0,
+    "schema": "0010_snapshot",
+    "structural_rows": {
+      "designation": 153,
+      "implementation_campus": 106,
+      "implementation_unit": 108,
+      "org_relation": 226,
+      "program_owner": 152,
+      "program_unit": 152
+    },
+    "upload_s": {
+      "batch": {
+        "median": 2.944,
+        "samples": [
+          2.8137,
+          2.944,
+          2.9865
+        ]
+      },
+      "serial": {
+        "median": 3.0374,
+        "samples": [
+          3.3299,
+          3.0374,
+          2.9718
+        ]
+      }
+    },
+    "wal_bytes_import_publish": 13793080
+  },
+  "bounded-base": [
+    {
+      "entries": 50,
+      "before_s": 0.2009,
+      "after_s": 0.1517,
+      "same_digest": true
+    },
+    {
+      "entries": 250,
+      "after_s": 0.3623,
+      "before_s": 0.8012,
+      "same_digest": true
+    },
+    {
+      "entries": 750,
+      "before_s": 5.525,
+      "after_s": 0.9279,
+      "same_digest": true
+    },
+    {
+      "entries": 1479,
+      "after_s": 1.8307,
+      "before_s": 21.9033,
+      "same_digest": true
+    }
+  ],
+  "bounded": [
+    {
+      "entries": 50,
+      "before_s": 0.2055,
+      "after_s": 0.1298,
+      "same_digest": true
+    },
+    {
+      "entries": 250,
+      "after_s": 0.4281,
+      "before_s": 0.3822,
+      "same_digest": true
+    },
+    {
+      "entries": 750,
+      "before_s": 1.0577,
+      "after_s": 0.9858,
+      "same_digest": true
+    },
+    {
+      "entries": 1479,
+      "after_s": 1.7197,
+      "before_s": 1.9938,
+      "same_digest": true
+    }
+  ]
+}

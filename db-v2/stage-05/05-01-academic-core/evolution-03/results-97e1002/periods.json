@@ -1,0 +1,18 @@
+{
+  "zones": [
+    "UTC",
+    "Pacific/Honolulu",
+    "Europe/Moscow",
+    "Pacific/Kiritimati",
+    "Europe/Berlin"
+  ],
+  "styles": 3,
+  "per_configuration": {
+    "unknown": 32,
+    "outside": 56,
+    "active": 48
+  },
+  "classifications": 2040,
+  "invalid_rejected": 105,
+  "default_and_explicit_day_checks": 60
+}
