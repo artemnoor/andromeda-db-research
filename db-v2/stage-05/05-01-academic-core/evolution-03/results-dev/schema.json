@@ -1,0 +1,81 @@
+{
+  "product": "4f8997e7a441b263b22e1524456d3495aeb21037",
+  "postgres": "16.12",
+  "schema_inventory": {
+    "app_role_column_privileges": 0,
+    "app_role_sequence_privileges": 0,
+    "app_role_table_privileges": 0,
+    "functions": 206,
+    "indexes": 137,
+    "provenance_org_columns_present": 8,
+    "prv_immutability_triggers_enabled": 8,
+    "public_execute": 0,
+    "release_coverage_columns_present": 3,
+    "remediation_report_table": 1,
+    "rls_enabled_tables": 80,
+    "rls_forced_tables": 0,
+    "secdef_without_safe_search_path": 0,
+    "security_definer": 107,
+    "tables": 80,
+    "tables_not_owned_by_db2_owner": 0,
+    "views": 6
+  },
+  "deploy": {
+    "alembic_version": "0010_snapshot",
+    "clean_migrate_rc": 0,
+    "guard_rejects": {
+      "bad_database_name": {
+        "rc": 1,
+        "rejected": true
+      },
+      "non_loopback": {
+        "rc": 1,
+        "rejected": true
+      },
+      "production_env": {
+        "rc": 1,
+        "rejected": true
+      }
+    },
+    "repeat_migrate_rc": 0,
+    "schema_fingerprint_equal_clean_vs_template": true
+  },
+  "fingerprint": {
+    "columns": "553de25a84fc051273753bb32bd94462dcc51542c26bce7440329acb631306e0",
+    "constraints": "0f3d540a4ec8b5bab51116b6f7a77a7045ee52c05785bbaa3a24738c8729f5e2",
+    "functions": "fe9b570f6e8ed7583c9b9f84f1215368a76428d30e844e57dc00a41de305c266",
+    "indexes": "47d0a024bc4d9ab6317065a9e0ea187eff296da065a9a5d964fd3faa5994a1d4",
+    "rls": "05f1ab129ac882d4075147756256d048a2f4e36c66473aad457593de221b5472",
+    "tables": "232d3e128649c1d1cf9296849399d5e142199b767163e1c230980a10ab7d0735",
+    "triggers": "18cb8d4644cf5c53e4c24940610e683f4a1efd38034c14c1f9489a22df01761a"
+  },
+  "immutable_0001_0008": {
+    "backend/db_v2/andromeda_db2/migrations/versions/0001_foundation.py": "43a85721f785a4d24f595c92e6960871c7c4b9c0",
+    "backend/db_v2/andromeda_db2/migrations/versions/0002_org_core.py": "e9b2785d24cbebb3032d2cc7f678d77ce65093b8",
+    "backend/db_v2/andromeda_db2/migrations/versions/0003_academic.py": "6dd0e9ddd72d9fad986c569f6ad8bfe0f2346205",
+    "backend/db_v2/andromeda_db2/migrations/versions/0004_identity_provenance.py": "382481fc22442a8c5924c2651beb6f805e6f7276",
+    "backend/db_v2/andromeda_db2/migrations/versions/0005_publication.py": "2f6857755ea01da89ccba6e1f319ac72a8321873",
+    "backend/db_v2/andromeda_db2/migrations/versions/0006_remediation.py": "d0e082a272621a9d44dd2200ec589903beec2286",
+    "backend/db_v2/andromeda_db2/migrations/versions/0007_integrity.py": "d3f43b9a5718adcb3e1b0569b2d2893ec8cb3d94",
+    "backend/db_v2/andromeda_db2/migrations/versions/0008_quarantine.py": "290deaeee1bc0036b881f59665fce50d59197954",
+    "backend/db_v2/andromeda_db2/sql/0001_foundation.sql": "0cacc73586a9db06fa5bc2839bf6066439eda7cd",
+    "backend/db_v2/andromeda_db2/sql/0002_org_core.sql": "105221fc48b64e0d1187b8f0cb7d1446e641e742",
+    "backend/db_v2/andromeda_db2/sql/0003_academic.sql": "f8808afeb5e128120861be68feaa0b98939b964d",
+    "backend/db_v2/andromeda_db2/sql/0004_identity_provenance.sql": "163f08512dca43c97b6630b4354faf85ed589bc8",
+    "backend/db_v2/andromeda_db2/sql/0005_publication.sql": "eb39ddfa73109fbec06de5ac672fbc61f273cd8e",
+    "backend/db_v2/andromeda_db2/sql/0006_remediation.sql": "2c3c708001091528a8b8e0122b769a7ef6fc9dff",
+    "backend/db_v2/andromeda_db2/sql/0007_contributors.sql": "0d405b6bfffe41264a970f59b902b7b8e2b463d4",
+    "backend/db_v2/andromeda_db2/sql/0007_coverage.sql": "06a890fee9c2632c2a00c8f75c38bd0066f15bab",
+    "backend/db_v2/andromeda_db2/sql/0007_evidence.sql": "785ee105ab696453115f83bd3db95535974ce82b",
+    "backend/db_v2/andromeda_db2/sql/0007_isolation.sql": "955c806a57317566dcdeef8dafc36d210684a3d9",
+    "backend/db_v2/andromeda_db2/sql/0007_legacy.sql": "d3c0876fc3e74ed68206e42f8bd41d0a2607c796",
+    "backend/db_v2/andromeda_db2/sql/0008_quarantine.sql": "53325cccd4530afaf6a2b80735cedfd5301d8eaf"
+  },
+  "sweep": {
+    "42501": 117,
+    "deny_decision": 10,
+    "epoch_metadata": 5,
+    "P0002": 1
+  },
+  "endpoints": 87
+}

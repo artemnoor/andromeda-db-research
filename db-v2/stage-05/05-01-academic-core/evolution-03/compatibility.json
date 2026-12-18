@@ -1,0 +1,451 @@
+{
+  "product": "4f8997e7a441b263b22e1524456d3495aeb21037",
+  "base": "ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5",
+  "postgres": "16.12",
+  "immutable_0001_0008": {
+    "backend/db_v2/andromeda_db2/migrations/versions/0001_foundation.py": "43a85721f785a4d24f595c92e6960871c7c4b9c0",
+    "backend/db_v2/andromeda_db2/migrations/versions/0002_org_core.py": "e9b2785d24cbebb3032d2cc7f678d77ce65093b8",
+    "backend/db_v2/andromeda_db2/migrations/versions/0003_academic.py": "6dd0e9ddd72d9fad986c569f6ad8bfe0f2346205",
+    "backend/db_v2/andromeda_db2/migrations/versions/0004_identity_provenance.py": "382481fc22442a8c5924c2651beb6f805e6f7276",
+    "backend/db_v2/andromeda_db2/migrations/versions/0005_publication.py": "2f6857755ea01da89ccba6e1f319ac72a8321873",
+    "backend/db_v2/andromeda_db2/migrations/versions/0006_remediation.py": "d0e082a272621a9d44dd2200ec589903beec2286",
+    "backend/db_v2/andromeda_db2/migrations/versions/0007_integrity.py": "d3f43b9a5718adcb3e1b0569b2d2893ec8cb3d94",
+    "backend/db_v2/andromeda_db2/migrations/versions/0008_quarantine.py": "290deaeee1bc0036b881f59665fce50d59197954",
+    "backend/db_v2/andromeda_db2/sql/0001_foundation.sql": "0cacc73586a9db06fa5bc2839bf6066439eda7cd",
+    "backend/db_v2/andromeda_db2/sql/0002_org_core.sql": "105221fc48b64e0d1187b8f0cb7d1446e641e742",
+    "backend/db_v2/andromeda_db2/sql/0003_academic.sql": "f8808afeb5e128120861be68feaa0b98939b964d",
+    "backend/db_v2/andromeda_db2/sql/0004_identity_provenance.sql": "163f08512dca43c97b6630b4354faf85ed589bc8",
+    "backend/db_v2/andromeda_db2/sql/0005_publication.sql": "eb39ddfa73109fbec06de5ac672fbc61f273cd8e",
+    "backend/db_v2/andromeda_db2/sql/0006_remediation.sql": "2c3c708001091528a8b8e0122b769a7ef6fc9dff",
+    "backend/db_v2/andromeda_db2/sql/0007_contributors.sql": "0d405b6bfffe41264a970f59b902b7b8e2b463d4",
+    "backend/db_v2/andromeda_db2/sql/0007_coverage.sql": "06a890fee9c2632c2a00c8f75c38bd0066f15bab",
+    "backend/db_v2/andromeda_db2/sql/0007_evidence.sql": "785ee105ab696453115f83bd3db95535974ce82b",
+    "backend/db_v2/andromeda_db2/sql/0007_isolation.sql": "955c806a57317566dcdeef8dafc36d210684a3d9",
+    "backend/db_v2/andromeda_db2/sql/0007_legacy.sql": "d3c0876fc3e74ed68206e42f8bd41d0a2607c796",
+    "backend/db_v2/andromeda_db2/sql/0008_quarantine.sql": "53325cccd4530afaf6a2b80735cedfd5301d8eaf"
+  },
+  "fingerprint": {
+    "columns": "553de25a84fc051273753bb32bd94462dcc51542c26bce7440329acb631306e0",
+    "constraints": "0f3d540a4ec8b5bab51116b6f7a77a7045ee52c05785bbaa3a24738c8729f5e2",
+    "functions": "fe9b570f6e8ed7583c9b9f84f1215368a76428d30e844e57dc00a41de305c266",
+    "indexes": "47d0a024bc4d9ab6317065a9e0ea187eff296da065a9a5d964fd3faa5994a1d4",
+    "rls": "05f1ab129ac882d4075147756256d048a2f4e36c66473aad457593de221b5472",
+    "tables": "232d3e128649c1d1cf9296849399d5e142199b767163e1c230980a10ab7d0735",
+    "triggers": "18cb8d4644cf5c53e4c24940610e683f4a1efd38034c14c1f9489a22df01761a"
+  },
+  "deploy": {
+    "alembic_version": "0010_snapshot",
+    "clean_migrate_rc": 0,
+    "guard_rejects": {
+      "bad_database_name": {
+        "rc": 1,
+        "rejected": true
+      },
+      "non_loopback": {
+        "rc": 1,
+        "rejected": true
+      },
+      "production_env": {
+        "rc": 1,
+        "rejected": true
+      }
+    },
+    "repeat_migrate_rc": 0,
+    "schema_fingerprint_equal_clean_vs_template": true
+  },
+  "schema_inventory": {
+    "app_role_column_privileges": 0,
+    "app_role_sequence_privileges": 0,
+    "app_role_table_privileges": 0,
+    "checked_api_grants": {
+      "idn.canonical_identity_checked_reader": true,
+      "prv.accepted_fact_at_checked_reader": true,
+      "prv.canonical_version_at_checked_reader": true,
+      "pub.set_release_coverage_editor": true,
+      "pub.set_release_coverage_reader": false
+    },
+    "constraints": {
+      "check": 191,
+      "fk": 218,
+      "pk": 80,
+      "unique": 27
+    },
+    "functions": 206,
+    "indexes": 137,
+    "provenance_org_columns_present": 8,
+    "prv_immutability_triggers_enabled": 8,
+    "public_execute": 0,
+    "release_coverage_columns_present": 3,
+    "remediation_report_table": 1,
+    "revoked_unchecked_helpers": {
+      "idn.canonical_identity_reader": false,
+      "prv.assert_receipt_reader": false,
+      "prv.canonical_version_at_reader": false
+    },
+    "rls_enabled_tables": 80,
+    "rls_forced_tables": 0,
+    "secdef_without_safe_search_path": 0,
+    "security_definer": 107,
+    "tables": 80,
+    "tables_not_owned_by_db2_owner": 0,
+    "views": 6
+  },
+  "api_functions": 87,
+  "scope": {
+    "42501": 117,
+    "deny_decision": 10,
+    "epoch_metadata": 5,
+    "P0002": 1
+  },
+  "scope_by_function": {
+    "cls.create_taxonomy": {
+      "editor": "42501"
+    },
+    "cls.create_taxonomy_category": {
+      "editor": "42501"
+    },
+    "cls.create_taxonomy_version": {
+      "editor": "42501"
+    },
+    "core.add_campus_organization": {
+      "editor": "42501"
+    },
+    "core.add_campus_version": {
+      "editor": "42501"
+    },
+    "core.add_designation": {
+      "editor": "42501"
+    },
+    "core.add_external_organization_version": {
+      "editor": "42501"
+    },
+    "core.add_joint_agreement_participant": {
+      "editor": "42501"
+    },
+    "core.add_joint_agreement_version": {
+      "editor": "42501"
+    },
+    "core.add_org_unit_version": {
+      "editor": "42501"
+    },
+    "core.add_organization_version": {
+      "editor": "42501"
+    },
+    "core.create_campus": {
+      "editor": "42501"
+    },
+    "core.create_external_organization": {
+      "editor": "42501"
+    },
+    "core.create_joint_agreement": {
+      "editor": "42501"
+    },
+    "core.create_org_relation": {
+      "editor": "42501"
+    },
+    "core.create_org_unit": {
+      "editor": "42501"
+    },
+    "core.create_organization": {
+      "editor": "42501"
+    },
+    "core.retract_org_relation": {
+      "editor": "42501"
+    },
+    "gov.access_allowed": {
+      "editor": "deny_decision",
+      "importer": "deny_decision",
+      "reader": "deny_decision",
+      "reviewer": "deny_decision",
+      "service": "deny_decision"
+    },
+    "gov.access_decision": {
+      "editor": "deny_decision",
+      "importer": "deny_decision",
+      "reader": "deny_decision",
+      "reviewer": "deny_decision",
+      "service": "deny_decision"
+    },
+    "gov.authorize_joint": {
+      "editor": "42501",
+      "importer": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "gov.capture_lease": {
+      "editor": "42501",
+      "importer": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "gov.create_decision": {
+      "reviewer": "42501"
+    },
+    "gov.create_grant": {
+      "service": "42501"
+    },
+    "gov.current_epoch": {
+      "editor": "epoch_metadata",
+      "importer": "epoch_metadata",
+      "reader": "epoch_metadata",
+      "reviewer": "epoch_metadata",
+      "service": "epoch_metadata"
+    },
+    "gov.emit_gate": {
+      "editor": "42501",
+      "importer": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "gov.require_permission": {
+      "editor": "42501",
+      "importer": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "gov.revoke_grant": {
+      "service": "42501"
+    },
+    "idn.canonical_identity_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "idn.confirm_match": {
+      "editor": "42501"
+    },
+    "idn.merge_identity": {
+      "editor": "42501"
+    },
+    "idn.propose_match": {
+      "editor": "42501"
+    },
+    "idn.recode_external_identifier": {
+      "editor": "42501"
+    },
+    "idn.register_external_identifier": {
+      "editor": "42501"
+    },
+    "idn.reject_match": {
+      "editor": "42501"
+    },
+    "idn.rename_entity": {
+      "editor": "42501"
+    },
+    "idn.resolve_identity_at_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "idn.resolve_identity_targets_at_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "idn.split_identity": {
+      "editor": "42501"
+    },
+    "idn.unmerge_identity": {
+      "editor": "42501"
+    },
+    "ing.begin_ingestion_run": {
+      "importer": "42501"
+    },
+    "ing.bind_run_artifacts": {
+      "importer": "42501"
+    },
+    "ing.finish_ingestion_run": {
+      "editor": "42501"
+    },
+    "ing.quarantine_row": {
+      "importer": "42501"
+    },
+    "prg.add_direction_version": {
+      "editor": "42501"
+    },
+    "prg.add_implementation_campus": {
+      "editor": "42501"
+    },
+    "prg.add_implementation_participant": {
+      "editor": "42501"
+    },
+    "prg.add_implementation_unit": {
+      "editor": "42501"
+    },
+    "prg.add_implementation_version": {
+      "editor": "42501"
+    },
+    "prg.add_profile_version": {
+      "editor": "42501"
+    },
+    "prg.add_program_owner": {
+      "editor": "42501"
+    },
+    "prg.add_program_unit": {
+      "editor": "42501"
+    },
+    "prg.add_program_version": {
+      "editor": "42501"
+    },
+    "prg.create_classifier_entry": {
+      "editor": "42501"
+    },
+    "prg.create_direction": {
+      "editor": "42501"
+    },
+    "prg.create_education_standard": {
+      "editor": "42501"
+    },
+    "prg.create_implementation": {
+      "editor": "42501"
+    },
+    "prg.create_joint_program": {
+      "editor": "42501"
+    },
+    "prg.create_profile": {
+      "editor": "42501"
+    },
+    "prg.create_program": {
+      "editor": "42501"
+    },
+    "prg.create_program_relation": {
+      "editor": "42501"
+    },
+    "prg.read_joint_implementation": {
+      "reader": "42501"
+    },
+    "prg.rename_program": {
+      "editor": "42501"
+    },
+    "prv.accept_fact": {
+      "editor": "42501"
+    },
+    "prv.accepted_fact_at_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "prv.canonical_history_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "prv.canonical_version_at_checked": {
+      "editor": "42501",
+      "reader": "42501",
+      "reviewer": "42501",
+      "service": "42501"
+    },
+    "prv.ingest_artifact": {
+      "importer": "42501"
+    },
+    "prv.link_evidence": {
+      "importer": "42501"
+    },
+    "prv.record_claim": {
+      "importer": "42501"
+    },
+    "prv.record_observation": {
+      "importer": "42501"
+    },
+    "prv.register_document_edition": {
+      "importer": "42501"
+    },
+    "prv.register_source": {
+      "importer": "42501"
+    },
+    "prv.resolve_legacy_claim": {
+      "reviewer": "P0002"
+    },
+    "prv.retract_fact": {
+      "editor": "42501"
+    },
+    "pub.activate_release": {
+      "editor": "42501"
+    },
+    "pub.add_release_entry": {
+      "editor": "42501"
+    },
+    "pub.create_release": {
+      "editor": "42501"
+    },
+    "pub.create_successor": {
+      "editor": "42501"
+    },
+    "pub.plan_full_release": {
+      "editor": "42501"
+    },
+    "pub.read_active_release": {
+      "reader": "42501"
+    },
+    "pub.read_release": {
+      "reader": "42501"
+    },
+    "pub.read_release_at": {
+      "reader": "42501"
+    },
+    "pub.retract_release": {
+      "editor": "42501"
+    },
+    "pub.set_release_coverage": {
+      "editor": "42501"
+    },
+    "pub.validate_release": {
+      "reviewer": "42501"
+    },
+    "pub.verify_release": {
+      "reader": "42501"
+    }
+  },
+  "positive": {
+    "test_f08_activation_timestamp_after_lock_and_history": "PASSED",
+    "test_f08_validate_idempotency_payload_and_positive_concurrency": "PASSED",
+    "test_f08_activation_and_retract_blocked_by_inflight_revocation": "PASSED",
+    "test_f16_emit_gate_lock_capture_lease_and_isolation": "PASSED",
+    "test_f09_unmerge_effective_at_and_target_edits_preserved": "PASSED",
+    "test_f10_f19_pinned_source_lf_crlf_tamper_and_portability": "PASSED",
+    "test_f11_f12_reproducible_import_receipts_and_provenance_trace": "PASSED",
+    "test_f13_orm_schema_contract_and_alembic_guard": "PASSED",
+    "test_f01_foreign_components_rejected_and_positive_release": "PASSED",
+    "test_f02_required_orgs_all_routes_and_cross_org_coverage_gap": "PASSED",
+    "test_f03_full_completeness_bounded_and_historical_preservation": "PASSED",
+    "test_f04_joint_agreement_manifest_and_f18_joint_scope": "PASSED",
+    "test_f05_cross_org_writes_blocked_positive_joint_and_residual_gaps": "PASSED",
+    "test_f06_grant_scope_boundaries": "PASSED",
+    "test_f07_receipt_integrity_and_checked_reads": "PASSED",
+    "test_f15_identity_split_recode_read_helpers_and_residual_target_reuse": "PASSED",
+    "test_f17_provenance_org_scope_and_failed_observation_rejection": "PASSED",
+    "test_nf01_free_text_is_not_a_selection": "PASSED",
+    "test_nf02_partner_includes_direction": "PASSED",
+    "test_nf03_a_alone_cannot_redeclare_ab": "PASSED",
+    "test_nf08_new_selection_requires_new_key": "PASSED"
+  },
+  "digests": {
+    "cluster_zone": "Europe/Moscow",
+    "Europe/Moscow": {
+      "total": 1479,
+      "current_mismatches": 0,
+      "different_entries": 2,
+      "digest": "64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0"
+    },
+    "UTC": {
+      "total": 1479,
+      "current_mismatches": 0,
+      "different_entries": 0,
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00"
+    },
+    "different_fields": {
+      "taxonomy_version.fields.published_at": 2
+    },
+    "timestamps_equal_as_instants": true
+  }
+}
