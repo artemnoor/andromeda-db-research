@@ -332,7 +332,7 @@
   ],
   "after": [
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 1,
       "depth": 0,
       "entries": 85,
@@ -342,44 +342,44 @@
       "programs": 11,
       "receipts": 124,
       "first": {
-        "median_ms": 14.4,
+        "median_ms": 18.06,
         "samples_ms": [
-          14.14,
-          14.4,
-          14.54
+          18.06,
+          17.93,
+          19.43
         ]
       },
       "fleet": {
-        "median_ms": 12.76,
+        "median_ms": 16.48,
         "samples_ms": [
-          15.61,
-          11.08,
-          12.76
+          16.48,
+          16.11,
+          16.61
         ]
       },
-      "publish_ms": 888.04,
+      "publish_ms": 1242.43,
       "issues": 1,
       "active": {
-        "median_ms": 38.13,
+        "median_ms": 41.51,
         "samples_ms": [
-          46.66,
-          34.66,
-          38.13
+          41.51,
+          42.97,
+          40.89
         ]
       },
       "auth": {
-        "median_ms": 0.93,
+        "median_ms": 0.94,
         "samples_ms": [
-          0.97,
-          0.93,
-          0.9
+          1.05,
+          0.94,
+          0.67
         ]
       },
-      "bytes": 15539223,
-      "elapsed_s": 6.3
+      "bytes": 15547415,
+      "elapsed_s": 7.9
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 2,
       "depth": 0,
       "entries": 1157,
@@ -389,44 +389,44 @@
       "programs": 163,
       "receipts": 1658,
       "first": {
-        "median_ms": 20.18,
+        "median_ms": 21.5,
         "samples_ms": [
-          20.18,
-          22.42,
-          19.74
+          21.5,
+          19.78,
+          23.04
         ]
       },
       "fleet": {
-        "median_ms": 85.18,
+        "median_ms": 89.61,
         "samples_ms": [
-          96.3,
-          82.49,
-          85.18
+          88.26,
+          90.21,
+          89.61
         ]
       },
-      "publish_ms": 1235.84,
+      "publish_ms": 1202.87,
       "issues": 2,
       "active": {
-        "median_ms": 64.7,
+        "median_ms": 55.89,
         "samples_ms": [
-          64.7,
-          61.5,
-          65.94
+          54.42,
+          58.35,
+          55.89
         ]
       },
       "auth": {
-        "median_ms": 1.43,
+        "median_ms": 1.66,
         "samples_ms": [
-          1.43,
-          1.47,
-          1.4
+          1.67,
+          1.37,
+          1.66
         ]
       },
-      "bytes": 20708375,
-      "elapsed_s": 33.1
+      "bytes": 20700183,
+      "elapsed_s": 36.5
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 5,
       "depth": 0,
       "entries": 2042,
@@ -436,44 +436,44 @@
       "programs": 286,
       "receipts": 2930,
       "first": {
-        "median_ms": 26.82,
+        "median_ms": 23.68,
         "samples_ms": [
-          26.82,
-          26.94,
-          26.09
+          24.84,
+          23.68,
+          22.2
         ]
       },
       "fleet": {
-        "median_ms": 189.22,
+        "median_ms": 190.71,
         "samples_ms": [
-          189.22,
-          186.61,
-          192.92
+          200.54,
+          180.78,
+          190.71
         ]
       },
-      "publish_ms": 1172.03,
+      "publish_ms": 1264.38,
       "issues": 3,
       "active": {
-        "median_ms": 50.79,
+        "median_ms": 50.32,
         "samples_ms": [
-          47.39,
-          50.79,
-          51.96
+          50.32,
+          44.79,
+          50.4
         ]
       },
       "auth": {
-        "median_ms": 2.45,
+        "median_ms": 2.47,
         "samples_ms": [
-          2.53,
-          2.35,
-          2.45
+          2.47,
+          2.62,
+          2.36
         ]
       },
-      "bytes": 24747031,
-      "elapsed_s": 60.7
+      "bytes": 24656919,
+      "elapsed_s": 64.0
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 10,
       "depth": 0,
       "entries": 3167,
@@ -483,44 +483,44 @@
       "programs": 441,
       "receipts": 4550,
       "first": {
-        "median_ms": 27.46,
+        "median_ms": 29.25,
         "samples_ms": [
-          27.49,
-          27.46,
-          26.81
+          28.79,
+          29.25,
+          31.6
         ]
       },
       "fleet": {
-        "median_ms": 359.29,
+        "median_ms": 336.4,
         "samples_ms": [
-          359.29,
-          401.89,
-          332.44
+          375.33,
+          321.81,
+          336.4
         ]
       },
-      "publish_ms": 1285.89,
+      "publish_ms": 1197.53,
       "issues": 4,
       "active": {
-        "median_ms": 40.89,
+        "median_ms": 37.29,
         "samples_ms": [
-          40.89,
-          41.88,
-          39.84
+          39.04,
+          33.44,
+          37.29
         ]
       },
       "auth": {
-        "median_ms": 5.3,
+        "median_ms": 5.01,
         "samples_ms": [
-          5.41,
-          5.3,
-          5.14
+          5.09,
+          5.01,
+          4.57
         ]
       },
-      "bytes": 29178903,
-      "elapsed_s": 99.5
+      "bytes": 29146135,
+      "elapsed_s": 100.4
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 20,
       "depth": 0,
       "entries": 5417,
@@ -530,44 +530,44 @@
       "programs": 751,
       "receipts": 7790,
       "first": {
-        "median_ms": 35.82,
+        "median_ms": 32.65,
         "samples_ms": [
-          33.05,
-          35.82,
-          36.91
+          38.82,
+          32.11,
+          32.65
         ]
       },
       "fleet": {
-        "median_ms": 806.93,
+        "median_ms": 826.05,
         "samples_ms": [
-          722.08,
-          840.84,
-          806.93
+          840.64,
+          813.66,
+          826.05
         ]
       },
-      "publish_ms": 1374.65,
+      "publish_ms": 1566.57,
       "issues": 5,
       "active": {
-        "median_ms": 44.33,
+        "median_ms": 43.0,
         "samples_ms": [
-          44.79,
-          44.33,
-          40.71
+          43.24,
+          36.83,
+          43.0
         ]
       },
       "auth": {
-        "median_ms": 10.38,
+        "median_ms": 10.02,
         "samples_ms": [
-          12.36,
-          10.38,
-          9.99
+          10.02,
+          8.16,
+          11.95
         ]
       },
-      "bytes": 38378519,
-      "elapsed_s": 170.0
+      "bytes": 38403095,
+      "elapsed_s": 176.8
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 30,
       "depth": 0,
       "entries": 7667,
@@ -577,44 +577,44 @@
       "programs": 1061,
       "receipts": 11030,
       "first": {
-        "median_ms": 49.99,
+        "median_ms": 49.74,
         "samples_ms": [
-          49.99,
-          53.81,
-          49.56
+          49.74,
+          49.4,
+          55.19
         ]
       },
       "fleet": {
-        "median_ms": 1543.17,
+        "median_ms": 1863.31,
         "samples_ms": [
-          1589.06,
-          1543.17,
-          1536.42
+          1811.02,
+          1863.31,
+          1937.46
         ]
       },
-      "publish_ms": 1887.87,
+      "publish_ms": 2039.72,
       "issues": 6,
       "active": {
-        "median_ms": 41.2,
+        "median_ms": 44.19,
         "samples_ms": [
-          48.39,
-          40.83,
-          41.2
+          53.27,
+          44.19,
+          40.35
         ]
       },
       "auth": {
-        "median_ms": 16.81,
+        "median_ms": 22.3,
         "samples_ms": [
-          15.51,
-          16.81,
-          19.5
+          24.14,
+          22.3,
+          21.18
         ]
       },
-      "bytes": 47701015,
-      "elapsed_s": 252.7
+      "bytes": 47864855,
+      "elapsed_s": 265.4
     },
     {
-      "sha": "97e10028e15da15c2a334c8724a9aaf22782a3ec",
+      "sha": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
       "orgs": 30,
       "depth": 12,
       "entries": 7667,
@@ -624,41 +624,41 @@
       "programs": 1061,
       "receipts": 11090,
       "first": {
-        "median_ms": 49.58,
+        "median_ms": 54.8,
         "samples_ms": [
-          48.54,
-          52.96,
-          49.58
+          54.8,
+          55.43,
+          45.1
         ]
       },
       "fleet": {
-        "median_ms": 1559.23,
+        "median_ms": 1776.21,
         "samples_ms": [
-          1591.56,
-          1559.23,
-          1553.37
+          1796.37,
+          1731.26,
+          1776.21
         ]
       },
-      "publish_ms": 1718.21,
+      "publish_ms": 1771.12,
       "issues": 7,
       "active": {
-        "median_ms": 43.76,
+        "median_ms": 44.44,
         "samples_ms": [
-          43.85,
-          43.76,
-          38.8
+          47.79,
+          44.44,
+          42.05
         ]
       },
       "auth": {
-        "median_ms": 13.65,
+        "median_ms": 10.97,
         "samples_ms": [
-          13.65,
-          14.21,
-          12.72
+          10.97,
+          10.26,
+          11.84
         ]
       },
-      "bytes": 48233495,
-      "elapsed_s": 276.8
+      "bytes": 48331799,
+      "elapsed_s": 291.3
     }
   ]
 }

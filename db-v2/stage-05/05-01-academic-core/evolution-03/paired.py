@@ -56,6 +56,18 @@ for label, (sha, revision, zone) in expected.items():
 assert (
     runs["old"]["probe"]["structural_rows"] == runs["new"]["probe"]["structural_rows"]
 )
+if candidate.startswith("b66b6b6"):
+    for label in runs:
+        rows = [
+            json.loads(line)
+            for line in (logs / (label + "-bounded.jsonl"))
+            .read_text(encoding="utf-8-sig")
+            .splitlines()
+        ]
+        assert [x["entries"] for x in rows] == [50, 250, 750, 1479] and all(
+            x["same_digest"] for x in rows
+        )
+        runs[label]["bounded"] = rows
 dest.mkdir(exist_ok=True)
 (dest / "paired.json").write_text(
     json.dumps(runs, indent=2) + "\n", encoding="utf-8", newline="\n"

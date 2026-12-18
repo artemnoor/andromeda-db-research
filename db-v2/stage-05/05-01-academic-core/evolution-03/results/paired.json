@@ -1,0 +1,222 @@
+{
+  "old": {
+    "product": "ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5",
+    "benchmark": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 6.1002968000248075,
+        "activate_1479": 3.268193199997768,
+        "activate_3479": 4.035609900020063,
+        "create_designations_10479": 8.354309000074863,
+        "create_designations_3479": 2.547683399869129,
+        "create_release_10479": 0.013328699860721827,
+        "create_release_1479": 0.014420700026676059,
+        "create_release_3479": 0.012586000142619014,
+        "digest_10479": 0.14153710007667542,
+        "digest_1479": 0.02774999989196658,
+        "digest_3479": 0.052491600159555674,
+        "manifest_build_10479": 16.01308870012872,
+        "manifest_build_1479": 3.6494712000712752,
+        "manifest_build_3479": 6.338760099839419,
+        "read_10479": 2.7441380000673234,
+        "read_1479": 1.3114648999180645,
+        "read_3479": 1.6810760002117604,
+        "read_active_10479": 2.6739664000924677,
+        "read_active_1479": 1.1332286999095231,
+        "read_active_3479": 1.4740844001062214,
+        "validate_10479": 5.7585587000939995,
+        "validate_1479": 4.635274899890646,
+        "validate_3479": 5.311681600054726,
+        "verify_10479": 4.752772399922833,
+        "verify_1479": 2.7060457998886704,
+        "verify_3479": 3.376648399978876
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "probe": {
+      "schema": "0008_quarantine",
+      "postgres": "16.12",
+      "digest": "64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0",
+      "median_ms": {
+        "authorize_1": 0.5573,
+        "authorize_2": 0.6993,
+        "authorize_5": 1.1621,
+        "history": 1.771,
+        "identity": 0.8482,
+        "provenance": 984.5495,
+        "release_orgs": 606.278,
+        "snapshot": 94.1684
+      },
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "database_bytes": 24157207,
+      "wal_bytes_import_publish": 13679248,
+      "import_seconds": 15.137804599944502
+    },
+    "hits": {
+      "provenance": 2195997,
+      "release_orgs": 56632,
+      "snapshot": 9495
+    },
+    "bounded": [
+      {
+        "entries": 50,
+        "before_s": 0.1706,
+        "after_s": 0.1011,
+        "same_digest": true
+      },
+      {
+        "entries": 250,
+        "after_s": 0.2918,
+        "before_s": 0.6617,
+        "same_digest": true
+      },
+      {
+        "entries": 750,
+        "before_s": 4.2923,
+        "after_s": 0.7629,
+        "same_digest": true
+      },
+      {
+        "entries": 1479,
+        "after_s": 1.4629,
+        "before_s": 15.4871,
+        "same_digest": true
+      }
+    ]
+  },
+  "new": {
+    "product": "b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0",
+    "benchmark": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 5.633359500207007,
+        "activate_1479": 2.2221309000160545,
+        "activate_3479": 2.9028324000537395,
+        "create_designations_10479": 8.351479999953881,
+        "create_designations_3479": 2.443248299881816,
+        "create_release_10479": 0.012748900102451444,
+        "create_release_1479": 0.013258000137284398,
+        "create_release_3479": 0.012387899914756417,
+        "digest_10479": 0.14259569998830557,
+        "digest_1479": 0.028223299887031317,
+        "digest_3479": 0.05258319992572069,
+        "manifest_build_10479": 16.439221400069073,
+        "manifest_build_1479": 3.7184536999557167,
+        "manifest_build_3479": 6.5514297999907285,
+        "read_10479": 2.4318477001506835,
+        "read_1479": 1.1149426000192761,
+        "read_3479": 1.3362327998038381,
+        "read_active_10479": 2.3617110000923276,
+        "read_active_1479": 0.9137560999952257,
+        "read_active_3479": 1.188544899923727,
+        "validate_10479": 6.3198607000522316,
+        "validate_1479": 2.4996738000772893,
+        "validate_3479": 3.2850391999818385,
+        "verify_10479": 4.2114722998812795,
+        "verify_1479": 1.6568726000841707,
+        "verify_3479": 2.1395878000184894
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "probe": {
+      "schema": "0010_snapshot",
+      "postgres": "16.12",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "median_ms": {
+        "authorize_1": 0.5772,
+        "authorize_2": 0.7157,
+        "authorize_5": 1.1801,
+        "history": 1.8222,
+        "identity": 0.8593,
+        "provenance": 291.873,
+        "release_orgs": 620.2623,
+        "snapshot": 60.3028
+      },
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "database_bytes": 24411159,
+      "wal_bytes_import_publish": 13817328,
+      "import_seconds": 14.889008699916303
+    },
+    "hits": {
+      "provenance": 62478,
+      "release_orgs": 56668,
+      "snapshot": 9523
+    },
+    "bounded": [
+      {
+        "entries": 50,
+        "before_s": 0.1488,
+        "after_s": 0.1008,
+        "same_digest": true
+      },
+      {
+        "entries": 250,
+        "after_s": 0.263,
+        "before_s": 0.2519,
+        "same_digest": true
+      },
+      {
+        "entries": 750,
+        "before_s": 0.6982,
+        "after_s": 0.6627,
+        "same_digest": true
+      },
+      {
+        "entries": 1479,
+        "after_s": 1.2761,
+        "before_s": 1.4335,
+        "same_digest": true
+      }
+    ]
+  }
+}
