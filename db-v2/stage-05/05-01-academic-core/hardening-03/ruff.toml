@@ -1,0 +1,3 @@
+# The product package lives in a separate checkout.
+[lint.isort]
+known-first-party = ["andromeda_db2"]
