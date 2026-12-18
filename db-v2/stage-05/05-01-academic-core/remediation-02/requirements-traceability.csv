@@ -1,0 +1,9 @@
+source,contract,implementation,findings,criteria,evidence
+Stage 01 P-01; Stage 03 D-065,Историческая целостность,0007_legacy.sql,NF-04,AC-16;AC-19,migration-report.md
+Stage 01 P-05; Stage 02 PRV-010; Stage 03 ADR-029,Единственный канонический владелец и доказательства,0007_evidence.sql;0008_quarantine.sql,F-07;F-12;F-17;NF-05,AC-08;AC-09;AC-18,adr/03-evidence.md
+Stage 01 P-06; Stage 02 identity-model §5; Stage 03 D-067,Резервирование новых целей и история,0007_isolation.sql,F-09;F-15;NF-07,AC-10;AC-11;AC-17,adr/01-isolation.md
+Stage 04 implementation-readiness INV-ORG-004;INV-PRG-004,Права всех участников и связанные документы,0007_isolation.sql;0007_contributors.sql,F-01;F-02;F-05;F-06;F-16;F-18;NF-03;NF-06,AC-06;AC-07;AC-12;AC-13;AC-15,raw-results/scope.json
+Stage 03 D-065; Stage 04 empty snapshot; повторный аудит F-03,Обязательный состав и совпадение запроса,0007_coverage.sql,F-03;F-04;F-08;NF-01;NF-02;NF-08,AC-14;AC-17,adr/02-coverage.md
+Stage 05.1 SQL-authority,"Воспроизводимая установка, типы и границы",0007_integrity.py;0008_quarantine.py,F-13,AC-01;AC-02;AC-03;AC-04;AC-05,raw-results/inventory.json
+Stage 05.1 публичный срез 70d780f,"Переносимость, повторный импорт и измерения",bmstu.py,F-10;F-11;F-14;F-19,AC-18;AC-20,performance-report.md
+Stage 04 S15/S16/S17/S19/T45; Stage 05.1 KL,Пределы переноса выводов,external,KL-01;KL-02;KL-03;BLOCKED-01;BLOCKED-02,AC-21,remaining-risks.md

@@ -56,3 +56,9 @@
   (19 FIXED, 2 REFUTED_DOCUMENTED, 3 ACCEPTED_LIMITATION, 2 BLOCKED_EXTERNAL), отчёты, raw-results,
   evidence. Решение: **NO self-GO**, результат передан независимой re-audition
   ([`remediation/GO-NO-GO.md`](remediation/GO-NO-GO.md)); production NO-GO, Stage 05.2/05.3 не начинались.
+
+## Stage 05.1.2 · 2026-12-18
+
+Исходный product 91ea1b6, research 69530c7 и повторный аудит 2254934. В обеих рабочих ветках codex/stage-05-1-2 подготовлены изменения только для академического контура. Product ebcd50f включает 0007_integrity и 0008_quarantine. Сохранены 12 Git-объектов SQL и Alembic ревизий 0001–0006. Область проверки — локальный PostgreSQL 16.12. Решение о приёмке остаётся за отдельным аудитом.
+
+Итог Stage 05.1.2. На чистом клоне ebcd50f прошли 67 продуктовых и 21 дополнительная проверка. Сверены 7 395 записей v1 и 1 459 цепей на новом импорте МГТУ. В матрице 14 PASS и 7 PARTIAL. Ожидается независимый аудит. Production и Stage 05.2/05.3 закрыты. [Пакет проверки](remediation-02/README.md).

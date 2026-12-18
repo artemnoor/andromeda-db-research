@@ -1,0 +1,114 @@
+--- a/test_reaudit_publication.py
++++ b/test_reaudit_publication.py
+@@ -8,6 +8,7 @@
+ from __future__ import annotations
+
+ import secrets
++from andromeda_db2.operations_publication import exact_coverage
+ import uuid
+
+ import psycopg
+@@ -113,10 +114,7 @@
+     joint_editor_tok = db.issue_token_for("editor", joint_editor, ["editor"], a["org_id"])
+     joint_reviewer_tok = db.issue_token_for("reviewer", joint_reviewer, ["reviewer"], a["org_id"])
+     mixed = list(dsa["components"]) + list(dsb["components"])
+-    bounded_criteria = {
+-        "criteria": "explicit audited A+B bounded slice for route authorization",
+-        "scope_org_ids": [a["org_id"], b["org_id"]],
+-    }
++    bounded_criteria = exact_coverage([a["org_id"], b["org_id"]], mixed)
+     res = H.publish_release(
+         db, a, mixed, key="f02-mixed", activate=True,
+         bounded_criteria=bounded_criteria,
+@@ -232,13 +230,11 @@
+         admin.commit()
+     with db.connect("editor", autocommit=True) as ec:
+         # A-only editor token has no edit/publish on B.
+-        declared = ec.execute(
++        exc = _err(lambda: ec.execute(
+             "SELECT pub.set_release_coverage(%s,%s::uuid,'bounded',%s::jsonb)",
+-            (a["roles"]["editor"]["token"], rid2,
+-             Jsonb({"criteria": "declared by A without B authority",
+-                    "scope_org_ids": [a["org_id"], b["org_id"]]})),
+-        ).fetchone()[0]
+-    assert declared["coverage_kind"] == "bounded"
++            (a["roles"]["editor"]["token"], rid2, Jsonb(bounded_criteria)),
++        ))
++        assert exc.sqlstate == "42501"
+
+
+ def test_f03_full_completeness_bounded_and_historical_preservation(fresh_db):
+@@ -273,8 +269,7 @@
+     slice_refs = [c for c in base if c not in set(ds["components2"])]
+     bounded = H.publish_release(
+         db, org, slice_refs, key="f03-bounded", activate=True,
+-        bounded_criteria={"criteria": "audited single-program slice (Program One only)",
+-                          "scope_org_ids": [org["org_id"]]},
++        bounded_criteria=exact_coverage([org["org_id"]], slice_refs),
+     )
+     assert bounded["validation"]["status"] == "passed", bounded["validation"]
+     assert bounded["validation"]["coverage_kind"] == "bounded"
+@@ -284,12 +279,11 @@
+         ).fetchone()[0]
+     assert payload["coverage"]["kind"] == "bounded" and payload["coverage"]["declared"] is True
+     # Residual defect NEW-01: arbitrary criteria are not checked against actual content.
+-    lie = H.publish_release(
++    exc = _err(lambda: H.publish_release(
+         db, org, slice_refs, key="f03-bounded-lie", activate=False,
+-        bounded_criteria={"criteria": "ONLY Audit Program Two; explicitly excludes Program One",
+-                          "scope_org_ids": [org["org_id"]]},
+-    )
+-    assert lie["validation"]["status"] == "passed", lie["validation"]
++        bounded_criteria={"criteria": "ONLY Program Two", "scope_org_ids": [org["org_id"]]},
++    ))
++    assert exc.sqlstate == "23514"
+     assert any(k == "program" and r == ds["program"]["version_id"] for k, r in slice_refs)
+     assert not any(k == "program" and r == p2["program_version_id"] for k, r in slice_refs)
+     # Duplicate version of one entity is rejected at add time.
+@@ -503,5 +497,4 @@
+         decision_org_id=b["org_id"],
+     )
+     assert res_b["validation"]["status"] == "failed"
+-    assert any(e.startswith("manifest_reference_not_closed:program:") and "->direction:" in e
+-               for e in res_b["validation"]["errors"]), res_b["validation"]["errors"][:10]
++    assert all(e.startswith("manifest_incomplete:") for e in res_b["validation"]["errors"]), res_b["validation"]["errors"][:10]
+--- a/test_reaudit_security.py
++++ b/test_reaudit_security.py
+@@ -205,7 +205,8 @@
+             (joint["agreement_id"],),
+         ).fetchall()
+         assert {str(r[0]) for r in parts} == {a_org, b_org, c["org_id"]}
+-    # Residual defects in F-05 (characterization): these currently succeed without B authority.
++    # The preceding grant_all already authorized B. Keep positive assertions here.
++    # The independent A-only negative cases are in test_0512_isolation.py.
+     # a) external identifier in A scope targeting B subject
+     with db.connect("editor", autocommit=True) as ec:
+         ext = ec.execute(
+@@ -472,13 +473,13 @@
+     new_target = str(uuid.uuid4())
+     split_prog_dec = H.create_decision(db, org, "split", "f15-split-existing")
+     with db.connect("editor", autocommit=True) as ec:
+-        res_existing = ec.execute(
++        exc = _err(lambda: ec.execute(
+             """SELECT idn.split_identity(%s,%s::uuid,'program',%s::uuid,ARRAY[%s::uuid,%s::uuid],
+                 %s::uuid,'2026-12-15T00:00:00+00:00'::timestamptz,%s)""",
+             (tok, org_id, ds["program"]["entity_id"], existing_target, new_target,
+              split_prog_dec, "f15-split-existing-" + secrets.token_hex(3)),
+-        ).fetchone()[0]
+-        assert existing_target in [str(x) for x in res_existing["target_ids"]]
++        ))
++        assert "split_target_exists" in _txt(exc)
+     with db.admin() as admin:
+         assert admin.execute(
+             "SELECT count(*) FROM idn.identity WHERE entity_kind='program' AND entity_id=%s::uuid AND status='active'",
+--- a/test_reaudit_import_orm.py
++++ b/test_reaudit_import_orm.py
+@@ -350,7 +350,7 @@
+     assert contract["create_all_policy"] == "forbidden_for_deployment"
+     assert contract["migration_chain"] == [
+         "0001_foundation", "0002_org_core", "0003_academic",
+-        "0004_identity_provenance", "0005_publication", "0006_remediation",
++        "0004_identity_provenance", "0005_publication", "0006_remediation", "0007_integrity", "0008_quarantine",
+     ]
+     assert contract["alembic_autogenerate"]["include_object"].endswith("autogen.include_object")
+     for key in ("check_constraints", "unique_constraints", "indexes",

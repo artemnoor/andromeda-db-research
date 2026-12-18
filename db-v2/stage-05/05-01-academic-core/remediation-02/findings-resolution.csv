@@ -1,0 +1,35 @@
+id,severity,baseline,result,assessment,evidence
+F-01,P0,VERIFIED_FIXED,RECONFIRMED,Чужие компоненты и реальный положительный выпуск,raw-results/positive.txt#test_f01
+F-02,P0,VERIFIED_FIXED,RECONFIRMED,"Права для A+B при чтении, записи и выдаче, также NF-03",raw-results/positive.txt#test_f02
+F-03,P0,PARTIALLY_FIXED,FIXED_LOCAL,"Обе разности множеств, версии, историческое чтение, совместное замыкание. NF-01/02",raw-results/positive.txt#test_f03 | raw-results/product.txt#test_nf01; test_nf02
+F-04,P1,VERIFIED_FIXED,RECONFIRMED,"Соглашение, участники и направление",raw-results/positive.txt#test_f04
+F-05,P0,PARTIALLY_FIXED,FIXED_LOCAL,Проверка связанных владельцев. Дополнительно к NF-06 отказ для чужого observation в карантине,raw-results/positive.txt#test_f05 | raw-results/product.txt#test_nf06; test_quarantine_observation
+F-06,P0,VERIFIED_FIXED,RECONFIRMED,Границы грантов и отзыва,raw-results/positive.txt#test_f06
+F-07,P0,VERIFIED_FIXED,RECONFIRMED,"Связь claim со значением, решением и доступным supports",raw-results/positive.txt#test_f07 | raw-results/product.txt#test_no_receipt_without_support
+F-08,P0,VERIFIED_FIXED,RECONFIRMED,"Валидация, активация, отзыв и повтор. Также NF-08",raw-results/positive.txt#test_f08 | raw-results/product.txt#test_nf01_nf08
+F-09,P1,VERIFIED_FIXED,RECONFIRMED,"Восстановление без уничтожения правок цели, effective_at",raw-results/positive.txt#test_f09
+F-10,P1,VERIFIED_FIXED,RECONFIRMED,"Хеши закреплённых Git blobs, нормализация и подмена",raw-results/positive.txt#test_f10
+F-11,P1,VERIFIED_FIXED,RECONFIRMED,"Два свежих импорта, эквивалентные ссылки и digest",raw-results/positive.txt#test_f11
+F-12,P1,VERIFIED_FIXED,RECONFIRMED,Полная цепь квитанций и отдельная проверка структурных связей,raw-results/positive.txt#test_f11
+F-13,P1,VERIFIED_FIXED,RECONFIRMED,"SQL-authority, типы и ограничения ORM, запрет деструктивного autogenerate",raw-results/positive.txt#test_f13
+F-14,P2,VERIFIED_FIXED,RECONFIRMED,"Бюджеты 1479, 3479 и 10479 записей, без прогноза масштаба",performance-report.md
+F-15,P1,PARTIALLY_FIXED,FIXED_LOCAL,"Разделение, чтение перенаправлений, recode и конкуренция. NF-07",raw-results/positive.txt#test_f15 | raw-results/product.txt#test_nf07
+F-16,P1,VERIFIED_FIXED,RECONFIRMED,"Lease, epoch и emit gate при отзыве",raw-results/positive.txt#test_f16
+F-17,P1,PARTIALLY_FIXED,FIXED_LOCAL,"Новые записи, восстановление неоднозначных данных и явное решение. NF-05",raw-results/positive.txt#test_f17 | raw-results/product.txt#test_nf05
+F-18,P1,VERIFIED_FIXED,RECONFIRMED,Права участников совместной реализации после расширения состава,raw-results/positive.txt#test_f04
+F-19,P1,VERIFIED_FIXED,RECONFIRMED,"Контроль LF и CRLF, явный отказ при изменении файла",raw-results/positive.txt#test_f10
+REFUTED-01,P2,REFUTED,REFUTED,Original claim of ~40s universal validation/activation is not reproduced; measured compact benchmark values depend on local stand and are not a universal estimate.,performance-report.md
+REFUTED-02,P1,REFUTED,REFUTED,Original claim of zero ORM/physical discrepancies was false; remediation now explicitly documents SQL-authority and SQL-managed exceptions instead of claiming full metadata parity.,raw-results/positive.txt#test_f13
+KL-01,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,"recorded_at is write time, not commit time; commit-time visibility remains unimplemented and is explicitly documented; not claimed fixed by recorded event history.",remaining-risks.md
+KL-02,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,"Owner/DBA bypass, residual network window after emit_gate, external login/SSO/TLS/outbox delivery remain documented infrastructure limitations.",remaining-risks.md
+KL-03,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,"T45/real joint agreement, taxonomy-22 historical migration and 21 quarantined offerings remain external/editorial obligations; joint fixtures are synthetic and not presented as official sources.",remaining-risks.md
+BLOCKED-01,,BLOCKED,BLOCKED,Production parity/PITR/RPO/RTO not testable in isolated audit; production not contacted; local backup/restore only.,remaining-risks.md
+BLOCKED-02,,BLOCKED,BLOCKED,No official new-university documents/real joint agreement available for blind validation; T45 remains OPEN.,remaining-risks.md
+NF-01,P1,CONFIRMED,FIXED_LOCAL,Точное совпадение нормализованных пар. Текст и ложный состав отвергнуты,raw-results/baseline.txt | raw-results/product.txt#test_nf01
+NF-02,P1,CONFIRMED,FIXED_LOCAL,"Направление и транзитивные зависимости присутствуют, полный партнёр активирован",raw-results/baseline.txt | raw-results/product.txt#test_nf02
+NF-03,P1,CONFIRMED,FIXED_LOCAL,"Учитываются фактические участники, предшествующий вклад и заявленные организации",raw-results/baseline.txt | raw-results/product.txt#test_nf03
+NF-04,P0,CONFIRMED,FIXED_LOCAL,"7395 совпадений v1, текущая валидация отдельно, контролируемый преемник, порча выявлена",raw-results/baseline.txt | raw-results/product.txt#test_nf04
+NF-05,P1,CONFIRMED,FIXED_LOCAL,"NULL, журнал кандидатов и решение по замещающему утверждению на обоих путях миграции",raw-results/baseline.txt | raw-results/product.txt#test_nf05; test_nf04_nf05
+NF-06,P0,CONFIRMED,FIXED_LOCAL,"Отказ для subject, standard и edition без чужого гранта, положительный случай с ним",raw-results/baseline.txt | raw-results/product.txt#test_nf06
+NF-07,P1,CONFIRMED,FIXED_LOCAL,"Свежие цели под PK, конкурентный конфликт с полным откатом",raw-results/baseline.txt | raw-results/product.txt#test_nf07
+NF-08,P2,CONFIRMED,FIXED_LOCAL,"Критерии в digest, эквивалентный повтор и конфликт при изменении",raw-results/baseline.txt | raw-results/product.txt#test_nf01_nf08

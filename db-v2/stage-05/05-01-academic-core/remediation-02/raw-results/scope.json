@@ -1,0 +1,303 @@
+{
+  "cls.create_taxonomy": {
+    "editor": "42501"
+  },
+  "cls.create_taxonomy_category": {
+    "editor": "42501"
+  },
+  "cls.create_taxonomy_version": {
+    "editor": "42501"
+  },
+  "core.add_campus_organization": {
+    "editor": "42501"
+  },
+  "core.add_campus_version": {
+    "editor": "42501"
+  },
+  "core.add_designation": {
+    "editor": "42501"
+  },
+  "core.add_external_organization_version": {
+    "editor": "42501"
+  },
+  "core.add_joint_agreement_participant": {
+    "editor": "42501"
+  },
+  "core.add_joint_agreement_version": {
+    "editor": "42501"
+  },
+  "core.add_org_unit_version": {
+    "editor": "42501"
+  },
+  "core.add_organization_version": {
+    "editor": "42501"
+  },
+  "core.create_campus": {
+    "editor": "42501"
+  },
+  "core.create_external_organization": {
+    "editor": "42501"
+  },
+  "core.create_joint_agreement": {
+    "editor": "42501"
+  },
+  "core.create_org_relation": {
+    "editor": "42501"
+  },
+  "core.create_org_unit": {
+    "editor": "42501"
+  },
+  "core.create_organization": {
+    "editor": "42501"
+  },
+  "core.retract_org_relation": {
+    "editor": "42501"
+  },
+  "gov.access_allowed": {
+    "editor": "deny_decision",
+    "importer": "deny_decision",
+    "reader": "deny_decision",
+    "reviewer": "deny_decision",
+    "service": "deny_decision"
+  },
+  "gov.access_decision": {
+    "editor": "deny_decision",
+    "importer": "deny_decision",
+    "reader": "deny_decision",
+    "reviewer": "deny_decision",
+    "service": "deny_decision"
+  },
+  "gov.authorize_joint": {
+    "editor": "42501",
+    "importer": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "gov.capture_lease": {
+    "editor": "42501",
+    "importer": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "gov.create_decision": {
+    "reviewer": "42501"
+  },
+  "gov.create_grant": {
+    "service": "42501"
+  },
+  "gov.current_epoch": {
+    "editor": "epoch_metadata",
+    "importer": "epoch_metadata",
+    "reader": "epoch_metadata",
+    "reviewer": "epoch_metadata",
+    "service": "epoch_metadata"
+  },
+  "gov.emit_gate": {
+    "editor": "42501",
+    "importer": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "gov.require_permission": {
+    "editor": "42501",
+    "importer": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "gov.revoke_grant": {
+    "service": "42501"
+  },
+  "idn.canonical_identity_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "idn.confirm_match": {
+    "editor": "42501"
+  },
+  "idn.merge_identity": {
+    "editor": "42501"
+  },
+  "idn.propose_match": {
+    "editor": "42501"
+  },
+  "idn.recode_external_identifier": {
+    "editor": "42501"
+  },
+  "idn.register_external_identifier": {
+    "editor": "42501"
+  },
+  "idn.reject_match": {
+    "editor": "42501"
+  },
+  "idn.rename_entity": {
+    "editor": "42501"
+  },
+  "idn.resolve_identity_at_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "idn.resolve_identity_targets_at_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "idn.split_identity": {
+    "editor": "42501"
+  },
+  "idn.unmerge_identity": {
+    "editor": "42501"
+  },
+  "ing.begin_ingestion_run": {
+    "importer": "42501"
+  },
+  "ing.finish_ingestion_run": {
+    "editor": "42501"
+  },
+  "ing.quarantine_row": {
+    "importer": "42501"
+  },
+  "prg.add_direction_version": {
+    "editor": "42501"
+  },
+  "prg.add_implementation_campus": {
+    "editor": "42501"
+  },
+  "prg.add_implementation_participant": {
+    "editor": "42501"
+  },
+  "prg.add_implementation_unit": {
+    "editor": "42501"
+  },
+  "prg.add_implementation_version": {
+    "editor": "42501"
+  },
+  "prg.add_profile_version": {
+    "editor": "42501"
+  },
+  "prg.add_program_owner": {
+    "editor": "42501"
+  },
+  "prg.add_program_unit": {
+    "editor": "42501"
+  },
+  "prg.add_program_version": {
+    "editor": "42501"
+  },
+  "prg.create_classifier_entry": {
+    "editor": "42501"
+  },
+  "prg.create_direction": {
+    "editor": "42501"
+  },
+  "prg.create_education_standard": {
+    "editor": "42501"
+  },
+  "prg.create_implementation": {
+    "editor": "42501"
+  },
+  "prg.create_joint_program": {
+    "editor": "42501"
+  },
+  "prg.create_profile": {
+    "editor": "42501"
+  },
+  "prg.create_program": {
+    "editor": "42501"
+  },
+  "prg.create_program_relation": {
+    "editor": "42501"
+  },
+  "prg.read_joint_implementation": {
+    "reader": "42501"
+  },
+  "prg.rename_program": {
+    "editor": "42501"
+  },
+  "prv.accept_fact": {
+    "editor": "42501"
+  },
+  "prv.accepted_fact_at_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "prv.canonical_history_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "prv.canonical_version_at_checked": {
+    "editor": "42501",
+    "reader": "42501",
+    "reviewer": "42501",
+    "service": "42501"
+  },
+  "prv.ingest_artifact": {
+    "importer": "42501"
+  },
+  "prv.link_evidence": {
+    "importer": "42501"
+  },
+  "prv.record_claim": {
+    "importer": "42501"
+  },
+  "prv.record_observation": {
+    "importer": "42501"
+  },
+  "prv.register_document_edition": {
+    "importer": "42501"
+  },
+  "prv.register_source": {
+    "importer": "42501"
+  },
+  "prv.resolve_legacy_claim": {
+    "reviewer": "P0002"
+  },
+  "prv.retract_fact": {
+    "editor": "42501"
+  },
+  "pub.activate_release": {
+    "editor": "42501"
+  },
+  "pub.add_release_entry": {
+    "editor": "42501"
+  },
+  "pub.create_release": {
+    "editor": "42501"
+  },
+  "pub.create_successor": {
+    "editor": "42501"
+  },
+  "pub.read_active_release": {
+    "reader": "42501"
+  },
+  "pub.read_release": {
+    "reader": "42501"
+  },
+  "pub.read_release_at": {
+    "reader": "42501"
+  },
+  "pub.retract_release": {
+    "editor": "42501"
+  },
+  "pub.set_release_coverage": {
+    "editor": "42501"
+  },
+  "pub.validate_release": {
+    "reviewer": "42501"
+  },
+  "pub.verify_release": {
+    "reader": "42501"
+  }
+}

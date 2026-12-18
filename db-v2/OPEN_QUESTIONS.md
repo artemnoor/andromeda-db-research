@@ -89,3 +89,8 @@
 ## Уточнения после Stage 05.1 (2026-12-17)
 
 - **Q-030 (Stage 05.1 — принято условно, production NO-GO):** в изолированном контуре реализованы 5 миграций, 8 схем, 79 таблиц + view, 153 функции (93 SECURITY DEFINER), RLS default-deny, 0 табличных грантов/PUBLIC EXECUTE, реальный импорт МГТУ (410→389, 21 quarantine, 390 external ID, taxonomy 16/22, round-trip 1096/0), выпуски v1 (1479 entries, digest `98f78294…`) и v2, конкурентная активация/rollback/retract/история, backup/restore, deploy/повтор/guard, security matrix/RLS/direct SQL/revocation/epoch/pooling/joint; **25 passed / 0 failed / 0 skipped** на PostgreSQL 16.12. Решение: **CONDITIONAL GO** для изолированного контура, **NO-GO** для production и Stage 05.2/05.3. Открытыми остаются: commit-time visibility (`recorded_at` ≠ commit); T45 и реальное совместное соглашение (joint-сценарий синтетический); S15–S19/S17; taxonomy-22 historical migration (14 915/4 240 needs_review); 21 quarantined offering; owner/DBA bypass; остаточное сетевое окно после `emit_gate`; production parity/PITR/RPO/RTO; ADM/CUR/CAR (DEFERRED, Stage 05.2/05.3); внешний login/SSO, TLS, доставка outbox, HTTP/API слой. Доказательства: `stage-05/05-01-academic-core/GO-NO-GO.md`, `test-results.md`, `remaining-limitations.md`, `raw-results/m6/`, `ADR-001…007`.
+
+## Stage 05.1.2 · 2026-12-18
+
+- **Q-031**. Как аттестовать исходный часовой пояс v1 и порядок событий на границе миграции при отсутствии журнала commit? Несовпадение остаётся ошибкой. KL-01/02/03, BLOCKED-01/02 сохранены.
+- **Q-032**. Необходимы контракт материализации новых ID после split, нагрузочное исследование нескольких десятков вузов и независимый контроль областей всех точек входа. [Риски](stage-05/05-01-academic-core/remediation-02/remaining-risks.md).

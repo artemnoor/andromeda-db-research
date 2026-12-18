@@ -1,0 +1,185 @@
+{
+  "database_bytes": 23870487,
+  "digest": "64649932adf3960ca9fce137d9bdbef3fff1417da90767047a9f7674cc243fb0",
+  "import_seconds": 24.185226700035855,
+  "median_ms": {
+    "authorize_1": 0.8367,
+    "authorize_2": 0.835,
+    "authorize_5": 1.6096,
+    "history": 2.2402,
+    "identity": 0.8421,
+    "provenance": 1048.8677,
+    "release_orgs": 372.8683,
+    "snapshot": 37.0117
+  },
+  "plans": {
+    "provenance": [
+      {
+        "Execution Time": 1025.914,
+        "Plan": {
+          "Actual Loops": 1,
+          "Actual Rows": 1,
+          "Actual Startup Time": 1025.761,
+          "Actual Total Time": 1025.762,
+          "Async Capable": false,
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Node Type": "Result",
+          "Parallel Aware": false,
+          "Plan Rows": 1,
+          "Plan Width": 4,
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 74718,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Startup Cost": 0.0,
+          "Temp Read Blocks": 28,
+          "Temp Written Blocks": 28,
+          "Total Cost": 0.26
+        },
+        "Planning": {
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.008,
+        "Triggers": []
+      }
+    ],
+    "release_orgs": [
+      {
+        "Execution Time": 373.322,
+        "Plan": {
+          "Actual Loops": 1,
+          "Actual Rows": 1,
+          "Actual Startup Time": 373.318,
+          "Actual Total Time": 373.319,
+          "Async Capable": false,
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Node Type": "Result",
+          "Parallel Aware": false,
+          "Plan Rows": 1,
+          "Plan Width": 4,
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 28952,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Startup Cost": 0.0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Total Cost": 0.26
+        },
+        "Planning": {
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.006,
+        "Triggers": []
+      }
+    ],
+    "snapshot": [
+      {
+        "Execution Time": 30.772,
+        "Plan": {
+          "Actual Loops": 1,
+          "Actual Rows": 1,
+          "Actual Startup Time": 30.381,
+          "Actual Total Time": 30.384,
+          "Async Capable": false,
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Node Type": "Aggregate",
+          "Parallel Aware": false,
+          "Partial Mode": "Simple",
+          "Plan Rows": 1,
+          "Plan Width": 8,
+          "Plans": [
+            {
+              "Actual Loops": 1,
+              "Actual Rows": 1479,
+              "Actual Startup Time": 30.234,
+              "Actual Total Time": 30.304,
+              "Alias": "_required_full_snapshot",
+              "Async Capable": false,
+              "Function Name": "_required_full_snapshot",
+              "Local Dirtied Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Written Blocks": 0,
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Parent Relationship": "Outer",
+              "Plan Rows": 1000,
+              "Plan Width": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Hit Blocks": 5879,
+              "Shared Read Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Startup Cost": 0.25,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Total Cost": 10.25
+            }
+          ],
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 5879,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Startup Cost": 12.75,
+          "Strategy": "Plain",
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Total Cost": 12.76
+        },
+        "Planning": {
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.017,
+        "Triggers": []
+      }
+    ]
+  },
+  "postgres": "16.12",
+  "quarantine_cross_org": 0,
+  "schema": "0006_remediation",
+  "structural_rows": {
+    "designation": 153,
+    "implementation_campus": 106,
+    "implementation_unit": 108,
+    "org_relation": 226,
+    "program_owner": 152,
+    "program_unit": 152
+  },
+  "wal_bytes_import_publish": 13641128
+}
