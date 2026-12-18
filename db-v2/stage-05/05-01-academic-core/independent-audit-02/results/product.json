@@ -1,0 +1,280 @@
+{
+  "benchmark": {
+    "base_entries": 1479,
+    "server_version": "16.12",
+    "target_entries": 10479,
+    "timings_s": {
+      "activate_10479": 10.833910400047898,
+      "activate_1479": 5.512289100093767,
+      "activate_3479": 5.99580780020915,
+      "create_designations_10479": 13.729689300060272,
+      "create_designations_3479": 4.160058199893683,
+      "create_release_10479": 0.016728099901229143,
+      "create_release_1479": 0.019469500053673983,
+      "create_release_3479": 0.016192999901250005,
+      "digest_10479": 0.2399977999739349,
+      "digest_1479": 0.03527219989337027,
+      "digest_3479": 0.07302689994685352,
+      "manifest_build_10479": 24.656833400018513,
+      "manifest_build_1479": 5.894431200111285,
+      "manifest_build_3479": 10.81728219985962,
+      "read_10479": 4.670649699866772,
+      "read_1479": 2.044428499881178,
+      "read_3479": 2.9737084000371397,
+      "read_active_10479": 4.410390599863604,
+      "read_active_1479": 1.774790400173515,
+      "read_active_3479": 2.8343751998618245,
+      "validate_10479": 10.621946400031447,
+      "validate_1479": 7.55078179994598,
+      "validate_3479": 5.769208499928936,
+      "verify_10479": 7.4658035999163985,
+      "verify_1479": 5.045044899918139,
+      "verify_3479": 4.620178000070155
+    },
+    "validations": {
+      "10479": {
+        "coverage_kind": "full",
+        "entry_count": 10479,
+        "status": "passed"
+      },
+      "1479": {
+        "coverage_kind": "full",
+        "entry_count": 1479,
+        "status": "passed"
+      },
+      "3479": {
+        "coverage_kind": "full",
+        "entry_count": 3479,
+        "status": "passed"
+      }
+    }
+  },
+  "probe": {
+    "analyzed_original": {
+      "hits": 31774,
+      "hot": [
+        [
+          23974,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          15217,
+          "CTE Scan",
+          "-",
+          1459,
+          1459
+        ],
+        [
+          5049,
+          "CTE Scan",
+          "-",
+          1,
+          1479
+        ],
+        [
+          4963,
+          "Function Scan",
+          "-",
+          1479,
+          1
+        ],
+        [
+          4401,
+          "Index Scan",
+          "accepted_fact_claim",
+          1467,
+          1
+        ]
+      ],
+      "ms": 400.124
+    },
+    "analyzed_trace_once": {
+      "hits": 31774,
+      "hot": [
+        [
+          23974,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          15217,
+          "CTE Scan",
+          "-",
+          1459,
+          1459
+        ],
+        [
+          5049,
+          "CTE Scan",
+          "-",
+          1,
+          1479
+        ],
+        [
+          4963,
+          "Function Scan",
+          "-",
+          1479,
+          1
+        ],
+        [
+          4401,
+          "Index Scan",
+          "accepted_fact_claim",
+          1467,
+          1
+        ]
+      ],
+      "ms": 404.139
+    },
+    "bounded_ms": {
+      "50": [
+        0.681,
+        0.229
+      ],
+      "250": [
+        1.799,
+        0.195
+      ],
+      "750": [
+        5.621,
+        0.282
+      ],
+      "1479": [
+        12.953,
+        0.301
+      ]
+    },
+    "closure_ms": 77.789,
+    "database_bytes": 24091671,
+    "import_seconds": 21.681153600104153,
+    "initial_original": {
+      "hits": 2195992,
+      "hot": [
+        [
+          2188177,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          2179404,
+          "CTE Scan",
+          "-",
+          1,
+          1459
+        ],
+        [
+          2154943,
+          "Index Only Scan",
+          "accepted_fact_claim",
+          1076742,
+          0
+        ],
+        [
+          5291,
+          "Index Scan",
+          "document_fragment",
+          1467,
+          1
+        ],
+        [
+          4401,
+          "Index Scan",
+          "observation",
+          1467,
+          1
+        ]
+      ],
+      "ms": 1100.535
+    },
+    "initial_trace_once": {
+      "hits": 2195992,
+      "hot": [
+        [
+          2188177,
+          "CTE Scan",
+          "-",
+          1,
+          0
+        ],
+        [
+          2179404,
+          "CTE Scan",
+          "-",
+          1,
+          1459
+        ],
+        [
+          2154943,
+          "Index Only Scan",
+          "accepted_fact_claim",
+          1076742,
+          0
+        ],
+        [
+          5291,
+          "Index Scan",
+          "document_fragment",
+          1467,
+          1
+        ],
+        [
+          4574,
+          "CTE Scan",
+          "-",
+          1,
+          395
+        ]
+      ],
+      "ms": 1122.535
+    },
+    "lineage_ms": 0.514,
+    "median_ms": {
+      "authorize_1": 0.5984,
+      "authorize_2": 0.7478,
+      "authorize_5": 1.2095,
+      "history": 2.0979,
+      "identity": 0.8669,
+      "provenance": 1111.5856,
+      "release_orgs": 669.9724,
+      "snapshot": 82.4847
+    },
+    "plans": {
+      "provenance": {
+        "Shared Hit Blocks": 2195997,
+        "Temp Read Blocks": 27,
+        "Temp Written Blocks": 27
+      },
+      "release_orgs": {
+        "Shared Hit Blocks": 56632,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "snapshot": {
+        "Shared Hit Blocks": 9495,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    "postgres": "16.12",
+    "quarantine_cross_org": 0,
+    "roots_ms": 32.812,
+    "schema": "0008_quarantine",
+    "structural_rows": {
+      "designation": 153,
+      "implementation_campus": 106,
+      "implementation_unit": 108,
+      "org_relation": 226,
+      "program_owner": 152,
+      "program_unit": 152
+    },
+    "wal_bytes_import_publish": 13643584
+  }
+}

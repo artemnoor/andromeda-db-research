@@ -1,0 +1,95 @@
+{
+  "benchmark": {
+    "base_entries": 1479,
+    "server_version": "16.12",
+    "target_entries": 10479,
+    "timings_s": {
+      "activate_10479": 7.407858400139958,
+      "activate_1479": 4.830166700063273,
+      "activate_3479": 4.586376900086179,
+      "create_designations_10479": 14.546724800020456,
+      "create_designations_3479": 4.764259899966419,
+      "create_release_10479": 0.01969649991951883,
+      "create_release_1479": 0.16608070000074804,
+      "create_release_3479": 0.018801500089466572,
+      "digest_10479": 0.2563855000771582,
+      "digest_1479": 0.045711099868640304,
+      "digest_3479": 0.07990680006332695,
+      "manifest_build_10479": 22.200995799852535,
+      "manifest_build_1479": 5.1246334000024945,
+      "manifest_build_3479": 9.485801300033927,
+      "read_10479": 2.7043982001487166,
+      "read_1479": 1.6339122001081705,
+      "read_3479": 2.6387527999468148,
+      "read_active_10479": 2.873046000022441,
+      "read_active_1479": 1.3620546001475304,
+      "read_active_3479": 2.2245203000493348,
+      "validate_10479": 10.327993399929255,
+      "validate_1479": 7.478236099937931,
+      "validate_3479": 4.305802599992603,
+      "verify_10479": 5.761234699981287,
+      "verify_1479": 4.215012799948454,
+      "verify_3479": 4.019876100122929
+    },
+    "validations": {
+      "10479": {
+        "coverage_kind": "full",
+        "entry_count": 10479,
+        "status": "passed"
+      },
+      "1479": {
+        "coverage_kind": "full",
+        "entry_count": 1479,
+        "status": "passed"
+      },
+      "3479": {
+        "coverage_kind": "full",
+        "entry_count": 3479,
+        "status": "passed"
+      }
+    }
+  },
+  "probe": {
+    "database_bytes": 23854103,
+    "import_seconds": 21.363053200067952,
+    "median_ms": {
+      "authorize_1": 0.8107,
+      "authorize_2": 0.8841,
+      "authorize_5": 1.3809,
+      "history": 1.8721,
+      "identity": 0.9858,
+      "provenance": 1101.9572,
+      "release_orgs": 424.1622,
+      "snapshot": 37.6926
+    },
+    "plans": {
+      "provenance": {
+        "Shared Hit Blocks": 74718,
+        "Temp Read Blocks": 27,
+        "Temp Written Blocks": 27
+      },
+      "release_orgs": {
+        "Shared Hit Blocks": 28952,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "snapshot": {
+        "Shared Hit Blocks": 5879,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    },
+    "postgres": "16.12",
+    "quarantine_cross_org": 0,
+    "schema": "0006_remediation",
+    "structural_rows": {
+      "designation": 153,
+      "implementation_campus": 106,
+      "implementation_unit": 108,
+      "org_relation": 226,
+      "program_owner": 152,
+      "program_unit": 152
+    },
+    "wal_bytes_import_publish": 13639536
+  }
+}

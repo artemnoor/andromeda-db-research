@@ -1,0 +1,26 @@
+[
+  {
+    "entries": 50,
+    "before_s": 0.2435,
+    "after_s": 0.1571,
+    "same_digest": true
+  },
+  {
+    "entries": 250,
+    "after_s": 0.4314,
+    "before_s": 0.9944,
+    "same_digest": true
+  },
+  {
+    "entries": 750,
+    "before_s": 5.9706,
+    "after_s": 0.9632,
+    "same_digest": true
+  },
+  {
+    "entries": 1479,
+    "after_s": 1.7598,
+    "before_s": 20.1369,
+    "same_digest": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "late_quarantine": {
+    "replay_count": 1,
+    "actual": 2
+  },
+  "second_finish_replay_count": 3,
+  "different_revision_same_digest_replayed": true,
+  "late_commit": {
+    "verified": true,
+    "coverage": true,
+    "recomputed": [
+      "full_coverage_missing",
+      "full_coverage_unexpected"
+    ]
+  },
+  "two_periods": {
+    "required": 2,
+    "rejected": "manifest_duplicate_entity_version"
+  },
+  "one_period_full": [
+    "full_coverage_missing"
+  ],
+  "overlay": {
+    "new_row": "55000",
+    "new_result": "55000",
+    "2025-12-31": 1,
+    "2026-01-01": 1,
+    "2027-01-01": 0
+  }
+}

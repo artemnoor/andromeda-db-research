@@ -1,0 +1,14 @@
+{
+  "one_publisher": "42501",
+  "one_reader": "42501",
+  "conflict": "23P01",
+  "direct_table_read": "42501",
+  "issues": 2,
+  "frozen_history": true,
+  "policies": [
+    [
+      "academic"
+    ]
+  ],
+  "catalog_event_count": 0
+}

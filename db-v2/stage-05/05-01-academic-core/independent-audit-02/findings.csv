@@ -1,0 +1,35 @@
+id,severity,baseline,author,independent,reason,evidence
+F-01,P0,VERIFIED_FIXED,RECONFIRMED,LOCAL,Чужие компоненты отклонены и штатный выпуск доступен,test_f01
+F-02,P0,VERIFIED_FIXED,RECONFIRMED,LOCAL,Учитываются A+B и предыдущие участники,test_f02 test_nf03
+F-03,P0,PARTIALLY_FIXED,FIXED_LOCAL,PARTIAL,Текстовая ложная выборка закрыта. Полнота для смежных периодов нарушена IA-01,test_f03 test_nf01 overlay.json
+F-04,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,"Участники соглашения проверены, см. NF-02",test_f04 test_nf02
+F-05,P0,PARTIALLY_FIXED,FIXED_LOCAL,LOCAL,"Регрессии с действительными смешанными ссылками закрыты, AC-13 открыт",test_f05 test_nf06 test_quarantine
+F-06,P0,VERIFIED_FIXED,RECONFIRMED,LOCAL,Отрицательные и положительные границы грантов,test_f06
+F-07,P0,VERIFIED_FIXED,RECONFIRMED,LOCAL,"Значение, область и наличие supports проверены",test_f07 test_no_receipt
+F-08,P0,VERIFIED_FIXED,RECONFIRMED,LOCAL,"Гонки validate, активации и отзыва. Вывод ограничен pub",test_f08 test_nf01_nf08
+F-09,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Правки цели и время перенаправления после unmerge,test_f09
+F-10,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Проверка закреплённого набора и подмены,test_f10
+F-11,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Два импорта адаптера воспроизводимы. IA-02 относится к API запуска,test_f11 import.json
+F-12,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Полевые квитанции и отдельно структурные основания,test_f11 product.json import.json
+F-13,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Приоритет SQL и защита autogenerate проверены. Эквивалентность ORM неполная,test_f13
+F-14,P2,VERIFIED_FIXED,RECONFIRMED,LOCAL,Бюджет full прошёл. Измерен дополнительный риск bounded,test_remediation_f14 product.json bounded.json
+F-15,P1,PARTIALLY_FIXED,FIXED_LOCAL,LOCAL,Общая цель split больше не принимается повторно другим разделением. Материализация открыта,test_f15 test_nf07
+F-16,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,"Граница выдачи проверена, сетевое окно остаётся",test_f16
+F-17,P1,PARTIALLY_FIXED,FIXED_LOCAL,LOCAL,Свежие основания и восстановление спорных исторических связей проверены,test_f17 test_nf05 test_nf04_nf05
+F-18,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,Участники совместной реализации и изменение состава,test_f04
+F-19,P1,VERIFIED_FIXED,RECONFIRMED,LOCAL,"LF и CRLF, явный отказ при подмене",test_f10
+REFUTED-01,P2,REFUTED,REFUTED,REFUTED,Универсальная оценка времени не подтверждается измерениями,product.json
+REFUTED-02,P1,REFUTED,REFUTED,REFUTED,Полное совпадение ORM и SQL по-прежнему неверно,test_f13
+KL-01,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,LIMIT,Поздний commit меняет реконструкцию покрытия IA-04,overlay.json
+KL-02,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,LIMIT,Проверка выдачи заканчивается в БД. DBA и сеть за границей,test_f16 schema.json
+KL-03,,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,LIMIT,"Открыты T45, исторический перенос и карантин",import.json
+BLOCKED-01,,BLOCKED,BLOCKED,BLOCKED,Локальное восстановление не доказывает PITR и production parity,test_pg_dump
+BLOCKED-02,,BLOCKED,BLOCKED,BLOCKED,Совместная программа только синтетическая. Нет независимого второго корпуса,test_nf02_partner
+NF-01,P1,CONFIRMED,FIXED_LOCAL,LOCAL,Свободный текст и расхождение состава отклонены,test_nf01
+NF-02,P1,CONFIRMED,FIXED_LOCAL,LOCAL,"Партнёр получает направление и транзитивные зависимости, проверен полный выпуск",test_nf02
+NF-03,P1,CONFIRMED,FIXED_LOCAL,LOCAL,A не меняет A+B без полномочий B,test_nf03
+NF-04,P0,CONFIRMED,FIXED_LOCAL,LOCAL,"5 × 1479 v1, преемник и откат при ошибке. Условия времени см. KL-01",test_nf04
+NF-05,P1,CONFIRMED,FIXED_LOCAL,LOCAL,"Спорное наследие требует решения, сохранён журнал кандидатов",test_nf05 test_nf04_nf05
+NF-06,P0,CONFIRMED,FIXED_LOCAL,LOCAL,"Субъект, издатель, редакция, свидетельство и история перенаправления",test_nf06
+NF-07,P1,CONFIRMED,FIXED_LOCAL,LOCAL,"Новые цели резервируются атомарно, конкурентное пересечение откатывается",test_nf07
+NF-08,P2,CONFIRMED,FIXED_LOCAL,LOCAL,"Новый критерий требует нового ключа, эквивалентный повтор разрешён",test_nf08 test_nf01_nf08
