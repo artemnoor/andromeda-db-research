@@ -26,11 +26,14 @@ GROUPS = {
     "checks": (
         "positive",
         "review",
+        "evidence",
         "ac09",
         "ac10",
         "extra_imports",
         "restore",
         "domains",
+        "growth",
+        "wheel",
         "upgrade",
         "delivery",
         "slices",
@@ -44,17 +47,30 @@ TEST_JOBS = (
     *ORDERS,
     "positive",
     "review",
+    "evidence",
     "ac09",
     "ac10",
     "extra_imports",
     "restore",
     "domains",
+    "growth",
+    "wheel",
     "upgrade",
     "delivery",
     "slices",
     "collection",
 )
-FIXTURES = ("ac09", "ac10", "extra_imports", "restore", "domains", "delivery", "slices")
+FIXTURES = (
+    "ac09",
+    "ac10",
+    "extra_imports",
+    "restore",
+    "domains",
+    "growth",
+    "wheel",
+    "delivery",
+    "slices",
+)
 SEED = 513
 
 
@@ -109,6 +125,7 @@ def commands():
         "scope": [HERE / "scope.py"],
         "positive": [HERE / "accept.py", "positive"],
         "review": [*verbose, HERE / "test_review.py"],
+        "evidence": [*verbose, HERE / "test_evidence.py"],
         "ac09": [*verbose, "-rP", HERE / "ac09_bmstu.py"],
         "ac10": [*verbose, "-p", "conftest", HERE / "ac10_upgrade.py"],
         "extra_imports": [
@@ -126,6 +143,8 @@ def commands():
             HERE / "test_restore_extension.py",
         ],
         "domains": [*verbose, "-p", "conftest", "-rP", HERE / "test_domains.py"],
+        "growth": [*verbose, "-p", "conftest", "-rP", HERE / "test_growth.py"],
+        "wheel": [*verbose, "-p", "conftest", HERE / "test_wheel.py"],
         "upgrade": [OLD / "upgrade.py"],
         "delivery": [*verbose, OLD / "delivery.py"],
         "slices": [*verbose, OLD / "slices.py"],

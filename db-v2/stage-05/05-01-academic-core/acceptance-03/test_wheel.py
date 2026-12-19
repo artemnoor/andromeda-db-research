@@ -1,0 +1,116 @@
+"""Build the SDK offline, install it outside the tree, and upgrade a real local database."""
+
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+from test_0512_legacy import legacy as legacy  # noqa: PLC0414 - pytest fixture
+
+PROBE = """
+import sys
+from pathlib import Path
+from importlib.metadata import distribution
+root, examples = map(Path, sys.argv[1:])
+sys.path.insert(0,str(root))
+import andromeda_db2
+from andromeda_db2.extensions import Bundle
+from alembic import command
+from alembic.config import Config
+assert Path(andromeda_db2.__file__).is_relative_to(root)
+dist = distribution("andromeda-db2")
+assert dist.version == andromeda_db2.__version__
+main = next(ep for ep in dist.entry_points if ep.name=="andromeda-types").load()
+assert main(["check", "--complete", str(examples)]) == 0
+assert len(Bundle.load(examples).read(examples/"instruments.csv",examples/"rooms.csv")) == 2
+config=Config()
+config.set_main_option("script_location","andromeda_db2:migrations")
+command.upgrade(config, "head")
+command.upgrade(config, "head")
+"""
+
+
+def test_installed_wheel(legacy, tmp_path):
+    base = Path(os.environ["ANDROMEDA_PRODUCT_ROOT"]) / "backend/db_v2"
+    source, install = tmp_path / "source", tmp_path / "installed"
+    source.mkdir()
+    shutil.copyfile(base / "pyproject.toml", source / "pyproject.toml")
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--", "andromeda_db2"],
+        cwd=base,
+        text=True,
+        encoding="utf-8",
+    ).splitlines()
+    assert "andromeda_db2/sql/0012_identity_types.json" in tracked
+    for name in tracked:
+        dest = source / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(base / name, dest)
+    pip = [
+        sys.executable,
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+    ]
+    subprocess.run(
+        [*pip, "wheel", "--no-deps", "--no-build-isolation", "--no-index", str(source)],
+        cwd=tmp_path,
+        check=True,
+        timeout=120,
+        capture_output=True,
+    )
+    (wheel,) = tmp_path.glob("*.whl")
+    with zipfile.ZipFile(wheel) as package:
+        for name in tracked:
+            assert package.read(name) == (base / name).read_bytes()
+        assert all(
+            not name.startswith(("examples/", "tests/")) for name in package.namelist()
+        )
+    subprocess.run(
+        [
+            *pip,
+            "install",
+            "--no-index",
+            "--no-deps",
+            "--no-compile",
+            "--target",
+            str(install),
+            str(wheel),
+        ],
+        cwd=tmp_path,
+        check=True,
+        timeout=120,
+        capture_output=True,
+    )
+    env = os.environ.copy()
+    env.update(
+        ANDROMEDA_DB2_ENVIRONMENT="test",
+        ANDROMEDA_DB2_EXPECTED_DATABASE=legacy.database,
+        ANDROMEDA_DB2_URL=legacy.migrator_dsn,
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            PROBE,
+            str(install),
+            str(base / "examples/typed"),
+        ],
+        cwd=tmp_path,
+        env=env,
+        check=True,
+        timeout=180,
+        capture_output=True,
+    )
+    with legacy.admin() as c:
+        assert c.execute(
+            "SELECT version_num FROM db2_meta.alembic_version_db2"
+        ).fetchall() == [("0012_extension",)]
+        assert c.execute("SELECT count(*) FROM idn.builtin_writer").fetchone() == (13,)

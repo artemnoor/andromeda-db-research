@@ -33,6 +33,11 @@ EXTERNAL = {
     "slices": ["test_real_slices"],
     "ac09": ["test_repeat"],
     "ac10": ["test_ac10_upgrade"],
+    "evidence": [
+        "test_reject_mixed_revisions_and_changed_files",
+        "test_refuse_dirty_tree",
+        "test_refuse_skips_duplicates_partial_and_order_drift",
+    ],
     "extra_imports": [
         "test_cross_run_quarantine",
         "test_wrong_run_artifact_on_split_replay",
@@ -42,6 +47,8 @@ EXTERNAL = {
     ],
     "restore": ["test_restore_extension"],
     "domains": ["test_domains"],
+    "growth": ["test_catalog_growth"],
+    "wheel": ["test_installed_wheel"],
 }
 
 
@@ -166,8 +173,9 @@ def access(logs, out):
             cases.update(foreign_missing="42501", invalid_missing="28000")
     expected["ext.put_revision"]["editor"]["foreign_partner"] = "42501"
     if "scope" in logs:
-        assert json.loads(logs["scope"]) == expected
-        out["scope"] = expected
+        observed = json.loads(logs["scope"])
+        assert observed == expected
+        out["scope"] = observed
     if "inventory" in logs:
         inv = json.loads(logs["inventory"])
         assert inv["postgres"] == "16.12" and inv["base"] == BASE
@@ -228,7 +236,7 @@ def labs(logs, out):
     for name, names in tests.items():
         if name in logs:
             out.setdefault("checks", {})[name] = passed(logs[name], names)
-    for job in ("restore", "domains"):
+    for job in ("restore", "domains", "growth"):
         if job not in logs:
             continue
         records = [
@@ -238,7 +246,30 @@ def labs(logs, out):
         ]
         assert len(records) == 1, job
         data = json.loads(records[0])
-        if job == "restore":
+        if job == "growth":
+            assert set(data) == {"growth"}
+            previous_count = 0
+            for sample, size in zip(data["growth"], (1, 8, 32, 64), strict=True):
+                numeric_shape(
+                    sample,
+                    {
+                        "kinds": size,
+                        "added": size - previous_count,
+                        "first_still_valid": True,
+                        "seconds": {
+                            "install": 1,
+                            "write": 1,
+                            "publish": 1,
+                            "verify_first": 1,
+                        },
+                    },
+                )
+                assert (
+                    sample["kinds"] == size and sample["added"] == size - previous_count
+                )
+                assert all(t > 0 for t in sample["seconds"].values())
+                previous_count = size
+        elif job == "restore":
             assert data == {
                 "postgres": 160012,
                 "source": "0011_hardening",
@@ -284,8 +315,8 @@ def labs(logs, out):
         out[job] = data
     if "positive" in logs:
         expected = previous("positive")
-        passed(logs["positive"], list(expected), positive=True)
-        out["positive"] = expected
+        observed = passed(logs["positive"], list(expected), positive=True)
+        out["positive"] = dict.fromkeys(observed["tests"], "PASSED")
     if "ac09" in logs:
         rows = [
             json.loads(line)
@@ -333,12 +364,23 @@ def scale(logs, out):
         actual = json.loads(logs["import"])
         actual["counts"].pop("activation_id", None)
         assert all(actual[k] == v for k, v in expected.items())
-        out["import"] = expected
+        out["import"] = {k: actual[k] for k in expected}
     if "bench" in logs:
         data = json.loads(logs["bench"])
         basis = data["basis"]
         assert re.fullmatch("[0-9a-f]{64}", basis.pop("bindings"))
-        assert basis == dict(previous("import")["evidence"], contract="basis-v2")
+        # v2 freezes policies only for kinds in the historical manifest.
+        # Derive the exact keys from the independently pinned membership.
+        evidence = dict(previous("import")["evidence"], contract="basis-v2")
+        kinds = {row["kind"] for row in expected["entries_by_kind"] if row["entries"]}
+        assert set(evidence["predicates"]) - kinds == {
+            "external_organization",
+            "education_standard",
+        }
+        evidence["predicates"] = {
+            k: v for k, v in evidence["predicates"].items() if k in kinds
+        }
+        assert basis == evidence
         assert basis["row_fields"] == sum(
             sum(values.values())
             for values in expected[

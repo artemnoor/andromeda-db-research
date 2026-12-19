@@ -4,7 +4,7 @@
 # ruff: noqa: F401, F811
 import json
 
-from andromeda_db2.adapters.bmstu import SOURCE_REVISION, import_academic_slice
+from andromeda_db2.adapters.bmstu import SOURCE_REVISION
 from auth_helpers import setup_org_roles
 from conftest import (
     db,
@@ -14,6 +14,8 @@ from conftest import (
     template_cluster,
 )
 from psycopg import sql
+
+from import_session import bmstu_attempt
 
 
 def measure(c, report):
@@ -80,26 +82,12 @@ def test_repeat(db, imported_db, imported_base):
     setup_org_roles(db, imported_base["organization_id"], read=True)
     with db.admin() as empty:
         before = population(empty)
-    db, roles = imported_db, imported_base["roles"]
-    with (
-        db.connect("importer", autocommit=True) as i,
-        db.connect("editor", autocommit=True) as e,
-        db.connect("reviewer", autocommit=True) as r,
-        db.admin(autocommit=True) as c,
-    ):
-
-        def run():
-            return import_academic_slice(
-                product_root=None,
-                importer_conn=i,
-                importer_token=roles["importer"]["token"],
-                editor_conn=e,
-                editor_token=roles["editor"]["token"],
-                reviewer_conn=r,
-                reviewer_token=roles["reviewer"]["token"],
-                run_key="ac09-independent-key",
-            )
-
+    with bmstu_attempt(
+        imported_db,
+        imported_base["roles"],
+        imported_base["organization_id"],
+        "ac09-independent-key",
+    ) as (run, c):
         initial = measure(c, imported_base["report"])
         after = population(c)
         assert before.keys() == after.keys()

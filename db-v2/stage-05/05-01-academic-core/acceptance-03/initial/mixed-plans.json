@@ -1,0 +1,305 @@
+{
+  "separate_plan_only": {
+    "seconds_last_academic_release": {
+      "plan_full_release": 0.4465,
+      "add_manifest_entries": 7.8022,
+      "create_decision": 0.2025,
+      "validate_release": 4.2658,
+      "activate_release": 4.0639
+    },
+    "top_functions": {
+      "canonical_entry": {
+        "calls": 4437,
+        "self_ms": 9121.4,
+        "total_ms": 9121.4
+      },
+      "add_release_entry": {
+        "calls": 1479,
+        "self_ms": 3495.2,
+        "total_ms": 7765.4
+      },
+      "_collect_provenance_errors": {
+        "calls": 2,
+        "self_ms": 769.3,
+        "total_ms": 817.6
+      },
+      "_canonical_direct_orgs": {
+        "calls": 14480,
+        "self_ms": 635.2,
+        "total_ms": 846.2
+      },
+      "_academic_edges": {
+        "calls": 7395,
+        "self_ms": 316.3,
+        "total_ms": 316.3
+      },
+      "_resolve_session": {
+        "calls": 9042,
+        "self_ms": 218.1,
+        "total_ms": 218.1
+      },
+      "json_digest": {
+        "calls": 16364,
+        "self_ms": 213.0,
+        "total_ms": 213.0
+      },
+      "_access_reason": {
+        "calls": 4520,
+        "self_ms": 210.2,
+        "total_ms": 530.9
+      },
+      "_collect_manifest_errors": {
+        "calls": 2,
+        "self_ms": 197.3,
+        "total_ms": 6785.7
+      },
+      "_implementation_base_orgs": {
+        "calls": 2560,
+        "self_ms": 193.0,
+        "total_ms": 193.0
+      },
+      "_entry_content": {
+        "calls": 2958,
+        "self_ms": 164.3,
+        "total_ms": 6277.4
+      },
+      "_transaction_key": {
+        "calls": 3067,
+        "self_ms": 110.7,
+        "total_ms": 110.7
+      },
+      "_scope_matches": {
+        "calls": 27140,
+        "self_ms": 86.7,
+        "total_ms": 86.7
+      },
+      "_academic_entity": {
+        "calls": 15372,
+        "self_ms": 78.3,
+        "total_ms": 78.3
+      },
+      "_request_invalid": {
+        "calls": 27120,
+        "self_ms": 69.2,
+        "total_ms": 69.2
+      },
+      "ensure_global_epoch": {
+        "calls": 4520,
+        "self_ms": 69.0,
+        "total_ms": 69.0
+      },
+      "compute_manifest_digest": {
+        "calls": 3,
+        "self_ms": 64.7,
+        "total_ms": 82.0
+      },
+      "entry_references": {
+        "calls": 7395,
+        "self_ms": 52.6,
+        "total_ms": 368.8
+      }
+    }
+  },
+  "academic_projection": {
+    "seconds_last_academic_release": {
+      "plan_full_release": 0.5319,
+      "add_manifest_entries": 2.4617,
+      "create_decision": 0.1534,
+      "validate_release": 1.2345,
+      "activate_release": 1.0499
+    },
+    "top_functions": {
+      "add_release_entry": {
+        "calls": 1479,
+        "self_ms": 872.3,
+        "total_ms": 2423.8
+      },
+      "canonical_entry": {
+        "calls": 4437,
+        "self_ms": 784.8,
+        "total_ms": 847.7
+      },
+      "_canonical_direct_orgs": {
+        "calls": 14480,
+        "self_ms": 654.2,
+        "total_ms": 878.6
+      },
+      "_academic_edges": {
+        "calls": 7395,
+        "self_ms": 314.3,
+        "total_ms": 314.3
+      },
+      "_resolve_session": {
+        "calls": 8941,
+        "self_ms": 232.2,
+        "total_ms": 232.2
+      },
+      "json_digest": {
+        "calls": 16358,
+        "self_ms": 226.9,
+        "total_ms": 226.9
+      },
+      "_access_reason": {
+        "calls": 4470,
+        "self_ms": 221.8,
+        "total_ms": 561.1
+      },
+      "_collect_manifest_errors": {
+        "calls": 2,
+        "self_ms": 208.7,
+        "total_ms": 1296.5
+      },
+      "_implementation_base_orgs": {
+        "calls": 2560,
+        "self_ms": 204.6,
+        "total_ms": 204.6
+      },
+      "_entry_content": {
+        "calls": 2958,
+        "self_ms": 174.7,
+        "total_ms": 771.0
+      },
+      "_collect_provenance_errors": {
+        "calls": 2,
+        "self_ms": 158.7,
+        "total_ms": 220.3
+      },
+      "_transaction_key": {
+        "calls": 2992,
+        "self_ms": 110.1,
+        "total_ms": 110.1
+      },
+      "_scope_matches": {
+        "calls": 26827,
+        "self_ms": 90.1,
+        "total_ms": 90.1
+      },
+      "_academic_entity": {
+        "calls": 15372,
+        "self_ms": 81.7,
+        "total_ms": 81.7
+      },
+      "ensure_global_epoch": {
+        "calls": 4470,
+        "self_ms": 74.6,
+        "total_ms": 74.6
+      },
+      "_request_invalid": {
+        "calls": 26820,
+        "self_ms": 71.5,
+        "total_ms": 71.5
+      },
+      "compute_manifest_digest": {
+        "calls": 3,
+        "self_ms": 66.8,
+        "total_ms": 83.9
+      },
+      "_structural_entry": {
+        "calls": 2691,
+        "self_ms": 62.9,
+        "total_ms": 62.9
+      }
+    }
+  },
+  "indexed_manifest": {
+    "seconds_last_academic_release": {
+      "plan_full_release": 0.4586,
+      "add_manifest_entries": 1.9344,
+      "create_decision": 0.1679,
+      "validate_release": 1.2509,
+      "activate_release": 1.0092
+    },
+    "top_functions": {
+      "canonical_entry": {
+        "calls": 4437,
+        "self_ms": 812.3,
+        "total_ms": 875.0
+      },
+      "_canonical_direct_orgs": {
+        "calls": 14480,
+        "self_ms": 620.6,
+        "total_ms": 826.1
+      },
+      "add_release_entry": {
+        "calls": 1479,
+        "self_ms": 328.1,
+        "total_ms": 1898.0
+      },
+      "_academic_edges": {
+        "calls": 7395,
+        "self_ms": 310.2,
+        "total_ms": 310.2
+      },
+      "_resolve_session": {
+        "calls": 8888,
+        "self_ms": 219.9,
+        "total_ms": 219.9
+      },
+      "_collect_manifest_errors": {
+        "calls": 2,
+        "self_ms": 212.4,
+        "total_ms": 1348.4
+      },
+      "_access_reason": {
+        "calls": 4444,
+        "self_ms": 209.1,
+        "total_ms": 530.2
+      },
+      "json_digest": {
+        "calls": 13434,
+        "self_ms": 205.3,
+        "total_ms": 205.3
+      },
+      "_implementation_base_orgs": {
+        "calls": 2560,
+        "self_ms": 186.8,
+        "total_ms": 186.8
+      },
+      "_entry_content": {
+        "calls": 2958,
+        "self_ms": 181.7,
+        "total_ms": 808.7
+      },
+      "_collect_provenance_errors": {
+        "calls": 2,
+        "self_ms": 143.6,
+        "total_ms": 183.6
+      },
+      "_transaction_key": {
+        "calls": 2965,
+        "self_ms": 107.0,
+        "total_ms": 107.0
+      },
+      "_scope_matches": {
+        "calls": 26664,
+        "self_ms": 85.9,
+        "total_ms": 85.9
+      },
+      "_academic_entity": {
+        "calls": 16269,
+        "self_ms": 77.0,
+        "total_ms": 77.0
+      },
+      "ensure_global_epoch": {
+        "calls": 4444,
+        "self_ms": 69.3,
+        "total_ms": 69.3
+      },
+      "_request_invalid": {
+        "calls": 26664,
+        "self_ms": 68.5,
+        "total_ms": 68.5
+      },
+      "_structural_entry": {
+        "calls": 2691,
+        "self_ms": 62.7,
+        "total_ms": 62.7
+      },
+      "compute_manifest_digest": {
+        "calls": 3,
+        "self_ms": 61.2,
+        "total_ms": 75.4
+      }
+    }
+  }
+}

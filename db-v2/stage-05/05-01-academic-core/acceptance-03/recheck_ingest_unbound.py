@@ -1,37 +1,35 @@
 """Use normal role connections to simulate a missing adapter attachment."""
 
+from contextlib import contextmanager
+
 import psycopg
 import pytest
-from andromeda_db2.adapters.bmstu import BMSTU_ORGANIZATION_ID, import_academic_slice
+from andromeda_db2.adapters.bmstu import BMSTU_ORGANIZATION_ID
 from andromeda_db2.intake import BoundRun
 from auth_helpers import setup_org_roles
+
+from import_session import bmstu_attempt
 
 
 def test_unattached_bmstu_then_recovery(db, monkeypatch):
     org = BMSTU_ORGANIZATION_ID
     roles = setup_org_roles(db, org, ingest=True, edit=True, decide=True, read=True)
-    with (
-        db.connect("importer", autocommit=True) as i,
-        db.connect("editor", autocommit=True) as e,
-        db.connect("reviewer", autocommit=True) as r,
-        db.admin(autocommit=True) as c,
-    ):
-
-        def run():
-            return import_academic_slice(
-                product_root=None,
-                importer_conn=i,
-                importer_token=roles["importer"]["token"],
-                editor_conn=e,
-                editor_token=roles["editor"]["token"],
-                reviewer_conn=r,
-                reviewer_token=roles["reviewer"]["token"],
-                org_id=org,
-                run_key="ac09-unattached",
-            )
-
+    with bmstu_attempt(db, roles, org, "ac09-unattached") as (run, c):
         with monkeypatch.context() as m:
-            m.setattr(BoundRun, "writer", lambda _, connection, *args: connection)
+
+            class Detached:
+                def __init__(self, connection):
+                    self.connection = connection
+                    self.execute = connection.execute
+
+                @contextmanager
+                def transaction(self):
+                    with self.connection.transaction():
+                        yield self.connection
+
+            m.setattr(
+                BoundRun, "writer", lambda _, connection, *args: Detached(connection)
+            )
             with pytest.raises(
                 psycopg.errors.CheckViolation, match="ingestion_effect_mismatch"
             ):
@@ -50,4 +48,4 @@ def test_unattached_bmstu_then_recovery(db, monkeypatch):
         assert effect["distinct_inputs"]["canonical_total"] == 389
         assert effect["distinct_inputs"]["provenance"]["accepted_facts"] == 1459
         assert run()["finish_result"] == result["finish_result"]
-        assert (effect["transactions"], effect["reuses"]) == (5079, 11472)
+        assert (effect["transactions"], effect["reuses"]) == (113, 11472)
