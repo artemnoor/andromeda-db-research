@@ -25,6 +25,16 @@ assert dist.version == andromeda_db2.__version__
 main = next(ep for ep in dist.entry_points if ep.name=="andromeda-types").load()
 assert main(["check", "--complete", str(examples)]) == 0
 assert len(Bundle.load(examples).read(examples/"instruments.csv",examples/"rooms.csv")) == 2
+tables = examples.parent / "library"
+plan = Bundle.load(tables/"contracts").plan(
+    tables/"volumes.tsv",tables/"shelves.csv",layout=tables/"layout.json",preview=True)
+assert plan["rows"]==4 and plan["missing"]==dict(observation_id=4,decision_id=4)
+out = root.parent/"bundle"
+assert main(["scaffold", str(tables/"shelves.csv"), "--kind", "ext_shelf",
+             "--channel", "library", "--key-column", "Код", "--key-field", "code",
+             "--separator", "semicolon", "-o", str(out)])==0
+assert Bundle.load(out/"contracts").plan(
+    tables/"shelves.csv", layout=out/"layout.json", preview=True)["rows"]==2
 config=Config()
 config.set_main_option("script_location","andromeda_db2:migrations")
 command.upgrade(config, "head")

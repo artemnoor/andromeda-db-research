@@ -1,7 +1,7 @@
 """Additional independent measurements in new disposable PostgreSQL 16.12 databases.
 
 Run with Python 3.11 and the same PG_BIN and TMP as run.py.
-python -B capacity.py PRODUCT bounded|universities NEW_PRIVATE_JSON
+python -B capacity.py PRODUCT bounded|paired|universities NEW_PRIVATE_JSON
 The optional smoke mode uses two smaller cohorts and does not qualify as acceptance.
 """
 
@@ -30,7 +30,7 @@ def session(db, oid, roles):
     return tuple(roles[k]["token"] for k in ("editor", "reviewer", "reader"))
 
 
-def publish(db, org, refs, key, *, bounded=False):
+def publish(db, org, refs, key, *, bounded=False, single=False):
     from andromeda_db2 import operations_publication as pub
 
     oid = org["org_id"]
@@ -51,10 +51,21 @@ def publish(db, org, refs, key, *, bounded=False):
             return rid
 
         rid, times["draft"] = measure(draft)
-        counts, times["upload"] = measure(
-            lambda: pub.add_manifest_entries(e, et, rid, refs)
-        )
-        assert sum(counts.values()) == len(refs)
+
+        def upload():
+            if not single:
+                return sum(pub.add_manifest_entries(e, et, rid, refs).values())
+            inserted = 0
+            for kind, ref in refs:
+                e.execute(
+                    "SELECT pub.add_release_entry(%s,%s::uuid,%s,%s::uuid)",
+                    (et, rid, kind, ref),
+                )
+                inserted += 1
+            return inserted
+
+        entries, times["upload"] = measure(upload)
+        assert entries == len(refs)
         decision = pub.create_decision(r, rt, oid, "publish", "Capacity study", [rid])
         val, times["validate"] = measure(
             lambda: pub.validate_release(r, rt, rid, decision)
@@ -75,7 +86,7 @@ def publish(db, org, refs, key, *, bounded=False):
     return rid, val["manifest_digest"], times
 
 
-def bounded(db, product):
+def pinned(db, product):
     from andromeda_db2.adapters.bmstu import (
         BMSTU_ORGANIZATION_ID,
         import_academic_slice,
@@ -103,6 +114,11 @@ def bounded(db, product):
     )
     assert report["bundle_digest"] == expected["bundle_digest"]
     assert len(set(refs)) == len(refs) == 1479
+    return oid, roles, report, refs, expected
+
+
+def bounded(db, product):
+    oid, roles, _, refs, expected = pinned(db, product)
     samples = []
     for j in range(3):
         rid, digest, times = publish(
@@ -122,6 +138,65 @@ def bounded(db, product):
         "digest": digest,
         "seconds": samples,
         "medians": {k: statistics.median(s[k] for s in samples) for k in samples[0]},
+    }
+
+
+def paired(db, product):
+    """Repeat the historical 10,479-entry case on one fixed set in ABBA order."""
+    from benchmark_reaudit import DESIGNATION_PREFIX, add_designations
+
+    oid, roles, report, refs, _ = pinned(db, product)
+    with db.admin() as c:
+        obs = c.execute(
+            "SELECT observation_id FROM prv.version_catalog WHERE kind='organization' AND version_id=%s",
+            (report["organization"]["version_id"],),
+        ).fetchone()[0]
+    add_designations(db, roles, oid, str(obs), report["decision_id"], 0, 9000)
+    with db.admin() as c:
+        ids = c.execute(
+            "SELECT id::text FROM core.entity_designation WHERE designation_value LIKE %s ORDER BY id",
+            (DESIGNATION_PREFIX + " %",),
+        ).fetchall()
+        assert len(ids) == 9000
+        refs.extend(("designation", item[0]) for item in ids)
+        assert len(set(refs)) == 10479
+        selected = [
+            (kind, str(ref))
+            for kind, ref in c.execute(
+                "SELECT * FROM pub._required_full_snapshot(%s,now())", (oid,)
+            )
+        ]
+        assert sorted(refs) == sorted(selected)
+    times = {"row": [], "batch": []}
+    digests = set()
+    order = ("row", "batch", "batch", "row")
+    for j, mode in enumerate(order):
+        rid, digest, measured = publish(
+            db,
+            {"org_id": oid, "roles": roles},
+            refs,
+            f"large-{j}",
+            single=mode == "row",
+        )
+        with db.admin() as c:
+            actual = c.execute(
+                "SELECT component_kind,row_version_ref::text FROM pub.release_manifest_entry WHERE release_id=%s",
+                (rid,),
+            ).fetchall()
+            assert sorted(actual) == sorted(refs)
+        times[mode].append(measured)
+        digests.add(digest)
+        print(mode, j, measured["upload"], flush=True)
+    assert len(digests) == 1
+    return {
+        "synthetic_designations": 9000,
+        "entries": len(refs),
+        "order": order,
+        "seconds": times,
+        "same_digest": True,
+        "upload_median_seconds": {
+            k: statistics.median(s["upload"] for s in v) for k, v in times.items()
+        },
     }
 
 
@@ -233,7 +308,7 @@ def universities(db, smoke):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("product", type=Path)
-    parser.add_argument("mode", choices=("bounded", "universities", "smoke"))
+    parser.add_argument("mode", choices=("bounded", "universities", "paired", "smoke"))
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     product = args.product.resolve()
@@ -256,6 +331,7 @@ def main():
     sys.path[:0] = [
         str(base),
         str(STAGE / "re-audit/reproduction-tests"),
+        str(STAGE / "re-audit/scripts"),
         str(PREVIOUS),
     ]
     os.environ["ANDROMEDA_PRODUCT_ROOT"] = str(product)
@@ -275,11 +351,12 @@ def main():
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
                 ).fetchone()[0]
             assert head in ("0011_hardening", "0012_extension")
-            data = (
-                bounded(db, product)
-                if args.mode == "bounded"
-                else universities(db, args.mode == "smoke")
-            )
+            if args.mode == "bounded":
+                data = bounded(db, product)
+            elif args.mode == "paired":
+                data = paired(db, product)
+            else:
+                data = universities(db, args.mode == "smoke")
         finally:
             env.close()
     assert versions(product, meta["working"]) == meta
