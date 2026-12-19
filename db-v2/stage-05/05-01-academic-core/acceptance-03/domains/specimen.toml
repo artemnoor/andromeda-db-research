@@ -1,0 +1,9 @@
+kind = "ext_specimen"
+channel = "museum"
+version = 1
+
+[fields]
+collection = { type = "reference", target = "ext_collection" }
+inventory_no = { type = "integer", min = 1 }
+material = { type = "enum", values = ["ceramic", "metal", "glass"] }
+mass_g = { type = "decimal", min = 0, description = "Масса экспоната в граммах" }

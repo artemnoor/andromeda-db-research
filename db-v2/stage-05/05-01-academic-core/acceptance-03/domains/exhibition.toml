@@ -1,0 +1,10 @@
+kind = "ext_exhibition"
+channel = "exhibitions"
+version = 1
+
+[fields]
+title = { type = "text", max_length = 160 }
+loans = { type = "references", target = "ext_specimen" }
+opens_at = { type = "instant" }
+closes_at = { type = "instant", after = "opens_at" }
+accessible = { type = "boolean" }

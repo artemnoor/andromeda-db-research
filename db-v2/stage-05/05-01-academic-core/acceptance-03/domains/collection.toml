@@ -1,0 +1,7 @@
+kind = "ext_collection"
+channel = "museum"
+version = 1
+
+[fields]
+caption = { type = "text", max_length = 90 }
+custodian = { type = "reference", target = "organization" }

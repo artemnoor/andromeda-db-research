@@ -1,0 +1,67 @@
+{
+  "source": "synthetic disposable PostgreSQL 16.12",
+  "base_product": "8000cce",
+  "base_research": "3faa5d6",
+  "criterion": "AC-10",
+  "runs": [
+    {
+      "revision": "0011_hardening to 0012_extension",
+      "files": [
+        "ac10_upgrade.py"
+      ],
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "revision": "0011_hardening",
+      "files": [
+        "initial/ac10.py"
+      ],
+      "passed": 0,
+      "failed": 7,
+      "skipped": 0,
+      "failed_tests": [
+        "test_split_reserved_uuid_cannot_be_taken_by_another_owner[taxonomy_version]",
+        "test_split_reserved_uuid_cannot_be_taken_by_another_owner[taxonomy_category]",
+        "test_nested_split_history",
+        "test_split_stale_replay",
+        "test_split_time_zone_replay",
+        "test_backdated_merge_cannot_create_historical_cycle",
+        "test_source_only_grant_cannot_read_merge_target"
+      ]
+    },
+    {
+      "revision": "0012_extension",
+      "files": [
+        "initial/ac10.py"
+      ],
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "revision": "0012_extension",
+      "files": [
+        "tests/test_0513_split_extension.py",
+        "tests/test_0513_split.py",
+        "tests/test_0513_split_history.py",
+        "tests/test_0513_identity.py",
+        "tests/test_0512_isolation.py",
+        "tests/test_m4_identity_provenance.py"
+      ],
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "revision": "0012_extension",
+      "files": [
+        "tests/test_0513_split_extension.py"
+      ],
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}
