@@ -1,0 +1,36 @@
+{
+  "binding": {
+    "matching_uuid": "passed",
+    "unrelated_uuid": "passed"
+  },
+  "interval": {
+    "empty_interval": "accepted",
+    "original_visible": false
+  },
+  "postgres": "16.12",
+  "probe": {
+    "duplicate_edge": "accepted",
+    "duplicate_owner": "accepted",
+    "empty_period": "accepted",
+    "missing_predecessor": "accepted",
+    "missing_scalar_receipt": {
+      "errors": [],
+      "predicate_fields": 0,
+      "row_fields": 0,
+      "status": "passed",
+      "structural_rows": 1,
+      "unclassified": 0
+    },
+    "self_successor": "accepted",
+    "unclassified": {
+      "errors": [],
+      "predicate_fields": 0,
+      "row_fields": 0,
+      "status": "passed",
+      "structural_rows": 1,
+      "unclassified": 0
+    }
+  },
+  "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+  "source": "synthetic"
+}

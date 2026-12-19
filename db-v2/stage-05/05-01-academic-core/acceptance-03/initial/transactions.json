@@ -1,0 +1,14 @@
+{
+  "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+  "postgres": "16.12",
+  "source": "tests/test_0513_stale_snapshot.py",
+  "not_raised": {
+    "test_two_transactions_split_same_source": "psycopg.errors.SerializationFailure",
+    "test_invalid_split_and_empty_redirect": "psycopg.errors.CheckViolation",
+    "test_stale_manifest_never_seals_a_different_set": "psycopg.errors.SerializationFailure",
+    "test_failed_empty_approval_does_not_authorize_later_payload": "psycopg.errors.CheckViolation",
+    "test_stale_registration_must_retry": "psycopg.errors.SerializationFailure",
+    "test_stale_recode_must_retry": "psycopg.errors.SerializationFailure"
+  },
+  "identifier_source": "tests/test_0513_identifier.py"
+}

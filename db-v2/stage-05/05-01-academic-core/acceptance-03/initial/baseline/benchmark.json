@@ -1,0 +1,96 @@
+{
+  "schema": "0011_hardening",
+  "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+  "postgres": "16.12",
+  "median_ms": {
+    "authorize_1": 0.8569,
+    "authorize_2": 0.9514,
+    "authorize_5": 1.7196,
+    "history": 2.3648,
+    "identity": 1.2624,
+    "provenance": 425.7456,
+    "release_orgs": 314.1448,
+    "snapshot": 61.639
+  },
+  "paired_ms": {
+    "entity": {
+      "_academic_entity": {
+        "median": 12.3755,
+        "samples": [
+          13.53,
+          10.167,
+          12.976,
+          14.939,
+          15.033,
+          10.924,
+          11.775,
+          9.989
+        ]
+      },
+      "_lab_entity": {
+        "median": 294.466,
+        "samples": [
+          378.69,
+          339.663,
+          291.395,
+          381.108,
+          297.537,
+          288.132,
+          280.697,
+          290.235
+        ]
+      }
+    },
+    "selection": {
+      "_lab_selection": {
+        "median": 104.39099999999999,
+        "samples": [
+          88.413,
+          92.036,
+          97.211,
+          89.329,
+          119.499,
+          133.128,
+          119.82,
+          111.571
+        ]
+      },
+      "_selection": {
+        "median": 66.4005,
+        "samples": [
+          44.936,
+          52.688,
+          76.233,
+          50.64,
+          60.178,
+          72.623,
+          72.716,
+          76.353
+        ]
+      }
+    }
+  },
+  "basis_ms": [
+    67.903,
+    64.199,
+    55.827,
+    58.017,
+    61.627
+  ],
+  "database_bytes": 25582615,
+  "wal_bytes_import_publish": 15064320,
+  "import_seconds": 25.02622099989094,
+  "structural_rows": {
+    "designation": 153,
+    "implementation_campus": 106,
+    "implementation_unit": 108,
+    "org_relation": 226,
+    "program_owner": 152,
+    "program_unit": 152
+  },
+  "shared_hits": {
+    "provenance": 62478,
+    "release_orgs": 52012,
+    "snapshot": 3724
+  }
+}
