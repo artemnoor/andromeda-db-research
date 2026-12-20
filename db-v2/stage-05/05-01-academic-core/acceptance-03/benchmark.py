@@ -32,11 +32,54 @@ def install_selection_12(c, root):
         c.execute(body)
 
 
+def receipt_control(c, rid):
+    """The pinned school has one receipt and one source claim per accepted predicate."""
+    summary, ids, expected, verified, population = c.execute(
+        """
+        SELECT v.coverage_report->'receipt_snapshot', v.receipt_ids,
+            ARRAY(SELECT f.id FROM prv.accepted_fact f
+                    JOIN pub.release_manifest_entry e
+                      ON e.component_kind=f.canonical_target_kind
+                     AND e.row_version_ref=f.canonical_version_id
+                   WHERE e.release_id=v.release_id ORDER BY f.id),
+            pub._proof_errors(v), (SELECT count(*) FROM prv.accepted_fact)
+          FROM pub.release_validation v
+         WHERE v.release_id=%s AND v.validation_status='passed'
+        """,
+        (rid,),
+    ).fetchone()
+    assert len(set(ids)) == len(ids) == len(expected) == 1459 and ids == expected
+    # The authorization probe adds four schools outside this manifest.
+    assert population > len(ids)
+    assert not verified and summary["count"] == summary["claim_links"] == 1459
+    assert summary["contract"] == "receipt-set-v1"
+    timings = []
+    for _ in range(5):
+        t = time.perf_counter()
+        actual = c.execute(
+            """SELECT pub._receipt_proof(v.receipt_ids,
+                        (v.coverage_report->>'valid_on')::date,v.evaluated_at)
+                 FROM pub.release_validation v
+                WHERE v.release_id=%s AND v.validation_status='passed'""",
+            (rid,),
+        ).fetchone()[0]
+        timings.append(round(1000 * (time.perf_counter() - t), 3))
+        assert actual == summary
+    # The digest binds randomly generated row identities within this instance.
+    # Publish only aggregates that can be compared on the next clean database.
+    return {
+        **{k: v for k, v in summary.items() if k != "bindings"},
+        "exact_membership": True,
+        "verified_ms": timings,
+    }
+
+
 def compare(c, data, rid, org):
     assert data["schema"] == REVISION and data["postgres"] == "16.12"
     root = (
         Path(os.environ["ANDROMEDA_PRODUCT_ROOT"]) / "backend/db_v2/andromeda_db2/sql"
     )
+    data["receipt_snapshot"] = receipt_control(c, rid)
     data["basis"] = c.execute(
         "select coverage_report->'evidence' from pub.release_validation where release_id=%s",
         (rid,),

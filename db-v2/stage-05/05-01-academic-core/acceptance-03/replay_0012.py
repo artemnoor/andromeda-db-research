@@ -1,7 +1,7 @@
 """Run the same final acceptance cases against an old and a current clean tree.
 
 Usage: python replay_0012.py OLD_PRODUCT PRODUCT NEW_PRIVATE_DIRECTORY
-The old SHA selects registry, receipt, file-delivery or migration cases.
+The old SHA selects a series of matched historical failures.
 """
 
 import argparse
@@ -15,7 +15,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from inventory import PUBLISHED_12, PUBLISHED_14
+from inventory import PUBLISHED_12, PUBLISHED_14, PUBLISHED_16
 from run import checksum, lab_environment, private_directory, versions
 
 CAPTURE = "e5ec12cbbdedf20b66b095d0a7dff0173f0ab2cc"
@@ -67,6 +67,77 @@ CASES_14 = {
     ),
 }
 
+CASES_16 = {
+    "add_table": ("test_same_source_label_has_distinct_evidence",),
+    "operational_edges": (
+        "test_claim_finish_replay_with_mapping_rows",
+        "test_describe_preserves_cursor_rows",
+        "test_finish_during_open_writer_fails_without_waiting[importer]",
+        "test_finish_during_open_writer_fails_without_waiting[editor]",
+        "test_typed_delivery_and_publication_keep_application_row_factory",
+        "test_recode_respects_predecessor_knowledge_time",
+        "test_split_normalizes_equivalent_uuid_spellings",
+    ),
+    "temporal_basis": (
+        "test_relation_timed_replacement",
+        "test_future_replacement_cannot_be_withdrawn_before_recording",
+        "test_future_receipt_cannot_be_withdrawn_before_recording",
+        "test_academic_receipt_must_apply_to_release[outside]",
+        "test_academic_receipt_must_apply_to_release[future]",
+        "test_academic_receipt_must_apply_to_release[claim]",
+        "test_competing_replacements_are_visible_but_not_publishable",
+        "test_replacement_is_transitive_across_shorter_windows",
+        "test_cycle_guard_uses_both_axes_and_displacement",
+        "test_repeatable_read_must_retry_a_concurrent_relation_change",
+        "test_transitive_receipt_correction_uses_the_same_date_as_the_reader",
+    ),
+    "composite_keys": ("test_source_columns_form_one_key",),
+}
+
+
+CAUSES_16 = {
+    "test_same_source_label_has_distinct_evidence": "scope_mismatch",
+    "test_claim_finish_replay_with_mapping_rows": "KeyError: 0",
+    "test_describe_preserves_cursor_rows": "KeyError: 0",
+    "test_finish_during_open_writer_fails_without_waiting[importer]": "LockNotAvailable",
+    "test_finish_during_open_writer_fails_without_waiting[editor]": "LockNotAvailable",
+    "test_typed_delivery_and_publication_keep_application_row_factory": "KeyError: 0",
+    "test_recode_respects_predecessor_knowledge_time": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_split_normalizes_equivalent_uuid_spellings": "Target outside reservation",
+    "test_relation_timed_replacement": "displaced relation in current snapshot",
+    "test_future_replacement_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_future_receipt_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_academic_receipt_must_apply_to_release[outside]": "accepted an inapplicable receipt",
+    "test_academic_receipt_must_apply_to_release[future]": "accepted an inapplicable receipt",
+    "test_academic_receipt_must_apply_to_release[claim]": "assert 'known' == 'unknown'",
+    "test_competing_replacements_are_visible_but_not_publishable": "'ambiguous'",
+    "test_replacement_is_transitive_across_shorter_windows": "Left contains 1 more item",
+    "test_cycle_guard_uses_both_axes_and_displacement": "CheckViolation: administrative_cycle",
+    "test_repeatable_read_must_retry_a_concurrent_relation_change": "DID NOT RAISE <class 'psycopg.errors.SerializationFailure'>",
+    "test_transitive_receipt_correction_uses_the_same_date_as_the_reader": "wrong receipt after correction",
+    "test_source_columns_form_one_key": "ContractError: key column not found",
+}
+
+
+PILOT_17 = "28c81f8803fce669b88b98e9f133fc96e72620fb"
+PILOT_CASES = {
+    "operational_edges": ("test_describe_preserves_cursor_rows",),
+    "temporal_basis": (
+        "test_future_replacement_cannot_be_withdrawn_before_recording",
+        "test_future_receipt_cannot_be_withdrawn_before_recording",
+    ),
+    "evolve": ("test_additive_package_corrections_and_new_rows_replay",),
+    "incremental": ("test_load_books_without_rewriting_shelves_and_correct_one_book",),
+}
+
+PILOT_CAUSES = {
+    "test_describe_preserves_cursor_rows": "assert None == {'saved': 2}",
+    "test_future_replacement_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_future_receipt_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_additive_package_corrections_and_new_rows_replay": "assert (False)",
+    "test_load_books_without_rewriting_shelves_and_correct_one_book": "assert False",
+}
+
 
 @dataclass(frozen=True)
 class Series:
@@ -74,6 +145,7 @@ class Series:
     names: set
     markers: tuple
     external: bool = False
+    causes: dict | None = None
 
     def folder(self, product):
         if self.external:
@@ -85,6 +157,18 @@ class Series:
 
 
 SERIES = {
+    PILOT_17: Series(
+        PILOT_CASES,
+        {name for cases in PILOT_CASES.values() for name in cases},
+        (),
+        causes=PILOT_CAUSES,
+    ),
+    PUBLISHED_16: Series(
+        CASES_16,
+        {name for cases in CASES_16.values() for name in cases},
+        (),
+        causes=CAUSES_16,
+    ),
     BEFORE_RETRY: Series(
         MIGRATION_CASES,
         set(MIGRATION_CASES["migration_retry"]),
@@ -149,6 +233,23 @@ def outcomes(log, status, old_sha):
     )
     assert not re.search(r" (?:ERROR|SKIPPED|XFAIL|XPASS)\s+\[", log)
     if status == "FAILED":
+        causes = SERIES[old_sha].causes
+        if causes:
+            # Bind every failure to its own traceback. A missing API, wrong
+            # fixture or unrelated failure must not qualify as a reproduction.
+            sections = re.split(
+                r"^_+ (test_\w+(?:\[[\w-]+\])?) _+\s*$",
+                log.split(" short test summary info ")[0],
+                flags=re.MULTILINE,
+            )
+            failures = dict(zip(sections[1::2], sections[2::2], strict=True))
+            assert failures.keys() == causes.keys() == expected
+            for name, reason in causes.items():
+                assert any(
+                    reason in line
+                    for line in failures[name].splitlines()
+                    if line.startswith("E ")
+                ), name
         markers = SERIES[old_sha].markers
         for marker in set(markers):
             assert log.count(marker) >= markers.count(marker), marker
@@ -165,6 +266,8 @@ def compare(old, new, dest):
     if any(logs.iterdir()):
         raise FileExistsError("Use an empty private output directory")
     result = {"files": {}, "runs": []}
+    if series.causes:
+        result["failure_markers"] = series.causes
     with tempfile.TemporaryDirectory(dir=logs) as tmp:
         args = []
         for suffix, tests in series.tests.items():

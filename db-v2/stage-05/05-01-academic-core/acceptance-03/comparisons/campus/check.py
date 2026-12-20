@@ -72,6 +72,7 @@ def main():
     summary = json.loads(lines[0])
     assert summary["campus_entries"] == [2, 6, 7] and summary["receipts"] == 20
     assert summary["verified"] == 5 and summary["confirmed_replays"] == 3
+    assert summary["receipt_counts"] == [0, 8, 15]
     with (logs / "feed.json").open("x", encoding="utf-8", newline="\n") as out:
         json.dump(
             {"trees": trees, "observed": summary},

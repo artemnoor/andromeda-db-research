@@ -26,7 +26,7 @@ def test_trails(db, tmp_path):
     from andromeda_db2.sources import CapturedFile
     from remediation_helpers import make_org
 
-    from comparisons.file_feed import file_attempt, mapping_revision
+    from comparisons.file_feed import file_attempt, mapping_revision, typed_receipts
     from test_domains import DAY, tokens
 
     def sheet(folder, rows):
@@ -245,7 +245,10 @@ def test_trails(db, tmp_path):
         assert maps == ["ext_trail@1", "ext_trail@1", "ext_trail@2"]
         assert published == [[1, 1, 1], [1, 2, 2, 2]]
         for rid, exported in (historic, current):
-            assert pub.verify_release(reader, reader_token, rid)["valid"]
+            check = pub.verify_release(reader, reader_token, rid)
+            assert check["valid"] and check["receipt_snapshot_verified"], check[
+                "errors"
+            ]
             assert pub.read_release(reader, reader_token, rid, exact=True) == exported
     with db.admin() as conn:
         assert conn.execute("SHOW server_version").fetchone() == ("16.12",)
@@ -266,6 +269,10 @@ def test_trails(db, tmp_path):
             (east.read_bytes(), west.read_bytes(), revised.read_bytes()),
         ).fetchone()
         assert documents == (3, 2, 3, ["text/csv"], ["file"], True, True)
+        sealed = [
+            typed_receipts(conn, historic[0], first, other),
+            typed_receipts(conn, current[0], updated, other),
+        ]
     print(
         "TRAILS_JSON="
         + json.dumps(
@@ -276,6 +283,7 @@ def test_trails(db, tmp_path):
                 "subjects": counts[0],
                 "revisions": counts[1],
                 "insertions": receipts,
+                "receipt_counts": sealed,
                 "confirmed_replays": len(receipts),
                 "verified": 2,
                 "schema_versions": published,

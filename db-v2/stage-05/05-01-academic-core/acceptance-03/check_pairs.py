@@ -4,7 +4,14 @@ import argparse
 from copy import deepcopy
 from pathlib import Path
 
-from replay_0012 import BEFORE_RETRY, CAPTURE, PUBLISHED_12, PUBLISHED_14
+from replay_0012 import (
+    BEFORE_RETRY,
+    CAPTURE,
+    PILOT_17,
+    PUBLISHED_12,
+    PUBLISHED_14,
+    PUBLISHED_16,
+)
 from verify_pack import SUPPORT, read, result, verify_pair
 
 
@@ -32,6 +39,10 @@ def samples(report):
     truncated = deepcopy(report)
     truncated["runs"].pop()
     yield "missing second run", truncated
+    if "failure_markers" in report:
+        reasons = deepcopy(report)
+        reasons["failure_markers"].popitem()
+        yield "missing failure marker", reasons
 
 
 def check(product):
@@ -43,6 +54,8 @@ def check(product):
         ("cases-0014.json", PUBLISHED_14),
         ("cases-files.json", CAPTURE),
         ("cases-migration.json", BEFORE_RETRY),
+        ("cases-0016.json", PUBLISHED_16),
+        ("cases-pilot.json", PILOT_17),
     ):
         report = read(SUPPORT / filename)
         verify_pair(product, run, commit, report)
@@ -54,7 +67,7 @@ def check(product):
                 count += 1
             else:
                 raise AssertionError(f"{filename} accepted {label}")
-        assert count == 7
+        assert count == (8 if commit in {PUBLISHED_16, PILOT_17} else 7)
         print(filename, "complete accepted,", count, "incomplete variants rejected")
 
 

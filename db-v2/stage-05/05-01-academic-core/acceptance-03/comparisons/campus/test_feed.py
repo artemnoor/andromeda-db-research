@@ -10,7 +10,7 @@ from andromeda_db2.extensions import Bundle, Contract, Writer
 from andromeda_db2.sources import CapturedFile
 from remediation_helpers import add_full_dataset, make_org
 
-from comparisons.file_feed import file_attempt, mapping_revision
+from comparisons.file_feed import file_attempt, mapping_revision, typed_receipts
 from test_domains import DAY, campus, install, tokens
 
 HERE = Path(__file__).resolve().parent
@@ -196,9 +196,13 @@ def test_campus_feed_on_academic_history(db, tmp_path):
             (last, last_data),
         ):
             rid = release["release_id"]
-            assert pub.verify_release(reader, rd, rid)["valid"]
+            check = pub.verify_release(reader, rd, rid)
+            assert check["valid"] and check["receipt_snapshot_verified"], check[
+                "errors"
+            ]
             assert pub.read_release(reader, rd, rid, exact=True) == payload
-        assert pub.verify_release(reader, rd, repeat["release_id"])["valid"]
+        check = pub.verify_release(reader, rd, repeat["release_id"])
+        assert check["valid"] and check["receipt_snapshot_verified"]
     with db.admin() as c:
         assert c.execute("SHOW server_version").fetchone() == ("16.12",)
         history = dict(
@@ -207,6 +211,11 @@ def test_campus_feed_on_academic_history(db, tmp_path):
             ).fetchall()
         )
         assert history == {desk.kind: 1, "ext_service": 3}
+        sealed = [
+            typed_receipts(c, original["release_id"]),
+            typed_receipts(c, middle["release_id"], desks, first),
+            typed_receipts(c, last["release_id"], desks, second),
+        ]
     assert maps == ["ext_helpdesk@1", "ext_service@1", "ext_service@2"]
     assert formats == [
         "application/x-ndjson",
@@ -223,6 +232,7 @@ def test_campus_feed_on_academic_history(db, tmp_path):
         "historical_reads": 4,
         "verified": 5,
         "typed_revisions": history,
+        "receipt_counts": sealed,
         "effects": effects,
         "confirmed_replays": 3,
         "campus_entries": [

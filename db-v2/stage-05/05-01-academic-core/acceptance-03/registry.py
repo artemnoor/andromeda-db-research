@@ -92,7 +92,7 @@ def test_paired_registry(db):
         head = c.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
         ).fetchone()[0]
-        assert head in ("0012_extension", "0016_dependencies")
+        assert head in ("0012_extension", "0017_temporal_basis")
     prototype = head == "0012_extension"
     org = make_org(db, "registry")
     oid, roles = org["org_id"], org["roles"]

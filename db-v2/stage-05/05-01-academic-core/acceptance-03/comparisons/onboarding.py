@@ -61,6 +61,11 @@ WORKFLOW = (
         "--layout library-events/layout.json --preview"
     ),
     "compile library-events/contracts --complete --transaction -o library-events/install.sql",
+    "scaffold examples/reading_rooms/rooms.csv --kind ext_room --channel reading --separator semicolon --key-column Корпус --key-column Аудитория --field Корпус building text --field Аудитория number text --field Название name text -o rooms",
+    "add examples/reading_rooms/visits.tsv rooms/contracts --layout rooms/layout.json --kind ext_visit --channel reading --key-column Код --key-field code --link-key room rooms.csv Корпус Аудитория --field Читателей visitors integer -o rooms-visits",
+    "plan examples/reading_rooms/visits.tsv rooms-visits/contracts --include examples/reading_rooms/rooms.csv --layout rooms-visits/layout.json --preview --evidence-template rooms-visits/keys.json",
+    "compile rooms-visits/contracts --complete --transaction -o rooms-visits/install.sql",
+    "plan examples/library/volumes.tsv examples/library/contracts --include examples/library/shelves.csv --layout examples/library/layout.json --prior examples/library/shelves.example.json --preview",
 )
 EXPECTED = (
     {"ext_shelf@1": 2, "ext_volume@1": 2},
@@ -69,6 +74,8 @@ EXPECTED = (
     {"ext_shelf@1": 2, "ext_volume@1": 2},
     {"ext_shelf@1": 2, "ext_volume@2": 3},
     {"ext_shelf@1": 2, "ext_volume@2": 3, "ext_reading@1": 2},
+    {"ext_room@1": 3, "ext_visit@1": 2},
+    {"ext_shelf@1": 2, "ext_volume@1": 2},
 )
 
 
@@ -105,7 +112,8 @@ def exercise(product, temp):
     build = temp / "build"
     run = temp / "Каталог читателя"
     run.mkdir()
-    shutil.copytree(source / "examples/library", run / "examples/library")
+    for folder in ("examples/library", "examples/reading_rooms"):
+        shutil.copytree(source / folder, run / folder)
     shutil.copytree(
         source / "andromeda_db2",
         build / "andromeda_db2",
@@ -167,7 +175,11 @@ def exercise(product, temp):
             rows = sum(data["versions"].values())
             assert data["rows"] == rows and data["preview"] is True
             assert data["missing"] == {"observation_id": rows, "decision_id": rows}
-            assert data["channels"] == ["library"] and data["prerequisites"] == []
+            channel = "reading" if "ext_room@1" in data["versions"] else "library"
+            assert data["channels"] == [channel] and data["prerequisites"] == []
+            if "--prior" in argv:
+                compare = data["bindings"]
+                assert compare == {"matched": 2, "new": 2, "outside_input": 0}
             plans.append(rows)
     assert len(plans) == len(EXPECTED)
     compiled = run / "library-next/install.sql"
@@ -204,10 +216,27 @@ def exercise(product, temp):
         env,
         fails=True,
     )
-    for step in (1, 4, 5, 8, 9, 12):
+    rooms = run / "rooms-visits"
+    room_keys = json.loads((rooms / "keys.json").read_text(encoding="utf-8"))
+    assert room_keys == {
+        key: [None, None]
+        for key in (
+            'ext_room#["А","001"]',
+            'ext_room#["А","002"]',
+            'ext_room#["Б","001"]',
+            "ext_visit:001",
+            "ext_visit:002",
+        )
+    }
+    compound = (rooms / "install.sql").read_text(encoding="utf-8").strip()
+    assert compound.startswith("BEGIN;") and compound.endswith("COMMIT;")
+    assert compound.count("ext.install(") == 2
+    for step in (1, 4, 5, 8, 9, 12, 13, 14, 15, 16):
         invoke([cli, *reviewed[step]], run, env, fails=True)
     assert compiled.read_text(encoding="utf-8").strip() == sql
     assert (linked / "install.sql").read_text(encoding="utf-8").strip() == added
+    assert (rooms / "install.sql").read_text(encoding="utf-8").strip() == compound
+    assert json.loads((rooms / "keys.json").read_text(encoding="utf-8")) == room_keys
     invoke([cli, *reviewed[0][:-1]], run, env, fails=True)
     return {
         "version": pkg[1],
@@ -215,7 +244,9 @@ def exercise(product, temp):
         "preview_sizes": plans,
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 6,
+        "overwrite_rejected": 10,
+        "composite_keys": 3,
+        "binding_preview": compare,
         "expanded_install_calls": 4,
         "earlier_contracts_kept": 3,
         "unbound_write_plan_rejected": True,

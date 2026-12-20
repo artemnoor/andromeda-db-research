@@ -7,6 +7,28 @@ from andromeda_db2.extensions import render_json
 from andromeda_db2.sources import claim_files
 
 
+def typed_receipts(c, rid, *batches):
+    """Match the exact source adapter receipts to the sealed extension subset."""
+    expected = {
+        str(receipt)
+        for group in batches
+        for row in group.values()
+        for receipt in row["receipts"].values()
+    }
+    recorded, total = c.execute(
+        """SELECT ARRAY(
+           SELECT f.id::text FROM prv.accepted_fact f
+            WHERE f.id=ANY(v.receipt_ids) AND left(f.canonical_target_kind,4)='ext_'
+            ORDER BY f.id
+        ),cardinality(v.receipt_ids)
+        FROM pub.release_validation v WHERE v.release_id=%s AND validation_status='passed'""",
+        (rid,),
+    ).fetchone()
+    assert total is not None and total >= len(recorded)
+    assert len(recorded) == len(expected) and set(recorded) == expected
+    return len(expected)
+
+
 def mapping_revision(file, bundle, layout, *, namespace=None, known=None, prior=None):
     """Fingerprint exactly the schema, layout and external bindings used for this file."""
     if layout is None:

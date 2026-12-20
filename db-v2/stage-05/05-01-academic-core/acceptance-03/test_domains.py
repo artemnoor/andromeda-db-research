@@ -161,6 +161,39 @@ def campus(db, org, site, roles):
         )
 
 
+def receipt_counts(c, releases):
+    """These fixtures have a single unchanged basis per issued version.
+
+    Match concrete fact IDs from the underlying tables. Manual Campus
+    has no classified fields. It must carry a verifiable empty set.
+    """
+    counts = {}
+    for label, release in releases.items():
+        rid = release["release_id"]
+        frozen, expected, report = c.execute(
+            """
+            SELECT v.receipt_ids,
+              ARRAY(SELECT f.id FROM pub.release_manifest_entry e
+                    JOIN prv.accepted_fact f
+                      ON e.component_kind=f.canonical_target_kind
+                     AND e.row_version_ref=f.canonical_version_id
+                   WHERE e.release_id=v.release_id ORDER BY f.id),
+              v.coverage_report->'receipt_snapshot'
+              FROM pub.release_validation v
+             WHERE v.release_id=%s AND v.validation_status='passed'""",
+            (rid,),
+        ).fetchone()
+        assert report["contract"] == "receipt-set-v1"
+        assert len(frozen) == len(set(frozen)) == report["count"]
+        assert frozen == expected, label
+        counts[label] = len(frozen)
+    assert counts["academic_before"] == counts["academic_after"] == 1459
+    assert counts["campus"] == 0
+    assert counts["bounded"] < counts["exhibit_before"] < counts["exhibit_after"]
+    assert counts["museum"] > counts["exhibit_after"]
+    return counts
+
+
 def test_domains(imported_db, imported_base):
     db, org = imported_db, imported_base["organization_id"]
     with db.admin() as c:
@@ -496,6 +529,20 @@ def test_domains(imported_db, imported_base):
                 ).fetchone()[0]
                 == 856
             )
+            issues = {
+                "academic_before": before,
+                "academic_after": after,
+                "campus": legacy,
+                "museum": museum,
+                "exhibit_before": first,
+                "exhibit_after": updated,
+                "bounded": selection,
+            }
+            membership = receipt_counts(c, issues)
+        for release in issues.values():
+            assert pub.verify_release(rd, reader, release["release_id"])[
+                "receipt_snapshot_verified"
+            ]
         print(
             "DOMAINS_JSON="
             + json.dumps(
@@ -515,6 +562,7 @@ def test_domains(imported_db, imported_base):
                     "history": versions,
                     "academic_digest_unchanged": True,
                     "bounded_replay_equal": True,
+                    "receipt_counts": membership,
                     "seconds": {k: round(v, 4) for k, v in times.items()},
                 },
                 sort_keys=True,

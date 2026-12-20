@@ -231,6 +231,12 @@ def access(logs, out):
         }
         for blob in inv["immutable_0015"].values():
             assert re.fullmatch("[a-f0-9]{40}", blob)
+        assert set(inv["immutable_0016"]) == {
+            prefix + "migrations/versions/0016_dependencies.py",
+            prefix + "sql/0016_dependencies.sql",
+        }
+        for blob in inv["immutable_0016"].values():
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -249,6 +255,7 @@ def access(logs, out):
                 "immutable_0013",
                 "immutable_0014",
                 "immutable_0015",
+                "immutable_0016",
                 "schema_inventory",
             )
         }
@@ -260,6 +267,19 @@ def access(logs, out):
                 outcomes=Counter(x for r in roles for x in r.values()),
             )
         out["schema"] = schema
+
+
+def check_domain_receipts(data):
+    # Derived independently from underlying versions and attached receipts.
+    assert data["receipt_counts"] == {
+        "academic_before": 1459,
+        "academic_after": 1459,
+        "campus": 0,
+        "museum": 822,
+        "exhibit_before": 92,
+        "exhibit_after": 93,
+        "bounded": 17,
+    }
 
 
 def labs(logs, out):
@@ -385,6 +405,7 @@ def labs(logs, out):
                 and data["bounded"] == 5
             )
             assert data["history"] == [1, 1, 1, 1, 1, 2]
+            check_domain_receipts(data)
             assert (
                 data["academic_digest_unchanged"] is True
                 and data["bounded_replay_equal"] is True
@@ -439,6 +460,28 @@ def labs(logs, out):
         out["pitr"] = data
 
 
+def check_receipt_counts(summary):
+    assert set(summary) == {
+        "contract",
+        "count",
+        "claim_links",
+        "exact_membership",
+        "unknown_periods",
+        "unknown_claim_periods",
+        "verified_ms",
+    }
+    assert summary["exact_membership"] is True
+    assert summary["contract"] == "receipt-set-v1"
+    assert summary["count"] == summary["claim_links"] == 1459
+    for field in ("unknown_periods", "unknown_claim_periods"):
+        assert type(summary[field]) is int and 0 <= summary[field] <= 1459
+    assert len(summary["verified_ms"]) == 5
+    assert all(
+        type(t) in (float, int) and math.isfinite(t) and t > 0
+        for t in summary["verified_ms"]
+    )
+
+
 def scale(logs, out):
     expected = load(PREVIOUS / "results/import.json")
     if "import" in logs:
@@ -482,6 +525,8 @@ def scale(logs, out):
         numeric_shape(metrics, template)
         assert metrics["digest"] == expected["manifest_digest"]
         assert metrics["structural_rows"] == previous("benchmark")["structural_rows"]
+        check_receipt_counts(data["receipt_snapshot"])
+        metrics["receipt_snapshot"] = data["receipt_snapshot"]
         out["benchmark"] = metrics
     if "large" in logs:
         data = json.loads(logs["large"])

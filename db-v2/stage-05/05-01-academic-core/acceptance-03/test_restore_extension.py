@@ -290,6 +290,7 @@ def test_restore_extension(legacy, template_cluster):
         "0014_manifest",
         "0015_receipts",
         "0016_dependencies",
+        "0017_temporal_basis",
     ):
         _upgrade(legacy.migrator_dsn, legacy.database, revision)
         assert old(legacy) == first and new(legacy) == second, revision
@@ -311,7 +312,7 @@ def test_restore_extension(legacy, template_cluster):
                 "postgres": 160012,
                 "source": "0011_hardening",
                 "typed_source": "0012_extension",
-                "target": "0016_dependencies",
+                "target": "0017_temporal_basis",
                 "manual_adapter_unchanged": True,
                 "basis_v1_entries": len(first[0]),
                 "basis_v2_entries": len(second[0]),

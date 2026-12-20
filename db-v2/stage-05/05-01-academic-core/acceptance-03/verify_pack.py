@@ -19,16 +19,17 @@ from statistics import median
 from urllib.parse import unquote, urlsplit
 
 import matrix
-from collect import EXTERNAL
+from collect import EXTERNAL, check_domain_receipts, check_receipt_counts
 from inventory import (
     BASE,
     PUBLISHED_12,
     PUBLISHED_13,
     PUBLISHED_14,
     PUBLISHED_15,
+    PUBLISHED_16,
     REVISION,
 )
-from replay_0012 import BEFORE_RETRY, CAPTURE, SERIES
+from replay_0012 import BEFORE_RETRY, CAPTURE, PILOT_17, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
@@ -36,7 +37,9 @@ STAGE_START = "ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5"
 PRIOR_AUDIT = "ed6f126e6eae840248b036248fdeb2c7ae3a00e3"
 AREA = HERE.relative_to(RESEARCH).as_posix()
 ACCEPTED_15 = "465b6dbb8387513c39eb79be764cda84c66e6dc4"
-REPORT = HERE / "0016"
+RUNNER_16 = "d3692b6b284da6a4d3665d4ab11b33db662c94bd"
+ARCHIVE_16 = "fa51d6bb54c4bd2a4b3221b3f5d606bf9c8bef75"
+REPORT = HERE / "0017"
 SUBTREE = REPORT.relative_to(RESEARCH).as_posix()
 RESULTS = REPORT / "results"
 SUPPORT = REPORT / "comparisons"
@@ -70,6 +73,8 @@ COMPARISONS = frozenset(
         "cases-0014",
         "cases-files",
         "cases-migration",
+        "cases-0016",
+        "cases-pilot",
         "feed",
         "onboarding",
         "quality",
@@ -80,10 +85,10 @@ COMPARISONS = frozenset(
         "registry-alone",
         "bounded-0011",
         "paired-0011",
-        "bounded-0016",
-        "paired-0016",
+        "bounded-0017",
+        "paired-0017",
         "lookups-0013",
-        "lookups-0016",
+        "lookups-0017",
         "universities",
         "dependencies",
         "balanced",
@@ -163,8 +168,12 @@ def trees(product, run):
         (product, STAGE_START, BASE),
         (RESEARCH, PRIOR_AUDIT, BASE_RESEARCH),
         (product, BASE, PUBLISHED_15),
-        (product, PUBLISHED_15, "HEAD"),
-        (RESEARCH, ACCEPTED_15, run["research"]),
+        (product, PUBLISHED_15, PUBLISHED_16),
+        (product, PUBLISHED_16, PILOT_17),
+        (product, PILOT_17, "HEAD"),
+        (RESEARCH, ACCEPTED_15, RUNNER_16),
+        (RESEARCH, RUNNER_16, ARCHIVE_16),
+        (RESEARCH, ARCHIVE_16, run["research"]),
         (RESEARCH, BASE_RESEARCH, run["research"]),
         (RESEARCH, run["research"], "HEAD"),
     ):
@@ -178,8 +187,12 @@ def trees(product, run):
     prior = HERE.parent.relative_to(RESEARCH).as_posix() + "/independent-audit-02"
     assert not git(RESEARCH, "diff", "--name-only", PRIOR_AUDIT, "HEAD", "--", prior)
     for path in changed(RESEARCH, ACCEPTED_15, "HEAD"):
-        if path.startswith(AREA + "/") and not path.startswith(SUBTREE + "/"):
+        if path.startswith(AREA + "/") and not path.startswith(
+            (SUBTREE + "/", AREA + "/0016/")
+        ):
             assert not path.endswith((".json", ".csv")), path
+    pilot = AREA + "/0016"
+    assert not git(RESEARCH, "diff", "--name-only", ARCHIVE_16, "HEAD", "--", pilot)
     prod_files = changed(product, BASE, "HEAD")
     research_files = changed(RESEARCH, BASE_RESEARCH, "HEAD")
     assert prod_files and all(p.startswith("backend/db_v2/") for p in prod_files)
@@ -214,6 +227,7 @@ def trees(product, run):
         ("0013", 5, PUBLISHED_13),
         ("0014", 2, PUBLISHED_14),
         ("0015", 4, PUBLISHED_15),
+        ("0016", 2, PUBLISHED_16),
     ):
         historical = schema["immutable_" + name]
         assert len(historical) == count
@@ -230,7 +244,7 @@ def trees(product, run):
         ),
     ]
     assert not git(product, "diff", "--name-only", first_15, "HEAD", "--", *migration)
-    release_16 = "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed"
+    release_16 = PUBLISHED_16
     git(product, "merge-base", "--is-ancestor", release_16, "HEAD")
     assert not git(
         product,
@@ -271,6 +285,11 @@ def suites(run, product):
     assert len(set(stopped["tests"])) == 249
     accepted = read(HERE / "results" / "collection.json")
     assert len(set(accepted["tests"])) == accepted["count"] == 256
+    pilot = HERE / "0016" / "results"
+    catalog16 = read(pilot / "collection.json")
+    assert len(set(catalog16["tests"])) == catalog16["count"] == 276
+    assert read(pilot / "run.json")["product"] == PUBLISHED_16
+    assert read(pilot / "run.json")["research"] == RUNNER_16
     for name in ORDERS:
         report = stopped["suites"][name]
         failure = (
@@ -287,6 +306,7 @@ def suites(run, product):
         <= set(before_files["tests"])
         < set(stopped["tests"])
         < set(accepted["tests"])
+        < set(catalog16["tests"])
         < set(cases)
     )
     rejected = read(HERE / "initial" / "file-observations.json")
@@ -355,6 +375,7 @@ def reductions(generated):
     assert domains["academic_digest_unchanged"] and domains["bounded_replay_equal"]
     assert domains["objects"] == 216 and domains["versions"] == 217
     assert domains["receipts"] == 856 and domains["owners"] == 2
+    check_domain_receipts(domains)
     assert result("restore")["target"] == REVISION
     assert result("restore")["post_restore_write_replayed"]
     restored = result("pitr")
@@ -375,7 +396,7 @@ def reductions(generated):
         counts["views"],
         counts["functions"],
         counts["security_definer"],
-    ) == (89, 13, 314, 135)
+    ) == (89, 13, 321, 135)
     assert counts["public_execute"] == counts["secdef_without_safe_search_path"] == 0
     scope = result("scope")
     roles = [r for a in scope.values() for r in a.values()]
@@ -395,7 +416,11 @@ def reductions(generated):
 
 def verify_pair(product, run, commit, cases):
     series = SERIES[commit]
-    assert set(cases) == {"files", "runs"}
+    fields = {"files", "runs"}
+    if series.causes:
+        fields.add("failure_markers")
+        assert cases.get("failure_markers") == series.causes
+    assert set(cases) == fields
     assert set(cases["files"]) == series.filenames()
     for path, digest in cases["files"].items():
         if series.external:
@@ -436,6 +461,18 @@ def timings_series(run):
         for key in ("schema", "digest", "structural_rows", "postgres"):
             assert bench[key] == expected["benchmark"][key]
         assert bench["digest"] == result("import")["manifest_digest"]
+        if not mode.startswith("base"):
+            check_receipt_counts(bench["receipt_snapshot"])
+            for name in (
+                "count",
+                "claim_links",
+                "unknown_periods",
+                "unknown_claim_periods",
+            ):
+                assert (
+                    bench["receipt_snapshot"][name]
+                    == current["benchmark"]["receipt_snapshot"][name]
+                )
         assert bench["import_seconds"] > 0
         assert set(bench["median_ms"]) == set(expected["benchmark"]["median_ms"])
         assert all(value > 0 for value in bench["median_ms"].values())
@@ -475,6 +512,7 @@ def comparisons(product, run):
     assert f["campus_entries"] == [2, 6, 7] and f["receipts"] == 20
     assert f["verified"] == 5 and f["confirmed_replays"] == 3
     assert f["typed_revisions"] == {"ext_helpdesk": 1, "ext_service": 3}
+    assert f["receipt_counts"] == [0, 8, 15]
     assert f["file_media_types"] == [
         "application/x-ndjson",
         "text/tab-separated-values",
@@ -488,6 +526,7 @@ def comparisons(product, run):
         "confirmed_replays": 3,
         "contracts": 2,
         "insertions": [2, 1, 3],
+        "receipt_counts": [6, 10],
         "mixed_versions": True,
         "schema_versions": [[1, 1, 1], [1, 2, 2, 2]],
         "maps": ["ext_trail@1", "ext_trail@1", "ext_trail@2"],
@@ -511,17 +550,21 @@ def comparisons(product, run):
         ("cases-0014.json", PUBLISHED_14),
         ("cases-files.json", CAPTURE),
         ("cases-migration.json", BEFORE_RETRY),
+        ("cases-0016.json", PUBLISHED_16),
+        ("cases-pilot.json", PILOT_17),
     ):
         verify_pair(product, run, revision, read(SUPPORT / filename))
     cli = read(SUPPORT / "onboarding.json")
     assert cli["product"] == run["product"]
     assert cli["offline"] == {
-        "version": "0.2.0.dev16",
-        "commands_in_quickstart": 13,
-        "preview_sizes": [4, 2, 2, 4, 5, 7],
+        "version": "0.2.0.dev17",
+        "commands_in_quickstart": 18,
+        "preview_sizes": [4, 2, 2, 4, 5, 7, 5, 4],
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 6,
+        "overwrite_rejected": 10,
+        "composite_keys": 3,
+        "binding_preview": {"matched": 2, "new": 2, "outside_input": 0},
         "expanded_install_calls": 4,
         "earlier_contracts_kept": 3,
         "unbound_write_plan_rejected": True,
@@ -541,8 +584,8 @@ def comparisons(product, run):
         expected(PUBLISHED_12), jobs=["registry"], seed=SEED
     )
     separate = read(SUPPORT / "registry-alone.json")
-    assert set(separate) == {"0012", "0016"}
-    for tag, revision in (("0012", PUBLISHED_12), ("0016", run["product"])):
+    assert set(separate) == {"0012", "0017"}
+    for tag, revision in (("0012", PUBLISHED_12), ("0017", run["product"])):
         entry = separate[tag]
         assert entry["run"] == dict(expected(revision), jobs=["registry"], seed=SEED)
         assert entry["checks"]["registry"]["tests"] == ["test_paired_registry"]
@@ -553,7 +596,7 @@ def comparisons(product, run):
         read(prior / "registry.json"),
         result("registry"),
         separate["0012"]["registry"],
-        separate["0016"]["registry"],
+        separate["0017"]["registry"],
     ):
         assert [p["kinds"] for p in data["samples"]] == [1, 32, 64, 128, 256]
         assert all(p["verified"] == 128 for p in data["samples"])
@@ -566,18 +609,18 @@ def comparisons(product, run):
             assert data["head"] == REVISION
         return data["result"]
 
-    for tag, revision in (("0011", BASE), ("0016", run["product"])):
+    for tag, revision in (("0011", BASE), ("0017", run["product"])):
         bounded = report("bounded-" + tag, revision, "bounded")
         assert bounded["entries"] == 1479 and len(bounded["seconds"]) == 3
         assert bounded["digest"] == result("import")["manifest_digest"]
         paired = report("paired-" + tag, revision, "paired")
         assert paired["same_digest"] and paired["entries"] == 10479
         assert paired["order"] == ["row", "batch", "batch", "row"]
-    for tag, revision in (("0013", PUBLISHED_13), ("0016", run["product"])):
+    for tag, revision in (("0013", PUBLISHED_13), ("0017", run["product"])):
         paths = report("lookups-" + tag, revision, "lookups")
         assert paths["exact_set"] and paths["synthetic"] == 4096
         assert [p["rows"] for p in paths["samples"]] == [256, 1024, 4096]
-        if tag == "0016":
+        if tag == "0017":
             assert all(0 < p["visited"] < 12 * p["rows"] for p in paths["samples"])
             assert 0 < paths["replay_visited"] < 12 * 4096
     dependency = report("dependencies", run["product"], "dependencies")
@@ -640,7 +683,7 @@ def comparisons(product, run):
 
 def documents(product):
     count = 0
-    for doc in (*HERE.glob("*.md"), *REPORT.glob("*.md")):
+    for doc in HERE.rglob("*.md"):
         for target in re.findall(r"\]\(([^ )]+)", doc.read_text(encoding="utf-8-sig")):
             url = urlsplit(target)
             if not url.scheme:
