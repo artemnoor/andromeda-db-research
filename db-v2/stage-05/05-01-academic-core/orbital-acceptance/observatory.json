@@ -1,0 +1,28 @@
+{
+  "orbital-reader": {
+    "passed": 9,
+    "release_versions": [
+      16,
+      17
+    ],
+    "receipt_counts": [
+      59,
+      63
+    ]
+  },
+  "orbit-wheel": {
+    "passed": 9,
+    "release_versions": [
+      16,
+      17
+    ],
+    "receipt_counts": [
+      59,
+      63
+    ]
+  },
+  "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+  "research": "b84fb53b62314a9a717c7838d0f32bd65b26686e",
+  "postgres": "16.12",
+  "synthetic": true
+}
