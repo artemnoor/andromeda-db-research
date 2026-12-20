@@ -1,0 +1,52 @@
+{
+  "observed": {
+    "confirmed_replays": 3,
+    "contracts": 2,
+    "editions": 3,
+    "files": 3,
+    "formats": [
+      "text/csv"
+    ],
+    "insertions": [
+      2,
+      1,
+      3
+    ],
+    "locators": [
+      "file"
+    ],
+    "maps": [
+      "ext_trail@1",
+      "ext_trail@1",
+      "ext_trail@2"
+    ],
+    "mixed_versions": true,
+    "old_release_equal": true,
+    "postgres": "16.12",
+    "revisions": 6,
+    "same_bytes_and_digests": true,
+    "schema_versions": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ],
+    "separate_supplier_keys": true,
+    "subjects": 4,
+    "suppliers": 2,
+    "synthetic": true,
+    "verified": 2
+  },
+  "trees": {
+    "product": "ac5f417d057c88634491b15ff8811ac955bca56d",
+    "research": "91c568191fdd8fbe9f5bdf7a37be23e512776626",
+    "working": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "trees": {
+    "working": false,
+    "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+    "research": "91c568191fdd8fbe9f5bdf7a37be23e512776626"
+  },
+  "mode": "paired",
+  "head": "0011_hardening",
+  "postgres": "16.12",
+  "result": {
+    "synthetic_designations": 9000,
+    "entries": 10479,
+    "order": [
+      "row",
+      "batch",
+      "batch",
+      "row"
+    ],
+    "seconds": {
+      "row": [
+        {
+          "draft": 0.0156,
+          "upload": 15.6698,
+          "validate": 4.9144,
+          "activate": 4.4515,
+          "active": 1.9436,
+          "verify": 3.5633
+        },
+        {
+          "draft": 0.0127,
+          "upload": 15.4848,
+          "validate": 5.6916,
+          "activate": 4.7283,
+          "active": 2.0831,
+          "verify": 3.6791
+        }
+      ],
+      "batch": [
+        {
+          "draft": 0.0124,
+          "upload": 8.4849,
+          "validate": 5.1627,
+          "activate": 4.6253,
+          "active": 2.0319,
+          "verify": 3.6811
+        },
+        {
+          "draft": 0.0121,
+          "upload": 8.4811,
+          "validate": 5.6565,
+          "activate": 4.7669,
+          "active": 2.1034,
+          "verify": 3.7483
+        }
+      ]
+    },
+    "same_digest": true,
+    "upload_median_seconds": {
+      "row": 15.577300000000001,
+      "batch": 8.483
+    }
+  }
+}

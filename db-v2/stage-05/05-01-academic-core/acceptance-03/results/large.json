@@ -1,0 +1,50 @@
+{
+  "base_entries": 1479,
+  "server_version": "16.12",
+  "target_entries": 10479,
+  "timings_s": {
+    "activate_10479": 3.0620945000555366,
+    "activate_1479": 1.123011999996379,
+    "activate_3479": 1.5398045000620186,
+    "create_designations_10479": 7.568442900199443,
+    "create_designations_3479": 2.1831522998400033,
+    "create_release_10479": 0.013648899970576167,
+    "create_release_1479": 0.015757099958136678,
+    "create_release_3479": 0.013684399891644716,
+    "digest_10479": 0.14432210009545088,
+    "digest_1479": 0.031043400056660175,
+    "digest_3479": 0.05280590010806918,
+    "manifest_build_10479": 12.966929099988192,
+    "manifest_build_1479": 2.3672073998022825,
+    "manifest_build_3479": 4.673276800196618,
+    "read_10479": 1.3108470998704433,
+    "read_1479": 0.6537540999706835,
+    "read_3479": 0.7842680001631379,
+    "read_active_10479": 1.277675800025463,
+    "read_active_1479": 0.5259962999261916,
+    "read_active_3479": 0.6716130001004785,
+    "validate_10479": 3.3784763999283314,
+    "validate_1479": 1.2516999999061227,
+    "validate_3479": 1.7129120999015868,
+    "verify_10479": 2.8454676000401378,
+    "verify_1479": 0.9306634000968188,
+    "verify_3479": 1.3510076000820845
+  },
+  "validations": {
+    "10479": {
+      "coverage_kind": "full",
+      "entry_count": 10479,
+      "status": "passed"
+    },
+    "1479": {
+      "coverage_kind": "full",
+      "entry_count": 1479,
+      "status": "passed"
+    },
+    "3479": {
+      "coverage_kind": "full",
+      "entry_count": 3479,
+      "status": "passed"
+    }
+  }
+}

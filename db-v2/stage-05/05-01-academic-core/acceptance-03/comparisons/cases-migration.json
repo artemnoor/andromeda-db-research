@@ -1,0 +1,29 @@
+{
+  "files": {
+    "test_0513_migration_retry.py": "5b11d5259badbf4e39abb6f2f2744f0f6b40295ff9e5659cf3fdb17f2288ba9b"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_two_upgrades_wait_for_the_same_migration_plan": "FAILED",
+        "test_upgrade_retries_whole_transaction_after_deadlock": "FAILED"
+      },
+      "trees": {
+        "product": "cda2e91f975986e3e4cc92dd148d7002deec6e58",
+        "research": "91c568191fdd8fbe9f5bdf7a37be23e512776626",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_two_upgrades_wait_for_the_same_migration_plan": "PASSED",
+        "test_upgrade_retries_whole_transaction_after_deadlock": "PASSED"
+      },
+      "trees": {
+        "product": "ac5f417d057c88634491b15ff8811ac955bca56d",
+        "research": "91c568191fdd8fbe9f5bdf7a37be23e512776626",
+        "working": false
+      }
+    }
+  ]
+}

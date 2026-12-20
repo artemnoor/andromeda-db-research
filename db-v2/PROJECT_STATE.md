@@ -176,3 +176,11 @@ GitHub подтвердил продукт ca2276f и программу 51dd30b
 Для итоговой пары `cda2e91` и `6c4f4b8` в чистых клонах подтверждены [сценарии 0012](stage-05/05-01-academic-core/acceptance-03/comparisons/cases.json), [0014](stage-05/05-01-academic-core/acceptance-03/comparisons/cases-0014.json) и [повтора метаданных](stage-05/05-01-academic-core/acceptance-03/comparisons/cases-files.json). Всего 26 различий. Подтверждены два примера для новых доменов и девять команд установленного пакета.
 
 В [серии cda2e91](stage-05/05-01-academic-core/acceptance-03/initial/deadlock-cda2e91.json) три порядка прошли 249 тестов, в повторном 248 успешных и одна взаимная блокировка PostgreSQL при обновлении 0005→0015. Серия исключена из зачёта. Исправлен запуск Alembic, сохранены тела опубликованных миграций.
+
+Обновлённая пара `ac5f417d057c88634491b15ff8811ac955bca56d` и `91c568191fdd8fbe9f5bdf7a37be23e512776626` проверена из двух новых клонов. [Оба прежних конфликта миграции](stage-05/05-01-academic-core/acceptance-03/comparisons/cases-migration.json) воспроизведены и исправлены. Семь отпечатков БД сохранены. Выбраны 256 продуктовых проверок.
+
+Для `ac5f417` подтверждены 21 применимая внешняя проверка и ещё 25 сценариев. В независимой сверке по 66 таблицам [состав квитанций](stage-05/05-01-academic-core/acceptance-03/results/ac09.json) полностью совпал с [отдельной контрольной серией](stage-05/05-01-academic-core/acceptance-03/ac09_bmstu.json).
+
+Для `ac5f417` получено [1 024 успешных выполнения](stage-05/05-01-academic-core/acceptance-03/results/suites.json) без пропусков. Подтверждены 256 тестов в четырёх порядках со сверкой всех позиций и сохранением прежних 96 и 249 случаев.
+
+Для `ac5f417` получена [матрица 0015](stage-05/05-01-academic-core/acceptance-03/acceptance.csv). Подтверждены 21 локальный критерий. [Серия на 30 синтетических вузах](stage-05/05-01-academic-core/acceptance-03/comparisons/universities.json) завершена без отличий в записях и расхождения контрольных сумм. [Ограничения и стоимость](stage-05/05-01-academic-core/acceptance-03/performance.md) приведены с исходными измерениями.

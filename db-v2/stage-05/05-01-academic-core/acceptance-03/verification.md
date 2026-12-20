@@ -14,6 +14,7 @@
 | Первый полный прогон 0015 | `2ed6eb1be346424871181ab88265374df024645c` | `a6ddb5808cd23ccc6a82eb740b6aa1045e278282` |
 | Первый вариант практикума 0015 | `2ed6eb1be346424871181ab88265374df024645c` | `75d76faf64682050c0841d7d6d59800b7066db5c` |
 | Проверка 0015 и SDK до повторов миграции | `cda2e91f975986e3e4cc92dd148d7002deec6e58` | `6c4f4b8c852cdaba5d4ed74ff0e9ebb4e6eb8573` |
+| Проверка 0015 с повтором миграции | `ac5f417d057c88634491b15ff8811ac955bca56d` | `91c568191fdd8fbe9f5bdf7a37be23e512776626` |
 
 Итоговые версии фиксирует [квитанция полного запуска](results/run.json). Коммит с опубликованными результатами закономерно идёт после коммита программы испытаний. Результаты промежуточных версий лежат в [initial](initial). Одну серию нельзя собирать из журналов разных ревизий.
 
@@ -198,3 +199,21 @@ if ($LASTEXITCODE) { throw 'Upgrade retry comparison failed' }
 ~~~
 
 Исправление `ac5f417` повторяет [всю отменённую транзакцию](https://www.postgresql.org/docs/16/mvcc-serialization-failure-handling.html) при однозначном ответе PostgreSQL. Отказ по ограничениям данных, потеря соединения или неясный результат фиксации обрабатываются отдельно. Четвёртая сводка добавляет к проверке комплекта ещё семь отрицательных копий. Всего проверяются четыре серии и 28 изменённых копий.
+
+## Регистрация типов без параллельной нагрузки
+
+Для оценки числа отношений и времени точечного чтения выполните [тот же сценарий](registry.py) на паре изолированных кластеров после остальных испытаний. Используйте тот же программный комплект `$lab` и его клон 0012 из раздела выше либо создайте новый клон по приведённым командам. В первом случае задайте версию `5423b7a` явно. Для второго достаточно выполнить в PowerShell
+
+~~~powershell
+git clone --branch $branch --single-branch https://github.com/artemnoor/andromeda.git registry-0012
+git -C registry-0012 switch --detach 5423b7a610698c7a331e4a76e46748278a3358f5
+foreach ($version in @('0012','0015')) {
+    $source = if ($version -eq '0012') { 'registry-0012' } else { $product }
+    & $python -B "$lab/run.py" $source "private/alone-$version" registry
+    if ($LASTEXITCODE) { throw "Registry failed $version" }
+    & $python -B "$lab/collect.py" "private/alone-$version" "alone-$version" registry
+    if ($LASTEXITCODE) { throw "Unexpected registry result $version" }
+}
+~~~
+
+В [отдельной сводке](comparisons/registry-alone.json) разделы `0012` и `0015` содержат по три объекта из `run.json`, `checks.json` и `registry.json` каждого каталога с собранными данными.

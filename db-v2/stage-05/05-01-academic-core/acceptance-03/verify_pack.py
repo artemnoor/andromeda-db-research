@@ -24,6 +24,8 @@ from replay_0012 import BEFORE_RETRY, CAPTURE, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
+STAGE_START = "ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5"
+PRIOR_AUDIT = "ed6f126e6eae840248b036248fdeb2c7ae3a00e3"
 AREA = HERE.relative_to(RESEARCH).as_posix()
 RESULTS = HERE / "results"
 SUPPORT = HERE / "comparisons"
@@ -64,6 +66,7 @@ COMPARISONS = frozenset(
         "registry-0012/registry",
         "registry-0012/checks",
         "registry-0012/run",
+        "registry-alone",
         "bounded-0011",
         "paired-0011",
         "bounded-0015",
@@ -153,11 +156,21 @@ def trees(product, run):
     assert run["working"] is False
     assert git(product, "rev-parse", "HEAD") == run["product"]
     for root, first, last in (
+        (product, STAGE_START, BASE),
+        (RESEARCH, PRIOR_AUDIT, BASE_RESEARCH),
         (product, BASE, "HEAD"),
         (RESEARCH, BASE_RESEARCH, run["research"]),
         (RESEARCH, run["research"], "HEAD"),
     ):
         git(root, "merge-base", "--is-ancestor", first, last)
+    # Recheck the user's original boundary, including the intervening 0011 work.
+    original = changed(product, STAGE_START, "HEAD")
+    assert all(f.startswith("backend/db_v2/") for f in original)
+    assert not any(
+        re.search(r"/(?:sql|migrations/versions)/000[1-8]_", f) for f in original
+    )
+    prior = HERE.parent.relative_to(RESEARCH).as_posix() + "/independent-audit-02"
+    assert not git(RESEARCH, "diff", "--name-only", PRIOR_AUDIT, "HEAD", "--", prior)
     prod_files = changed(product, BASE, "HEAD")
     research_files = changed(RESEARCH, BASE_RESEARCH, "HEAD")
     assert prod_files and all(p.startswith("backend/db_v2/") for p in prod_files)
@@ -492,7 +505,21 @@ def comparisons(product, run):
     assert read(prior / "run.json") == dict(
         expected(PUBLISHED_12), jobs=["registry"], seed=SEED
     )
-    for data in (read(prior / "registry.json"), result("registry")):
+    separate = read(SUPPORT / "registry-alone.json")
+    assert set(separate) == {"0012", "0015"}
+    for tag, revision in (("0012", PUBLISHED_12), ("0015", run["product"])):
+        entry = separate[tag]
+        assert entry["run"] == dict(expected(revision), jobs=["registry"], seed=SEED)
+        assert entry["checks"]["registry"]["tests"] == ["test_paired_registry"]
+        for sample in entry["registry"]["samples"]:
+            expected_relations = sample["kinds"] if tag == "0012" else 1
+            assert sample["published"]["additional_relations"] == expected_relations
+    for data in (
+        read(prior / "registry.json"),
+        result("registry"),
+        separate["0012"]["registry"],
+        separate["0015"]["registry"],
+    ):
         assert [p["kinds"] for p in data["samples"]] == [1, 32, 64, 128, 256]
         assert all(p["verified"] == 128 for p in data["samples"])
 
