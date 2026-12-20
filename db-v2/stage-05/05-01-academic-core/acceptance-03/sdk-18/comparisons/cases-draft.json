@@ -1,0 +1,30 @@
+{
+  "failure_markers": {
+    "test_empty_root_and_malformed_input_give_actionable_diagnostics": "Input: 'places.csv row 2 record requires a nonempty field object. Supply a field or keep the source key as a text field with --key-field when drafting.'"
+  },
+  "files": {
+    "test_0513_draft_bundle.py": "49806a5ef6726086ec319746c6071b9ee491f33eb6c6714ae9a377419f58b627"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_empty_root_and_malformed_input_give_actionable_diagnostics": "FAILED"
+      },
+      "trees": {
+        "product": "6327d13b4f693521a62eddb7f270a6b4b3cf532d",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_empty_root_and_malformed_input_give_actionable_diagnostics": "PASSED"
+      },
+      "trees": {
+        "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    }
+  ]
+}

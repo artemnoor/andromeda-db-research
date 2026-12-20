@@ -1,0 +1,281 @@
+{
+  "trees": {
+    "working": false,
+    "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+    "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e"
+  },
+  "mode": "dependencies",
+  "head": "0017_temporal_basis",
+  "postgres": "16.12",
+  "result": {
+    "prior": "ac5f417d057c88634491b15ff8811ac955bca56d",
+    "pinned": {
+      "kinds": {
+        "campus": 1,
+        "designation": 153,
+        "direction": 53,
+        "implementation": 106,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "org_unit": 77,
+        "organization": 1,
+        "profile": 152,
+        "program": 152,
+        "program_owner": 152,
+        "program_unit": 152,
+        "taxonomy_category": 38,
+        "taxonomy_version": 2
+      },
+      "edges": {
+        "rows": 2249,
+        "same_ordered_rows": true,
+        "samples_ms": {
+          "previous": [
+            50.026,
+            53.709,
+            57.908,
+            55.108,
+            47.705,
+            48.847,
+            50.429,
+            49.097,
+            63.144,
+            62.596
+          ],
+          "point": [
+            55.795,
+            54.147,
+            62.801,
+            60.303,
+            53.765,
+            51.34,
+            51.804,
+            63.963,
+            65.937,
+            58.277
+          ],
+          "batch": [
+            10.724,
+            8.592,
+            8.075,
+            8.669,
+            19.328,
+            8.095,
+            9.124,
+            11.338,
+            7.289,
+            7.877
+          ]
+        },
+        "median_ms": {
+          "previous": 52.069,
+          "point": 57.036,
+          "batch": 8.630500000000001
+        },
+        "buffers": {
+          "previous": {
+            "Shared Hit Blocks": 3936,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "point": {
+            "Shared Hit Blocks": 10031,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "batch": {
+            "Shared Hit Blocks": 675,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        }
+      },
+      "selection": {
+        "rows": 1479,
+        "same_ordered_rows": true,
+        "samples_ms": {
+          "previous": [
+            95.846,
+            91.088,
+            90.569,
+            103.889,
+            89.992,
+            91.6,
+            87.998,
+            81.025,
+            82.293,
+            80.471
+          ],
+          "current": [
+            41.154,
+            38.464,
+            38.174,
+            42.657,
+            41.83,
+            42.271,
+            37.552,
+            37.041,
+            40.078,
+            37.066
+          ]
+        },
+        "median_ms": {
+          "previous": 90.2805,
+          "current": 39.271
+        },
+        "buffers": {
+          "previous": {
+            "Shared Hit Blocks": 4175,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "current": {
+            "Shared Hit Blocks": 914,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        }
+      }
+    },
+    "extended": {
+      "kinds": {
+        "campus": 1,
+        "designation": 9153,
+        "direction": 53,
+        "implementation": 106,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "org_unit": 77,
+        "organization": 1,
+        "profile": 152,
+        "program": 152,
+        "program_owner": 152,
+        "program_unit": 152,
+        "taxonomy_category": 38,
+        "taxonomy_version": 2
+      },
+      "edges": {
+        "rows": 11249,
+        "same_ordered_rows": true,
+        "samples_ms": {
+          "previous": [
+            176.293,
+            198.385,
+            180.407,
+            211.021,
+            182.12,
+            191.863,
+            173.619,
+            195.156,
+            170.357,
+            192.552
+          ],
+          "point": [
+            167.704,
+            161.145,
+            173.293,
+            193.912,
+            161.76,
+            156.819,
+            156.697,
+            161.998,
+            156.444,
+            156.584
+          ],
+          "batch": [
+            55.865,
+            35.278,
+            57.393,
+            36.052,
+            57.527,
+            35.779,
+            52.595,
+            35.258,
+            54.851,
+            34.096
+          ]
+        },
+        "median_ms": {
+          "previous": 186.9915,
+          "point": 161.4525,
+          "batch": 44.323499999999996
+        },
+        "buffers": {
+          "previous": {
+            "Shared Hit Blocks": 30925,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "point": {
+            "Shared Hit Blocks": 36572,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "batch": {
+            "Shared Hit Blocks": 19200,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        }
+      },
+      "selection": {
+        "rows": 10479,
+        "same_ordered_rows": true,
+        "samples_ms": {
+          "previous": [
+            302.271,
+            302.264,
+            273.755,
+            278.291,
+            278.652,
+            291.718,
+            308.788,
+            278.668,
+            305.601,
+            308.261
+          ],
+          "current": [
+            134.812,
+            131.648,
+            131.589,
+            155.261,
+            164.699,
+            139.528,
+            131.588,
+            132.419,
+            131.454,
+            133.847
+          ]
+        },
+        "median_ms": {
+          "previous": 296.991,
+          "current": 133.133
+        },
+        "buffers": {
+          "previous": {
+            "Shared Hit Blocks": 31821,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "current": {
+            "Shared Hit Blocks": 20096,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        }
+      }
+    }
+  }
+}

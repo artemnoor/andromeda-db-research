@@ -1,0 +1,527 @@
+{
+  "order": [
+    "base1",
+    "main",
+    "repeat",
+    "base2"
+  ],
+  "product_0011": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+  "research_0011": "3faa5d660f5d834c167ab37b48c7681482b4b2c4",
+  "base1": {
+    "benchmark": {
+      "schema": "0011_hardening",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.5522,
+        "authorize_2": 0.6987,
+        "authorize_5": 1.1828,
+        "history": 1.8701,
+        "identity": 0.8808,
+        "provenance": 314.0972,
+        "release_orgs": 207.6942,
+        "snapshot": 41.0125
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.971,
+            "samples": [
+              8.68,
+              8.039,
+              7.87,
+              8.791,
+              8.301,
+              7.903,
+              7.631,
+              7.874
+            ]
+          },
+          "_lab_entity": {
+            "median": 199.1725,
+            "samples": [
+              215.865,
+              197.153,
+              195.759,
+              202.047,
+              196.738,
+              196.091,
+              201.192,
+              201.213
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 64.1405,
+            "samples": [
+              72.958,
+              65.222,
+              81.053,
+              64.747,
+              63.534,
+              62.212,
+              62.792,
+              63.21
+            ]
+          },
+          "_selection": {
+            "median": 40.907,
+            "samples": [
+              41.368,
+              43.08,
+              42.508,
+              40.184,
+              41.726,
+              39.749,
+              40.446,
+              39.639
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        38.075,
+        37.088,
+        36.781,
+        37.563,
+        37.427
+      ],
+      "database_bytes": 25574423,
+      "wal_bytes_import_publish": 15066264,
+      "import_seconds": 17.761882800143212,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 62478,
+        "release_orgs": 52012,
+        "snapshot": 3724
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 5.256583699956536,
+        "activate_1479": 1.3456238000653684,
+        "activate_3479": 2.217615900095552,
+        "create_designations_10479": 8.683936899993569,
+        "create_designations_3479": 2.613595699891448,
+        "create_release_10479": 0.012619799934327602,
+        "create_release_1479": 0.014831300126388669,
+        "create_release_3479": 0.013694300083443522,
+        "digest_10479": 0.14656140003353357,
+        "digest_1479": 0.027916999999433756,
+        "digest_3479": 0.05436559999361634,
+        "manifest_build_10479": 15.861532999901101,
+        "manifest_build_1479": 3.280443700030446,
+        "manifest_build_3479": 6.191963199991733,
+        "read_10479": 2.0229392999317497,
+        "read_1479": 0.633568299934268,
+        "read_3479": 0.9472936000674963,
+        "read_active_10479": 2.0251480999868363,
+        "read_active_1479": 0.5408294999506325,
+        "read_active_3479": 0.7912910000886768,
+        "validate_10479": 5.271419199882075,
+        "validate_1479": 1.513501799898222,
+        "validate_3479": 2.276750999968499,
+        "verify_10479": 3.8066969998180866,
+        "verify_1479": 1.1469332000706345,
+        "verify_3479": 1.7478008000180125
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "run": {
+      "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+      "research": "3faa5d660f5d834c167ab37b48c7681482b4b2c4",
+      "collector": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+      "working": false,
+      "jobs": [
+        "bench",
+        "large"
+      ]
+    }
+  },
+  "base2": {
+    "benchmark": {
+      "schema": "0011_hardening",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.5692,
+        "authorize_2": 0.7049,
+        "authorize_5": 1.1366,
+        "history": 1.8448,
+        "identity": 0.8116,
+        "provenance": 299.2994,
+        "release_orgs": 197.2022,
+        "snapshot": 37.5911
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.825,
+            "samples": [
+              7.646,
+              7.907,
+              7.74,
+              7.924,
+              7.678,
+              7.975,
+              9.207,
+              7.743
+            ]
+          },
+          "_lab_entity": {
+            "median": 194.832,
+            "samples": [
+              197.626,
+              197.926,
+              195.991,
+              193.922,
+              190.768,
+              195.742,
+              189.336,
+              193.456
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 62.581500000000005,
+            "samples": [
+              62.56,
+              61.98,
+              72.696,
+              62.287,
+              64.221,
+              65.148,
+              62.334,
+              62.603
+            ]
+          },
+          "_selection": {
+            "median": 40.032,
+            "samples": [
+              39.498,
+              41.415,
+              40.062,
+              40.002,
+              43.067,
+              39.903,
+              39.461,
+              41.165
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        42.43,
+        36.98,
+        37.037,
+        36.672,
+        47.067
+      ],
+      "database_bytes": 25582615,
+      "wal_bytes_import_publish": 15060992,
+      "import_seconds": 16.13790070009418,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 62478,
+        "release_orgs": 52012,
+        "snapshot": 3724
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 4.800748500041664,
+        "activate_1479": 1.286850299919024,
+        "activate_3479": 2.0472733001224697,
+        "create_designations_10479": 8.511609199922532,
+        "create_designations_3479": 2.4373236999381334,
+        "create_release_10479": 0.013584899948909879,
+        "create_release_1479": 0.015222600195556879,
+        "create_release_3479": 0.012324500130489469,
+        "digest_10479": 0.15071700001135468,
+        "digest_1479": 0.028384500183165073,
+        "digest_3479": 0.05326099996455014,
+        "manifest_build_10479": 15.880706700030714,
+        "manifest_build_1479": 3.4290889999829233,
+        "manifest_build_3479": 5.986144799971953,
+        "read_10479": 2.0229033001232892,
+        "read_1479": 0.6573101999238133,
+        "read_3479": 0.9521795001346618,
+        "read_active_10479": 1.9697570998687297,
+        "read_active_1479": 0.5171922000590712,
+        "read_active_3479": 0.7956034999806434,
+        "validate_10479": 5.059472199995071,
+        "validate_1479": 1.5283840999472886,
+        "validate_3479": 2.244562800042331,
+        "verify_10479": 3.6854628000874072,
+        "verify_1479": 1.1035730999428779,
+        "verify_3479": 1.6280255999881774
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "run": {
+      "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+      "research": "3faa5d660f5d834c167ab37b48c7681482b4b2c4",
+      "collector": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+      "working": false,
+      "jobs": [
+        "bench",
+        "large"
+      ]
+    }
+  },
+  "repeat": {
+    "benchmark": {
+      "schema": "0017_temporal_basis",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.3535,
+        "authorize_2": 0.4722,
+        "authorize_5": 0.8408,
+        "history": 2.4061,
+        "identity": 1.0148,
+        "provenance": 76.3483,
+        "release_orgs": 201.4675,
+        "snapshot": 32.3536
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.5785,
+            "samples": [
+              7.536,
+              7.592,
+              7.49,
+              8.364,
+              8.5,
+              7.869,
+              7.488,
+              7.565
+            ]
+          },
+          "_lab_entity": {
+            "median": 22.1075,
+            "samples": [
+              21.956,
+              22.419,
+              22.672,
+              21.939,
+              22.259,
+              22.286,
+              21.875,
+              21.905
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 81.0015,
+            "samples": [
+              81.636,
+              79.425,
+              81.205,
+              81.206,
+              80.248,
+              80.798,
+              84.412,
+              80.573
+            ]
+          },
+          "_selection": {
+            "median": 34.1545,
+            "samples": [
+              37.016,
+              43.319,
+              34.157,
+              33.765,
+              34.026,
+              34.152,
+              33.363,
+              36.617
+            ]
+          }
+        },
+        "selection_12": {
+          "_lab_selection_12": {
+            "median": 62.5595,
+            "samples": [
+              59.227,
+              60.595,
+              60.397,
+              60.461,
+              68.346,
+              76.156,
+              69.149,
+              64.524
+            ]
+          },
+          "_selection": {
+            "median": 34.0205,
+            "samples": [
+              34.535,
+              33.301,
+              34.583,
+              33.506,
+              32.407,
+              34.68,
+              33.421,
+              36.536
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        40.423,
+        46.838,
+        41.279,
+        41.384,
+        46.129
+      ],
+      "database_bytes": 38665239,
+      "wal_bytes_import_publish": 27435544,
+      "import_seconds": 14.902068099938333,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 1139,
+        "release_orgs": 52930,
+        "snapshot": 906
+      },
+      "receipt_snapshot": {
+        "claim_links": 1459,
+        "contract": "receipt-set-v1",
+        "count": 1459,
+        "exact_membership": true,
+        "unknown_claim_periods": 1459,
+        "unknown_periods": 1459,
+        "verified_ms": [
+          16.997,
+          17.126,
+          16.735,
+          18.13,
+          22.684
+        ]
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 3.2283065000083297,
+        "activate_1479": 1.2039241001475602,
+        "activate_3479": 1.7063473002053797,
+        "create_designations_10479": 7.873763999901712,
+        "create_designations_3479": 2.3551217999774963,
+        "create_release_10479": 0.012916899984702468,
+        "create_release_1479": 0.016745399916544557,
+        "create_release_3479": 0.013104799902066588,
+        "digest_10479": 0.1450413998682052,
+        "digest_1479": 0.028571200091391802,
+        "digest_3479": 0.05542410002090037,
+        "manifest_build_10479": 13.18358499999158,
+        "manifest_build_1479": 2.553384799975902,
+        "manifest_build_3479": 5.013765000039712,
+        "read_10479": 1.4566136000212282,
+        "read_1479": 0.6850546998903155,
+        "read_3479": 0.7982423000503331,
+        "read_active_10479": 1.3153791001532227,
+        "read_active_1479": 0.582997600082308,
+        "read_active_3479": 0.7012168001383543,
+        "validate_10479": 3.325501099927351,
+        "validate_1479": 1.2351593000348657,
+        "validate_3479": 1.7124578999355435,
+        "verify_10479": 2.9333405001088977,
+        "verify_1479": 0.9958760999143124,
+        "verify_3479": 1.3683060000184923
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "run": {
+      "working": false,
+      "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+      "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+      "jobs": [
+        "bench",
+        "large"
+      ],
+      "seed": 513
+    }
+  }
+}

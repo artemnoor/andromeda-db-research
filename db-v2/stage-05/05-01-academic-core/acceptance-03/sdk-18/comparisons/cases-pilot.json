@@ -1,0 +1,45 @@
+{
+  "failure_markers": {
+    "test_additive_package_corrections_and_new_rows_replay": "assert (False)",
+    "test_describe_preserves_cursor_rows": "assert None == {'saved': 2}",
+    "test_future_receipt_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_future_replacement_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_load_books_without_rewriting_shelves_and_correct_one_book": "assert False"
+  },
+  "files": {
+    "test_0513_evolve.py": "ae693ef01d6ea573b587ce6ac287ae40a54275854df51fe15b2bda5d5a3a5495",
+    "test_0513_incremental.py": "71270f44c568c709eecdbc7ec64f9410b3b5f3262d70a7cb6daa5e1af91cd68f",
+    "test_0513_operational_edges.py": "b107fbb23e100e3056fd8bb101a2584459999b5521bdc3fe0db55373df40917e",
+    "test_0513_temporal_basis.py": "ca585fbead713fc28dd9035fb302fff756dcc4bfb8dcbdb0a9bdf0bb966b2499"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_additive_package_corrections_and_new_rows_replay": "FAILED",
+        "test_describe_preserves_cursor_rows": "FAILED",
+        "test_future_receipt_cannot_be_withdrawn_before_recording": "FAILED",
+        "test_future_replacement_cannot_be_withdrawn_before_recording": "FAILED",
+        "test_load_books_without_rewriting_shelves_and_correct_one_book": "FAILED"
+      },
+      "trees": {
+        "product": "28c81f8803fce669b88b98e9f133fc96e72620fb",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_additive_package_corrections_and_new_rows_replay": "PASSED",
+        "test_describe_preserves_cursor_rows": "PASSED",
+        "test_future_receipt_cannot_be_withdrawn_before_recording": "PASSED",
+        "test_future_replacement_cannot_be_withdrawn_before_recording": "PASSED",
+        "test_load_books_without_rewriting_shelves_and_correct_one_book": "PASSED"
+      },
+      "trees": {
+        "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    }
+  ]
+}

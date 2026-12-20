@@ -1,0 +1,63 @@
+{
+  "observed": {
+    "academic_unchanged": true,
+    "campus_entries": [
+      2,
+      6,
+      7
+    ],
+    "confirmed_replays": 3,
+    "current": {
+      "campus": 1,
+      "ext_event": 1,
+      "ext_helpdesk": 1,
+      "ext_service": 2,
+      "ext_venue": 1,
+      "organization": 1
+    },
+    "effects": [
+      {
+        "INSERT": 1,
+        "REUSE": 1
+      },
+      {
+        "INSERT": 1,
+        "REUSE": 1
+      },
+      {
+        "INSERT": 2,
+        "REUSE": 2
+      }
+    ],
+    "file_media_types": [
+      "application/x-ndjson",
+      "text/tab-separated-values",
+      "text/tab-separated-values"
+    ],
+    "historical_reads": 4,
+    "maps": [
+      "ext_helpdesk@1",
+      "ext_service@1",
+      "ext_service@2"
+    ],
+    "postgres": "16.12",
+    "receipt_counts": [
+      0,
+      8,
+      15
+    ],
+    "receipts": 20,
+    "synthetic": true,
+    "typed_revisions": {
+      "ext_helpdesk": 1,
+      "ext_service": 3
+    },
+    "verified": 5,
+    "verified_file_captures": 3
+  },
+  "trees": {
+    "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+    "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+    "working": false
+  }
+}

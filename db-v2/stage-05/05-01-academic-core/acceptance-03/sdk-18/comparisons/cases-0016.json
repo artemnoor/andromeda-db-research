@@ -1,0 +1,90 @@
+{
+  "failure_markers": {
+    "test_academic_receipt_must_apply_to_release[claim]": "assert 'known' == 'unknown'",
+    "test_academic_receipt_must_apply_to_release[future]": "accepted an inapplicable receipt",
+    "test_academic_receipt_must_apply_to_release[outside]": "accepted an inapplicable receipt",
+    "test_claim_finish_replay_with_mapping_rows": "KeyError: 0",
+    "test_competing_replacements_are_visible_but_not_publishable": "'ambiguous'",
+    "test_cycle_guard_uses_both_axes_and_displacement": "CheckViolation: administrative_cycle",
+    "test_describe_preserves_cursor_rows": "KeyError: 0",
+    "test_finish_during_open_writer_fails_without_waiting[editor]": "LockNotAvailable",
+    "test_finish_during_open_writer_fails_without_waiting[importer]": "LockNotAvailable",
+    "test_future_receipt_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_future_replacement_cannot_be_withdrawn_before_recording": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_recode_respects_predecessor_knowledge_time": "DID NOT RAISE <class 'psycopg.errors.CheckViolation'>",
+    "test_relation_timed_replacement": "displaced relation in current snapshot",
+    "test_repeatable_read_must_retry_a_concurrent_relation_change": "DID NOT RAISE <class 'psycopg.errors.SerializationFailure'>",
+    "test_replacement_is_transitive_across_shorter_windows": "Left contains 1 more item",
+    "test_same_source_label_has_distinct_evidence": "scope_mismatch",
+    "test_source_columns_form_one_key": "ContractError: key column not found",
+    "test_split_normalizes_equivalent_uuid_spellings": "Target outside reservation",
+    "test_transitive_receipt_correction_uses_the_same_date_as_the_reader": "wrong receipt after correction",
+    "test_typed_delivery_and_publication_keep_application_row_factory": "KeyError: 0"
+  },
+  "files": {
+    "test_0513_add_table.py": "c6812f531b967722a7048599a4e49361aa8329d0ce379c48147acf6841f68777",
+    "test_0513_composite_keys.py": "a667667a5023f8fdcfe12b13b3e5a790b87281b4cc561df9e49b84c89cff3906",
+    "test_0513_operational_edges.py": "b107fbb23e100e3056fd8bb101a2584459999b5521bdc3fe0db55373df40917e",
+    "test_0513_temporal_basis.py": "ca585fbead713fc28dd9035fb302fff756dcc4bfb8dcbdb0a9bdf0bb966b2499"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_academic_receipt_must_apply_to_release[claim]": "FAILED",
+        "test_academic_receipt_must_apply_to_release[future]": "FAILED",
+        "test_academic_receipt_must_apply_to_release[outside]": "FAILED",
+        "test_claim_finish_replay_with_mapping_rows": "FAILED",
+        "test_competing_replacements_are_visible_but_not_publishable": "FAILED",
+        "test_cycle_guard_uses_both_axes_and_displacement": "FAILED",
+        "test_describe_preserves_cursor_rows": "FAILED",
+        "test_finish_during_open_writer_fails_without_waiting[editor]": "FAILED",
+        "test_finish_during_open_writer_fails_without_waiting[importer]": "FAILED",
+        "test_future_receipt_cannot_be_withdrawn_before_recording": "FAILED",
+        "test_future_replacement_cannot_be_withdrawn_before_recording": "FAILED",
+        "test_recode_respects_predecessor_knowledge_time": "FAILED",
+        "test_relation_timed_replacement": "FAILED",
+        "test_repeatable_read_must_retry_a_concurrent_relation_change": "FAILED",
+        "test_replacement_is_transitive_across_shorter_windows": "FAILED",
+        "test_same_source_label_has_distinct_evidence": "FAILED",
+        "test_source_columns_form_one_key": "FAILED",
+        "test_split_normalizes_equivalent_uuid_spellings": "FAILED",
+        "test_transitive_receipt_correction_uses_the_same_date_as_the_reader": "FAILED",
+        "test_typed_delivery_and_publication_keep_application_row_factory": "FAILED"
+      },
+      "trees": {
+        "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_academic_receipt_must_apply_to_release[claim]": "PASSED",
+        "test_academic_receipt_must_apply_to_release[future]": "PASSED",
+        "test_academic_receipt_must_apply_to_release[outside]": "PASSED",
+        "test_claim_finish_replay_with_mapping_rows": "PASSED",
+        "test_competing_replacements_are_visible_but_not_publishable": "PASSED",
+        "test_cycle_guard_uses_both_axes_and_displacement": "PASSED",
+        "test_describe_preserves_cursor_rows": "PASSED",
+        "test_finish_during_open_writer_fails_without_waiting[editor]": "PASSED",
+        "test_finish_during_open_writer_fails_without_waiting[importer]": "PASSED",
+        "test_future_receipt_cannot_be_withdrawn_before_recording": "PASSED",
+        "test_future_replacement_cannot_be_withdrawn_before_recording": "PASSED",
+        "test_recode_respects_predecessor_knowledge_time": "PASSED",
+        "test_relation_timed_replacement": "PASSED",
+        "test_repeatable_read_must_retry_a_concurrent_relation_change": "PASSED",
+        "test_replacement_is_transitive_across_shorter_windows": "PASSED",
+        "test_same_source_label_has_distinct_evidence": "PASSED",
+        "test_source_columns_form_one_key": "PASSED",
+        "test_split_normalizes_equivalent_uuid_spellings": "PASSED",
+        "test_transitive_receipt_correction_uses_the_same_date_as_the_reader": "PASSED",
+        "test_typed_delivery_and_publication_keep_application_row_factory": "PASSED"
+      },
+      "trees": {
+        "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    }
+  ]
+}

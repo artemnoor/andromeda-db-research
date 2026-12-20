@@ -1,0 +1,48 @@
+{
+  "trees": {
+    "working": false,
+    "product": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+    "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e"
+  },
+  "mode": "bounded",
+  "head": "0011_hardening",
+  "postgres": "16.12",
+  "result": {
+    "entries": 1479,
+    "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+    "seconds": [
+      {
+        "draft": 0.22,
+        "upload": 2.525,
+        "validate": 1.7821,
+        "activate": 1.4433,
+        "active": 0.7117,
+        "verify": 1.2017
+      },
+      {
+        "draft": 0.2226,
+        "upload": 2.4917,
+        "validate": 1.8002,
+        "activate": 1.4412,
+        "active": 0.6879,
+        "verify": 1.1918
+      },
+      {
+        "draft": 0.2341,
+        "upload": 2.7134,
+        "validate": 1.9194,
+        "activate": 1.5376,
+        "active": 0.6767,
+        "verify": 1.2029
+      }
+    ],
+    "medians": {
+      "draft": 0.2226,
+      "upload": 2.525,
+      "validate": 1.8002,
+      "activate": 1.4433,
+      "active": 0.6879,
+      "verify": 1.2017
+    }
+  }
+}

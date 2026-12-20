@@ -1,0 +1,39 @@
+{
+  "failure_markers": {
+    "test_add_relationship_without_changing_original_header": "ContractError: a composite key needs at least two distinct column names",
+    "test_bound_writer_matches_normalized_organization": "ValueError: run writer must match the organization and operation",
+    "test_one_column_as_business_key_and_link[link-key]": "ContractError: a composite link requires NAME TABLE and two or more headers",
+    "test_one_column_as_business_key_and_link[link]": "ContractError: expected a new, unmapped column"
+  },
+  "files": {
+    "test_0513_source_links.py": "86754f1a0382f94632c63667c93cbf6339a1c4ca88605592a33295469115c692"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_add_relationship_without_changing_original_header": "FAILED",
+        "test_bound_writer_matches_normalized_organization": "FAILED",
+        "test_one_column_as_business_key_and_link[link-key]": "FAILED",
+        "test_one_column_as_business_key_and_link[link]": "FAILED"
+      },
+      "trees": {
+        "product": "723adedfc439d3f744a1d5190eb281f2e8233ab8",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_add_relationship_without_changing_original_header": "PASSED",
+        "test_bound_writer_matches_normalized_organization": "PASSED",
+        "test_one_column_as_business_key_and_link[link-key]": "PASSED",
+        "test_one_column_as_business_key_and_link[link]": "PASSED"
+      },
+      "trees": {
+        "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    }
+  ]
+}

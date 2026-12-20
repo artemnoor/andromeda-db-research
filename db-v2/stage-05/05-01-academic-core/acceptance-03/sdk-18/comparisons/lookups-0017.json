@@ -1,0 +1,32 @@
+{
+  "trees": {
+    "working": false,
+    "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+    "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e"
+  },
+  "mode": "lookups",
+  "head": "0017_temporal_basis",
+  "postgres": "16.12",
+  "result": {
+    "synthetic": 4096,
+    "samples": [
+      {
+        "rows": 256,
+        "visited": 512,
+        "seconds": 0.2583
+      },
+      {
+        "rows": 1024,
+        "visited": 2048,
+        "seconds": 1.0856
+      },
+      {
+        "rows": 4096,
+        "visited": 8192,
+        "seconds": 6.3162
+      }
+    ],
+    "replay_visited": 4096,
+    "exact_set": true
+  }
+}

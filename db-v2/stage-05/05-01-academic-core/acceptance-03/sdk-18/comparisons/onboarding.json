@@ -1,0 +1,52 @@
+{
+  "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+  "offline": {
+    "variants": {
+      "depths": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "widths": [
+        1,
+        2,
+        3
+      ],
+      "seed": 513,
+      "packages": 12,
+      "types": 111,
+      "rows_per_order": 555,
+      "links_per_order": 495,
+      "no_partial_draft": 12,
+      "orders": 2
+    },
+    "version": "0.2.0.dev18",
+    "commands_in_quickstart": 21,
+    "preview_sizes": [
+      4,
+      2,
+      2,
+      4,
+      5,
+      7,
+      5,
+      4,
+      8
+    ],
+    "install_calls": 3,
+    "schema_checked": true,
+    "overwrite_rejected": 12,
+    "drafted_together": 3,
+    "linked_scalar_and_composite": true,
+    "composite_keys": 3,
+    "binding_preview": {
+      "matched": 2,
+      "new": 2,
+      "outside_input": 0
+    },
+    "expanded_install_calls": 4,
+    "earlier_contracts_kept": 3,
+    "unbound_write_plan_rejected": true
+  }
+}

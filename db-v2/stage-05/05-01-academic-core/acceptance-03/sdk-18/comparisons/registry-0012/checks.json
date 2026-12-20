@@ -1,0 +1,8 @@
+{
+  "registry": {
+    "tests": [
+      "test_paired_registry"
+    ],
+    "seconds": 57.89
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "files": {
+    "test_0513_identifier_consistency.py": "819529e2bfa7cfcd79c04d42f262902bb738c169c22fedea040e279d7fa72231",
+    "test_0513_receipt_keys.py": "9eb2e4a4459925c9c474c9fb91258be833ca4aee87eb842c713e675528aa1c11",
+    "test_0513_source_names.py": "125a6d3c937193b060abfd871df5aaf46b7707c7401647e2d23c23781a919b75"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_direct_and_recode_agree_on_periods[False-True-reuse_after_period]": "FAILED",
+        "test_direct_and_recode_agree_on_periods[True-False-review_required_unknown_period]": "FAILED",
+        "test_long_acyclic_lineage_has_no_arbitrary_cutoff": "FAILED",
+        "test_only_overlapping_rows_determine_the_conflict_owner": "FAILED",
+        "test_optional_only_schema_requires_a_nonempty_object": "FAILED",
+        "test_previous_primary_receipts_are_not_rewritten_or_guessed": "FAILED",
+        "test_primary_evidence_replay_keeps_the_selected_link[both]": "FAILED",
+        "test_primary_evidence_replay_keeps_the_selected_link[claim]": "FAILED",
+        "test_source_namespace_is_explicit_stable_and_unambiguous": "FAILED",
+        "test_two_sources_can_reuse_a_layout_and_link_the_right_objects": "FAILED",
+        "test_two_sources_share_a_target_only_when_explicit": "FAILED"
+      },
+      "trees": {
+        "product": "ca2276fd8689e73a39c0e8e537486e6e1f28ffbe",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_direct_and_recode_agree_on_periods[False-True-reuse_after_period]": "PASSED",
+        "test_direct_and_recode_agree_on_periods[True-False-review_required_unknown_period]": "PASSED",
+        "test_long_acyclic_lineage_has_no_arbitrary_cutoff": "PASSED",
+        "test_only_overlapping_rows_determine_the_conflict_owner": "PASSED",
+        "test_optional_only_schema_requires_a_nonempty_object": "PASSED",
+        "test_previous_primary_receipts_are_not_rewritten_or_guessed": "PASSED",
+        "test_primary_evidence_replay_keeps_the_selected_link[both]": "PASSED",
+        "test_primary_evidence_replay_keeps_the_selected_link[claim]": "PASSED",
+        "test_source_namespace_is_explicit_stable_and_unambiguous": "PASSED",
+        "test_two_sources_can_reuse_a_layout_and_link_the_right_objects": "PASSED",
+        "test_two_sources_share_a_target_only_when_explicit": "PASSED"
+      },
+      "trees": {
+        "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+        "research": "fdd8af661c0347bcc4efd9e0a44b888b86e7f37e",
+        "working": false
+      }
+    }
+  ]
+}
