@@ -1,0 +1,267 @@
+{
+  "all_receipts_assert_receipt_checked": 1459,
+  "complete_chain_count": 1459,
+  "counts": {
+    "accepted_fact_claims": 1459,
+    "accepted_fact_scopes": 1459,
+    "accepted_facts": 1459,
+    "canonical_total": 389,
+    "claims": 1459,
+    "evidence_links": 1459,
+    "external_identifiers": 390,
+    "observations": 412,
+    "quarantined_total": 21,
+    "relations": 226,
+    "release_entries": 1479,
+    "source_rows_total": 410,
+    "taxonomy_categories": 38,
+    "taxonomy_versions": 2
+  },
+  "roundtrip": {
+    "checked": 1096,
+    "errors": [],
+    "ok": true
+  },
+  "unknowns_preserved": {
+    "direction_level_not_stated": 53,
+    "direction_status_unknown": 53,
+    "implementation_campus_unverified": 0,
+    "implementation_language_null_not_stated": 106,
+    "implementation_standard_null_unverified": 106,
+    "implementation_study_form_null_not_stated": 53,
+    "org_unit_code_null_not_stated": 0,
+    "profile_code_null_not_stated": 0,
+    "program_first_admission_year_null": 152,
+    "program_status_unknown": 152,
+    "quarantine_reasons": {
+      "missing_program_reference": 21
+    },
+    "quarantine_rows": 21,
+    "unit_unknown_administrative_parent": 77
+  },
+  "entries_by_kind": [
+    {
+      "entries": 1,
+      "entries_with_any_receipt": 1,
+      "kind": "campus"
+    },
+    {
+      "entries": 153,
+      "entries_with_any_receipt": 0,
+      "kind": "designation"
+    },
+    {
+      "entries": 53,
+      "entries_with_any_receipt": 53,
+      "kind": "direction"
+    },
+    {
+      "entries": 106,
+      "entries_with_any_receipt": 106,
+      "kind": "implementation"
+    },
+    {
+      "entries": 106,
+      "entries_with_any_receipt": 0,
+      "kind": "implementation_campus"
+    },
+    {
+      "entries": 108,
+      "entries_with_any_receipt": 0,
+      "kind": "implementation_unit"
+    },
+    {
+      "entries": 226,
+      "entries_with_any_receipt": 0,
+      "kind": "org_relation"
+    },
+    {
+      "entries": 77,
+      "entries_with_any_receipt": 77,
+      "kind": "org_unit"
+    },
+    {
+      "entries": 1,
+      "entries_with_any_receipt": 1,
+      "kind": "organization"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 152,
+      "kind": "profile"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 152,
+      "kind": "program"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 0,
+      "kind": "program_owner"
+    },
+    {
+      "entries": 152,
+      "entries_with_any_receipt": 0,
+      "kind": "program_unit"
+    },
+    {
+      "entries": 38,
+      "entries_with_any_receipt": 38,
+      "kind": "taxonomy_category"
+    },
+    {
+      "entries": 2,
+      "entries_with_any_receipt": 2,
+      "kind": "taxonomy_version"
+    }
+  ],
+  "receipts_by_kind": [
+    {
+      "distinct_predicates": 2,
+      "kind": "campus",
+      "receipts": 2
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "direction",
+      "receipts": 159
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "implementation",
+      "receipts": 265
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "org_unit",
+      "receipts": 231
+    },
+    {
+      "distinct_predicates": 2,
+      "kind": "organization",
+      "receipts": 2
+    },
+    {
+      "distinct_predicates": 2,
+      "kind": "profile",
+      "receipts": 304
+    },
+    {
+      "distinct_predicates": 3,
+      "kind": "program",
+      "receipts": 456
+    },
+    {
+      "distinct_predicates": 1,
+      "kind": "taxonomy_category",
+      "receipts": 38
+    },
+    {
+      "distinct_predicates": 1,
+      "kind": "taxonomy_version",
+      "receipts": 2
+    }
+  ],
+  "non_null_canonical_fields_without_predicate_receipt": {
+    "campus": {
+      "city": 1,
+      "name_status": 1
+    },
+    "direction": {
+      "level_code": 53,
+      "qualification_label_observed": 53
+    },
+    "implementation": {
+      "campus_state": 106,
+      "duration_text": 106,
+      "language_status": 106,
+      "profile_id": 106,
+      "program_id": 106,
+      "standard_state": 106,
+      "study_form_status": 106
+    },
+    "org_unit": {
+      "branch_status": 77,
+      "description": 77,
+      "official_code_status": 77,
+      "unit_type_code": 77
+    },
+    "organization": {
+      "official_site": 1,
+      "organization_kind": 1
+    },
+    "profile": {
+      "profile_code_status": 152,
+      "profile_kind": 152,
+      "program_id": 152,
+      "status": 152
+    },
+    "program": {
+      "description": 147
+    },
+    "taxonomy_category": {
+      "definition": 38,
+      "name": 38,
+      "ordinal": 38,
+      "taxonomy_version_id": 38
+    },
+    "taxonomy_version": {
+      "definition_digest": 2,
+      "published_at": 2,
+      "status": 2,
+      "taxonomy_id": 2
+    }
+  },
+  "manifest_digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+  "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+  "evidence": {
+    "contract": "basis-v2",
+    "predicate_fields": 1459,
+    "predicates": {
+      "campus": [
+        "name",
+        "status"
+      ],
+      "direction": [
+        "name",
+        "official_code",
+        "status"
+      ],
+      "implementation": [
+        "admission_year",
+        "language",
+        "status",
+        "study_form"
+      ],
+      "org_unit": [
+        "name",
+        "official_code",
+        "status"
+      ],
+      "organization": [
+        "official_name",
+        "status"
+      ],
+      "profile": [
+        "name",
+        "profile_code"
+      ],
+      "program": [
+        "first_admission_year",
+        "name",
+        "program_kind",
+        "status"
+      ],
+      "taxonomy_category": [
+        "code"
+      ],
+      "taxonomy_version": [
+        "version_label"
+      ]
+    },
+    "row_fields": 2075,
+    "structural_rows": 897,
+    "unclassified": 0
+  }
+}

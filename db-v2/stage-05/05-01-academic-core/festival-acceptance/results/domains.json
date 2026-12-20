@@ -1,0 +1,46 @@
+{
+  "academic": 1479,
+  "academic_digest_unchanged": true,
+  "bounded": 5,
+  "bounded_replay_equal": true,
+  "campus": 2,
+  "channels": 2,
+  "contracts": 4,
+  "exhibitions": 25,
+  "history": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "kinds": 3,
+  "museum": 211,
+  "objects": 216,
+  "owners": 2,
+  "receipt_counts": {
+    "academic_after": 1459,
+    "academic_before": 1459,
+    "bounded": 17,
+    "campus": 0,
+    "exhibit_after": 93,
+    "exhibit_before": 92,
+    "museum": 822
+  },
+  "receipts": 856,
+  "seconds": {
+    "collection-1": 3.2637,
+    "exhibit-1": 0.6007,
+    "exhibit-2": 0.5881,
+    "install": 0.1472,
+    "lecture": 0.9981,
+    "museum-control": 8.4534,
+    "museum-control-after": 7.6007,
+    "replay": 2.7458,
+    "tour": 0.3411,
+    "tour-copy": 0.3337,
+    "write": 9.8681
+  },
+  "versions": 217
+}

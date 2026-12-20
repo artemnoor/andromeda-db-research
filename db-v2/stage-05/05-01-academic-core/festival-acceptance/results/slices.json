@@ -1,0 +1,22 @@
+{
+  "itmo": {
+    "input_sha256": "f17b8cccfa3a5bea18e88bf78b821cee12ec98c2b9545c6dae38fc1e3af62f06",
+    "objects": {
+      "organization": 1,
+      "direction": 1,
+      "program": 2
+    },
+    "entries": 6,
+    "input_entities": 28
+  },
+  "urfu": {
+    "input_sha256": "7c0870975993b555e61d7d8e10986efc365316b80a12cf6a99d02ff409e56253",
+    "objects": {
+      "organization": 1,
+      "direction": 2,
+      "program": 2
+    },
+    "entries": 7,
+    "input_entities": 26
+  }
+}

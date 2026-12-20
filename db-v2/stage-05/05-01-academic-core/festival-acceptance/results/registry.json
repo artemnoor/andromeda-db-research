@@ -1,0 +1,195 @@
+{
+  "revision": "0017_temporal_basis",
+  "samples": [
+    {
+      "installed_seconds": 0.1103,
+      "kinds": 1,
+      "published": {
+        "active_ms": 186.347,
+        "additional_relations": 1,
+        "full": {
+          "execution_ms": 13.528,
+          "median_ms": 15.1699,
+          "planning_ms": 0.077,
+          "samples_ms": [
+            14.6312,
+            14.4401,
+            15.5623,
+            14.5649,
+            15.1699,
+            16.5171,
+            15.3375
+          ]
+        },
+        "point": {
+          "execution_ms": 0.167,
+          "median_ms": 0.4355,
+          "planning_ms": 0.057,
+          "samples_ms": [
+            0.6551,
+            0.4478,
+            0.4232,
+            0.4292,
+            0.4355,
+            0.4574,
+            0.4157
+          ]
+        },
+        "verify_ms": 535.498
+      },
+      "verified": 128
+    },
+    {
+      "installed_seconds": 0.3983,
+      "kinds": 32,
+      "published": {
+        "active_ms": 175.576,
+        "additional_relations": 1,
+        "full": {
+          "execution_ms": 16.81,
+          "median_ms": 15.6394,
+          "planning_ms": 0.072,
+          "samples_ms": [
+            16.6317,
+            14.4959,
+            14.8735,
+            17.2737,
+            15.6164,
+            16.7409,
+            15.6394
+          ]
+        },
+        "point": {
+          "execution_ms": 0.15,
+          "median_ms": 0.4223,
+          "planning_ms": 0.054,
+          "samples_ms": [
+            0.4937,
+            0.3836,
+            0.4339,
+            0.4223,
+            0.4193,
+            0.3598,
+            0.4351
+          ]
+        },
+        "verify_ms": 582.578
+      },
+      "verified": 128
+    },
+    {
+      "installed_seconds": 0.3797,
+      "kinds": 64,
+      "published": {
+        "active_ms": 171.637,
+        "additional_relations": 1,
+        "full": {
+          "execution_ms": 12.768,
+          "median_ms": 14.5268,
+          "planning_ms": 0.052,
+          "samples_ms": [
+            14.1105,
+            13.3145,
+            15.1444,
+            15.2086,
+            14.4079,
+            14.5808,
+            14.5268
+          ]
+        },
+        "point": {
+          "execution_ms": 0.151,
+          "median_ms": 0.4398,
+          "planning_ms": 0.056,
+          "samples_ms": [
+            0.5353,
+            0.4839,
+            0.9339,
+            0.4315,
+            0.4278,
+            0.401,
+            0.4398
+          ]
+        },
+        "verify_ms": 577.265
+      },
+      "verified": 128
+    },
+    {
+      "installed_seconds": 0.6868,
+      "kinds": 128,
+      "published": {
+        "active_ms": 210.623,
+        "additional_relations": 1,
+        "full": {
+          "execution_ms": 13.785,
+          "median_ms": 16.6132,
+          "planning_ms": 0.072,
+          "samples_ms": [
+            16.9059,
+            16.1878,
+            17.0283,
+            15.6467,
+            15.3066,
+            17.6452,
+            16.6132
+          ]
+        },
+        "point": {
+          "execution_ms": 0.178,
+          "median_ms": 0.4607,
+          "planning_ms": 0.059,
+          "samples_ms": [
+            0.5195,
+            0.4649,
+            0.471,
+            0.4487,
+            0.4143,
+            0.4607,
+            0.3844
+          ]
+        },
+        "verify_ms": 568.849
+      },
+      "verified": 128
+    },
+    {
+      "installed_seconds": 1.2823,
+      "kinds": 256,
+      "published": {
+        "active_ms": 190.667,
+        "additional_relations": 1,
+        "full": {
+          "execution_ms": 13.214,
+          "median_ms": 14.986,
+          "planning_ms": 0.075,
+          "samples_ms": [
+            14.9083,
+            15.7478,
+            14.5869,
+            16.7498,
+            14.986,
+            15.2112,
+            14.7403
+          ]
+        },
+        "point": {
+          "execution_ms": 0.154,
+          "median_ms": 0.451,
+          "planning_ms": 0.058,
+          "samples_ms": [
+            0.5069,
+            0.5427,
+            0.4094,
+            0.3932,
+            0.4388,
+            0.451,
+            0.4645
+          ]
+        },
+        "verify_ms": 789.164
+      },
+      "verified": 128
+    }
+  ]
+}
