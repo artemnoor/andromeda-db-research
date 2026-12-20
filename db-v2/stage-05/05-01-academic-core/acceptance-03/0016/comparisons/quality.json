@@ -1,0 +1,31 @@
+{
+  "baseline_counts": {
+    "C408": 4,
+    "DTZ011": 8,
+    "F401": 53,
+    "F541": 1,
+    "F841": 19,
+    "I001": 39,
+    "PLW1510": 4,
+    "RUF012": 76,
+    "RUF022": 1,
+    "RUF059": 1,
+    "RUF100": 1,
+    "SIM103": 1,
+    "SIM117": 3,
+    "UP012": 1,
+    "UP035": 1
+  },
+  "before": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+  "current": 0,
+  "immutable_only": {
+    "andromeda_db2/migrations/versions/0001_foundation.py": "F401",
+    "andromeda_db2/migrations/versions/0002_org_core.py": "F401",
+    "andromeda_db2/migrations/versions/0003_academic.py": "F401",
+    "andromeda_db2/migrations/versions/0004_identity_provenance.py": "F401",
+    "andromeda_db2/migrations/versions/0005_publication.py": "F401",
+    "andromeda_db2/migrations/versions/0006_remediation.py": "F401"
+  },
+  "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+  "tool": "ruff 0.16.10"
+}

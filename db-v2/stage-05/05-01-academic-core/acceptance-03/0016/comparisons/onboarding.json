@@ -1,0 +1,21 @@
+{
+  "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+  "offline": {
+    "version": "0.2.0.dev16",
+    "commands_in_quickstart": 13,
+    "preview_sizes": [
+      4,
+      2,
+      2,
+      4,
+      5,
+      7
+    ],
+    "install_calls": 3,
+    "schema_checked": true,
+    "overwrite_rejected": 6,
+    "expanded_install_calls": 4,
+    "earlier_contracts_kept": 3,
+    "unbound_write_plan_rejected": true
+  }
+}

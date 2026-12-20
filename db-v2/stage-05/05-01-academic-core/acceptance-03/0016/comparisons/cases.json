@@ -1,0 +1,45 @@
+{
+  "files": {
+    "test_0513_agreement_scope.py": "6a64edd8840ee564eb0bfa7dbde46bab8695f14973644248f6ab83f639ff76d9",
+    "test_0513_names.py": "f9ec4703612efdf10c47fe0e42987620b81fe39c5d089b081467c2c01c8c0bb5",
+    "test_0513_registry.py": "9e2b3d640d123daa6213bd762d293d06e1d4e6769521186528371ebd0e6b01b1"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_long_reader_does_not_block_installing_an_unrelated_type": "FAILED",
+        "test_non_adjacent_transitive_replacements_preserve_earlier_snapshots": "FAILED",
+        "test_partner_leaves_implementation_after_non_contiguous_correction[False]": "FAILED",
+        "test_partner_leaves_implementation_after_non_contiguous_correction[True]": "FAILED",
+        "test_point_read_opens_only_referenced_storage": "FAILED",
+        "test_short_field_names_in_import_reuse_and_publication[t]": "FAILED",
+        "test_short_field_names_in_import_reuse_and_publication[v]": "FAILED",
+        "test_short_field_names_in_import_reuse_and_publication[x]": "FAILED",
+        "test_short_field_names_in_import_reuse_and_publication[xvt]": "FAILED"
+      },
+      "trees": {
+        "product": "5423b7a610698c7a331e4a76e46748278a3358f5",
+        "research": "d3692b6b284da6a4d3665d4ab11b33db662c94bd",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_long_reader_does_not_block_installing_an_unrelated_type": "PASSED",
+        "test_non_adjacent_transitive_replacements_preserve_earlier_snapshots": "PASSED",
+        "test_partner_leaves_implementation_after_non_contiguous_correction[False]": "PASSED",
+        "test_partner_leaves_implementation_after_non_contiguous_correction[True]": "PASSED",
+        "test_point_read_opens_only_referenced_storage": "PASSED",
+        "test_short_field_names_in_import_reuse_and_publication[t]": "PASSED",
+        "test_short_field_names_in_import_reuse_and_publication[v]": "PASSED",
+        "test_short_field_names_in_import_reuse_and_publication[x]": "PASSED",
+        "test_short_field_names_in_import_reuse_and_publication[xvt]": "PASSED"
+      },
+      "trees": {
+        "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+        "research": "d3692b6b284da6a4d3665d4ab11b33db662c94bd",
+        "working": false
+      }
+    }
+  ]
+}

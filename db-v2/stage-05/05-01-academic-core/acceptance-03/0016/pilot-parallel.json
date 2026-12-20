@@ -1,0 +1,46 @@
+{
+  "kind": "synthetic shared library in one isolated database",
+  "server": "16.12",
+  "scenario": "test_shared_library",
+  "schools": [
+    2,
+    5,
+    10
+  ],
+  "same_labels": true,
+  "distinct_organization_per_worker": true,
+  "start": "thread barrier",
+  "first": {
+    "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "runner": "d3692b6b284da6a4d3665d4ab11b33db662c94bd",
+    "method": "External pytest driver calling test_add_table_after_publication_keeps_original_bindings once per worker. No changes inside the clone.",
+    "failed": 3,
+    "passed": 0,
+    "sqlstate": "23514",
+    "operation": "prv.register_source",
+    "reason": "scope_mismatch",
+    "fixture": "seed_provenance generated one global key for matching labels across organizations"
+  },
+  "second": {
+    "product": "c9cc6a6be2046b334cc9575cfcfb5e8af87920fa",
+    "method": "Isolated testing during development before commit. First repeated the driver, then repeated the product test including accepted_fact_claim and claim joins.",
+    "driver_passed": 3,
+    "extended_suites": [
+      "test_0513_add_table",
+      "test_0513_files",
+      "test_0513_layout"
+    ],
+    "extended_suites_passed": 42,
+    "extended_suites_failed": 0
+  },
+  "difference": "Only the synthetic fixture source key and document issuer changed. Real CapturedFile.store already separates organizations. Publication, ownership checks and typed SQL stayed in force.",
+  "guarantees_per_school": {
+    "subjects": 6,
+    "edges": 4,
+    "activations": 2,
+    "active": 1,
+    "releases_verified": 2,
+    "receipt_set": "exact match from typed SDK results to fact, claim, observation, artifact and source owner"
+  },
+  "scope": "Synthetic row evidence. Captured original file bytes are exercised separately in the files suite. No throughput guarantee."
+}

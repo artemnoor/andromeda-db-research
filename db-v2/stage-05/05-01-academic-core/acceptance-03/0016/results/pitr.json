@@ -1,0 +1,17 @@
+{
+  "postgres": "16.12",
+  "head": "0016_dependencies",
+  "fsync": true,
+  "backup_verified": true,
+  "before_base_releases": 0,
+  "recovered_releases": 1,
+  "entries": 15,
+  "active_payload_equal": true,
+  "digest_equal": true,
+  "verify_before_after": true,
+  "marker_on_primary": 1,
+  "marker_at_target": 0,
+  "promoted_writable": true,
+  "base_and_verify_seconds": 5.795,
+  "start_promote_and_verify_seconds": 2.454
+}

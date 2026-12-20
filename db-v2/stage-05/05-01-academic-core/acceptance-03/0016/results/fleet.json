@@ -1,0 +1,331 @@
+[
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 1,
+    "depth": 0,
+    "entries": 85,
+    "first_entries": 85,
+    "versions": 39,
+    "sources": 2,
+    "programs": 11,
+    "receipts": 124,
+    "first": {
+      "median_ms": 16.31,
+      "samples_ms": [
+        14.88,
+        18.19,
+        16.31
+      ]
+    },
+    "fleet": {
+      "median_ms": 15.05,
+      "samples_ms": [
+        15.85,
+        15.05,
+        14.78
+      ]
+    },
+    "publish_ms": 684.09,
+    "issues": 1,
+    "active": {
+      "median_ms": 21.99,
+      "samples_ms": [
+        24.28,
+        21.99,
+        21.8
+      ]
+    },
+    "auth": {
+      "median_ms": 0.36,
+      "samples_ms": [
+        0.4,
+        0.36,
+        0.36
+      ]
+    },
+    "bytes": 17194007,
+    "elapsed_s": 4.8
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 2,
+    "depth": 0,
+    "entries": 1157,
+    "first_entries": 85,
+    "versions": 501,
+    "sources": 4,
+    "programs": 163,
+    "receipts": 1658,
+    "first": {
+      "median_ms": 15.37,
+      "samples_ms": [
+        15.33,
+        15.37,
+        16.58
+      ]
+    },
+    "fleet": {
+      "median_ms": 38.33,
+      "samples_ms": [
+        38.33,
+        38.33,
+        38.7
+      ]
+    },
+    "publish_ms": 782.49,
+    "issues": 2,
+    "active": {
+      "median_ms": 34.89,
+      "samples_ms": [
+        38.16,
+        34.84,
+        34.89
+      ]
+    },
+    "auth": {
+      "median_ms": 0.53,
+      "samples_ms": [
+        0.56,
+        0.53,
+        0.5
+      ]
+    },
+    "bytes": 25492503,
+    "elapsed_s": 23.5
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 5,
+    "depth": 0,
+    "entries": 2042,
+    "first_entries": 85,
+    "versions": 888,
+    "sources": 10,
+    "programs": 286,
+    "receipts": 2930,
+    "first": {
+      "median_ms": 15.49,
+      "samples_ms": [
+        16.29,
+        15.49,
+        15.14
+      ]
+    },
+    "fleet": {
+      "median_ms": 89.69,
+      "samples_ms": [
+        89.9,
+        89.65,
+        89.69
+      ]
+    },
+    "publish_ms": 767.47,
+    "issues": 3,
+    "active": {
+      "median_ms": 30.2,
+      "samples_ms": [
+        32.19,
+        29.44,
+        30.2
+      ]
+    },
+    "auth": {
+      "median_ms": 1.02,
+      "samples_ms": [
+        1.06,
+        1.02,
+        0.99
+      ]
+    },
+    "bytes": 32193559,
+    "elapsed_s": 42.2
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 10,
+    "depth": 0,
+    "entries": 3167,
+    "first_entries": 85,
+    "versions": 1383,
+    "sources": 20,
+    "programs": 441,
+    "receipts": 4550,
+    "first": {
+      "median_ms": 15.82,
+      "samples_ms": [
+        16.99,
+        15.61,
+        15.82
+      ]
+    },
+    "fleet": {
+      "median_ms": 176.47,
+      "samples_ms": [
+        178.13,
+        175.39,
+        176.47
+      ]
+    },
+    "publish_ms": 766.83,
+    "issues": 4,
+    "active": {
+      "median_ms": 23.29,
+      "samples_ms": [
+        26.97,
+        23.29,
+        23.18
+      ]
+    },
+    "auth": {
+      "median_ms": 2.11,
+      "samples_ms": [
+        2.11,
+        2.14,
+        2.05
+      ]
+    },
+    "bytes": 40549399,
+    "elapsed_s": 69.1
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 20,
+    "depth": 0,
+    "entries": 5417,
+    "first_entries": 85,
+    "versions": 2373,
+    "sources": 40,
+    "programs": 751,
+    "receipts": 7790,
+    "first": {
+      "median_ms": 17.11,
+      "samples_ms": [
+        16.52,
+        17.72,
+        17.11
+      ]
+    },
+    "fleet": {
+      "median_ms": 351.42,
+      "samples_ms": [
+        350.61,
+        351.42,
+        356.58
+      ]
+    },
+    "publish_ms": 870.27,
+    "issues": 5,
+    "active": {
+      "median_ms": 24.51,
+      "samples_ms": [
+        26.91,
+        24.38,
+        24.51
+      ]
+    },
+    "auth": {
+      "median_ms": 5.06,
+      "samples_ms": [
+        5.06,
+        5.11,
+        5.05
+      ]
+    },
+    "bytes": 49749015,
+    "elapsed_s": 122.4
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 30,
+    "depth": 0,
+    "entries": 7667,
+    "first_entries": 85,
+    "versions": 3363,
+    "sources": 60,
+    "programs": 1061,
+    "receipts": 11030,
+    "first": {
+      "median_ms": 17.12,
+      "samples_ms": [
+        17.08,
+        17.67,
+        17.12
+      ]
+    },
+    "fleet": {
+      "median_ms": 553.54,
+      "samples_ms": [
+        552.79,
+        553.54,
+        553.73
+      ]
+    },
+    "publish_ms": 928.56,
+    "issues": 6,
+    "active": {
+      "median_ms": 31.47,
+      "samples_ms": [
+        31.47,
+        31.06,
+        33.67
+      ]
+    },
+    "auth": {
+      "median_ms": 10.25,
+      "samples_ms": [
+        9.54,
+        10.25,
+        13.51
+      ]
+    },
+    "bytes": 61037591,
+    "elapsed_s": 179.0
+  },
+  {
+    "sha": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+    "orgs": 30,
+    "depth": 12,
+    "entries": 7667,
+    "first_entries": 85,
+    "versions": 3723,
+    "sources": 60,
+    "programs": 1061,
+    "receipts": 11090,
+    "first": {
+      "median_ms": 18.82,
+      "samples_ms": [
+        18.82,
+        18.68,
+        23.19
+      ]
+    },
+    "fleet": {
+      "median_ms": 545.51,
+      "samples_ms": [
+        547.24,
+        545.51,
+        545.25
+      ]
+    },
+    "publish_ms": 901.87,
+    "issues": 7,
+    "active": {
+      "median_ms": 25.68,
+      "samples_ms": [
+        28.44,
+        25.64,
+        25.68
+      ]
+    },
+    "auth": {
+      "median_ms": 4.52,
+      "samples_ms": [
+        4.52,
+        4.55,
+        4.48
+      ]
+    },
+    "bytes": 61774871,
+    "elapsed_s": 193.8
+  }
+]

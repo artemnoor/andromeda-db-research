@@ -1,0 +1,124 @@
+{
+  "schema": "0016_dependencies",
+  "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+  "postgres": "16.12",
+  "median_ms": {
+    "authorize_1": 0.3189,
+    "authorize_2": 0.4564,
+    "authorize_5": 0.749,
+    "history": 2.1039,
+    "identity": 0.8585,
+    "provenance": 76.4863,
+    "release_orgs": 198.6921,
+    "snapshot": 27.7226
+  },
+  "paired_ms": {
+    "entity": {
+      "_academic_entity": {
+        "median": 7.668,
+        "samples": [
+          7.944,
+          7.593,
+          7.409,
+          7.638,
+          7.445,
+          7.909,
+          7.698,
+          8.514
+        ]
+      },
+      "_lab_entity": {
+        "median": 21.878999999999998,
+        "samples": [
+          22.43,
+          21.826,
+          21.701,
+          22.575,
+          21.932,
+          21.509,
+          22.183,
+          21.62
+        ]
+      }
+    },
+    "selection": {
+      "_lab_selection": {
+        "median": 77.22200000000001,
+        "samples": [
+          77.524,
+          77.688,
+          79.137,
+          79.215,
+          76.859,
+          76.904,
+          76.826,
+          76.92
+        ]
+      },
+      "_selection": {
+        "median": 30.298499999999997,
+        "samples": [
+          30.36,
+          29.724,
+          39.556,
+          30.237,
+          29.644,
+          29.933,
+          31.163,
+          30.55
+        ]
+      }
+    },
+    "selection_12": {
+      "_lab_selection_12": {
+        "median": 59.844,
+        "samples": [
+          58.64,
+          63.54,
+          57.944,
+          59.184,
+          61.909,
+          60.0,
+          64.188,
+          59.688
+        ]
+      },
+      "_selection": {
+        "median": 31.299500000000002,
+        "samples": [
+          30.335,
+          30.587,
+          29.584,
+          36.526,
+          31.367,
+          31.633,
+          31.232,
+          31.599
+        ]
+      }
+    }
+  },
+  "basis_ms": [
+    38.013,
+    37.625,
+    37.15,
+    37.216,
+    47.014
+  ],
+  "database_bytes": 38566935,
+  "wal_bytes_import_publish": 27415600,
+  "import_seconds": 13.934960099868476,
+  "structural_rows": {
+    "designation": 153,
+    "implementation_campus": 106,
+    "implementation_unit": 108,
+    "org_relation": 226,
+    "program_owner": 152,
+    "program_unit": 152
+  },
+  "shared_hits": {
+    "provenance": 1141,
+    "release_orgs": 52930,
+    "snapshot": 885
+  }
+}

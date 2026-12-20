@@ -1,0 +1,64 @@
+{
+  "product": "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed",
+  "runner": "d3692b6b284da6a4d3665d4ab11b33db662c94bd",
+  "baseline": "Unmodified published GitHub clones, PostgreSQL 16.12. Additional synthetic tests passed to pytest outside both trees via conftest from this product.",
+  "modes": [
+    "normal",
+    "reverse",
+    "seeded shuffle",
+    "repeat"
+  ],
+  "tests_passed_per_mode": 276,
+  "failed_per_mode": 0,
+  "additional": [
+    [
+      "AC-09",
+      "test_claim_finish_replay_with_mapping_rows",
+      "KeyError: 0 after claim on an importer using psycopg.rows.dict_row"
+    ],
+    [
+      "AC-09",
+      "test_finish_during_open_writer_fails_without_waiting[importer]",
+      "LockNotAvailable after 300 ms, prepare_finish waits on its own open writer"
+    ],
+    [
+      "AC-09",
+      "test_finish_during_open_writer_fails_without_waiting[editor]",
+      "LockNotAvailable after 300 ms, prepare_finish waits on a sibling editor"
+    ],
+    [
+      "AC-10",
+      "test_recode_respects_predecessor_knowledge_time",
+      "Allowed successor timestamp one microsecond before parent"
+    ],
+    [
+      "AC-10",
+      "test_split_normalizes_equivalent_uuid_spellings",
+      "ValueError: Target outside reservation, equivalent uppercase UUID"
+    ],
+    [
+      "AC-21",
+      "test_relation_timed_replacement",
+      "Two simultaneous rows including the explicitly displaced administrative relation"
+    ],
+    [
+      "AC-21",
+      "test_academic_receipt_must_apply_to_release[outside]",
+      "Published a 2026-01-01 release with a receipt ending on that exclusive date"
+    ],
+    [
+      "AC-21",
+      "test_academic_receipt_must_apply_to_release[future]",
+      "Published a 2026-01-01 release with a receipt recorded one day after the validation instant"
+    ]
+  ],
+  "scope": "Only local synthetic data. The earlier product test set alone does not establish these cases.",
+  "external_input": {
+    "kind": "rooms",
+    "rows": 3,
+    "building_only": "duplicate on row 3",
+    "room_only": "duplicate on row 2",
+    "building_and_room": "key column not found",
+    "public_api": "scaffold available only through the layout submodule"
+  }
+}
