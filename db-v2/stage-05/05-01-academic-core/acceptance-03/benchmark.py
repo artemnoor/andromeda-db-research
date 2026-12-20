@@ -10,6 +10,8 @@ import statistics
 import time
 from pathlib import Path
 
+from inventory import REVISION
+
 STAGE = Path(__file__).resolve().parents[1]
 PROBE = STAGE / "remediation-02/scripts/probe.py"
 
@@ -31,7 +33,7 @@ def install_selection_12(c, root):
 
 
 def compare(c, data, rid, org):
-    assert data["schema"] == "0015_receipts" and data["postgres"] == "16.12"
+    assert data["schema"] == REVISION and data["postgres"] == "16.12"
     root = (
         Path(os.environ["ANDROMEDA_PRODUCT_ROOT"]) / "backend/db_v2/andromeda_db2/sql"
     )

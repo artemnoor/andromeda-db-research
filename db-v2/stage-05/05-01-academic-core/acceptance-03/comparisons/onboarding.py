@@ -48,6 +48,19 @@ WORKFLOW = (
         "--include examples/library/shelves.csv --layout library-next/layout.json --preview"
     ),
     "compile library-next/contracts --complete --transaction -o library-next/install.sql",
+    (
+        "add examples/library/readings.tsv library-next/contracts --layout library-next/layout.json "
+        "--kind ext_reading --channel library --key-column Код --key-field code "
+        "--link Книга volume volumes.tsv --field Дата day date --field Мест seats integer "
+        "-o library-events"
+    ),
+    "check library-events/contracts --complete",
+    (
+        "plan examples/library/readings.tsv library-events/contracts "
+        "--include examples/library/revised/volumes.tsv --include examples/library/shelves.csv "
+        "--layout library-events/layout.json --preview"
+    ),
+    "compile library-events/contracts --complete --transaction -o library-events/install.sql",
 )
 EXPECTED = (
     {"ext_shelf@1": 2, "ext_volume@1": 2},
@@ -55,6 +68,7 @@ EXPECTED = (
     {"ext_volume@1": 2},
     {"ext_shelf@1": 2, "ext_volume@1": 2},
     {"ext_shelf@1": 2, "ext_volume@2": 3},
+    {"ext_shelf@1": 2, "ext_volume@2": 3, "ext_reading@1": 2},
 )
 
 
@@ -160,6 +174,18 @@ def exercise(product, temp):
     sql = compiled.read_text(encoding="utf-8").strip()
     assert sql.startswith("BEGIN;") and sql.endswith("COMMIT;")
     assert sql.count("ext.install(") == 3
+    linked = run / "library-events"
+    added = (linked / "install.sql").read_text(encoding="utf-8").strip()
+    assert added.startswith("BEGIN;") and added.endswith("COMMIT;")
+    assert added.count("ext.install(") == 4
+    for earlier in (run / "library-next/contracts").glob("*.json"):
+        assert (
+            earlier.read_bytes() == (linked / "contracts" / earlier.name).read_bytes()
+        )
+    target = json.loads((linked / "layout.json").read_text(encoding="utf-8"))[
+        "readings.tsv"
+    ]
+    assert target["local"] == ["volume"] and target["key_field"] == "code"
     schema = json.loads(
         invoke([cli, "schema", "examples/library/contracts/volume.toml"], run, env)
     )
@@ -178,9 +204,10 @@ def exercise(product, temp):
         env,
         fails=True,
     )
-    for step in (1, 4, 5, 8):
+    for step in (1, 4, 5, 8, 9, 12):
         invoke([cli, *reviewed[step]], run, env, fails=True)
     assert compiled.read_text(encoding="utf-8").strip() == sql
+    assert (linked / "install.sql").read_text(encoding="utf-8").strip() == added
     invoke([cli, *reviewed[0][:-1]], run, env, fails=True)
     return {
         "version": pkg[1],
@@ -188,7 +215,9 @@ def exercise(product, temp):
         "preview_sizes": plans,
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 4,
+        "overwrite_rejected": 6,
+        "expanded_install_calls": 4,
+        "earlier_contracts_kept": 3,
         "unbound_write_plan_rejected": True,
     }
 

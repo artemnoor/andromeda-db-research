@@ -1,4 +1,4 @@
-"""Append an independently assessed column set to both 0011 matrices.
+"""Append an independently assessed column set to both accepted 0015 matrices.
 
 python matrix.py NEW_DIR
 The first columns remain literal historical records. File names in older
@@ -11,27 +11,28 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OLD = HERE.parent / "hardening-03"
+OLD = HERE
+CURRENT = HERE / "0016"
 
 # Each assessment references exported results plus optional unique pytest names.
 AC = {
     1: (
-        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012 и 5 из 0013 и 2 из 0014.",
+        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012, 5 из 0013, 2 из 0014 и 4 из 0015.",
         "results/run.json results/schema.json verification.md",
         "",
     ),
     2: (
-        "Чистая установка 0001–0015 на PostgreSQL 16.12. Режим production, внешний адрес и неверное имя отклоняются.",
+        "Чистая установка 0001–0016 на PostgreSQL 16.12. Режим production, внешний адрес и неверное имя отклоняются.",
         "results/schema.json",
         "test_migration_repeat_and_guard",
     ),
     3: (
-        "Один head 0015_receipts. Повтор без изменений, откат при взаимной блокировке, пересчёт плана и одновременное обновление проверены. Отпечатки схем совпали. Проверен wheel.",
+        "Один head 0016_dependencies. Повтор без изменений, откат при взаимной блокировке, пересчёт плана и одновременное обновление проверены. Отпечатки схем совпали. Проверен wheel.",
         "results/schema.json results/checks.json initial/deadlock-cda2e91.json comparisons/cases-migration.json",
         "test_clean_deploy_reproducible_schema_and_repeat_migration test_upgrade_retries_whole_transaction_after_deadlock test_two_upgrades_wait_for_the_same_migration_plan test_retry_limit_and_nonrecoverable_states",
     ),
     4: (
-        "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 312 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",
+        "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 314 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",
         "results/schema.json",
         "test_schema_models_and_security_posture",
     ),
@@ -81,9 +82,9 @@ AC = {
         "test_nf06_dependency_inventory test_registered_kind_codes_and_matches_follow_its_own_channel test_inline_scalars_match_the_published_truth_table_and_transaction_key",
     ),
     14: (
-        "Проверены точное множество, граф зависимостей между каналами, покрытие фактов и повторное вычисление оснований. Старый снимок черновика не запечатывается.",
+        "Проверены точное множество, граф зависимостей между каналами, покрытие фактов и повторное вычисление оснований. Старый снимок черновика не запечатывается. Ссылки всех 21 видов академических записей и три предметные даты сверены до и после обновления.",
         "review.md results/domains.json initial/probes.json",
-        "test_adjacent_validity_full_and_exact test_bounded_only_follows_selected_roots test_stale_manifest_never_seals_a_different_set",
+        "test_adjacent_validity_full_and_exact test_bounded_only_follows_selected_roots test_stale_manifest_never_seals_a_different_set test_upgrade_preserves_every_academic_dependency test_invalid_edge_is_not_an_empty_set test_domain_point_read_checks_a_leaf_even_with_no_dependencies",
     ),
     15: (
         "Состав владельцев проверяется для всех операций. История участников и разрешения партнёров проверены при изменении состава.",
@@ -112,13 +113,13 @@ AC = {
     ),
     20: (
         "Измерены сборка, проверка, активация, чтение, рост схем, объём и WAL. Нагрузки и ограничения описаны отдельно.",
-        "performance.md results/benchmark.json results/large.json results/fleet.json results/growth.json comparisons/universities.json comparisons/paired-0015.json comparisons/lookups-0015.json",
+        "performance.md results/benchmark.json results/large.json results/fleet.json results/growth.json comparisons/universities.json comparisons/paired-0016.json comparisons/lookups-0016.json comparisons/dependencies.json",
         "test_remediation_f14_publication_scaling_over_10k_entries test_catalog_growth test_fresh_manifest_entry_probes_are_bounded",
     ),
     21: (
-        "Проверены зависимости платформы, расширение другого домена без правки Academic, обновление, поставка и воспроизводимость. Внешнее согласование правил будущих продуктов не входит в локальный вердикт.",
+        "Проверены зависимости платформы, расширение другого домена без правки Academic, обновление, поставка и воспроизводимость. Добавлена связанная таблица без изменения прежних схем. Проверены ключи разных поставщиков, повторная запись и старый выпуск. Согласование правил будущих продуктов остаётся внешним.",
         "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json comparisons/trails.json new-type.md architecture.md",
-        "test_same_bytes_for_preview_and_write_after_path_replaced test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
+        "test_add_another_table_cli test_add_table_after_publication_keeps_original_bindings test_link_lists_and_versioned_links_preserve_supplier_identity test_key_plus_an_absent_optional_link_needs_explicit_field test_same_bytes_for_preview_and_write_after_path_replaced test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
     ),
 }
 
@@ -359,7 +360,7 @@ FINDINGS = {
 def build(out):
     def result(stem):
         return json.loads(
-            (HERE / "results" / f"{stem}.json").read_text(encoding="utf-8-sig")
+            (CURRENT / "results" / f"{stem}.json").read_text(encoding="utf-8-sig")
         )
 
     tests = {
@@ -368,8 +369,22 @@ def build(out):
     for job in result("checks").values():
         tests.update(t.split("[")[0] for t in job["tests"])
     tests.update(result("positive"))
+
+    def relative(ref):
+        if ref.startswith(("results/", "comparisons/")) or ref in (
+            "performance.md",
+            "verification.md",
+        ):
+            return ref
+        return "../" + ref
+
     ac = {
-        f"AC-{i:02}": ("PASS_LOCAL", why, evidence, names)
+        f"AC-{i:02}": (
+            "PASS_LOCAL",
+            why,
+            " ".join(relative(r) for r in evidence.split()),
+            names,
+        )
         for i, (why, evidence, names) in AC.items()
     }
     findings = {
@@ -390,13 +405,13 @@ def build(out):
                 if ref.startswith("acceptance.csv#"):
                     if ref.split("#")[1] not in ac:
                         raise ValueError(ref)
-                elif not (HERE / ref).is_file():
+                elif not (CURRENT / ref).is_file():
                     raise FileNotFoundError(ref)
             r.update(
-                assessment_0015=status,
-                reason_0015=why,
-                evidence_0015=refs,
-                tests_0015=names,
+                assessment_0016=status,
+                reason_0016=why,
+                evidence_0016=refs,
+                tests_0016=names,
             )
         with (out / name).open("x", encoding="utf-8", newline="") as dest:
             w = csv.DictWriter(dest, fieldnames=list(data[0]), lineterminator="\n")

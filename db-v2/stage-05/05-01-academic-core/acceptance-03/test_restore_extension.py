@@ -285,7 +285,12 @@ def test_restore_extension(legacy, template_cluster):
     assert len(second[0]) == 1 and second[0][0]["component_kind"] == KIT.kind
     assert second[2]["predicate_fields"] == 2
     assert old(legacy) == first
-    for revision in ("0013_registry", "0014_manifest", "0015_receipts"):
+    for revision in (
+        "0013_registry",
+        "0014_manifest",
+        "0015_receipts",
+        "0016_dependencies",
+    ):
         _upgrade(legacy.migrator_dsn, legacy.database, revision)
         assert old(legacy) == first and new(legacy) == second, revision
     with _restored(cluster, legacy) as restored:
@@ -306,7 +311,7 @@ def test_restore_extension(legacy, template_cluster):
                 "postgres": 160012,
                 "source": "0011_hardening",
                 "typed_source": "0012_extension",
-                "target": "0015_receipts",
+                "target": "0016_dependencies",
                 "manual_adapter_unchanged": True,
                 "basis_v1_entries": len(first[0]),
                 "basis_v2_entries": len(second[0]),

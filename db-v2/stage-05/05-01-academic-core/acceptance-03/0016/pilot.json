@@ -1,0 +1,217 @@
+{
+  "scope": "Development observations only. Not a clean verdict. Final point vs grouped methods reproduced with dependency_comparison.py.",
+  "pg": "16.12",
+  "base": {
+    "working": false,
+    "product": "ac5f417d057c88634491b15ff8811ac955bca56d",
+    "research": "91c568191fdd8fbe9f5bdf7a37be23e512776626"
+  },
+  "prototypes": [
+    {
+      "variant": "academic reader only, automatic plan",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 77.419,
+            "batch": 33.2765
+          },
+          "edges": {
+            "published": 35.3,
+            "point": 56.919,
+            "batch": 6.5855
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 272.31,
+            "batch": 128.0685
+          },
+          "edges": {
+            "published": 119.5745,
+            "point": 173.1515,
+            "batch": 35.0035
+          }
+        }
+      }
+    },
+    {
+      "variant": "domain dispatch, automatic plan",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 68.009,
+            "batch": 30.0895
+          },
+          "edges": {
+            "published": 43.738,
+            "point": 59.5085,
+            "direct": 58.333,
+            "batch": 6.6145
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 269.962,
+            "batch": 130.331
+          },
+          "edges": {
+            "published": 169.0765,
+            "point": 179.7865,
+            "direct": 162.7245,
+            "batch": 35.757999999999996
+          }
+        }
+      }
+    },
+    {
+      "variant": "generic plan for typed lookups",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 69.21350000000001,
+            "batch": 30.709
+          },
+          "edges": {
+            "published": 43.423,
+            "point": 45.224000000000004,
+            "direct": 42.622,
+            "batch": 6.307
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 270.10400000000004,
+            "batch": 125.326
+          },
+          "edges": {
+            "published": 171.375,
+            "point": 162.199,
+            "direct": 148.588,
+            "batch": 37.9735
+          }
+        }
+      }
+    },
+    {
+      "variant": "procedural dispatch",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 66.9915,
+            "batch": 29.1145
+          },
+          "edges": {
+            "published": 43.3935,
+            "point": 51.972,
+            "direct": 43.358000000000004,
+            "batch": 6.514
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 270.745,
+            "batch": 124.6395
+          },
+          "edges": {
+            "published": 181.751,
+            "point": 212.2335,
+            "direct": 148.6045,
+            "batch": 34.8805
+          }
+        }
+      }
+    },
+    {
+      "variant": "bound SQL dispatch",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 67.2405,
+            "batch": 29.7205
+          },
+          "edges": {
+            "published": 43.3865,
+            "point": 45.6115,
+            "direct": 42.7535,
+            "batch": 6.329
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 269.596,
+            "batch": 134.1475
+          },
+          "edges": {
+            "published": 171.913,
+            "point": 163.9095,
+            "direct": 146.55849999999998,
+            "batch": 38.226
+          }
+        }
+      }
+    },
+    {
+      "variant": "bound dispatch with separate domain reader",
+      "median_ms": {
+        "1479": {
+          "selection": {
+            "published": 67.9865,
+            "batch": 30.027500000000003
+          },
+          "edges": {
+            "published": 43.861000000000004,
+            "point": 44.7435,
+            "direct": 43.213499999999996,
+            "batch": 6.401
+          }
+        },
+        "10479": {
+          "selection": {
+            "published": 277.2855,
+            "batch": 132.1735
+          },
+          "edges": {
+            "published": 188.226,
+            "point": 162.70850000000002,
+            "direct": 160.5595,
+            "batch": 39.1555
+          }
+        }
+      }
+    }
+  ],
+  "first_migration_tests": {
+    "failed": [
+      "test_orm_schema_contract_authority_and_alembic_guard"
+    ],
+    "passed": 24,
+    "expected_tail": 5,
+    "read_tail": 4,
+    "fix": "walk revisions and check down_revision",
+    "repeat_with_graph_tests": {
+      "passed": 29,
+      "failed": 0
+    }
+  },
+  "cli": {
+    "previous_add_exit_code": 2,
+    "first_targeted_pass": 83,
+    "after_review_pass": 96,
+    "optional_link_without_retained_key": "record requires a nonempty field object",
+    "with_retained_key": "one item accepted"
+  },
+  "first_reduction": {
+    "accepted": false,
+    "collected": 276,
+    "seen": 274,
+    "reason": "multi-word parameter IDs",
+    "same_logs_rechecked": 276,
+    "jobs": [
+      "collection",
+      "inventory",
+      "scope",
+      "wheel",
+      "restore"
+    ]
+  }
+}

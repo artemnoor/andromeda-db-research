@@ -15,6 +15,7 @@ from pathlib import Path
 from time import perf_counter
 
 from benchmark import install_selection_12
+from inventory import REVISION
 from run import HERE, PREVIOUS, STAGE, private_directory, versions
 
 
@@ -194,13 +195,13 @@ def lookups(db, product, head):
                         "seconds": round(perf_counter() - start, 4),
                     }
                 )
-                if head == "0015_receipts":
+                if head == REVISION:
                     assert 0 < current - before < 12 * n
             assert pub.add_manifest_entries(conn, token, rid, reversed(refs)) == {
                 "designation": sent
             }
             replay = visits() - current
-            if head == "0015_receipts":
+            if head == REVISION:
                 assert 0 < replay < 12 * sent
     with db.admin() as c:
         actual = c.execute(
@@ -401,9 +402,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("product", type=Path)
     parser.add_argument(
-        "mode", choices=("bounded", "universities", "paired", "lookups", "smoke")
+        "mode",
+        choices=(
+            "bounded",
+            "universities",
+            "paired",
+            "lookups",
+            "dependencies",
+            "smoke",
+        ),
     )
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--working", action="store_true", help="Development checks only"
+    )
     args = parser.parse_args()
     product = args.product.resolve()
     if not __debug__ or any(
@@ -416,7 +428,7 @@ def main():
         )
     ):
         raise RuntimeError("Only disposable local clusters with assertions enabled")
-    meta = versions(product, args.mode == "smoke")
+    meta = versions(product, args.working or args.mode == "smoke")
     output = args.output.resolve()
     private_directory(output.parent)
     if output.exists():
@@ -448,17 +460,22 @@ def main():
                 "0011_hardening",
                 "0012_extension",
                 "0013_registry",
-                "0015_receipts",
+                REVISION,
             )
             if args.mode == "bounded":
                 data = bounded(db, product)
             elif args.mode == "lookups":
-                assert head in ("0013_registry", "0015_receipts")
+                assert head in ("0013_registry", REVISION)
                 data = lookups(db, product, head)
+            elif args.mode == "dependencies":
+                assert head == REVISION
+                from dependency_comparison import compare
+
+                data = compare(db, product, pinned, extra_names)
             elif args.mode == "paired":
                 data = paired(db, product)
             else:
-                assert head == "0015_receipts"
+                assert head == REVISION
                 data = universities(db, args.mode == "smoke")
         finally:
             env.close()

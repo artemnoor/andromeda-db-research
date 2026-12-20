@@ -53,6 +53,16 @@ next_bundle = Bundle.load(next_out/"contracts")
 assert not next_bundle.prerequisites()
 assert next_bundle.plan(tables/"revised/volumes.tsv",tables/"shelves.csv",
     layout=next_out/"layout.json",preview=True)["versions"]=={"ext_shelf@1":2,"ext_volume@2":3}
+additional = root.parent/"expanded"
+assert main(["add", str(tables/"readings.tsv"), str(next_out/"contracts"),
+    "--layout", str(next_out/"layout.json"), "--channel", "library", "--kind", "ext_reading",
+    "--key-column", "Код", "--key-field", "code", "--link", "Книга", "volume", "volumes.tsv",
+    "--field", "Дата", "day", "date", "--field", "Мест", "seats", "integer", "-o", str(additional)])==0
+expanded = Bundle.load(additional/"contracts")
+assert not expanded.prerequisites()
+assert expanded.plan(tables/"readings.tsv",tables/"revised/volumes.tsv",tables/"shelves.csv",
+    layout=additional/"layout.json",preview=True)["versions"]=={
+        "ext_shelf@1":2,"ext_volume@2":3,"ext_reading@1":2}
 config=Config()
 config.set_main_option("script_location","andromeda_db2:migrations")
 command.upgrade(config, "head")
@@ -140,5 +150,5 @@ def test_installed_wheel(legacy, tmp_path):
     with legacy.admin() as c:
         assert c.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchall() == [("0015_receipts",)]
+        ).fetchall() == [("0016_dependencies",)]
         assert c.execute("SELECT count(*) FROM idn.builtin_writer").fetchone() == (13,)

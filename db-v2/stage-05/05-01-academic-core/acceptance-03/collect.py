@@ -26,7 +26,10 @@ from run import (
 )
 from scope import ADDED
 
-NODE = r"tests/(?:\w+/)*test_\w+\.py::(?:\w+::)*test_\w+(?:\[[a-zA-Z0-9._-]+\])?"
+# A pytest parameter ID can contain multiple words. Keep the closing
+# bracket mandatory and never consume whitespace across records.
+LABEL = r"[a-zA-Z0-9._-]+(?: [a-zA-Z0-9._-]+)*"
+NODE = rf"tests/(?:\w+/)*test_\w+\.py::(?:\w+::)*test_\w+(?:\[{LABEL}\])?"
 EXTERNAL = {
     "upgrade": ["test_legacy_recovery[False]", "test_legacy_recovery[True]"],
     "delivery": ["test_revoke_serializes_handoff_but_cannot_recall_bytes"],
@@ -218,6 +221,16 @@ def access(logs, out):
         }
         for blob in inv["immutable_0014"].values():
             assert re.fullmatch("[a-f0-9]{40}", blob)
+        prefix = "backend/db_v2/andromeda_db2/"
+        assert set(inv["immutable_0015"]) == {
+            prefix + "migrations/versions/0015_receipts.py",
+            *(
+                prefix + "sql/0015_" + n + ".sql"
+                for n in ("primary", "lineage", "identifiers")
+            ),
+        }
+        for blob in inv["immutable_0015"].values():
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -235,6 +248,7 @@ def access(logs, out):
                 "immutable_0012",
                 "immutable_0013",
                 "immutable_0014",
+                "immutable_0015",
                 "schema_inventory",
             )
         }

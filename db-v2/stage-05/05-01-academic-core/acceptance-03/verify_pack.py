@@ -15,11 +15,19 @@ import re
 import tempfile
 from collections import Counter
 from pathlib import Path
+from statistics import median
 from urllib.parse import unquote, urlsplit
 
 import matrix
 from collect import EXTERNAL
-from inventory import BASE, PUBLISHED_12, PUBLISHED_13, PUBLISHED_14, REVISION
+from inventory import (
+    BASE,
+    PUBLISHED_12,
+    PUBLISHED_13,
+    PUBLISHED_14,
+    PUBLISHED_15,
+    REVISION,
+)
 from replay_0012 import BEFORE_RETRY, CAPTURE, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
@@ -27,8 +35,11 @@ BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
 STAGE_START = "ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5"
 PRIOR_AUDIT = "ed6f126e6eae840248b036248fdeb2c7ae3a00e3"
 AREA = HERE.relative_to(RESEARCH).as_posix()
-RESULTS = HERE / "results"
-SUPPORT = HERE / "comparisons"
+ACCEPTED_15 = "465b6dbb8387513c39eb79be764cda84c66e6dc4"
+REPORT = HERE / "0016"
+SUBTREE = REPORT.relative_to(RESEARCH).as_posix()
+RESULTS = REPORT / "results"
+SUPPORT = REPORT / "comparisons"
 
 RESULT_NAMES = frozenset(
     [
@@ -69,37 +80,30 @@ COMPARISONS = frozenset(
         "registry-alone",
         "bounded-0011",
         "paired-0011",
-        "bounded-0015",
-        "paired-0015",
+        "bounded-0016",
+        "paired-0016",
         "lookups-0013",
-        "lookups-0015",
+        "lookups-0016",
         "universities",
+        "dependencies",
         "balanced",
     ]
 )
 REPORTS = (
-    {f"{AREA}/results/{name}.json" for name in RESULT_NAMES}
-    | {f"{AREA}/comparisons/{name}.json" for name in COMPARISONS}
-    | {f"{AREA}/{name}.csv" for name in ("acceptance", "findings")}
+    {f"{SUBTREE}/results/{name}.json" for name in RESULT_NAMES}
+    | {f"{SUBTREE}/comparisons/{name}.json" for name in COMPARISONS}
+    | {f"{SUBTREE}/{name}.csv" for name in ("acceptance", "findings")}
 )
 
 
 def check_delivery(delta, additions, outside):
     # Only new output files may be added. In particular layout.json, example
     # CSVs and the executed steps in new-type.md are inputs to this acceptance.
-    notes = {
-        f"{AREA}/{name}.md"
-        for name in (
-            "README",
-            "TASK_STATE",
-            "ac09",
-            "architecture",
-            "performance",
-            "review",
-            "verification",
-        )
+    notes = {f"{AREA}/README.md", f"{AREA}/TASK_STATE.md"}
+    notes |= {
+        f"{SUBTREE}/{name}.md" for name in ("README", "performance", "verification")
     }
-    unexpected = delta - REPORTS - notes - outside - {AREA + "/verify_pack.py"}
+    unexpected = delta - REPORTS - notes - outside
     if unexpected:
         raise ValueError(
             f"Runner input or unrelated file changed: {sorted(unexpected)}"
@@ -158,7 +162,9 @@ def trees(product, run):
     for root, first, last in (
         (product, STAGE_START, BASE),
         (RESEARCH, PRIOR_AUDIT, BASE_RESEARCH),
-        (product, BASE, "HEAD"),
+        (product, BASE, PUBLISHED_15),
+        (product, PUBLISHED_15, "HEAD"),
+        (RESEARCH, ACCEPTED_15, run["research"]),
         (RESEARCH, BASE_RESEARCH, run["research"]),
         (RESEARCH, run["research"], "HEAD"),
     ):
@@ -171,6 +177,9 @@ def trees(product, run):
     )
     prior = HERE.parent.relative_to(RESEARCH).as_posix() + "/independent-audit-02"
     assert not git(RESEARCH, "diff", "--name-only", PRIOR_AUDIT, "HEAD", "--", prior)
+    for path in changed(RESEARCH, ACCEPTED_15, "HEAD"):
+        if path.startswith(AREA + "/") and not path.startswith(SUBTREE + "/"):
+            assert not path.endswith((".json", ".csv")), path
     prod_files = changed(product, BASE, "HEAD")
     research_files = changed(RESEARCH, BASE_RESEARCH, "HEAD")
     assert prod_files and all(p.startswith("backend/db_v2/") for p in prod_files)
@@ -204,6 +213,7 @@ def trees(product, run):
         ("0012", 14, PUBLISHED_12),
         ("0013", 5, PUBLISHED_13),
         ("0014", 2, PUBLISHED_14),
+        ("0015", 4, PUBLISHED_15),
     ):
         historical = schema["immutable_" + name]
         assert len(historical) == count
@@ -220,6 +230,18 @@ def trees(product, run):
         ),
     ]
     assert not git(product, "diff", "--name-only", first_15, "HEAD", "--", *migration)
+    release_16 = "a12c29dd16d9fcaf4d8752bbc764c8f62cff4aed"
+    git(product, "merge-base", "--is-ancestor", release_16, "HEAD")
+    assert not git(
+        product,
+        "diff",
+        "--name-only",
+        release_16,
+        "HEAD",
+        "--",
+        prefix + "migrations/versions/0016_dependencies.py",
+        prefix + "sql/0016_dependencies.sql",
+    )
     return len(prod_files), len(research_files)
 
 
@@ -247,6 +269,8 @@ def suites(run, product):
     assert stopped["trees"]["product"] == BEFORE_RETRY
     assert not stopped["accepted"] and not stopped["trees"]["working"]
     assert len(set(stopped["tests"])) == 249
+    accepted = read(HERE / "results" / "collection.json")
+    assert len(set(accepted["tests"])) == accepted["count"] == 256
     for name in ORDERS:
         report = stopped["suites"][name]
         failure = (
@@ -262,6 +286,7 @@ def suites(run, product):
         <= set(previous["tests"])
         <= set(before_files["tests"])
         < set(stopped["tests"])
+        < set(accepted["tests"])
         < set(cases)
     )
     rejected = read(HERE / "initial" / "file-observations.json")
@@ -344,6 +369,14 @@ def reductions(generated):
         "current": [256, 256],
     }
     inventory = result("schema")
+    counts = inventory["schema_inventory"]
+    assert (
+        counts["rls_enabled_tables"],
+        counts["views"],
+        counts["functions"],
+        counts["security_definer"],
+    ) == (89, 13, 314, 135)
+    assert counts["public_execute"] == counts["secdef_without_safe_search_path"] == 0
     scope = result("scope")
     roles = [r for a in scope.values() for r in a.values()]
     assert (
@@ -483,12 +516,14 @@ def comparisons(product, run):
     cli = read(SUPPORT / "onboarding.json")
     assert cli["product"] == run["product"]
     assert cli["offline"] == {
-        "version": "0.2.0.dev15",
-        "commands_in_quickstart": 9,
-        "preview_sizes": [4, 2, 2, 4, 5],
+        "version": "0.2.0.dev16",
+        "commands_in_quickstart": 13,
+        "preview_sizes": [4, 2, 2, 4, 5, 7],
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 4,
+        "overwrite_rejected": 6,
+        "expanded_install_calls": 4,
+        "earlier_contracts_kept": 3,
         "unbound_write_plan_rejected": True,
     }
     quality = read(SUPPORT / "quality.json")
@@ -506,8 +541,8 @@ def comparisons(product, run):
         expected(PUBLISHED_12), jobs=["registry"], seed=SEED
     )
     separate = read(SUPPORT / "registry-alone.json")
-    assert set(separate) == {"0012", "0015"}
-    for tag, revision in (("0012", PUBLISHED_12), ("0015", run["product"])):
+    assert set(separate) == {"0012", "0016"}
+    for tag, revision in (("0012", PUBLISHED_12), ("0016", run["product"])):
         entry = separate[tag]
         assert entry["run"] == dict(expected(revision), jobs=["registry"], seed=SEED)
         assert entry["checks"]["registry"]["tests"] == ["test_paired_registry"]
@@ -518,7 +553,7 @@ def comparisons(product, run):
         read(prior / "registry.json"),
         result("registry"),
         separate["0012"]["registry"],
-        separate["0015"]["registry"],
+        separate["0016"]["registry"],
     ):
         assert [p["kinds"] for p in data["samples"]] == [1, 32, 64, 128, 256]
         assert all(p["verified"] == 128 for p in data["samples"])
@@ -527,22 +562,62 @@ def comparisons(product, run):
         data = read(SUPPORT / (name + ".json"))
         assert data["postgres"] == "16.12" and data["mode"] == mode
         assert data["trees"] == expected(revision)
+        if revision == run["product"]:
+            assert data["head"] == REVISION
         return data["result"]
 
-    for tag, revision in (("0011", BASE), ("0015", run["product"])):
+    for tag, revision in (("0011", BASE), ("0016", run["product"])):
         bounded = report("bounded-" + tag, revision, "bounded")
         assert bounded["entries"] == 1479 and len(bounded["seconds"]) == 3
         assert bounded["digest"] == result("import")["manifest_digest"]
         paired = report("paired-" + tag, revision, "paired")
         assert paired["same_digest"] and paired["entries"] == 10479
         assert paired["order"] == ["row", "batch", "batch", "row"]
-    for tag, revision in (("0013", PUBLISHED_13), ("0015", run["product"])):
+    for tag, revision in (("0013", PUBLISHED_13), ("0016", run["product"])):
         paths = report("lookups-" + tag, revision, "lookups")
         assert paths["exact_set"] and paths["synthetic"] == 4096
         assert [p["rows"] for p in paths["samples"]] == [256, 1024, 4096]
-        if tag == "0015":
+        if tag == "0016":
             assert all(0 < p["visited"] < 12 * p["rows"] for p in paths["samples"])
             assert 0 < paths["replay_visited"] < 12 * 4096
+    dependency = report("dependencies", run["product"], "dependencies")
+    assert dependency["prior"] == PUBLISHED_15
+    for workload, size in (("pinned", 1479), ("extended", 10479)):
+        sample = dependency[workload]
+        assert sum(sample["kinds"].values()) == size
+        assert sample["selection"]["rows"] == size
+        assert sample["edges"]["rows"] > 0
+        for part in ("edges", "selection"):
+            stats = sample[part]
+            keys = (
+                {"previous", "point", "batch"}
+                if part == "edges"
+                else {"previous", "current"}
+            )
+            assert (
+                set(stats["buffers"])
+                == set(stats["samples_ms"])
+                == set(stats["median_ms"])
+                == keys
+            )
+            assert stats["same_ordered_rows"] is True
+            for key, times in stats["samples_ms"].items():
+                assert len(times) == 10 and all(value > 0 for value in times)
+                assert stats["median_ms"][key] == median(times)
+                assert set(stats["buffers"][key]) == {
+                    "Shared Hit Blocks",
+                    "Shared Read Blocks",
+                    "Temp Read Blocks",
+                    "Temp Written Blocks",
+                }
+                assert all(
+                    isinstance(n, int) and n >= 0
+                    for n in stats["buffers"][key].values()
+                )
+    assert (
+        dependency["extended"]["edges"]["rows"]
+        == dependency["pinned"]["edges"]["rows"] + 9000
+    )
     scale = report("universities", run["product"], "universities")
     assert scale["synthetic"] is True
     for sample, n in zip(scale["cohorts"], (1, 2, 5, 10, 20, 30), strict=True):
@@ -565,7 +640,7 @@ def comparisons(product, run):
 
 def documents(product):
     count = 0
-    for doc in HERE.glob("*.md"):
+    for doc in (*HERE.glob("*.md"), *REPORT.glob("*.md")):
         for target in re.findall(r"\]\(([^ )]+)", doc.read_text(encoding="utf-8-sig")):
             url = urlsplit(target)
             if not url.scheme:
@@ -587,7 +662,7 @@ def documents(product):
                 )
             count += 1
     for name in ("acceptance.csv", "findings.csv"):
-        with (HERE / name).open(encoding="utf-8-sig", newline="") as src:
+        with (REPORT / name).open(encoding="utf-8-sig", newline="") as src:
             rows = list(csv.DictReader(src))
             assert all(None not in row and None not in row.values() for row in rows)
             assert (
@@ -599,7 +674,7 @@ def documents(product):
         matrix.build(Path(tmp))
         for name in ("acceptance.csv", "findings.csv"):
             assert (Path(tmp) / name).read_text(encoding="utf-8") == (
-                HERE / name
+                REPORT / name
             ).read_text(encoding="utf-8")
     return count
 
