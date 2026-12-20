@@ -4,7 +4,7 @@ import argparse
 from copy import deepcopy
 from pathlib import Path
 
-from replay_0012 import CAPTURE, PUBLISHED_12, PUBLISHED_14
+from replay_0012 import BEFORE_RETRY, CAPTURE, PUBLISHED_12, PUBLISHED_14
 from verify_pack import SUPPORT, read, result, verify_pair
 
 
@@ -42,6 +42,7 @@ def check(product):
         ("cases.json", PUBLISHED_12),
         ("cases-0014.json", PUBLISHED_14),
         ("cases-files.json", CAPTURE),
+        ("cases-migration.json", BEFORE_RETRY),
     ):
         report = read(SUPPORT / filename)
         verify_pair(product, run, commit, report)

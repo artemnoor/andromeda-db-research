@@ -6,6 +6,7 @@ New benchmark runs have their own timings and working identifiers.
 """
 
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -17,14 +18,100 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import matrix
+from collect import EXTERNAL
 from inventory import BASE, PUBLISHED_12, PUBLISHED_13, PUBLISHED_14, REVISION
-from replay_0012 import CAPTURE, SERIES
+from replay_0012 import BEFORE_RETRY, CAPTURE, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
 AREA = HERE.relative_to(RESEARCH).as_posix()
 RESULTS = HERE / "results"
 SUPPORT = HERE / "comparisons"
+
+RESULT_NAMES = frozenset(
+    [
+        "ac09",
+        "benchmark",
+        "campus",
+        "checks",
+        "collection",
+        "domains",
+        "fleet",
+        "growth",
+        "import",
+        "large",
+        "pitr",
+        "positive",
+        "registry",
+        "restore",
+        "run",
+        "schema",
+        "scope",
+        "slices",
+        "suites",
+    ]
+)
+COMPARISONS = frozenset(
+    [
+        "cases",
+        "cases-0014",
+        "cases-files",
+        "cases-migration",
+        "feed",
+        "onboarding",
+        "quality",
+        "trails",
+        "registry-0012/registry",
+        "registry-0012/checks",
+        "registry-0012/run",
+        "bounded-0011",
+        "paired-0011",
+        "bounded-0015",
+        "paired-0015",
+        "lookups-0013",
+        "lookups-0015",
+        "universities",
+        "balanced",
+    ]
+)
+REPORTS = (
+    {f"{AREA}/results/{name}.json" for name in RESULT_NAMES}
+    | {f"{AREA}/comparisons/{name}.json" for name in COMPARISONS}
+    | {f"{AREA}/{name}.csv" for name in ("acceptance", "findings")}
+)
+
+
+def check_delivery(delta, additions, outside):
+    # Only new output files may be added. In particular layout.json, example
+    # CSVs and the executed steps in new-type.md are inputs to this acceptance.
+    notes = {
+        f"{AREA}/{name}.md"
+        for name in (
+            "README",
+            "TASK_STATE",
+            "ac09",
+            "architecture",
+            "performance",
+            "review",
+            "verification",
+        )
+    }
+    unexpected = delta - REPORTS - notes - outside - {AREA + "/verify_pack.py"}
+    if unexpected:
+        raise ValueError(
+            f"Runner input or unrelated file changed: {sorted(unexpected)}"
+        )
+    if REPORTS - additions:
+        raise ValueError(f"Missing new reports: {sorted(REPORTS - additions)}")
+
+
+def definitions(file):
+    return [
+        fn.name
+        for fn in ast.parse(file.read_text(encoding="utf-8-sig")).body
+        if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and fn.name.startswith("test_")
+    ]
 
 
 def unique(pairs):
@@ -86,15 +173,16 @@ def trees(product, run):
     # The runner commit can predate the final documentation and results, but no
     # tracked test input, fixture or executable it used may change afterwards.
     after = changed(RESEARCH, run["research"], "HEAD")
-    assert AREA + "/comparisons/onboarding.py" not in after
-    assert AREA + "/comparisons/quality.py" not in after
-    assert AREA + "/comparisons/file_feed.py" not in after
-    for path in after:
-        assert (
-            path.endswith((".md", ".csv"))
-            or path == AREA + "/verify_pack.py"
-            or path.startswith((AREA + "/results/", AREA + "/comparisons/"))
-        ), path
+    additions = git(
+        RESEARCH,
+        "diff",
+        "--diff-filter=A",
+        "--no-renames",
+        "--name-only",
+        run["research"],
+        "HEAD",
+    ).splitlines()
+    check_delivery(after, set(additions), outside)
     schema = result("schema")
     assert (schema["product"], schema["postgres"]) == (run["product"], "16.12")
     assert schema["deploy"]["alembic_version"] == REVISION
@@ -109,25 +197,58 @@ def trees(product, run):
         for path, oid in historical.items():
             assert git(product, "rev-parse", f"{commit}:{path}") == oid
             assert git(product, "rev-parse", f"HEAD:{path}") == oid
+    first_15 = "2ed6eb1be346424871181ab88265374df024645c"
+    prefix = "backend/db_v2/andromeda_db2/"
+    migration = [
+        prefix + "migrations/versions/0015_receipts.py",
+        *(
+            prefix + "sql/0015_" + name + ".sql"
+            for name in ("identifiers", "lineage", "primary")
+        ),
+    ]
+    assert not git(product, "diff", "--name-only", first_15, "HEAD", "--", *migration)
     return len(prod_files), len(research_files)
 
 
-def suites(run):
+def suites(run, product):
     all_jobs = ["collection", *(n for group in GROUPS.values() for n in group)]
     assert run["seed"] == SEED and run["jobs"] == all_jobs and len(set(all_jobs)) == 27
     catalog = result("collection")
     cases = catalog["tests"]
     assert len(set(cases)) == len(cases) == catalog["count"]
+    root = product / "backend/db_v2"
+    declared = [
+        file.relative_to(root).as_posix() + "::" + name
+        for file in (root / "tests").rglob("test_*.py")
+        for name in definitions(file)
+    ]
+    assert len(set(declared)) == len(declared)
+    assert {node.partition("[")[0] for node in cases} == set(declared)
     original = read(HERE / "initial" / "baseline" / "suites.json")
     previous = read(HERE / "initial" / "clean-ca2276f.json")
     assert previous["product"] == PUBLISHED_14 and len(set(previous["tests"])) == 222
     before_files = read(HERE / "initial" / "clean-2ed6eb1.json")
     assert before_files["product"] == "2ed6eb1be346424871181ab88265374df024645c"
     assert len(set(before_files["tests"])) == 240
+    stopped = read(HERE / "initial" / "deadlock-cda2e91.json")
+    assert stopped["trees"]["product"] == BEFORE_RETRY
+    assert not stopped["accepted"] and not stopped["trees"]["working"]
+    assert len(set(stopped["tests"])) == 249
+    for name in ORDERS:
+        report = stopped["suites"][name]
+        failure = (
+            ["tests/test_0512_legacy.py::test_nf04_nf05_0005_bmstu_legacy_history"]
+            if name == "repeat"
+            else []
+        )
+        assert report["failed"] == failure
+        assert report["returncode"] == len(failure)
+        assert report["passed"] == 249 - len(failure)
     assert (
         set(original["normal"]["tests"])
         <= set(previous["tests"])
         <= set(before_files["tests"])
+        < set(stopped["tests"])
         < set(cases)
     )
     rejected = read(HERE / "initial" / "file-observations.json")
@@ -150,8 +271,11 @@ def suites(run):
         elif name == "shuffle":
             random.Random(SEED).shuffle(expected)
         assert outcomes[name]["tests"] == expected
+        assert outcomes[name]["seconds"] > 0
     checks = result("checks")
     assert set(checks) == set(GROUPS["checks"]) - {"pitr", "positive", "campus"}
+    expected_checks = dict(EXTERNAL, review=definitions(HERE / "test_review.py"))
+    assert {key: suite["tests"] for key, suite in checks.items()} == expected_checks
     independently_passed = result("positive")
     assert independently_passed == read(HERE / "initial" / "baseline" / "positive.json")
     assert set(independently_passed.values()) == {"PASSED"}
@@ -252,7 +376,33 @@ def verify_pair(product, run, commit, cases):
         assert record["tests"] == dict.fromkeys(series.names, status)
 
 
+def timings_series(run):
+    series = read(SUPPORT / "balanced.json")
+    assert series["order"] == ["base1", "main", "repeat", "base2"]
+    assert series["product_0011"] == BASE and series["research_0011"] == BASE_RESEARCH
+    assert series["repeat"]["run"] == {**run, "jobs": ["bench", "large"]}
+    current = {"benchmark": result("benchmark"), "large": result("large")}
+    legacy = read(HERE / "initial" / "quiet-0011.json")
+    for mode in series["order"]:
+        expected = legacy if mode.startswith("base") else current
+        record = current if mode == "main" else series[mode]
+        bench = record["benchmark"]
+        for key in ("schema", "digest", "structural_rows", "postgres"):
+            assert bench[key] == expected["benchmark"][key]
+        assert bench["digest"] == result("import")["manifest_digest"]
+        assert bench["import_seconds"] > 0
+        assert set(bench["median_ms"]) == set(expected["benchmark"]["median_ms"])
+        assert all(value > 0 for value in bench["median_ms"].values())
+        large = record["large"]
+        assert large["validations"] == legacy["large"]["validations"]
+        assert large["server_version"] == "16.12"
+        assert set(large["timings_s"]) == set(legacy["large"]["timings_s"])
+        assert all(value > 0 for value in large["timings_s"].values())
+
+
 def comparisons(product, run):
+    timings_series(run)
+
     def expected(rev):
         return {
             key: rev if key == "product" else run[key]
@@ -314,6 +464,7 @@ def comparisons(product, run):
         ("cases.json", PUBLISHED_12),
         ("cases-0014.json", PUBLISHED_14),
         ("cases-files.json", CAPTURE),
+        ("cases-migration.json", BEFORE_RETRY),
     ):
         verify_pair(product, run, revision, read(SUPPORT / filename))
     cli = read(SUPPORT / "onboarding.json")
@@ -439,7 +590,7 @@ def main():
     paths = sorted(HERE.rglob("*.json"))
     for path in paths:
         read(path)
-    totals = suites(run)
+    totals = suites(run, product)
     reductions(args.reduced)
     comparisons(product, run)
     links = documents(product)

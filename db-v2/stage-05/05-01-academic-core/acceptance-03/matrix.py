@@ -26,9 +26,9 @@ AC = {
         "test_migration_repeat_and_guard",
     ),
     3: (
-        "Один head 0015_receipts. Повтор без изменений, структура чистой установки совпадает с шаблоном. Отдельно проверен установленный wheel.",
-        "results/schema.json results/checks.json",
-        "test_clean_deploy_reproducible_schema_and_repeat_migration",
+        "Один head 0015_receipts. Повтор без изменений, откат при взаимной блокировке, пересчёт плана и одновременное обновление проверены. Отпечатки схем совпали. Проверен wheel.",
+        "results/schema.json results/checks.json initial/deadlock-cda2e91.json comparisons/cases-migration.json",
+        "test_clean_deploy_reproducible_schema_and_repeat_migration test_upgrade_retries_whole_transaction_after_deadlock test_two_upgrades_wait_for_the_same_migration_plan test_retry_limit_and_nonrecoverable_states",
     ),
     4: (
         "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 312 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",

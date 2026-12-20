@@ -1,7 +1,7 @@
 """Run the same final acceptance cases against an old and a current clean tree.
 
 Usage: python replay_0012.py OLD_PRODUCT PRODUCT NEW_PRIVATE_DIRECTORY
-The old SHA selects the 0012, 0014 or file-delivery cases.
+The old SHA selects registry, receipt, file-delivery or migration cases.
 """
 
 import argparse
@@ -19,6 +19,13 @@ from inventory import PUBLISHED_12, PUBLISHED_14
 from run import checksum, lab_environment, private_directory, versions
 
 CAPTURE = "e5ec12cbbdedf20b66b095d0a7dff0173f0ab2cc"
+BEFORE_RETRY = "cda2e91f975986e3e4cc92dd148d7002deec6e58"
+MIGRATION_CASES = {
+    "migration_retry": (
+        "test_upgrade_retries_whole_transaction_after_deadlock",
+        "test_two_upgrades_wait_for_the_same_migration_plan",
+    )
+}
 FILE_CASES = {
     "supplied_files": tuple(
         f"test_delivery_identity[{field}-{state}]"
@@ -78,6 +85,17 @@ class Series:
 
 
 SERIES = {
+    BEFORE_RETRY: Series(
+        MIGRATION_CASES,
+        set(MIGRATION_CASES["migration_retry"]),
+        (
+            "psycopg.errors.DeadlockDetected",
+            "0012_ingest.sql",
+            "AccessExclusiveLock on relation",
+            "ShareLock on transaction",
+            "migration_gate_not_held",
+        ),
+    ),
     PUBLISHED_12: Series(
         CASES,
         {
