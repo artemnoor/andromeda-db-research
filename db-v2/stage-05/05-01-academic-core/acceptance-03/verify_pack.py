@@ -1,0 +1,350 @@
+"""Audit this delivery offline. Run from a complete research clone.
+
+python -B verify_pack.py CLEAN_PRODUCT [--reduced DIRECTORY_REBUILT_BY_COLLECT]
+The optional comparison reads another reduction of the *same* private run.
+New benchmark runs have their own timings and working identifiers.
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import random
+import re
+import tempfile
+from collections import Counter
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+import matrix
+from inventory import BASE, PUBLISHED_12, PUBLISHED_13, REVISION
+from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
+
+BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
+AREA = HERE.relative_to(RESEARCH).as_posix()
+RESULTS = HERE / "results"
+SUPPORT = HERE / "comparisons"
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON member {key}")
+        result[key] = value
+    return result
+
+
+def invalid(n):
+    raise ValueError(n)
+
+
+def read(path):
+    return json.loads(
+        path.read_text(encoding="utf-8-sig"),
+        object_pairs_hook=unique,
+        parse_constant=invalid,
+    )
+
+
+def result(name):
+    return read(RESULTS / (name + ".json"))
+
+
+def changed(root, before, after):
+    return set(
+        git(root, "diff", "--no-renames", "--name-only", before, after).splitlines()
+    )
+
+
+def trees(product, run):
+    for root in (product, RESEARCH):
+        if git(root, "status", "--porcelain"):
+            raise ValueError(f"Expected clean checkout: {root.name}")
+        git(root, "fsck", "--connectivity-only")
+    assert run["working"] is False
+    assert git(product, "rev-parse", "HEAD") == run["product"]
+    for root, first, last in (
+        (product, BASE, "HEAD"),
+        (RESEARCH, BASE_RESEARCH, run["research"]),
+        (RESEARCH, run["research"], "HEAD"),
+    ):
+        git(root, "merge-base", "--is-ancestor", first, last)
+    prod_files = changed(product, BASE, "HEAD")
+    research_files = changed(RESEARCH, BASE_RESEARCH, "HEAD")
+    assert prod_files and all(p.startswith("backend/db_v2/") for p in prod_files)
+    outside = {
+        str(HERE.parent.relative_to(RESEARCH).as_posix()) + "/PROGRESS.md",
+        "db-v2/PROJECT_STATE.md",
+        "db-v2/DECISIONS.md",
+        "db-v2/OPEN_QUESTIONS.md",
+    }
+    assert research_files and all(
+        p.startswith(AREA + "/") or p in outside for p in research_files
+    )
+    # The runner commit can predate the final documentation and results, but no
+    # tracked test input, fixture or executable it used may change afterwards.
+    after = changed(RESEARCH, run["research"], "HEAD")
+    for path in after:
+        assert (
+            path.endswith((".md", ".csv"))
+            or path == AREA + "/verify_pack.py"
+            or path.startswith((AREA + "/results/", AREA + "/comparisons/"))
+        ), path
+    schema = result("schema")
+    assert (schema["product"], schema["postgres"]) == (run["product"], "16.12")
+    assert schema["deploy"]["alembic_version"] == REVISION
+    for name, count, commit in (
+        ("0001_0011", 36, BASE),
+        ("0012", 14, PUBLISHED_12),
+        ("0013", 5, PUBLISHED_13),
+    ):
+        historical = schema["immutable_" + name]
+        assert len(historical) == count
+        for path, oid in historical.items():
+            assert git(product, "rev-parse", f"{commit}:{path}") == oid
+            assert git(product, "rev-parse", f"HEAD:{path}") == oid
+    return len(prod_files), len(research_files)
+
+
+def suites(run):
+    all_jobs = ["collection", *(n for group in GROUPS.values() for n in group)]
+    assert run["seed"] == SEED and run["jobs"] == all_jobs and len(set(all_jobs)) == 27
+    catalog = result("collection")
+    cases = catalog["tests"]
+    assert len(set(cases)) == len(cases) == catalog["count"]
+    original = read(HERE / "initial" / "baseline" / "suites.json")
+    assert set(original["normal"]["tests"]) <= set(cases)
+    outcomes = result("suites")
+    assert set(outcomes) == set(ORDERS)
+    for name in ORDERS:
+        expected = cases.copy()
+        if name == "reverse":
+            expected.reverse()
+        elif name == "shuffle":
+            random.Random(SEED).shuffle(expected)
+        assert outcomes[name]["tests"] == expected
+    checks = result("checks")
+    assert set(checks) == set(GROUPS["checks"]) - {"pitr", "positive", "campus"}
+    independently_passed = result("positive")
+    assert independently_passed == read(HERE / "initial" / "baseline" / "positive.json")
+    assert set(independently_passed.values()) == {"PASSED"}
+    return (
+        len(cases),
+        len(independently_passed),
+        sum(len(s["tests"]) for s in checks.values()),
+    )
+
+
+def reductions(generated):
+    original = read(HERE / "initial" / "baseline" / "import.json")
+    latest = result("import")
+    for name in (
+        "counts",
+        "roundtrip",
+        "manifest_digest",
+        "bundle_digest",
+        "entries_by_kind",
+        "receipts_by_kind",
+    ):
+        assert latest[name] == original[name], name
+    assert latest["roundtrip"] == {"ok": True, "checked": 1096, "errors": []}
+    assert result("benchmark")["digest"] == latest["manifest_digest"]
+    assert latest["counts"]["accepted_facts"] == latest["complete_chain_count"] == 1459
+    intake = result("ac09")
+    assert intake["terminal_replay_identical"] and intake["tables_reconciled"] == 66
+    for name in ("first_run", "same_input_new_key"):
+        part = intake[name]
+        assert part["contract"] == "effects-v1" and part["line_count"] == 410
+        assert part["checked_keys_and_digests"] == part["mutations"] + part["reuses"]
+    assert intake["same_input_new_key"]["mutations"] == 0
+    assert result("domains")["academic_digest_unchanged"]
+    assert result("restore")["historical_evidence_equal"]
+    assert result("pitr")["verify_before_after"]
+    assert result("growth")["growth"][-1]["fields_read"] == {
+        "first": [1, 1],
+        "current": [256, 256],
+    }
+    inventory = result("schema")
+    scope = result("scope")
+    roles = [r for a in scope.values() for r in a.values()]
+    assert (
+        len(scope) == inventory["endpoints"] and len(roles) == inventory["role_pairs"]
+    )
+    assert Counter(o for r in roles for o in r.values()) == inventory["outcomes"]
+    if generated:
+
+        def normalized(root):
+            return {p.name: p.read_text(encoding="utf8") for p in root.glob("*.json")}
+
+        assert normalized(generated) == normalized(RESULTS), (
+            "private log export differs"
+        )
+
+
+def comparisons(product, run):
+    def expected(rev):
+        return {
+            key: rev if key == "product" else run[key]
+            for key in ("product", "research", "working")
+        }
+
+    # This incremental lab uses the original runner helpers and is pinned by
+    # its own revision. Enforce unchanged test, input files and dependencies.
+    feed = read(SUPPORT / "feed.json")
+    assert feed["trees"]["working"] is False
+    assert feed["trees"]["product"] == run["product"]
+    source = feed["trees"]["research"]
+    git(RESEARCH, "merge-base", "--is-ancestor", run["research"], source)
+    git(RESEARCH, "merge-base", "--is-ancestor", source, "HEAD")
+    assert not any(
+        p.startswith(AREA + "/comparisons/campus/")
+        for p in changed(RESEARCH, source, "HEAD")
+    )
+    f = feed["observed"]
+    assert f["postgres"] == "16.12" and f["synthetic"] and f["academic_unchanged"]
+    assert f["campus_entries"] == [2, 6, 7] and f["receipts"] == 20
+    assert f["verified"] == 5 and f["confirmed_replays"] == 3
+    assert f["typed_revisions"] == {"ext_helpdesk": 1, "ext_service": 3}
+    assert f["effects"] == [{"INSERT": n, "REUSE": n} for n in (1, 1, 2)]
+
+    cases = read(SUPPORT / "cases.json")
+    for path, digest in cases["files"].items():
+        text = (product / "backend/db_v2/tests" / path).read_bytes()
+        # The paired comparison copied the exact checkout bytes including Git's
+        # line endings. Allow either checkout convention, no other changes.
+        lf = text.replace(b"\r\n", b"\n")
+        assert digest in (
+            hashlib.sha256(lf).hexdigest(),
+            hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
+        )
+    red, green = cases["runs"]
+    assert red["trees"] == expected(PUBLISHED_12) and green["trees"] == expected(
+        run["product"]
+    )
+    assert red["tests"].keys() == green["tests"].keys() and len(green["tests"]) == 9
+    assert set(red["tests"].values()) == {"FAILED"} and set(
+        green["tests"].values()
+    ) == {"PASSED"}
+    prior = SUPPORT / "registry-0012"
+    assert read(prior / "run.json") == dict(
+        expected(PUBLISHED_12), jobs=["registry"], seed=SEED
+    )
+    for data in (read(prior / "registry.json"), result("registry")):
+        assert [p["kinds"] for p in data["samples"]] == [1, 32, 64, 128, 256]
+        assert all(p["verified"] == 128 for p in data["samples"])
+
+    def report(name, revision, mode):
+        data = read(SUPPORT / (name + ".json"))
+        assert data["postgres"] == "16.12" and data["mode"] == mode
+        assert data["trees"] == expected(revision)
+        return data["result"]
+
+    for tag, revision in (("0011", BASE), ("0014", run["product"])):
+        bounded = report("bounded-" + tag, revision, "bounded")
+        assert bounded["entries"] == 1479 and len(bounded["seconds"]) == 3
+        assert bounded["digest"] == result("import")["manifest_digest"]
+        paired = report("paired-" + tag, revision, "paired")
+        assert paired["same_digest"] and paired["entries"] == 10479
+        assert paired["order"] == ["row", "batch", "batch", "row"]
+    for tag, revision in (("0013", PUBLISHED_13), ("0014", run["product"])):
+        paths = report("lookups-" + tag, revision, "lookups")
+        assert paths["exact_set"] and paths["synthetic"] == 4096
+        assert [p["rows"] for p in paths["samples"]] == [256, 1024, 4096]
+        if tag == "0014":
+            assert all(0 < p["visited"] < 12 * p["rows"] for p in paths["samples"])
+            assert 0 < paths["replay_visited"] < 12 * 4096
+    scale = report("universities", run["product"], "universities")
+    assert scale["synthetic"] is True
+    for sample, n in zip(scale["cohorts"], (1, 2, 5, 10, 20, 30), strict=True):
+        assert (
+            sample["universities"]
+            == sample["releases"]
+            == sample["active_digests_checked"]
+            == n
+        )
+        assert sample["verify_first"] and sample["differences"] == 0
+        for key, rate in (
+            ("versions", 636),
+            ("manifest_entries", 1478),
+            ("programs", 210),
+            ("receipts", 2114),
+            ("sources", 2),
+        ):
+            assert sample[key] == rate * n
+
+
+def documents(product):
+    count = 0
+    for doc in HERE.glob("*.md"):
+        for target in re.findall(r"\]\(([^ )]+)", doc.read_text(encoding="utf-8-sig")):
+            url = urlsplit(target)
+            if not url.scheme:
+                assert (doc.parent / unquote(url.path)).exists(), (doc.name, target)
+            elif url.hostname == "github.com":
+                owner, repo, kind, rev, path = (
+                    unquote(url.path).strip("/").split("/", 4)
+                )
+                assert owner == "artemnoor" and repo in (
+                    "andromeda",
+                    "andromeda-db-research",
+                )
+                assert kind in ("tree", "blob") and re.fullmatch("[0-9a-f]{40}", rev)
+                git(
+                    product if repo == "andromeda" else RESEARCH,
+                    "cat-file",
+                    "-e",
+                    rev + ":" + path,
+                )
+            count += 1
+    for name in ("acceptance.csv", "findings.csv"):
+        with (HERE / name).open(encoding="utf-8-sig", newline="") as src:
+            rows = list(csv.DictReader(src))
+            assert all(None not in row and None not in row.values() for row in rows)
+            assert (
+                len(rows)
+                == len({r["id"] for r in rows})
+                == (21 if name == "acceptance.csv" else 38)
+            )
+    with tempfile.TemporaryDirectory() as tmp:
+        matrix.build(Path(tmp))
+        for name in ("acceptance.csv", "findings.csv"):
+            assert (Path(tmp) / name).read_text(encoding="utf-8") == (
+                HERE / name
+            ).read_text(encoding="utf-8")
+    return count
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("product", type=Path)
+    cli.add_argument("--reduced", type=Path)
+    args = cli.parse_args()
+    product = args.product.resolve(strict=True)
+    run = result("run")
+    changed_counts = trees(product, run)
+    paths = sorted(HERE.rglob("*.json"))
+    for path in paths:
+        read(path)
+    totals = suites(run)
+    reductions(args.reduced)
+    comparisons(product, run)
+    links = documents(product)
+    print(
+        "OK",
+        {
+            "json": len(paths),
+            "links": links,
+            "test_counts": totals,
+            "changed_files": changed_counts,
+            "runner": run["research"],
+            "product": run["product"],
+            "report": git(RESEARCH, "rev-parse", "HEAD"),
+        },
+    )
+
+
+if __name__ == "__main__":
+    main()

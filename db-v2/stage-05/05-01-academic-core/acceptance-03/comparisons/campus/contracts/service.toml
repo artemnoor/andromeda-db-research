@@ -1,0 +1,10 @@
+kind = "ext_service"
+channel = "campus"
+version = 1
+
+[fields]
+code = {type = "text"}
+desk = {type = "reference", target = "ext_helpdesk"}
+title = {type = "text"}
+minutes = {type = "integer", min = 1}
+cost = {type = "decimal", min = 0}

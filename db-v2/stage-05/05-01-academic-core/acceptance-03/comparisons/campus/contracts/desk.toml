@@ -1,0 +1,8 @@
+kind = "ext_helpdesk"
+channel = "campus"
+version = 1
+
+[fields]
+code = {type = "text"}
+site = {type = "reference", target = "campus"}
+accessible = {type = "boolean"}
