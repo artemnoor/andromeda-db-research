@@ -1,7 +1,7 @@
 """Additional independent measurements in new disposable PostgreSQL 16.12 databases.
 
 Run with Python 3.11 and the same PG_BIN and TMP as run.py.
-python -B capacity.py PRODUCT bounded|paired|universities NEW_PRIVATE_JSON
+python -B capacity.py PRODUCT bounded|paired|lookups|universities NEW_PRIVATE_JSON
 The optional smoke mode uses two smaller cohorts and does not qualify as acceptance.
 """
 
@@ -142,24 +142,87 @@ def bounded(db, product):
     }
 
 
-def paired(db, product):
-    """Repeat the historical 10,479-entry case on one fixed set in ABBA order."""
+def extra_names(db, oid, roles, report, count):
     from benchmark_reaudit import DESIGNATION_PREFIX, add_designations
 
-    oid, roles, report, refs, _ = pinned(db, product)
     with db.admin() as c:
         obs = c.execute(
             "SELECT observation_id FROM prv.version_catalog WHERE kind='organization' AND version_id=%s",
             (report["organization"]["version_id"],),
         ).fetchone()[0]
-    add_designations(db, roles, oid, str(obs), report["decision_id"], 0, 9000)
+    add_designations(db, roles, oid, str(obs), report["decision_id"], 0, count)
     with db.admin() as c:
         ids = c.execute(
             "SELECT id::text FROM core.entity_designation WHERE designation_value LIKE %s ORDER BY id",
             (DESIGNATION_PREFIX + " %",),
         ).fetchall()
-        assert len(ids) == 9000
-        refs.extend(("designation", item[0]) for item in ids)
+        assert len(ids) == count
+    return [("designation", item[0]) for item in ids]
+
+
+def lookups(db, product, head):
+    """Count tuples visited in one fresh draft. No other session sees these inserts."""
+    from andromeda_db2 import operations_publication as pub
+
+    oid, roles, report, _, _ = pinned(db, product)
+    refs = extra_names(db, oid, roles, report, 4096)
+    token, _, _ = session(db, oid, roles)
+    samples = []
+
+    with db.connect("editor", autocommit=True) as conn:
+
+        def visits():
+            return conn.execute(
+                """SELECT seq_tup_read + idx_tup_fetch FROM pg_stat_xact_user_tables
+                    WHERE schemaname='pub' AND relname='release_manifest_entry'"""
+            ).fetchone()[0]
+
+        rid = pub.create_release(conn, token, oid, "academic", "paths")
+        with conn.transaction():
+            before = visits()
+            start = perf_counter()
+            sent = 0
+            for n in (256, 1024, 4096):
+                result = pub.add_manifest_entries(conn, token, rid, refs[sent:n])
+                assert result == {"designation": n - sent}
+                sent = n
+                current = visits()
+                samples.append(
+                    {
+                        "rows": n,
+                        "visited": current - before,
+                        "seconds": round(perf_counter() - start, 4),
+                    }
+                )
+                if head == "0014_manifest":
+                    assert 0 < current - before < 12 * n
+            assert pub.add_manifest_entries(conn, token, rid, reversed(refs)) == {
+                "designation": sent
+            }
+            replay = visits() - current
+            if head == "0014_manifest":
+                assert 0 < replay < 12 * sent
+    with db.admin() as c:
+        actual = c.execute(
+            """SELECT component_kind, row_version_ref::text,
+                     subject_ref=pub.entry_entity_id(component_kind,row_version_ref)
+                FROM pub.release_manifest_entry WHERE release_id=%s""",
+            (rid,),
+        ).fetchall()
+        assert sorted(actual) == sorted((k, ref, True) for k, ref in refs)
+    return {
+        "synthetic": len(refs),
+        "samples": samples,
+        "replay_visited": replay,
+        "exact_set": True,
+    }
+
+
+def paired(db, product):
+    """Repeat the historical 10,479-entry case on one fixed set in ABBA order."""
+    oid, roles, report, refs, _ = pinned(db, product)
+    refs.extend(extra_names(db, oid, roles, report, 9000))
+    with db.admin() as c:
         assert len(set(refs)) == 10479
         selected = [
             (kind, str(ref))
@@ -337,7 +400,9 @@ def universities(db, smoke):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("product", type=Path)
-    parser.add_argument("mode", choices=("bounded", "universities", "paired", "smoke"))
+    parser.add_argument(
+        "mode", choices=("bounded", "universities", "paired", "lookups", "smoke")
+    )
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     product = args.product.resolve()
@@ -379,13 +444,21 @@ def main():
                 head = c.execute(
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
                 ).fetchone()[0]
-            assert head in ("0011_hardening", "0012_extension", "0013_registry")
+            assert head in (
+                "0011_hardening",
+                "0012_extension",
+                "0013_registry",
+                "0014_manifest",
+            )
             if args.mode == "bounded":
                 data = bounded(db, product)
+            elif args.mode == "lookups":
+                assert head in ("0013_registry", "0014_manifest")
+                data = lookups(db, product, head)
             elif args.mode == "paired":
                 data = paired(db, product)
             else:
-                assert head == "0013_registry"
+                assert head == "0014_manifest"
                 data = universities(db, args.mode == "smoke")
         finally:
             env.close()

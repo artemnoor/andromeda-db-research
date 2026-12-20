@@ -287,6 +287,8 @@ def test_restore_extension(legacy, template_cluster):
     assert old(legacy) == first
     _upgrade(legacy.migrator_dsn, legacy.database, "0013_registry")
     assert old(legacy) == first and new(legacy) == second
+    _upgrade(legacy.migrator_dsn, legacy.database, "0014_manifest")
+    assert old(legacy) == first and new(legacy) == second
     with _restored(cluster, legacy) as restored:
         for key in ("editor", "importer", "reviewer", "reader"):
             role = org["roles"][key]
@@ -305,7 +307,7 @@ def test_restore_extension(legacy, template_cluster):
                 "postgres": 160012,
                 "source": "0011_hardening",
                 "typed_source": "0012_extension",
-                "target": "0013_registry",
+                "target": "0014_manifest",
                 "manual_adapter_unchanged": True,
                 "basis_v1_entries": len(first[0]),
                 "basis_v2_entries": len(second[0]),

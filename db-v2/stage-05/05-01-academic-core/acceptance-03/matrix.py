@@ -1,0 +1,412 @@
+"""Append an independently assessed column set to both 0011 matrices.
+
+python matrix.py NEW_DIR
+The first columns remain literal historical records. File names in older
+columns are relative to the stage that wrote that column.
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OLD = HERE.parent / "hardening-03"
+
+# Each assessment references exported results plus optional unique pytest names.
+AC = {
+    1: (
+        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012 и 5 из 0013.",
+        "results/run.json results/schema.json verification.md",
+        "",
+    ),
+    2: (
+        "Чистая установка 0001–0014 на PostgreSQL 16.12. Режим production, внешний адрес и неверное имя отклоняются.",
+        "results/schema.json",
+        "test_migration_repeat_and_guard",
+    ),
+    3: (
+        "Один head 0014_manifest. Повтор без изменений, структура чистой установки совпадает с шаблоном. Отдельно проверен установленный wheel.",
+        "results/schema.json results/checks.json",
+        "test_clean_deploy_reproducible_schema_and_repeat_migration",
+    ),
+    4: (
+        "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 310 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",
+        "results/schema.json",
+        "test_schema_models_and_security_posture",
+    ),
+    5: (
+        "Сверены типы, ключи, ограничения и индексы. Установленные версии попадают в метаданные. Контроль обнаруживает намеренное расхождение. Триггеры и права проверяются средствами PostgreSQL.",
+        "results/schema.json results/suites.json",
+        "test_orm_schema_contract_authority_and_alembic_guard test_orm_includes_installed_versions_and_detects_real_drift test_old_and_new_draft_entries_keep_exact_replay_and_duplicate_checks",
+    ),
+    6: (
+        "Пройдены организационные версии, циклы, отношения и изменение участников. Правки соглашения сохраняют исходный выпуск.",
+        "results/suites.json",
+        "test_administrative_cycles_temporal_and_concurrent test_late_role_preserves_published_agreement test_published_agreement_upgrade_and_copy_after_new_scope",
+    ),
+    7: (
+        "Обе таксономии, стандарты, направления, программы и реализации. Проверены окно участия, совместная реализация и отдельные реальные срезы.",
+        "results/import.json results/slices.json",
+        "test_known_standard_and_joint_program_implementation test_joint_program_sets_membership_periods test_two_signer_windows_and_a_separate_direct_role",
+    ),
+    8: (
+        "Получены 1459 проверенных цепочек и квитанций. В basis-v2 нет неклассифицированных значений. У структурных данных собственное основание.",
+        "results/import.json results/checks.json",
+        "test_sealed_evidence_contract test_no_receipt_without_support",
+    ),
+    9: (
+        "Заявления сверяются с ключами и доказательствами присоединённых транзакций. Закрытие, REUSE, повтор после двух сбоев, ручная работа, связи, дополнения и разделение проверены раздельно.",
+        "ac09.md results/ac09.json results/import.json results/checks.json",
+        "test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
+    ),
+    10: (
+        "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены.",
+        "ac10.md ac10-proof.json initial/transactions.json results/checks.json",
+        "test_all_split_domains_and_replay test_split_joint_paths_and_revocation test_stale_recode_must_retry test_nested_split_history test_ac10_upgrade",
+    ),
+    11: (
+        "Интервалы [начало, конец), явная открытость и неизвестность. Выбор по дате, ретроисправление, поздний COMMIT, часовые пояса и сохранённый состав.",
+        "results/suites.json results/restore.json",
+        "test_late_commit_and_proof test_0008_taxonomy_original_writer_zone test_upgrade_partial_correction_and_historical_proof test_non_adjacent_transitive_replacements_preserve_earlier_snapshots",
+    ),
+    12: (
+        "Проверены роли, срок, области, отзыв до отправки, границы возможности отзыва и межорганизационная изоляция.",
+        "results/scope.json results/checks.json",
+        "test_access_matrix_full_fail_closed_and_direct_sql test_revoke_serializes_handoff_but_cannot_recall_bytes",
+    ),
+    13: (
+        "Обход 108 прикладных функций, 156 пар функция и роль, 525 исходов. Положительные и предметные сценарии дополняют проверку общих границ.",
+        "review.md results/schema.json results/scope.json",
+        "test_nf06_dependency_inventory test_registered_kind_codes_and_matches_follow_its_own_channel test_inline_scalars_match_the_published_truth_table_and_transaction_key",
+    ),
+    14: (
+        "Проверены точное множество, граф зависимостей между каналами, покрытие фактов и повторное вычисление оснований. Старый снимок черновика не запечатывается.",
+        "review.md results/domains.json initial/probes.json",
+        "test_adjacent_validity_full_and_exact test_bounded_only_follows_selected_roots test_stale_manifest_never_seals_a_different_set",
+    ),
+    15: (
+        "Состав владельцев проверяется для всех операций. История участников и разрешения партнёров проверены при изменении состава.",
+        "results/campus.json results/checks.json",
+        "test_remediation_f02_required_orgs_is_complete_and_authorizes_all_routes test_missing_partner_diagnostics_require_authority",
+    ),
+    16: (
+        "Решение на конкретный выпуск и состав. Прежняя история, откат, отзыв, активация и события проверены.",
+        "results/campus.json results/restore.json results/checks.json",
+        "test_decision_target_set_activation_and_retraction test_decision_cannot_approve_different_release",
+    ),
+    17: (
+        "Отдельные соединения, идемпотентность, запись и закрытие, отзыв и активация. Устаревший снимок получает явный конфликт. Сценарии до исправления сохранены.",
+        "initial/transactions.json results/suites.json results/checks.json",
+        "test_two_transactions_split_same_source test_effect_transaction_and_finish_serialization test_stale_registration_must_retry test_long_reader_does_not_block_installing_an_unrelated_type",
+    ),
+    18: (
+        "МГТУ. Контрольные итоги и digest набора и состава сохранены. Отдельно проверены повторы, другой ключ и 1096 обратных преобразований.",
+        "results/import.json results/ac09.json initial/baseline/import.json",
+        "test_real_import_counts_quarantine_idempotency_and_roundtrip",
+    ),
+    19: (
+        "Логическое восстановление, смешанные версии доказательств, новый повтор после восстановления и физический PITR на loopback.",
+        "restore-extension.md results/restore.json results/pitr.json",
+        "test_pg_dump_restore_preserves_release_verification test_restore_extension",
+    ),
+    20: (
+        "Измерены сборка, проверка, активация, чтение, рост схем, объём и WAL. Нагрузки и ограничения описаны отдельно.",
+        "performance.md results/benchmark.json results/large.json results/fleet.json results/growth.json",
+        "test_remediation_f14_publication_scaling_over_10k_entries test_catalog_growth test_fresh_manifest_entry_probes_are_bounded",
+    ),
+    21: (
+        "Проверены зависимости платформы, расширение другого домена без правки Academic, обновление, поставка и воспроизводимость. Внешнее согласование правил будущих продуктов не входит в локальный вердикт.",
+        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json",
+        "test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
+    ),
+}
+
+# These are local dispositions. A link to AC-xx means its tests and artifacts
+# above were rerun. No historical assessment or external prerequisite changes.
+FINDINGS = {
+    "F-01": (
+        "LOCAL",
+        15,
+        "Манифест с чужим компонентом отклоняется. Положительный выпуск читается.",
+        "test_remediation_f01_foreign_components_rejected_from_release",
+    ),
+    "F-02": (
+        "LOCAL",
+        15,
+        "Проверяются текущие и прежние участники A+B, включая смену заявленного состава.",
+        "test_nf03_all_existing_and_declared_organizations_must_authorize",
+    ),
+    "F-03": (
+        "LOCAL",
+        14,
+        "Проверены соседние версии и точная выборка по дате.",
+        "test_adjacent_validity_full_and_exact",
+    ),
+    "F-04": (
+        "LOCAL",
+        15,
+        "Соглашение и транзитивный состав партнёра входят в проверку.",
+        "test_nf02_partner_closure_and_sealed_policy",
+    ),
+    "F-05": (
+        "LOCAL",
+        13,
+        "Проверены межорганизационные ссылки в прикладном контуре и повтор.",
+        "test_remediation_f05_cross_org_writes_blocked_and_authorized_joint_allowed",
+    ),
+    "F-06": (
+        "LOCAL",
+        12,
+        "Границы грантов проверены на допустимых и отклонённых операциях.",
+        "test_remediation_f06_grant_scope_boundaries",
+    ),
+    "F-07": (
+        "LOCAL",
+        9,
+        "Проверки области, канонической версии и supports пройдены.",
+        "test_remediation_f07_receipt_integrity_and_checked_reads",
+    ),
+    "F-08": (
+        "LOCAL",
+        17,
+        "Параллельная валидация, активация, отзыв и новый критерий при повторе проверены.",
+        "test_remediation_f08_activation_blocked_by_inflight_revocation",
+    ),
+    "F-09": (
+        "LOCAL",
+        10,
+        "После unmerge сохранены правки цели и время действия перенаправления.",
+        "test_remediation_f09_unmerge_uses_effective_at_for_redirect",
+    ),
+    "F-10": (
+        "LOCAL",
+        18,
+        "Закреплённое содержимое и контроль изменений исходного набора сохранены.",
+        "test_tampered_pinned_source_is_rejected",
+    ),
+    "F-11": (
+        "LOCAL",
+        18,
+        "Две чистые загрузки и повтор с тем же результатом подтверждены.",
+        "test_remediation_f11_f12_two_fresh_imports_are_reproducible_with_receipts",
+    ),
+    "F-12": (
+        "LOCAL",
+        8,
+        "1459 цепочек и 897 структурных записей. Состав покрытия проверяется отдельно.",
+        "test_sealed_evidence_contract",
+    ),
+    "F-13": (
+        "LOCAL",
+        5,
+        "Проверка физических инвариантов обнаруживает расхождение в установленном расширении.",
+        "test_orm_includes_installed_versions_and_detects_real_drift",
+    ),
+    "F-14": (
+        "LOCAL",
+        20,
+        "Бюджет на 10479 проверен. Цена одиночной и пакетной записи показана отдельно.",
+        "test_remediation_f14_publication_scaling_over_10k_entries",
+    ),
+    "F-15": (
+        "LOCAL",
+        10,
+        "После split доступна предметная запись у всех встроенных видов и зарегистрированных расширений.",
+        "test_all_split_domains_and_replay test_split_extension_module_and_history",
+    ),
+    "F-16": (
+        "LOCAL",
+        12,
+        "Передача данных и отзыв прав сериализованы до фактической отправки.",
+        "test_revoke_serializes_handoff_but_cannot_recall_bytes",
+    ),
+    "F-17": (
+        "LOCAL",
+        9,
+        "Происхождение проверено для новых и спорных старых записей.",
+        "test_nf05_already_backfilled_claim_review",
+    ),
+    "F-18": (
+        "LOCAL",
+        6,
+        "Сроки участия партнёров и обязательный охват совместной программы проверены.",
+        "test_joint_program_sets_membership_periods",
+    ),
+    "F-19": (
+        "LOCAL",
+        18,
+        "LF, CRLF и контроль подмены закреплённого набора.",
+        "test_remediation_f10_f19_pinned_source_lf_crlf_and_portability",
+    ),
+    "REFUTED-01": (
+        "REFUTED",
+        20,
+        "Универсальная оценка времени по одному набору по-прежнему не следует из измерений.",
+        "",
+    ),
+    "REFUTED-02": (
+        "REFUTED",
+        5,
+        "Проверка физического контракта не означает взаимозаменяемость ORM, SQL и триггеров.",
+        "",
+    ),
+    "KL-01": (
+        "LIMIT",
+        11,
+        "Для прежних данных без сохранённого снимка неизвестно, какой набор был виден.",
+        "test_late_commit_and_proof",
+    ),
+    "KL-02": (
+        "LIMIT",
+        12,
+        "Ранее отправленные байты, внешние сети, кэши и действия DBA вне доказательства.",
+        "test_revoke_serializes_handoff_but_cannot_recall_bytes",
+    ),
+    "KL-03": (
+        "LIMIT",
+        18,
+        "Набор МГТУ ограничен закреплённым срезом. T45 и полный перенос исторических данных остаются отдельными задачами.",
+        "",
+    ),
+    "BLOCKED-01": (
+        "PARTIAL",
+        19,
+        "Пройден локальный PITR с WAL. Удалённая инфраструктура и производственная эквивалентность не проверялись.",
+        "",
+    ),
+    "BLOCKED-02": (
+        "PARTIAL",
+        7,
+        "ИТМО и УрФУ представлены срезами. Полных корпусов и реального межвузовского договора в эксперименте нет.",
+        "test_real_slices",
+    ),
+    "NF-01": (
+        "LOCAL",
+        14,
+        "Свободный текст и расхождение точного состава отклонены.",
+        "test_nf01_invalid_criteria_are_atomic",
+    ),
+    "NF-02": (
+        "LOCAL",
+        14,
+        "Полный состав включает направление и зависимости партнёра.",
+        "test_nf02_partner_closure_and_sealed_policy",
+    ),
+    "NF-03": (
+        "LOCAL",
+        15,
+        "Организация A не может поменять выпуск A+B без полномочий B.",
+        "test_nf03_all_existing_and_declared_organizations_must_authorize",
+    ),
+    "NF-04": (
+        "LOCAL",
+        19,
+        "Сохранены пять исторических выпусков МГТУ, преемственность и откат при ошибке. Граница KL-01 остаётся.",
+        "test_nf04_nf05_0005_bmstu_legacy_history",
+    ),
+    "NF-05": (
+        "LOCAL",
+        9,
+        "Для спорной связи сохранены кандидаты, требуется явное решение.",
+        "test_nf05_already_backfilled_claim_review",
+    ),
+    "NF-06": (
+        "LOCAL",
+        10,
+        "Проверены субъект, издатель, свидетельство, соответствие и история перенаправления.",
+        "test_nf06_match_checks_target_candidate_and_evidence",
+    ),
+    "NF-07": (
+        "LOCAL",
+        10,
+        "Права на источник и цель перепроверяются и при повторной материализации.",
+        "test_split_typed_organization_requires_both_scopes_even_on_replay",
+    ),
+    "NF-08": (
+        "LOCAL",
+        17,
+        "Эквивалентная выборка допускает повтор. При новом критерии нужен новый ключ.",
+        "test_nf01_nf08_exact_set_difference_replay_and_conflict",
+    ),
+    "IA-01": (
+        "LOCAL",
+        14,
+        "Полный выпуск задаётся датой и областью. Заменяются только покрытые исправлением дни.",
+        "test_partner_window test_upgrade_partial_correction_and_historical_proof",
+    ),
+    "IA-02": (
+        "LOCAL",
+        9,
+        "Повтор закрытой попытки, согласованность журнала, карантин, возобновление и конфликты проверены.",
+        "test_terminal_replay test_repeatable_read_cannot_seal_stale_queue",
+    ),
+    "IA-03": (
+        "LOCAL",
+        17,
+        "Обычный, обратный, перемешанный и повторный прогоны сверены по каждому имени. Подтверждение на отдельных кластерах.",
+        "",
+    ),
+    "IA-04": (
+        "LIMIT",
+        11,
+        "Для новых выпусков сохранены состав и основание. Исторический снимок старых транзакций и неизвестные зоны не изобретаются.",
+        "test_late_commit_and_proof test_0008_taxonomy_original_writer_zone",
+    ),
+}
+
+
+def build(out):
+    def result(stem):
+        return json.loads(
+            (HERE / "results" / f"{stem}.json").read_text(encoding="utf-8-sig")
+        )
+
+    tests = {
+        node.split("::")[-1].split("[")[0] for node in result("collection")["tests"]
+    }
+    for job in result("checks").values():
+        tests.update(t.split("[")[0] for t in job["tests"])
+    tests.update(result("positive"))
+    ac = {
+        f"AC-{i:02}": ("PASS_LOCAL", why, evidence, names)
+        for i, (why, evidence, names) in AC.items()
+    }
+    findings = {
+        k: (status, why, f"acceptance.csv#AC-{n:02}", names)
+        for k, (status, n, why, names) in FINDINGS.items()
+    }
+    for name, updates in (("acceptance.csv", ac), ("findings.csv", findings)):
+        with (OLD / name).open(encoding="utf-8-sig", newline="") as src:
+            data = list(csv.DictReader(src))
+        if {r["id"] for r in data} != set(updates) or len(data) != len(updates):
+            raise ValueError(f"{name} historical ID drift")
+        for r in data:
+            status, why, refs, names = updates[r["id"]]
+            missing = set(names.split()) - tests
+            if missing:
+                raise ValueError(f"{r['id']} missing {sorted(missing)}")
+            for ref in refs.split():
+                if ref.startswith("acceptance.csv#"):
+                    if ref.split("#")[1] not in ac:
+                        raise ValueError(ref)
+                elif not (HERE / ref).is_file():
+                    raise FileNotFoundError(ref)
+            r.update(
+                assessment_0014=status,
+                reason_0014=why,
+                evidence_0014=refs,
+                tests_0014=names,
+            )
+        with (out / name).open("x", encoding="utf-8", newline="") as dest:
+            w = csv.DictWriter(dest, fieldnames=list(data[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("out", type=Path)
+    target = cli.parse_args().out
+    target.mkdir(parents=True, exist_ok=False)
+    build(target)

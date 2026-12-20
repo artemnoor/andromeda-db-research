@@ -205,6 +205,13 @@ def access(logs, out):
                 path,
             )
             assert re.fullmatch("[a-f0-9]{40}", blob)
+        assert len(inv["immutable_0013"]) == 5
+        for path, blob in inv["immutable_0013"].items():
+            assert re.fullmatch(
+                r"backend/db_v2/andromeda_db2/(sql/0013_\w+\.sql|migrations/versions/0013_registry\.py)",
+                path,
+            )
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -220,6 +227,7 @@ def access(logs, out):
                 "fingerprint",
                 "immutable_0001_0011",
                 "immutable_0012",
+                "immutable_0013",
                 "schema_inventory",
             )
         }

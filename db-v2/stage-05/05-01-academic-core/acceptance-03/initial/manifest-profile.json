@@ -1,0 +1,357 @@
+{
+  "product": "08ca682b0aa921f7231a44415d4ac391b0566833",
+  "research": "9ee240bd15f77b0725ec0dedba8b63e4b3405570",
+  "postgres": "16.12",
+  "method": "Disposable database trials. Pinned input plus 9000 synthetic designations, same 10479 members, 1000 per sample and a final 479. Autocommit. Second draft after ANALYZE. Concurrent load varied. Diagnostic timings only.",
+  "expected_members": 10479,
+  "experiments": {
+    "published": {
+      "first": {
+        "ms_per_entry": [
+          1.962,
+          1.898,
+          1.961,
+          2.262,
+          2.633,
+          2.904,
+          3.28,
+          3.538,
+          3.938,
+          4.317,
+          4.491
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 8447.2
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 7671.9
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1486.9
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1275.4
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1194.7
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 667.6
+          }
+        },
+        "index_rows": {}
+      },
+      "after_analyze": {
+        "ms_per_entry": [
+          1.841,
+          1.759,
+          1.542,
+          1.542,
+          1.546,
+          1.565,
+          1.55,
+          1.55,
+          1.551,
+          1.56,
+          1.541
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2198.0
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1456.0
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1244.0
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1100.5
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 647.8
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 269.6
+          }
+        },
+        "index_rows": {}
+      }
+    },
+    "subject_first": {
+      "first": {
+        "ms_per_entry": [
+          2.112,
+          2.057,
+          1.986,
+          2.103,
+          2.241,
+          2.568,
+          2.805,
+          3.009,
+          3.529,
+          3.636,
+          3.789
+        ],
+        "checks": {
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 8806.3
+          },
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2484.9
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1620.3
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1396.0
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1312.3
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 715.7
+          }
+        },
+        "index_rows": {
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 41977373
+        }
+      },
+      "after_analyze": {
+        "ms_per_entry": [
+          2.12,
+          2.212,
+          1.977,
+          2.067,
+          1.895,
+          1.812,
+          1.999,
+          1.696,
+          1.699,
+          1.996,
+          1.922
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2578.1
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1730.8
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1465.5
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1331.6
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 745.9
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 293.6
+          }
+        },
+        "index_rows": {
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 2
+        }
+      }
+    },
+    "plus_legacy_index": {
+      "first": {
+        "ms_per_entry": [
+          2.008,
+          1.78,
+          1.52,
+          1.542,
+          1.513,
+          1.537,
+          1.577,
+          1.503,
+          1.51,
+          1.554,
+          1.513
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2219.1
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1475.6
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1245.2
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1170.0
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 652.1
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 242.7
+          }
+        },
+        "index_rows": {
+          "manifest_legacy_subject_idx": 0,
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 0
+        }
+      },
+      "after_analyze": {
+        "ms_per_entry": [
+          1.859,
+          1.784,
+          1.537,
+          1.546,
+          1.574,
+          1.565,
+          1.538,
+          1.546,
+          1.658,
+          1.763,
+          1.752
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2266.3
+          },
+          "_scope_matches": {
+            "calls": 125754,
+            "self_ms": 1498.3
+          },
+          "_request_invalid": {
+            "calls": 125754,
+            "self_ms": 1272.3
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1138.9
+          },
+          "_transaction_key": {
+            "calls": 20959,
+            "self_ms": 663.5
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 250.2
+          }
+        },
+        "index_rows": {
+          "manifest_legacy_subject_idx": 0,
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 1
+        }
+      }
+    },
+    "plus_bound_expressions": {
+      "first": {
+        "ms_per_entry": [
+          1.596,
+          1.453,
+          1.171,
+          1.175,
+          1.175,
+          1.235,
+          1.165,
+          1.178,
+          1.19,
+          1.198,
+          1.165
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2171.5
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1077.7
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 242.4
+          }
+        },
+        "index_rows": {
+          "manifest_legacy_subject_idx": 0,
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 0
+        }
+      },
+      "after_analyze": {
+        "ms_per_entry": [
+          1.563,
+          1.504,
+          1.306,
+          1.299,
+          1.344,
+          1.308,
+          1.295,
+          1.302,
+          1.314,
+          1.303,
+          1.307
+        ],
+        "checks": {
+          "add_release_entry": {
+            "calls": 10479,
+            "self_ms": 2187.9
+          },
+          "_access_reason": {
+            "calls": 20959,
+            "self_ms": 1022.5
+          },
+          "_manifest_subject": {
+            "calls": 10479,
+            "self_ms": 245.5
+          }
+        },
+        "index_rows": {
+          "manifest_legacy_subject_idx": 0,
+          "manifest_subject_idx": 0,
+          "release_legacy_entry_idx": 0,
+          "release_manifest_entry_release_id_component_kind_row_versio_key": 1
+        }
+      }
+    }
+  }
+}

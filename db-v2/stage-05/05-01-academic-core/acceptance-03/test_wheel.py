@@ -29,6 +29,9 @@ tables = examples.parent / "library"
 plan = Bundle.load(tables/"contracts").plan(
     tables/"volumes.tsv",tables/"shelves.csv",layout=tables/"layout.json",preview=True)
 assert plan["rows"]==4 and plan["missing"]==dict(observation_id=4,decision_id=4)
+assert main(["plan",str(tables/"volumes.tsv"),str(tables/"contracts"),
+             "--partial","--layout",str(tables/"layout.json"),"--known",
+             str(tables/"shelves.example.json"),"--preview"])==0
 out = root.parent/"bundle"
 assert main(["scaffold", str(tables/"shelves.csv"), "--kind", "ext_shelf",
              "--channel", "library", "--key-column", "Код", "--key-field", "code",
@@ -129,5 +132,5 @@ def test_installed_wheel(legacy, tmp_path):
     with legacy.admin() as c:
         assert c.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchall() == [("0013_registry",)]
+        ).fetchall() == [("0014_manifest",)]
         assert c.execute("SELECT count(*) FROM idn.builtin_writer").fetchone() == (13,)
