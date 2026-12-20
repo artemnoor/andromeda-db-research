@@ -1,0 +1,63 @@
+{
+  "working": false,
+  "product": "5423b7a610698c7a331e4a76e46748278a3358f5",
+  "research": "0f07c54669229b0923ef196db41af5b6e7ad78ca",
+  "jobs": [
+    "collection",
+    "inventory",
+    "scope",
+    "positive",
+    "review",
+    "evidence",
+    "ac09",
+    "ac10",
+    "extra_imports",
+    "restore",
+    "domains",
+    "growth",
+    "wheel",
+    "upgrade",
+    "delivery",
+    "slices",
+    "campus",
+    "pitr",
+    "normal",
+    "reverse",
+    "shuffle",
+    "repeat"
+  ],
+  "seed": 513,
+  "source": "Independent GitHub clones, Windows amd64 and PostgreSQL 16.12",
+  "qualification": "Intermediate run including the layout SDK. Scale run is recorded separately on the same SQL at 118f6c1.",
+  "suites": {
+    "normal": {
+      "passed": 186,
+      "seconds": 1099.53
+    },
+    "reverse": {
+      "passed": 186,
+      "seconds": 1083.8
+    },
+    "shuffle": {
+      "passed": 186,
+      "seconds": 1096.26
+    },
+    "repeat": {
+      "passed": 186,
+      "seconds": 1104.2
+    }
+  },
+  "legacy_positive": 21,
+  "legacy_deselected": 1,
+  "additional_pytest": 24,
+  "scope": {
+    "endpoints": 108,
+    "role_pairs": 156,
+    "outcomes": {
+      "42501": 180,
+      "28000": 310,
+      "deny_decision": 30,
+      "epoch_metadata": 5
+    }
+  }
+}

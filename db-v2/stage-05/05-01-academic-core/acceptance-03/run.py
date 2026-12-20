@@ -33,6 +33,7 @@ GROUPS = {
         "restore",
         "domains",
         "growth",
+        "registry",
         "wheel",
         "upgrade",
         "delivery",
@@ -54,6 +55,7 @@ TEST_JOBS = (
     "restore",
     "domains",
     "growth",
+    "registry",
     "wheel",
     "upgrade",
     "delivery",
@@ -67,6 +69,7 @@ FIXTURES = (
     "restore",
     "domains",
     "growth",
+    "registry",
     "wheel",
     "delivery",
     "slices",
@@ -144,6 +147,7 @@ def commands():
         ],
         "domains": [*verbose, "-p", "conftest", "-rP", HERE / "test_domains.py"],
         "growth": [*verbose, "-p", "conftest", "-rP", HERE / "test_growth.py"],
+        "registry": [*verbose, "-p", "conftest", "-rP", HERE / "registry.py"],
         "wheel": [*verbose, "-p", "conftest", HERE / "test_wheel.py"],
         "upgrade": [OLD / "upgrade.py"],
         "delivery": [*verbose, OLD / "delivery.py"],
@@ -184,6 +188,26 @@ def private_directory(path):
     return path
 
 
+def lab_environment(product, logs):
+    env = os.environ.copy()
+    for key in list(env):
+        if key.startswith(
+            ("PG", "PYTEST_", "AUDIT_", "ANDROMEDA_DB2_")
+        ) and key not in {"ANDROMEDA_DB2_PG_BIN", "ANDROMEDA_DB2_TMP"}:
+            env.pop(key)
+    for key in ("DATABASE_URL", "PYTHONOPTIMIZE", "PYTHONHOME"):
+        env.pop(key, None)
+    root = private_directory(Path(env.get("ANDROMEDA_DB2_TMP", logs)))
+    env.update(
+        PYTHONUTF8="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+        ANDROMEDA_PRODUCT_ROOT=str(product),
+        SLICE_OUTPUT=str(logs / "slice-results.json"),
+    )
+    return env, root
+
+
 def main():
     args = options(__doc__, "product", "logs")
     product = args.product.resolve(strict=True)
@@ -210,22 +234,7 @@ def main():
             raise SystemExit(
                 f"Existing output for {name}. Choose a new private log directory."
             )
-    env = os.environ.copy()
-    for key in list(env):
-        if key.startswith(
-            ("PG", "PYTEST_", "AUDIT_", "ANDROMEDA_DB2_")
-        ) and key not in {"ANDROMEDA_DB2_PG_BIN", "ANDROMEDA_DB2_TMP"}:
-            env.pop(key)
-    for key in ("DATABASE_URL", "PYTHONOPTIMIZE", "PYTHONHOME"):
-        env.pop(key, None)
-    root = private_directory(Path(env.get("ANDROMEDA_DB2_TMP", logs)))
-    env.update(
-        PYTHONUTF8="1",
-        PYTHONDONTWRITEBYTECODE="1",
-        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
-        ANDROMEDA_PRODUCT_ROOT=str(product),
-        SLICE_OUTPUT=str(logs / "slice-results.json"),
-    )
+    env, root = lab_environment(product, logs)
     for name in names:
         print(name, flush=True)
         paths = [

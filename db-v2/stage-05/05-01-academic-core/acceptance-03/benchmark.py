@@ -14,8 +14,24 @@ STAGE = Path(__file__).resolve().parents[1]
 PROBE = STAGE / "remediation-02/scripts/probe.py"
 
 
+def install_selection_12(c, root):
+    """Use all three published selector functions, including the old root rules."""
+    source = (root / "0012_publication.sql").read_text(encoding="utf-8")
+    aliases = {
+        "_academic_scope": "_lab_scope_12",
+        "_visible_versions": "_lab_visible_12",
+        "_selection": "_lab_selection_12",
+    }
+    for name in aliases:
+        start = source.index(f"FUNCTION pub.{name}(")
+        body = "CREATE " + source[start:].split("$$;", 1)[0] + "$$;"
+        for old, new in aliases.items():
+            body = body.replace(f"pub.{old}(", f"pub.{new}(")
+        c.execute(body)
+
+
 def compare(c, data, rid, org):
-    assert data["schema"] == "0012_extension" and data["postgres"] == "16.12"
+    assert data["schema"] == "0013_registry" and data["postgres"] == "16.12"
     root = (
         Path(os.environ["ANDROMEDA_PRODUCT_ROOT"]) / "backend/db_v2/andromeda_db2/sql"
     )
@@ -31,7 +47,7 @@ def compare(c, data, rid, org):
     )
     with c.transaction(force_rollback=True):
         # The old selection used the very same _snapshot_roots still present
-        # on 0012. Copy only the two trusted function definitions under new
+        # on 0013. Copy the trusted historical function definitions under new
         # names in an uncommitted transaction in this disposable database.
         for file, start, name, alias in (
             (
@@ -51,6 +67,7 @@ def compare(c, data, rid, org):
             fn = src[src.index(start) :].split("$$;", 1)[0] + "$$;"
             assert fn.count(name) == 1
             c.execute(fn.replace(name, alias))
+        install_selection_12(c, root)
         tests = {
             "entity": (
                 (
@@ -66,6 +83,10 @@ def compare(c, data, rid, org):
                 ("_lab_selection", "_selection"),
             ),
         }
+        tests["selection_12"] = (
+            *tests["selection"][:2],
+            ("_lab_selection_12", "_selection"),
+        )
         data["paired_ms"] = {}
         for case, (sql, param, pair) in tests.items():
             durations = {name: [] for name in pair}

@@ -35,6 +35,13 @@ assert main(["scaffold", str(tables/"shelves.csv"), "--kind", "ext_shelf",
              "--separator", "semicolon", "-o", str(out)])==0
 assert Bundle.load(out/"contracts").plan(
     tables/"shelves.csv", layout=out/"layout.json", preview=True)["rows"]==2
+next_out = root.parent/"next"
+assert main(["evolve", str(tables/"revised/volumes.tsv"), str(tables/"contracts"),
+             "--layout", str(tables/"layout.json"), "-o", str(next_out)])==0
+next_bundle = Bundle.load(next_out/"contracts")
+assert not next_bundle.prerequisites()
+assert next_bundle.plan(tables/"revised/volumes.tsv",tables/"shelves.csv",
+    layout=next_out/"layout.json",preview=True)["versions"]=={"ext_shelf@1":2,"ext_volume@2":3}
 config=Config()
 config.set_main_option("script_location","andromeda_db2:migrations")
 command.upgrade(config, "head")
@@ -122,5 +129,5 @@ def test_installed_wheel(legacy, tmp_path):
     with legacy.admin() as c:
         assert c.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchall() == [("0012_extension",)]
+        ).fetchall() == [("0013_registry",)]
         assert c.execute("SELECT count(*) FROM idn.builtin_writer").fetchone() == (13,)

@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 from time import perf_counter
 
+from benchmark import install_selection_12
 from run import HERE, PREVIOUS, STAGE, private_directory, versions
 
 
@@ -200,6 +201,33 @@ def paired(db, product):
     }
 
 
+def paired_selection(c, oid, total):
+    """Rotate both implementations in one backend, on the same recorded cutoff."""
+    with c.transaction(force_rollback=True):
+        install_selection_12(
+            c,
+            Path(os.environ["ANDROMEDA_PRODUCT_ROOT"])
+            / "backend/db_v2/andromeda_db2/sql",
+        )
+        times = {"_lab_selection_12": [], "_selection": []}
+        expected = None
+        for index in range(7):
+            order = tuple(times)
+            for name in order if index % 2 == 0 else order[::-1]:
+                sql = f"SELECT * FROM pub.{name}(%s,'academic',(now() AT TIME ZONE 'UTC')::date,now()) ORDER BY 1,2,3,4"
+                start = perf_counter()
+                rows = c.execute(sql, (oid,), prepare=False).fetchall()
+                duration = round((perf_counter() - start) * 1000, 3)
+                if expected is None:
+                    expected = rows
+                assert len(rows) == total and rows == expected
+                if index:
+                    times[name].append(duration)
+        return {
+            k: {"samples": v, "median": statistics.median(v)} for k, v in times.items()
+        }
+
+
 def universities(db, smoke):
     from andromeda_db2 import operations_publication as pub
     from fleet import populate
@@ -295,6 +323,7 @@ def universities(db, smoke):
                     "active_digests_checked": j,
                     "bytes": volume,
                     "compare_all_seconds": elapsed,
+                    "paired_first_ms": paired_selection(c, first["org_id"], per_org),
                 }
             )
     return {
@@ -350,12 +379,13 @@ def main():
                 head = c.execute(
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
                 ).fetchone()[0]
-            assert head in ("0011_hardening", "0012_extension")
+            assert head in ("0011_hardening", "0012_extension", "0013_registry")
             if args.mode == "bounded":
                 data = bounded(db, product)
             elif args.mode == "paired":
                 data = paired(db, product)
             else:
+                assert head == "0013_registry"
                 data = universities(db, args.mode == "smoke")
         finally:
             env.close()

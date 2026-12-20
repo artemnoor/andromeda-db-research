@@ -31,7 +31,7 @@ def positive():
         patch = replace_once(
             patch,
             '"0008_quarantine",',
-            '"0008_quarantine", "0009_contracts", "0010_snapshot", "0011_hardening", "0012_extension",',
+            '"0008_quarantine", "0009_contracts", "0010_snapshot", "0011_hardening", "0012_extension", "0013_registry",',
         )
         subprocess.run(
             ["git", "apply", "--whitespace=error", "-"],

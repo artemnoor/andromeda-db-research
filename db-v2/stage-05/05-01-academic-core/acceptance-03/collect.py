@@ -48,6 +48,7 @@ EXTERNAL = {
     "restore": ["test_restore_extension"],
     "domains": ["test_domains"],
     "growth": ["test_catalog_growth"],
+    "registry": ["test_paired_registry"],
     "wheel": ["test_installed_wheel"],
 }
 
@@ -197,6 +198,13 @@ def access(logs, out):
                 name,
             )
             assert re.fullmatch("[a-f0-9]{40}", value)
+        assert len(inv["immutable_0012"]) == 14
+        for path, blob in inv["immutable_0012"].items():
+            assert re.fullmatch(
+                r"backend/db_v2/andromeda_db2/(sql/0012_\w+\.(sql|json)|migrations/versions/0012_extension\.py)",
+                path,
+            )
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -211,6 +219,7 @@ def access(logs, out):
                 "deploy",
                 "fingerprint",
                 "immutable_0001_0011",
+                "immutable_0012",
                 "schema_inventory",
             )
         }
@@ -236,7 +245,7 @@ def labs(logs, out):
     for name, names in tests.items():
         if name in logs:
             out.setdefault("checks", {})[name] = passed(logs[name], names)
-    for job in ("restore", "domains", "growth"):
+    for job in ("restore", "domains", "growth", "registry"):
         if job not in logs:
             continue
         records = [
@@ -249,13 +258,18 @@ def labs(logs, out):
         if job == "growth":
             assert set(data) == {"growth"}
             previous_count = 0
-            for sample, size in zip(data["growth"], (1, 8, 32, 64), strict=True):
+            for sample, size in zip(
+                data["growth"], (1, 8, 32, 64, 128, 256), strict=True
+            ):
                 numeric_shape(
                     sample,
                     {
                         "kinds": size,
                         "added": size - previous_count,
                         "first_still_valid": True,
+                        "fields_read": {"first": [1, 1], "current": [size, size]},
+                        "unfiltered_proof": {"reads": size, "ms": 1.0},
+                        "filtered_proof_ms": 1.0,
                         "seconds": {
                             "install": 1,
                             "write": 1,
@@ -268,11 +282,49 @@ def labs(logs, out):
                     sample["kinds"] == size and sample["added"] == size - previous_count
                 )
                 assert all(t > 0 for t in sample["seconds"].values())
+                assert sample["fields_read"] == {
+                    "first": [1, 1],
+                    "current": [size, size],
+                }
+                assert sample["unfiltered_proof"]["reads"] >= size
+                assert (
+                    min(sample["unfiltered_proof"]["ms"], sample["filtered_proof_ms"])
+                    > 0
+                )
                 previous_count = size
+        elif job == "registry":
+            assert data["revision"] in (REVISION, "0012_extension")
+            comparison = data["revision"] == "0012_extension"
+            expected = (
+                {"published", "dispatch", "compiled"} if comparison else {"published"}
+            )
+            for sample, kinds in zip(
+                data["samples"], (1, 32, 64, 128, 256), strict=True
+            ):
+                assert set(sample) == expected | {
+                    "kinds",
+                    "verified",
+                    "installed_seconds",
+                }
+                assert sample["kinds"] == kinds and sample["verified"] == 128
+                assert sample["installed_seconds"] > 0
+                for label in expected:
+                    readings = sample[label]
+                    assert readings["additional_relations"] == (
+                        kinds if comparison and label == "published" else 1
+                    )
+                    assert readings["active_ms"] > 0 and readings["verify_ms"] > 0
+                    for query in ("point", "full"):
+                        series = readings[query]["samples_ms"]
+                        assert len(series) == 7 and min(series) > 0
+                        assert readings[query]["median_ms"] == sorted(series)[3]
+            if "inventory" in logs:
+                assert data["revision"] == out["schema"]["deploy"]["alembic_version"]
         elif job == "restore":
             assert data == {
                 "postgres": 160012,
                 "source": "0011_hardening",
+                "typed_source": "0012_extension",
                 "target": REVISION,
                 "manual_adapter_unchanged": True,
                 "basis_v1_entries": 2,
@@ -393,7 +445,12 @@ def scale(logs, out):
         metrics["shared_hits"] = {
             k: v[0]["Plan"]["Shared Hit Blocks"] for k, v in data["plans"].items()
         }
-        numeric_shape(metrics, dict(previous("benchmark"), schema=REVISION))
+        template = dict(previous("benchmark"), schema=REVISION)
+        template["paired_ms"]["selection_12"] = {
+            k: {"median": 1.0, "samples": [1.0] * 8}
+            for k in ("_lab_selection_12", "_selection")
+        }
+        numeric_shape(metrics, template)
         assert metrics["digest"] == expected["manifest_digest"]
         assert metrics["structural_rows"] == previous("benchmark")["structural_rows"]
         out["benchmark"] = metrics
