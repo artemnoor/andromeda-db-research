@@ -16,22 +16,22 @@ OLD = HERE.parent / "hardening-03"
 # Each assessment references exported results plus optional unique pytest names.
 AC = {
     1: (
-        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012 и 5 из 0013.",
+        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012 и 5 из 0013 и 2 из 0014.",
         "results/run.json results/schema.json verification.md",
         "",
     ),
     2: (
-        "Чистая установка 0001–0014 на PostgreSQL 16.12. Режим production, внешний адрес и неверное имя отклоняются.",
+        "Чистая установка 0001–0015 на PostgreSQL 16.12. Режим production, внешний адрес и неверное имя отклоняются.",
         "results/schema.json",
         "test_migration_repeat_and_guard",
     ),
     3: (
-        "Один head 0014_manifest. Повтор без изменений, структура чистой установки совпадает с шаблоном. Отдельно проверен установленный wheel.",
+        "Один head 0015_receipts. Повтор без изменений, структура чистой установки совпадает с шаблоном. Отдельно проверен установленный wheel.",
         "results/schema.json results/checks.json",
         "test_clean_deploy_reproducible_schema_and_repeat_migration",
     ),
     4: (
-        "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 310 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",
+        "До установки дополнительных деклараций 89 таблиц с RLS, 13 представлений, 312 функций, из них 135 SECURITY DEFINER. Прямых грантов таблиц, колонок и последовательностей у прикладных ролей нет.",
         "results/schema.json",
         "test_schema_models_and_security_posture",
     ),
@@ -57,13 +57,13 @@ AC = {
     ),
     9: (
         "Заявления сверяются с ключами и доказательствами присоединённых транзакций. Закрытие, REUSE, повтор после двух сбоев, ручная работа, связи, дополнения и разделение проверены раздельно.",
-        "ac09.md results/ac09.json results/import.json results/checks.json",
-        "test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
+        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json",
+        "test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
     ),
     10: (
         "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены.",
-        "ac10.md ac10-proof.json initial/transactions.json results/checks.json",
-        "test_all_split_domains_and_replay test_split_joint_paths_and_revocation test_stale_recode_must_retry test_nested_split_history test_ac10_upgrade",
+        "ac10.md ac10-proof.json initial/transactions.json results/checks.json comparisons/cases-0014.json",
+        "test_direct_and_recode_agree_on_periods test_only_overlapping_rows_determine_the_conflict_owner test_long_acyclic_lineage_has_no_arbitrary_cutoff test_latest_applied_pointer_is_separate_from_effective_time test_all_split_domains_and_replay test_split_joint_paths_and_revocation test_stale_recode_must_retry test_nested_split_history test_ac10_upgrade",
     ),
     11: (
         "Интервалы [начало, конец), явная открытость и неизвестность. Выбор по дате, ретроисправление, поздний COMMIT, часовые пояса и сохранённый состав.",
@@ -112,13 +112,13 @@ AC = {
     ),
     20: (
         "Измерены сборка, проверка, активация, чтение, рост схем, объём и WAL. Нагрузки и ограничения описаны отдельно.",
-        "performance.md results/benchmark.json results/large.json results/fleet.json results/growth.json",
+        "performance.md results/benchmark.json results/large.json results/fleet.json results/growth.json comparisons/universities.json comparisons/paired-0015.json comparisons/lookups-0015.json",
         "test_remediation_f14_publication_scaling_over_10k_entries test_catalog_growth test_fresh_manifest_entry_probes_are_bounded",
     ),
     21: (
         "Проверены зависимости платформы, расширение другого домена без правки Academic, обновление, поставка и воспроизводимость. Внешнее согласование правил будущих продуктов не входит в локальный вердикт.",
-        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json",
-        "test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
+        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json architecture.md",
+        "test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
     ),
 }
 
@@ -393,10 +393,10 @@ def build(out):
                 elif not (HERE / ref).is_file():
                     raise FileNotFoundError(ref)
             r.update(
-                assessment_0014=status,
-                reason_0014=why,
-                evidence_0014=refs,
-                tests_0014=names,
+                assessment_0015=status,
+                reason_0015=why,
+                evidence_0015=refs,
+                tests_0015=names,
             )
         with (out / name).open("x", encoding="utf-8", newline="") as dest:
             w = csv.DictWriter(dest, fieldnames=list(data[0]), lineterminator="\n")

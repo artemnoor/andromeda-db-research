@@ -1,0 +1,214 @@
+"""Exercise the documented Russian quickstart through a newly installed console script.
+
+No PostgreSQL cluster needed. Run in the verification environment with all
+dependencies already installed. No network, user installs or checkout writes.
+"""
+
+import argparse
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+# Only run reviewed argument vectors, never evaluate a shell or a markdown fence.
+WORKFLOW = (
+    (
+        "plan examples/library/volumes.tsv examples/library/contracts "
+        "--include examples/library/shelves.csv --layout examples/library/layout.json --preview"
+    ),
+    (
+        "scaffold examples/library/shelves.csv --kind ext_shelf --channel library "
+        "--separator semicolon --key-column Код --key-field code -o shelf-draft"
+    ),
+    (
+        "plan examples/library/shelves.csv shelf-draft/contracts "
+        "--layout shelf-draft/layout.json --preview"
+    ),
+    (
+        "plan examples/library/volumes.tsv examples/library/contracts "
+        "--layout examples/library/layout.json --partial "
+        "--known examples/library/shelves.example.json --preview"
+    ),
+    (
+        "plan examples/library/volumes.tsv examples/library/contracts "
+        "--include examples/library/shelves.csv --layout examples/library/layout.json "
+        "--namespace east --preview --evidence-template east-bindings.json"
+    ),
+    (
+        "evolve examples/library/revised/volumes.tsv examples/library/contracts "
+        "--layout examples/library/layout.json -o library-next"
+    ),
+    "check library-next/contracts --complete",
+    (
+        "plan examples/library/revised/volumes.tsv library-next/contracts "
+        "--include examples/library/shelves.csv --layout library-next/layout.json --preview"
+    ),
+    "compile library-next/contracts --complete --transaction -o library-next/install.sql",
+)
+EXPECTED = (
+    {"ext_shelf@1": 2, "ext_volume@1": 2},
+    {"ext_shelf@1": 2},
+    {"ext_volume@1": 2},
+    {"ext_shelf@1": 2, "ext_volume@1": 2},
+    {"ext_shelf@1": 2, "ext_volume@2": 3},
+)
+
+
+def invoke(argv, cwd, env, *, fails=False):
+    p = subprocess.run(
+        argv,
+        cwd=cwd,
+        env=env,
+        encoding="utf-8",
+        capture_output=True,
+        timeout=180,
+        check=False,
+    )
+    if p.returncode != (2 if fails else 0):
+        raise RuntimeError(
+            f"status {p.returncode} from {Path(argv[0]).name}: {p.stderr[-900:]}"
+        )
+    if fails:
+        assert "Traceback" not in p.stderr and "error:" in p.stderr
+    return p.stdout
+
+
+def exercise(product, temp):
+    source = product / "backend/db_v2"
+    doc = (source / "QUICKSTART.ru.md").read_text(encoding="utf-8-sig")
+    steps = [
+        shlex.split(line)[1:]
+        for line in doc.splitlines()
+        if line.startswith("andromeda-types ")
+    ]
+    reviewed = [shlex.split(step) for step in WORKFLOW]
+    assert steps == reviewed
+    install = temp / "installed"
+    build = temp / "build"
+    run = temp / "Каталог читателя"
+    run.mkdir()
+    shutil.copytree(source / "examples/library", run / "examples/library")
+    shutil.copytree(
+        source / "andromeda_db2",
+        build / "andromeda_db2",
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+    )
+    shutil.copy(source / "pyproject.toml", build)
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    env.pop("PYTHONPATH", None)
+    for name in (
+        "DATABASE_URL",
+        "ANDROMEDA_DB2_URL",
+        "AUDIT_ADMIN_DSN",
+        "AUDIT_TEMPLATE_DB",
+    ):
+        env.pop(name, None)
+    invoke(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "--isolated",
+            "install",
+            "--no-index",
+            "--disable-pip-version-check",
+            "--no-build-isolation",
+            "--no-cache-dir",
+            "--no-deps",
+            "--no-compile",
+            "--ignore-installed",
+            "--prefix",
+            str(install),
+            ".",
+        ],
+        build,
+        env,
+    )
+    (package,) = install.rglob("andromeda_db2/__init__.py")
+    env["PYTHONPATH"] = str(package.parent.parent)
+    cli = install / (
+        "Scripts/andromeda-types.exe" if os.name == "nt" else "bin/andromeda-types"
+    )
+    assert cli.is_file()
+    pkg = invoke(
+        [
+            sys.executable,
+            "-c",
+            "import andromeda_db2 as m;print(m.__file__);print(m.__version__)",
+        ],
+        run,
+        env,
+    ).splitlines()
+    assert Path(pkg[0]).is_relative_to(install)
+    plans = []
+    for argv in reviewed:
+        result = invoke([cli, *argv], run, env)
+        if argv[0] == "plan":
+            data = json.loads(result)
+            assert data["versions"] == EXPECTED[len(plans)]
+            rows = sum(data["versions"].values())
+            assert data["rows"] == rows and data["preview"] is True
+            assert data["missing"] == {"observation_id": rows, "decision_id": rows}
+            assert data["channels"] == ["library"] and data["prerequisites"] == []
+            plans.append(rows)
+    assert len(plans) == len(EXPECTED)
+    compiled = run / "library-next/install.sql"
+    sql = compiled.read_text(encoding="utf-8").strip()
+    assert sql.startswith("BEGIN;") and sql.endswith("COMMIT;")
+    assert sql.count("ext.install(") == 3
+    schema = json.loads(
+        invoke([cli, "schema", "examples/library/contracts/volume.toml"], run, env)
+    )
+    assert schema["properties"]["shelf"]["x-target"] == "ext_shelf"
+    assert "price" not in schema["required"] and "title" in schema["required"]
+    # Repeating commands must leave the operator's prior output intact.
+    template = json.loads((run / "east-bindings.json").read_text(encoding="utf-8"))
+    assert template == {
+        f"east.ext_{kind}:00{n}": [None, None]
+        for kind in ("shelf", "volume")
+        for n in (1, 2)
+    }
+    invoke(
+        [cli, *reviewed[4][:-3], "--evidence", "east-bindings.json"],
+        run,
+        env,
+        fails=True,
+    )
+    for step in (1, 4, 5, 8):
+        invoke([cli, *reviewed[step]], run, env, fails=True)
+    assert compiled.read_text(encoding="utf-8").strip() == sql
+    invoke([cli, *reviewed[0][:-1]], run, env, fails=True)
+    return {
+        "version": pkg[1],
+        "commands_in_quickstart": len(reviewed),
+        "preview_sizes": plans,
+        "install_calls": 3,
+        "schema_checked": True,
+        "overwrite_rejected": 4,
+        "unbound_write_plan_rejected": True,
+    }
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("product", type=Path)
+    args = cli.parse_args()
+    root = args.product.resolve(strict=True)
+    env = os.environ.copy()
+    assert not invoke(["git", "status", "--porcelain"], root, env)
+    head = invoke(["git", "rev-parse", "HEAD"], root, env).strip()
+    with tempfile.TemporaryDirectory() as work:
+        result = exercise(root, Path(work))
+    assert not invoke(["git", "status", "--porcelain"], root, env)
+    assert head == invoke(["git", "rev-parse", "HEAD"], root, env).strip()
+    print(json.dumps({"product": head, "offline": result}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

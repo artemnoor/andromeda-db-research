@@ -212,6 +212,12 @@ def access(logs, out):
                 path,
             )
             assert re.fullmatch("[a-f0-9]{40}", blob)
+        assert set(inv["immutable_0014"]) == {
+            "backend/db_v2/andromeda_db2/sql/0014_manifest.sql",
+            "backend/db_v2/andromeda_db2/migrations/versions/0014_manifest.py",
+        }
+        for blob in inv["immutable_0014"].values():
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -228,6 +234,7 @@ def access(logs, out):
                 "immutable_0001_0011",
                 "immutable_0012",
                 "immutable_0013",
+                "immutable_0014",
                 "schema_inventory",
             )
         }

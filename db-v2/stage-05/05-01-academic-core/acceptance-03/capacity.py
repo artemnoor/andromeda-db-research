@@ -194,13 +194,13 @@ def lookups(db, product, head):
                         "seconds": round(perf_counter() - start, 4),
                     }
                 )
-                if head == "0014_manifest":
+                if head == "0015_receipts":
                     assert 0 < current - before < 12 * n
             assert pub.add_manifest_entries(conn, token, rid, reversed(refs)) == {
                 "designation": sent
             }
             replay = visits() - current
-            if head == "0014_manifest":
+            if head == "0015_receipts":
                 assert 0 < replay < 12 * sent
     with db.admin() as c:
         actual = c.execute(
@@ -448,17 +448,17 @@ def main():
                 "0011_hardening",
                 "0012_extension",
                 "0013_registry",
-                "0014_manifest",
+                "0015_receipts",
             )
             if args.mode == "bounded":
                 data = bounded(db, product)
             elif args.mode == "lookups":
-                assert head in ("0013_registry", "0014_manifest")
+                assert head in ("0013_registry", "0015_receipts")
                 data = lookups(db, product, head)
             elif args.mode == "paired":
                 data = paired(db, product)
             else:
-                assert head == "0014_manifest"
+                assert head == "0015_receipts"
                 data = universities(db, args.mode == "smoke")
         finally:
             env.close()

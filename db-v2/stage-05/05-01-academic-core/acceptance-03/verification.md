@@ -10,6 +10,7 @@
 | Схема 0012 после первого исправления | `118f6c1d8c9995a7065d015fafcc83d4d4e4e47d` | `8296fc625771eacf338c63f19bb638ee70884d4f` |
 | Повтор 0012 с картами источников | `5423b7a610698c7a331e4a76e46748278a3358f5` | `0f07c54669229b0923ef196db41af5b6e7ad78ca` |
 | Проверка 0013 и настройки | `08ca682b0aa921f7231a44415d4ac391b0566833` | `9ee240bd15f77b0725ec0dedba8b63e4b3405570` |
+| Проверка 0014 до дополнительных контрпримеров | `ca2276fd8689e73a39c0e8e537486e6e1f28ffbe` | `51dd30b60fc6f6e3c10a823d6ffac90a18bd2b88` |
 
 Итоговые версии фиксирует [квитанция полного запуска](results/run.json). Коммит с опубликованными результатами закономерно идёт после коммита программы испытаний. Результаты промежуточных версий лежат в [initial](initial). Одну серию нельзя собирать из журналов разных ревизий.
 
@@ -68,29 +69,57 @@ if ($LASTEXITCODE) { throw 'Paired regression mismatch' }
 if ($LASTEXITCODE) { throw 'Registry comparison failed' }
 & $python -B "$lab/collect.py" registry-prior registry-verified registry
 if ($LASTEXITCODE) { throw 'Registry evidence rejected' }
+git clone --branch $branch --single-branch https://github.com/artemnoor/andromeda.git manifest
+git -C manifest switch --detach ca2276fd8689e73a39c0e8e537486e6e1f28ffbe
+& $python -B "$lab/replay_0012.py" manifest $product comparison-0014
+if ($LASTEXITCODE) { throw 'Receipt and supplier comparison failed' }
 git clone --branch $branch --single-branch https://github.com/artemnoor/andromeda.git registry
 git -C registry switch --detach 08ca682b0aa921f7231a44415d4ac391b0566833
 & $python -B "$lab/capacity.py" registry lookups "private/lookups-0013.json"
 if ($LASTEXITCODE) { throw 'Reference index measurement failed' }
+git clone --branch $branch --single-branch https://github.com/artemnoor/andromeda.git baseline
+git -C baseline switch --detach 8000cceb80313efd7324dd07d828f34fe60b23e0
+foreach ($mode in @('bounded','paired')) {
+    & $python -B "$lab/capacity.py" baseline $mode "private/$mode-0011.json"
+    if ($LASTEXITCODE) { throw "Baseline test failed $mode" }
+}
 foreach ($mode in @('bounded','paired','lookups','universities')) {
     & $python -B "$lab/capacity.py" $product $mode "private/$mode.json"
     if ($LASTEXITCODE) { throw "Capacity test failed $mode" }
 }
 ```
 
-[replay_0012.py](replay_0012.py) берёт девять проверок из нового продукта и исполняет одну и ту же копию файлов на обеих версиях. Проверяются точные имена, ожидаемые признаки отказов и успешный повтор. [registry.py](registry.py) сравнивает форму чтения одинаковых типов. [capacity.py](capacity.py) отдельно повторяет ограниченный выпуск, сравнивает построчную запись и пакетную запись в порядке ABBA, измеряет число просмотренных строк манифеста до первых зафиксированных вставок и создаёт 30 полноразмерных вузов. Сокращённый режим `smoke` предназначен только для разработки.
+[replay_0012.py](replay_0012.py) выбирает [девять случаев для 0012](comparisons/cases.json) или [одиннадцать для 0014](comparisons/cases-0014.json) по SHA предыдущей версии. Для каждой пары используется одна и та же копия тестов из нового продукта. Проверяются точные имена, ожидаемые признаки отказов и успешный повтор. [registry.py](registry.py) сравнивает форму чтения одинаковых типов. [capacity.py](capacity.py) отдельно повторяет ограниченный выпуск, сравнивает построчную запись и пакетную запись в порядке ABBA, измеряет число просмотренных строк манифеста до первых зафиксированных вставок и создаёт 30 полноразмерных вузов. Сокращённый режим `smoke` предназначен только для разработки.
 
 ## Исходная проверка
 
-[Оригинальная программа](../hardening-03/run.py) запускается той же командой с двумя путями в свежей паре исходных клонов 0011. Измерения `bench large` повторены отдельно. Скрипты [collect_baseline](initial/collect_baseline.py) и [collect_quiet](initial/collect_quiet.py) принимают путь к частным журналам первой и второй серии соответственно. Первый пишет в `initial/baseline`, используйте отдельную рабочую копию для пересчёта. Второй выводит JSON. Для сравнения `bounded` и `paired` на продукте 0011 взят измеритель из `0f07c54`.
+[Оригинальная программа](../hardening-03/run.py) запускается той же командой с двумя путями в свежей паре исходных клонов 0011. Измерения `bench large` повторены отдельно. Скрипты [collect_baseline](initial/collect_baseline.py) и [collect_quiet](initial/collect_quiet.py) принимают путь к частным журналам первой и второй серии соответственно. Первый пишет в `initial/baseline`, используйте отдельную рабочую копию для пересчёта. Второй выводит JSON. Окончательные измерения `bounded` и `paired` выполнены на 0011 и 0015 одним и тем же скриптом `capacity.py` из ревизии программы в `results/run.json`. Для прежней редакции 0013 этим же скриптом повторён опыт `lookups`. Каждая серия развёртывает собственный кластер.
 
 [Пробы](initial/probes.py) выполняются из `backend/db_v2` исходного продукта с путями продукта и `re-audit/reproduction-tests` в PYTHONPATH. Передайте путь к чистому продукту через `ANDROMEDA_PRODUCT_ROOT`. [AC-09](ac09.md) и [AC-10](ac10.md) разбирают собственные отрицательные сценарии. МГТУ использует закреплённые открытые входы из продукта. Срезы ИТМО и УрФУ проверяются на их собственных источниках. Все добавленные организации, совместные договоры, полные популяции, новые предметные типы и непубликуемые ветви истории искусственные.
 
 Отдельно проверялись физическое восстановление до контрольной точки в локальном режиме с fsync и логический перенос в другую базу с уже подготовленными ролями. [Смешанное восстановление](restore-extension.md) охватывает как историческое основание выпуска, так и загруженный позже тип. Эти испытания не устанавливают RPO, RTO, доступность или соответствие конфигурации какой-либо действующей инсталляции.
 
+## Консольная программа и проверка Python
+
+В отдельной временной папке [onboarding.py](comparisons/onboarding.py) собирает пакет и устанавливает его в частный префикс. Программа проверяет в точности аргументы из русской инструкции, запускает установленную команду и сравнивает содержимое файлов. Создание карты не даёт разрешения на запись. В первом отладочном опыте способ установки с `--target` не предоставил исполняемый файл Windows. В проверку принят вариант `--prefix` с контролем пути загруженного пакета.
+
+[quality.py](comparisons/quality.py) использует точный Ruff из `backend/pyproject.toml`, проверяет исключительно `backend/db_v2` в двух клонах и повторяет проверку с пустым перечнем исключений. Пакеты для запуска базы остаются в своём окружении.
+
+```powershell
+& $python -B "$lab/comparisons/onboarding.py" $product
+if ($LASTEXITCODE) { throw 'Installed command failed' }
+& $python -m venv lint-tools
+& "lint-tools/Scripts/python.exe" -m pip install --no-deps ruff==0.16.10
+if ($LASTEXITCODE) { throw 'Project Ruff unavailable' }
+& $python -B "$lab/comparisons/quality.py" lint-tools/Scripts/ruff.exe baseline $product
+if ($LASTEXITCODE) { throw 'Project Ruff failed' }
+```
+
+[Результат инструкции](comparisons/onboarding.json) и [сравнение диагностики](comparisons/quality.json) содержат агрегаты. Число замечаний на исходной версии зависит от базового каталога импортов. При отдельном `pyproject.toml` корнем проверки нового модуля служит `backend/db_v2`. Проверку следует запускать, как в скрипте, из `backend`. Старые миграции по-прежнему проверяются по содержимому.
+
 ## Дополнительный сценарий Campus
 
-После фиксации программы из 27 заданий появился ещё один самостоятельный потребитель. [Его проверка](comparisons/campus/test_feed.py) использует неизменённые вспомогательные функции основной серии. У [отдельной квитанции](comparisons/feed.json) собственный SHA research. Продукт для обеих серий одинаков. Для запуска в рабочем каталоге предыдущего примера выполните следующие команды.
+После проверки 0014 к программе из 27 заданий добавлена независимая поставка в уже занятый канал Campus. [Его проверка](comparisons/campus/test_feed.py) использует неизменённые вспомогательные функции основной серии. [Отдельная квитанция](comparisons/feed.json) фиксирует SHA research и продукта. Продукт для обеих серий одинаков. Для запуска в рабочем каталоге предыдущего примера выполните следующие команды.
 
 ```powershell
 $feed = Get-Content "$report/comparisons/feed.json" -Raw -Encoding utf8 | ConvertFrom-Json

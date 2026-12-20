@@ -132,5 +132,5 @@ def test_installed_wheel(legacy, tmp_path):
     with legacy.admin() as c:
         assert c.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchall() == [("0014_manifest",)]
+        ).fetchall() == [("0015_receipts",)]
         assert c.execute("SELECT count(*) FROM idn.builtin_writer").fetchone() == (13,)

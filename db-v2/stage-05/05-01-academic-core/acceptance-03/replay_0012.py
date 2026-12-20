@@ -1,7 +1,7 @@
 """Run the same final acceptance cases against an old and a current clean tree.
 
 Usage: python replay_0012.py OLD_PRODUCT PRODUCT NEW_PRIVATE_DIRECTORY
-The expected failures are confined to the pinned 0012 source.
+The old SHA selects the 0012 or 0014 cases, never the expected result of a new tree.
 """
 
 import argparse
@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from inventory import PUBLISHED_12
+from inventory import PUBLISHED_12, PUBLISHED_14
 from run import checksum, lab_environment, private_directory, versions
 
 CASES = {
@@ -30,8 +30,29 @@ CASES = {
 }
 
 
-def outcomes(log, status):
-    names = re.findall(r"::(test_\w+(?:\[\w+\])?) (PASSED|FAILED)\s+\[", log)
+CASES_14 = {
+    "receipt_keys": (
+        "test_primary_evidence_replay_keeps_the_selected_link[claim]",
+        "test_primary_evidence_replay_keeps_the_selected_link[both]",
+        "test_previous_primary_receipts_are_not_rewritten_or_guessed",
+    ),
+    "identifier_consistency": (
+        "test_direct_and_recode_agree_on_periods[True-False-review_required_unknown_period]",
+        "test_direct_and_recode_agree_on_periods[False-True-reuse_after_period]",
+        "test_long_acyclic_lineage_has_no_arbitrary_cutoff",
+        "test_only_overlapping_rows_determine_the_conflict_owner",
+    ),
+    "source_names": (
+        "test_optional_only_schema_requires_a_nonempty_object",
+        "test_two_sources_can_reuse_a_layout_and_link_the_right_objects",
+        "test_two_sources_share_a_target_only_when_explicit",
+        "test_source_namespace_is_explicit_stable_and_unambiguous",
+    ),
+}
+
+
+def outcomes(log, status, old_sha):
+    names = re.findall(r"::(test_\w+(?:\[[\w-]+\])?) (PASSED|FAILED)\s+\[", log)
     expected = {
         CASES["registry"][0],
         CASES["registry"][1],
@@ -39,26 +60,46 @@ def outcomes(log, status):
         *(f"{CASES['agreement_scope'][0]}[{label}]" for label in ("False", "True")),
         CASES["agreement_scope"][1],
     }
+    if old_sha == PUBLISHED_14:
+        expected = {name for cases in CASES_14.values() for name in cases}
     assert len(names) == len(expected) and dict(names) == dict.fromkeys(
         expected, status
     ), names
-    assert "9 " + ("passed" if status == "PASSED" else "failed") + " in " in log
+    assert (
+        f"{len(expected)} " + ("passed" if status == "PASSED" else "failed") + " in "
+        in log
+    )
     assert not re.search(r" (?:ERROR|SKIPPED|XFAIL|XPASS)\s+\[", log)
     if status == "FAILED":
-        for marker in (
+        markers = (
             "LockNotAvailable",
             "cannot delete from scalar",
             "NoDataFound",
             "AssertionError",
-        ):
+        )
+        if old_sha == PUBLISHED_14:
+            markers = (
+                "overlap_different_entity_conflict",
+                "ingestion_effect_mismatch",
+                "10000000-0000-4000-8000-000000000002",
+                "DID NOT RAISE",
+                "overlap_conflict",
+                "disjoint_new",
+                "identity_cycle",
+                "minProperties",
+                "unexpected keyword argument 'namespace'",
+                "use kind, version and columns in layout",
+            )
+        for marker in markers:
             assert marker in log, marker
     return dict(names)
 
 
 def compare(old, new, dest):
     starts = [versions(root, False) for root in (old, new)]
-    assert starts[0]["product"] == PUBLISHED_12
-    assert starts[1]["product"] != PUBLISHED_12
+    old_sha = starts[0]["product"]
+    cases = {PUBLISHED_12: CASES, PUBLISHED_14: CASES_14}[old_sha]
+    assert starts[1]["product"] not in (PUBLISHED_12, PUBLISHED_14)
     assert starts[0]["research"] == starts[1]["research"]
     logs = private_directory(dest)
     if any(logs.iterdir()):
@@ -66,7 +107,7 @@ def compare(old, new, dest):
     result = {"files": {}, "runs": []}
     with tempfile.TemporaryDirectory(dir=logs) as tmp:
         args = []
-        for suffix, tests in CASES.items():
+        for suffix, tests in cases.items():
             name = "test_0513_" + suffix + ".py"
             path = Path(tmp) / name
             shutil.copyfile(new / "backend/db_v2/tests" / name, path)
@@ -108,7 +149,7 @@ def compare(old, new, dest):
                         check=False,
                     )
                 assert run.returncode == (1 if expected == "FAILED" else 0)
-                data = outcomes(logpath.read_text(encoding="utf-8"), expected)
+                data = outcomes(logpath.read_text(encoding="utf-8"), expected, old_sha)
                 result["runs"].append({"trees": revision, "tests": data})
                 print(revision["product"], len(data), expected, flush=True)
     assert starts == [versions(root, False) for root in (old, new)]

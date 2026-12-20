@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import matrix
-from inventory import BASE, PUBLISHED_12, PUBLISHED_13, REVISION
+from inventory import BASE, PUBLISHED_12, PUBLISHED_13, PUBLISHED_14, REVISION
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
@@ -85,6 +85,8 @@ def trees(product, run):
     # The runner commit can predate the final documentation and results, but no
     # tracked test input, fixture or executable it used may change afterwards.
     after = changed(RESEARCH, run["research"], "HEAD")
+    assert AREA + "/comparisons/onboarding.py" not in after
+    assert AREA + "/comparisons/quality.py" not in after
     for path in after:
         assert (
             path.endswith((".md", ".csv"))
@@ -98,6 +100,7 @@ def trees(product, run):
         ("0001_0011", 36, BASE),
         ("0012", 14, PUBLISHED_12),
         ("0013", 5, PUBLISHED_13),
+        ("0014", 2, PUBLISHED_14),
     ):
         historical = schema["immutable_" + name]
         assert len(historical) == count
@@ -114,7 +117,9 @@ def suites(run):
     cases = catalog["tests"]
     assert len(set(cases)) == len(cases) == catalog["count"]
     original = read(HERE / "initial" / "baseline" / "suites.json")
-    assert set(original["normal"]["tests"]) <= set(cases)
+    previous = read(HERE / "initial" / "clean-ca2276f.json")
+    assert previous["product"] == PUBLISHED_14 and len(set(previous["tests"])) == 222
+    assert set(original["normal"]["tests"]) <= set(previous["tests"]) <= set(cases)
     outcomes = result("suites")
     assert set(outcomes) == set(ORDERS)
     for name in ORDERS:
@@ -208,24 +213,53 @@ def comparisons(product, run):
     assert f["typed_revisions"] == {"ext_helpdesk": 1, "ext_service": 3}
     assert f["effects"] == [{"INSERT": n, "REUSE": n} for n in (1, 1, 2)]
 
-    cases = read(SUPPORT / "cases.json")
-    for path, digest in cases["files"].items():
-        text = (product / "backend/db_v2/tests" / path).read_bytes()
-        # The paired comparison copied the exact checkout bytes including Git's
-        # line endings. Allow either checkout convention, no other changes.
-        lf = text.replace(b"\r\n", b"\n")
-        assert digest in (
-            hashlib.sha256(lf).hexdigest(),
-            hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
+    def pair(filename, commit, count):
+        cases = read(SUPPORT / filename)
+        for path, digest in cases["files"].items():
+            assert re.fullmatch(r"test_0513_\w+\.py", path)
+            text = (product / "backend/db_v2/tests" / path).read_bytes()
+            # The paired comparison copied the exact checkout bytes including Git's
+            # line endings. Allow either checkout convention, no other changes.
+            lf = text.replace(b"\r\n", b"\n")
+            assert digest in (
+                hashlib.sha256(lf).hexdigest(),
+                hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
+            )
+        red, green = cases["runs"]
+        assert red["trees"] == expected(commit) and green["trees"] == expected(
+            run["product"]
         )
-    red, green = cases["runs"]
-    assert red["trees"] == expected(PUBLISHED_12) and green["trees"] == expected(
-        run["product"]
+        assert (
+            red["tests"].keys() == green["tests"].keys()
+            and len(green["tests"]) == count
+        )
+        assert set(red["tests"].values()) == {"FAILED"} and set(
+            green["tests"].values()
+        ) == {"PASSED"}
+
+    pair("cases.json", PUBLISHED_12, 9)
+    pair("cases-0014.json", PUBLISHED_14, 11)
+    cli = read(SUPPORT / "onboarding.json")
+    assert cli["product"] == run["product"]
+    assert cli["offline"] == {
+        "version": "0.2.0.dev15",
+        "commands_in_quickstart": 9,
+        "preview_sizes": [4, 2, 2, 4, 5],
+        "install_calls": 3,
+        "schema_checked": True,
+        "overwrite_rejected": 4,
+        "unbound_write_plan_rejected": True,
+    }
+    quality = read(SUPPORT / "quality.json")
+    assert quality["tool"] == "ruff 0.16.10"
+    assert quality["before"] == BASE and quality["product"] == run["product"]
+    assert sum(quality["baseline_counts"].values()) > 0 and quality["current"] == 0
+    exceptions = quality["immutable_only"]
+    assert len(exceptions) == 6 and set(exceptions.values()) == {"F401"}
+    assert all(
+        ("backend/db_v2/" + name) in result("schema")["immutable_0001_0011"]
+        for name in exceptions
     )
-    assert red["tests"].keys() == green["tests"].keys() and len(green["tests"]) == 9
-    assert set(red["tests"].values()) == {"FAILED"} and set(
-        green["tests"].values()
-    ) == {"PASSED"}
     prior = SUPPORT / "registry-0012"
     assert read(prior / "run.json") == dict(
         expected(PUBLISHED_12), jobs=["registry"], seed=SEED
@@ -240,18 +274,18 @@ def comparisons(product, run):
         assert data["trees"] == expected(revision)
         return data["result"]
 
-    for tag, revision in (("0011", BASE), ("0014", run["product"])):
+    for tag, revision in (("0011", BASE), ("0015", run["product"])):
         bounded = report("bounded-" + tag, revision, "bounded")
         assert bounded["entries"] == 1479 and len(bounded["seconds"]) == 3
         assert bounded["digest"] == result("import")["manifest_digest"]
         paired = report("paired-" + tag, revision, "paired")
         assert paired["same_digest"] and paired["entries"] == 10479
         assert paired["order"] == ["row", "batch", "batch", "row"]
-    for tag, revision in (("0013", PUBLISHED_13), ("0014", run["product"])):
+    for tag, revision in (("0013", PUBLISHED_13), ("0015", run["product"])):
         paths = report("lookups-" + tag, revision, "lookups")
         assert paths["exact_set"] and paths["synthetic"] == 4096
         assert [p["rows"] for p in paths["samples"]] == [256, 1024, 4096]
-        if tag == "0014":
+        if tag == "0015":
             assert all(0 < p["visited"] < 12 * p["rows"] for p in paths["samples"])
             assert 0 < paths["replay_visited"] < 12 * 4096
     scale = report("universities", run["product"], "universities")

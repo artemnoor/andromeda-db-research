@@ -31,7 +31,7 @@ def install_selection_12(c, root):
 
 
 def compare(c, data, rid, org):
-    assert data["schema"] == "0014_manifest" and data["postgres"] == "16.12"
+    assert data["schema"] == "0015_receipts" and data["postgres"] == "16.12"
     root = (
         Path(os.environ["ANDROMEDA_PRODUCT_ROOT"]) / "backend/db_v2/andromeda_db2/sql"
     )

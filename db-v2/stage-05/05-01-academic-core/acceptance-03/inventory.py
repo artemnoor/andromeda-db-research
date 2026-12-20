@@ -8,7 +8,8 @@ from accept import STAGE, UPSTREAM, replace_once
 
 BASE = "8000cceb80313efd7324dd07d828f34fe60b23e0"
 SCHEMAS = {"gov", "ing", "idn", "prv", "core", "cls", "prg", "pub", "ext"}
-REVISION = "0014_manifest"
+REVISION = "0015_receipts"
+PUBLISHED_14 = "ca2276fd8689e73a39c0e8e537486e6e1f28ffbe"
 PUBLISHED_13 = "08ca682b0aa921f7231a44415d4ac391b0566833"
 PUBLISHED_12 = "5423b7a610698c7a331e4a76e46748278a3358f5"
 PIN = "b5e0432364f1dd605ef3e7a04b70b2c5a75b0e3a9ea9cae3365da50dd83e689d"
@@ -80,7 +81,11 @@ def inventory():
     git(product, "merge-base", "--is-ancestor", PUBLISHED_13, "HEAD")
     added = {k:v for k,v in tree_hashes(PUBLISHED_13).items() if "/0013_" in k}
     assert len(added) == 5 and all(after[k] == v for k,v in added.items())
-    out["immutable_0013"] = added""",
+    out["immutable_0013"] = added
+    git(product, "merge-base", "--is-ancestor", PUBLISHED_14, "HEAD")
+    added = {k:v for k,v in tree_hashes(PUBLISHED_14).items() if "/0014_" in k}
+    assert len(added) == 2 and all(after[k] == v for k,v in added.items())
+    out["immutable_0014"] = added""",
         ),
         ('== "0008_quarantine"', "== REVISION"),
         ('"status", "--porcelain", "--untracked-files=no"', '"status", "--porcelain"'),
@@ -110,6 +115,7 @@ def inventory():
         REVISION=REVISION,
         PUBLISHED_12=PUBLISHED_12,
         PUBLISHED_13=PUBLISHED_13,
+        PUBLISHED_14=PUBLISHED_14,
     )
     exec(compile(source, script, "exec"), context)  # noqa: S102 - pinned local harness
 
