@@ -84,7 +84,7 @@ def test_seaport(db, tmp_path):
     rules = read_rules(out / "rules.json")
     org = make_org(db, "harbour")
     oid = org["org_id"]
-    et, it, rt, rd = (
+    editor_token, importer_token, reviewer_token, reader_token = (
         org["roles"][role]["token"]
         for role in ("editor", "importer", "reviewer", "reader")
     )
@@ -109,10 +109,10 @@ def test_seaport(db, tmp_path):
         owner.execute("SET LOCAL ROLE andromeda_db2_owner")
         assert len(bundle.install(owner)) == 8
     with (
-        db.connect("editor", autocommit=True) as e,
-        db.connect("importer", autocommit=True) as i,
-        db.connect("reviewer", autocommit=True) as r,
-        db.connect("reader", autocommit=True) as c,
+        db.connect("editor", autocommit=True) as editor,
+        db.connect("importer", autocommit=True) as importer,
+        db.connect("reviewer", autocommit=True) as reviewer,
+        db.connect("reader", autocommit=True) as reader,
     ):
 
         def deliver(paths, edition, base=None, prior=None):
@@ -126,12 +126,12 @@ def test_seaport(db, tmp_path):
                 )
                 for path in paths
             }
-            args = (i, it, oid, edition, "port-v1")
+            args = (importer, importer_token, oid, edition, "port-v1")
             with edit_channel(
                 bundle,
                 **scope,
-                editor=Role(e, et),
-                reader=Role(c, rd),
+                editor=Role(editor, editor_token),
+                reader=Role(reader, reader_token),
                 bindings=prior or {},
                 expected_release_id=base,
             ) as change:
@@ -146,10 +146,10 @@ def test_seaport(db, tmp_path):
                     )
                     writer = Writer(
                         oid,
-                        run.writer(e, et, "edit"),
-                        et,
-                        run.writer(i, it, "ingest"),
-                        it,
+                        run.writer(editor, editor_token, "edit"),
+                        editor_token,
+                        run.writer(importer, importer_token, "ingest"),
+                        importer_token,
                     )
                     adds = {"ext_load:L5"} if prior else {x.key for x in items}
                     written = change.write(
@@ -158,7 +158,10 @@ def test_seaport(db, tmp_path):
                     path = tmp_path / f"{edition}.json"
                     save_bindings(path, written, prior=prior)
                     done = run.finish(
-                        e, et, "succeeded", {"canonical_total": len(files)}
+                        editor,
+                        editor_token,
+                        "succeeded",
+                        {"canonical_total": len(files)},
                     )
                     assert done["receipt"]["effects"]["by_table"]["ext.revision"][
                         "INSERT"
@@ -166,15 +169,19 @@ def test_seaport(db, tmp_path):
                 with claim_files(*args, dict(reversed(files.items()))) as (run, empty):
                     assert not empty and run.result == done
                 rid = change.publish(
-                    Role(r, rt),
+                    Role(reviewer, reviewer_token),
                     edition,
                     valid_on=date(2026, 3, 12),
                     policy_key="ext_load",
                     policy_version="1",
                 )["release_id"]
-            active = pub.read_active_release(c, rd, oid, "seaport", exact=True)
+            active = pub.read_active_release(
+                reader, reader_token, oid, "seaport", exact=True
+            )
             assert active["id"] == rid
-            assert pub.verify_release(c, rd, rid)["receipt_snapshot_verified"]
+            assert pub.verify_release(reader, reader_token, rid)[
+                "receipt_snapshot_verified"
+            ]
             return active, written, load_bindings(path)
 
         def verify(release, expected):
@@ -223,16 +230,20 @@ def test_seaport(db, tmp_path):
         with pytest.raises(ContractError, match="budget"):
             overlay(bad)
         assert (
-            pub.read_active_release(c, rd, oid, "seaport", exact=True)["id"]
+            pub.read_active_release(reader, reader_token, oid, "seaport", exact=True)[
+                "id"
+            ]
             == first["id"]
         )
         second, updates, current = deliver([path], "port-two", first["id"], prior)
         assert len(original) == 23 and len(updates) == 2 and len(current) == 24
         verify(second, original | updates)
         assert observed == [23, 23, 24, 24, 24]
-        historical = pub.read_release(c, rd, first["id"], exact=True)
+        historical = pub.read_release(reader, reader_token, first["id"], exact=True)
         assert historical["entries"] == first["entries"]
-        assert pub.verify_release(c, rd, first["id"])["receipt_snapshot_verified"]
+        assert pub.verify_release(reader, reader_token, first["id"])[
+            "receipt_snapshot_verified"
+        ]
         delta = compare_releases(historical, second)
         assert not delta["removed"] and not delta["conflicts"]
         assert len(delta["added"]) == len(delta["changed"]) == 1
