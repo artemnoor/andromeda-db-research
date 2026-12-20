@@ -1,0 +1,61 @@
+[[rules]]
+kind = "ext_performance"
+op = "no_overlap"
+group = ["stage"]
+start = "starts"
+end = "ends"
+
+[[rules]]
+kind = "ext_performance"
+op = "no_overlap"
+group = ["ensemble"]
+start = "starts"
+end = "ends"
+
+[[rules]]
+kind = "ext_performance"
+op = "member"
+via = "license"
+value = "work"
+allowed = "catalog"
+
+[[rules]]
+kind = "ext_performance"
+op = "member"
+via = "work"
+value = "ensemble"
+allowed = "artists"
+
+[[rules]]
+kind = "ext_performance"
+op = "member"
+via = "tour"
+value = "theatre"
+allowed = "theatres"
+
+[[rules]]
+kind = "ext_quota"
+op = "unique"
+fields = ["show","outlet"]
+
+[[rules]]
+kind = "ext_quota"
+op = "budget"
+via = "show"
+amount = "tickets"
+limit = "allocation"
+
+[[rules]]
+kind = "ext_tourexpense"
+op = "budget"
+via = "tour"
+amount = "amount"
+limit = "budget"
+
+[[rules]]
+kind = "ext_cue"
+op = "budget"
+via = "show"
+amount = "seconds"
+start = "starts"
+end = "ends"

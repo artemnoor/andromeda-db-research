@@ -1,0 +1,98 @@
+channel = "festival"
+
+[[tables]]
+file = "quotas.csv"
+kind = "ext_quota"
+key = "Запись"
+key_field = "code"
+[tables.fields]
+show = {column = "Сеанс", source = "shows.csv"}
+outlet = {column = "Канал", type = "text"}
+tickets = {column = "Билеты", type = "integer", min = 1}
+
+[[tables]]
+file = "costs.csv"
+kind = "ext_tourexpense"
+key = "Расход"
+key_field = "code"
+[tables.fields]
+tour = {column = "Маршрут", source = "tours.csv"}
+category = {column = "Статья", type = "text"}
+amount = {column = "Сумма", type = "decimal", min = 1}
+
+[[tables]]
+file = "cues.csv"
+kind = "ext_cue"
+key = ["Сеанс","Номер"]
+[tables.fields]
+show = {column = "Сеанс", source = "shows.csv"}
+number = {column = "Номер", type = "text"}
+seconds = {column = "Секунды", type = "integer", min = 1}
+
+[[tables]]
+file = "shows.csv"
+kind = "ext_performance"
+key = "Сеанс"
+key_field = "code"
+[tables.fields]
+tour = {column = "Маршрут", source = "tours.csv"}
+theatre = {column = "Театр", source = "theatres.csv"}
+stage = {column = ["Театр","Зал"], source = "stages.csv"}
+work = {column = "Спектакль", source = "works.csv"}
+license = {column = "Лицензия", source = "licenses.csv"}
+ensemble = {column = "Труппа", source = "ensembles.csv"}
+starts = {column = "Начало", type = "instant"}
+ends = {column = "Конец", type = "instant", after = "starts"}
+allocation = {column = "Лимит", type = "integer", min = 1}
+
+[[tables]]
+file = "licenses.csv"
+kind = "ext_showlicense"
+key = "Лицензия"
+key_field = "code"
+[tables.fields]
+catalog = {column = "Репертуар", source = "works.csv", type = "references"}
+issued = {column = "Дата", type = "date"}
+
+[[tables]]
+file = "works.csv"
+kind = "ext_play"
+key = "Спектакль"
+key_field = "code"
+[tables.fields]
+title = {column = "Название", type = "text"}
+artists = {column = "Исполнители", source = "ensembles.csv", type = "references"}
+
+[[tables]]
+file = "tours.csv"
+kind = "ext_tour"
+key = "Маршрут"
+key_field = "code"
+[tables.fields]
+theatres = {column = "Театры", source = "theatres.csv", type = "references"}
+budget = {column = "Смета", type = "decimal", min = 1}
+
+[[tables]]
+file = "ensembles.csv"
+kind = "ext_ensemble"
+key = "Труппа"
+key_field = "code"
+[tables.fields]
+title = {column = "Название", type = "text"}
+
+[[tables]]
+file = "stages.csv"
+kind = "ext_stage"
+key = ["Театр","Зал"]
+[tables.fields]
+theatre = {column = "Театр", source = "theatres.csv"}
+number = {column = "Зал", type = "text"}
+seats = {column = "Мест", type = "integer", min = 1}
+
+[[tables]]
+file = "theatres.csv"
+kind = "ext_theatre"
+key = "Театр"
+key_field = "code"
+[tables.fields]
+title = {column = "Название", type = "text"}
