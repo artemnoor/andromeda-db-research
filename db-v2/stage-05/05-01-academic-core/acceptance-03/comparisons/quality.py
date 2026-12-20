@@ -3,10 +3,9 @@
 import argparse
 import json
 import subprocess
+import tomllib
 from collections import Counter
 from pathlib import Path
-
-import tomllib
 
 VERSION = "0.16.10"
 ORIGINAL = "8000cceb80313efd7324dd07d828f34fe60b23e0"

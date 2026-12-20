@@ -27,9 +27,10 @@ from inventory import (
     PUBLISHED_14,
     PUBLISHED_15,
     PUBLISHED_16,
+    PUBLISHED_17,
     REVISION,
 )
-from replay_0012 import BEFORE_RETRY, CAPTURE, PILOT_17, SERIES
+from replay_0012 import BEFORE_RETRY, CAPTURE, DRAFT_18, PILOT_17, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
@@ -39,7 +40,9 @@ AREA = HERE.relative_to(RESEARCH).as_posix()
 ACCEPTED_15 = "465b6dbb8387513c39eb79be764cda84c66e6dc4"
 RUNNER_16 = "d3692b6b284da6a4d3665d4ab11b33db662c94bd"
 ARCHIVE_16 = "fa51d6bb54c4bd2a4b3221b3f5d606bf9c8bef75"
-REPORT = HERE / "0017"
+RUNNER_17 = "e146d12936f33102332e85b5b5c8ac6d1aafe185"
+ARCHIVE_17 = "275c5719e9f54b950d4df86edd1efda434e7b95d"
+REPORT = HERE / "sdk-18"
 SUBTREE = REPORT.relative_to(RESEARCH).as_posix()
 RESULTS = REPORT / "results"
 SUPPORT = REPORT / "comparisons"
@@ -67,14 +70,19 @@ RESULT_NAMES = frozenset(
         "suites",
     ]
 )
+PAIRS = {
+    "cases.json": PUBLISHED_12,
+    "cases-0014.json": PUBLISHED_14,
+    "cases-files.json": CAPTURE,
+    "cases-migration.json": BEFORE_RETRY,
+    "cases-0016.json": PUBLISHED_16,
+    "cases-pilot.json": PILOT_17,
+    "cases-shared.json": PUBLISHED_17,
+    "cases-draft.json": DRAFT_18,
+}
 COMPARISONS = frozenset(
     [
-        "cases",
-        "cases-0014",
-        "cases-files",
-        "cases-migration",
-        "cases-0016",
-        "cases-pilot",
+        *(Path(f).stem for f in PAIRS),
         "feed",
         "onboarding",
         "quality",
@@ -170,10 +178,14 @@ def trees(product, run):
         (product, BASE, PUBLISHED_15),
         (product, PUBLISHED_15, PUBLISHED_16),
         (product, PUBLISHED_16, PILOT_17),
-        (product, PILOT_17, "HEAD"),
+        (product, PILOT_17, PUBLISHED_17),
+        (product, PUBLISHED_17, DRAFT_18),
+        (product, DRAFT_18, "HEAD"),
         (RESEARCH, ACCEPTED_15, RUNNER_16),
         (RESEARCH, RUNNER_16, ARCHIVE_16),
-        (RESEARCH, ARCHIVE_16, run["research"]),
+        (RESEARCH, ARCHIVE_16, RUNNER_17),
+        (RESEARCH, RUNNER_17, ARCHIVE_17),
+        (RESEARCH, ARCHIVE_17, run["research"]),
         (RESEARCH, BASE_RESEARCH, run["research"]),
         (RESEARCH, run["research"], "HEAD"),
     ):
@@ -188,11 +200,34 @@ def trees(product, run):
     assert not git(RESEARCH, "diff", "--name-only", PRIOR_AUDIT, "HEAD", "--", prior)
     for path in changed(RESEARCH, ACCEPTED_15, "HEAD"):
         if path.startswith(AREA + "/") and not path.startswith(
-            (SUBTREE + "/", AREA + "/0016/")
+            (SUBTREE + "/", AREA + "/0016/", AREA + "/0017/")
         ):
             assert not path.endswith((".json", ".csv")), path
     pilot = AREA + "/0016"
     assert not git(RESEARCH, "diff", "--name-only", ARCHIVE_16, "HEAD", "--", pilot)
+    assert not git(
+        RESEARCH, "diff", "--name-only", ARCHIVE_17, "HEAD", "--", AREA + "/0017"
+    )
+    # SDK-only revision. No change to PostgreSQL, the model or the earlier tests.
+    sdk = changed(product, PUBLISHED_17, "HEAD")
+    assert sdk and all(
+        path.startswith(
+            (
+                "backend/db_v2/andromeda_db2/extensions/",
+                "backend/db_v2/examples/herbarium/",
+            )
+        )
+        or path
+        in {
+            "backend/db_v2/andromeda_db2/__init__.py",
+            "backend/db_v2/QUICKSTART.ru.md",
+            "backend/db_v2/README.md",
+            "backend/db_v2/EXTENSIONS.md",
+            "backend/db_v2/tests/test_0513_source_links.py",
+            "backend/db_v2/tests/test_0513_draft_bundle.py",
+        }
+        for path in sdk
+    )
     prod_files = changed(product, BASE, "HEAD")
     research_files = changed(RESEARCH, BASE_RESEARCH, "HEAD")
     assert prod_files and all(p.startswith("backend/db_v2/") for p in prod_files)
@@ -228,6 +263,7 @@ def trees(product, run):
         ("0014", 2, PUBLISHED_14),
         ("0015", 4, PUBLISHED_15),
         ("0016", 2, PUBLISHED_16),
+        ("0017", 5, PUBLISHED_17),
     ):
         historical = schema["immutable_" + name]
         assert len(historical) == count
@@ -290,6 +326,11 @@ def suites(run, product):
     assert len(set(catalog16["tests"])) == catalog16["count"] == 276
     assert read(pilot / "run.json")["product"] == PUBLISHED_16
     assert read(pilot / "run.json")["research"] == RUNNER_16
+    archived = HERE / "0017" / "results"
+    catalog17 = read(archived / "collection.json")
+    assert len(set(catalog17["tests"])) == catalog17["count"] == 328
+    assert read(archived / "run.json")["product"] == PUBLISHED_17
+    assert read(archived / "run.json")["research"] == RUNNER_17
     for name in ORDERS:
         report = stopped["suites"][name]
         failure = (
@@ -307,6 +348,7 @@ def suites(run, product):
         < set(stopped["tests"])
         < set(accepted["tests"])
         < set(catalog16["tests"])
+        < set(catalog17["tests"])
         < set(cases)
     )
     rejected = read(HERE / "initial" / "file-observations.json")
@@ -447,6 +489,16 @@ def verify_pair(product, run, commit, cases):
         assert record["tests"] == dict.fromkeys(series.names, status)
 
 
+def baseline_metadata(collector):
+    return {
+        "product": BASE,
+        "research": BASE_RESEARCH,
+        "collector": collector,
+        "working": False,
+        "jobs": ["bench", "large"],
+    }
+
+
 def timings_series(run):
     series = read(SUPPORT / "balanced.json")
     assert series["order"] == ["base1", "main", "repeat", "base2"]
@@ -461,7 +513,9 @@ def timings_series(run):
         for key in ("schema", "digest", "structural_rows", "postgres"):
             assert bench[key] == expected["benchmark"][key]
         assert bench["digest"] == result("import")["manifest_digest"]
-        if not mode.startswith("base"):
+        if mode.startswith("base"):
+            assert record["run"] == baseline_metadata(run["research"])
+        else:
             check_receipt_counts(bench["receipt_snapshot"])
             for name in (
                 "count",
@@ -545,24 +599,31 @@ def comparisons(product, run):
         "verified": 2,
     }
 
-    for filename, revision in (
-        ("cases.json", PUBLISHED_12),
-        ("cases-0014.json", PUBLISHED_14),
-        ("cases-files.json", CAPTURE),
-        ("cases-migration.json", BEFORE_RETRY),
-        ("cases-0016.json", PUBLISHED_16),
-        ("cases-pilot.json", PILOT_17),
-    ):
+    assert set(PAIRS.values()) == set(SERIES) and len(PAIRS) == 8
+    for filename, revision in PAIRS.items():
         verify_pair(product, run, revision, read(SUPPORT / filename))
     cli = read(SUPPORT / "onboarding.json")
     assert cli["product"] == run["product"]
     assert cli["offline"] == {
-        "version": "0.2.0.dev17",
-        "commands_in_quickstart": 18,
-        "preview_sizes": [4, 2, 2, 4, 5, 7, 5, 4],
+        "variants": {
+            "depths": [2, 5, 10, 20],
+            "widths": [1, 2, 3],
+            "seed": 513,
+            "packages": 12,
+            "types": 111,
+            "rows_per_order": 555,
+            "links_per_order": 495,
+            "no_partial_draft": 12,
+            "orders": 2,
+        },
+        "version": "0.2.0.dev18",
+        "commands_in_quickstart": 21,
+        "preview_sizes": [4, 2, 2, 4, 5, 7, 5, 4, 8],
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 10,
+        "overwrite_rejected": 12,
+        "drafted_together": 3,
+        "linked_scalar_and_composite": True,
         "composite_keys": 3,
         "binding_preview": {"matched": 2, "new": 2, "outside_input": 0},
         "expanded_install_calls": 4,

@@ -1,4 +1,4 @@
-"""Append an independently assessed column set to both accepted 0015 matrices.
+"""Append an independently assessed column set to both frozen 0017 matrices.
 
 python matrix.py NEW_DIR
 The first columns remain literal historical records. File names in older
@@ -11,13 +11,13 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OLD = HERE
-CURRENT = HERE / "0017"
+OLD = HERE / "0017"
+CURRENT = HERE / "sdk-18"
 
 # Each assessment references exported results plus optional unique pytest names.
 AC = {
     1: (
-        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012, 5 из 0013, 2 из 0014, 4 из 0015 и 2 из 0016.",
+        "Границы сверены по двум парам клонов. Изменения продукта только в backend/db_v2. Сверены 36 файлов до 0011, 14 из 0012, 5 из 0013, 2 из 0014, 4 из 0015, 2 из 0016 и 5 из 0017.",
         "results/run.json results/schema.json verification.md",
         "",
     ),
@@ -57,14 +57,14 @@ AC = {
         "test_sealed_evidence_contract test_no_receipt_without_support",
     ),
     9: (
-        "Версии, владельцы, области, предикаты, содержание, источники и решения проверены для встроенных путей и расширений. Подтверждены закрытие, REUSE, возобновление, ручные правки и точные байты файлов. Работа с dict_row и отказ от вложенного завершения проверены для обеих ролей. В общей БД совпадают метки поставок, но различается владелец источника.",
-        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json initial/file-observations.json comparisons/trails.json comparisons/cases-files.json comparisons/cases-0016.json comparisons/cases-pilot.json",
-        "test_same_bytes_different_observation_cannot_replay test_atomic_named_file_set_replays_across_order_and_shared_bytes test_file_input_cannot_substitute_bytes_on_an_old_artifact test_file_observation_shared_between_distinct_attempts test_captured_file_evidence_and_conflicting_edition test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade test_claim_finish_replay_with_mapping_rows test_describe_preserves_cursor_rows test_finish_during_open_writer_fails_without_waiting test_same_source_label_has_distinct_evidence test_shared_library test_one_decision_per_file_and_late_delivery_replay",
+        "Версии, владельцы, области, предикаты, содержание, источники и решения проверены для встроенных путей и расширений. Подтверждены закрытие, REUSE, возобновление, ручные правки и точные байты файлов. Работа с dict_row и отказ от вложенного завершения проверены для обеих ролей. В общей БД совпадают метки поставок, но различается владелец источника. Для гербария проверено точное соответствие всех 30 квитанций восьми версиям. Идентификатор владельца сопоставляется как UUID.",
+        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json initial/file-observations.json comparisons/trails.json comparisons/cases-files.json comparisons/cases-0016.json comparisons/cases-pilot.json comparisons/cases-shared.json domain-review.md",
+        "test_same_bytes_different_observation_cannot_replay test_atomic_named_file_set_replays_across_order_and_shared_bytes test_file_input_cannot_substitute_bytes_on_an_old_artifact test_file_observation_shared_between_distinct_attempts test_captured_file_evidence_and_conflicting_edition test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade test_claim_finish_replay_with_mapping_rows test_describe_preserves_cursor_rows test_finish_during_open_writer_fails_without_waiting test_same_source_label_has_distinct_evidence test_shared_library test_one_decision_per_file_and_late_delivery_replay test_bound_writer_matches_normalized_organization test_bundle_preserves_both_links_and_exact_receipt_membership",
     ),
     10: (
-        "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены. Уточнён порядок записи кодов. Для разделения равнозначные представления одного UUID совпадают.",
-        "ac10.md ac10-proof.json initial/transactions.json results/checks.json comparisons/cases-0014.json comparisons/cases-0016.json",
-        "test_direct_and_recode_agree_on_periods test_only_overlapping_rows_determine_the_conflict_owner test_long_acyclic_lineage_has_no_arbitrary_cutoff test_latest_applied_pointer_is_separate_from_effective_time test_all_split_domains_and_replay test_split_joint_paths_and_revocation test_stale_recode_must_retry test_nested_split_history test_ac10_upgrade test_recode_respects_predecessor_knowledge_time test_split_normalizes_equivalent_uuid_spellings",
+        "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены. Уточнён порядок записи кодов. Для разделения равнозначные представления одного UUID совпадают. Одиночный исходный код можно сохранить и как ключ, и как ссылку. Добавление связи не меняет прежние версии.",
+        "ac10.md ac10-proof.json initial/transactions.json results/checks.json comparisons/cases-0014.json comparisons/cases-0016.json comparisons/cases-shared.json",
+        "test_direct_and_recode_agree_on_periods test_only_overlapping_rows_determine_the_conflict_owner test_long_acyclic_lineage_has_no_arbitrary_cutoff test_latest_applied_pointer_is_separate_from_effective_time test_all_split_domains_and_replay test_split_joint_paths_and_revocation test_stale_recode_must_retry test_nested_split_history test_ac10_upgrade test_recode_respects_predecessor_knowledge_time test_split_normalizes_equivalent_uuid_spellings test_one_column_as_business_key_and_link test_add_relationship_without_changing_original_header",
     ),
     11: (
         "Интервалы [начало, конец), явная открытость и неизвестность. Выбор по дате, ретроисправление, поздний COMMIT, часовые пояса и сохранённый состав. Список квитанций и их связи с утверждениями сверяются независимо от текущей пригодности. Проверены замены, конкурирующие ветви и отзыв связей.",
@@ -117,9 +117,9 @@ AC = {
         "test_remediation_f14_publication_scaling_over_10k_entries test_catalog_growth test_fresh_manifest_entry_probes_are_bounded",
     ),
     21: (
-        "Декларативный тип, новая связанная таблица, одновременные поставщики, составные ключи, частичное обновление, повторное разрешение ссылок и 18 шагов инструкции проверены без правок Academic. Предметные инварианты по-прежнему требуют явной проверки.",
-        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json comparisons/trails.json new-type.md architecture.md comparisons/cases-0016.json comparisons/cases-pilot.json",
-        "test_add_another_table_cli test_add_table_after_publication_keeps_original_bindings test_link_lists_and_versioned_links_preserve_supplier_identity test_key_plus_an_absent_optional_link_needs_explicit_field test_same_bytes_for_preview_and_write_after_path_replaced test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry test_typed_delivery_and_publication_keep_application_row_factory test_source_columns_form_one_key test_key_and_foreign_key_share_a_column test_known_and_revised_rows_stay_separate test_save_private_projection_and_verify_each_retry test_one_decision_per_file_and_late_delivery_replay test_competing_replacements_are_visible_but_not_publishable test_replacement_is_transitive_across_shorter_windows test_repeatable_read_must_retry_a_concurrent_relation_change",
+        "Декларативный тип, новая связанная таблица, одновременные поставщики, составные ключи, частичное обновление, повторное разрешение ссылок и 21 шаг инструкции проверены без правок Academic. Предметные инварианты по-прежнему требуют явной проверки. Три типа в одном пакете, ссылки между таблицами и внутри иерархии, общий столбец, явное и автоматическое сопоставление проверены в SDK dev18.",
+        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json comparisons/trails.json new-type.md architecture.md comparisons/cases-0016.json comparisons/cases-pilot.json domain-review.md comparisons/cases-shared.json comparisons/cases-draft.json",
+        "test_add_another_table_cli test_add_table_after_publication_keeps_original_bindings test_link_lists_and_versioned_links_preserve_supplier_identity test_key_plus_an_absent_optional_link_needs_explicit_field test_same_bytes_for_preview_and_write_after_path_replaced test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry test_typed_delivery_and_publication_keep_application_row_factory test_source_columns_form_one_key test_key_and_foreign_key_share_a_column test_known_and_revised_rows_stay_separate test_save_private_projection_and_verify_each_retry test_one_decision_per_file_and_late_delivery_replay test_competing_replacements_are_visible_but_not_publishable test_replacement_is_transitive_across_shorter_windows test_repeatable_read_must_retry_a_concurrent_relation_change test_preview_is_deterministic_and_exact test_tree_in_any_row_order_and_source_dates test_generate_or_require_an_explicit_mapping test_empty_root_and_malformed_input_give_actionable_diagnostics test_bad_definition_or_rows_leave_no_partial_draft test_bundle_preserves_both_links_and_exact_receipt_membership",
     ),
 }
 
@@ -374,6 +374,7 @@ def build(out):
         if ref.startswith(("results/", "comparisons/")) or ref in (
             "performance.md",
             "verification.md",
+            "domain-review.md",
         ):
             return ref
         return "../" + ref
@@ -408,10 +409,10 @@ def build(out):
                 elif not (CURRENT / ref).is_file():
                     raise FileNotFoundError(ref)
             r.update(
-                assessment_0017=status,
-                reason_0017=why,
-                evidence_0017=refs,
-                tests_0017=names,
+                assessment_sdk18=status,
+                reason_sdk18=why,
+                evidence_sdk18=refs,
+                tests_sdk18=names,
             )
         with (out / name).open("x", encoding="utf-8", newline="") as dest:
             w = csv.DictWriter(dest, fieldnames=list(data[0]), lineterminator="\n")

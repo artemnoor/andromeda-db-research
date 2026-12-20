@@ -1,0 +1,3 @@
+# Resolve imports against this lab even when invoked from the product checkout.
+target-version = "py311"
+src = ["."]

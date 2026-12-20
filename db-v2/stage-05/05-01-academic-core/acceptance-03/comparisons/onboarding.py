@@ -66,6 +66,9 @@ WORKFLOW = (
     "plan examples/reading_rooms/visits.tsv rooms-visits/contracts --include examples/reading_rooms/rooms.csv --layout rooms-visits/layout.json --preview --evidence-template rooms-visits/keys.json",
     "compile rooms-visits/contracts --complete --transaction -o rooms-visits/install.sql",
     "plan examples/library/volumes.tsv examples/library/contracts --include examples/library/shelves.csv --layout examples/library/layout.json --prior examples/library/shelves.example.json --preview",
+    "bundle examples/herbarium/tables.toml --strict -o herbarium",
+    "check herbarium/contracts --complete",
+    "compile herbarium/contracts --complete --transaction -o herbarium/install.sql",
 )
 EXPECTED = (
     {"ext_shelf@1": 2, "ext_volume@1": 2},
@@ -76,6 +79,7 @@ EXPECTED = (
     {"ext_shelf@1": 2, "ext_volume@2": 3, "ext_reading@1": 2},
     {"ext_room@1": 3, "ext_visit@1": 2},
     {"ext_shelf@1": 2, "ext_volume@1": 2},
+    {"ext_cabinet@1": 2, "ext_specimen@1": 3, "ext_card@1": 3},
 )
 
 
@@ -112,7 +116,7 @@ def exercise(product, temp):
     build = temp / "build"
     run = temp / "Каталог читателя"
     run.mkdir()
-    for folder in ("examples/library", "examples/reading_rooms"):
+    for folder in ("examples/library", "examples/reading_rooms", "examples/herbarium"):
         shutil.copytree(source / folder, run / folder)
     shutil.copytree(
         source / "andromeda_db2",
@@ -169,13 +173,16 @@ def exercise(product, temp):
     plans = []
     for argv in reviewed:
         result = invoke([cli, *argv], run, env)
-        if argv[0] == "plan":
+        if argv[0] in ("plan", "bundle"):
             data = json.loads(result)
             assert data["versions"] == EXPECTED[len(plans)]
             rows = sum(data["versions"].values())
             assert data["rows"] == rows and data["preview"] is True
             assert data["missing"] == {"observation_id": rows, "decision_id": rows}
             channel = "reading" if "ext_room@1" in data["versions"] else "library"
+            if argv[0] == "bundle":
+                assert not data["generated_fields"] and "--strict" in argv
+                channel = "herbarium"
             assert data["channels"] == [channel] and data["prerequisites"] == []
             if "--prior" in argv:
                 compare = data["bindings"]
@@ -231,20 +238,45 @@ def exercise(product, temp):
     compound = (rooms / "install.sql").read_text(encoding="utf-8").strip()
     assert compound.startswith("BEGIN;") and compound.endswith("COMMIT;")
     assert compound.count("ext.install(") == 2
-    for step in (1, 4, 5, 8, 9, 12, 13, 14, 15, 16):
+    herbarium = run / "herbarium"
+    layout = json.loads((herbarium / "layout.json").read_bytes())
+    assert layout["cards.tsv"]["columns"]["Код"] == "key"
+    assert layout["cards.tsv"]["link_columns"] == {"specimen": ["Код"]}
+    assert layout["specimens.csv"]["link_columns"] == {"cabinet": ["Корпус", "Шкаф"]}
+    artefacts = {p: p.read_bytes() for p in herbarium.rglob("*") if p.is_file()}
+    assert len(artefacts) == 5
+    compiled_bundle = artefacts[herbarium / "install.sql"].decode("utf8").strip()
+    assert compiled_bundle.startswith("BEGIN;") and compiled_bundle.endswith("COMMIT;")
+    assert compiled_bundle.count("ext.install(") == 3
+    for step in (1, 4, 5, 8, 9, 12, 13, 14, 15, 16, 18, 20):
         invoke([cli, *reviewed[step]], run, env, fails=True)
+    assert all(p.read_bytes() == data for p, data in artefacts.items())
     assert compiled.read_text(encoding="utf-8").strip() == sql
     assert (linked / "install.sql").read_text(encoding="utf-8").strip() == added
     assert (rooms / "install.sql").read_text(encoding="utf-8").strip() == compound
     assert json.loads((rooms / "keys.json").read_text(encoding="utf-8")) == room_keys
     invoke([cli, *reviewed[0][:-1]], run, env, fails=True)
+    variants = json.loads(
+        invoke(
+            [
+                sys.executable,
+                "-B",
+                str(Path(__file__).resolve().with_name("draft_variants.py")),
+            ],
+            run,
+            env,
+        )
+    )
     return {
+        "variants": variants,
         "version": pkg[1],
         "commands_in_quickstart": len(reviewed),
         "preview_sizes": plans,
         "install_calls": 3,
         "schema_checked": True,
-        "overwrite_rejected": 10,
+        "overwrite_rejected": 12,
+        "drafted_together": 3,
+        "linked_scalar_and_composite": True,
         "composite_keys": 3,
         "binding_preview": compare,
         "expanded_install_calls": 4,

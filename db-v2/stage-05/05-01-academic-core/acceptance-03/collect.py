@@ -237,6 +237,15 @@ def access(logs, out):
         }
         for blob in inv["immutable_0016"].values():
             assert re.fullmatch("[a-f0-9]{40}", blob)
+        assert set(inv["immutable_0017"]) == {
+            prefix + "migrations/versions/0017_temporal_basis.py",
+            *(
+                prefix + "sql/0017_" + name + ".sql"
+                for name in ("lineage", "selection", "evidence", "validation")
+            ),
+        }
+        for blob in inv["immutable_0017"].values():
+            assert re.fullmatch("[a-f0-9]{40}", blob)
         numeric_shape(inv["schema_inventory"], old["schema_inventory"])
         assert len(inv["api"]) == len(expected)
         assert {k: set(v) for k, _, v in inv["api"]} == {
@@ -256,6 +265,7 @@ def access(logs, out):
                 "immutable_0014",
                 "immutable_0015",
                 "immutable_0016",
+                "immutable_0017",
                 "schema_inventory",
             )
         }

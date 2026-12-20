@@ -15,7 +15,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from inventory import PUBLISHED_12, PUBLISHED_14, PUBLISHED_16
+from inventory import PUBLISHED_12, PUBLISHED_14, PUBLISHED_16, PUBLISHED_17
 from run import checksum, lab_environment, private_directory, versions
 
 CAPTURE = "e5ec12cbbdedf20b66b095d0a7dff0173f0ab2cc"
@@ -139,6 +139,18 @@ PILOT_CAUSES = {
 }
 
 
+DRAFT_18 = "6327d13b4f693521a62eddb7f270a6b4b3cf532d"
+SHARED_CAUSES = {
+    "test_one_column_as_business_key_and_link[link]": "ContractError: expected a new, unmapped column",
+    "test_one_column_as_business_key_and_link[link-key]": "ContractError: a composite link requires NAME TABLE and two or more headers",
+    "test_add_relationship_without_changing_original_header": "ContractError: a composite key needs at least two distinct column names",
+    "test_bound_writer_matches_normalized_organization": "ValueError: run writer must match the organization and operation",
+}
+DRAFT_CAUSES = {
+    "test_empty_root_and_malformed_input_give_actionable_diagnostics": "Input: 'places.csv row 2 record requires a nonempty field object. Supply a field or keep the source key as a text field with --key-field when drafting.'",
+}
+
+
 @dataclass(frozen=True)
 class Series:
     tests: dict
@@ -157,6 +169,18 @@ class Series:
 
 
 SERIES = {
+    DRAFT_18: Series(
+        {"draft_bundle": tuple(DRAFT_CAUSES)},
+        set(DRAFT_CAUSES),
+        (),
+        causes=DRAFT_CAUSES,
+    ),
+    PUBLISHED_17: Series(
+        {"source_links": tuple(SHARED_CAUSES)},
+        set(SHARED_CAUSES),
+        (),
+        causes=SHARED_CAUSES,
+    ),
     PILOT_17: Series(
         PILOT_CASES,
         {name for cases in PILOT_CASES.values() for name in cases},

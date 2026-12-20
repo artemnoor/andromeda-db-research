@@ -4,15 +4,8 @@ import argparse
 from copy import deepcopy
 from pathlib import Path
 
-from replay_0012 import (
-    BEFORE_RETRY,
-    CAPTURE,
-    PILOT_17,
-    PUBLISHED_12,
-    PUBLISHED_14,
-    PUBLISHED_16,
-)
-from verify_pack import SUPPORT, read, result, verify_pair
+from replay_0012 import SERIES
+from verify_pack import PAIRS, SUPPORT, read, result, verify_pair
 
 
 def samples(report):
@@ -49,14 +42,7 @@ def check(product):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     run = result("run")
-    for filename, commit in (
-        ("cases.json", PUBLISHED_12),
-        ("cases-0014.json", PUBLISHED_14),
-        ("cases-files.json", CAPTURE),
-        ("cases-migration.json", BEFORE_RETRY),
-        ("cases-0016.json", PUBLISHED_16),
-        ("cases-pilot.json", PILOT_17),
-    ):
+    for filename, commit in PAIRS.items():
         report = read(SUPPORT / filename)
         verify_pair(product, run, commit, report)
         count = 0
@@ -67,7 +53,7 @@ def check(product):
                 count += 1
             else:
                 raise AssertionError(f"{filename} accepted {label}")
-        assert count == (8 if commit in {PUBLISHED_16, PILOT_17} else 7)
+        assert count == (8 if SERIES[commit].causes else 7)
         print(filename, "complete accepted,", count, "incomplete variants rejected")
 
 

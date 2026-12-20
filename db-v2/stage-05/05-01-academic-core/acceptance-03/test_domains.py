@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import replace
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from time import perf_counter
@@ -411,7 +411,7 @@ def test_domains(imported_db, imported_base):
         assert writer.write(rows.values()) == result
         old = rows["show0"]
         wrong_time = replace(
-            old, fields=dict(old.fields, closes_at=START.astimezone(timezone.utc))
+            old, fields=dict(old.fields, closes_at=START.astimezone(UTC))
         )
         with pytest.raises(ContractError, match="must be after"):
             prepare(
