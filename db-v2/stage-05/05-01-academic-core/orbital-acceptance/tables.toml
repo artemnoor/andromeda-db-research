@@ -1,0 +1,58 @@
+channel = "observatory"
+
+[[tables]]
+file = "frames.csv"
+kind = "ext_frame"
+key = "Код"
+key_field = "code"
+[tables.fields]
+slot = {column = "Сеанс", source = "slots.csv"}
+seconds = {column = "Секунды", type = "integer", min = 1}
+filters = {column = "Фильтры", type = "texts"}
+
+[[tables]]
+file = "slots.csv"
+kind = "ext_slot"
+key = "Код"
+key_field = "code"
+[tables.fields]
+scope = {column = ["Узел", "Номер"], source = "scopes.csv"}
+request = {column = "Заявка", source = "requests.csv"}
+target = {column = "Цель", source = "targets.csv"}
+starts = {column = "Начало", type = "instant"}
+ends = {column = "Конец", type = "instant", after = "starts"}
+
+[[tables]]
+file = "requests.csv"
+kind = "ext_request"
+key = "Код"
+key_field = "code"
+[tables.fields]
+targets = {column = "Цели", type = "references", source = "targets.csv"}
+category = {column = "Категория", type = "enum", values = ["survey", "tracking"]}
+
+[[tables]]
+file = "targets.csv"
+kind = "ext_target"
+key = "Код"
+key_field = "code"
+[tables.fields]
+title = {column = "Объект", type = "text"}
+declination = {column = "Склонение", type = "decimal", min = -90, max = 90}
+
+[[tables]]
+file = "scopes.csv"
+kind = "ext_scope"
+key = ["Узел", "Номер"]
+[tables.fields]
+station = {column = "Узел", source = "stations.csv"}
+number = {column = "Номер", type = "text"}
+diameter_mm = {column = "Диаметр", type = "integer", min = 1}
+
+[[tables]]
+file = "stations.csv"
+kind = "ext_station"
+key = "Код"
+key_field = "code"
+[tables.fields]
+title = {column = "Площадка", type = "text"}
