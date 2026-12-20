@@ -1,0 +1,32 @@
+{
+  "trees": {
+    "working": false,
+    "product": "08ca682b0aa921f7231a44415d4ac391b0566833",
+    "research": "e146d12936f33102332e85b5b5c8ac6d1aafe185"
+  },
+  "mode": "lookups",
+  "head": "0013_registry",
+  "postgres": "16.12",
+  "result": {
+    "synthetic": 4096,
+    "samples": [
+      {
+        "rows": 256,
+        "visited": 65792,
+        "seconds": 0.2856
+      },
+      {
+        "rows": 1024,
+        "visited": 1049600,
+        "seconds": 1.2857
+      },
+      {
+        "rows": 4096,
+        "visited": 16781312,
+        "seconds": 8.9685
+      }
+    ],
+    "replay_visited": 8390656,
+    "exact_set": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "product": "723adedfc439d3f744a1d5190eb281f2e8233ab8",
+  "offline": {
+    "version": "0.2.0.dev17",
+    "commands_in_quickstart": 18,
+    "preview_sizes": [
+      4,
+      2,
+      2,
+      4,
+      5,
+      7,
+      5,
+      4
+    ],
+    "install_calls": 3,
+    "schema_checked": true,
+    "overwrite_rejected": 10,
+    "composite_keys": 3,
+    "binding_preview": {
+      "matched": 2,
+      "new": 2,
+      "outside_input": 0
+    },
+    "expanded_install_calls": 4,
+    "earlier_contracts_kept": 3,
+    "unbound_write_plan_rejected": true
+  }
+}

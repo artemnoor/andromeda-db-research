@@ -1,0 +1,21 @@
+{
+  "postgres": "16.12",
+  "editor_a": "42501",
+  "reviewer_a": "42501",
+  "missing_venue": "rejected",
+  "publisher_a": "42501",
+  "reader_a": "42501",
+  "verify_a": "42501",
+  "direct_table_read": "42501",
+  "double_booking": "23P01",
+  "failed_source": "rejected",
+  "academic_active": 1,
+  "campus_activated": 2,
+  "verified": 3,
+  "historical_entries": 2,
+  "topics": {
+    "academic.release.activated": 1,
+    "campus.release.activated": 2,
+    "campus.release.retracted": 1
+  }
+}

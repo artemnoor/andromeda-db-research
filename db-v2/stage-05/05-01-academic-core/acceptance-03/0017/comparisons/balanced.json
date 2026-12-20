@@ -1,0 +1,507 @@
+{
+  "order": [
+    "base1",
+    "main",
+    "repeat",
+    "base2"
+  ],
+  "product_0011": "8000cceb80313efd7324dd07d828f34fe60b23e0",
+  "research_0011": "3faa5d660f5d834c167ab37b48c7681482b4b2c4",
+  "base1": {
+    "benchmark": {
+      "schema": "0011_hardening",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.5392,
+        "authorize_2": 0.6731,
+        "authorize_5": 1.1111,
+        "history": 1.7495,
+        "identity": 0.8163,
+        "provenance": 293.8745,
+        "release_orgs": 193.5394,
+        "snapshot": 36.7561
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.801500000000001,
+            "samples": [
+              7.7,
+              7.799,
+              7.608,
+              7.882,
+              7.425,
+              7.804,
+              8.044,
+              8.076
+            ]
+          },
+          "_lab_entity": {
+            "median": 190.5315,
+            "samples": [
+              192.373,
+              191.048,
+              190.015,
+              189.73,
+              189.633,
+              189.162,
+              194.265,
+              192.509
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 62.0075,
+            "samples": [
+              61.965,
+              62.053,
+              71.188,
+              62.71,
+              61.308,
+              61.534,
+              60.929,
+              62.05
+            ]
+          },
+          "_selection": {
+            "median": 39.480000000000004,
+            "samples": [
+              40.533,
+              39.106,
+              38.756,
+              39.848,
+              39.387,
+              40.202,
+              38.933,
+              39.573
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        36.251,
+        36.125,
+        36.622,
+        36.134,
+        36.255
+      ],
+      "database_bytes": 25582615,
+      "wal_bytes_import_publish": 15063448,
+      "import_seconds": 16.013522000052035,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 62478,
+        "release_orgs": 52012,
+        "snapshot": 3724
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 4.613761099986732,
+        "activate_1479": 1.2831157001201063,
+        "activate_3479": 2.057885800022632,
+        "create_designations_10479": 8.31947710015811,
+        "create_designations_3479": 2.498502700123936,
+        "create_release_10479": 0.012063999893143773,
+        "create_release_1479": 0.013256300007924438,
+        "create_release_3479": 0.013059400022029877,
+        "digest_10479": 0.1436741000507027,
+        "digest_1479": 0.026785599999129772,
+        "digest_3479": 0.053388699889183044,
+        "manifest_build_10479": 15.441485600080341,
+        "manifest_build_1479": 3.0873147998936474,
+        "manifest_build_3479": 5.726504700025544,
+        "read_10479": 2.048673199955374,
+        "read_1479": 0.6089949999004602,
+        "read_3479": 0.9112660998944193,
+        "read_active_10479": 2.01371270022355,
+        "read_active_1479": 0.5046992001589388,
+        "read_active_3479": 0.7830695000011474,
+        "validate_10479": 4.9940812001004815,
+        "validate_1479": 1.4794628000818193,
+        "validate_3479": 2.2064638999290764,
+        "verify_10479": 3.733015399891883,
+        "verify_1479": 1.0844431999139488,
+        "verify_3479": 1.7621981999836862
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "base2": {
+    "benchmark": {
+      "schema": "0011_hardening",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.5512,
+        "authorize_2": 0.6673,
+        "authorize_5": 1.1034,
+        "history": 1.7715,
+        "identity": 0.7963,
+        "provenance": 301.7191,
+        "release_orgs": 193.9263,
+        "snapshot": 36.994
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.515000000000001,
+            "samples": [
+              7.221,
+              7.556,
+              7.474,
+              7.742,
+              7.279,
+              7.594,
+              7.24,
+              7.573
+            ]
+          },
+          "_lab_entity": {
+            "median": 191.927,
+            "samples": [
+              192.39,
+              191.464,
+              192.576,
+              193.063,
+              189.098,
+              196.837,
+              188.364,
+              188.875
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 60.786,
+            "samples": [
+              61.057,
+              62.784,
+              70.187,
+              61.274,
+              59.981,
+              59.722,
+              60.515,
+              60.433
+            ]
+          },
+          "_selection": {
+            "median": 38.607,
+            "samples": [
+              38.954,
+              38.701,
+              38.258,
+              38.649,
+              38.463,
+              38.565,
+              38.251,
+              38.771
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        49.499,
+        39.465,
+        44.762,
+        35.918,
+        35.923
+      ],
+      "database_bytes": 25590807,
+      "wal_bytes_import_publish": 15054896,
+      "import_seconds": 15.118892899947241,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 62478,
+        "release_orgs": 52012,
+        "snapshot": 3724
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 4.83474179985933,
+        "activate_1479": 1.393794400151819,
+        "activate_3479": 1.9873377999756485,
+        "create_designations_10479": 8.18812940013595,
+        "create_designations_3479": 2.376676700077951,
+        "create_release_10479": 0.011961700161918998,
+        "create_release_1479": 0.013006400084123015,
+        "create_release_3479": 0.012502199970185757,
+        "digest_10479": 0.15192049997858703,
+        "digest_1479": 0.027453599963337183,
+        "digest_3479": 0.05224460014142096,
+        "manifest_build_10479": 15.595484100049362,
+        "manifest_build_1479": 3.024686199845746,
+        "manifest_build_3479": 5.859816800104454,
+        "read_10479": 2.082683000015095,
+        "read_1479": 0.6541264001280069,
+        "read_3479": 0.9013916000258178,
+        "read_active_10479": 1.9842248999048024,
+        "read_active_1479": 0.5030664999503642,
+        "read_active_3479": 0.7824425001163036,
+        "validate_10479": 5.04499730002135,
+        "validate_1479": 1.4788452999200672,
+        "validate_3479": 2.214860200183466,
+        "verify_10479": 3.8910001998301595,
+        "verify_1479": 1.1118085000198334,
+        "verify_3479": 1.6329104001633823
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "repeat": {
+    "benchmark": {
+      "schema": "0017_temporal_basis",
+      "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+      "postgres": "16.12",
+      "median_ms": {
+        "authorize_1": 0.3363,
+        "authorize_2": 0.4359,
+        "authorize_5": 0.7028,
+        "history": 2.0179,
+        "identity": 0.8756,
+        "provenance": 68.5459,
+        "release_orgs": 189.8351,
+        "snapshot": 29.5772
+      },
+      "paired_ms": {
+        "entity": {
+          "_academic_entity": {
+            "median": 7.3515,
+            "samples": [
+              7.416,
+              7.287,
+              7.256,
+              7.23,
+              7.829,
+              7.737,
+              7.198,
+              7.436
+            ]
+          },
+          "_lab_entity": {
+            "median": 21.4635,
+            "samples": [
+              21.438,
+              21.568,
+              21.681,
+              21.489,
+              21.352,
+              21.252,
+              21.284,
+              21.686
+            ]
+          }
+        },
+        "selection": {
+          "_lab_selection": {
+            "median": 78.1775,
+            "samples": [
+              76.912,
+              77.199,
+              80.761,
+              78.121,
+              77.248,
+              85.064,
+              78.234,
+              81.039
+            ]
+          },
+          "_selection": {
+            "median": 31.6015,
+            "samples": [
+              31.774,
+              43.01,
+              32.024,
+              31.411,
+              31.236,
+              31.429,
+              30.84,
+              32.873
+            ]
+          }
+        },
+        "selection_12": {
+          "_lab_selection_12": {
+            "median": 60.2175,
+            "samples": [
+              63.687,
+              60.323,
+              59.679,
+              69.807,
+              60.112,
+              71.362,
+              57.226,
+              58.376
+            ]
+          },
+          "_selection": {
+            "median": 32.638000000000005,
+            "samples": [
+              32.232,
+              37.359,
+              33.72,
+              32.7,
+              32.576,
+              38.332,
+              32.237,
+              31.322
+            ]
+          }
+        }
+      },
+      "basis_ms": [
+        38.084,
+        37.502,
+        37.161,
+        37.242,
+        36.94
+      ],
+      "database_bytes": 38648855,
+      "wal_bytes_import_publish": 27436784,
+      "import_seconds": 14.24354419996962,
+      "structural_rows": {
+        "designation": 153,
+        "implementation_campus": 106,
+        "implementation_unit": 108,
+        "org_relation": 226,
+        "program_owner": 152,
+        "program_unit": 152
+      },
+      "shared_hits": {
+        "provenance": 1167,
+        "release_orgs": 52930,
+        "snapshot": 906
+      },
+      "receipt_snapshot": {
+        "claim_links": 1459,
+        "contract": "receipt-set-v1",
+        "count": 1459,
+        "exact_membership": true,
+        "unknown_claim_periods": 1459,
+        "unknown_periods": 1459,
+        "verified_ms": [
+          16.169,
+          15.775,
+          15.678,
+          15.845,
+          15.658
+        ]
+      }
+    },
+    "large": {
+      "base_entries": 1479,
+      "server_version": "16.12",
+      "target_entries": 10479,
+      "timings_s": {
+        "activate_10479": 3.126702800160274,
+        "activate_1479": 1.1374584001023322,
+        "activate_3479": 1.6168926998507231,
+        "create_designations_10479": 7.639666800154373,
+        "create_designations_3479": 2.213212199974805,
+        "create_release_10479": 0.012285200180485845,
+        "create_release_1479": 0.016291199950501323,
+        "create_release_3479": 0.012689800001680851,
+        "digest_10479": 0.14376719994470477,
+        "digest_1479": 0.02831449988298118,
+        "digest_3479": 0.060841500060632825,
+        "manifest_build_10479": 12.949195599881932,
+        "manifest_build_1479": 2.3559737000614405,
+        "manifest_build_3479": 4.850335699971765,
+        "read_10479": 1.3015386001206934,
+        "read_1479": 0.64472800004296,
+        "read_3479": 0.7865629999432713,
+        "read_active_10479": 1.2269188000354916,
+        "read_active_1479": 0.522560799960047,
+        "read_active_3479": 0.680047299945727,
+        "validate_10479": 3.281439899932593,
+        "validate_1479": 1.2128559998236597,
+        "validate_3479": 1.650134600000456,
+        "verify_10479": 2.8898706000763923,
+        "verify_1479": 0.9317299998365343,
+        "verify_3479": 1.3720285999588668
+      },
+      "validations": {
+        "10479": {
+          "coverage_kind": "full",
+          "entry_count": 10479,
+          "status": "passed"
+        },
+        "1479": {
+          "coverage_kind": "full",
+          "entry_count": 1479,
+          "status": "passed"
+        },
+        "3479": {
+          "coverage_kind": "full",
+          "entry_count": 3479,
+          "status": "passed"
+        }
+      }
+    },
+    "run": {
+      "working": false,
+      "product": "723adedfc439d3f744a1d5190eb281f2e8233ab8",
+      "research": "e146d12936f33102332e85b5b5c8ac6d1aafe185",
+      "jobs": [
+        "bench",
+        "large"
+      ],
+      "seed": 513
+    }
+  }
+}

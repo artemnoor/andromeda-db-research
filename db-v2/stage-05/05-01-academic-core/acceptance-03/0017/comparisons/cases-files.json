@@ -1,0 +1,37 @@
+{
+  "files": {
+    "test_0513_supplied_files.py": "f481e664601c5eb7f300baa332614d7642d8b0d06f05b39a25d8ec7e9677f343"
+  },
+  "runs": [
+    {
+      "tests": {
+        "test_delivery_identity[dataset-closed]": "FAILED",
+        "test_delivery_identity[dataset-open]": "FAILED",
+        "test_delivery_identity[instant-closed]": "FAILED",
+        "test_delivery_identity[instant-open]": "FAILED",
+        "test_delivery_identity[name-closed]": "FAILED",
+        "test_delivery_identity[name-open]": "FAILED"
+      },
+      "trees": {
+        "product": "e5ec12cbbdedf20b66b095d0a7dff0173f0ab2cc",
+        "research": "e146d12936f33102332e85b5b5c8ac6d1aafe185",
+        "working": false
+      }
+    },
+    {
+      "tests": {
+        "test_delivery_identity[dataset-closed]": "PASSED",
+        "test_delivery_identity[dataset-open]": "PASSED",
+        "test_delivery_identity[instant-closed]": "PASSED",
+        "test_delivery_identity[instant-open]": "PASSED",
+        "test_delivery_identity[name-closed]": "PASSED",
+        "test_delivery_identity[name-open]": "PASSED"
+      },
+      "trees": {
+        "product": "723adedfc439d3f744a1d5190eb281f2e8233ab8",
+        "research": "e146d12936f33102332e85b5b5c8ac6d1aafe185",
+        "working": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "upgrade": {
+    "tests": [
+      "test_legacy_recovery[False]",
+      "test_legacy_recovery[True]"
+    ],
+    "seconds": 101.45
+  },
+  "delivery": {
+    "tests": [
+      "test_revoke_serializes_handoff_but_cannot_recall_bytes"
+    ],
+    "seconds": 17.51
+  },
+  "slices": {
+    "tests": [
+      "test_real_slices"
+    ],
+    "seconds": 21.19
+  },
+  "ac09": {
+    "tests": [
+      "test_repeat"
+    ],
+    "seconds": 60.53
+  },
+  "ac10": {
+    "tests": [
+      "test_ac10_upgrade"
+    ],
+    "seconds": 24.77
+  },
+  "evidence": {
+    "tests": [
+      "test_reject_mixed_revisions_and_changed_files",
+      "test_refuse_dirty_tree",
+      "test_refuse_skips_duplicates_partial_and_order_drift"
+    ],
+    "seconds": 0.47
+  },
+  "extra_imports": {
+    "tests": [
+      "test_cross_run_quarantine",
+      "test_wrong_run_artifact_on_split_replay",
+      "test_reused_split_on_second_run",
+      "test_counter_contract",
+      "test_unattached_bmstu_then_recovery"
+    ],
+    "seconds": 58.36
+  },
+  "restore": {
+    "tests": [
+      "test_restore_extension"
+    ],
+    "seconds": 45.98
+  },
+  "domains": {
+    "tests": [
+      "test_domains"
+    ],
+    "seconds": 86.47
+  },
+  "growth": {
+    "tests": [
+      "test_catalog_growth"
+    ],
+    "seconds": 47.79
+  },
+  "registry": {
+    "tests": [
+      "test_paired_registry"
+    ],
+    "seconds": 34.76
+  },
+  "wheel": {
+    "tests": [
+      "test_installed_wheel"
+    ],
+    "seconds": 44.09
+  },
+  "review": {
+    "tests": [
+      "test_manual_projection_requires_field_policy_and_receipts",
+      "test_decision_cannot_approve_different_release",
+      "test_empty_business_interval_preserves_predecessor",
+      "test_cross_channel_temporal_compatibility",
+      "test_bounded_only_follows_selected_roots",
+      "test_installed_channel_grants_and_dependencies"
+    ],
+    "seconds": 42.54
+  }
+}

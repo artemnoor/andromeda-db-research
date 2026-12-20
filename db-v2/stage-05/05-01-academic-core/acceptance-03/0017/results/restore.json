@@ -1,0 +1,15 @@
+{
+  "basis_v1_entries": 2,
+  "basis_v2_entries": 1,
+  "dump_exit": 0,
+  "historical_evidence_equal": true,
+  "manual_adapter_unchanged": true,
+  "post_restore_write_replayed": true,
+  "postgres": 160012,
+  "predicate_fields": 2,
+  "restore_exit": 0,
+  "source": "0011_hardening",
+  "target": "0017_temporal_basis",
+  "typed_source": "0012_extension",
+  "verified_releases": 2
+}

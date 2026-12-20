@@ -1,0 +1,23 @@
+{
+  "test_f08_activation_timestamp_after_lock_and_history": "PASSED",
+  "test_f08_validate_idempotency_payload_and_positive_concurrency": "PASSED",
+  "test_f08_activation_and_retract_blocked_by_inflight_revocation": "PASSED",
+  "test_f16_emit_gate_lock_capture_lease_and_isolation": "PASSED",
+  "test_f09_unmerge_effective_at_and_target_edits_preserved": "PASSED",
+  "test_f10_f19_pinned_source_lf_crlf_tamper_and_portability": "PASSED",
+  "test_f11_f12_reproducible_import_receipts_and_provenance_trace": "PASSED",
+  "test_f13_orm_schema_contract_and_alembic_guard": "PASSED",
+  "test_f01_foreign_components_rejected_and_positive_release": "PASSED",
+  "test_f02_required_orgs_all_routes_and_cross_org_coverage_gap": "PASSED",
+  "test_f03_full_completeness_bounded_and_historical_preservation": "PASSED",
+  "test_f04_joint_agreement_manifest_and_f18_joint_scope": "PASSED",
+  "test_f05_cross_org_writes_blocked_positive_joint_and_residual_gaps": "PASSED",
+  "test_f06_grant_scope_boundaries": "PASSED",
+  "test_f07_receipt_integrity_and_checked_reads": "PASSED",
+  "test_f15_identity_split_recode_read_helpers_and_residual_target_reuse": "PASSED",
+  "test_f17_provenance_org_scope_and_failed_observation_rejection": "PASSED",
+  "test_nf01_free_text_is_not_a_selection": "PASSED",
+  "test_nf02_partner_includes_direction": "PASSED",
+  "test_nf03_a_alone_cannot_redeclare_ab": "PASSED",
+  "test_nf08_new_selection_requires_new_key": "PASSED"
+}

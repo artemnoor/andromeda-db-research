@@ -1,0 +1,139 @@
+{
+  "schema": "0017_temporal_basis",
+  "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+  "postgres": "16.12",
+  "median_ms": {
+    "authorize_1": 0.3057,
+    "authorize_2": 0.4093,
+    "authorize_5": 0.7062,
+    "history": 2.0515,
+    "identity": 0.8587,
+    "provenance": 73.6935,
+    "release_orgs": 201.2673,
+    "snapshot": 31.9465
+  },
+  "paired_ms": {
+    "entity": {
+      "_academic_entity": {
+        "median": 7.310499999999999,
+        "samples": [
+          7.275,
+          7.324,
+          7.297,
+          7.475,
+          7.461,
+          7.394,
+          7.26,
+          7.188
+        ]
+      },
+      "_lab_entity": {
+        "median": 21.791,
+        "samples": [
+          21.737,
+          21.799,
+          21.896,
+          21.783,
+          21.836,
+          21.709,
+          21.65,
+          21.82
+        ]
+      }
+    },
+    "selection": {
+      "_lab_selection": {
+        "median": 80.1215,
+        "samples": [
+          77.485,
+          77.459,
+          77.85,
+          77.138,
+          95.579,
+          82.393,
+          86.495,
+          90.691
+        ]
+      },
+      "_selection": {
+        "median": 32.8565,
+        "samples": [
+          32.539,
+          40.173,
+          31.607,
+          33.643,
+          40.928,
+          32.355,
+          32.165,
+          33.174
+        ]
+      }
+    },
+    "selection_12": {
+      "_lab_selection_12": {
+        "median": 61.1305,
+        "samples": [
+          61.692,
+          60.055,
+          60.569,
+          59.621,
+          66.779,
+          83.16,
+          62.672,
+          59.428
+        ]
+      },
+      "_selection": {
+        "median": 32.7855,
+        "samples": [
+          38.391,
+          33.006,
+          32.0,
+          32.565,
+          32.086,
+          38.456,
+          37.024,
+          32.42
+        ]
+      }
+    }
+  },
+  "basis_ms": [
+    38.883,
+    37.353,
+    40.682,
+    46.284,
+    38.651
+  ],
+  "database_bytes": 38665239,
+  "wal_bytes_import_publish": 27435784,
+  "import_seconds": 14.010125099914148,
+  "structural_rows": {
+    "designation": 153,
+    "implementation_campus": 106,
+    "implementation_unit": 108,
+    "org_relation": 226,
+    "program_owner": 152,
+    "program_unit": 152
+  },
+  "shared_hits": {
+    "provenance": 1139,
+    "release_orgs": 52930,
+    "snapshot": 906
+  },
+  "receipt_snapshot": {
+    "claim_links": 1459,
+    "contract": "receipt-set-v1",
+    "count": 1459,
+    "exact_membership": true,
+    "unknown_claim_periods": 1459,
+    "unknown_periods": 1459,
+    "verified_ms": [
+      15.832,
+      15.878,
+      15.958,
+      16.585,
+      16.458
+    ]
+  }
+}
