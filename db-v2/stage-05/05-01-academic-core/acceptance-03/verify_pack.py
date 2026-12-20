@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 import matrix
 from inventory import BASE, PUBLISHED_12, PUBLISHED_13, PUBLISHED_14, REVISION
+from replay_0012 import CAPTURE, FILE_CASES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
@@ -229,19 +230,22 @@ def comparisons(product, run):
             for key in ("product", "research", "working")
         }
 
-    # This incremental lab uses the original runner helpers and is pinned by
-    # its own revision. Enforce unchanged test, input files and dependencies.
-    feed = read(SUPPORT / "feed.json")
-    assert feed["trees"]["working"] is False
-    assert feed["trees"]["product"] == run["product"]
-    source = feed["trees"]["research"]
-    git(RESEARCH, "merge-base", "--is-ancestor", run["research"], source)
-    git(RESEARCH, "merge-base", "--is-ancestor", source, "HEAD")
-    assert not any(
-        p.startswith(AREA + "/comparisons/campus/")
-        for p in changed(RESEARCH, source, "HEAD")
-    )
-    f = feed["observed"]
+    def consumer(record_name, scenario):
+        report = read(SUPPORT / record_name)
+        revision = report["trees"]["research"]
+        git(RESEARCH, "merge-base", "--is-ancestor", run["research"], revision)
+        git(RESEARCH, "merge-base", "--is-ancestor", revision, "HEAD")
+        assert report["trees"] == {**expected(run["product"]), "research": revision}
+        protected = (
+            AREA + "/comparisons/" + scenario,
+            AREA + "/comparisons/file_feed.py",
+        )
+        assert not any(
+            path.startswith(protected) for path in changed(RESEARCH, revision, "HEAD")
+        )
+        return report["observed"]
+
+    f = consumer("feed.json", "campus/")
     assert f["postgres"] == "16.12" and f["synthetic"] and f["academic_unchanged"]
     assert f["campus_entries"] == [2, 6, 7] and f["receipts"] == 20
     assert f["verified"] == 5 and f["confirmed_replays"] == 3
@@ -254,14 +258,7 @@ def comparisons(product, run):
     assert f["verified_file_captures"] == 3
     assert f["effects"] == [{"INSERT": n, "REUSE": n} for n in (1, 1, 2)]
 
-    # A later, separate exercise begins with only CSV headers and no schema.
-    exercise = read(SUPPORT / "trails.json")
-    origin = exercise["trees"]["research"]
-    git(RESEARCH, "merge-base", "--is-ancestor", run["research"], origin)
-    git(RESEARCH, "merge-base", "--is-ancestor", origin, "HEAD")
-    assert exercise["trees"] == {**expected(run["product"]), "research": origin}
-    assert AREA + "/comparisons/trails.py" not in changed(RESEARCH, origin, "HEAD")
-    assert exercise["observed"] == {
+    assert consumer("trails.json", "trails.py") == {
         "confirmed_replays": 3,
         "contracts": 2,
         "insertions": [2, 1, 3],
@@ -286,7 +283,13 @@ def comparisons(product, run):
         cases = read(SUPPORT / filename)
         for path, digest in cases["files"].items():
             assert re.fullmatch(r"test_0513_\w+\.py", path)
-            text = (product / "backend/db_v2/tests" / path).read_bytes()
+            source = SUPPORT if commit == CAPTURE else product / "backend/db_v2/tests"
+            if commit == CAPTURE:
+                assert path == "test_0513_supplied_files.py"
+                assert AREA + "/comparisons/" + path not in changed(
+                    RESEARCH, run["research"], "HEAD"
+                )
+            text = (source / path).read_bytes()
             # The paired comparison copied the exact checkout bytes including Git's
             # line endings. Allow either checkout convention, no other changes.
             lf = text.replace(b"\r\n", b"\n")
@@ -308,6 +311,7 @@ def comparisons(product, run):
 
     pair("cases.json", PUBLISHED_12, 9)
     pair("cases-0014.json", PUBLISHED_14, 11)
+    pair("cases-files.json", CAPTURE, len(FILE_CASES["supplied_files"]))
     cli = read(SUPPORT / "onboarding.json")
     assert cli["product"] == run["product"]
     assert cli["offline"] == {

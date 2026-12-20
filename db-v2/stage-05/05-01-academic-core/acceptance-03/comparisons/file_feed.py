@@ -2,7 +2,7 @@
 
 from contextlib import contextmanager
 
-from andromeda_db2.intake import claim_run
+from andromeda_db2.sources import claim_files
 
 
 @contextmanager
@@ -10,19 +10,11 @@ def file_attempt(
     db, file, org, key, *, importer, importer_token, reviewer, reviewer_token
 ):
     """Attach the observation and explicit lab decision to the same attempt."""
-    stored = file.store(importer, importer_token, org)
-    args = (
-        importer,
-        importer_token,
-        org,
-        key,
-        file.edition,
-        file.digest,
-        [stored.artifact_id],
-    )
-    with claim_run(*args) as run:
+    args = (importer, importer_token, org, key, "table-mapping-v1", {"sheet": file})
+    with claim_files(*args) as (run, observations):
         assert run.result is None
-        observation = stored.observe(run.writer(importer, importer_token, "ingest"))
+        evidence = observations["sheet"]
+        observation = evidence.observation_id
         # Explicit test-only approval. The production SDK never manufactures decisions.
         decision = (
             run.writer(reviewer, reviewer_token, "decide")
@@ -33,13 +25,13 @@ def file_attempt(
                     reviewer_token,
                     org,
                     [observation],
-                    [stored.artifact_id],
+                    [evidence.artifact_id],
                     "review-" + key,
                 ),
             )
             .fetchone()[0]
         )
-        audit_capture(db, stored, observation, str(decision))
+        audit_capture(db, file, org, evidence, str(decision))
         yield run, observation, str(decision)
         sealed = run.result
         assert sealed is not None
@@ -50,13 +42,13 @@ def file_attempt(
             "gov.editorial_decision",
         ):
             assert ledger[table] == {"INSERT": 1}
-    with claim_run(*args) as replay:
-        assert replay.result == sealed
+    with claim_files(*args) as (replay, observations):
+        assert replay.result == sealed and not observations
 
 
-def audit_capture(db, stored, observation, decision):
+def audit_capture(db, file, org, evidence, decision):
     """Independently verify database bytes and bindings against the input file."""
-    file = stored.file
+    observation = evidence.observation_id
     with db.admin() as conn:
         record = conn.execute(
             """SELECT s.id::text, s.name, s.organization_id::text, a.payload, a.content_type,
@@ -75,31 +67,31 @@ def audit_capture(db, stored, observation, decision):
                  JOIN gov.editorial_decision dec ON dec.organization_id=o.organization_id
                 WHERE o.id=%s AND a.id=%s AND dec.id=%s AND dec.decision_kind='accept'
                   AND ea.role='source_copy'""",
-            (observation, stored.artifact_id, decision),
+            (observation, evidence.artifact_id, decision),
         ).fetchall()
     assert record == [
         (
-            stored.source_id,
+            evidence.source_id,
             file.supplier,
-            str(stored.organization_id),
+            str(org),
             file.payload,
             file.content_type,
-            file.digest,
+            file.content_digest,
             "source",
-            stored.source_id,
+            evidence.source_id,
             file.dataset,
             file.name,
             file.edition,
-            file.digest,
+            file.content_digest,
             "file",
             file.name,
-            file.digest,
+            file.content_digest,
             file.payload,
             file.dataset,
             file.observed_at,
-            file.digest,
+            file.content_digest,
             file.payload,
             [observation],
-            [stored.artifact_id],
+            [evidence.artifact_id],
         )
     ]

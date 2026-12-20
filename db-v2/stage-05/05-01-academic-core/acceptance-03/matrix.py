@@ -57,8 +57,8 @@ AC = {
     ),
     9: (
         "Версии, владельцы, области, предикаты, содержание, источники и решения проверены для встроенных путей и расширений. Подтверждены закрытие, REUSE, возобновление, ручные правки и точные байты файлов.",
-        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json initial/file-observations.json comparisons/trails.json",
-        "test_file_observation_shared_between_distinct_attempts test_captured_file_evidence_and_conflicting_edition test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
+        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json initial/file-observations.json comparisons/trails.json comparisons/cases-files.json",
+        "test_same_bytes_different_observation_cannot_replay test_atomic_named_file_set_replays_across_order_and_shared_bytes test_file_input_cannot_substitute_bytes_on_an_old_artifact test_file_observation_shared_between_distinct_attempts test_captured_file_evidence_and_conflicting_edition test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
     ),
     10: (
         "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены.",

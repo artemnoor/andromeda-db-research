@@ -1,7 +1,7 @@
 """Run the same final acceptance cases against an old and a current clean tree.
 
 Usage: python replay_0012.py OLD_PRODUCT PRODUCT NEW_PRIVATE_DIRECTORY
-The old SHA selects the 0012 or 0014 cases, never the expected result of a new tree.
+The old SHA selects the 0012, 0014 or file-delivery cases.
 """
 
 import argparse
@@ -16,6 +16,15 @@ from pathlib import Path
 
 from inventory import PUBLISHED_12, PUBLISHED_14
 from run import checksum, lab_environment, private_directory, versions
+
+CAPTURE = "e5ec12cbbdedf20b66b095d0a7dff0173f0ab2cc"
+FILE_CASES = {
+    "supplied_files": tuple(
+        f"test_delivery_identity[{field}-{state}]"
+        for field in ("instant", "name", "dataset")
+        for state in ("open", "closed")
+    )
+}
 
 CASES = {
     "registry": (
@@ -62,6 +71,8 @@ def outcomes(log, status, old_sha):
     }
     if old_sha == PUBLISHED_14:
         expected = {name for cases in CASES_14.values() for name in cases}
+    elif old_sha == CAPTURE:
+        expected = set(FILE_CASES["supplied_files"])
     assert len(names) == len(expected) and dict(names) == dict.fromkeys(
         expected, status
     ), names
@@ -90,6 +101,9 @@ def outcomes(log, status, old_sha):
                 "unexpected keyword argument 'namespace'",
                 "use kind, version and columns in layout",
             )
+        if old_sha == CAPTURE:
+            markers = ("DID NOT RAISE",)
+            assert log.count("DID NOT RAISE") >= len(expected)
         for marker in markers:
             assert marker in log, marker
     return dict(names)
@@ -98,8 +112,9 @@ def outcomes(log, status, old_sha):
 def compare(old, new, dest):
     starts = [versions(root, False) for root in (old, new)]
     old_sha = starts[0]["product"]
-    cases = {PUBLISHED_12: CASES, PUBLISHED_14: CASES_14}[old_sha]
-    assert starts[1]["product"] not in (PUBLISHED_12, PUBLISHED_14)
+    series = {PUBLISHED_12: CASES, PUBLISHED_14: CASES_14, CAPTURE: FILE_CASES}
+    cases = series[old_sha]
+    assert starts[1]["product"] not in series
     assert starts[0]["research"] == starts[1]["research"]
     logs = private_directory(dest)
     if any(logs.iterdir()):
@@ -110,7 +125,12 @@ def compare(old, new, dest):
         for suffix, tests in cases.items():
             name = "test_0513_" + suffix + ".py"
             path = Path(tmp) / name
-            shutil.copyfile(new / "backend/db_v2/tests" / name, path)
+            source = (
+                Path(__file__).parent / "comparisons"
+                if old_sha == CAPTURE
+                else new / "backend/db_v2/tests"
+            )
+            shutil.copyfile(source / name, path)
             result["files"][name] = checksum(path)
             args.extend(f"{path}::{test}" for test in tests)
         for root, revision, expected in zip(
