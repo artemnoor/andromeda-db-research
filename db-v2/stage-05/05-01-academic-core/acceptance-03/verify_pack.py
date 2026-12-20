@@ -87,6 +87,7 @@ def trees(product, run):
     after = changed(RESEARCH, run["research"], "HEAD")
     assert AREA + "/comparisons/onboarding.py" not in after
     assert AREA + "/comparisons/quality.py" not in after
+    assert AREA + "/comparisons/file_feed.py" not in after
     for path in after:
         assert (
             path.endswith((".md", ".csv"))
@@ -119,7 +120,26 @@ def suites(run):
     original = read(HERE / "initial" / "baseline" / "suites.json")
     previous = read(HERE / "initial" / "clean-ca2276f.json")
     assert previous["product"] == PUBLISHED_14 and len(set(previous["tests"])) == 222
-    assert set(original["normal"]["tests"]) <= set(previous["tests"]) <= set(cases)
+    before_files = read(HERE / "initial" / "clean-2ed6eb1.json")
+    assert before_files["product"] == "2ed6eb1be346424871181ab88265374df024645c"
+    assert len(set(before_files["tests"])) == 240
+    assert (
+        set(original["normal"]["tests"])
+        <= set(previous["tests"])
+        <= set(before_files["tests"])
+        < set(cases)
+    )
+    rejected = read(HERE / "initial" / "file-observations.json")
+    assert rejected["outcome"] == "FAILED"
+    assert rejected["observed"] == [
+        3,
+        3,
+        3,
+        ["application/json"],
+        ["line"],
+        False,
+        False,
+    ]
     outcomes = result("suites")
     assert set(outcomes) == set(ORDERS)
     for name in ORDERS:
@@ -163,7 +183,22 @@ def reductions(generated):
         assert part["contract"] == "effects-v1" and part["line_count"] == 410
         assert part["checked_keys_and_digests"] == part["mutations"] + part["reuses"]
     assert intake["same_input_new_key"]["mutations"] == 0
-    assert result("domains")["academic_digest_unchanged"]
+    assert intake["first_run"]["mutations"] == 12596
+    assert intake["same_input_new_key"]["reuses"] == 11472
+    for attempt in ("first_run", "same_input_new_key"):
+        assert intake[attempt]["transactions"] == 113
+        assert intake[attempt]["queue"] == 21
+    domains = result("domains")
+    assert domains["academic_digest_unchanged"] and domains["bounded_replay_equal"]
+    assert domains["objects"] == 216 and domains["versions"] == 217
+    assert domains["receipts"] == 856 and domains["owners"] == 2
+    assert result("restore")["target"] == REVISION
+    assert result("restore")["post_restore_write_replayed"]
+    restored = result("pitr")
+    assert restored["fsync"] and restored["backup_verified"]
+    assert restored["active_payload_equal"] and restored["digest_equal"]
+    assert restored["marker_on_primary"] == 1 and restored["marker_at_target"] == 0
+    assert restored["recovered_releases"] == 1 and restored["promoted_writable"]
     assert result("restore")["historical_evidence_equal"]
     assert result("pitr")["verify_before_after"]
     assert result("growth")["growth"][-1]["fields_read"] == {
@@ -211,7 +246,41 @@ def comparisons(product, run):
     assert f["campus_entries"] == [2, 6, 7] and f["receipts"] == 20
     assert f["verified"] == 5 and f["confirmed_replays"] == 3
     assert f["typed_revisions"] == {"ext_helpdesk": 1, "ext_service": 3}
+    assert f["file_media_types"] == [
+        "application/x-ndjson",
+        "text/tab-separated-values",
+        "text/tab-separated-values",
+    ]
+    assert f["verified_file_captures"] == 3
     assert f["effects"] == [{"INSERT": n, "REUSE": n} for n in (1, 1, 2)]
+
+    # A later, separate exercise begins with only CSV headers and no schema.
+    exercise = read(SUPPORT / "trails.json")
+    origin = exercise["trees"]["research"]
+    git(RESEARCH, "merge-base", "--is-ancestor", run["research"], origin)
+    git(RESEARCH, "merge-base", "--is-ancestor", origin, "HEAD")
+    assert exercise["trees"] == {**expected(run["product"]), "research": origin}
+    assert AREA + "/comparisons/trails.py" not in changed(RESEARCH, origin, "HEAD")
+    assert exercise["observed"] == {
+        "confirmed_replays": 3,
+        "contracts": 2,
+        "insertions": [2, 1, 3],
+        "mixed_versions": True,
+        "schema_versions": [[1, 1, 1], [1, 2, 2, 2]],
+        "files": 3,
+        "suppliers": 2,
+        "editions": 3,
+        "formats": ["text/csv"],
+        "locators": ["file"],
+        "same_bytes_and_digests": True,
+        "old_release_equal": True,
+        "postgres": "16.12",
+        "revisions": 6,
+        "separate_supplier_keys": True,
+        "subjects": 4,
+        "synthetic": True,
+        "verified": 2,
+    }
 
     def pair(filename, commit, count):
         cases = read(SUPPORT / filename)

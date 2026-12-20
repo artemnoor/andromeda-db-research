@@ -5,12 +5,12 @@ data files, decisions, receipts and DDL live only in the temporary lab.
 """
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from datetime import UTC, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -23,9 +23,10 @@ def test_trails(db, tmp_path):
     from andromeda_db2 import operations_publication as pub
     from andromeda_db2.extensions import Bundle, Writer
     from andromeda_db2.extensions.__main__ import main as cli
-    from andromeda_db2.intake import claim_run
-    from auth_helpers import seed_provenance
+    from andromeda_db2.sources import CapturedFile
     from remediation_helpers import make_org
+
+    from comparisons.file_feed import file_attempt
     from test_domains import DAY, tokens
 
     def sheet(folder, rows):
@@ -80,11 +81,12 @@ def test_trails(db, tmp_path):
 
     org = make_org(db, "walks")
     oid, roles = org["org_id"], org["roles"]
-    et, it, rt, rd = tokens(db, oid, roles)
+    editor_token, importer_token, reviewer_token, reader_token = tokens(db, oid, roles)
     receipts = []
+    published = []
     with (
-        db.connect("editor", autocommit=True) as e,
-        db.connect("importer", autocommit=True) as i,
+        db.connect("editor", autocommit=True) as editor,
+        db.connect("importer", autocommit=True) as importer,
         db.connect("reviewer", autocommit=True) as reviewer,
         db.connect("reader", autocommit=True) as reader,
     ):
@@ -92,50 +94,57 @@ def test_trails(db, tmp_path):
         def upload(path, name, root, bundle, codes, prior=None):
             template = path.parent / "private.json"
             options = {"layout": root / "layout.json", "namespace": name}
+            file = CapturedFile.read(
+                path,
+                supplier=name,
+                dataset=CHANNEL,
+                edition=root.name,
+                observed_at=datetime(2026, 12, 12 if root == v1 else 13, tzinfo=UTC),
+            )
             plan = bundle.plan(
-                path, preview=True, evidence_template=template, **options
+                file, preview=True, evidence_template=template, **options
             )
             assert plan["rows"] == len(codes)
             keys = json.loads(template.read_text(encoding="utf-8"))
             assert keys == {f"{name}.{TYPE}:{code}": [None, None] for code in codes}
-            # One observed artifact here covers every row of this exact file.
-            data = path.read_bytes()
             key = f"{name}-{root.name}"
-            ev = seed_provenance(db, oid, roles, label=key, payload=data)
-            mapping = {k: [ev["observation_id"], ev["decision_id"]] for k in keys}
-            rows = bundle.read(path, evidence=mapping, **options)
-            args = (
-                i,
-                it,
+            with file_attempt(
+                db,
+                file,
                 oid,
                 key,
-                key,
-                hashlib.sha256(data).hexdigest(),
-                [ev["artifact_id"]],
-            )
-            with claim_run(*args) as run:
-                assert run.result is None
+                importer=importer,
+                importer_token=importer_token,
+                reviewer=reviewer,
+                reviewer_token=reviewer_token,
+            ) as (run, observation, decision):
+                mapping = {k: [observation, decision] for k in keys}
+                rows = bundle.read(file, evidence=mapping, **options)
                 writer = Writer(
-                    oid, run.writer(e, et, "edit"), et, run.writer(i, it, "ingest"), it
+                    oid,
+                    run.writer(editor, editor_token, "edit"),
+                    editor_token,
+                    run.writer(importer, importer_token, "ingest"),
+                    importer_token,
                 )
                 if prior is None:
                     written = writer.write(rows)
                 else:
                     written = writer.revise(rows, previous=prior, edition=key)
-                sealed = run.finish(e, et, "succeeded", {"canonical_total": 1})
+                sealed = run.finish(
+                    editor, editor_token, "succeeded", {"canonical_total": 1}
+                )
                 versions = sealed["receipt"]["effects"]["by_table"]["ext.revision"]
                 assert versions == {"INSERT": len(rows)}
                 receipts.append(versions["INSERT"])
-            with claim_run(*args) as replay:
-                assert replay.result == sealed
             return written
 
-        def publish(version, expected):
+        def publish(version, bindings, expected):
             release = pub.publish_release(
-                e,
-                et,
+                editor,
+                editor_token,
                 reviewer,
-                rt,
+                reviewer_token,
                 oid,
                 CHANNEL,
                 f"routes-{version}",
@@ -145,22 +154,38 @@ def test_trails(db, tmp_path):
             )
             assert release["validation"]["status"] == "passed"
             rid = release["release_id"]
-            data = pub.read_active_release(reader, rd, oid, CHANNEL, exact=True)
+            data = pub.read_active_release(
+                reader, reader_token, oid, CHANNEL, exact=True
+            )
             assert (
                 data["id"] == rid
                 and data["coverage_report"]["evidence"]["unclassified"] == 0
             )
-            values = [
-                entry["canonical"]["fields"]
-                for entry in data["entries"]
-                if entry["component_kind"] == TYPE
-            ]
-            assert len(values) == len(expected)
-            assert {
-                (v["code"], v["column_1"], v.get("column_2")) for v in values
-            } == expected
+            entries = [row for row in data["entries"] if row["component_kind"] == TYPE]
+            assert len(entries) == len(expected) == len(bindings)
+            # A missing optional field cannot distinguish a v1 row from v2.
+            actual = {
+                row["row_version_ref"]: (
+                    row["canonical"]["schema_version"],
+                    row["canonical"]["fields"],
+                )
+                for row in entries
+            }
+            assert len(actual) == len(entries)
+            assert actual.keys() == {r["version_id"] for r in bindings.values()}
+            assert bindings.keys() == expected.keys()
+            for source, receipt in bindings.items():
+                schema, fields = actual[receipt["version_id"]]
+                assert schema == receipt["schema_version"]
+                assert (
+                    schema,
+                    fields["code"],
+                    fields["column_1"],
+                    fields.get("column_2"),
+                ) == expected[source]
+            published.append(sorted(version for version, _ in actual.values()))
             # Only the active reader describes the pointer that selected this release.
-            fixed = pub.read_release(reader, rd, rid, exact=True)
+            fixed = pub.read_release(reader, reader_token, rid, exact=True)
             assert data["activation_status"] == "active"
             assert set(data) - set(fixed) == {
                 "activation_status",
@@ -179,10 +204,11 @@ def test_trails(db, tmp_path):
         )
         historic = publish(
             1,
+            {**first, **other},
             {
-                ("001", "Лесная тропа", None),
-                ("002", "Путь к реке", None),
-                ("001", "Вдоль озера", None),
+                "east.ext_trail:001": (1, "001", "Лесная тропа", None),
+                "east.ext_trail:002": (1, "002", "Путь к реке", None),
+                "west.ext_trail:001": (1, "001", "Вдоль озера", None),
             },
         )
         new, after = setup(v2)
@@ -201,16 +227,18 @@ def test_trails(db, tmp_path):
             assert updated[key]["ordinal"] == 2
         current = publish(
             2,
+            {**updated, **other},
             {
-                ("001", "Лесная тропа", "Песок"),
-                ("002", "К реке", "Грунт"),
-                ("003", "Квартал 7", None),
-                ("001", "Вдоль озера", None),
+                "east.ext_trail:001": (2, "001", "Лесная тропа", "Песок"),
+                "east.ext_trail:002": (2, "002", "К реке", "Грунт"),
+                "east.ext_trail:003": (2, "003", "Квартал 7", None),
+                "west.ext_trail:001": (1, "001", "Вдоль озера", None),
             },
         )
+        assert published == [[1, 1, 1], [1, 2, 2, 2]]
         for rid, exported in (historic, current):
-            assert pub.verify_release(reader, rd, rid)["valid"]
-            assert pub.read_release(reader, rd, rid, exact=True) == exported
+            assert pub.verify_release(reader, reader_token, rid)["valid"]
+            assert pub.read_release(reader, reader_token, rid, exact=True) == exported
     with db.admin() as conn:
         assert conn.execute("SHOW server_version").fetchone() == ("16.12",)
         counts = conn.execute(
@@ -218,6 +246,18 @@ def test_trails(db, tmp_path):
             [TYPE],
         ).fetchone()
         assert counts == (4, 6)
+        documents = conn.execute(
+            """SELECT count(*), count(DISTINCT a.source_id), count(DISTINCT f.edition_id),
+                      array_agg(DISTINCT a.content_type), array_agg(DISTINCT f.locator_type),
+                      bool_and(a.payload = convert_to(o.raw_value,'UTF8')),
+                      bool_and(a.sha256 = o.raw_value_digest AND a.sha256 = f.fragment_digest)
+                 FROM prv.source_artifact a
+                 JOIN prv.observation o ON o.artifact_id = a.id
+                 JOIN prv.document_fragment f ON f.id = o.fragment_id AND f.artifact_id = a.id
+                WHERE a.payload IN (%s,%s,%s)""",
+            (east.read_bytes(), west.read_bytes(), revised.read_bytes()),
+        ).fetchone()
+        assert documents == (3, 2, 3, ["text/csv"], ["file"], True, True)
     print(
         "TRAILS_JSON="
         + json.dumps(
@@ -230,7 +270,14 @@ def test_trails(db, tmp_path):
                 "insertions": receipts,
                 "confirmed_replays": len(receipts),
                 "verified": 2,
-                "mixed_versions": True,
+                "schema_versions": published,
+                "mixed_versions": len(set(published[-1])) > 1,
+                "files": documents[0],
+                "suppliers": documents[1],
+                "editions": documents[2],
+                "formats": documents[3],
+                "locators": documents[4],
+                "same_bytes_and_digests": documents[5] and documents[6],
                 "old_release_equal": True,
                 "separate_supplier_keys": True,
             }

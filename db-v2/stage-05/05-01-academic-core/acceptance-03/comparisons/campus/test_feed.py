@@ -1,16 +1,16 @@
 """Only data preparation uses fixtures. Every revision and release uses application roles."""
 
-import hashlib
 import json
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
 from andromeda_db2 import operations_publication as pub
 from andromeda_db2.extensions import Bundle, Contract, Writer
-from andromeda_db2.intake import claim_run
-from auth_helpers import seed_provenance
+from andromeda_db2.sources import CapturedFile
 from remediation_helpers import add_full_dataset, make_org
 
+from comparisons.file_feed import file_attempt
 from test_domains import DAY, campus, install, tokens
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +24,7 @@ def test_campus_feed_on_academic_history(db, tmp_path):
     campus(db, oid, site["version_id"], roles)
     et, it, rt, rd = tokens(db, oid, roles)
     effects = []
+    formats = []
     with (
         db.connect("editor", autocommit=True) as e,
         db.connect("importer", autocommit=True) as i,
@@ -74,26 +75,33 @@ def test_campus_feed_on_academic_history(db, tmp_path):
         )
 
         def upload(path, bundle, key, *, layout=None, known=None, prior=None):
-            data = path.read_bytes()
-            ev = seed_provenance(db, oid, roles, label=key, payload=data)
-            rows = bundle.read(
+            file = CapturedFile.read(
                 path,
-                layout=layout,
-                known=known,
-                observation_id=ev["observation_id"],
-                decision_id=ev["decision_id"],
+                supplier="Campus",
+                dataset="campus-services",
+                edition=key,
+                observed_at=datetime(
+                    2026, 12, 12 if key.endswith("v1") else 13, tzinfo=UTC
+                ),
             )
-            args = (
-                i,
-                it,
+            with file_attempt(
+                db,
+                file,
                 oid,
                 key,
-                key,
-                hashlib.sha256(data).hexdigest(),
-                [ev["artifact_id"]],
-            )
-            with claim_run(*args) as run:
-                assert run.result is None
+                importer=i,
+                importer_token=it,
+                reviewer=reviewer,
+                reviewer_token=rt,
+            ) as (run, observation, decision):
+                rows = bundle.read(
+                    file,
+                    layout=layout,
+                    known=known,
+                    observation_id=observation,
+                    decision_id=decision,
+                )
+                formats.append(file.content_type)
                 writer = Writer(
                     oid, run.writer(e, et, "edit"), et, run.writer(i, it, "ingest"), it
                 )
@@ -110,8 +118,6 @@ def test_campus_feed_on_academic_history(db, tmp_path):
                 effect = closed["receipt"]["effects"]["by_table"]["ext.revision"]
                 assert effect == {"INSERT": len(rows), "REUSE": len(rows)}
                 effects.append(effect)
-            with claim_run(*args) as again:
-                assert closed == again.result
             return response
 
         desks = upload(source, Bundle([desk]), "desk-v1")
@@ -195,7 +201,14 @@ def test_campus_feed_on_academic_history(db, tmp_path):
             ).fetchall()
         )
         assert history == {desk.kind: 1, "ext_service": 3}
+    assert formats == [
+        "application/x-ndjson",
+        "text/tab-separated-values",
+        "text/tab-separated-values",
+    ]
     summary = {
+        "file_media_types": formats,
+        "verified_file_captures": len(formats),
         "synthetic": True,
         "postgres": "16.12",
         "academic_unchanged": True,

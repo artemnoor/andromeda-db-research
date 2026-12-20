@@ -56,9 +56,9 @@ AC = {
         "test_sealed_evidence_contract test_no_receipt_without_support",
     ),
     9: (
-        "Заявления сверяются с ключами и доказательствами присоединённых транзакций. Закрытие, REUSE, повтор после двух сбоев, ручная работа, связи, дополнения и разделение проверены раздельно.",
-        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json",
-        "test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
+        "Версии, владельцы, области, предикаты, содержание, источники и решения проверены для встроенных путей и расширений. Подтверждены закрытие, REUSE, возобновление, ручные правки и точные байты файлов.",
+        "ac09.md results/ac09.json results/import.json results/checks.json comparisons/cases-0014.json initial/file-observations.json comparisons/trails.json",
+        "test_file_observation_shared_between_distinct_attempts test_captured_file_evidence_and_conflicting_edition test_primary_evidence_replay_keeps_the_selected_link test_previous_primary_receipts_are_not_rewritten_or_guessed test_bundle_transaction_coverage test_physical_effects_and_distinct_input_count test_pinned_resume_after_committed_quarantine test_unattached_bmstu_then_recovery test_bound_correction_and_new_item_match_effects_and_seal test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
     ),
     10: (
         "Материализация всех встроенных путей split и декларативного типа. Перекодировка, история ветвления, области, повтор, обновление и конфликт старых снимков проверены.",
@@ -117,8 +117,8 @@ AC = {
     ),
     21: (
         "Проверены зависимости платформы, расширение другого домена без правки Academic, обновление, поставка и воспроизводимость. Внешнее согласование правил будущих продуктов не входит в локальный вердикт.",
-        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json architecture.md",
-        "test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
+        "review.md domains.md verification.md final-review.md results/checks.json results/domains.json results/run.json comparisons/onboarding.json comparisons/quality.json comparisons/cases-0014.json comparisons/feed.json comparisons/trails.json new-type.md architecture.md",
+        "test_same_bytes_for_preview_and_write_after_path_replaced test_optional_only_schema_requires_a_nonempty_object test_two_sources_can_reuse_a_layout_and_link_the_right_objects test_generate_and_check_an_evidence_map_without_exposing_rows test_reference_array_to_qualified_and_earlier_unqualified_keys test_installed_wheel test_domains test_compose_ordinary_tables_then_publish_and_replay test_refuse_skips_duplicates_partial_and_order_drift test_additive_package_corrections_and_new_rows_replay test_short_field_names_in_import_reuse_and_publication test_load_books_without_rewriting_shelves_and_correct_one_book test_paired_registry",
     ),
 }
 

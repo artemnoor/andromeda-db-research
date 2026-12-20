@@ -1,0 +1,1867 @@
+{
+  "working": false,
+  "product": "2ed6eb1be346424871181ab88265374df024645c",
+  "research": "a6ddb5808cd23ccc6a82eb740b6aa1045e278282",
+  "jobs": [
+    "collection",
+    "inventory",
+    "scope",
+    "positive",
+    "review",
+    "evidence",
+    "ac09",
+    "ac10",
+    "extra_imports",
+    "restore",
+    "domains",
+    "growth",
+    "registry",
+    "wheel",
+    "upgrade",
+    "delivery",
+    "slices",
+    "campus",
+    "pitr",
+    "bench",
+    "import",
+    "fleet",
+    "large",
+    "normal",
+    "reverse",
+    "shuffle",
+    "repeat"
+  ],
+  "seed": 513,
+  "schema": "0015_receipts",
+  "count": 240,
+  "qualification": "All 27 jobs passed before adding the captured-file SDK. Fleet ran alongside development tests. The two supplemental consumer fixtures did not independently verify source metadata. See initial/file-observations.json.",
+  "suites": {
+    "normal": {
+      "passed": 240,
+      "seconds": 1153.88
+    },
+    "reverse": {
+      "passed": 240,
+      "seconds": 1135.2
+    },
+    "shuffle": {
+      "passed": 240,
+      "seconds": 1155.96
+    },
+    "repeat": {
+      "passed": 240,
+      "seconds": 1151.44
+    }
+  },
+  "independent_passed": 21,
+  "checks": {
+    "upgrade": 2,
+    "delivery": 1,
+    "slices": 1,
+    "ac09": 1,
+    "ac10": 1,
+    "evidence": 3,
+    "extra_imports": 5,
+    "restore": 1,
+    "domains": 1,
+    "growth": 1,
+    "registry": 1,
+    "wheel": 1,
+    "review": 6
+  },
+  "large": {
+    "base_entries": 1479,
+    "server_version": "16.12",
+    "target_entries": 10479,
+    "timings_s": {
+      "activate_10479": 3.0661257999017835,
+      "activate_1479": 1.1435386000666767,
+      "activate_3479": 1.5373137001879513,
+      "create_designations_10479": 7.685503100045025,
+      "create_designations_3479": 2.230816900031641,
+      "create_release_10479": 0.013312699971720576,
+      "create_release_1479": 0.01766199991106987,
+      "create_release_3479": 0.012186200125142932,
+      "digest_10479": 0.14408060000278056,
+      "digest_1479": 0.03001539991237223,
+      "digest_3479": 0.0537491999566555,
+      "manifest_build_10479": 13.182677499949932,
+      "manifest_build_1479": 2.41959790000692,
+      "manifest_build_3479": 4.760242399992421,
+      "read_10479": 1.3249764000065625,
+      "read_1479": 0.6467214999720454,
+      "read_3479": 0.8092191000469029,
+      "read_active_10479": 1.2294485000893474,
+      "read_active_1479": 0.5373559000436217,
+      "read_active_3479": 0.6719454999547452,
+      "validate_10479": 3.388240600004792,
+      "validate_1479": 1.2509524000342935,
+      "validate_3479": 1.7138841999694705,
+      "verify_10479": 2.826787800062448,
+      "verify_1479": 0.9355958998203278,
+      "verify_3479": 1.4156612998340279
+    },
+    "validations": {
+      "10479": {
+        "coverage_kind": "full",
+        "entry_count": 10479,
+        "status": "passed"
+      },
+      "1479": {
+        "coverage_kind": "full",
+        "entry_count": 1479,
+        "status": "passed"
+      },
+      "3479": {
+        "coverage_kind": "full",
+        "entry_count": 3479,
+        "status": "passed"
+      }
+    }
+  },
+  "benchmark": {
+    "schema": "0015_receipts",
+    "digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+    "postgres": "16.12",
+    "median_ms": {
+      "authorize_1": 0.3393,
+      "authorize_2": 0.4258,
+      "authorize_5": 0.8223,
+      "history": 2.152,
+      "identity": 0.9036,
+      "provenance": 77.9801,
+      "release_orgs": 202.3433,
+      "snapshot": 58.4526
+    },
+    "paired_ms": {
+      "entity": {
+        "_academic_entity": {
+          "median": 7.9375,
+          "samples": [
+            7.946,
+            7.97,
+            7.98,
+            7.877,
+            7.817,
+            7.95,
+            7.918,
+            7.929
+          ]
+        },
+        "_lab_entity": {
+          "median": 23.0355,
+          "samples": [
+            23.041,
+            28.225,
+            22.539,
+            23.03,
+            22.271,
+            22.678,
+            23.249,
+            23.507
+          ]
+        }
+      },
+      "selection": {
+        "_lab_selection": {
+          "median": 69.86500000000001,
+          "samples": [
+            71.848,
+            76.072,
+            69.241,
+            68.796,
+            71.903,
+            69.472,
+            69.549,
+            70.181
+          ]
+        },
+        "_selection": {
+          "median": 64.5475,
+          "samples": [
+            60.327,
+            68.768,
+            75.372,
+            69.611,
+            69.284,
+            59.284,
+            59.352,
+            58.951
+          ]
+        }
+      },
+      "selection_12": {
+        "_lab_selection_12": {
+          "median": 54.046499999999995,
+          "samples": [
+            55.315,
+            58.034,
+            55.018,
+            53.236,
+            54.857,
+            49.904,
+            51.009,
+            50.355
+          ]
+        },
+        "_selection": {
+          "median": 58.9015,
+          "samples": [
+            64.17,
+            59.114,
+            58.689,
+            58.635,
+            69.261,
+            58.289,
+            58.595,
+            62.197
+          ]
+        }
+      }
+    },
+    "basis_ms": [
+      38.667,
+      37.312,
+      36.936,
+      37.705,
+      37.368
+    ],
+    "database_bytes": 38550551,
+    "wal_bytes_import_publish": 27413512,
+    "import_seconds": 15.126358000095934,
+    "structural_rows": {
+      "designation": 153,
+      "implementation_campus": 106,
+      "implementation_unit": 108,
+      "org_relation": 226,
+      "program_owner": 152,
+      "program_unit": 152
+    },
+    "shared_hits": {
+      "provenance": 1113,
+      "release_orgs": 52930,
+      "snapshot": 3781
+    }
+  },
+  "fleet": [
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 1,
+      "depth": 0,
+      "entries": 85,
+      "first_entries": 85,
+      "versions": 39,
+      "sources": 2,
+      "programs": 11,
+      "receipts": 124,
+      "first": {
+        "median_ms": 25.05,
+        "samples_ms": [
+          22.85,
+          25.17,
+          25.05
+        ]
+      },
+      "fleet": {
+        "median_ms": 16.35,
+        "samples_ms": [
+          16.39,
+          16.35,
+          16.29
+        ]
+      },
+      "publish_ms": 841.51,
+      "issues": 1,
+      "active": {
+        "median_ms": 22.21,
+        "samples_ms": [
+          24.27,
+          21.54,
+          22.21
+        ]
+      },
+      "auth": {
+        "median_ms": 0.35,
+        "samples_ms": [
+          0.36,
+          0.35,
+          0.34
+        ]
+      },
+      "bytes": 17169431,
+      "elapsed_s": 5.1
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 2,
+      "depth": 0,
+      "entries": 1157,
+      "first_entries": 85,
+      "versions": 501,
+      "sources": 4,
+      "programs": 163,
+      "receipts": 1658,
+      "first": {
+        "median_ms": 16.4,
+        "samples_ms": [
+          16.12,
+          16.4,
+          16.61
+        ]
+      },
+      "fleet": {
+        "median_ms": 71.69,
+        "samples_ms": [
+          71.14,
+          71.69,
+          72.27
+        ]
+      },
+      "publish_ms": 819.06,
+      "issues": 2,
+      "active": {
+        "median_ms": 34.75,
+        "samples_ms": [
+          37.22,
+          34.75,
+          34.63
+        ]
+      },
+      "auth": {
+        "median_ms": 0.49,
+        "samples_ms": [
+          0.51,
+          0.49,
+          0.48
+        ]
+      },
+      "bytes": 25484311,
+      "elapsed_s": 24.1
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 5,
+      "depth": 0,
+      "entries": 2042,
+      "first_entries": 85,
+      "versions": 888,
+      "sources": 10,
+      "programs": 286,
+      "receipts": 2930,
+      "first": {
+        "median_ms": 16.48,
+        "samples_ms": [
+          16.29,
+          16.82,
+          16.48
+        ]
+      },
+      "fleet": {
+        "median_ms": 137.86,
+        "samples_ms": [
+          137.21,
+          137.88,
+          137.86
+        ]
+      },
+      "publish_ms": 849.79,
+      "issues": 3,
+      "active": {
+        "median_ms": 28.35,
+        "samples_ms": [
+          31.21,
+          28.35,
+          28.28
+        ]
+      },
+      "auth": {
+        "median_ms": 1.07,
+        "samples_ms": [
+          1.09,
+          1.07,
+          1.05
+        ]
+      },
+      "bytes": 32218135,
+      "elapsed_s": 43.4
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 10,
+      "depth": 0,
+      "entries": 3167,
+      "first_entries": 85,
+      "versions": 1383,
+      "sources": 20,
+      "programs": 441,
+      "receipts": 4550,
+      "first": {
+        "median_ms": 16.76,
+        "samples_ms": [
+          16.65,
+          16.92,
+          16.76
+        ]
+      },
+      "fleet": {
+        "median_ms": 266.92,
+        "samples_ms": [
+          274.99,
+          266.92,
+          251.6
+        ]
+      },
+      "publish_ms": 817.96,
+      "issues": 4,
+      "active": {
+        "median_ms": 23.18,
+        "samples_ms": [
+          25.91,
+          23.18,
+          22.99
+        ]
+      },
+      "auth": {
+        "median_ms": 2.06,
+        "samples_ms": [
+          2.06,
+          2.06,
+          2.05
+        ]
+      },
+      "bytes": 40467479,
+      "elapsed_s": 71.2
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 20,
+      "depth": 0,
+      "entries": 5417,
+      "first_entries": 85,
+      "versions": 2373,
+      "sources": 40,
+      "programs": 751,
+      "receipts": 7790,
+      "first": {
+        "median_ms": 18.61,
+        "samples_ms": [
+          19.02,
+          18.1,
+          18.61
+        ]
+      },
+      "fleet": {
+        "median_ms": 496.43,
+        "samples_ms": [
+          496.43,
+          502.19,
+          494.57
+        ]
+      },
+      "publish_ms": 898.87,
+      "issues": 5,
+      "active": {
+        "median_ms": 28.54,
+        "samples_ms": [
+          28.54,
+          27.85,
+          29.79
+        ]
+      },
+      "auth": {
+        "median_ms": 5.05,
+        "samples_ms": [
+          5.05,
+          5.03,
+          5.06
+        ]
+      },
+      "bytes": 49699863,
+      "elapsed_s": 125.5
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 30,
+      "depth": 0,
+      "entries": 7667,
+      "first_entries": 85,
+      "versions": 3363,
+      "sources": 60,
+      "programs": 1061,
+      "receipts": 11030,
+      "first": {
+        "median_ms": 18.72,
+        "samples_ms": [
+          18.79,
+          18.37,
+          18.72
+        ]
+      },
+      "fleet": {
+        "median_ms": 774.76,
+        "samples_ms": [
+          767.82,
+          779.52,
+          774.76
+        ]
+      },
+      "publish_ms": 977.59,
+      "issues": 6,
+      "active": {
+        "median_ms": 25.79,
+        "samples_ms": [
+          28.74,
+          25.66,
+          25.79
+        ]
+      },
+      "auth": {
+        "median_ms": 9.35,
+        "samples_ms": [
+          9.35,
+          9.5,
+          9.34
+        ]
+      },
+      "bytes": 61258775,
+      "elapsed_s": 188.9
+    },
+    {
+      "sha": "2ed6eb1be346424871181ab88265374df024645c",
+      "orgs": 30,
+      "depth": 12,
+      "entries": 7667,
+      "first_entries": 85,
+      "versions": 3723,
+      "sources": 60,
+      "programs": 1061,
+      "receipts": 11090,
+      "first": {
+        "median_ms": 19.46,
+        "samples_ms": [
+          18.98,
+          19.73,
+          19.46
+        ]
+      },
+      "fleet": {
+        "median_ms": 780.34,
+        "samples_ms": [
+          780.34,
+          775.33,
+          800.69
+        ]
+      },
+      "publish_ms": 990.11,
+      "issues": 7,
+      "active": {
+        "median_ms": 25.99,
+        "samples_ms": [
+          29.15,
+          25.98,
+          25.99
+        ]
+      },
+      "auth": {
+        "median_ms": 4.78,
+        "samples_ms": [
+          4.88,
+          4.78,
+          4.62
+        ]
+      },
+      "bytes": 61586455,
+      "elapsed_s": 204.9
+    }
+  ],
+  "import": {
+    "all_receipts_assert_receipt_checked": 1459,
+    "complete_chain_count": 1459,
+    "counts": {
+      "accepted_fact_claims": 1459,
+      "accepted_fact_scopes": 1459,
+      "accepted_facts": 1459,
+      "canonical_total": 389,
+      "claims": 1459,
+      "evidence_links": 1459,
+      "external_identifiers": 390,
+      "observations": 412,
+      "quarantined_total": 21,
+      "relations": 226,
+      "release_entries": 1479,
+      "source_rows_total": 410,
+      "taxonomy_categories": 38,
+      "taxonomy_versions": 2
+    },
+    "roundtrip": {
+      "checked": 1096,
+      "errors": [],
+      "ok": true
+    },
+    "unknowns_preserved": {
+      "direction_level_not_stated": 53,
+      "direction_status_unknown": 53,
+      "implementation_campus_unverified": 0,
+      "implementation_language_null_not_stated": 106,
+      "implementation_standard_null_unverified": 106,
+      "implementation_study_form_null_not_stated": 53,
+      "org_unit_code_null_not_stated": 0,
+      "profile_code_null_not_stated": 0,
+      "program_first_admission_year_null": 152,
+      "program_status_unknown": 152,
+      "quarantine_reasons": {
+        "missing_program_reference": 21
+      },
+      "quarantine_rows": 21,
+      "unit_unknown_administrative_parent": 77
+    },
+    "entries_by_kind": [
+      {
+        "entries": 1,
+        "entries_with_any_receipt": 1,
+        "kind": "campus"
+      },
+      {
+        "entries": 153,
+        "entries_with_any_receipt": 0,
+        "kind": "designation"
+      },
+      {
+        "entries": 53,
+        "entries_with_any_receipt": 53,
+        "kind": "direction"
+      },
+      {
+        "entries": 106,
+        "entries_with_any_receipt": 106,
+        "kind": "implementation"
+      },
+      {
+        "entries": 106,
+        "entries_with_any_receipt": 0,
+        "kind": "implementation_campus"
+      },
+      {
+        "entries": 108,
+        "entries_with_any_receipt": 0,
+        "kind": "implementation_unit"
+      },
+      {
+        "entries": 226,
+        "entries_with_any_receipt": 0,
+        "kind": "org_relation"
+      },
+      {
+        "entries": 77,
+        "entries_with_any_receipt": 77,
+        "kind": "org_unit"
+      },
+      {
+        "entries": 1,
+        "entries_with_any_receipt": 1,
+        "kind": "organization"
+      },
+      {
+        "entries": 152,
+        "entries_with_any_receipt": 152,
+        "kind": "profile"
+      },
+      {
+        "entries": 152,
+        "entries_with_any_receipt": 152,
+        "kind": "program"
+      },
+      {
+        "entries": 152,
+        "entries_with_any_receipt": 0,
+        "kind": "program_owner"
+      },
+      {
+        "entries": 152,
+        "entries_with_any_receipt": 0,
+        "kind": "program_unit"
+      },
+      {
+        "entries": 38,
+        "entries_with_any_receipt": 38,
+        "kind": "taxonomy_category"
+      },
+      {
+        "entries": 2,
+        "entries_with_any_receipt": 2,
+        "kind": "taxonomy_version"
+      }
+    ],
+    "receipts_by_kind": [
+      {
+        "distinct_predicates": 2,
+        "kind": "campus",
+        "receipts": 2
+      },
+      {
+        "distinct_predicates": 3,
+        "kind": "direction",
+        "receipts": 159
+      },
+      {
+        "distinct_predicates": 3,
+        "kind": "implementation",
+        "receipts": 265
+      },
+      {
+        "distinct_predicates": 3,
+        "kind": "org_unit",
+        "receipts": 231
+      },
+      {
+        "distinct_predicates": 2,
+        "kind": "organization",
+        "receipts": 2
+      },
+      {
+        "distinct_predicates": 2,
+        "kind": "profile",
+        "receipts": 304
+      },
+      {
+        "distinct_predicates": 3,
+        "kind": "program",
+        "receipts": 456
+      },
+      {
+        "distinct_predicates": 1,
+        "kind": "taxonomy_category",
+        "receipts": 38
+      },
+      {
+        "distinct_predicates": 1,
+        "kind": "taxonomy_version",
+        "receipts": 2
+      }
+    ],
+    "non_null_canonical_fields_without_predicate_receipt": {
+      "campus": {
+        "city": 1,
+        "name_status": 1
+      },
+      "direction": {
+        "level_code": 53,
+        "qualification_label_observed": 53
+      },
+      "implementation": {
+        "campus_state": 106,
+        "duration_text": 106,
+        "language_status": 106,
+        "profile_id": 106,
+        "program_id": 106,
+        "standard_state": 106,
+        "study_form_status": 106
+      },
+      "org_unit": {
+        "branch_status": 77,
+        "description": 77,
+        "official_code_status": 77,
+        "unit_type_code": 77
+      },
+      "organization": {
+        "official_site": 1,
+        "organization_kind": 1
+      },
+      "profile": {
+        "profile_code_status": 152,
+        "profile_kind": 152,
+        "program_id": 152,
+        "status": 152
+      },
+      "program": {
+        "description": 147
+      },
+      "taxonomy_category": {
+        "definition": 38,
+        "name": 38,
+        "ordinal": 38,
+        "taxonomy_version_id": 38
+      },
+      "taxonomy_version": {
+        "definition_digest": 2,
+        "published_at": 2,
+        "status": 2,
+        "taxonomy_id": 2
+      }
+    },
+    "manifest_digest": "83ac40843228d0be947845de0c183511d1088587e2f49154da4178b0bf099e00",
+    "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+    "evidence": {
+      "contract": "basis-v2",
+      "predicate_fields": 1459,
+      "predicates": {
+        "campus": [
+          "name",
+          "status"
+        ],
+        "direction": [
+          "name",
+          "official_code",
+          "status"
+        ],
+        "implementation": [
+          "admission_year",
+          "language",
+          "status",
+          "study_form"
+        ],
+        "org_unit": [
+          "name",
+          "official_code",
+          "status"
+        ],
+        "organization": [
+          "official_name",
+          "status"
+        ],
+        "profile": [
+          "name",
+          "profile_code"
+        ],
+        "program": [
+          "first_admission_year",
+          "name",
+          "program_kind",
+          "status"
+        ],
+        "taxonomy_category": [
+          "code"
+        ],
+        "taxonomy_version": [
+          "version_label"
+        ]
+      },
+      "row_fields": 2075,
+      "structural_rows": 897,
+      "unclassified": 0
+    }
+  },
+  "registry": {
+    "revision": "0015_receipts",
+    "samples": [
+      {
+        "installed_seconds": 0.0933,
+        "kinds": 1,
+        "published": {
+          "active_ms": 145.563,
+          "additional_relations": 1,
+          "full": {
+            "execution_ms": 14.456,
+            "median_ms": 15.6289,
+            "planning_ms": 0.072,
+            "samples_ms": [
+              15.0797,
+              15.9368,
+              15.6289,
+              15.8391,
+              15.0664,
+              16.2542,
+              15.1633
+            ]
+          },
+          "point": {
+            "execution_ms": 0.11,
+            "median_ms": 0.4235,
+            "planning_ms": 0.04,
+            "samples_ms": [
+              0.5319,
+              0.4511,
+              0.4335,
+              0.4003,
+              0.3952,
+              0.4235,
+              0.3793
+            ]
+          },
+          "verify_ms": 514.425
+        },
+        "verified": 128
+      },
+      {
+        "installed_seconds": 0.4381,
+        "kinds": 32,
+        "published": {
+          "active_ms": 152.49,
+          "additional_relations": 1,
+          "full": {
+            "execution_ms": 14.162,
+            "median_ms": 14.9404,
+            "planning_ms": 0.071,
+            "samples_ms": [
+              16.6337,
+              14.1268,
+              14.9404,
+              16.7601,
+              15.5116,
+              14.2132,
+              13.9292
+            ]
+          },
+          "point": {
+            "execution_ms": 0.171,
+            "median_ms": 0.5105,
+            "planning_ms": 0.053,
+            "samples_ms": [
+              0.7539,
+              0.4055,
+              0.674,
+              0.5947,
+              0.4784,
+              0.5105,
+              0.4496
+            ]
+          },
+          "verify_ms": 489.332
+        },
+        "verified": 128
+      },
+      {
+        "installed_seconds": 0.3161,
+        "kinds": 64,
+        "published": {
+          "active_ms": 171.806,
+          "additional_relations": 1,
+          "full": {
+            "execution_ms": 14.856,
+            "median_ms": 15.6752,
+            "planning_ms": 0.072,
+            "samples_ms": [
+              16.5717,
+              14.6347,
+              15.8578,
+              15.4485,
+              16.5018,
+              14.6678,
+              15.6752
+            ]
+          },
+          "point": {
+            "execution_ms": 0.162,
+            "median_ms": 0.4383,
+            "planning_ms": 0.053,
+            "samples_ms": [
+              0.5317,
+              0.4331,
+              0.4079,
+              0.4428,
+              0.4383,
+              0.4427,
+              0.4057
+            ]
+          },
+          "verify_ms": 533.784
+        },
+        "verified": 128
+      },
+      {
+        "installed_seconds": 0.5773,
+        "kinds": 128,
+        "published": {
+          "active_ms": 173.49,
+          "additional_relations": 1,
+          "full": {
+            "execution_ms": 13.217,
+            "median_ms": 13.9095,
+            "planning_ms": 0.069,
+            "samples_ms": [
+              11.8213,
+              12.8554,
+              14.4721,
+              14.6154,
+              14.7924,
+              13.9095,
+              13.3652
+            ]
+          },
+          "point": {
+            "execution_ms": 0.154,
+            "median_ms": 0.4412,
+            "planning_ms": 0.057,
+            "samples_ms": [
+              0.4837,
+              0.516,
+              0.4305,
+              0.4166,
+              0.4412,
+              0.4157,
+              0.8276
+            ]
+          },
+          "verify_ms": 494.479
+        },
+        "verified": 128
+      },
+      {
+        "installed_seconds": 1.1964,
+        "kinds": 256,
+        "published": {
+          "active_ms": 173.692,
+          "additional_relations": 1,
+          "full": {
+            "execution_ms": 13.544,
+            "median_ms": 14.5903,
+            "planning_ms": 0.069,
+            "samples_ms": [
+              13.7677,
+              14.5903,
+              16.9706,
+              13.1733,
+              15.1225,
+              15.1637,
+              14.2924
+            ]
+          },
+          "point": {
+            "execution_ms": 0.144,
+            "median_ms": 0.3998,
+            "planning_ms": 0.082,
+            "samples_ms": [
+              0.4541,
+              0.3553,
+              0.442,
+              0.3998,
+              0.4144,
+              0.397,
+              0.3873
+            ]
+          },
+          "verify_ms": 549.084
+        },
+        "verified": 128
+      }
+    ]
+  },
+  "growth": {
+    "growth": [
+      {
+        "added": 1,
+        "fields_read": {
+          "current": [
+            1,
+            1
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 65.345,
+        "first_still_valid": true,
+        "kinds": 1,
+        "seconds": {
+          "install": 0.054839600110426545,
+          "publish": 0.3273897999897599,
+          "verify_first": 0.1665640000719577,
+          "write": 0.2792446000967175
+        },
+        "unfiltered_proof": {
+          "ms": 57.846,
+          "reads": 1
+        }
+      },
+      {
+        "added": 7,
+        "fields_read": {
+          "current": [
+            8,
+            8
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 67.049,
+        "first_still_valid": true,
+        "kinds": 8,
+        "seconds": {
+          "install": 0.1694932000245899,
+          "publish": 0.23802300007082522,
+          "verify_first": 0.05409429990686476,
+          "write": 0.2605715000536293
+        },
+        "unfiltered_proof": {
+          "ms": 101.198,
+          "reads": 64
+        }
+      },
+      {
+        "added": 24,
+        "fields_read": {
+          "current": [
+            32,
+            32
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 102.803,
+        "first_still_valid": true,
+        "kinds": 32,
+        "seconds": {
+          "install": 0.21555009996518493,
+          "publish": 0.43095359997823834,
+          "verify_first": 0.05219329986721277,
+          "write": 0.5589276000391692
+        },
+        "unfiltered_proof": {
+          "ms": 192.791,
+          "reads": 1024
+        }
+      },
+      {
+        "added": 32,
+        "fields_read": {
+          "current": [
+            64,
+            64
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 150.351,
+        "first_still_valid": true,
+        "kinds": 64,
+        "seconds": {
+          "install": 0.26705659995786846,
+          "publish": 0.6888259998522699,
+          "verify_first": 0.04676249995827675,
+          "write": 0.6839773000683635
+        },
+        "unfiltered_proof": {
+          "ms": 588.646,
+          "reads": 4096
+        }
+      },
+      {
+        "added": 64,
+        "fields_read": {
+          "current": [
+            128,
+            128
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 304.426,
+        "first_still_valid": true,
+        "kinds": 128,
+        "seconds": {
+          "install": 0.5056234998628497,
+          "publish": 1.7281621999572963,
+          "verify_first": 0.16970510012470186,
+          "write": 1.5681272000074387
+        },
+        "unfiltered_proof": {
+          "ms": 1841.115,
+          "reads": 16384
+        }
+      },
+      {
+        "added": 128,
+        "fields_read": {
+          "current": [
+            256,
+            256
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "filtered_proof_ms": 492.374,
+        "first_still_valid": true,
+        "kinds": 256,
+        "seconds": {
+          "install": 1.121900200145319,
+          "publish": 3.3595903001260012,
+          "verify_first": 0.16347819985821843,
+          "write": 3.1207985999062657
+        },
+        "unfiltered_proof": {
+          "ms": 7261.388,
+          "reads": 65536
+        }
+      }
+    ]
+  },
+  "restore": {
+    "basis_v1_entries": 2,
+    "basis_v2_entries": 1,
+    "dump_exit": 0,
+    "historical_evidence_equal": true,
+    "manual_adapter_unchanged": true,
+    "post_restore_write_replayed": true,
+    "postgres": 160012,
+    "predicate_fields": 2,
+    "restore_exit": 0,
+    "source": "0011_hardening",
+    "target": "0015_receipts",
+    "typed_source": "0012_extension",
+    "verified_releases": 2
+  },
+  "pitr": {
+    "postgres": "16.12",
+    "head": "0015_receipts",
+    "fsync": true,
+    "backup_verified": true,
+    "before_base_releases": 0,
+    "recovered_releases": 1,
+    "entries": 15,
+    "active_payload_equal": true,
+    "digest_equal": true,
+    "verify_before_after": true,
+    "marker_on_primary": 1,
+    "marker_at_target": 0,
+    "promoted_writable": true,
+    "base_and_verify_seconds": 13.627,
+    "start_promote_and_verify_seconds": 2.273
+  },
+  "domains": {
+    "academic": 1479,
+    "academic_digest_unchanged": true,
+    "bounded": 5,
+    "bounded_replay_equal": true,
+    "campus": 2,
+    "channels": 2,
+    "contracts": 4,
+    "exhibitions": 25,
+    "history": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "kinds": 3,
+    "museum": 211,
+    "objects": 216,
+    "owners": 2,
+    "receipts": 856,
+    "seconds": {
+      "collection-1": 2.5353,
+      "exhibit-1": 0.4652,
+      "exhibit-2": 0.524,
+      "install": 0.1174,
+      "lecture": 0.8861,
+      "museum-control": 7.1415,
+      "museum-control-after": 6.7413,
+      "replay": 2.2794,
+      "tour": 0.2779,
+      "tour-copy": 0.2493,
+      "write": 9.0898
+    },
+    "versions": 217
+  },
+  "ac09": {
+    "first_run": {
+      "adapter_assertion_keys": [
+        "adapter_version",
+        "bundle_digest",
+        "taxonomies",
+        "unknowns"
+      ],
+      "by_table": {
+        "cls.taxonomy": {
+          "INSERT": 2
+        },
+        "cls.taxonomy_category": {
+          "INSERT": 38
+        },
+        "cls.taxonomy_version": {
+          "INSERT": 2
+        },
+        "core.campus": {
+          "INSERT": 1
+        },
+        "core.campus_organization": {
+          "INSERT": 1
+        },
+        "core.campus_version": {
+          "INSERT": 1
+        },
+        "core.entity_designation": {
+          "INSERT": 153
+        },
+        "core.org_relation": {
+          "INSERT": 226
+        },
+        "core.org_unit": {
+          "INSERT": 77
+        },
+        "core.org_unit_version": {
+          "INSERT": 77
+        },
+        "core.organization": {
+          "INSERT": 1
+        },
+        "core.organization_version": {
+          "INSERT": 1
+        },
+        "gov.editorial_decision": {
+          "INSERT": 1
+        },
+        "idn.external_identifier": {
+          "INSERT": 390
+        },
+        "idn.identity": {
+          "INSERT": 582
+        },
+        "prg.direction": {
+          "INSERT": 53
+        },
+        "prg.direction_version": {
+          "INSERT": 53
+        },
+        "prg.implementation": {
+          "INSERT": 106
+        },
+        "prg.implementation_campus": {
+          "INSERT": 106
+        },
+        "prg.implementation_unit": {
+          "INSERT": 108
+        },
+        "prg.implementation_version": {
+          "INSERT": 106
+        },
+        "prg.profile": {
+          "INSERT": 152
+        },
+        "prg.profile_version": {
+          "INSERT": 152
+        },
+        "prg.program": {
+          "INSERT": 152
+        },
+        "prg.program_owner": {
+          "INSERT": 152
+        },
+        "prg.program_unit": {
+          "INSERT": 152
+        },
+        "prg.program_version": {
+          "INSERT": 152
+        },
+        "prv.accepted_fact": {
+          "INSERT": 1459
+        },
+        "prv.accepted_fact_claim": {
+          "INSERT": 1459
+        },
+        "prv.accepted_fact_scope": {
+          "INSERT": 1459
+        },
+        "prv.claim": {
+          "INSERT": 1459
+        },
+        "prv.claim_scope": {
+          "INSERT": 1459
+        },
+        "prv.document": {
+          "INSERT": 7
+        },
+        "prv.document_edition": {
+          "INSERT": 7
+        },
+        "prv.document_fragment": {
+          "INSERT": 412
+        },
+        "prv.edition_artifact": {
+          "INSERT": 7
+        },
+        "prv.evidence_link": {
+          "INSERT": 1459
+        },
+        "prv.observation": {
+          "INSERT": 412
+        }
+      },
+      "checked_keys_and_digests": 12596,
+      "contract": "effects-v1",
+      "coverage": "attached_transactions",
+      "distinct_inputs": {
+        "canonical_total": 389,
+        "provenance": {
+          "accepted_facts": 1459,
+          "claims": 1459,
+          "evidence_links": 1459
+        }
+      },
+      "line_count": 410,
+      "line_families": {
+        "departments": {
+          "canonical": 77,
+          "observations": 77,
+          "source_rows": 77
+        },
+        "directions": {
+          "canonical": 53,
+          "observations": 53,
+          "source_rows": 53
+        },
+        "educational_programs": {
+          "canonical": 152,
+          "observations": 152,
+          "source_rows": 152
+        },
+        "program_offerings": {
+          "canonical": 106,
+          "observations": 127,
+          "source_rows": 127
+        },
+        "universities": {
+          "canonical": 1,
+          "observations": 1,
+          "source_rows": 1
+        }
+      },
+      "links": {
+        "external_identifiers": 390,
+        "implementation_campus_links": 106,
+        "implementation_units": 108,
+        "relations": 226,
+        "site_relations": 72,
+        "unknown_admin_relations": 77
+      },
+      "mutations": 12596,
+      "queue": 21,
+      "reuses": 0,
+      "transactions": 113,
+      "unchanged": 21
+    },
+    "fixture_decisions": 5,
+    "postgres": "160012",
+    "same_input_new_key": {
+      "adapter_assertion_keys": [
+        "adapter_version",
+        "bundle_digest",
+        "taxonomies",
+        "unknowns"
+      ],
+      "by_table": {
+        "cls.taxonomy": {
+          "REUSE": 2
+        },
+        "cls.taxonomy_category": {
+          "REUSE": 38
+        },
+        "cls.taxonomy_version": {
+          "REUSE": 2
+        },
+        "core.campus_organization": {
+          "REUSE": 1
+        },
+        "core.campus_version": {
+          "REUSE": 1
+        },
+        "core.entity_designation": {
+          "REUSE": 153
+        },
+        "core.org_relation": {
+          "REUSE": 226
+        },
+        "core.org_unit_version": {
+          "REUSE": 77
+        },
+        "core.organization_version": {
+          "REUSE": 1
+        },
+        "gov.editorial_decision": {
+          "REUSE": 1
+        },
+        "idn.external_identifier": {
+          "REUSE": 390
+        },
+        "prg.direction_version": {
+          "REUSE": 53
+        },
+        "prg.implementation_campus": {
+          "REUSE": 106
+        },
+        "prg.implementation_unit": {
+          "REUSE": 108
+        },
+        "prg.implementation_version": {
+          "REUSE": 106
+        },
+        "prg.profile_version": {
+          "REUSE": 152
+        },
+        "prg.program_owner": {
+          "REUSE": 152
+        },
+        "prg.program_unit": {
+          "REUSE": 152
+        },
+        "prg.program_version": {
+          "REUSE": 152
+        },
+        "prv.accepted_fact": {
+          "REUSE": 1459
+        },
+        "prv.accepted_fact_claim": {
+          "REUSE": 1459
+        },
+        "prv.accepted_fact_scope": {
+          "REUSE": 1459
+        },
+        "prv.claim": {
+          "REUSE": 1459
+        },
+        "prv.claim_scope": {
+          "REUSE": 1459
+        },
+        "prv.document": {
+          "REUSE": 7
+        },
+        "prv.document_edition": {
+          "REUSE": 7
+        },
+        "prv.document_fragment": {
+          "REUSE": 412
+        },
+        "prv.edition_artifact": {
+          "REUSE": 7
+        },
+        "prv.evidence_link": {
+          "REUSE": 1459
+        },
+        "prv.observation": {
+          "REUSE": 412
+        }
+      },
+      "checked_keys_and_digests": 11472,
+      "contract": "effects-v1",
+      "coverage": "attached_transactions",
+      "distinct_inputs": {
+        "canonical_total": 389,
+        "provenance": {
+          "accepted_facts": 1459,
+          "claims": 1459,
+          "evidence_links": 1459
+        }
+      },
+      "line_count": 410,
+      "line_families": {
+        "departments": {
+          "canonical": 77,
+          "observations": 77,
+          "source_rows": 77
+        },
+        "directions": {
+          "canonical": 53,
+          "observations": 53,
+          "source_rows": 53
+        },
+        "educational_programs": {
+          "canonical": 152,
+          "observations": 152,
+          "source_rows": 152
+        },
+        "program_offerings": {
+          "canonical": 106,
+          "observations": 127,
+          "source_rows": 127
+        },
+        "universities": {
+          "canonical": 1,
+          "observations": 1,
+          "source_rows": 1
+        }
+      },
+      "links": {
+        "external_identifiers": 390,
+        "implementation_campus_links": 106,
+        "implementation_units": 108,
+        "relations": 226,
+        "site_relations": 72,
+        "unknown_admin_relations": 77
+      },
+      "mutations": 0,
+      "queue": 21,
+      "reuses": 11472,
+      "transactions": 113,
+      "unchanged": 113
+    },
+    "source": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "staged_before_claim": {
+      "prv.source": 1,
+      "prv.source_artifact": 7
+    },
+    "tables_reconciled": 66,
+    "terminal_replay_identical": true
+  },
+  "cli": {
+    "product": "2ed6eb1be346424871181ab88265374df024645c",
+    "offline": {
+      "version": "0.2.0.dev15",
+      "commands_in_quickstart": 9,
+      "preview_sizes": [
+        4,
+        2,
+        2,
+        4,
+        5
+      ],
+      "install_calls": 3,
+      "schema_checked": true,
+      "overwrite_rejected": 4,
+      "unbound_write_plan_rejected": true
+    }
+  },
+  "tests": [
+    "tests/test_0512_coverage.py::test_nf01_invalid_criteria_are_atomic",
+    "tests/test_0512_coverage.py::test_nf01_nf08_exact_set_difference_replay_and_conflict",
+    "tests/test_0512_coverage.py::test_nf03_all_existing_and_declared_organizations_must_authorize",
+    "tests/test_0512_coverage.py::test_nf02_partner_closure_and_sealed_policy",
+    "tests/test_0512_evidence.py::test_no_receipt_without_support[contradicts-available]",
+    "tests/test_0512_evidence.py::test_no_receipt_without_support[mentions-available]",
+    "tests/test_0512_evidence.py::test_no_receipt_without_support[contextualizes-available]",
+    "tests/test_0512_evidence.py::test_no_receipt_without_support[supports-missing]",
+    "tests/test_0512_evidence.py::test_quarantine_observation_must_belong_to_run",
+    "tests/test_0512_isolation.py::test_nf06_external_link_replay_and_recode[subject]",
+    "tests/test_0512_isolation.py::test_nf06_external_link_replay_and_recode[publisher]",
+    "tests/test_0512_isolation.py::test_nf06_external_link_replay_and_recode[namespace]",
+    "tests/test_0512_isolation.py::test_nf06_linked_version_create_append_and_replay[implementation]",
+    "tests/test_0512_isolation.py::test_nf06_linked_version_create_append_and_replay[joint_agreement]",
+    "tests/test_0512_isolation.py::test_nf06_match_checks_target_candidate_and_evidence",
+    "tests/test_0512_isolation.py::test_nf07_split_new_only_history_replay",
+    "tests/test_0512_isolation.py::test_nf07_concurrent_split_overlapping_targets",
+    "tests/test_0512_isolation.py::test_nf06_unknown_publisher_is_not_an_unchecked_reference",
+    "tests/test_0512_isolation.py::test_nf06_resolved_read_checks_redirect_owners",
+    "tests/test_0512_isolation.py::test_nf06_dependency_inventory",
+    "tests/test_0512_legacy.py::test_nf04_populated_0006_rollback_and_successor",
+    "tests/test_0512_legacy.py::test_nf04_nf05_0005_bmstu_legacy_history",
+    "tests/test_0512_legacy.py::test_nf05_already_backfilled_claim_review",
+    "tests/test_0512_legacy.py::test_nf04_predecessor_contributors_and_revoked_proof",
+    "tests/test_0513_agreement_scope.py::test_partner_leaves_implementation_after_non_contiguous_correction[False]",
+    "tests/test_0513_agreement_scope.py::test_partner_leaves_implementation_after_non_contiguous_correction[True]",
+    "tests/test_0513_agreement_scope.py::test_non_adjacent_transitive_replacements_preserve_earlier_snapshots",
+    "tests/test_0513_agreement_scope.py::test_published_agreement_upgrade_and_copy_after_new_scope",
+    "tests/test_0513_agreement_scope.py::test_two_signer_windows_and_a_separate_direct_role",
+    "tests/test_0513_audit.py::test_retraction_preserves_published_relation",
+    "tests/test_0513_audit.py::test_missing_partner_diagnostics_require_authority",
+    "tests/test_0513_audit.py::test_late_role_preserves_published_agreement",
+    "tests/test_0513_audit.py::test_unrelated_direction_cannot_invalidate_implementation",
+    "tests/test_0513_audit.py::test_0008_taxonomy_original_writer_zone",
+    "tests/test_0513_audit.py::test_sealed_evidence_contract",
+    "tests/test_0513_audit.py::test_grouped_designation_owners_match_per_entry_on_a_joint_program",
+    "tests/test_0513_bundle.py::test_cli_plan_and_complete_compile",
+    "tests/test_0513_bundle.py::test_batch_path_diagnostics",
+    "tests/test_0513_bundle.py::test_atomic_install_and_mixed_file_import",
+    "tests/test_0513_contract_values.py::test_installation_refuses_unusable_contracts",
+    "tests/test_0513_contract_values.py::test_typed_replay_and_strict_inputs",
+    "tests/test_0513_contract_values.py::test_orm_includes_installed_versions_and_detects_real_drift",
+    "tests/test_0513_contract_values.py::test_failed_second_phase_preserves_exact_versions_and_resume",
+    "tests/test_0513_contract_values.py::test_decimal_bounds_survive_json_toml_and_installed_descriptor",
+    "tests/test_0513_contract_values.py::test_writer_rejects_mismatched_declaration_before_persisting",
+    "tests/test_0513_contract_values.py::test_wide_decimal_schema_import_and_exact_publication",
+    "tests/test_0513_decision.py::test_decision_target_set_activation_and_retraction",
+    "tests/test_0513_decision.py::test_decision_resolution_does_not_cross_scope_or_channel",
+    "tests/test_0513_decision.py::test_decision_upgrade_0011_preserves_attested_release",
+    "tests/test_0513_decision.py::test_period_rejects_empty_and_infinite_dates",
+    "tests/test_0513_evolve.py::test_extend_table_from_existing_layout",
+    "tests/test_0513_evolve.py::test_evolve_rejects_empty_renamed_and_dropped_fields[same]",
+    "tests/test_0513_evolve.py::test_evolve_rejects_empty_renamed_and_dropped_fields[rename]",
+    "tests/test_0513_evolve.py::test_evolve_rejects_empty_renamed_and_dropped_fields[duplicate]",
+    "tests/test_0513_evolve.py::test_evolve_rejects_empty_renamed_and_dropped_fields[missing]",
+    "tests/test_0513_evolve.py::test_evolve_preserves_exact_constraints_and_generated_names",
+    "tests/test_0513_evolve.py::test_revision_requires_a_complete_prior_mapping",
+    "tests/test_0513_evolve.py::test_additive_package_corrections_and_new_rows_replay",
+    "tests/test_0513_evolve.py::test_bound_correction_and_new_item_match_effects_and_seal",
+    "tests/test_0513_extension_tools.py::test_offline_cli_compiles_adapters_in_dependency_order",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule0]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule1]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule2]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule3]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule4]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule5]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule6]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule7]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule8]",
+    "tests/test_0513_extension_tools.py::test_bad_definition_is_rejected_with_field_path[rule9]",
+    "tests/test_0513_extension_tools.py::test_contract_order_and_evolution",
+    "tests/test_0513_extension_tools.py::test_offline_check_does_not_confuse_boolean_number_date_or_unknown",
+    "tests/test_0513_extension_tools.py::test_preflight_has_no_database_dependency",
+    "tests/test_0513_extension_tools.py::test_platform_extensions_do_not_import_academic_writers_or_fixtures",
+    "tests/test_0513_extension_tools.py::test_checked_business_period_and_decimal_encoding",
+    "tests/test_0513_extension_tools.py::test_field_type_vocabulary_has_metadata_and_inverse",
+    "tests/test_0513_extensions.py::test_cross_domain_typed_import_and_full_release",
+    "tests/test_0513_extensions.py::test_upgrade_partial_correction_and_historical_proof",
+    "tests/test_0513_extensions.py::test_repeatable_read_cannot_write_from_a_stale_contract_or_branch[split]",
+    "tests/test_0513_extensions.py::test_repeatable_read_cannot_write_from_a_stale_contract_or_branch[upgrade]",
+    "tests/test_0513_extensions.py::test_repeatable_read_cannot_write_from_a_stale_contract_or_branch[concurrent]",
+    "tests/test_0513_extensions.py::test_repeatable_read_cannot_write_from_a_stale_contract_or_branch[registry]",
+    "tests/test_0513_identifier.py::test_stale_registration_must_retry",
+    "tests/test_0513_identifier.py::test_stale_recode_must_retry",
+    "tests/test_0513_identifier.py::test_registered_kind_codes_and_matches_follow_its_own_channel",
+    "tests/test_0513_identifier.py::test_natural_identifier_reuse_with_or_without_key[False]",
+    "tests/test_0513_identifier.py::test_natural_identifier_reuse_with_or_without_key[True]",
+    "tests/test_0513_identifier_consistency.py::test_direct_and_recode_agree_on_periods[True-False-review_required_unknown_period]",
+    "tests/test_0513_identifier_consistency.py::test_direct_and_recode_agree_on_periods[False-True-reuse_after_period]",
+    "tests/test_0513_identifier_consistency.py::test_direct_and_recode_agree_on_periods[False-False-reuse_after_period]",
+    "tests/test_0513_identifier_consistency.py::test_long_acyclic_lineage_has_no_arbitrary_cutoff",
+    "tests/test_0513_identifier_consistency.py::test_latest_applied_pointer_is_separate_from_effective_time",
+    "tests/test_0513_identifier_consistency.py::test_only_overlapping_rows_determine_the_conflict_owner",
+    "tests/test_0513_identity.py::test_split_typed_program_lineage_scope_and_atomicity",
+    "tests/test_0513_identity.py::test_split_typed_organization_requires_both_scopes_even_on_replay",
+    "tests/test_0513_identity.py::test_split_typed_concurrent_replay",
+    "tests/test_0513_incremental.py::test_only_named_tables_and_previously_bound_links",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change0]",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change1]",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change2]",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change3]",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change4]",
+    "tests/test_0513_incremental.py::test_wrong_prior_link_fails_before_writes[change5]",
+    "tests/test_0513_incremental.py::test_known_and_local_lists_keep_order_and_validate_the_resolved_set",
+    "tests/test_0513_incremental.py::test_load_books_without_rewriting_shelves_and_correct_one_book",
+    "tests/test_0513_ingest.py::test_terminal_replay[succeeded]",
+    "tests/test_0513_ingest.py::test_terminal_replay[partial]",
+    "tests/test_0513_ingest.py::test_terminal_replay[failed]",
+    "tests/test_0513_ingest.py::test_terminal_replay[conflict]",
+    "tests/test_0513_ingest.py::test_artifact_scope",
+    "tests/test_0513_ingest.py::test_finish_lock_and_retry",
+    "tests/test_0513_ingest.py::test_repeatable_read_cannot_seal_stale_queue",
+    "tests/test_0513_ingest.py::test_legacy_receipt_drift",
+    "tests/test_0513_intake.py::test_physical_effects_and_distinct_input_count",
+    "tests/test_0513_intake.py::test_no_cross_run_artifact_or_ticket",
+    "tests/test_0513_intake.py::test_effect_transaction_and_finish_serialization",
+    "tests/test_0513_intake.py::test_bundle_transaction_coverage",
+    "tests/test_0513_intake.py::test_legacy_replay_and_partial_history",
+    "tests/test_0513_intake.py::test_adapter_session_reclaims_and_reuses_without_mutations",
+    "tests/test_0513_intake.py::test_first_receipt_can_reuse_old_claim_without_fabricated_inserts",
+    "tests/test_0513_intake.py::test_sealed_result_recomputes_effects_on_replay",
+    "tests/test_0513_intake.py::test_bound_claim_requires_input_and_matching_fragment",
+    "tests/test_0513_intake_domains.py::test_typed_payload_never_supplies_the_ingestion_scope",
+    "tests/test_0513_intake_review.py::test_command_cannot_target_another_attempt_or_relabel_role",
+    "tests/test_0513_intake_review.py::test_replay_claim_that_only_added_a_link",
+    "tests/test_0513_intake_review.py::test_receipts_do_not_bleed_across_sibling_calls",
+    "tests/test_0513_intake_review.py::test_pre_upgrade_split_receipt_rechecks_the_input",
+    "tests/test_0513_layout.py::test_scaffold_only_needs_a_header",
+    "tests/test_0513_layout.py::test_preview_is_not_a_writable_batch",
+    "tests/test_0513_layout.py::test_preview_requires_all_real_ids_or_no_id",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change0]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change1]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change2]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change3]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change4]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change5]",
+    "tests/test_0513_layout.py::test_layout_rejects_mistakes_in_preview[change6]",
+    "tests/test_0513_layout.py::test_exact_layout_and_source_diagnostics",
+    "tests/test_0513_layout.py::test_layout_preserves_source_key_and_rejects_noncanonical_ids",
+    "tests/test_0513_layout.py::test_self_links_and_lists_use_literal_codes",
+    "tests/test_0513_layout.py::test_compose_ordinary_tables_then_publish_and_replay",
+    "tests/test_0513_manifest_paths.py::test_fresh_manifest_entry_probes_are_bounded",
+    "tests/test_0513_manifest_paths.py::test_old_and_new_draft_entries_keep_exact_replay_and_duplicate_checks",
+    "tests/test_0513_manifest_paths.py::test_inline_scalars_match_the_published_truth_table_and_transaction_key",
+    "tests/test_0513_names.py::test_short_field_names_in_import_reuse_and_publication[x]",
+    "tests/test_0513_names.py::test_short_field_names_in_import_reuse_and_publication[v]",
+    "tests/test_0513_names.py::test_short_field_names_in_import_reuse_and_publication[t]",
+    "tests/test_0513_names.py::test_short_field_names_in_import_reuse_and_publication[xvt]",
+    "tests/test_0513_names.py::test_failed_0012_reuse_recovers_the_same_receipts_after_upgrade",
+    "tests/test_0513_participation.py::test_partner_window[agreement]",
+    "tests/test_0513_participation.py::test_partner_window[owner]",
+    "tests/test_0513_participation.py::test_joint_program_sets_membership_periods",
+    "tests/test_0513_receipt_keys.py::test_primary_evidence_replay_keeps_the_selected_link[claim]",
+    "tests/test_0513_receipt_keys.py::test_primary_evidence_replay_keeps_the_selected_link[both]",
+    "tests/test_0513_receipt_keys.py::test_primary_evidence_replay_keeps_the_selected_link[none]",
+    "tests/test_0513_receipt_keys.py::test_previous_primary_receipts_are_not_rewritten_or_guessed",
+    "tests/test_0513_recovery.py::test_empty_is_not_an_input",
+    "tests/test_0513_recovery.py::test_claim_recovery_and_exclusion",
+    "tests/test_0513_recovery.py::test_pre_0011_unbound_history",
+    "tests/test_0513_recovery.py::test_pinned_resume_after_committed_quarantine",
+    "tests/test_0513_recovery.py::test_resume_claim_checks_value_shape_and_prior_receipt",
+    "tests/test_0513_registry.py::test_point_read_opens_only_referenced_storage",
+    "tests/test_0513_registry.py::test_long_reader_does_not_block_installing_an_unrelated_type",
+    "tests/test_0513_registry.py::test_registry_upgrade_preserves_storage_and_stops_on_incomplete_load",
+    "tests/test_0513_registry.py::test_history_reads_only_the_fields_bound_to_its_entries",
+    "tests/test_0513_registry.py::test_scoped_selection_matches_0012_including_partner_dependencies",
+    "tests/test_0513_snapshot.py::test_adjacent_validity_full_and_exact[organization]",
+    "tests/test_0513_snapshot.py::test_adjacent_validity_full_and_exact[campus]",
+    "tests/test_0513_snapshot.py::test_late_commit_and_proof",
+    "tests/test_0513_snapshot.py::test_atomic_upload_and_invalid_date",
+    "tests/test_0513_source_names.py::test_optional_only_schema_requires_a_nonempty_object",
+    "tests/test_0513_source_names.py::test_two_sources_can_reuse_a_layout_and_link_the_right_objects",
+    "tests/test_0513_source_names.py::test_two_sources_share_a_target_only_when_explicit",
+    "tests/test_0513_source_names.py::test_source_namespace_is_explicit_stable_and_unambiguous",
+    "tests/test_0513_source_names.py::test_generate_and_check_an_evidence_map_without_exposing_rows",
+    "tests/test_0513_source_names.py::test_template_never_discards_existing_proof",
+    "tests/test_0513_source_names.py::test_reference_array_to_qualified_and_earlier_unqualified_keys[None]",
+    "tests/test_0513_source_names.py::test_reference_array_to_qualified_and_earlier_unqualified_keys[central]",
+    "tests/test_0513_split.py::test_all_split_domains_and_replay",
+    "tests/test_0513_split.py::test_split_joint_paths_and_revocation",
+    "tests/test_0513_split_extension.py::test_split_extension_module_and_history",
+    "tests/test_0513_split_history.py::test_split_reserved_uuid_cannot_be_taken_by_another_owner[taxonomy_version]",
+    "tests/test_0513_split_history.py::test_split_reserved_uuid_cannot_be_taken_by_another_owner[taxonomy_category]",
+    "tests/test_0513_split_history.py::test_nested_split_history",
+    "tests/test_0513_split_history.py::test_split_time_zone_replay",
+    "tests/test_0513_split_history.py::test_split_branches_can_converge_and_reopen",
+    "tests/test_0513_split_history.py::test_backdated_merge_cannot_create_historical_cycle",
+    "tests/test_0513_split_history.py::test_source_only_grant_cannot_read_merge_target",
+    "tests/test_0513_stale_snapshot.py::test_two_transactions_split_same_source",
+    "tests/test_0513_stale_snapshot.py::test_invalid_split_and_empty_redirect",
+    "tests/test_0513_stale_snapshot.py::test_stale_manifest_never_seals_a_different_set",
+    "tests/test_0513_stale_snapshot.py::test_failed_empty_approval_does_not_authorize_later_payload",
+    "tests/test_0513_tabular.py::test_references_between_tables_match_jsonl_and_cli",
+    "tests/test_0513_tabular.py::test_local_columns_and_tsv_optional_fields",
+    "tests/test_0513_tabular.py::test_refuse_shifted_duplicate_unknown_and_ambiguous_cells",
+    "tests/test_0513_tabular.py::test_linked_inputs_can_have_different_headings",
+    "tests/test_0513_tabular.py::test_placeholder_never_shadows_a_real_uuid",
+    "tests/test_m1_foundation.py::test_schema_models_and_security_posture",
+    "tests/test_m1_foundation.py::test_migration_repeat_and_guard",
+    "tests/test_m1_foundation.py::test_access_matrix_revoke_emit_and_security_definer",
+    "tests/test_m1_provenance.py::test_provenance_chain_idempotency_and_rollback",
+    "tests/test_m2_org_core.py::test_organization_identity_rename_and_versions",
+    "tests/test_m2_org_core.py::test_units_campuses_typed_relations_unknown_and_retraction",
+    "tests/test_m2_org_core.py::test_administrative_cycles_temporal_and_concurrent",
+    "tests/test_m3_academic.py::test_taxonomy_classifier_and_unknown_education_values",
+    "tests/test_m3_academic.py::test_programs_codes_unknowns_multiple_implementations_and_relations",
+    "tests/test_m3_academic.py::test_known_standard_and_joint_program_implementation",
+    "tests/test_m4_identity_provenance.py::test_external_identifier_classification_reuse_overlap_unknown",
+    "tests/test_m4_identity_provenance.py::test_match_merge_unmerge_split_rename_recode_and_concurrency",
+    "tests/test_m4_identity_provenance.py::test_receipt_digest_claims_temporal_and_retro_correction",
+    "tests/test_m5_import.py::test_real_import_counts_quarantine_idempotency_and_roundtrip",
+    "tests/test_m5_import.py::test_tampered_pinned_source_is_rejected",
+    "tests/test_m5_release.py::test_first_and_second_release_controlled_change_historical_reproduction",
+    "tests/test_m5_release.py::test_incomplete_release_fails_validation_and_tamper_is_blocked",
+    "tests/test_m6_deployment.py::test_clean_deploy_reproducible_schema_and_repeat_migration",
+    "tests/test_m6_provenance_publication.py::test_receipt_scope_mismatch_and_idempotency_conflict",
+    "tests/test_m6_provenance_publication.py::test_temporal_contradiction_invalid_intervals_and_no_universal_fact_store",
+    "tests/test_m6_provenance_publication.py::test_publication_reference_closure_failure_detected",
+    "tests/test_m6_provenance_publication.py::test_publication_corrupted_manifest_corrupted_version_and_policy_mismatch",
+    "tests/test_m6_recovery.py::test_pg_dump_restore_preserves_release_verification",
+    "tests/test_m6_security.py::test_access_matrix_full_fail_closed_and_direct_sql",
+    "tests/test_m6_security.py::test_interorganization_isolation_revocation_historical_and_joint_program",
+    "tests/test_remediation_concurrency.py::test_remediation_f08_activation_timestamp_after_lock_and_history",
+    "tests/test_remediation_concurrency.py::test_remediation_f08_activation_blocked_by_inflight_revocation",
+    "tests/test_remediation_concurrency.py::test_remediation_f08_validate_idempotency_payload_and_positive_retry",
+    "tests/test_remediation_concurrency.py::test_remediation_f08_retract_blocked_by_inflight_revocation",
+    "tests/test_remediation_concurrency.py::test_remediation_f09_unmerge_uses_effective_at_for_redirect",
+    "tests/test_remediation_import_repro.py::test_remediation_f10_f19_pinned_source_lf_crlf_and_portability",
+    "tests/test_remediation_import_repro.py::test_remediation_f11_f12_two_fresh_imports_are_reproducible_with_receipts",
+    "tests/test_remediation_migration_upgrade.py::test_remediation_migration_0005_to_0006_backfill_report_and_legacy_coverage",
+    "tests/test_remediation_orm_contract.py::test_orm_schema_contract_authority_and_alembic_guard",
+    "tests/test_remediation_performance.py::test_remediation_f14_publication_scaling_over_10k_entries",
+    "tests/test_remediation_publication.py::test_remediation_f01_foreign_components_rejected_from_release",
+    "tests/test_remediation_publication.py::test_remediation_f02_required_orgs_is_complete_and_authorizes_all_routes",
+    "tests/test_remediation_publication.py::test_remediation_f03_full_manifest_completeness_and_bounded_slice",
+    "tests/test_remediation_publication.py::test_remediation_f04_f18_joint_agreement_manifest_and_scope",
+    "tests/test_remediation_security.py::test_remediation_f05_cross_org_writes_blocked_and_authorized_joint_allowed",
+    "tests/test_remediation_security.py::test_remediation_f06_grant_scope_boundaries",
+    "tests/test_remediation_security.py::test_remediation_f07_receipt_integrity_and_checked_reads",
+    "tests/test_remediation_security.py::test_remediation_f15_f16_f17_static_risks"
+  ]
+}

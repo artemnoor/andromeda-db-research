@@ -1,0 +1,45 @@
+{
+  "product": "2ed6eb1be346424871181ab88265374df024645c",
+  "original_consumer": "75d76faf64682050c0841d7d6d59800b7066db5c",
+  "test": "comparisons/trails.py::test_trails",
+  "synthetic": true,
+  "postgres": "16.12",
+  "test_change": "Added the aggregate documents SELECT and tuple equality after the four-identity check in the published exercise. No other change to the original test. Same query retained for the final run.",
+  "fields": [
+    "files",
+    "suppliers",
+    "editions",
+    "formats",
+    "locators",
+    "same_bytes",
+    "same_digests"
+  ],
+  "expected": [
+    3,
+    2,
+    3,
+    [
+      "text/csv"
+    ],
+    [
+      "file"
+    ],
+    true,
+    true
+  ],
+  "observed": [
+    3,
+    3,
+    3,
+    [
+      "application/json"
+    ],
+    [
+      "line"
+    ],
+    false,
+    false
+  ],
+  "outcome": "FAILED",
+  "previous_checks": "The active response has three more fields than a read by ID. The initial local assertion compared these directly, then separately checked activation fields and immutable responses. In the 75d76fa lab, a v2 record missing an optional field could still be confused with v1. The updated check joins published revision IDs to exact source receipts."
+}

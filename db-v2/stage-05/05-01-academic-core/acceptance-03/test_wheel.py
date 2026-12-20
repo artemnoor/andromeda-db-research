@@ -17,6 +17,8 @@ root, examples = map(Path, sys.argv[1:])
 sys.path.insert(0,str(root))
 import andromeda_db2
 from andromeda_db2.extensions import Bundle
+from andromeda_db2.sources import CapturedFile
+from datetime import datetime, timezone
 from alembic import command
 from alembic.config import Config
 assert Path(andromeda_db2.__file__).is_relative_to(root)
@@ -26,6 +28,12 @@ main = next(ep for ep in dist.entry_points if ep.name=="andromeda-types").load()
 assert main(["check", "--complete", str(examples)]) == 0
 assert len(Bundle.load(examples).read(examples/"instruments.csv",examples/"rooms.csv")) == 2
 tables = examples.parent / "library"
+captured = CapturedFile.read(tables/"shelves.csv", supplier="east",dataset="library",
+    edition="december",observed_at=datetime(2026,12,12,tzinfo=timezone.utc))
+assert captured.content_type=="text/csv" and captured.payload==(tables/"shelves.csv").read_bytes()
+assert Bundle.load(tables/"contracts").plan(
+    captured, layout=tables/"layout.json", partial=True, namespace="east",
+    preview=True)["versions"]=={"ext_shelf@1":2}
 plan = Bundle.load(tables/"contracts").plan(
     tables/"volumes.tsv",tables/"shelves.csv",layout=tables/"layout.json",preview=True)
 assert plan["rows"]==4 and plan["missing"]==dict(observation_id=4,decision_id=4)
