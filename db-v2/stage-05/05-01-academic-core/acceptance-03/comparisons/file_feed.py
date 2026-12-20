@@ -1,18 +1,59 @@
 """Synthetic reviewers for the CSV and Campus labs. No test fixture owns user data."""
 
+import hashlib
 from contextlib import contextmanager
 
+from andromeda_db2.extensions import render_json
 from andromeda_db2.sources import claim_files
+
+
+def mapping_revision(file, bundle, layout, *, namespace=None, known=None, prior=None):
+    """Fingerprint exactly the schema, layout and external bindings used for this file."""
+    if layout is None:
+        (contract,) = bundle.contracts
+    else:
+        sheet = layout[file.name]
+        (contract,) = (
+            c
+            for c in bundle.contracts
+            if (c.kind, c.version) == (sheet["kind"], sheet["version"])
+        )
+
+    def targets(bindings):
+        if bindings is None:
+            return None
+        return {
+            key: None
+            if receipt is None
+            else [receipt["kind"], receipt["entity_id"], receipt["version_id"]]
+            for key, receipt in bindings.items()
+        }
+
+    inputs = {
+        "parser": "table-mapping-v1",
+        "contract": contract.spec(),
+        "layout": layout,
+        "namespace": namespace,
+        "known": targets(known),
+        "prior": targets(prior),
+    }
+    digest = hashlib.sha256(render_json(inputs).encode("utf-8")).hexdigest()
+    return f"{contract.kind}@{contract.version}:{digest}"
 
 
 @contextmanager
 def file_attempt(
-    db, file, org, key, *, importer, importer_token, reviewer, reviewer_token
+    db, file, org, key, *, revision, importer, importer_token, reviewer, reviewer_token
 ):
     """Attach the observation and explicit lab decision to the same attempt."""
-    args = (importer, importer_token, org, key, "table-mapping-v1", {"sheet": file})
+    args = (importer, importer_token, org, key, revision, {"sheet": file})
     with claim_files(*args) as (run, observations):
         assert run.result is None
+        with db.admin() as audit:
+            assert audit.execute(
+                "SELECT source_revision FROM ing.ingestion_run WHERE id=%s",
+                (run.run_id,),
+            ).fetchone() == (revision,)
         evidence = observations["sheet"]
         observation = evidence.observation_id
         # Explicit test-only approval. The production SDK never manufactures decisions.

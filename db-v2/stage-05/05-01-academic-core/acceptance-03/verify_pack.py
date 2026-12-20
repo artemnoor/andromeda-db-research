@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 import matrix
 from inventory import BASE, PUBLISHED_12, PUBLISHED_13, PUBLISHED_14, REVISION
-from replay_0012 import CAPTURE, FILE_CASES
+from replay_0012 import CAPTURE, SERIES
 from run import GROUPS, HERE, ORDERS, RESEARCH, SEED, git
 
 BASE_RESEARCH = "3faa5d660f5d834c167ab37b48c7681482b4b2c4"
@@ -223,6 +223,35 @@ def reductions(generated):
         )
 
 
+def verify_pair(product, run, commit, cases):
+    series = SERIES[commit]
+    assert set(cases) == {"files", "runs"}
+    assert set(cases["files"]) == series.filenames()
+    for path, digest in cases["files"].items():
+        if series.external:
+            assert AREA + "/comparisons/" + path not in changed(
+                RESEARCH, run["research"], "HEAD"
+            )
+        # Paired experiments copied checkout bytes. Accept either Git checkout
+        # line-ending convention and no other difference.
+        data = (series.folder(product) / path).read_bytes()
+        lf = data.replace(b"\r\n", b"\n")
+        assert digest in (
+            hashlib.sha256(lf).hexdigest(),
+            hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
+        )
+    for record, revision, status in zip(
+        cases["runs"], (commit, run["product"]), ("FAILED", "PASSED"), strict=True
+    ):
+        assert set(record) == {"trees", "tests"}
+        assert record["trees"] == {
+            "working": False,
+            "research": run["research"],
+            "product": revision,
+        }
+        assert record["tests"] == dict.fromkeys(series.names, status)
+
+
 def comparisons(product, run):
     def expected(rev):
         return {
@@ -256,6 +285,7 @@ def comparisons(product, run):
         "text/tab-separated-values",
     ]
     assert f["verified_file_captures"] == 3
+    assert f["maps"] == ["ext_helpdesk@1", "ext_service@1", "ext_service@2"]
     assert f["effects"] == [{"INSERT": n, "REUSE": n} for n in (1, 1, 2)]
 
     assert consumer("trails.json", "trails.py") == {
@@ -264,6 +294,7 @@ def comparisons(product, run):
         "insertions": [2, 1, 3],
         "mixed_versions": True,
         "schema_versions": [[1, 1, 1], [1, 2, 2, 2]],
+        "maps": ["ext_trail@1", "ext_trail@1", "ext_trail@2"],
         "files": 3,
         "suppliers": 2,
         "editions": 3,
@@ -279,39 +310,12 @@ def comparisons(product, run):
         "verified": 2,
     }
 
-    def pair(filename, commit, count):
-        cases = read(SUPPORT / filename)
-        for path, digest in cases["files"].items():
-            assert re.fullmatch(r"test_0513_\w+\.py", path)
-            source = SUPPORT if commit == CAPTURE else product / "backend/db_v2/tests"
-            if commit == CAPTURE:
-                assert path == "test_0513_supplied_files.py"
-                assert AREA + "/comparisons/" + path not in changed(
-                    RESEARCH, run["research"], "HEAD"
-                )
-            text = (source / path).read_bytes()
-            # The paired comparison copied the exact checkout bytes including Git's
-            # line endings. Allow either checkout convention, no other changes.
-            lf = text.replace(b"\r\n", b"\n")
-            assert digest in (
-                hashlib.sha256(lf).hexdigest(),
-                hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(),
-            )
-        red, green = cases["runs"]
-        assert red["trees"] == expected(commit) and green["trees"] == expected(
-            run["product"]
-        )
-        assert (
-            red["tests"].keys() == green["tests"].keys()
-            and len(green["tests"]) == count
-        )
-        assert set(red["tests"].values()) == {"FAILED"} and set(
-            green["tests"].values()
-        ) == {"PASSED"}
-
-    pair("cases.json", PUBLISHED_12, 9)
-    pair("cases-0014.json", PUBLISHED_14, 11)
-    pair("cases-files.json", CAPTURE, len(FILE_CASES["supplied_files"]))
+    for filename, revision in (
+        ("cases.json", PUBLISHED_12),
+        ("cases-0014.json", PUBLISHED_14),
+        ("cases-files.json", CAPTURE),
+    ):
+        verify_pair(product, run, revision, read(SUPPORT / filename))
     cli = read(SUPPORT / "onboarding.json")
     assert cli["product"] == run["product"]
     assert cli["offline"] == {

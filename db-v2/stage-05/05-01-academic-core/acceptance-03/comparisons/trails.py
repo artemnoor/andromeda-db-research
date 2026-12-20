@@ -26,7 +26,7 @@ def test_trails(db, tmp_path):
     from andromeda_db2.sources import CapturedFile
     from remediation_helpers import make_org
 
-    from comparisons.file_feed import file_attempt
+    from comparisons.file_feed import file_attempt, mapping_revision
     from test_domains import DAY, tokens
 
     def sheet(folder, rows):
@@ -84,6 +84,7 @@ def test_trails(db, tmp_path):
     editor_token, importer_token, reviewer_token, reader_token = tokens(db, oid, roles)
     receipts = []
     published = []
+    maps = []
     with (
         db.connect("editor", autocommit=True) as editor,
         db.connect("importer", autocommit=True) as importer,
@@ -93,7 +94,8 @@ def test_trails(db, tmp_path):
 
         def upload(path, name, root, bundle, codes, prior=None):
             template = path.parent / "private.json"
-            options = {"layout": root / "layout.json", "namespace": name}
+            layout = json.loads((root / "layout.json").read_text(encoding="utf-8-sig"))
+            options = {"layout": layout, "namespace": name}
             file = CapturedFile.read(
                 path,
                 supplier=name,
@@ -108,11 +110,16 @@ def test_trails(db, tmp_path):
             keys = json.loads(template.read_text(encoding="utf-8"))
             assert keys == {f"{name}.{TYPE}:{code}": [None, None] for code in codes}
             key = f"{name}-{root.name}"
+            revision = mapping_revision(
+                file, bundle, layout, namespace=name, prior=prior
+            )
+            maps.append(revision.split(":")[0])
             with file_attempt(
                 db,
                 file,
                 oid,
                 key,
+                revision=revision,
                 importer=importer,
                 importer_token=importer_token,
                 reviewer=reviewer,
@@ -235,6 +242,7 @@ def test_trails(db, tmp_path):
                 "west.ext_trail:001": (1, "001", "Вдоль озера", None),
             },
         )
+        assert maps == ["ext_trail@1", "ext_trail@1", "ext_trail@2"]
         assert published == [[1, 1, 1], [1, 2, 2, 2]]
         for rid, exported in (historic, current):
             assert pub.verify_release(reader, reader_token, rid)["valid"]
@@ -271,6 +279,7 @@ def test_trails(db, tmp_path):
                 "confirmed_replays": len(receipts),
                 "verified": 2,
                 "schema_versions": published,
+                "maps": maps,
                 "mixed_versions": len(set(published[-1])) > 1,
                 "files": documents[0],
                 "suppliers": documents[1],

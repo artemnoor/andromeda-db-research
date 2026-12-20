@@ -10,7 +10,7 @@ from andromeda_db2.extensions import Bundle, Contract, Writer
 from andromeda_db2.sources import CapturedFile
 from remediation_helpers import add_full_dataset, make_org
 
-from comparisons.file_feed import file_attempt
+from comparisons.file_feed import file_attempt, mapping_revision
 from test_domains import DAY, campus, install, tokens
 
 HERE = Path(__file__).resolve().parent
@@ -25,6 +25,7 @@ def test_campus_feed_on_academic_history(db, tmp_path):
     et, it, rt, rd = tokens(db, oid, roles)
     effects = []
     formats = []
+    maps = []
     with (
         db.connect("editor", autocommit=True) as e,
         db.connect("importer", autocommit=True) as i,
@@ -84,11 +85,16 @@ def test_campus_feed_on_academic_history(db, tmp_path):
                     2026, 12, 12 if key.endswith("v1") else 13, tzinfo=UTC
                 ),
             )
+            if layout is not None:
+                layout = json.loads(layout.read_text(encoding="utf-8-sig"))
+            revision = mapping_revision(file, bundle, layout, known=known, prior=prior)
+            maps.append(revision.split(":")[0])
             with file_attempt(
                 db,
                 file,
                 oid,
                 key,
+                revision=revision,
                 importer=i,
                 importer_token=it,
                 reviewer=reviewer,
@@ -201,6 +207,7 @@ def test_campus_feed_on_academic_history(db, tmp_path):
             ).fetchall()
         )
         assert history == {desk.kind: 1, "ext_service": 3}
+    assert maps == ["ext_helpdesk@1", "ext_service@1", "ext_service@2"]
     assert formats == [
         "application/x-ndjson",
         "text/tab-separated-values",
@@ -208,6 +215,7 @@ def test_campus_feed_on_academic_history(db, tmp_path):
     ]
     summary = {
         "file_media_types": formats,
+        "maps": maps,
         "verified_file_captures": len(formats),
         "synthetic": True,
         "postgres": "16.12",

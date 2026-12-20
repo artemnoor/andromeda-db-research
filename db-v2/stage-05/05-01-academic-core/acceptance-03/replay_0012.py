@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from inventory import PUBLISHED_12, PUBLISHED_14
@@ -60,19 +61,67 @@ CASES_14 = {
 }
 
 
+@dataclass(frozen=True)
+class Series:
+    tests: dict
+    names: set
+    markers: tuple
+    external: bool = False
+
+    def folder(self, product):
+        if self.external:
+            return Path(__file__).parent / "comparisons"
+        return product / "backend/db_v2/tests"
+
+    def filenames(self):
+        return {f"test_0513_{suffix}.py" for suffix in self.tests}
+
+
+SERIES = {
+    PUBLISHED_12: Series(
+        CASES,
+        {
+            CASES["registry"][0],
+            CASES["registry"][1],
+            *(f"{CASES['names'][0]}[{label}]" for label in ("x", "v", "t", "xvt")),
+            *(f"{CASES['agreement_scope'][0]}[{label}]" for label in ("False", "True")),
+            CASES["agreement_scope"][1],
+        },
+        (
+            "LockNotAvailable",
+            "cannot delete from scalar",
+            "NoDataFound",
+            "AssertionError",
+        ),
+    ),
+    PUBLISHED_14: Series(
+        CASES_14,
+        {name for cases in CASES_14.values() for name in cases},
+        (
+            "overlap_different_entity_conflict",
+            "ingestion_effect_mismatch",
+            "10000000-0000-4000-8000-000000000002",
+            "DID NOT RAISE",
+            "overlap_conflict",
+            "disjoint_new",
+            "identity_cycle",
+            "minProperties",
+            "unexpected keyword argument 'namespace'",
+            "use kind, version and columns in layout",
+        ),
+    ),
+    CAPTURE: Series(
+        FILE_CASES,
+        set(FILE_CASES["supplied_files"]),
+        ("DID NOT RAISE",) * len(FILE_CASES["supplied_files"]),
+        external=True,
+    ),
+}
+
+
 def outcomes(log, status, old_sha):
     names = re.findall(r"::(test_\w+(?:\[[\w-]+\])?) (PASSED|FAILED)\s+\[", log)
-    expected = {
-        CASES["registry"][0],
-        CASES["registry"][1],
-        *(f"{CASES['names'][0]}[{label}]" for label in ("x", "v", "t", "xvt")),
-        *(f"{CASES['agreement_scope'][0]}[{label}]" for label in ("False", "True")),
-        CASES["agreement_scope"][1],
-    }
-    if old_sha == PUBLISHED_14:
-        expected = {name for cases in CASES_14.values() for name in cases}
-    elif old_sha == CAPTURE:
-        expected = set(FILE_CASES["supplied_files"])
+    expected = SERIES[old_sha].names
     assert len(names) == len(expected) and dict(names) == dict.fromkeys(
         expected, status
     ), names
@@ -82,39 +131,17 @@ def outcomes(log, status, old_sha):
     )
     assert not re.search(r" (?:ERROR|SKIPPED|XFAIL|XPASS)\s+\[", log)
     if status == "FAILED":
-        markers = (
-            "LockNotAvailable",
-            "cannot delete from scalar",
-            "NoDataFound",
-            "AssertionError",
-        )
-        if old_sha == PUBLISHED_14:
-            markers = (
-                "overlap_different_entity_conflict",
-                "ingestion_effect_mismatch",
-                "10000000-0000-4000-8000-000000000002",
-                "DID NOT RAISE",
-                "overlap_conflict",
-                "disjoint_new",
-                "identity_cycle",
-                "minProperties",
-                "unexpected keyword argument 'namespace'",
-                "use kind, version and columns in layout",
-            )
-        if old_sha == CAPTURE:
-            markers = ("DID NOT RAISE",)
-            assert log.count("DID NOT RAISE") >= len(expected)
-        for marker in markers:
-            assert marker in log, marker
+        markers = SERIES[old_sha].markers
+        for marker in set(markers):
+            assert log.count(marker) >= markers.count(marker), marker
     return dict(names)
 
 
 def compare(old, new, dest):
     starts = [versions(root, False) for root in (old, new)]
     old_sha = starts[0]["product"]
-    series = {PUBLISHED_12: CASES, PUBLISHED_14: CASES_14, CAPTURE: FILE_CASES}
-    cases = series[old_sha]
-    assert starts[1]["product"] not in series
+    series = SERIES[old_sha]
+    assert starts[1]["product"] not in SERIES
     assert starts[0]["research"] == starts[1]["research"]
     logs = private_directory(dest)
     if any(logs.iterdir()):
@@ -122,14 +149,10 @@ def compare(old, new, dest):
     result = {"files": {}, "runs": []}
     with tempfile.TemporaryDirectory(dir=logs) as tmp:
         args = []
-        for suffix, tests in cases.items():
+        for suffix, tests in series.tests.items():
             name = "test_0513_" + suffix + ".py"
             path = Path(tmp) / name
-            source = (
-                Path(__file__).parent / "comparisons"
-                if old_sha == CAPTURE
-                else new / "backend/db_v2/tests"
-            )
+            source = series.folder(new)
             shutil.copyfile(source / name, path)
             result["files"][name] = checksum(path)
             args.extend(f"{path}::{test}" for test in tests)
