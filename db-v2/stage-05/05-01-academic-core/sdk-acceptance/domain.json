@@ -1,0 +1,54 @@
+{
+  "source": {
+    "passed": 9,
+    "seconds": 16.81,
+    "releases": [
+      {
+        "versions": 23,
+        "receipts": 90
+      },
+      {
+        "versions": 24,
+        "receipts": 95
+      }
+    ]
+  },
+  "wheel": {
+    "passed": 9,
+    "seconds": 26.73,
+    "releases": [
+      {
+        "versions": 23,
+        "receipts": 90
+      },
+      {
+        "versions": 24,
+        "receipts": 95
+      }
+    ]
+  },
+  "observatory": {
+    "passed": 9,
+    "seconds": 24.59,
+    "releases": [
+      {
+        "versions": 16,
+        "receipts": 59
+      },
+      {
+        "versions": 17,
+        "receipts": 63
+      }
+    ]
+  },
+  "product": "5aaf7c3a83eb652491db6dfe5736f902bb22b733",
+  "research": "0e71ee8c9f1db66438280d511a663736765402a9",
+  "version": "0.2.0.dev19",
+  "postgres": "16.12",
+  "synthetic": true,
+  "setup": {
+    "offline_install_failed": true,
+    "retry": "passed",
+    "generated_tests_passed": 2
+  }
+}

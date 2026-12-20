@@ -1,0 +1,339 @@
+{
+  "first_run": {
+    "adapter_assertion_keys": [
+      "adapter_version",
+      "bundle_digest",
+      "taxonomies",
+      "unknowns"
+    ],
+    "by_table": {
+      "cls.taxonomy": {
+        "INSERT": 2
+      },
+      "cls.taxonomy_category": {
+        "INSERT": 38
+      },
+      "cls.taxonomy_version": {
+        "INSERT": 2
+      },
+      "core.campus": {
+        "INSERT": 1
+      },
+      "core.campus_organization": {
+        "INSERT": 1
+      },
+      "core.campus_version": {
+        "INSERT": 1
+      },
+      "core.entity_designation": {
+        "INSERT": 153
+      },
+      "core.org_relation": {
+        "INSERT": 226
+      },
+      "core.org_unit": {
+        "INSERT": 77
+      },
+      "core.org_unit_version": {
+        "INSERT": 77
+      },
+      "core.organization": {
+        "INSERT": 1
+      },
+      "core.organization_version": {
+        "INSERT": 1
+      },
+      "gov.editorial_decision": {
+        "INSERT": 1
+      },
+      "idn.external_identifier": {
+        "INSERT": 390
+      },
+      "idn.identity": {
+        "INSERT": 582
+      },
+      "prg.direction": {
+        "INSERT": 53
+      },
+      "prg.direction_version": {
+        "INSERT": 53
+      },
+      "prg.implementation": {
+        "INSERT": 106
+      },
+      "prg.implementation_campus": {
+        "INSERT": 106
+      },
+      "prg.implementation_unit": {
+        "INSERT": 108
+      },
+      "prg.implementation_version": {
+        "INSERT": 106
+      },
+      "prg.profile": {
+        "INSERT": 152
+      },
+      "prg.profile_version": {
+        "INSERT": 152
+      },
+      "prg.program": {
+        "INSERT": 152
+      },
+      "prg.program_owner": {
+        "INSERT": 152
+      },
+      "prg.program_unit": {
+        "INSERT": 152
+      },
+      "prg.program_version": {
+        "INSERT": 152
+      },
+      "prv.accepted_fact": {
+        "INSERT": 1459
+      },
+      "prv.accepted_fact_claim": {
+        "INSERT": 1459
+      },
+      "prv.accepted_fact_scope": {
+        "INSERT": 1459
+      },
+      "prv.claim": {
+        "INSERT": 1459
+      },
+      "prv.claim_scope": {
+        "INSERT": 1459
+      },
+      "prv.document": {
+        "INSERT": 7
+      },
+      "prv.document_edition": {
+        "INSERT": 7
+      },
+      "prv.document_fragment": {
+        "INSERT": 412
+      },
+      "prv.edition_artifact": {
+        "INSERT": 7
+      },
+      "prv.evidence_link": {
+        "INSERT": 1459
+      },
+      "prv.observation": {
+        "INSERT": 412
+      }
+    },
+    "checked_keys_and_digests": 12596,
+    "contract": "effects-v1",
+    "coverage": "attached_transactions",
+    "distinct_inputs": {
+      "canonical_total": 389,
+      "provenance": {
+        "accepted_facts": 1459,
+        "claims": 1459,
+        "evidence_links": 1459
+      }
+    },
+    "line_count": 410,
+    "line_families": {
+      "departments": {
+        "canonical": 77,
+        "observations": 77,
+        "source_rows": 77
+      },
+      "directions": {
+        "canonical": 53,
+        "observations": 53,
+        "source_rows": 53
+      },
+      "educational_programs": {
+        "canonical": 152,
+        "observations": 152,
+        "source_rows": 152
+      },
+      "program_offerings": {
+        "canonical": 106,
+        "observations": 127,
+        "source_rows": 127
+      },
+      "universities": {
+        "canonical": 1,
+        "observations": 1,
+        "source_rows": 1
+      }
+    },
+    "links": {
+      "external_identifiers": 390,
+      "implementation_campus_links": 106,
+      "implementation_units": 108,
+      "relations": 226,
+      "site_relations": 72,
+      "unknown_admin_relations": 77
+    },
+    "mutations": 12596,
+    "queue": 21,
+    "reuses": 0,
+    "transactions": 113,
+    "unchanged": 21
+  },
+  "fixture_decisions": 5,
+  "postgres": "160012",
+  "same_input_new_key": {
+    "adapter_assertion_keys": [
+      "adapter_version",
+      "bundle_digest",
+      "taxonomies",
+      "unknowns"
+    ],
+    "by_table": {
+      "cls.taxonomy": {
+        "REUSE": 2
+      },
+      "cls.taxonomy_category": {
+        "REUSE": 38
+      },
+      "cls.taxonomy_version": {
+        "REUSE": 2
+      },
+      "core.campus_organization": {
+        "REUSE": 1
+      },
+      "core.campus_version": {
+        "REUSE": 1
+      },
+      "core.entity_designation": {
+        "REUSE": 153
+      },
+      "core.org_relation": {
+        "REUSE": 226
+      },
+      "core.org_unit_version": {
+        "REUSE": 77
+      },
+      "core.organization_version": {
+        "REUSE": 1
+      },
+      "gov.editorial_decision": {
+        "REUSE": 1
+      },
+      "idn.external_identifier": {
+        "REUSE": 390
+      },
+      "prg.direction_version": {
+        "REUSE": 53
+      },
+      "prg.implementation_campus": {
+        "REUSE": 106
+      },
+      "prg.implementation_unit": {
+        "REUSE": 108
+      },
+      "prg.implementation_version": {
+        "REUSE": 106
+      },
+      "prg.profile_version": {
+        "REUSE": 152
+      },
+      "prg.program_owner": {
+        "REUSE": 152
+      },
+      "prg.program_unit": {
+        "REUSE": 152
+      },
+      "prg.program_version": {
+        "REUSE": 152
+      },
+      "prv.accepted_fact": {
+        "REUSE": 1459
+      },
+      "prv.accepted_fact_claim": {
+        "REUSE": 1459
+      },
+      "prv.accepted_fact_scope": {
+        "REUSE": 1459
+      },
+      "prv.claim": {
+        "REUSE": 1459
+      },
+      "prv.claim_scope": {
+        "REUSE": 1459
+      },
+      "prv.document": {
+        "REUSE": 7
+      },
+      "prv.document_edition": {
+        "REUSE": 7
+      },
+      "prv.document_fragment": {
+        "REUSE": 412
+      },
+      "prv.edition_artifact": {
+        "REUSE": 7
+      },
+      "prv.evidence_link": {
+        "REUSE": 1459
+      },
+      "prv.observation": {
+        "REUSE": 412
+      }
+    },
+    "checked_keys_and_digests": 11472,
+    "contract": "effects-v1",
+    "coverage": "attached_transactions",
+    "distinct_inputs": {
+      "canonical_total": 389,
+      "provenance": {
+        "accepted_facts": 1459,
+        "claims": 1459,
+        "evidence_links": 1459
+      }
+    },
+    "line_count": 410,
+    "line_families": {
+      "departments": {
+        "canonical": 77,
+        "observations": 77,
+        "source_rows": 77
+      },
+      "directions": {
+        "canonical": 53,
+        "observations": 53,
+        "source_rows": 53
+      },
+      "educational_programs": {
+        "canonical": 152,
+        "observations": 152,
+        "source_rows": 152
+      },
+      "program_offerings": {
+        "canonical": 106,
+        "observations": 127,
+        "source_rows": 127
+      },
+      "universities": {
+        "canonical": 1,
+        "observations": 1,
+        "source_rows": 1
+      }
+    },
+    "links": {
+      "external_identifiers": 390,
+      "implementation_campus_links": 106,
+      "implementation_units": 108,
+      "relations": 226,
+      "site_relations": 72,
+      "unknown_admin_relations": 77
+    },
+    "mutations": 0,
+    "queue": 21,
+    "reuses": 11472,
+    "transactions": 113,
+    "unchanged": 113
+  },
+  "source": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "staged_before_claim": {
+    "prv.source": 1,
+    "prv.source_artifact": 7
+  },
+  "tables_reconciled": 66,
+  "terminal_replay_identical": true
+}
