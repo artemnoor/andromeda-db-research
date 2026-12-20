@@ -1,0 +1,79 @@
+channel = "seaport"
+
+[[tables]]
+file = "loads.csv"
+kind = "ext_load"
+key = "Код"
+key_field = "code"
+[tables.fields]
+visit = {column = "Заход", source = "calls.csv"}
+goods = {column = "Категория", source = "cargo.csv"}
+container = {column = "Контейнер", type = "text"}
+mass = {column = "Масса", type = "decimal", min = 0.000000000000000001}
+
+[[tables]]
+file = "work.csv"
+kind = "ext_dockwork"
+key = "Операция"
+key_field = "code"
+[tables.fields]
+visit = {column = "Заход", source = "calls.csv"}
+task = {column = "Работа", type = "enum", values = ["loading","checks"]}
+seconds = {column = "Секунды", type = "integer", min = 1}
+
+[[tables]]
+file = "calls.csv"
+kind = "ext_portcall"
+key = "Заход"
+key_field = "code"
+[tables.fields]
+berth = {column = ["Порт","Номер"], source = "berths.csv"}
+ship = {column = "Судно", source = "vessels.csv"}
+permit = {column = "Допуск", source = "permits.csv"}
+allowed = {column = "Грузы", source = "cargo.csv", type = "references"}
+start_time = {column = "Начало", type = "instant"}
+end_time = {column = "Конец", type = "instant", after = "start_time"}
+capacity = {column = "Лимит", type = "decimal", min = 0}
+
+[[tables]]
+file = "permits.csv"
+kind = "ext_voyagepermit"
+key = "Разрешение"
+key_field = "code"
+[tables.fields]
+ships = {column = "Суда", source = "vessels.csv", type = "references"}
+issued = {column = "Дата", type = "date"}
+
+[[tables]]
+file = "cargo.csv"
+kind = "ext_goodsgroup"
+key = "Код"
+key_field = "code"
+[tables.fields]
+title = {column = "Груз", type = "text"}
+
+[[tables]]
+file = "berths.csv"
+kind = "ext_berth"
+key = ["Порт","Номер"]
+[tables.fields]
+port = {column = "Порт", source = "ports.csv"}
+number = {column = "Номер", type = "text"}
+depth = {column = "Глубина", type = "decimal", min = 0}
+
+[[tables]]
+file = "vessels.csv"
+kind = "ext_ship"
+key = "Код"
+key_field = "code"
+[tables.fields]
+title = {column = "Имя", type = "text"}
+flag = {column = "Флаг", type = "text"}
+
+[[tables]]
+file = "ports.csv"
+kind = "ext_seaport"
+key = "Порт"
+key_field = "code"
+[tables.fields]
+city = {column = "Город", type = "text"}

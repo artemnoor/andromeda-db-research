@@ -1,0 +1,47 @@
+[[rules]]
+kind = "ext_portcall"
+op = "no_overlap"
+group = ["ship"]
+start = "start_time"
+end = "end_time"
+
+[[rules]]
+kind = "ext_portcall"
+op = "no_overlap"
+group = ["berth"]
+start = "start_time"
+end = "end_time"
+
+[[rules]]
+kind = "ext_portcall"
+op = "member"
+via = "permit"
+value = "ship"
+allowed = "ships"
+
+[[rules]]
+kind = "ext_load"
+op = "unique"
+fields = ["visit","container"]
+
+[[rules]]
+kind = "ext_load"
+op = "member"
+via = "visit"
+value = "goods"
+allowed = "allowed"
+
+[[rules]]
+kind = "ext_load"
+op = "budget"
+via = "visit"
+amount = "mass"
+limit = "capacity"
+
+[[rules]]
+kind = "ext_dockwork"
+op = "budget"
+via = "visit"
+amount = "seconds"
+start = "start_time"
+end = "end_time"
