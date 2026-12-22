@@ -99,6 +99,14 @@ def tsu_pdf(path, doc):
             scope = ("optional" if block == "FTD" else "choice" if choice else
                      "mandatory" if (".О." in code or block == "3") and marker == "+" else
                      "plan_required" if marker == "+" else "unknown")
+            # The practice suffix can cross the cell boundary while the
+            # complete base index remains uniquely joined in every course table.
+            option_evidence = {}
+            base = code.removesuffix("(")
+            if (category == "item" and code.endswith("(") and choice and "." not in base[len(choice)+1:]
+                    and all(t.get("hours_locator") for t in terms)):
+                option = base
+                option_evidence = {"choice_role": "direct"}
             result.append(located(doc, year, locator, category=category, code=None if code.endswith((".", "(")) else code, title=title,
                 observed_code_prefix=code if code.endswith((".", "(")) else None,
                 block=block, source_box=source_box, kind="research" if "Научно-исследовательская" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
@@ -106,7 +114,7 @@ def tsu_pdf(path, doc):
                 credits=number(row[7]), hours=number(row[8]), hour_unit="academic",
                 terms=terms, competencies=[k.strip() for k in clean(row[26]).split(";") if k.strip()],
                 method="pdf-tsu-plx-v1", verification="manual_title_review" if title != observation_title else "extracted",
-                observed_title=observation_title))
+                observed_title=observation_title, **option_evidence))
         except (ValueError, IndexError) as error:
             result.append(located(doc, year, locator, category="unparsed", code=code, title=title,
                 reason=str(error), method="pdf-tsu-plx-v1", verification="needs_review"))

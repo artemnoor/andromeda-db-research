@@ -152,7 +152,7 @@ def choice_rules(rows, method):
             raise ValueError(f"duplicate locator in choice group {key}")
         options = [r for r in members if r["category"] in {"item", "option_bundle"}
                    and "bundle_parent" not in r
-                   and r.get("choice_option", r["code"]) == r["code"]]
+                   and (r.get("choice_role") == "direct" or r.get("choice_option", r["code"]) == r["code"])]
         membership, uncertain = bundle_members(options, members)
         known = False
         if header is not None:
@@ -356,7 +356,7 @@ def observation_value(row, groups=None):
                             for c in t.get("controls", [])), key=canonical),
     } for t in row.get("terms", [])), key=canonical)
     return {**{k: row.get(k) for k in ("category", "code", "observed_code_prefix", "title", "kind", "block", "scope",
-                                      "choice_option", "hour_unit", "term_basis", "included_marker", "accounting")},
+                                      "choice_option", "choice_role", "hour_unit", "term_basis", "included_marker", "accounting")},
             "choice": (groups or {}).get(row.get("choice"), row.get("choice")),
             "credits": row.get("credits"), "hours": row.get("hours"),
             "quantity_states": {key: quantity(row, key)[0] for key in ("credits", "hours")},

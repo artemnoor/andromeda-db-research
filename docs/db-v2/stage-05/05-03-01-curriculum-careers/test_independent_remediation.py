@@ -85,6 +85,13 @@ def test_r1b_publisher_scope_keeps_tsu_bundles_with_clipped_children(observed):
         assert group["membership"][option] == expected
         assert not set(expected).intersection(group.get("uncertain_membership", ()))
 
+    groups = {"Б.2.О.ДВ.01": (23, 24), "Б.2.О.ДВ.02": (26, 27), "Б.2.В.ДВ.01": (30, 31)}
+    for group, indexes in groups.items():
+        options = [f"p3:table1:r{n}" for n in indexes]
+        assert rules[group]["options"] == options
+        assert rules[group]["membership"] == {locator: [locator] for locator in options}
+        assert rules[group]["maximum"] is None
+
 
 def test_r2b_nested_reparenting_is_a_structural_change():
     common = dict(method="openpyxl-plx-v1", block="1", scope="choice", hours=72, credits=2, terms=[])
