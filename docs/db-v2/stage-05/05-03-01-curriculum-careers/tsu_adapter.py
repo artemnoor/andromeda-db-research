@@ -8,6 +8,14 @@ from adapters import KINDS, clean, located, number, split_controls, term
 from rudn_adapter import GROUP
 
 
+def direct_practice_option(code, choice, terms):
+    """Recognize a complete base index before a clipped practice suffix."""
+    if (choice and re.fullmatch(rf"{re.escape(choice)}\.[0-9]+\(", code)
+            and terms and all(t.get("hours_locator") for t in terms)):
+        return code.removesuffix("(")
+    return None
+
+
 def tsu_pdf(path, doc):
     raw = []
     course_detail = defaultdict(list)
@@ -101,11 +109,10 @@ def tsu_pdf(path, doc):
                      "plan_required" if marker == "+" else "unknown")
             # The practice suffix can cross the cell boundary while the
             # complete base index remains uniquely joined in every course table.
+            recovered_option = direct_practice_option(code, choice, terms) if category == "item" else None
             option_evidence = {}
-            base = code.removesuffix("(")
-            if (category == "item" and code.endswith("(") and choice and "." not in base[len(choice)+1:]
-                    and all(t.get("hours_locator") for t in terms)):
-                option = base
+            if recovered_option:
+                option = recovered_option
                 option_evidence = {"choice_role": "direct"}
             result.append(located(doc, year, locator, category=category, code=None if code.endswith((".", "(")) else code, title=title,
                 observed_code_prefix=code if code.endswith((".", "(")) else None,

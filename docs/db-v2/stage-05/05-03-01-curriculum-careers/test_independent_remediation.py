@@ -13,6 +13,7 @@ from lab import load, reviewed
 from model import choice_rules, compare_vectors, route_query, source_adapter
 from projection_index import ProjectionIndex
 from test_career_operations import accepted_evidence
+from tsu_adapter import direct_practice_option
 
 
 @pytest.fixture(scope="module")
@@ -91,6 +92,13 @@ def test_r1b_publisher_scope_keeps_tsu_bundles_with_clipped_children(observed):
         assert rules[group]["options"] == options
         assert rules[group]["membership"] == {locator: [locator] for locator in options}
         assert rules[group]["maximum"] is None
+
+    group = "Б.2.О.ДВ.01"
+    verified = [{"hours_locator": "p6:table1:r30:c6"}]
+    assert direct_practice_option(f"{group}.01(", group, verified) == f"{group}.01"
+    for prefix in (f"{group}.(", f"{group}.01.01(", f"{group}.01"):
+        assert direct_practice_option(prefix, group, verified) is None
+    assert direct_practice_option(f"{group}.01(", group, [*verified, {}]) is None
 
 
 def test_r2b_nested_reparenting_is_a_structural_change():
