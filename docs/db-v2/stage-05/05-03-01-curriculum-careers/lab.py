@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 import requests
 
 from adapters import extract
-from model import baseline_totals, choice_rules, compare_editions, digest, editions, project
+from model import baseline_totals, choice_rules, compare_editions, digest, editions, possible_selection, project, validate_career
 
 ROOT = Path(__file__).resolve().parent
 
@@ -88,7 +88,7 @@ def summarize(pairs):
     results = []
     for edition, rows in pairs:
         method = rows[0]["method"]
-        adapter = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf"}.get(method, method)
+        adapter = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf", "pdf-rudn-plx-v1": "rudn_pdf"}.get(method, method)
         results.append(dict(program=edition["program"], organization=edition["organization"],
                             cohort=edition["cohort"], document=edition["document"], status=edition["status"],
                             rows=dict(Counter(r["category"] for r in rows)),
@@ -119,6 +119,7 @@ def main():
     subject.add_argument("--program")
     subject.add_argument("--role")
     parser.add_argument("--cohort", type=int)
+    parser.add_argument("--selection", type=Path, help="JSON object of group coordinates and selected options")
     args = parser.parse_args()
     if args.fetch:
         failures = fetch(args.raw, documents(args.control))
@@ -127,11 +128,29 @@ def main():
             return 1
     pairs = load(args.raw, args.control, set(args.plan or ()))
     links = read_json(ROOT / "data/career.json")
+    if args.control:
+        links["teaching"] += read_json(ROOT / "data/control-career.json")
+    validate_career(links, documents(args.control))
     paths = project(pairs, links["teaching"], links["requirements"], "career-skills-v1")
     if args.program or args.role:
-        output = [r for r in paths if (not args.program or args.program == r["program"])
-                  and (not args.cohort or args.cohort == r["cohort"])
-                  and (not args.role or args.role == r["requirement"]["role"])]
+        paths = [r for r in paths if (not args.program or args.program == r["program"])
+                 and (not args.cohort or args.cohort == r["cohort"])
+                 and (not args.role or args.role == r["requirement"]["role"])]
+        selected = [(e, rows) for e, rows in pairs if (not args.cohort or e["cohort"] == args.cohort)
+                    and (not args.program or e["program"] == args.program)]
+        if args.program:
+            details = []
+            for (e, rows), summary in zip(selected, summarize(selected), strict=True):
+                entry = {key: value for key, value in e.items() if key != "occurrences"}
+                entry["projection"] = summary
+                if args.selection:
+                    entry["selection"] = possible_selection(summary["choice"], read_json(args.selection))
+                if e["status"] == "outline":
+                    entry["observed_outline"] = rows
+                details.append(entry)
+            output = {"editions": details, "career": paths}
+        else:
+            output = {"role": args.role, "career": paths, "programs": summarize(selected)}
     else:
         output = {"editions": summarize(pairs), "comparisons": compare_editions(pairs),
                   "paths": paths, "paths_by_state": dict(Counter(r["state"] for r in paths))}

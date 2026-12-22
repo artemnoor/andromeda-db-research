@@ -21,7 +21,7 @@ from andromeda_db2.intake import claim_run
 from andromeda_db2.sources import CapturedFile
 
 from lab import ROOT, documents, load, read_json, source_file, verify, write_json
-from model import canonical, digest, evaluate
+from model import canonical, digest, evaluate, validate_career
 
 DAY = date(2026, 12, 31)
 CHANNEL = "curriculum_lab"
@@ -66,7 +66,7 @@ def register(conn, token, org_id, raw, doc):
 
 def observe(conn, token, org_id, artifact, document, locator, raw_value, observed_at):
     return scalar(conn, """SELECT prv.record_observation(%s,%s::uuid,%s::uuid,%s::uuid,
-         'section',%s,%s,%s,'import',%s::timestamptz,'ok','known','curriculum-extractor-v1')""",
+         'other',%s,%s,%s,'import',%s::timestamptz,'ok','known','curriculum-extractor-v1')""",
          (token, org_id, artifact, document, locator, raw_value, "curriculum-plan", observed_at))
 
 
@@ -187,6 +187,9 @@ def experiment(fixture, product, raw, control, inputs):
     programs = read_json(ROOT / "data/programs.json") + (read_json(ROOT / "data/control-programs.json") if control else [])
     programs = {p["id"]: p for p in programs}
     links = read_json(ROOT / "data/career.json")
+    if control:
+        links["teaching"] += read_json(ROOT / "data/control-career.json")
+    validate_career(links, list(source_index.values()))
     organization = {key: make_org(fixture, key) for key in grouped}
     anchors = ({}, {})
     for org_key, by_doc in grouped.items():
@@ -217,7 +220,7 @@ def experiment(fixture, product, raw, control, inputs):
             samples = []
             for key, result in stored.items():
                 detail = value_at(reader, tokens["reader"], SCHEMA.kind, result["entity_id"], valid_on=DAY,
-                                  known_at=result["recorded_at"])
+                                  known_at=datetime.fromisoformat(result["recorded_at"]))
                 data = detail["canonical_json"]["fields"]
                 samples.append((key, digest(json.loads(data["payload"])), digest(json.loads(data["career_payload"]))))
             read_ms = (perf_counter()-launch)*1000
@@ -248,7 +251,7 @@ def replay_history(fixture, org, raw, source_index, by_doc, stored, editor, read
         raise RuntimeError("mismatched correction source")
     oid = org["org_id"]
     original_view = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
-                             valid_on=DAY, known_at=original["recorded_at"])
+                             valid_on=DAY, known_at=datetime.fromisoformat(original["recorded_at"]))
     fields = dict(original_view["canonical_json"]["fields"])
     career_before = json.loads(fields["career_payload"])
     fields["career_payload"] = canonical([dict(v, review_context="synthetic_late_review") for v in career_before])
@@ -266,9 +269,9 @@ def replay_history(fixture, org, raw, source_index, by_doc, stored, editor, read
     assert pub.read_release(reader, tokens["reader"], first_id) == first_view
     assert pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)["id"] == second["release_id"]
     before = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
-                      valid_on=DAY, known_at=original["recorded_at"])
+                      valid_on=DAY, known_at=datetime.fromisoformat(original["recorded_at"]))
     after = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
-                     valid_on=DAY, known_at=changed["recorded_at"])
+                     valid_on=DAY, known_at=datetime.fromisoformat(changed["recorded_at"]))
     assert before["canonical_json"]["fields"]["career_payload"] != after["canonical_json"]["fields"]["career_payload"]
     evidence["synthetic_history"] = {"original_release": first_id, "correction_release": second["release_id"],
          "old_release_equal": True, "old_fields_equal": before == original_view, "different_version": True}
@@ -330,3 +333,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

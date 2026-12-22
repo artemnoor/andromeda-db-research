@@ -1,0 +1,34 @@
+{
+  "freeze": "dec2e92e754961ad223ac2606e04aeadc00ad6b5",
+  "control_plan": "rudn-pi-plan-2025",
+  "frozen_adapter_attempts": [
+    {
+      "adapter": "plx",
+      "expected": "XLSX sheet План",
+      "observed": "PDF has no workbook",
+      "semantic_digest": "ce7914e97ddb1b497c328360a0a56cfa83f77f03d1472d7b12968c3de0d3d29c"
+    },
+    {
+      "adapter": "bmstu_pdf",
+      "expected": "grid headed by Шифр",
+      "observed": "four pages excluded, zero rows; no curriculum grid recognized",
+      "exception": "InvalidFileException"
+    },
+    {
+      "adapter": "itmo_grid",
+      "expected": "XLSX matrix",
+      "observed": "PDF has no workbook",
+      "exception": "InvalidFileException"
+    }
+  ],
+  "initial_usable_rows": 0,
+  "initial_evidence_fields": [
+    "index and source bytes"
+  ],
+  "new_layout": [
+    "curriculum PDF with code hierarchy",
+    "nested bundle under selectable option",
+    "semester hours and control not in this grid"
+  ],
+  "initial_usable_rows_denominator": 85
+}

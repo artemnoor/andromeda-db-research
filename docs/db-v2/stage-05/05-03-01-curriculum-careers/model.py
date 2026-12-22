@@ -81,27 +81,31 @@ def validate_edition(edition):
 
 
 def choice_rules(rows, method):
-    """Infer a local plan budget only when an explicit choice header and values agree."""
+    """Infer a local plan budget from the header and direct option records."""
     groups = defaultdict(list)
     for row in rows:
-        if row.get("choice"):
+        if row.get("choice") and row.get("choice_option", row["code"]) == row["code"]:
             groups[row["choice"]].append(row)
     result = {}
     for header in (r for r in rows if r["category"] == "choice"):
-        key = header["code"] if method == "plx" else header["locator"]
-        options = groups.get(key, [])
+        key = header["locator"] if method == "bmstu_pdf" else header["code"]
+        options = groups.pop(key, [])
         budget = load_vector(header)
-        known = len(options) >= 2 and bool(budget) and all(load_vector(r) == budget for r in options)
+        known = (len(options) >= 2 and bool(budget[2])
+                 and all(load_vector(r) == budget and r.get("term_basis") != "choice_slot" for r in options))
         result[key] = dict(minimum=1 if known else None, maximum=1 if known else None,
                            status="inferred_local_budget" if known else "unknown",
                            options=[o["locator"] for o in options], evidence=header["locator"])
+    for key, options in groups.items():
+        result[key] = dict(minimum=None, maximum=None, status="header_missing",
+                           options=[o["locator"] for o in options], evidence=None)
     return result
 
 
 def load_vector(row):
-    return tuple((t["semester"], t["quantities"]["credits"], t["quantities"]["hours"])
-                 for t in row.get("terms", []) if t["quantities"]["credits"] is not None)
-
+    return (row.get("credits"), row.get("hours"),
+            tuple((t["semester"], t["quantities"]["credits"], t["quantities"]["hours"])
+                  for t in row.get("terms", [])))
 
 def possible_selection(rules, choices):
     if set(choices) - set(rules):
@@ -120,28 +124,39 @@ def possible_selection(rules, choices):
 
 
 def baseline_totals(rows, adapter):
-    """Compute one published accounting route. Unknown groups keep the sum conditional."""
-    totals = defaultdict(lambda: {"credits": 0, "hours": 0})
-    choices = choice_rules(rows, adapter)
-    first = {rule["options"][0] for rule in choices.values()
-             if rule["maximum"] is not None and rule["options"]}
-    omitted = []
+    """Sum the published accounting route exactly once, with separate bounds."""
+    counted_source = adapter in {"plx", "rudn_pdf"}
+    rules = choice_rules(rows, adapter)
+    terms = defaultdict(lambda: {"credits": [], "hours": []})
+    totals = {"credits": [], "hours": []}
+    excluded_unknown = []
     for row in rows:
-        if row["category"] != "item" or row["scope"] == "optional":
+        if row["category"] not in ({"item"} if counted_source else {"item", "choice"}):
             continue
-        if row.get("choice") and row["locator"] not in first:
+        if row["scope"] == "optional":
             continue
-        if row["scope"] not in ("mandatory", "plan_required", "choice") and adapter != "plx":
-            omitted.append(row["locator"])
+        if counted_source:
+            if row["included_marker"] == "-":
+                continue
+            if row["included_marker"] != "+" or row.get("choice") and rules.get(row["choice"], {}).get("status") == "header_missing":
+                excluded_unknown.append(row["locator"])
+                continue
+        elif row["category"] != "choice" and (row.get("choice") or row["scope"] not in {"mandatory", "plan_required"}):
+            if not row.get("choice"):
+                excluded_unknown.append(row["locator"])
             continue
+        for key in totals:
+            if row.get(key) is not None:
+                totals[key].append(row[key])
         for t in row["terms"]:
-            for key, initial in totals[t["semester"]].items():
+            for key, values in terms[t["semester"]].items():
                 val = t["quantities"][key]
                 if val is not None:
-                    totals[t["semester"]][key] = initial + val
-    return dict(by_semester=dict(sorted(totals.items())), unknown_groups=[k for k, r in choices.items() if r["maximum"] is None],
-                unknown_items=omitted)
-
+                    values.append(val)
+    by_semester = {n: {k: sum(v) if v else None for k, v in metrics.items()} for n, metrics in sorted(terms.items())}
+    return dict(by_semester=by_semester, plan_sum={k: sum(v) if v else None for k, v in totals.items()},
+                basis="publisher_counted_markers" if counted_source else "leaf_items_and_published_slots",
+                unknown_groups=[k for k, r in rules.items() if r["maximum"] is None], unknown_items=excluded_unknown)
 
 def compare_vectors(left, right):
     left_index = {r["code"]: r for r in left if r.get("code") and r["category"] == "item"}
@@ -180,12 +195,32 @@ def classification(content, taxonomy, method, selected, status, decision=None):
                 status=status, decision=decision)
 
 
+VERIFIED_REVIEWS = {"author_source_checked", "independent_document_sample",
+                    "independent_document_sample_with_scope_correction"}
+
+
+def validate_career(links, sources):
+    """Check all rule references against the pinned source register."""
+    by_id = {d["id"]: d for d in sources}
+    requirements = {digest(req): req for req in links["requirements"]}
+    for req in requirements.values():
+        if not by_id.get(req["document"], {}).get("sha256") or not req["locator"].strip():
+            raise ValueError(f"unverified requirement {req['document']}")
+    for row in links["teaching"]:
+        content = by_id.get(row["content"], {})
+        requirement = requirements.get(row["requirement_key"])
+        if (not requirement or not row["content_locator"].strip() or not content.get("sha256")
+                or row["content_sha256"] != content["sha256"]
+                or (row["role"], row["function"]) != (requirement["role"], requirement["function"])):
+            raise ValueError(f"invalid career evidence at {row['plan']}:{row['row']}")
+
+
 def evaluate(edition, teaching, requirements, classification_version):
     """Return all rungs with provenance; emit a match only from checked content."""
     elements = {r["locator"]: r for r in edition["elements"]}
     output = []
     for req in requirements:
-        candidates = [s for s in teaching if s["role"] == req["role"] and s["function"] == req["function"]
+        candidates = [s for s in teaching if s.get("requirement_key") == digest(req)
                       and s["plan"] == edition["document"] and s["cohort"] == edition["cohort"]]
         for s in candidates or [None]:
             element = elements.get(s["row"]) if s else None
@@ -194,14 +229,16 @@ def evaluate(edition, teaching, requirements, classification_version):
                 state = "absent"
             elif s.get("decision") in {"rejected", "hypothesis", "contradiction"}:
                 state = s["decision"]
-            elif s.get("skill") == req["skill"] and s.get("outcome") and s.get("content") and s.get("review"):
+            elif (s.get("decision") == "support_partial" and s.get("skill") == req["skill"]
+                  and s.get("outcome", "").strip() and s.get("content_locator", "").strip()
+                  and s.get("content_sha256") and s.get("review") in VERIFIED_REVIEWS):
                 state = "reasoned"
             else:
                 state = "absent"
             result = dict(program=edition["program"], cohort=edition["cohort"], edition=edition["id"],
                           requirement=req, state=state,
                           plan_row=element["locator"] if element else None, content=s,
-                          rule="curated-skill-and-scope-v1", category_version=classification_version)
+                          rule="curated-skill-and-scope-v2", category_version=classification_version)
             if element:
                 result.update(scope=element["scope"], choice=element["choice"],
                               semesters=[t["semester"] for t in element["terms"]])

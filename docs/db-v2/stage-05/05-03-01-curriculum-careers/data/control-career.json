@@ -1,0 +1,19 @@
+[
+  {
+    "plan": "rudn-pi-plan-2025",
+    "cohort": 2025,
+    "row": "p2:table1:r23",
+    "title": "Цифровая грамотность, технология программирования",
+    "content": "rudn-pi-rpd-155",
+    "content_sha256": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51",
+    "content_locator": "PDF pp1–3, §2, ОПК-7.3 и ПК-2.2",
+    "outcome": "Умение тестировать результаты кодирования и навыки отладки и тестирования прототипов.",
+    "skill": "test_execution",
+    "role": "programmer",
+    "function": "В/03.4",
+    "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+    "decision": "support_partial",
+    "review": "author_source_checked",
+    "alternative": "Индикатор подтверждает учебную область. Нет прямого доказательства проведения полного цикла проверки на разработанных наборах данных и оценки характеристик."
+  }
+]

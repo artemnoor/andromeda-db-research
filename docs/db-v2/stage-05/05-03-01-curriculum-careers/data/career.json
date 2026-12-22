@@ -78,7 +78,10 @@
       "corroboration": {
         "document": "bm-pe-annotation-2026",
         "locator": "PDF p86, объём и модульное содержание"
-      }
+      },
+      "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+      "content_sha256": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7",
+      "decision": "support_partial"
     },
     {
       "plan": "nn-pip-plan-2025",
@@ -92,7 +95,10 @@
       "role": "programmer",
       "function": "В/03.4",
       "review": "independent_document_sample",
-      "alternative": "Учебные тесты не подтверждают опыт тестирования промышленной системы."
+      "alternative": "Учебные тесты не подтверждают опыт тестирования промышленной системы.",
+      "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+      "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+      "decision": "support_partial"
     },
     {
       "plan": "nn-pip-plan-2025",
@@ -106,7 +112,10 @@
       "role": "programmer",
       "function": "А/04.3",
       "review": "independent_document_sample",
-      "alternative": "Работу с ветками в командной среде и политику поставки следует проверять отдельно."
+      "alternative": "Работу с ветками в командной среде и политику поставки следует проверять отдельно.",
+      "requirement_key": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6",
+      "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+      "decision": "support_partial"
     },
     {
       "plan": "nn-rpis-plan-2025",
@@ -120,7 +129,10 @@
       "role": "system_analyst",
       "function": "B/01.5",
       "review": "independent_document_sample",
-      "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет."
+      "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+      "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+      "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+      "decision": "support_partial"
     },
     {
       "plan": "nn-rpis-plan-2025",
@@ -135,7 +147,9 @@
       "function": "B/05.5",
       "decision": "rejected",
       "review": "independent_document_sample",
-      "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5."
+      "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+      "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+      "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
     },
     {
       "plan": "nn-chem-plan-2025",
@@ -149,7 +163,10 @@
       "role": "chemical_lab",
       "function": "B/02.3",
       "review": "independent_document_sample",
-      "alternative": "Переносится метод. Матрицы конкретного металлургического производства, опыт и тарифный разряд из содержания курса не следуют."
+      "alternative": "Переносится метод. Матрицы конкретного металлургического производства, опыт и тарифный разряд из содержания курса не следуют.",
+      "requirement_key": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82",
+      "content_sha256": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398",
+      "decision": "support_partial"
     }
   ]
 }

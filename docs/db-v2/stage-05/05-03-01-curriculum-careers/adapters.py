@@ -67,6 +67,8 @@ def plx(path, doc):
     ctrl = [i for i in range(3, fact) if i < heads.index("Экспертное") and heads[i]]
     year = int(doc["cohort"])
     output = []
+    codes = {clean(row[1]) for row in data[3:] if clean(row[1]) and clean(row[2])}
+    parents = {code.rpartition(".")[0] for code in codes}
     active_block = "unknown"
     for row_id, cells in enumerate(data[3:], 4):
         if not any(clean(x) for x in cells):
@@ -77,7 +79,7 @@ def plx(path, doc):
             terms = []
             by_term = defaultdict(list)
             for i in ctrl:
-                for semester in split_controls(cells[i]):
+                for semester in dict.fromkeys(split_controls(cells[i])):
                     by_term[semester].append({"label": clean(data[2][i]), "cell": f"{get_column_letter(i+1)}{row_id}"})
             for (n, left), (_, right) in zip(starts, starts[1:]):
                 vals = {(heads[i] or f"column_{i+1}"): number(cells[i])
@@ -92,17 +94,20 @@ def plx(path, doc):
             block = active_block
             group_match = re.match(r"(.+\.ДВ\.\d+)(?:\.(.+))?$", code)
             category = "item" if name and code and marker in ("+", "-") else "header"
+            choice = group_match[1] if group_match and group_match[2] else None
+            option = choice + "." + group_match[2].split(".")[0] if choice else None
             if group_match and not group_match[2]:
                 category = "choice"
+            elif code in parents:
+                category = "option_bundle" if option == code else "header"
             if category == "item" and not terms:
                 category = "unparsed"
-            choice = group_match[1] if group_match and group_match[2] else None
             scope = ("choice" if choice else "optional" if block == "FTD" else
                      "mandatory" if re.match(r"Б[1-3]\.О(?:\.|$)", code) else
                      "plan_required" if marker == "+" and ".ДВ." not in code else "unknown")
             output.append(located(doc, year, place, category=category, code=code,
                 title=name or marker, block=block, kind="research" if "Научно-исследовательская работа" in name else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
-                choice=choice, scope=scope, included_marker=marker,
+                choice=choice, choice_option=option, scope=scope, included_marker=marker,
                 credits=number(cells[fact]), hours=number(cells[hour]), hour_unit="academic",
                 terms=terms, competencies=[k.strip() for k in clean(cells[end]).split(";") if k.strip()] if end < len(cells) else [],
                 method="openpyxl-plx-v1", verification="extracted"))
@@ -223,5 +228,8 @@ def itmo_public_grid(path, doc):
 
 
 def extract(path: Path, doc):
+    if doc["adapter"] == "rudn_pdf":
+        from rudn_adapter import rudn_pdf
+        return rudn_pdf(path, doc)
     adapter = {"plx": plx, "bmstu_pdf": bmstu_pdf, "itmo_grid": itmo_public_grid}[doc["adapter"]]
     return adapter(path, doc)
