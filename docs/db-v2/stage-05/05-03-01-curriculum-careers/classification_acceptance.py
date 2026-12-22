@@ -4,6 +4,7 @@ import argparse
 import secrets
 import sys
 import tempfile
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
@@ -13,12 +14,13 @@ from alembic import command
 from alembic.config import Config
 from andromeda_db2.bootstrap import create_test_login
 from andromeda_db2.curriculum import BinarySource, CurriculumClient
+from psycopg.errors import ForeignKeyViolation
+from sqlalchemy.engine import URL
+
 from historical import taxonomy_sources
 from lab import write_json
 from model import canonical
 from product_validation import academic_versions, add_org, demand
-from psycopg.errors import ForeignKeyViolation
-from sqlalchemy.engine import URL
 
 
 def register_taxonomies(db, org, tokens, product, roles, seed_provenance):
@@ -264,12 +266,8 @@ def controls(db, product, setup_roles, seed_provenance):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--product", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-    product = args.product.resolve()
+@contextmanager
+def isolated_database(product):
     demand(
         product not in Path(andromeda_db2.__file__).resolve().parents,
         "install the SDK outside the checkout",
@@ -317,11 +315,19 @@ def main():
             db = TestDatabase(
                 cluster.admin_dsn(name), name, dsns, deployed["migrator_dsn"]
             )
-            write_json(
-                args.out, controls(db, product, setup_org_roles, seed_provenance)
-            )
+            yield db, setup_org_roles, seed_provenance
         finally:
             cluster.stop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    product = args.product.resolve()
+    with isolated_database(product) as (db, setup_roles, seed_provenance):
+        write_json(args.out, controls(db, product, setup_roles, seed_provenance))
 
 
 if __name__ == "__main__":
