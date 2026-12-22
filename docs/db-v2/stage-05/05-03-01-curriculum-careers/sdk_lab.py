@@ -21,6 +21,7 @@ from andromeda_db2.extensions import Contract, value_at
 from andromeda_db2.sources import CapturedFile
 
 from atomic_import import import_document, install as install_experiment, require, scalar, tokens_for
+from career_catalog import EvidenceCatalog
 from lab import documents, load, programs, reviewed, source_file, write_json
 from model import digest, evaluate, route_query
 
@@ -85,9 +86,25 @@ def checked_career(release, ledger):
     return paths
 
 
-def read_active_career(reader, token, org_id, ledger):
-    release = pub.read_active_release(reader, token, org_id, CHANNEL)
-    return release, checked_career(release, ledger)
+def read_active_career(reader, token, org_id, catalog):
+    with catalog.current() as (_, ledger):
+        release = pub.read_active_release(reader, token, org_id, CHANNEL)
+        if release is None:
+            raise StaleCareer("no active career release")
+        return release, checked_career(release, ledger)
+
+
+def publish_career(editor, review, reader, tokens, oid, key, catalog):
+    release = pub.publish_release(editor, tokens["editor"], review, tokens["reviewer"], oid,
+                                  CHANNEL, key, valid_on=DAY, policy_key=SCHEMA.kind, policy_version="1",
+                                  activate=False)
+    if release["validation"]["status"] != "passed":
+        raise RuntimeError(f"release validation: {release['validation']}")
+    with catalog.current() as (_, ledger):
+        candidate = pub.read_release(reader, tokens["reader"], release["release_id"])
+        checked_career(candidate, ledger)
+        pub.activate_release(editor, tokens["editor"], release["release_id"], "checked career snapshot")
+    return release
 
 
 class InjectedBatchAbort(Exception):
@@ -111,7 +128,7 @@ def after_commit_isolation(fixture, attempts, restart):
     return len(before)
 
 
-def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
+def experiment(fixture, raw, control, inputs, new_raw=None, restart=None, *, career_catalog):
     from remediation_helpers import make_org
 
     require(version("andromeda-db2") == "0.3.0.dev10", "unexpected SDK version")
@@ -129,6 +146,8 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
     source_index = {x["id"]: x for x in documents(control, new_raw is not None)}
     catalog = programs(control, new_raw is not None)
     ledger = reviewed(raw, control, new_raw)
+    require(career_catalog.commit(ledger.inputs, expected_revision=0) == 1, "initial catalog was not persisted")
+    pending_revocation = None
     organization = {key: make_org(fixture, key) for key in grouped}
     for org in organization.values():
         org["curriculum_tokens"] = tokens_for(fixture, org)
@@ -167,21 +186,15 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
                 run_id=initial["receipt"]["run_id"], quarantined=initial["quarantine"], edition_count=len(entries),
                 replayed=repeated["replayed"], duration_ms=initial["duration_ms"], replay_ms=repeated["duration_ms"]))
         with fixture.connect("editor", autocommit=True) as editor, fixture.connect("reviewer", autocommit=True) as review, fixture.connect("reader", autocommit=True) as reader:
-            def publish(key, current=ledger):
-                release = pub.publish_release(editor, tokens["editor"], review, tokens["reviewer"], oid,
-                            CHANNEL, key, valid_on=DAY, policy_key=SCHEMA.kind, policy_version="1", activate=False)
-                if release["validation"]["status"] != "passed":
-                    raise RuntimeError(f"release validation: {release['validation']}")
-                candidate = pub.read_release(reader, tokens["reader"], release["release_id"])
-                checked_career(candidate, current)
-                pub.activate_release(editor, tokens["editor"], release["release_id"], "checked career snapshot")
-                return release
+            def publish(key):
+                return publish_career(editor, review, reader, tokens, oid, key, career_catalog)
+
             first = publish(f"curr-first-{org_key}")
             release_id = first["release_id"]
             launch = perf_counter()
             old_view = pub.read_release(reader, tokens["reader"], release_id)
             releases_read.append((tokens["reader"], old_view))
-            active, active_career = read_active_career(reader, tokens["reader"], oid, ledger)
+            active, active_career = read_active_career(reader, tokens["reader"], oid, career_catalog)
             require(active["id"] == old_view["id"] == release_id, "release did not activate")
             samples = []
             cached_paths = []
@@ -210,12 +223,16 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
                 active_fields = next(fields for fields in active_career.values() if fields["plan_key"] == "nn-rpis:plan"
                                      and fields["cohort"] == 2025)
                 require(evidence["release_routes"] == release_routes(active_fields), "active and historical route differ")
-                evidence["revoked_live_gate"] = revoke_live(ledger, (raw, new_raw), reader, tokens["reader"],
-                    oid, old_view, details, publish)
+                source = source_index["nn-rpis-plan-2025"]
+                entries = by_doc[source["id"]]
+                context = (org, raw, source, entries, catalog)
+                prior = {f"{entry['plan']}:{entry['cohort']}": stored[f"{entry['plan']}:{entry['cohort']}"]["version_id"]
+                         for entry, _ in entries}
+                pending_revocation = (oid, tokens, old_view, details, context, prior)
             if "nn-pip-plan-2025" in by_doc:
                 doc = source_index["nn-pip-plan-2025"]
                 evidence["synthetic_history"] = replay_history(fixture, org, raw, doc, by_doc[doc["id"]], catalog,
-                    ledger, stored, reader, tokens, release_id, old_view, publish)
+                    ledger, stored, reader, tokens, release_id, old_view, publish, career_catalog)
             other = next((o for k, o in organization.items() if k != org_key), None)
             if other:
                 try:
@@ -228,6 +245,9 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
     imported_documents = {key for by_doc in grouped.values() for key in by_doc}
     if restart and control and original_documents <= imported_documents:
         evidence["stored_projection"] = evaluate_released(fixture, releases_read, raw, original_documents)
+        if new_raw is not None and imported_documents > original_documents:
+            evidence["current_projection"] = evaluate_released(fixture, releases_read, raw,
+                                                                imported_documents, new_raw=new_raw)
     if restart:
         # Some editions have acquired a successor by now. Explicit historical
         # replay must still return its original receipt and no side effects.
@@ -235,24 +255,26 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
         evidence["stress"] = {"all_supply_rollbacks": len(import_attempts), "post_restart_supplies": len(import_attempts),
                               "concurrent_replays_per_supply": 2, "table_count": count,
                               "operation": "PostgreSQL stop/start on the same isolated database"}
+    if pending_revocation is not None:
+        evidence["revoked_live_gate"] = revoke_live(fixture, career_catalog, ledger, *pending_revocation)
     return evidence
 
 
-def evaluate_released(fixture, releases_read, raw, original_documents):
+def evaluate_released(fixture, releases_read, raw, included_documents, *, new_raw=None):
     from impact import run
     from model import compare_vectors
 
     pairs, paths = [], {}
-    ledger = reviewed(raw, True)
+    ledger = reviewed(raw, True, new_raw)
     for _token, snapshot in releases_read:
         for fields in checked_entries(snapshot):
             row = json.loads(fields["payload"])
-            if row["edition"]["document"] not in original_documents:
+            if row["edition"]["document"] not in included_documents:
                 continue
             pairs.append((row["edition"], row["records"]))
             paths[row["edition"]["id"]] = json.loads(fields["career_payload"])
     pairs.sort(key=lambda item: (item[0]["document"], item[0]["cohort"] or 0))
-    impact = run(pairs, ledger, raw, repeat=3, released=paths)
+    impact = run(pairs, ledger, raw, repeat=3, released=paths, new_raw=new_raw)
     tsu = next(rows for edition, rows in pairs if edition["document"] == "tsu-pe-2025")
     item = next(row for row in tsu if row["credits"] == 17 and "Практикум по программной инженерии" in row["title"])
     reduced = [r for r in tsu if r is not item]
@@ -266,9 +288,7 @@ def evaluate_released(fixture, releases_read, raw, original_documents):
     return {"tsu_removed": difference["removed"], "history_equal": True, "impact": impact}
 
 
-def revoke_live(ledger, roots, reader, token, oid, historical, fields, publish):
-    from career_evidence import ReviewedEvidence
-
+def revoke_live(fixture, catalog, ledger, oid, tokens, historical, fields, context, prior):
     data = ledger.inputs
     paths = json.loads(fields["career_payload"])
     target = next(p for p in paths if p["state"] == "reasoned" and p["requirement"]["function"] == "B/01.5")
@@ -276,24 +296,40 @@ def revoke_live(ledger, roots, reader, token, oid, historical, fields, publish):
     old = target["basis"]["event"]
     events.append(dict(old, sequence=max(e["sequence"] for e in events)+1,
                       status="revoked", review="synthetic acceptance-only withdrawal"))
-    current = ReviewedEvidence(**data, raw=roots)
+    revision = catalog.commit(data, expected_revision=1)
     edition = json.loads(fields["payload"])["edition"]
-    new = evaluate(edition, current)
+    with catalog.current() as (observed_revision, current):
+        require(observed_revision == revision, "persisted catalog revision not found")
+        new = evaluate(edition, current)
     after = next(p for p in new if p["basis"] and p["basis"]["decision_id"] == target["basis"]["decision_id"])
     require(after["state"] == "revoked", "withdrawn decision remains current")
-    for action in (lambda: read_active_career(reader, token, oid, current),
-                   lambda: publish("synthetic-stale-candidate", current)):
-        try:
-            action()
-        except StaleCareer:
-            pass
-        else:
-            raise RuntimeError("stale career accepted")
-    require(pub.read_active_release(reader, token, oid, CHANNEL)["id"] == historical["id"],
-            "stale release replaced the active pointer")
-    require(pub.read_release(reader, token, historical["id"]) == historical, "historical release changed")
+    token = tokens["reader"]
+    with (fixture.connect("editor", autocommit=True) as editor,
+          fixture.connect("reviewer", autocommit=True) as review,
+          fixture.connect("reader", autocommit=True) as reader):
+        active_id = pub.read_active_release(reader, token, oid, CHANNEL)["id"]
+        for action in (lambda: read_active_career(reader, token, oid, catalog),
+                       lambda: publish_career(editor, review, reader, tokens, oid, "synthetic-stale-candidate", catalog)):
+            try:
+                action()
+            except StaleCareer:
+                pass
+            else:
+                raise RuntimeError("stale career accepted")
+        require(pub.read_active_release(reader, token, oid, CHANNEL)["id"] == active_id,
+                "stale release replaced the active pointer")
+        refreshed = import_document(fixture, *context, current, previous=prior,
+                                    revision_key=f"synthetic-career-catalog-{revision}")
+        require(not refreshed["replayed"], "existing plan did not get a fresh career version")
+        published = publish_career(editor, review, reader, tokens, oid, f"career-catalog-{revision}", catalog)
+        latest, projections = read_active_career(reader, token, oid, catalog)
+        require(latest["id"] == published["release_id"], "refreshed career did not become active")
+        current_paths = json.loads(projections[edition["id"]]["career_payload"])
+        require(after in current_paths and target not in current_paths, "refreshed release retains withdrawn basis")
+        require(pub.read_release(reader, token, historical["id"]) == historical, "historical release changed")
     return {"current_state": after["state"], "active_career_blocked": True, "activation_blocked": True,
-            "historical_state": target["state"], "historical_manifest_unchanged": True, "synthetic": True}
+            "historical_state": target["state"], "historical_manifest_unchanged": True, "synthetic": True,
+            "catalog_revision": revision, "refreshed_release_active": True}
 
 
 def stable_import(result):
@@ -322,7 +358,7 @@ def release_routes(fields):
 
 
 def replay_history(fixture, org, raw, doc, entries, catalog, ledger, stored,
-                   reader, tokens, first_id, first_view, publish):
+                   reader, tokens, first_id, first_view, publish, career_catalog):
     from copy import deepcopy
     from hashlib import sha256
     from adapters import extract
@@ -360,7 +396,7 @@ def replay_history(fixture, org, raw, doc, entries, catalog, ledger, stored,
                      valid_on=DAY, known_at=datetime.fromisoformat(changed["recorded_at"]))
     require(pub.read_release(reader, tokens["reader"], first_id) == first_view and before == original_view,
             "old release or fields changed")
-    require(read_active_career(reader, tokens["reader"], oid, ledger)[0]["id"] == second["release_id"],
+    require(read_active_career(reader, tokens["reader"], oid, career_catalog)[0]["id"] == second["release_id"],
             "successor release did not activate")
     require(before["canonical_json"]["fields"]["source_sha"] != after["canonical_json"]["fields"]["source_sha"],
             "successor source did not change")
@@ -395,9 +431,10 @@ def main():
     import andromeda_db2
 
     require(product not in Path(andromeda_db2.__file__).resolve().parents, "SDK resolved to product checkout")
+    first_document = next(d for d in documents(args.control, args.new_raw is not None) if d["id"] == requested[0])
+    source_root = args.new_raw if first_document.get("corpus") == "holdout" else args.raw
     try:
-        CapturedFile.read(source_file(args.raw, next(
-            d for d in documents(args.control, args.new_raw is not None) if d["id"] == requested[0])),
+        CapturedFile.read(source_file(source_root, first_document),
             supplier="probe", dataset="curriculum", edition="v1",
             observed_at=datetime.now(UTC))
     except ValueError as error:
@@ -429,7 +466,9 @@ def main():
                     subprocess.run([cluster._bin("pg_ctl"), "-D", str(cluster.data), "-l", str(cluster.log),
                                     "-w", "start"], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=90)
             evidence = experiment(fixture, args.raw, args.control, requested, args.new_raw,
-                                  restart=restart if args.stress else None)
+                                  restart=restart if args.stress else None,
+                                  career_catalog=EvidenceCatalog(Path(home) / "review-catalog.sqlite",
+                                                                 (args.raw, args.new_raw)))
             evidence["capture_file_counterexample"] = capture_limit
             write_json(args.out, evidence)
         finally:

@@ -9,23 +9,20 @@ from time import perf_counter
 
 from career_evidence import ReviewedEvidence, decision_key
 from lab import load, reviewed, source_file, write_json
-from model import choice_rules, digest, route_query, source_adapter
+from model import digest, route_query
+from projection_index import ProjectionIndex
 
 
 def enumerate_pairs(pairs, ledger, requests):
     routes = {e["id"]: rows for e, rows in pairs}
-    inputs = {id_: (request, choice_rules(routes[id_], source_adapter(routes[id_])))
-              for id_, request in requests.items() if id_ in routes}
-    targets = {}
-    for pair, edition in ledger.pairs(pairs):
-        route = requests.get(edition["id"])
-        route_inputs = inputs.get(edition["id"])
-        targets[pair] = (edition, routes[edition["id"]], route, digest([ledger.pair_inputs(edition, pair[1]), route_inputs]))
-    return targets
+    if len(routes) != len(pairs):
+        raise ValueError("duplicate career edition")
+    return {pair: (edition, routes[edition["id"]], requests.get(edition["id"]))
+            for pair, edition in ledger.pairs(pairs)}
 
 
 def calculate(ledger, key, target):
-    edition, rows, request, _ = target
+    edition, rows, request = target
     values = ledger.evaluate_pair(edition, key[1])
     return {"program": values, "route": route_query(edition, rows, values, request) if request is not None else None}
 
@@ -39,16 +36,9 @@ def as_records(view):
     return [{"key": pair, "value": view[pair]} for pair in sorted(view)]
 
 
-def differences(previous, old_targets, new_targets):
-    deleted = previous.keys() - new_targets.keys()
-    recompute = {key for key, target in new_targets.items()
-                 if key not in old_targets or target[-1] != old_targets[key][-1]}
-    return recompute, deleted
-
-
-def update(previous, new_targets, ledger, recompute, deleted):
+def update(previous, new_index, ledger, recompute, deleted):
     result = {key: v for key, v in previous.items() if key not in deleted and key not in recompute}
-    result.update({key: calculate(ledger, key, new_targets[key]) for key in recompute})
+    result.update({key: calculate(ledger, key, new_index.target(key)) for key in recompute})
     changed = {key for key in recompute if key not in previous or previous[key] != result[key]} | deleted
     return result, changed
 
@@ -59,14 +49,14 @@ def measurements(samples):
                 "max_ms": round(max(s[k] for s in samples), 4)} for k in samples[0]}
 
 
-def trial(pairs, ledger, requests, initial, old_targets, output, repeat):
+def trial(pairs, ledger, requests, initial, old_index, output, repeat):
     samples = []
     for _ in range(repeat):
         start = perf_counter()
-        targets = enumerate_pairs(pairs, ledger, requests)
-        recomputed, deleted = differences(initial, old_targets, targets)
+        index = ProjectionIndex(pairs, ledger, requests)
+        recomputed, deleted = index.changes_since(old_index)
         discovered = perf_counter()
-        result, changed = update(initial, targets, ledger, recomputed, deleted)
+        result, changed = update(initial, index, ledger, recomputed, deleted)
         computed = perf_counter()
         write_json(output, as_records(result))
         written = perf_counter()
@@ -79,7 +69,9 @@ def trial(pairs, ledger, requests, initial, old_targets, output, repeat):
     def describe(keys):
         return [{"edition": key[0], "function": (result if key in result else initial)[key]["program"][0]
                  ["requirement"]["function"], "requirement": key[1]} for key in sorted(keys)]
-    return dict(checked=len(targets.keys() | old_targets.keys()), recomputed=describe(recomputed), deleted=describe(deleted),
+    return dict(checked=index.pair_union_size(old_index),
+                dependency_keys_checked=index.dependency_union_size(old_index),
+                recomputed=describe(recomputed), deleted=describe(deleted),
                 changed=describe(changed), unchanged=len(result)-len(changed-deleted),
                 repetitions=repeat, timings=measurements(samples), digest=digest(as_records(result)))
 
@@ -88,17 +80,18 @@ def selection(document, group, row):
     return {group: [next(r["locator"] for r in document if r["locator"].startswith(f"План!A{row}:"))]}
 
 
-def run(pairs, ledger, raw, repeat=5, released=None):
+def run(pairs, ledger, raw, repeat=5, released=None, new_raw=None):
     """Apply synthetic deltas to independently verified snapshots of actual plans and RPDs."""
     original = ledger.inputs
     rp, rp_rows = next((e,r) for e,r in pairs if e["document"] == "nn-rpis-plan-2025")
     group = "Б1.В.ДВ.02"
     requests = {rp["id"]: selection(rp_rows, group, 66)}
+    old_index = ProjectionIndex(pairs, ledger, requests)
     old_targets = enumerate_pairs(pairs, ledger, requests)
     initial = {key: calculate(ledger, key, v) for key,v in old_targets.items()}
     if released is not None:
         reconstructed = {}
-        for key,(edition, rows, request, _) in old_targets.items():
+        for key,(edition, rows, request) in old_targets.items():
             snapshot = [p for p in released[key[0]] if digest(p["requirement"]) == key[1]]
             reconstructed[key] = {"program": snapshot, "route": route_query(edition, rows, snapshot, request)
                                   if request is not None else None}
@@ -119,9 +112,9 @@ def run(pairs, ledger, raw, repeat=5, released=None):
             if mutate is not None:
                 mutate(data)
             started = perf_counter()
-            snapshot = ReviewedEvidence(**data, raw=(fresh, raw))
+            snapshot = ReviewedEvidence(**data, raw=(fresh, raw, new_raw))
             verification_ms = (perf_counter()-started)*1000
-            tests[name] = trial(changed_pairs, snapshot, selected, initial, old_targets, directory/"projection.json", repeat)
+            tests[name] = trial(changed_pairs, snapshot, selected, initial, old_index, directory/"projection.json", repeat)
             tests[name]["source_verification_ms"] = round(verification_ms, 4)
 
         def annotation(data):
@@ -174,11 +167,12 @@ def run(pairs, ledger, raw, repeat=5, released=None):
         check("remove_teaching_claim", lambda data: data["links"]["teaching"].pop(position))
         omitted = deepcopy(original)
         omitted["links"]["teaching"].pop(position)
-        missing_ledger = ReviewedEvidence(**omitted, raw=raw)
+        missing_ledger = ReviewedEvidence(**omitted, raw=(raw, new_raw))
+        missing_index = ProjectionIndex(pairs, missing_ledger, requests)
         missing_targets = enumerate_pairs(pairs, missing_ledger, requests)
         missing_view = {key: calculate(missing_ledger, key, v) for key,v in missing_targets.items()}
         tests["restore_observed_approved_claim"] = trial(pairs, ledger, requests, missing_view,
-            missing_targets, directory/"projection.json", repeat)
+            missing_index, directory/"projection.json", repeat)
 
         def add_claim(data):
             created = data["links"]["teaching"][position].copy()
@@ -217,6 +211,8 @@ def run(pairs, ledger, raw, repeat=5, released=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw", type=Path, required=True)
+    p.add_argument("--new-raw", type=Path)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    write_json(args.out, run(load(args.raw, True), reviewed(args.raw, True), args.raw))
+    write_json(args.out, run(load(args.raw, True, new_raw=args.new_raw),
+                             reviewed(args.raw, True, args.new_raw), args.raw, new_raw=args.new_raw))

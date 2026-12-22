@@ -66,7 +66,7 @@ class ReviewedEvidence:
         requirements = self._requirements = {digest(req): req for req in links["requirements"]}
         if len(requirements) != len(links["requirements"]):
             raise ValueError("duplicate exact requirement")
-        self._candidates = defaultdict(list)
+        self._candidates = defaultdict(lambda: defaultdict(list))
         self._availability = {}
         self._active = {}
         sequences = set()
@@ -105,7 +105,7 @@ class ReviewedEvidence:
                 raise ValueError("missing referenced document")
             key = decision_key(claim, req)
             material = basis(claim, req, by_id, taxonomy)
-            self._candidates[claim["plan"], claim["cohort"], claim["requirement_key"]].append(
+            self._candidates[claim["plan"], claim["cohort"]][claim["requirement_key"]].append(
                 (key, material, tuple(documents)))
         for key in sorted(references):
             doc = by_id.get(key, {})
@@ -122,17 +122,18 @@ class ReviewedEvidence:
                 self._availability[key] = "bytes_verified"
             else:
                 self._availability[key] = "bytes_unavailable"
+        self._requirement_inputs = {key: {
+            "requirement": req, "work": source_version(by_id[req["document"]]),
+            "classification": taxonomy_skill(taxonomy, req["skill"]), "rule": RULE,
+        } for key, req in requirements.items()}
 
     @property
     def inputs(self):
         return json.loads(canonical(self._data))
 
-    def pair_inputs(self, edition, key):
-        """Actual dependencies of one pair, including missing and revoked grounds."""
-        req = self._requirements[key]
-        elements = {r["locator"]: r for r in edition["elements"]}
+    def _candidate_inputs(self, edition, records, elements):
         candidates = []
-        for decision_id, chain, documents in self._candidates.get((edition["document"], edition["cohort"], key), []):
+        for decision_id, chain, documents in records:
             claim = chain["claim"]
             element = elements.get(claim["row"])
             event = self._active.get(decision_id)
@@ -149,10 +150,26 @@ class ReviewedEvidence:
                 "row_sha256": row_sha256,
                 "element": {k: element.get(k) for k in ("locator", "title", "code", "scope", "choice", "choice_option")}
                            | {"semesters": [t["semester"] for t in element["terms"]]} if element else None})
-        return json.loads(canonical({"program": edition["program"], "cohort": edition["cohort"], "edition": edition["id"],
-                "requirement": req, "work": source_version(self._sources[req["document"]]),
-                "classification": taxonomy_skill(self._data["taxonomy"], req["skill"]),
-                "candidates": candidates, "rule": RULE}))
+        return candidates
+
+    def requirement_dependencies(self):
+        return {key: digest(inputs) for key, inputs in self._requirement_inputs.items()}
+
+    def candidate_dependencies(self, edition):
+        groups = self._candidates.get((edition["document"], edition["cohort"]), {})
+        elements = {r["locator"]: r for r in edition["elements"]} if groups else {}
+        return {key: digest(self._candidate_inputs(edition, records, elements))
+                for key, records in groups.items()}
+
+    def pair_inputs(self, edition, key):
+        """Actual dependencies of one pair, including missing and revoked grounds."""
+        groups = self._candidates.get((edition["document"], edition["cohort"]), {})
+        records = groups.get(key, ())
+        elements = {r["locator"]: r for r in edition["elements"]} if records else {}
+        return json.loads(canonical({
+            "program": edition["program"], "cohort": edition["cohort"], "edition": edition["id"],
+            **self._requirement_inputs[key], "candidates": self._candidate_inputs(edition, records, elements),
+        }))
 
     def evaluate_pair(self, edition, key):
         values = self.pair_inputs(edition, key)
