@@ -1,0 +1,49 @@
+{
+  "audit_and_historical_sha256": {
+    "audit": "f683b9c6b92523b0e9939933f0a44071937b30f4a5455e75ecc08f6430f3bd2c",
+    "historical": "3ee2bda8cdf8d8a794f57a5385c7b304cd48159fa51bb68fb9bb1288c4ef3c3b"
+  },
+  "fresh_source_semantics_equal": true,
+  "identical_canonical_sdk_releases": {
+    "bm": "128e3425fbf0c4fe3d994c5663d04fd3d4cec08b0531692e424720324a235a10",
+    "it": "5c316a022606848f45db9f4647e945df0b2372a191d7933163b42e563221e677",
+    "nn": "7ab2dd26ab91216f15f7bb68121b190f92f8067ea8f24c87940819f889f3055f",
+    "rudn": "b2d282a2b780c66d3c4330896cb2f6a7232edf78bb740f85a1d165bc13a36c44",
+    "tsu": "775de35a41fa8556b2f482d72ec3d0990009c2e16c7abb3a81d83407c38e1f1a"
+  },
+  "non_comparable_fields": [
+    "timings",
+    "run_id",
+    "release_id",
+    "manifest digest containing database UUIDs"
+  ],
+  "product_clone": "GitHub clean clone at the accepted branch",
+  "product_integration_tests": 32,
+  "product_tested_sha": "2ce3966f9b9c5c44b888082d667a570022b84d96",
+  "python_tests_per_run": 12,
+  "query_examples": {
+    "forward_cohort": 2025,
+    "forward_program": "nn-pip",
+    "forward_roles": [
+      "programmer",
+      "system_analyst",
+      "chemical_lab"
+    ],
+    "reverse_programs_with_reasoned_match": [
+      "bm-pe",
+      "nn-pip",
+      "rudn-pi"
+    ]
+  },
+  "research_clone": "local clean clone --no-local",
+  "research_tested_sha": "28a68e07ad77e14ccae2ce6530ce444b1e98b30d",
+  "wheel": {
+    "accepted_sha256": "7af5080f14ad52377272b4fd29d811333d0fc0827957109bdeca7baac2fa0e77",
+    "changed_metadata": [
+      "andromeda_db2-0.3.0.dev10.dist-info/RECORD",
+      "andromeda_db2-0.3.0.dev10.dist-info/WHEEL"
+    ],
+    "files": 169,
+    "fresh_sha256": "08d084dfef9906f9d5762dc8012ad07f4af996c75aa817869010ef6d1759382b"
+  }
+}

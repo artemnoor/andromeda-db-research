@@ -1,0 +1,265 @@
+{
+  "assessment_totals": {
+    "additional_noncredit": [],
+    "basis": "publisher_counted_markers",
+    "by_semester": {
+      "1": {
+        "credits": 30,
+        "hours": null
+      },
+      "2": {
+        "credits": 30,
+        "hours": null
+      },
+      "3": {
+        "credits": 30,
+        "hours": null
+      },
+      "4": {
+        "credits": 30,
+        "hours": null
+      },
+      "5": {
+        "credits": 30,
+        "hours": null
+      },
+      "6": {
+        "credits": 30,
+        "hours": null
+      },
+      "7": {
+        "credits": 30,
+        "hours": null
+      },
+      "8": {
+        "credits": 30,
+        "hours": null
+      }
+    },
+    "observed_hour_subtotals": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null
+    },
+    "plan_sum": {
+      "credits": 240,
+      "hours": 9256
+    },
+    "unknown_groups": [
+      "Б1.В.ДВ.01",
+      "Б1.В.ДВ.02"
+    ],
+    "unknown_items": []
+  },
+  "blocks": {
+    "discipline": 81,
+    "gia": 2,
+    "optional": 2,
+    "practice": 1,
+    "research": 2
+  },
+  "choice": {
+    "Б1.В.ДВ.01": {
+      "evidence": "p3:table1:r18",
+      "maximum": null,
+      "minimum": null,
+      "options": [
+        "p3:table1:r19"
+      ],
+      "status": "unknown"
+    },
+    "Б1.В.ДВ.02": {
+      "evidence": "p3:table1:r20",
+      "maximum": null,
+      "minimum": null,
+      "options": [
+        "p3:table1:r21"
+      ],
+      "status": "unknown"
+    },
+    "Б1.В.ДВ.03": {
+      "evidence": "p3:table1:r22",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r23",
+        "p3:table1:r24",
+        "p3:table1:r25",
+        "p3:table1:r26",
+        "p3:table1:r27"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.В.ДВ.04": {
+      "evidence": "p3:table1:r28",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r29",
+        "p3:table1:r30"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.В.ДВ.05": {
+      "evidence": "p3:table1:r31",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r32",
+        "p3:table1:r33"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.В.ДВ.06": {
+      "evidence": "p3:table1:r34",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r35",
+        "p3:table1:r36"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.В.ДВ.07": {
+      "evidence": "p3:table1:r37",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r38",
+        "p3:table1:r39"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.В.ДВ.08": {
+      "evidence": "p3:table1:r40",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r41",
+        "p4:table1:r4",
+        "p4:table1:r9",
+        "p4:table1:r14"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.О.01.ДВ.01": {
+      "evidence": "p2:table1:r27",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p2:table1:r28",
+        "p2:table1:r29"
+      ],
+      "status": "inferred_local_budget"
+    },
+    "Б1.О.02.ДВ.01": {
+      "evidence": "p3:table1:r14",
+      "maximum": 1,
+      "minimum": 1,
+      "options": [
+        "p3:table1:r15",
+        "p3:table1:r16"
+      ],
+      "status": "inferred_local_budget"
+    }
+  },
+  "cohort": 2026,
+  "coordinates": 118,
+  "document": "rudn-fresh-2026",
+  "extract_ms": 2958.022,
+  "observed_totals": [
+    {
+      "credits": 207,
+      "hours": 8068,
+      "locator": "p2:table1:r4",
+      "term_vector": [
+        [
+          1,
+          30,
+          null
+        ],
+        [
+          2,
+          30,
+          null
+        ],
+        [
+          3,
+          30,
+          null
+        ],
+        [
+          4,
+          30,
+          null
+        ],
+        [
+          5,
+          30,
+          null
+        ],
+        [
+          6,
+          27,
+          null
+        ],
+        [
+          7,
+          30,
+          null
+        ]
+      ],
+      "title": "Блок 1.Дисциплины (модули)"
+    },
+    {
+      "credits": 21,
+      "hours": 756,
+      "locator": "p4:table1:r19",
+      "term_vector": [
+        [
+          6,
+          3,
+          null
+        ],
+        [
+          8,
+          18,
+          null
+        ]
+      ],
+      "title": "Блок 2.Практика"
+    },
+    {
+      "credits": 12,
+      "hours": 432,
+      "locator": "p4:table1:r26",
+      "term_vector": [
+        [
+          8,
+          12,
+          null
+        ]
+      ],
+      "title": "Блок 3.Государственная итоговая аттестация"
+    }
+  ],
+  "occurrences": 116,
+  "organization": "rudn",
+  "program": "rudn-fresh",
+  "published_course_hours": [],
+  "rows": {
+    "choice": 10,
+    "header": 16,
+    "item": 88,
+    "option_bundle": 4
+  },
+  "semantic_digest": "66eb9f726701bd6b7ba17f101dcfb7fca3b603b2f01632c7578813569ca32971",
+  "status": "parsed",
+  "unresolved": [],
+  "with_control": 0
+}

@@ -1,0 +1,779 @@
+{
+  "choice_example": {
+    "group": "Б1.В.ДВ.02",
+    "options": [
+      "План!A66:CY66",
+      "План!A67:CY67"
+    ],
+    "plan": "nn-rpis-plan-2025",
+    "result": "incompatible"
+  },
+  "metrics": [
+    {
+      "cohort": 2025,
+      "coordinates": 86,
+      "document": "bm-ai-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 68
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p5:table1:r38",
+        "p5:table1:r41"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 87,
+      "document": "bm-ai-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 69
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p2:table1:r38",
+        "p2:table1:r41"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2023,
+      "coordinates": 88,
+      "document": "bm-ivt-plan-2026",
+      "occurrences": 97,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 15,
+        "item": 71
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p8:table1:r42",
+        "p8:table1:r45"
+      ],
+      "unresolved": [],
+      "with_control": 97
+    },
+    {
+      "cohort": 2024,
+      "coordinates": 87,
+      "document": "bm-ivt-plan-2026",
+      "occurrences": 97,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 15,
+        "item": 70
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p5:table1:r40",
+        "p5:table1:r43"
+      ],
+      "unresolved": [],
+      "with_control": 97
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 87,
+      "document": "bm-ivt-plan-2026",
+      "occurrences": 97,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 15,
+        "item": 70
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p2:table1:r40",
+        "p2:table1:r43"
+      ],
+      "unresolved": [],
+      "with_control": 97
+    },
+    {
+      "cohort": 2023,
+      "coordinates": 87,
+      "document": "bm-pe-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 69
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p11:table1:r39",
+        "p11:table1:r42"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2024,
+      "coordinates": 86,
+      "document": "bm-pe-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 68
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p8:table1:r38",
+        "p8:table1:r41"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 86,
+      "document": "bm-pe-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 68
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p5:table1:r38",
+        "p5:table1:r41"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 87,
+      "document": "bm-pe-plan-2026",
+      "occurrences": 95,
+      "organization": "bm",
+      "rows": {
+        "choice": 2,
+        "header": 16,
+        "item": 69
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p2:table1:r38",
+        "p2:table1:r41"
+      ],
+      "unresolved": [],
+      "with_control": 95
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 95,
+      "document": "bm-top-plan",
+      "occurrences": 100,
+      "organization": "bm",
+      "rows": {
+        "choice": 4,
+        "header": 15,
+        "item": 76
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "p2:table1:r44",
+        "p2:table1:r46",
+        "p2:table1:r49",
+        "p2:table1:r52"
+      ],
+      "unresolved": [],
+      "with_control": 100
+    },
+    {
+      "cohort": null,
+      "coordinates": 80,
+      "document": "it-ai360-plan",
+      "occurrences": 0,
+      "organization": "it",
+      "rows": {
+        "public_outline": 80
+      },
+      "status": "outline",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 0
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 83,
+      "document": "nn-chem-plan-2025",
+      "occurrences": 77,
+      "organization": "nn",
+      "rows": {
+        "choice": 4,
+        "header": 21,
+        "item": 58
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 76
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 83,
+      "document": "nn-chem-plan-2026",
+      "occurrences": 77,
+      "organization": "nn",
+      "rows": {
+        "choice": 4,
+        "header": 21,
+        "item": 58
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 76
+    },
+    {
+      "cohort": 2024,
+      "coordinates": 80,
+      "document": "nn-is-plan-2024",
+      "occurrences": 79,
+      "organization": "nn",
+      "rows": {
+        "choice": 4,
+        "header": 13,
+        "item": 63
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 78
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 80,
+      "document": "nn-is-plan-2025",
+      "occurrences": 79,
+      "organization": "nn",
+      "rows": {
+        "choice": 4,
+        "header": 13,
+        "item": 63
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 78
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 80,
+      "document": "nn-is-plan-2026",
+      "occurrences": 79,
+      "organization": "nn",
+      "rows": {
+        "choice": 4,
+        "header": 13,
+        "item": 63
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 78
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 95,
+      "document": "nn-pip-plan-2025",
+      "occurrences": 99,
+      "organization": "nn",
+      "rows": {
+        "choice": 8,
+        "header": 10,
+        "item": 77
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 98
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 85,
+      "document": "nn-pip-plan-2026",
+      "occurrences": 89,
+      "organization": "nn",
+      "rows": {
+        "choice": 3,
+        "header": 10,
+        "item": 72
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 88
+    },
+    {
+      "cohort": 2024,
+      "coordinates": 85,
+      "document": "nn-rpis-plan-2024",
+      "occurrences": 89,
+      "organization": "nn",
+      "rows": {
+        "choice": 3,
+        "header": 10,
+        "item": 72
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 88
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 86,
+      "document": "nn-rpis-plan-2025",
+      "occurrences": 90,
+      "organization": "nn",
+      "rows": {
+        "choice": 3,
+        "header": 10,
+        "item": 73
+      },
+      "status": "parsed",
+      "unknown_groups": [],
+      "unresolved": [],
+      "with_control": 89
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 101,
+      "document": "tsu-pe-2025",
+      "occurrences": 102,
+      "organization": "tsu",
+      "rows": {
+        "choice": 10,
+        "header": 11,
+        "item": 70,
+        "option_bundle": 2,
+        "published_course_total": 8
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "Б.1.О.ДВ.01",
+        "Б.1.В.ДВ.01",
+        "Б.1.В.ДВ.02",
+        "Б.1.В.ДВ.03",
+        "Б.1.В.ДВ.04",
+        "Б.2.О.ДВ.01",
+        "Б.2.О.ДВ.02",
+        "Б.2.В.ДВ.01",
+        "Б.3.ДВ.01"
+      ],
+      "unresolved": [],
+      "with_control": 102
+    },
+    {
+      "cohort": 2026,
+      "coordinates": 105,
+      "document": "rudn-ai-plan-2026",
+      "occurrences": 109,
+      "organization": "rudn",
+      "rows": {
+        "choice": 10,
+        "header": 23,
+        "item": 70,
+        "option_bundle": 2
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "Б1.В.ДВ.01",
+        "Б1.В.ДВ.02",
+        "Б1.В.ДВ.03"
+      ],
+      "unresolved": [],
+      "with_control": 0
+    },
+    {
+      "cohort": 2025,
+      "coordinates": 114,
+      "document": "rudn-pi-plan-2025",
+      "occurrences": 113,
+      "organization": "rudn",
+      "rows": {
+        "choice": 8,
+        "header": 17,
+        "item": 85,
+        "option_bundle": 4
+      },
+      "status": "parsed",
+      "unknown_groups": [
+        "Б1.В.ДВ.01",
+        "Б1.В.ДВ.02"
+      ],
+      "unresolved": [],
+      "with_control": 0
+    }
+  ],
+  "mismatches": [],
+  "path_digest": "1f86c83f41dc5fe7431a314739b3c61ec008757391649e3fd3f47b049fffe64f",
+  "path_states": {
+    "absent": 131,
+    "reasoned": 6,
+    "rejected": 1
+  },
+  "sample": {
+    "bm": 20,
+    "it": 20,
+    "nn": 23,
+    "rudn": 22,
+    "tsu": 20
+  },
+  "semantic_corpus_digest": "c1d37053764509e30278d60941afa412499521e0f5c752ae9c3118910bd91537",
+  "totals": [
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2025,
+      "document": "bm-ai-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2026,
+      "document": "bm-ai-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2023,
+      "document": "bm-ivt-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2024,
+      "document": "bm-ivt-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2025,
+      "document": "bm-ivt-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2023,
+      "document": "bm-pe-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2024,
+      "document": "bm-pe-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2025,
+      "document": "bm-pe-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2026,
+      "document": "bm-pe-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "cohort": 2025,
+      "document": "bm-top-plan",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8640
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "nn-chem-plan-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2026,
+      "document": "nn-chem-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2024,
+      "document": "nn-is-plan-2024",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "nn-is-plan-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2026,
+      "document": "nn-is-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "nn-pip-plan-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2026,
+      "document": "nn-pip-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2024,
+      "document": "nn-rpis-plan-2024",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "nn-rpis-plan-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "tsu-pe-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 9256
+      },
+      "cohort": 2026,
+      "document": "rudn-ai-plan-2026",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 9256
+      },
+      "term_errors": [],
+      "term_unknown": []
+    },
+    {
+      "calculated": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "cohort": 2025,
+      "document": "rudn-pi-plan-2025",
+      "match": true,
+      "source": {
+        "credits": 240,
+        "hours": 8968
+      },
+      "term_errors": [],
+      "term_unknown": []
+    }
+  ]
+}

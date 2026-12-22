@@ -1,0 +1,17 @@
+{
+  "affected_pairs_for_content": 1,
+  "baseline_pairs": 138,
+  "baseline_paths": 138,
+  "content_paths_changed": 1,
+  "full_median_ms": 7.9908,
+  "indexed_pairs": 138,
+  "new_view_digest": "467982b6d92b6c13e5f8f77ea5910c81df6173dca69f57ffc3963bdcabeec087",
+  "old_view_digest": "1f86c83f41dc5fe7431a314739b3c61ec008757391649e3fd3f47b049fffe64f",
+  "pairs": 23,
+  "repetitions": 25,
+  "requirements": 6,
+  "same_semantics": true,
+  "scoped_median_ms": 0.0952,
+  "taxonomy_changed_match_status_count": 0,
+  "taxonomy_paths_invalidated": 138
+}
