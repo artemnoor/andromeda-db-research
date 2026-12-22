@@ -1,0 +1,1287 @@
+{
+  "classification": {
+    "after": {
+      "bmstu-subject-domain-16": [
+        "v1",
+        "01",
+        "approved"
+      ],
+      "taxonomy-22": [
+        "taxonomy-22.v1",
+        "mathematics_statistics",
+        "approved"
+      ]
+    },
+    "before": {
+      "bmstu-subject-domain-16": [
+        "v1",
+        "01",
+        "needs_review"
+      ],
+      "taxonomy-22": [
+        "taxonomy-22.v1",
+        "mathematics_statistics",
+        "approved"
+      ]
+    },
+    "category_counts": [
+      16,
+      22
+    ],
+    "foreign_category_rejected": true,
+    "history_preserved": true,
+    "synthetic_classification": true
+  },
+  "compatibility": {
+    "route_results": {
+      "(66, 67)": {
+        "B/01.5": [],
+        "global": "unverified",
+        "status": "incompatible"
+      },
+      "(66,)": {
+        "B/01.5": [
+          "reasoned"
+        ],
+        "global": "unverified",
+        "status": "locally_compatible"
+      },
+      "(67,)": {
+        "B/01.5": [],
+        "global": "unverified",
+        "status": "locally_compatible"
+      }
+    },
+    "synthetic_conflict": "known_conflict",
+    "withdrawal_metrics": {
+      "changed_bases": 0,
+      "checked": 4,
+      "milliseconds": 5.945,
+      "pairs": 4,
+      "recomputed": 1,
+      "removed": 0
+    }
+  },
+  "corpus": {
+    "additional_blind_rows": 142,
+    "audit_before_sha256": "4399ec797b4ac871dcfa0b96d42dc27a90b85a0dd211d03fca2cc61bdc621fd2",
+    "audit_sha256": "f780d0b8bc0e50279317cb8be489b9263b1909e40b845e143e6c46fce1b0ecae",
+    "legacy_sample": 105,
+    "metric_states": {
+      "equal": 302,
+      "incomplete": 94
+    },
+    "semantic_corpus_after": "2cb87a415e38ee408b505f872384b6e09237ed6df942022c571b18ad8c531d02",
+    "semantic_corpus_before": "7ba63d99ee65e20e2bffbc4d14e4140fb755ab535baae5f1b49753d5132f7cc0",
+    "tsu_guard_equivalence": {
+      "digest": "85656db8399787e6ef067f5a542ca75dbf2269184c0a41924ac69e4ff27c72f4",
+      "same_editions_rows_and_choice_rules": true
+    },
+    "tusur": {
+      "first": {
+        "indexed_denominator": 79,
+        "leaf_denominator": 65,
+        "source_sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993"
+      },
+      "fourth": {
+        "indexed_denominator": 83,
+        "leaf_denominator": 69,
+        "source_sha256": "e84b9877e321d6cb7c5ac10c0cb22fc883b71fe79bb71c0c894e26d8b48ac10d"
+      },
+      "second": {
+        "indexed_denominator": 77,
+        "leaf_denominator": 62,
+        "source_sha256": "551902bb74b0eb4b0c83ac4983639353272f419c916c7bc1a6f296bd5d738303"
+      },
+      "third": {
+        "indexed_denominator": 77,
+        "leaf_denominator": 62,
+        "source_sha256": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9"
+      }
+    }
+  },
+  "dstu": {
+    "observations": [
+      {
+        "accepted_copies": 0,
+        "locators": [
+          {
+            "bbox": [
+              75.85,
+              533.55,
+              101.38,
+              539.05
+            ],
+            "observed_code": "Б1.8.ДВ.02.01",
+            "page": 3
+          },
+          {
+            "bbox": [
+              80.15,
+              540.75,
+              105.48,
+              546.25
+            ],
+            "observed_code": "Б1.В.ДВ.02.01",
+            "page": 5
+          }
+        ],
+        "reason": "code_readings_disagree",
+        "status": "needs_review",
+        "title": "Менеджмент"
+      },
+      {
+        "accepted_copies": 0,
+        "locators": [
+          {
+            "bbox": [
+              76.8,
+              77.8,
+              119.52,
+              83.3
+            ],
+            "observed_code": "Б1.В.ДВ.04.С1",
+            "page": 4
+          },
+          {
+            "bbox": [
+              83.5,
+              83.55,
+              125.07,
+              89.05
+            ],
+            "observed_code": "Б1.В.ДВ.04.01",
+            "page": 6
+          }
+        ],
+        "reason": "code_readings_disagree",
+        "status": "needs_review",
+        "title": "Машинное обучение"
+      }
+    ],
+    "processing_ms": 328.629,
+    "quarantined": true,
+    "replay_unchanged": true
+  },
+  "historical_counts": {
+    "added_plan_rows": 426,
+    "archive_q078": false,
+    "common_plan_delta": 325,
+    "control_rows": 328
+  },
+  "legacy": {
+    "affected_replay": {
+      "all_supply_rollbacks": 1,
+      "concurrent_replays_per_supply": 2,
+      "operation": "PostgreSQL stop/start on the same isolated database",
+      "post_restart_supplies": 1,
+      "table_count": 147
+    },
+    "base_counts": [
+      138,
+      162
+    ],
+    "full_equals_addressed": true,
+    "historical_scenarios_each": 12,
+    "original_stress": {
+      "all_supply_rollbacks": 21,
+      "concurrent_replays_per_supply": 2,
+      "operation": "PostgreSQL stop/start on the same isolated database",
+      "post_restart_supplies": 21,
+      "table_count": 147
+    },
+    "releases_after": {
+      "bm": "7e52729dabafabe9dce50255d1fa3932c401300fa27a7aebc3a3e25f5e3fcbb1",
+      "it": "ea693f667571ea6ac15fa30391a8332a2a59ce41f9d277daa1eae8dc900f5ead",
+      "nn": "b78729ff6789660996dbe72a956bd6160853708f765b88a898b5c8066a0010fd",
+      "rudn": "a6946026b48f2ee495efd334b047bc369a6d759efa45b6ca6db562f86c924644",
+      "tsu": "51cc8b392661da4b7aecd49dc5d15db23c0b61b967c6ba4dee7005625dd1eb58",
+      "tusur": "6893bf1b2b8a9544482f661039abc29d7fe19d570ba1f5bef82492326399244a"
+    },
+    "releases_before": {
+      "bm": "7e52729dabafabe9dce50255d1fa3932c401300fa27a7aebc3a3e25f5e3fcbb1",
+      "it": "ea693f667571ea6ac15fa30391a8332a2a59ce41f9d277daa1eae8dc900f5ead",
+      "nn": "b78729ff6789660996dbe72a956bd6160853708f765b88a898b5c8066a0010fd",
+      "rudn": "a6946026b48f2ee495efd334b047bc369a6d759efa45b6ca6db562f86c924644",
+      "tsu": "be8d02dda2d7873ca0b6fa46f69da198bde9f2bc6347098cb6492a1c7e1127ed",
+      "tusur": "6893bf1b2b8a9544482f661039abc29d7fe19d570ba1f5bef82492326399244a"
+    },
+    "tsu_rules_delta": {
+      "Б.2.В.ДВ.01": {
+        "after": {
+          "evidence": "p3:table1:r29",
+          "maximum": null,
+          "membership": {
+            "p3:table1:r30": [
+              "p3:table1:r30"
+            ],
+            "p3:table1:r31": [
+              "p3:table1:r31"
+            ]
+          },
+          "minimum": null,
+          "options": [
+            "p3:table1:r30",
+            "p3:table1:r31"
+          ],
+          "status": "unknown"
+        },
+        "before": {
+          "evidence": "p3:table1:r29",
+          "maximum": null,
+          "membership": {},
+          "minimum": null,
+          "options": [],
+          "status": "unknown"
+        }
+      },
+      "Б.2.О.ДВ.01": {
+        "after": {
+          "evidence": "p3:table1:r22",
+          "maximum": null,
+          "membership": {
+            "p3:table1:r23": [
+              "p3:table1:r23"
+            ],
+            "p3:table1:r24": [
+              "p3:table1:r24"
+            ]
+          },
+          "minimum": null,
+          "options": [
+            "p3:table1:r23",
+            "p3:table1:r24"
+          ],
+          "status": "unknown"
+        },
+        "before": {
+          "evidence": "p3:table1:r22",
+          "maximum": null,
+          "membership": {},
+          "minimum": null,
+          "options": [],
+          "status": "unknown"
+        }
+      },
+      "Б.2.О.ДВ.02": {
+        "after": {
+          "evidence": "p3:table1:r25",
+          "maximum": null,
+          "membership": {
+            "p3:table1:r26": [
+              "p3:table1:r26"
+            ],
+            "p3:table1:r27": [
+              "p3:table1:r27"
+            ]
+          },
+          "minimum": null,
+          "options": [
+            "p3:table1:r26",
+            "p3:table1:r27"
+          ],
+          "status": "unknown"
+        },
+        "before": {
+          "evidence": "p3:table1:r25",
+          "maximum": null,
+          "membership": {},
+          "minimum": null,
+          "options": [],
+          "status": "unknown"
+        }
+      }
+    },
+    "withdrawal": {
+      "activation_blocked": true,
+      "active_career_blocked": true,
+      "catalog_revision": 2,
+      "current_state": "revoked",
+      "historical_manifest_unchanged": true,
+      "historical_state": "reasoned",
+      "refreshed_release_active": true,
+      "synthetic": true
+    }
+  },
+  "probes": {
+    "R1b": {
+      "after": [
+        "locally_compatible",
+        []
+      ],
+      "before": [
+        "locally_compatible",
+        [
+          [
+            "План!A66:CY66",
+            "reasoned"
+          ]
+        ]
+      ],
+      "original": {
+        "(66, 67)": [
+          "incompatible",
+          []
+        ],
+        "(66,)": [
+          "locally_compatible",
+          [
+            [
+              "План!A66:CY66",
+              "reasoned"
+            ]
+          ]
+        ],
+        "(67,)": [
+          "locally_compatible",
+          []
+        ]
+      }
+    },
+    "R2b": {
+      "competencies": {
+        "added": [
+          {
+            "accounting": null,
+            "availability": null,
+            "block": "1",
+            "category": "item",
+            "choice": "Б1.В.ДВ.02",
+            "choice_option": "Б1.В.ДВ.02.01",
+            "code": "Б1.В.ДВ.02.01",
+            "competencies": [
+              "SYNTHETIC_2"
+            ],
+            "competency_status": null,
+            "count": 1,
+            "credits": 2,
+            "hour_unit": "academic",
+            "hours": 72,
+            "included_marker": "+",
+            "kind": "discipline",
+            "observed_code_prefix": null,
+            "quantity_detail": null,
+            "quantity_states": {
+              "credits": "known",
+              "hours": "known"
+            },
+            "scope": "choice",
+            "term_basis": null,
+            "term_observations": [
+              {
+                "control_status": "observed",
+                "controls": [
+                  {
+                    "label": "Зачет"
+                  }
+                ],
+                "credits": [
+                  "known",
+                  2
+                ],
+                "detail": {
+                  "detail": {
+                    "Итого": 72,
+                    "КСРИФ": 1,
+                    "Лек": 32,
+                    "Пр": 16,
+                    "СР": 23,
+                    "з.е.": 2
+                  }
+                },
+                "hours": [
+                  "known",
+                  72
+                ],
+                "quantity_states": {},
+                "semester": 6
+              }
+            ],
+            "title": "Программирование мобильных систем"
+          }
+        ],
+        "changed": {
+          "choice_structure": {
+            "added": [
+              {
+                "count": 1,
+                "value": [
+                  {
+                    "accounting": null,
+                    "availability": null,
+                    "block": "1",
+                    "category": "item",
+                    "choice": "Б1.В.ДВ.02",
+                    "choice_option": "Б1.В.ДВ.02.01",
+                    "code": "Б1.В.ДВ.02.01",
+                    "competencies": [
+                      "SYNTHETIC_2"
+                    ],
+                    "competency_status": null,
+                    "credits": 2,
+                    "hour_unit": "academic",
+                    "hours": 72,
+                    "included_marker": "+",
+                    "kind": "discipline",
+                    "observed_code_prefix": null,
+                    "quantity_detail": null,
+                    "quantity_states": {
+                      "credits": "known",
+                      "hours": "known"
+                    },
+                    "scope": "choice",
+                    "term_basis": null,
+                    "term_observations": [
+                      {
+                        "control_status": "observed",
+                        "controls": [
+                          {
+                            "label": "Зачет"
+                          }
+                        ],
+                        "credits": [
+                          "known",
+                          2
+                        ],
+                        "detail": {
+                          "detail": {
+                            "Итого": 72,
+                            "КСРИФ": 1,
+                            "Лек": 32,
+                            "Пр": 16,
+                            "СР": 23,
+                            "з.е.": 2
+                          }
+                        },
+                        "hours": [
+                          "known",
+                          72
+                        ],
+                        "quantity_states": {},
+                        "semester": 6
+                      }
+                    ],
+                    "title": "Программирование мобильных систем"
+                  },
+                  []
+                ]
+              }
+            ],
+            "removed": [
+              {
+                "count": 1,
+                "value": [
+                  {
+                    "accounting": null,
+                    "availability": null,
+                    "block": "1",
+                    "category": "item",
+                    "choice": "Б1.В.ДВ.02",
+                    "choice_option": "Б1.В.ДВ.02.01",
+                    "code": "Б1.В.ДВ.02.01",
+                    "competencies": [
+                      "ПК-11.1",
+                      "ПК-11.2",
+                      "ПК-11.3",
+                      "ПК-11.4"
+                    ],
+                    "competency_status": null,
+                    "credits": 2,
+                    "hour_unit": "academic",
+                    "hours": 72,
+                    "included_marker": "+",
+                    "kind": "discipline",
+                    "observed_code_prefix": null,
+                    "quantity_detail": null,
+                    "quantity_states": {
+                      "credits": "known",
+                      "hours": "known"
+                    },
+                    "scope": "choice",
+                    "term_basis": null,
+                    "term_observations": [
+                      {
+                        "control_status": "observed",
+                        "controls": [
+                          {
+                            "label": "Зачет"
+                          }
+                        ],
+                        "credits": [
+                          "known",
+                          2
+                        ],
+                        "detail": {
+                          "detail": {
+                            "Итого": 72,
+                            "КСРИФ": 1,
+                            "Лек": 32,
+                            "Пр": 16,
+                            "СР": 23,
+                            "з.е.": 2
+                          }
+                        },
+                        "hours": [
+                          "known",
+                          72
+                        ],
+                        "quantity_states": {},
+                        "semester": 6
+                      }
+                    ],
+                    "title": "Программирование мобильных систем"
+                  },
+                  []
+                ]
+              }
+            ]
+          }
+        },
+        "matching": [
+          {
+            "added": 0,
+            "differing_fields": [
+              "competencies"
+            ],
+            "removed": 0,
+            "status": "candidate_unverified"
+          }
+        ],
+        "removed": [
+          {
+            "accounting": null,
+            "availability": null,
+            "block": "1",
+            "category": "item",
+            "choice": "Б1.В.ДВ.02",
+            "choice_option": "Б1.В.ДВ.02.01",
+            "code": "Б1.В.ДВ.02.01",
+            "competencies": [
+              "ПК-11.1",
+              "ПК-11.2",
+              "ПК-11.3",
+              "ПК-11.4"
+            ],
+            "competency_status": null,
+            "count": 1,
+            "credits": 2,
+            "hour_unit": "academic",
+            "hours": 72,
+            "included_marker": "+",
+            "kind": "discipline",
+            "observed_code_prefix": null,
+            "quantity_detail": null,
+            "quantity_states": {
+              "credits": "known",
+              "hours": "known"
+            },
+            "scope": "choice",
+            "term_basis": null,
+            "term_observations": [
+              {
+                "control_status": "observed",
+                "controls": [
+                  {
+                    "label": "Зачет"
+                  }
+                ],
+                "credits": [
+                  "known",
+                  2
+                ],
+                "detail": {
+                  "detail": {
+                    "Итого": 72,
+                    "КСРИФ": 1,
+                    "Лек": 32,
+                    "Пр": 16,
+                    "СР": 23,
+                    "з.е.": 2
+                  }
+                },
+                "hours": [
+                  "known",
+                  72
+                ],
+                "quantity_states": {},
+                "semester": 6
+              }
+            ],
+            "title": "Программирование мобильных систем"
+          }
+        ]
+      },
+      "hours": {
+        "added": [
+          {
+            "accounting": null,
+            "availability": null,
+            "block": "1",
+            "category": "item",
+            "choice": "Б1.В.ДВ.02",
+            "choice_option": "Б1.В.ДВ.02.01",
+            "code": "Б1.В.ДВ.02.01",
+            "competencies": [
+              "ПК-11.1",
+              "ПК-11.2",
+              "ПК-11.3",
+              "ПК-11.4"
+            ],
+            "competency_status": null,
+            "count": 1,
+            "credits": 2,
+            "hour_unit": "academic",
+            "hours": 72,
+            "included_marker": "+",
+            "kind": "discipline",
+            "observed_code_prefix": null,
+            "quantity_detail": null,
+            "quantity_states": {
+              "credits": "known",
+              "hours": "known"
+            },
+            "scope": "choice",
+            "term_basis": null,
+            "term_observations": [
+              {
+                "control_status": "observed",
+                "controls": [
+                  {
+                    "label": "Зачет"
+                  }
+                ],
+                "credits": [
+                  "known",
+                  2
+                ],
+                "detail": {
+                  "detail": {
+                    "Итого": 72,
+                    "КСРИФ": 1,
+                    "Лек": 16,
+                    "Пр": 32,
+                    "СР": 23,
+                    "з.е.": 2
+                  }
+                },
+                "hours": [
+                  "known",
+                  72
+                ],
+                "quantity_states": {},
+                "semester": 6
+              }
+            ],
+            "title": "Программирование мобильных систем"
+          }
+        ],
+        "changed": {
+          "choice_structure": {
+            "added": [
+              {
+                "count": 1,
+                "value": [
+                  {
+                    "accounting": null,
+                    "availability": null,
+                    "block": "1",
+                    "category": "item",
+                    "choice": "Б1.В.ДВ.02",
+                    "choice_option": "Б1.В.ДВ.02.01",
+                    "code": "Б1.В.ДВ.02.01",
+                    "competencies": [
+                      "ПК-11.1",
+                      "ПК-11.2",
+                      "ПК-11.3",
+                      "ПК-11.4"
+                    ],
+                    "competency_status": null,
+                    "credits": 2,
+                    "hour_unit": "academic",
+                    "hours": 72,
+                    "included_marker": "+",
+                    "kind": "discipline",
+                    "observed_code_prefix": null,
+                    "quantity_detail": null,
+                    "quantity_states": {
+                      "credits": "known",
+                      "hours": "known"
+                    },
+                    "scope": "choice",
+                    "term_basis": null,
+                    "term_observations": [
+                      {
+                        "control_status": "observed",
+                        "controls": [
+                          {
+                            "label": "Зачет"
+                          }
+                        ],
+                        "credits": [
+                          "known",
+                          2
+                        ],
+                        "detail": {
+                          "detail": {
+                            "Итого": 72,
+                            "КСРИФ": 1,
+                            "Лек": 16,
+                            "Пр": 32,
+                            "СР": 23,
+                            "з.е.": 2
+                          }
+                        },
+                        "hours": [
+                          "known",
+                          72
+                        ],
+                        "quantity_states": {},
+                        "semester": 6
+                      }
+                    ],
+                    "title": "Программирование мобильных систем"
+                  },
+                  []
+                ]
+              }
+            ],
+            "removed": [
+              {
+                "count": 1,
+                "value": [
+                  {
+                    "accounting": null,
+                    "availability": null,
+                    "block": "1",
+                    "category": "item",
+                    "choice": "Б1.В.ДВ.02",
+                    "choice_option": "Б1.В.ДВ.02.01",
+                    "code": "Б1.В.ДВ.02.01",
+                    "competencies": [
+                      "ПК-11.1",
+                      "ПК-11.2",
+                      "ПК-11.3",
+                      "ПК-11.4"
+                    ],
+                    "competency_status": null,
+                    "credits": 2,
+                    "hour_unit": "academic",
+                    "hours": 72,
+                    "included_marker": "+",
+                    "kind": "discipline",
+                    "observed_code_prefix": null,
+                    "quantity_detail": null,
+                    "quantity_states": {
+                      "credits": "known",
+                      "hours": "known"
+                    },
+                    "scope": "choice",
+                    "term_basis": null,
+                    "term_observations": [
+                      {
+                        "control_status": "observed",
+                        "controls": [
+                          {
+                            "label": "Зачет"
+                          }
+                        ],
+                        "credits": [
+                          "known",
+                          2
+                        ],
+                        "detail": {
+                          "detail": {
+                            "Итого": 72,
+                            "КСРИФ": 1,
+                            "Лек": 32,
+                            "Пр": 16,
+                            "СР": 23,
+                            "з.е.": 2
+                          }
+                        },
+                        "hours": [
+                          "known",
+                          72
+                        ],
+                        "quantity_states": {},
+                        "semester": 6
+                      }
+                    ],
+                    "title": "Программирование мобильных систем"
+                  },
+                  []
+                ]
+              }
+            ]
+          }
+        },
+        "matching": [
+          {
+            "added": 0,
+            "differing_fields": [
+              "term_observations"
+            ],
+            "removed": 0,
+            "status": "candidate_unverified"
+          }
+        ],
+        "removed": [
+          {
+            "accounting": null,
+            "availability": null,
+            "block": "1",
+            "category": "item",
+            "choice": "Б1.В.ДВ.02",
+            "choice_option": "Б1.В.ДВ.02.01",
+            "code": "Б1.В.ДВ.02.01",
+            "competencies": [
+              "ПК-11.1",
+              "ПК-11.2",
+              "ПК-11.3",
+              "ПК-11.4"
+            ],
+            "competency_status": null,
+            "count": 1,
+            "credits": 2,
+            "hour_unit": "academic",
+            "hours": 72,
+            "included_marker": "+",
+            "kind": "discipline",
+            "observed_code_prefix": null,
+            "quantity_detail": null,
+            "quantity_states": {
+              "credits": "known",
+              "hours": "known"
+            },
+            "scope": "choice",
+            "term_basis": null,
+            "term_observations": [
+              {
+                "control_status": "observed",
+                "controls": [
+                  {
+                    "label": "Зачет"
+                  }
+                ],
+                "credits": [
+                  "known",
+                  2
+                ],
+                "detail": {
+                  "detail": {
+                    "Итого": 72,
+                    "КСРИФ": 1,
+                    "Лек": 32,
+                    "Пр": 16,
+                    "СР": 23,
+                    "з.е.": 2
+                  }
+                },
+                "hours": [
+                  "known",
+                  72
+                ],
+                "quantity_states": {},
+                "semester": 6
+              }
+            ],
+            "title": "Программирование мобильных систем"
+          }
+        ]
+      },
+      "tsu_removed": [
+        [
+          "Практикум по программной инженерии",
+          17,
+          612
+        ]
+      ]
+    },
+    "R5b": {
+      "after": {
+        "deleted": 0,
+        "full_status": "invalid_scope",
+        "incremental_status": "invalid_scope",
+        "mismatch": 0,
+        "recomputed": 6
+      },
+      "before": {
+        "deleted": 0,
+        "full_status": "invalid_scope",
+        "incremental_status": "unknown",
+        "mismatch": 6,
+        "recomputed": 0
+      }
+    },
+    "R5c": {
+      "after": {
+        "deleted": 0,
+        "full_status": "invalid",
+        "incremental_status": "invalid",
+        "mismatch": 0,
+        "recomputed": 0
+      },
+      "before": {
+        "deleted": 0,
+        "full_status": "invalid",
+        "incremental_status": "incompatible",
+        "mismatch": 6,
+        "recomputed": 0
+      }
+    },
+    "R6": {
+      "sequence_rejected": "ValueError",
+      "source_sequence_before": true
+    }
+  },
+  "product_projection": {
+    "cases": {
+      "add_unobserved_teaching_claim": {
+        "addressed": {
+          "changed_bases": 0,
+          "checked": 2,
+          "milliseconds": null,
+          "pairs": 2,
+          "recomputed": 1,
+          "removed": 0
+        },
+        "digest": "3f5c1f457825ab284d22e374571905efdfdf5e403faf08ee34577f54cf4bb935",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 2.476
+      },
+      "baseline": {
+        "addressed": {
+          "changed_bases": 2,
+          "checked": 2,
+          "milliseconds": 20.249,
+          "pairs": 2,
+          "recomputed": 2,
+          "removed": 0
+        },
+        "digest": "3c9bccc1a86fde6fe9e90a4b04652360cdba049ccd93c5184ed51ab054da6c98",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 47.432
+      },
+      "decision_revocation": {
+        "addressed": {
+          "changed_bases": 1,
+          "checked": 2,
+          "milliseconds": 3.921,
+          "pairs": 1,
+          "recomputed": 0,
+          "removed": 1
+        },
+        "concurrent_read_and_publication_verified": true,
+        "digest": "ab6d23dce7079e8023fb76d7c57530ddcf7a69db5ac98dfb8719d0abf87d0312",
+        "full_pairs_examined": 2,
+        "pairs": 1,
+        "publish_wall_ms": 6.783
+      },
+      "labor_revision": {
+        "addressed": {
+          "changed_bases": 0,
+          "checked": 0,
+          "milliseconds": 3.036,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 0
+        },
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_pairs_examined": 0,
+        "pairs": 0,
+        "publish_wall_ms": 5.509
+      },
+      "one_annotation": {
+        "addressed": {
+          "changed_bases": 1,
+          "checked": 2,
+          "milliseconds": 4.073,
+          "pairs": 2,
+          "recomputed": 1,
+          "removed": 0
+        },
+        "digest": "9ec94937f0d3965f20e83b6f5fa1719940667c078b7f7519b3a53de6b245a02b",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 6.9
+      },
+      "rebind_revised_sources": {
+        "addressed": {
+          "changed_bases": 2,
+          "checked": 2,
+          "milliseconds": 3.669,
+          "pairs": 2,
+          "recomputed": 2,
+          "removed": 0
+        },
+        "digest": "303427a901aa93551cc5e58b7dcf658c6c9e427601c6b68fbfa0c16dc8fc4a28",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 5.993
+      },
+      "remove_edition": {
+        "addressed": {
+          "changed_bases": 0,
+          "checked": 0,
+          "milliseconds": 2.864,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 0
+        },
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_pairs_examined": 0,
+        "pairs": 0,
+        "publish_wall_ms": 5.001
+      },
+      "remove_plan_item": {
+        "addressed": {
+          "changed_bases": 2,
+          "checked": 2,
+          "milliseconds": 3.025,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 2
+        },
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_pairs_examined": 2,
+        "pairs": 0,
+        "publish_wall_ms": 5.114
+      },
+      "remove_teaching_claim": {
+        "addressed": {
+          "changed_bases": 1,
+          "checked": 2,
+          "milliseconds": 3.696,
+          "pairs": 1,
+          "recomputed": 0,
+          "removed": 1
+        },
+        "digest": "5648c33e374bf01214ffc4eed903ede3824aeff27b776486df04c280953b9cb9",
+        "full_pairs_examined": 2,
+        "pairs": 1,
+        "publish_wall_ms": 6.594
+      },
+      "replace_labor_document_identity": {
+        "addressed": {
+          "changed_bases": 0,
+          "checked": 0,
+          "milliseconds": 3.199,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 0
+        },
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_pairs_examined": 2,
+        "pairs": 0,
+        "publish_wall_ms": 5.729
+      },
+      "restore_before_rpd_revision": {
+        "addressed": {
+          "changed_bases": 1,
+          "checked": 2,
+          "milliseconds": 3.64,
+          "pairs": 2,
+          "recomputed": 1,
+          "removed": 0
+        },
+        "digest": "a8e4879080b877366ccf522a23e8e5c5e63ddd8b762e0851640c9d31bb8ecfb4",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 6.023
+      },
+      "restore_observed_approved_claim": {
+        "addressed": {
+          "changed_bases": 1,
+          "checked": 2,
+          "milliseconds": 4.516,
+          "pairs": 2,
+          "recomputed": 1,
+          "removed": 0
+        },
+        "digest": "3f5c1f457825ab284d22e374571905efdfdf5e403faf08ee34577f54cf4bb935",
+        "full_pairs_examined": 2,
+        "pairs": 2,
+        "publish_wall_ms": 7.385
+      },
+      "route_option": {
+        "digest": "303427a901aa93551cc5e58b7dcf658c6c9e427601c6b68fbfa0c16dc8fc4a28",
+        "full_pairs_examined": 2,
+        "old_document_status": "invalid_scope",
+        "pairs": 2,
+        "selected_status": "locally_compatible"
+      },
+      "rpd_revision": {
+        "addressed": {
+          "changed_bases": 2,
+          "checked": 2,
+          "milliseconds": 3.091,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 2
+        },
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_pairs_examined": 2,
+        "pairs": 0,
+        "publish_wall_ms": 5.24
+      }
+    },
+    "classification_case": "classification_acceptance.py",
+    "history_preserved": true,
+    "median_publish_wall_ms": 5.993,
+    "rpd_functions": [
+      "А/04.3",
+      "В/03.4"
+    ],
+    "scope": "Actual NN program and sources, with labelled synthetic deltas in a separate catalog"
+  },
+  "product_stress": {
+    "organization_summary": {
+      "bm": {
+        "confirmed_ground_count": 1,
+        "editions": 10,
+        "files": 4,
+        "projection": {
+          "changed_bases": 1,
+          "checked": 1,
+          "milliseconds": 21.127,
+          "pairs": 1,
+          "recomputed": 1,
+          "removed": 0
+        }
+      },
+      "it": {
+        "confirmed_ground_count": 0,
+        "editions": 0,
+        "files": 1,
+        "projection": {
+          "changed_bases": 0,
+          "checked": 0,
+          "milliseconds": 16.125,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 0
+        }
+      },
+      "nn": {
+        "confirmed_ground_count": 4,
+        "editions": 9,
+        "files": 9,
+        "projection": {
+          "changed_bases": 4,
+          "checked": 4,
+          "milliseconds": 26.713,
+          "pairs": 4,
+          "recomputed": 4,
+          "removed": 0
+        }
+      },
+      "rudn": {
+        "confirmed_ground_count": 1,
+        "editions": 2,
+        "files": 2,
+        "projection": {
+          "changed_bases": 1,
+          "checked": 1,
+          "milliseconds": 19.769,
+          "pairs": 1,
+          "recomputed": 1,
+          "removed": 0
+        }
+      },
+      "tsu": {
+        "confirmed_ground_count": 0,
+        "editions": 1,
+        "files": 1,
+        "projection": {
+          "changed_bases": 0,
+          "checked": 0,
+          "milliseconds": 16.298,
+          "pairs": 0,
+          "recomputed": 0,
+          "removed": 0
+        }
+      },
+      "tusur": {
+        "confirmed_ground_count": 1,
+        "editions": 4,
+        "files": 4,
+        "projection": {
+          "changed_bases": 1,
+          "checked": 1,
+          "milliseconds": 21.387,
+          "pairs": 1,
+          "recomputed": 1,
+          "removed": 0
+        }
+      }
+    },
+    "repeated_after_correction": [
+      "tsu-pe-2025"
+    ],
+    "replays_per_supply": 2,
+    "restarts": 6,
+    "supplies": 21,
+    "tables": 158
+  },
+  "projection_timings_research_162": {
+    "detection": {
+      "across_scenarios_median_ms": 0.0278,
+      "max_of_medians_ms": 0.0379,
+      "min_of_medians_ms": 0.0259
+    },
+    "full_rebuild": {
+      "across_scenarios_median_ms": 13.5071,
+      "max_of_medians_ms": 14.3821,
+      "min_of_medians_ms": 12.412
+    },
+    "index": {
+      "across_scenarios_median_ms": 3.5838,
+      "max_of_medians_ms": 4.156,
+      "min_of_medians_ms": 3.2709
+    },
+    "recompute": {
+      "across_scenarios_median_ms": 0.4276,
+      "max_of_medians_ms": 4.2527,
+      "min_of_medians_ms": 0.0275
+    },
+    "write": {
+      "across_scenarios_median_ms": 10.957,
+      "max_of_medians_ms": 13.5289,
+      "min_of_medians_ms": 10.0208
+    }
+  },
+  "tested": {
+    "migration": "0024_curriculum",
+    "postgres": 160012,
+    "product": "a7c11392fc5bf749ede102a0c50358064ba52855",
+    "research_core": "7598bafe0a1bdc7f941f86a1f68826bfd37d182c",
+    "research_final_code": "323dbefeee82d848e0457e6037581225ec8c39a2",
+    "research_supplement": "01c430c289deb78b02174a9b3761215e95ef4523",
+    "sdk": "0.3.0.dev11",
+    "wheel_sha256": "c490cdb331081631549637a7e3ec08675daccd1f18f46e5d6559a7cd424d23fa"
+  },
+  "tests": {
+    "product": {
+      "failures": [],
+      "modules": 81,
+      "preserved_tests": 338,
+      "previous_modules": 49,
+      "previous_tests": 338,
+      "process_status": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "test_count": 547,
+      "unmatched": []
+    },
+    "research": {
+      "passed": 37,
+      "preserved": 23,
+      "previous_05_3_1": 19
+    }
+  }
+}
