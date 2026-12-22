@@ -66,13 +66,16 @@ class StaleCareer(ValueError):
     """The pinned publication is older than its governing review snapshot."""
 
 
+def checked_entries(release):
+    for entry in release["entries"]:
+        if entry["component_kind"] == SCHEMA.kind:
+            data = entry["canonical"]
+            yield data.get("fields") or data["canonical_json"]["fields"]
+
+
 def checked_career(release, ledger):
     paths = {}
-    for entry in release["entries"]:
-        if entry["component_kind"] != SCHEMA.kind:
-            continue
-        data = entry["canonical"]
-        fields = data.get("fields") or data["canonical_json"]["fields"]
+    for fields in checked_entries(release):
         payload = json.loads(fields["payload"])
         planned = json.loads(fields["career_payload"])
         edition = payload["edition"]
@@ -130,6 +133,7 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
     for org in organization.values():
         org["curriculum_tokens"] = tokens_for(fixture, org)
     import_attempts = []
+    releases_read = []
     for org_key, by_doc in grouped.items():
         org = organization[org_key]
         oid = org["org_id"]
@@ -176,6 +180,7 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
             release_id = first["release_id"]
             launch = perf_counter()
             old_view = pub.read_release(reader, tokens["reader"], release_id)
+            releases_read.append((tokens["reader"], old_view))
             active, active_career = read_active_career(reader, tokens["reader"], oid, ledger)
             require(active["id"] == old_view["id"] == release_id, "release did not activate")
             samples = []
@@ -219,6 +224,10 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
                     denied = None
                 require(denied is None, "foreign organization read release")
                 evidence["isolation_verified"] = True
+    original_count = sum(len(entries) for by_doc in grouped.values() for entries in by_doc.values()
+                         if entries[0][0]["organization"] != "tusur")
+    if restart and original_count == 23 and control:
+        evidence["stored_projection"] = evaluate_released(fixture, releases_read, raw)
     if restart:
         # Some editions have acquired a successor by now. Explicit historical
         # replay must still return its original receipt and no side effects.
@@ -227,6 +236,34 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
                               "concurrent_replays_per_supply": 2, "table_count": count,
                               "operation": "PostgreSQL stop/start on the same isolated database"}
     return evidence
+
+
+def evaluate_released(fixture, releases_read, raw):
+    from impact import run
+    from model import compare_vectors
+
+    pairs, paths = [], {}
+    ledger = reviewed(raw, True)
+    for _token, snapshot in releases_read:
+        for fields in checked_entries(snapshot):
+            row = json.loads(fields["payload"])
+            if row["edition"]["organization"] == "tusur":
+                continue
+            pairs.append((row["edition"], row["records"]))
+            paths[row["edition"]["id"]] = json.loads(fields["career_payload"])
+    pairs.sort(key=lambda item: (item[0]["document"], item[0]["cohort"] or 0))
+    impact = run(pairs, ledger, raw, repeat=3, released=paths)
+    tsu = next(rows for edition, rows in pairs if edition["document"] == "tsu-pe-2025")
+    item = next(row for row in tsu if row["credits"] == 17 and "Практикум по программной инженерии" in row["title"])
+    reduced = [r for r in tsu if r is not item]
+    difference = compare_vectors(tsu, reduced)
+    require(len(difference["removed"]) == 1 and difference["removed"][0]["credits"] == 17 and
+            difference == compare_vectors(tsu[::-1], reduced[::-1]), "published TSU snapshot comparison differs")
+    with fixture.connect("reader", autocommit=True) as reader:
+        for token, snapshot in releases_read:
+            require(pub.read_release(reader, token, snapshot["id"]) == snapshot,
+                    "frozen Product release changed during recomputation")
+    return {"tsu_removed": difference["removed"], "history_equal": True, "impact": impact}
 
 
 def revoke_live(ledger, roots, reader, token, oid, historical, fields, publish):

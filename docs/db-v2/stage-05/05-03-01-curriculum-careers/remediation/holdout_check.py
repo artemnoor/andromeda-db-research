@@ -87,6 +87,8 @@ def main():
     else:
         output = verify_tusur(args.pdf, doc, read_json(args.oracle))
     write_json(args.out, output)
+    if args.oracle and (output["missing"] or output["deviations"]):
+        raise SystemExit("source oracle deviations remain")
 
 
 if __name__ == "__main__":

@@ -65,6 +65,7 @@ def test_nested_routes_identity_conflicts_and_scope():
     included = route_query(edition, rows, paths, {"g1": ["A"], "g2": ["Y"]})
     assert [p["identity"] for p in included["career"]] == ["a", "b"]
     assert included["global_compatibility"] == "unverified"
+    assert included == route_query(edition, rows, iter(paths), {"g1": ["A"], "g2": ["Y"]})
 
 
 def test_multiset_matching_without_identity_joins():
@@ -76,6 +77,8 @@ def test_multiset_matching_without_identity_joins():
     residual = compare_vectors([first, same], [same, dict(first, title="Different")])
     assert residual["matching"][0]["status"] == "ambiguous"
     assert compare_vectors([first], [dict(first, included_marker="-")])["added"]
+    clipped = dict(first, code=None, observed_code_prefix="old.")
+    assert compare_vectors([clipped], [dict(clipped, observed_code_prefix="new.")])["added"]
     cases = [row("A2", "New title", "Same"), row("A3", "Same", "New code"), row("A4", "Same", "Same", semester=8)]
     ambiguous = compare_vectors([first, same], cases)
     assert {m["status"] for m in ambiguous["matching"]} == {"ambiguous"}
@@ -109,6 +112,11 @@ def test_blind_transcription_detects_code_and_title_substitution():
     assert not check_blind([(edition,[rec])], [expected])["deviations"]
     modified = dict(rec, code="R", title="Different")
     assert set(check_blind([(edition,[modified])], [expected])["deviations"][0]["fields"]) == {"code", "name"}
+    absent = dict(expected, code=None, credits=None, academic_hours=None,
+                  unavailable=["code", "credits", "academic_hours", "controls_by_semester"])
+    hallucinated = dict(rec, terms=[term(4, {"credits": None, "hours": None}, [{"label": "exam"}])])
+    fields = check_blind([(edition,[hallucinated])], [absent])["deviations"][0]["fields"]
+    assert set(fields) == {"code", "credits", "academic_hours", "controls_by_semester"}
 
 
 @pytest.mark.skipif("CURRICULUM_RAW" not in os.environ, reason="actual source snapshot required")

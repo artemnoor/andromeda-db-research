@@ -88,7 +88,7 @@ def selection(document, group, row):
     return {group: [next(r["locator"] for r in document if r["locator"].startswith(f"План!A{row}:"))]}
 
 
-def run(pairs, ledger, raw, repeat=5):
+def run(pairs, ledger, raw, repeat=5, released=None):
     """Apply synthetic deltas to independently verified snapshots of actual plans and RPDs."""
     original = ledger.inputs
     rp, rp_rows = next((e,r) for e,r in pairs if e["document"] == "nn-rpis-plan-2025")
@@ -96,6 +96,15 @@ def run(pairs, ledger, raw, repeat=5):
     requests = {rp["id"]: selection(rp_rows, group, 66)}
     old_targets = enumerate_pairs(pairs, ledger, requests)
     initial = {key: calculate(ledger, key, v) for key,v in old_targets.items()}
+    if released is not None:
+        reconstructed = {}
+        for key,(edition, rows, request, _) in old_targets.items():
+            snapshot = [p for p in released[key[0]] if digest(p["requirement"]) == key[1]]
+            reconstructed[key] = {"program": snapshot, "route": route_query(edition, rows, snapshot, request)
+                                  if request is not None else None}
+        if reconstructed != initial:
+            raise RuntimeError("initial career projection disagrees with stored Product release")
+        initial = reconstructed
     old_digest = digest(as_records(initial))
     claims = original["links"]["teaching"]
     position = next(i for i, c in enumerate(claims) if c["content"] == "nn-pip-rpd-154")
@@ -179,7 +188,7 @@ def run(pairs, ledger, raw, repeat=5):
     if digest(as_records(initial)) != old_digest:
         raise RuntimeError("historical projection changed")
     return dict(scope="synthetic deltas over actual sources", baseline_pairs=len(initial),
-                original_digest=old_digest, scenarios=tests)
+                original_digest=old_digest, baseline_read_from_postgres=released is not None, scenarios=tests)
 
 
 if __name__ == "__main__":

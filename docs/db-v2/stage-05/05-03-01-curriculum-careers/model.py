@@ -148,9 +148,6 @@ def route_query(edition, rows, paths, request, exclusions=()):
     if "selection" not in request:
         # Legacy file applies only inside a single explicit edition chosen by the caller.
         request = {"document": edition["document"], "cohort": edition["cohort"], "selection": request}
-    for path in paths:
-        if path.get("edition") != edition["id"]:
-            raise ValueError("career projection outside the requested edition")
     method = source_adapter(rows)
     rules = choice_rules(rows, method)
     selected = request["selection"]
@@ -163,6 +160,8 @@ def route_query(edition, rows, paths, request, exclusions=()):
     if status in {"invalid", "invalid_scope", "incompatible"}:
         return result
     for p in paths:
+        if p.get("edition") != edition["id"]:
+            raise ValueError("career projection outside the requested edition")
         group = p.get("choice")
         if not group:
             result["career"].append(dict(p, route_applicability="independent"))
@@ -270,7 +269,7 @@ def observation_value(row, groups=None):
     terms = sorted(((t["semester"], quantity(t["quantities"], "credits"), quantity(t["quantities"], "hours"),
                      sorted(c["label"] for c in t.get("controls", []))) for t in row.get("terms", [])),
                    key=canonical)
-    return {**{k: row.get(k) for k in ("category", "code", "title", "kind", "block", "scope",
+    return {**{k: row.get(k) for k in ("category", "code", "observed_code_prefix", "title", "kind", "block", "scope",
                                       "choice_option", "hour_unit", "term_basis", "included_marker", "accounting")},
             "choice": (groups or {}).get(row.get("choice"), row.get("choice")),
             "credits": row.get("credits"), "hours": row.get("hours"),

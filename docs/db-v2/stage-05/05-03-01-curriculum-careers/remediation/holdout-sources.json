@@ -42,5 +42,20 @@
     "retrieved_at": "2026-12-22T19:47:56.511076+00:00",
     "sha256": "551902bb74b0eb4b0c83ac4983639353272f419c916c7bc1a6f296bd5d738303",
     "url": "https://edu.tusur.ru/programs/1441/download"
+  },
+  {
+    "adapter": "tusur_pdf",
+    "cohort": 2020,
+    "corpus": "holdout",
+    "edition": "2020, очная, набор 2020",
+    "ext": "pdf",
+    "final_url": "https://edu.tusur.ru/programs/1344/download",
+    "id": "tusur-pe-2020",
+    "kind": "curriculum_plan",
+    "program": "tusur-pe",
+    "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+    "retrieved_at": "2026-12-22T19:53:12.431166+00:00",
+    "sha256": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9",
+    "url": "https://edu.tusur.ru/programs/1344/download"
   }
 ]

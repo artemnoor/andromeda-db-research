@@ -93,10 +93,10 @@ def check_blind(pairs, expected=None):
             checks["observed_code_prefix"] = row.get("observed_code_prefix")
             target["observed_code_prefix"] = expected["observed_code_prefix"]
         unknown = set(expected["unavailable"])
+        absence_checks = {}
         for field in ("code", "credits", "academic_hours"):
             if field in unknown and target[field] is None:
-                checks.pop(field)
-                target.pop(field)
+                absence_checks[field] = (checks.pop(field), target.pop(field))
         if expected.get("sha256"):
             checks["sha256"], target["sha256"] = row["source_sha256"], expected["sha256"]
         if expected.get("counted_in_plan_source") is not None:
@@ -116,9 +116,13 @@ def check_blind(pairs, expected=None):
             for field, internal in (("Лек", "lecture_source_units"), ("Лаб", "lab_source_units"), ("Пр", "practice_source_units")):
                 k = f"{n}.{field}"
                 checks[k], target[k] = terms.get(n, {}).get("quantities", {}).get("detail", {}).get(internal), amounts[field]
+        if "controls_by_semester" in unknown and expected.get("controls_by_semester") is None:
+            absence_checks["controls_by_semester"] = ([c for t in terms.values() for c in t["controls"]], [])
         errors = {k: {"expected": v, "actual": checks[k]} for k, v in target.items() if checks[k] != v}
+        counter["checked_absences"] += len(absence_checks)
+        errors.update({k: {"expected": v, "actual": a} for k,(a,v) in absence_checks.items() if a != v})
         counter["checked_fields"] += len(checks)
-        counter["passed_fields"] += len(checks) - len(errors)
+        counter["passed_fields"] += len(checks) - len(errors.keys() & checks.keys())
         counter["row_error" if errors else "row_equal"] += 1
         if errors:
             deviations.append(dict(document=doc, locator=locator, actual_locator=row["locator"], fields=errors))

@@ -85,6 +85,29 @@ def detail_grid(page, table, matrix):
     return details
 
 
+def table_detail_grid(page, table, matrix):
+    """Use explicit table cells when the PDF retains the full grid."""
+    if len(matrix) < 4:
+        return {}
+    starts = [i for i,v in enumerate(matrix[1]) if re.fullmatch(r"Сем\.\s+[1-8]", clean(v))]
+    if len(starts) != 8 or any([clean(v) for v in matrix[2][left:left+6]] !=
+                                ["з.е.", "Лек", "Лаб", "Пр", "КРП", "СР"] for left in starts):
+        return {}
+    details = defaultdict(list)
+    labels = ("з.е.", "Лек", "Лаб", "Пр", "КРП", "СР", "Конт")
+    for pos, cells in enumerate(matrix[3:], 3):
+        code = "".join(clean(cells[2]).split())
+        if not re.match(r"^(Б[1-3]\.|ФТД\.)", code):
+            continue
+        quantities = {}
+        for n, col in enumerate(starts, 1):
+            observed = {label:number(value) for label,value in zip(labels,cells[col:col+7],strict=True) if clean(value)}
+            if observed:
+                quantities[n] = observed
+        details[code].append((f"p{page.number+1}:r{pos+1}", quantities))
+    return details
+
+
 def explicit_hours_grid(page):
     """Recognize the older edition's published per-semester total column."""
     words = page.get_text("words")
@@ -148,6 +171,10 @@ def tusur_pdf(path, doc):
                 matrix = table.extract()
                 if not matrix:
                     continue
+                if len(matrix[0]) >= 60 and (table_details := table_detail_grid(page, table, matrix)):
+                    for code, values in table_details.items():
+                        detailed[code].extend(values)
+                    continue
                 if len(matrix[0]) >= 60 and clean(matrix[0][0]).startswith("- -"):
                     for code, values in detail_grid(page, table, matrix).items():
                         detailed[code].extend(values)
@@ -164,6 +191,7 @@ def tusur_pdf(path, doc):
                 for pos, cells in enumerate(matrix[first:], first):
                     geo = table.rows[pos]
                     fields = [clean(v) for v in cells]
+                    fields[3] = clean(re.sub(r"-\s*\n\s*(?=\w)", "-", cells[3] or ""))
                     if any(fields) and (fields[1] not in {"+", "-", ""} or any(
                             fragment in fields[2] for fragment in ("tusur", ".ru"))):
                         fields[:4] = [without_footer(page, box) if box else "" for box in geo.cells[:4]]
@@ -174,7 +202,7 @@ def tusur_pdf(path, doc):
     sem = [col for col, v in enumerate(heading) if v == "з.е."]
     if len(sem) != 8:
         raise ValueError("unrecognized TUSUR semester count")
-    codes = {fields[2] for _, _, fields in raw if fields[2]}
+    codes = {"".join(fields[2].split()) for _, _, fields in raw if fields[2]}
     parents = {parent for parent in codes if any(code.startswith(parent+".") for code in codes)}
     noncredit_groups = {fields[2] for _, _, fields in raw if fields[2] in parents and
                         "физической культур" in fields[3].casefold() and not fields[heading.index("факт")]}
@@ -184,7 +212,8 @@ def tusur_pdf(path, doc):
     output = []
     block = "unknown"
     for loc, box, fields in raw:
-        caption, marker, code, name = fields[:4]
+        caption, marker, published_code, name = fields[:4]
+        code = "".join(published_code.split())
         if (match := re.match(r"Блок\s*([1-3])", caption)):
             block = match[1]
         elif caption.startswith("ФТД."):
@@ -198,7 +227,7 @@ def tusur_pdf(path, doc):
                         forms[n].append({"label": labels[label], "cell": f"{loc}:c{col+1}"})
             credits, hours = (number(fields[i]) for i in totals)
             expected = {n: number(fields[col]) for n,col in enumerate(sem, 1)}
-            candidates = [(coordinate, values) for coordinate, values in detailed[code] if all(
+            candidates = [(coordinate, values) for coordinate, values in (detailed.get(code) or detailed.get(code.upper()) or []) if all(
                 expected[n] == values.get(n, {}).get("з.е.") for n in expected)]
             balanced = [(coordinate, values) for coordinate,values in candidates if
                         sum(v.get("Итого", sum(v[k] for k in DETAIL_HOURS if k in v)) for v in values.values()) == hours]
@@ -239,6 +268,7 @@ def tusur_pdf(path, doc):
                 block=block, kind="research" if "Научно-исследовательская" in name else KINDS.get(block, "unknown"),
                 choice=choice, choice_option=option, scope=scope, included_marker=marker, source_box=box,
                 credits=credits, hours=hours, hour_unit="academic", terms=terms,
+                **({"published_code": published_code} if published_code != code else {}),
                 quantity_states={"credits": "not_applicable"} if noncredit else {},
                 details_status="observed_and_balanced" if hours_confirmed else
                 "observed_not_balanced" if chosen else "ambiguous" if candidates else "unavailable",
