@@ -191,27 +191,28 @@ def tusur_pdf(path, doc):
                 for pos, cells in enumerate(matrix[first:], first):
                     geo = table.rows[pos]
                     fields = [clean(v) for v in cells]
-                    fields[3] = clean(re.sub(r"-\s*\n\s*(?=\w)", "-", cells[3] or ""))
+                    observed_title = fields[3]
+                    fields[3] = clean(re.sub(r"-\s*\n\s*(?=[^\W\d_])", "-", cells[3] or ""))
                     if any(fields) and (fields[1] not in {"+", "-", ""} or any(
                             fragment in fields[2] for fragment in ("tusur", ".ru"))):
                         fields[:4] = [without_footer(page, box) if box else "" for box in geo.cells[:4]]
                     if any(fields):
-                        raw.append((f"p{page.number+1}:table{index}:r{pos+1}", list(geo.bbox), fields))
+                        raw.append((f"p{page.number+1}:table{index}:r{pos+1}", list(geo.bbox), fields, observed_title))
     if not raw or any(x not in heading for x in ("факт", "поплану", "з.е.")):
         raise ValueError("unrecognized TUSUR curriculum summary")
     sem = [col for col, v in enumerate(heading) if v == "з.е."]
     if len(sem) != 8:
         raise ValueError("unrecognized TUSUR semester count")
-    codes = {"".join(fields[2].split()) for _, _, fields in raw if fields[2]}
+    codes = {"".join(fields[2].split()) for _, _, fields, _ in raw if fields[2]}
     parents = {parent for parent in codes if any(code.startswith(parent+".") for code in codes)}
-    noncredit_groups = {fields[2] for _, _, fields in raw if fields[2] in parents and
+    noncredit_groups = {fields[2] for _, _, fields, _ in raw if fields[2] in parents and
                         "физической культур" in fields[3].casefold() and not fields[heading.index("факт")]}
     labels = {"экзамен": "Экзамен", "зачет": "Зачет", "зачетсоц.": "Зачет с оц.",
               "кп": "КП", "дкр": "ДКР", "др": "Др", "кр": "КР"}
     totals = heading.index("факт"), heading.index("поплану")
     output = []
     block = "unknown"
-    for loc, box, fields in raw:
+    for loc, box, fields, observed_title in raw:
         caption, marker, published_code, name = fields[:4]
         code = "".join(published_code.split())
         if (match := re.match(r"Блок\s*([1-3])", caption)):
@@ -269,6 +270,7 @@ def tusur_pdf(path, doc):
                 choice=choice, choice_option=option, scope=scope, included_marker=marker, source_box=box,
                 credits=credits, hours=hours, hour_unit="academic", terms=terms,
                 **({"published_code": published_code} if published_code != code else {}),
+                **({"published_title": observed_title} if name != observed_title else {}),
                 quantity_states={"credits": "not_applicable"} if noncredit else {},
                 details_status="observed_and_balanced" if hours_confirmed else
                 "observed_not_balanced" if chosen else "ambiguous" if candidates else "unavailable",

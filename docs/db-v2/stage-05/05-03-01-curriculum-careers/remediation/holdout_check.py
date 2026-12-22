@@ -57,6 +57,9 @@ def verify_tusur(path, doc, oracle):
                  "hours": row.get("hours"), "forms": forms, "credits_by_semester": vector["credits"],
                  "hours_by_semester": vector["hours"], "counted": row.get("included_marker"),
                  "semesters": sorted(actual_terms), "leaf": row["category"] == "item"}
+        if row.get("published_title") == want["title"] and found["title"] != want["title"]:
+            counts["title_line_wrap_equivalences"] += 1
+            found["title"] = row["published_title"]
         for k, v in want.items():
             counts[k+"_checked"] += 1
             if found[k] == v:

@@ -224,10 +224,10 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
                     denied = None
                 require(denied is None, "foreign organization read release")
                 evidence["isolation_verified"] = True
-    original_count = sum(len(entries) for by_doc in grouped.values() for entries in by_doc.values()
-                         if entries[0][0]["organization"] != "tusur")
-    if restart and original_count == 23 and control:
-        evidence["stored_projection"] = evaluate_released(fixture, releases_read, raw)
+    original_documents = {doc["id"] for doc in documents(True) if doc.get("adapter")}
+    imported_documents = {key for by_doc in grouped.values() for key in by_doc}
+    if restart and control and original_documents <= imported_documents:
+        evidence["stored_projection"] = evaluate_released(fixture, releases_read, raw, original_documents)
     if restart:
         # Some editions have acquired a successor by now. Explicit historical
         # replay must still return its original receipt and no side effects.
@@ -238,7 +238,7 @@ def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
     return evidence
 
 
-def evaluate_released(fixture, releases_read, raw):
+def evaluate_released(fixture, releases_read, raw, original_documents):
     from impact import run
     from model import compare_vectors
 
@@ -247,7 +247,7 @@ def evaluate_released(fixture, releases_read, raw):
     for _token, snapshot in releases_read:
         for fields in checked_entries(snapshot):
             row = json.loads(fields["payload"])
-            if row["edition"]["organization"] == "tusur":
+            if row["edition"]["document"] not in original_documents:
                 continue
             pairs.append((row["edition"], row["records"]))
             paths[row["edition"]["id"]] = json.loads(fields["career_payload"])

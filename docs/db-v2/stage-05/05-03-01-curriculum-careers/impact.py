@@ -148,6 +148,29 @@ def run(pairs, ledger, raw, repeat=5, released=None):
         check("rpd_revision", amendment, fresh=location)
         amendment, location = install_revision(work["document"])
         check("labor_revision", amendment, fresh=location)
+        alternate = work["document"] + "-synthetic-successor"
+        alternative_folder = directory / alternate
+        alternative_folder.mkdir()
+        original_work = next(record for record in original["sources"] if record["id"] == work["document"])
+        publication = dict(original_work, id=alternate, edition="synthetic alternative source identity")
+        content = source_file(raw, original_work).read_bytes() + b"\n"
+        publication["sha256"] = sha256(content).hexdigest()
+        source_file(alternative_folder, publication).write_bytes(content)
+
+        def change_work_identity(data):
+            data["sources"].append(publication)
+            keys = {}
+            for requirement in data["links"]["requirements"]:
+                if requirement["document"] == work["document"]:
+                    old_key = digest(requirement)
+                    requirement["document"] = alternate
+                    keys[old_key] = digest(requirement)
+            for claim in data["links"]["teaching"]:
+                key = claim["requirement_key"]
+                if key in keys:
+                    claim["requirement_key"] = keys[key]
+
+        check("replace_labor_document_identity", change_work_identity, fresh=alternative_folder)
         check("remove_teaching_claim", lambda data: data["links"]["teaching"].pop(position))
         omitted = deepcopy(original)
         omitted["links"]["teaching"].pop(position)
