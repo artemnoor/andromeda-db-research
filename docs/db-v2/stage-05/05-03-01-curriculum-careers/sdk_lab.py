@@ -70,7 +70,7 @@ def observe(conn, token, org_id, artifact, document, locator, raw_value, observe
          (token, org_id, artifact, document, locator, raw_value, "curriculum-plan", observed_at))
 
 
-def academic(fixture, org, program, edition, provenance, anchors, product):
+def academic(fixture, org, program, edition, provenance, anchors):
     """Use public program commands, with the existing product adapter's fact receipts."""
     from andromeda_db2.adapters.bmstu import _record_version_facts
     from test_m3_academic import create_direction, create_implementation, create_program
@@ -112,7 +112,7 @@ def academic(fixture, org, program, edition, provenance, anchors, product):
     return state[cohort]
 
 
-def import_document(fixture, org, raw, doc, entries, programs, links, anchors, product):
+def import_document(fixture, org, raw, doc, entries, programs, links, anchors):
     started = perf_counter()
     oid, roles = org["org_id"], org["roles"]
     tokens = {r: v["token"] for r, v in roles.items() if isinstance(v, dict)}
@@ -126,7 +126,7 @@ def import_document(fixture, org, raw, doc, entries, programs, links, anchors, p
                           canonical({"rows": len(rows), "first": rows[0]["locator"], "last": rows[-1]["locator"]}),
                           doc["retrieved_at"])
             impl = academic(fixture, org, programs[edition["program"]], edition,
-                          {"observation_id": str(obs), "decision_id": str(decision)}, anchors, product)
+                          {"observation_id": str(obs), "decision_id": str(decision)}, anchors)
             prepared.append((edition, rows, impl, obs))
         revision = doc["sha256"]
         args = (imp, tokens["importer"], oid, f"curr:{doc['id']}", revision, revision, [artifact])
@@ -168,7 +168,7 @@ def import_document(fixture, org, raw, doc, entries, programs, links, anchors, p
         return result, closed, quarantined, round((perf_counter()-started)*1000, 3)
 
 
-def experiment(fixture, product, raw, control, inputs):
+def experiment(fixture, raw, control, inputs):
     from remediation_helpers import make_org
 
     assert version("andromeda-db2") == "0.3.0.dev10"
@@ -181,10 +181,11 @@ def experiment(fixture, product, raw, control, inputs):
     evidence = {"postgres": server, "sdk": version("andromeda-db2"), "migration": migration,
                 "imports": [], "releases": {}}
     grouped = defaultdict(lambda: defaultdict(list))
-    for edition, rows in load(raw, control, set(inputs)):
+    parse_timings = {}
+    for edition, rows in load(raw, control, set(inputs), parse_timings):
         grouped[edition["organization"]][edition["document"]].append((edition, rows))
     source_index = {x["id"]: x for x in documents(control)}
-    programs = read_json(ROOT / "data/programs.json") + (read_json(ROOT / "data/control-programs.json") if control else [])
+    programs = read_json(ROOT / "data/programs.json") + read_json(ROOT / "data/additional-programs.json") + (read_json(ROOT / "data/control-programs.json") if control else [])
     programs = {p["id"]: p for p in programs}
     links = read_json(ROOT / "data/career.json")
     if control:
@@ -199,9 +200,9 @@ def experiment(fixture, product, raw, control, inputs):
         stored = {}
         for source_id, entries in by_doc.items():
             revisions, receipt, quarantine, duration = import_document(fixture, org, raw,
-                source_index[source_id], entries, programs, links, anchors, product)
+                source_index[source_id], entries, programs, links, anchors)
             stored.update(revisions)
-            evidence["imports"].append(dict(organization=org_key, source=source_id,
+            evidence["imports"].append(dict(organization=org_key, source=source_id, extract_ms=parse_timings[source_id],
                 run_id=receipt.get("run_id"), quarantined=quarantine, edition_count=len(entries),
                 replayed=True, duration_ms=duration))
         with fixture.connect("editor", autocommit=True) as editor, fixture.connect("reviewer", autocommit=True) as review, fixture.connect("reader", autocommit=True) as reader:
@@ -218,15 +219,24 @@ def experiment(fixture, product, raw, control, inputs):
             active = pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)
             assert active["id"] == old_view["id"] == release_id
             samples = []
+            cached_paths = []
             for key, result in stored.items():
                 detail = value_at(reader, tokens["reader"], SCHEMA.kind, result["entity_id"], valid_on=DAY,
                                   known_at=datetime.fromisoformat(result["recorded_at"]))
                 data = detail["canonical_json"]["fields"]
-                samples.append((key, digest(json.loads(data["payload"])), digest(json.loads(data["career_payload"]))))
+                paths = json.loads(data["career_payload"])
+                cached_paths.extend(paths)
+                samples.append((key, digest(json.loads(data["payload"])), digest(paths)))
             read_ms = (perf_counter()-launch)*1000
+            query_begin = perf_counter()
+            reverse = [r for r in cached_paths if r["requirement"]["role"] == "programmer"]
+            first_program = cached_paths[0]["program"] if cached_paths else None
+            forward = [r for r in cached_paths if r["program"] == first_program]
+            query_ms = (perf_counter()-query_begin)*1000
             assert pub.verify_release(reader, tokens["reader"], release_id)["valid"]
             evidence["releases"][org_key] = dict(id=release_id, manifest=first["validation"]["manifest_digest"],
-                semantic_digest=digest(sorted(samples)), entry_counts=first["entry_counts"], read_ms=round(read_ms,3))
+                semantic_digest=digest(sorted(samples)), entry_counts=first["entry_counts"], read_ms=round(read_ms,3),
+                query_ms=round(query_ms, 4), reverse_rows=len(reverse), forward_rows=len(forward))
             if org_key == next(iter(grouped)):
                 replay_history(fixture, org, raw, source_index, by_doc, stored,
                                editor, reader, tokens, release_id, old_view, publish, evidence)
@@ -256,11 +266,20 @@ def replay_history(fixture, org, raw, source_index, by_doc, stored, editor, read
     career_before = json.loads(fields["career_payload"])
     fields["career_payload"] = canonical([dict(v, review_context="synthetic_late_review") for v in career_before])
     with fixture.connect("importer", autocommit=True) as imp:
-        artifact, doc_version = register(imp, tokens["importer"], oid, raw, doc)
+        fixture_bytes = (canonical({"synthetic": True, "supersedes_source": doc["sha256"],
+                                     "late_review": "synthetic_late_review"})+"\n").encode("utf-8")
+        captured = CapturedFile(name="synthetic-correction.jsonl", payload=fixture_bytes,
+                                supplier="Stage 05.3.1 synthetic correction", dataset="curriculum_lab",
+                                edition="v2", observed_at=datetime.fromisoformat(doc["retrieved_at"]))
+        stored_correction = captured.store(imp, tokens["importer"], oid)
+        artifact = stored_correction.artifact_id
+        doc_version = scalar(imp, """SELECT prv.register_document_edition(%s,%s::uuid,%s::uuid,
+            'source',%s::uuid,%s,'synthetic_correction',%s,NULL,NULL,'v2',NULL)""",
+            (tokens["importer"], oid, artifact, stored_correction.source_id, "Synthetic correction", "curr-synthetic"))
         coord = "synthetic-correction"
         obs = observe(imp, tokens["importer"], oid, artifact, doc_version, coord,
-                      '{"synthetic":true}', doc["retrieved_at"])
-        decision = authority(fixture, org, doc, artifact, coord)
+                      fixture_bytes.decode("utf-8").strip(), doc["retrieved_at"])
+        decision = authority(fixture, org, dict(doc, sha256=captured.content_digest), artifact, coord)
         correction = Item(SCHEMA, key, fields, obs, decision, valid_from_open=True, valid_to_open=True)
         writer = Writer(oid, editor, tokens["editor"], imp, tokens["importer"])
         changed = writer.revise([correction], previous={key: original}, edition="synthetic-late-1")[key]
@@ -274,7 +293,8 @@ def replay_history(fixture, org, raw, source_index, by_doc, stored, editor, read
                      valid_on=DAY, known_at=datetime.fromisoformat(changed["recorded_at"]))
     assert before["canonical_json"]["fields"]["career_payload"] != after["canonical_json"]["fields"]["career_payload"]
     evidence["synthetic_history"] = {"original_release": first_id, "correction_release": second["release_id"],
-         "old_release_equal": True, "old_fields_equal": before == original_view, "different_version": True}
+         "old_release_equal": True, "old_fields_equal": before == original_view, "different_version": True,
+         "first_source_sha256": doc["sha256"], "synthetic_correction_sha256": captured.content_digest}
 
 
 def main():
@@ -282,10 +302,11 @@ def main():
     parser.add_argument("--product", type=Path, required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--control", action="store_true")
-    parser.add_argument("--inputs", nargs="+", required=True)
+    parser.add_argument("--inputs", nargs="+", help="Limit to specific plan IDs")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     product = args.product.resolve()
+    requested = args.inputs or [d["id"] for d in documents(args.control) if d.get("adapter")]
     sys.path.insert(0, str(product / "backend/db_v2/tests"))
     from helpers import DisposableCluster, GROUP_FOR_ROLE, LOGIN_ROLES, TestDatabase
 
@@ -300,7 +321,7 @@ def main():
     assert product not in Path(andromeda_db2.__file__).resolve().parents
     try:
         CapturedFile.read(source_file(args.raw, next(
-            d for d in documents(args.control) if d["id"] == args.inputs[0])),
+            d for d in documents(args.control) if d["id"] == requested[0])),
             supplier="probe", dataset="curriculum", edition="v1",
             observed_at=datetime.now(UTC))
     except ValueError as error:
@@ -324,7 +345,7 @@ def main():
                 dsns[role] = URL.create("postgresql", username=user, password=password,
                     host="127.0.0.1", port=cluster.port, database=name).render_as_string(hide_password=False)
             fixture = TestDatabase(cluster.admin_dsn(name), name, dsns, deployed["migrator_dsn"])
-            evidence = experiment(fixture, product, args.raw, args.control, args.inputs)
+            evidence = experiment(fixture, args.raw, args.control, requested)
             evidence["capture_file_counterexample"] = capture_limit
             write_json(args.out, evidence)
         finally:

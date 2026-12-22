@@ -5,6 +5,7 @@ import concurrent.futures
 from hashlib import sha256
 import json
 from pathlib import Path
+from time import perf_counter
 from urllib.parse import urlparse
 
 import requests
@@ -20,11 +21,11 @@ def read_json(path):
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def documents(control=False):
-    base = read_json(ROOT / "data/sources.json")
+    base = read_json(ROOT / "data/sources.json") + read_json(ROOT / "data/additional-sources.json")
     return [*base, *read_json(ROOT / "data/control-sources.json")] if control else base
 
 
@@ -69,8 +70,8 @@ def fetch(root, sources):
         return failures
 
 
-def load(root, control=False, include=None):
-    programs = read_json(ROOT / "data/programs.json")
+def load(root, control=False, include=None, timings=None):
+    programs = read_json(ROOT / "data/programs.json") + read_json(ROOT / "data/additional-programs.json")
     if control:
         programs += read_json(ROOT / "data/control-programs.json")
     by_key = {p["id"]: p for p in programs}
@@ -78,9 +79,12 @@ def load(root, control=False, include=None):
     for doc in documents(control):
         if not doc.get("adapter") or include and doc["id"] not in include:
             continue
+        start = perf_counter()
         path = verify(source_file(root, doc), doc)
         rows = extract(path, doc)
         result.extend(editions(by_key[doc["program"]], doc, rows))
+        if timings is not None:
+            timings[doc["id"]] = round((perf_counter()-start)*1000,3)
     return result
 
 
@@ -88,7 +92,7 @@ def summarize(pairs):
     results = []
     for edition, rows in pairs:
         method = rows[0]["method"]
-        adapter = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf", "pdf-rudn-plx-v1": "rudn_pdf"}.get(method, method)
+        adapter = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf", "pdf-rudn-plx-v1": "rudn_pdf", "pdf-tsu-plx-v1": "tsu_pdf"}.get(method, method)
         results.append(dict(program=edition["program"], organization=edition["organization"],
                             cohort=edition["cohort"], document=edition["document"], status=edition["status"],
                             rows=dict(Counter(r["category"] for r in rows)),
@@ -102,7 +106,9 @@ def summarize(pairs):
                             observed_totals=[dict(locator=r["locator"], title=r["title"], credits=r.get("credits"),
                                 hours=r.get("hours"), term_vector=[(t["semester"], t["quantities"]["credits"],
                                     t["quantities"]["hours"]) for t in r["terms"]])
-                                for r in rows if r["category"]=="header" and r["title"].startswith(("Блок", "Общая трудоемкость"))],
+                                for r in rows if r["category"]=="header" and r["title"].startswith(("Блок", "Б.1.", "Б.2.", "Б.3.", "Общая трудоемкость"))],
+                            published_course_hours=[dict(locator=r["locator"], semester=r["terms"][0]["semester"],
+                                credits=r["credits"], hours=r["hours"]) for r in rows if r["category"]=="published_course_total"],
                             assessment_totals=baseline_totals(rows, adapter),
                             semantic_digest=digest([edition, rows])))
     return results

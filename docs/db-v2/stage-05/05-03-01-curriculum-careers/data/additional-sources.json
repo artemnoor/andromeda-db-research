@@ -1,0 +1,21 @@
+[
+  {
+    "id": "tsu-pe-2025",
+    "url": "https://tsu.ru/upload/iblock/f04/uaoyfr3a8hbuj5j7dzbuf7pgecgnnlsu/UP-09.03.04-Programmnaya-inzheneriya-2025.pdf",
+    "final_url": "https://tsu.ru/upload/iblock/f04/uaoyfr3a8hbuj5j7dzbuf7pgecgnnlsu/UP-09.03.04-Programmnaya-inzheneriya-2025.pdf",
+    "status": 200,
+    "sha256": "bd16d9128dea717d34432401be6c71c19f40eb8f7f6ff7bf88ddb7fc2c363698",
+    "bytes": 1236773,
+    "retrieved_at": "2026-12-22T18:07:27+00:00",
+    "cohort": "2025",
+    "edition": "2025",
+    "program": "tsu-pe",
+    "kind": "plan",
+    "publisher": "Томский государственный университет",
+    "distribution": "metadata_only",
+    "ext": "pdf",
+    "adapter": "tsu_pdf",
+    "verification": "bytes_verified",
+    "index": "https://tsu.ru/sveden/education/eduop/"
+  }
+]

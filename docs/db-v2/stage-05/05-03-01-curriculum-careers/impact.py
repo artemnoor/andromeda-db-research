@@ -53,4 +53,6 @@ if __name__ == "__main__":
     p.add_argument("--raw", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    write_json(args.out, run(load(args.raw, True), read_json(ROOT / "data/career.json")))
+    links = read_json(ROOT / "data/career.json")
+    links["teaching"] += read_json(ROOT / "data/control-career.json")
+    write_json(args.out, run(load(args.raw, True), links))

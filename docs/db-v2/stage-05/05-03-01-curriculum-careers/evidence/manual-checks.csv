@@ -1,0 +1,106 @@
+organization;document;cohort;locator;credits;hours;semesters;control_signature
+bm;bm-pe-plan-2026;2026;p2:table1:r5;4;144;4;Экз
+bm;bm-pe-plan-2026;2026;p2:table1:r6;4;144;4;Экз
+bm;bm-pe-plan-2026;2026;p2:table1:r7;7;252;4,5;Экз,КуП
+bm;bm-pe-plan-2026;2026;p2:table1:r8;3;108;4;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r9;2;72;4;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r12;4;144;5;Экз
+bm;bm-pe-plan-2026;2026;p2:table1:r33;2;72;8;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r34;3;108;8;Экз
+bm;bm-pe-plan-2026;2026;p2:table1:r39;;;8;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r40;;;8;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r43;;;8;Зчт
+bm;bm-pe-plan-2026;2026;p2:table1:r47;6;216;6;ДЗчт
+bm;bm-pe-plan-2026;2026;p2:table1:r52;2;72;1;ДЗчт
+bm;bm-pe-plan-2026;2026;p2:table1:r55;3;108;4;ДЗчт
+bm;bm-pe-plan-2026;2026;p2:table1:r56;5;180;6,7,8;ДЗчт,ДЗчт,ДЗчт
+bm;bm-pe-plan-2026;2026;p2:table1:r57;3;108;8;ДЗчт
+bm;bm-pe-plan-2026;2026;p2:table1:r59;9;324;8;ГЭК
+bm;bm-pe-plan-2026;2026;p3:table1:r10;42;1512;3,4,5;ДЗчт,ДЗчт,ДЗчт
+bm;bm-pe-plan-2026;2026;p3:table1:r11;3;108;3;Зчт
+bm;bm-pe-plan-2026;2026;p3:table1:r12;19;684;3,4;ДЗчт,ДЗчт
+nn;nn-pip-plan-2025;2025;План!A15:CY15;10;360;1,2;Экза мен,Экза мен
+nn;nn-pip-plan-2025;2025;План!A35:CY35;2;72;8;Зачет
+nn;nn-pip-plan-2025;2025;План!A45:CY45;2;72;2;Зачет
+nn;nn-pip-plan-2025;2025;План!A62:CY62;2;72;7;Зачет
+nn;nn-pip-plan-2025;2025;План!A63:CY63;2;72;7;Зачет
+nn;nn-pip-plan-2025;2025;План!A38:CY38;2;72;5;Зачет
+nn;nn-pip-plan-2025;2025;План!A77:CY77;2;72;7;Зачет
+nn;nn-pip-plan-2025;2025;План!A85:CY85;8;288;6;Зачет с оц.
+nn;nn-rpis-plan-2025;2025;План!A9:CY9;7;252;1,2,3;Зачет,Зачет,Экза мен
+nn;nn-rpis-plan-2025;2025;План!A15:CY15;10;360;1,2;Экза мен,Экза мен
+nn;nn-rpis-plan-2025;2025;План!A37:CY37;3;108;8;Зачет
+nn;nn-rpis-plan-2025;2025;План!A49:CY49;3;108;4;Зачет
+nn;nn-rpis-plan-2025;2025;План!A66:CY66;2;72;6;Зачет
+nn;nn-rpis-plan-2025;2025;План!A67:CY67;2;72;6;Зачет
+nn;nn-rpis-plan-2025;2025;План!A82:CY82;9;324;8;
+nn;nn-rpis-plan-2025;2025;План!A85:CY85;1;36;7;Зачет
+nn;nn-chem-plan-2025;2025;План!A24:DO24;8;288;3,4;Экза мен,Экза мен
+nn;nn-chem-plan-2025;2025;План!A25:DO25;4;144;3,4;Зачет,Зачет
+nn;nn-chem-plan-2025;2025;План!A55:DO55;4;144;7;Экза мен
+nn;nn-chem-plan-2025;2025;План!A56:DO56;4;144;7;Экза мен
+nn;nn-chem-plan-2025;2025;План!A71:DO71;11;396;8;Зачет с оц.
+nn;nn-chem-plan-2025;2025;План!A80:DO80;9;324;8;
+nn;nn-chem-plan-2025;2025;План!A83:DO83;1;36;7;Зачет
+it;it-ai360-plan;;Лист1!A2;;;1;
+it;it-ai360-plan;;Лист1!C2;;;3;
+it;it-ai360-plan;;Лист1!B4;;;2;
+it;it-ai360-plan;;Лист1!E4;;;5;
+it;it-ai360-plan;;Лист1!C5;;;3;
+it;it-ai360-plan;;Лист1!F5;;;6;
+it;it-ai360-plan;;Лист1!A6;;;1;
+it;it-ai360-plan;;Лист1!B6;;;2;
+it;it-ai360-plan;;Лист1!E6;;;5;
+it;it-ai360-plan;;Лист1!C7;;;3;
+it;it-ai360-plan;;Лист1!A9;;;1;
+it;it-ai360-plan;;Лист1!B9;;;2;
+it;it-ai360-plan;;Лист1!F9;;;6;
+it;it-ai360-plan;;Лист1!H9;;;8;
+it;it-ai360-plan;;Лист1!F11;;;6;
+it;it-ai360-plan;;Лист1!H11;;;8;
+it;it-ai360-plan;;Лист1!E14;;;5;
+it;it-ai360-plan;;Лист1!B15;;;2;
+it;it-ai360-plan;;Лист1!C15;;;3;
+it;it-ai360-plan;;Лист1!G15;;;7;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r7;2;72;2,4;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r9;4;144;2;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r10;2;72;2;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r12;2;72;4;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r22;5;180;1;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r23;5;180;2;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r24;3;108;3;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r32;10;360;1,2,3,4;
+rudn;rudn-pi-plan-2025;2025;p2:table1:r33;10;360;1,2,3,4;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r4;4;144;5;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r7;4;144;6;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r11;4;144;7;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r12;3;108;7;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r14;4;144;7;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r24;2;72;4;
+rudn;rudn-pi-plan-2025;2025;p3:table1:r25;2;72;4;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r17;3;108;6;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r19;9;324;8;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r20;9;324;8;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r22;3;108;8;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r23;9;324;8;
+rudn;rudn-pi-plan-2025;2025;p4:table1:r27;7;252;3,4;
+tsu;tsu-pe-2025;2025;p2:table1:r6;2;72;1;Зачет
+tsu;tsu-pe-2025;2025;p2:table1:r7;4;144;1,2;Зачет,Зачет с оц.
+tsu;tsu-pe-2025;2025;p2:table1:r8;3;108;5;Зачет с оц.
+tsu;tsu-pe-2025;2025;p2:table1:r9;4;144;7;Экза мен
+tsu;tsu-pe-2025;2025;p2:table1:r10;2;72;1;Зачет
+tsu;tsu-pe-2025;2025;p2:table1:r11;13;468;1,2,3,4;Зачет с оц.,Зачет с оц.,Зачет с оц.,Экза мен
+tsu;tsu-pe-2025;2025;p2:table1:r17;5;180;1;Экза мен
+tsu;tsu-pe-2025;2025;p2:table1:r23;16;576;1,2;Экза мен,Экза мен
+tsu;tsu-pe-2025;2025;p2:table1:r28;2;72;4;Зачет
+tsu;tsu-pe-2025;2025;p2:table1:r29;3;108;4;Зачет
+tsu;tsu-pe-2025;2025;p2:table1:r31;2;72;3;Зачет
+tsu;tsu-pe-2025;2025;p3:table1:r4;3;108;8;Зачет
+tsu;tsu-pe-2025;2025;p3:table1:r5;3;108;8;Зачет
+tsu;tsu-pe-2025;2025;p3:table1:r13;4;144;5;Экза мен
+tsu;tsu-pe-2025;2025;p3:table1:r14;4;144;6;Экза мен
+tsu;tsu-pe-2025;2025;p3:table1:r18;4;144;5;Экза мен
+tsu;tsu-pe-2025;2025;p3:table1:r23;9;324;5;Зачет с оц.
+tsu;tsu-pe-2025;2025;p3:table1:r26;9;324;8;Зачет с оц.
+tsu;tsu-pe-2025;2025;p3:table1:r35;6;216;8;Экза мен
+tsu;tsu-pe-2025;2025;p3:table1:r38;3;108;1,2;Зачет,Зачет

@@ -206,6 +206,8 @@ def bmstu_pdf(path, doc):
                             title=title, department=department, scope=("optional" if block == "FTD" else "choice" if group and group != loc else section),
                             block=block, kind="research" if "Научно-исследовательская работа" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
                             term_basis=term_basis, choice=group if category == "item" else None, credits=totals["credits"],
+                            accounting="additional_noncredit" if "по физической культуре и спорту" in title
+                                and totals["credits"] is None and totals["hours"] == 340 else "plan_basis",
                             hours=totals["hours"], quantities=totals, hour_unit=hour_unit, terms=terms,
                             competencies=[], method="pdf-bmstu-grid-v1", verification="extracted"))
                     except (ValueError, IndexError) as error:
@@ -214,6 +216,12 @@ def bmstu_pdf(path, doc):
             if not table_found:
                 output.append(located(doc, year, f"p{page.number+1}", category="excluded_page",
                     title="No curriculum grid", method="pdf-bmstu-grid-v1", verification="needs_review"))
+    physical_slots = {r["choice"] for r in output if r.get("choice")
+                      and "по физической культуре и спорту" in r["title"]}
+    for row in output:
+        if (row["category"] == "choice" and row["locator"] in physical_slots
+                and row.get("credits") is None and row.get("hours") == 340):
+            row["accounting"] = "additional_noncredit"
     return output
 
 
@@ -228,6 +236,9 @@ def itmo_public_grid(path, doc):
 
 
 def extract(path: Path, doc):
+    if doc["adapter"] == "tsu_pdf":
+        from tsu_adapter import tsu_pdf
+        return tsu_pdf(path, doc)
     if doc["adapter"] == "rudn_pdf":
         from rudn_adapter import rudn_pdf
         return rudn_pdf(path, doc)

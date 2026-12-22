@@ -1,0 +1,20 @@
+{
+  "id": "rudn-fresh-2026",
+  "url": "https://www.rudn.ru/sveden/files/eig/Ucheb_plan_NFIbd00r_2026.pdf",
+  "final_url": "https://www.rudn.ru/sveden/files/eig/Ucheb_plan_NFIbd00r_2026.pdf",
+  "index": "https://www.rudn.ru/sveden/education/eduop/",
+  "index_locator": "tr[100]/td[8]/a[1]",
+  "status": 200,
+  "sha256": "360f56c0bffcb2fd1e2d10d9c525e6c3c9ff29ba98e7255c19e32232f630b78a",
+  "bytes": 478834,
+  "retrieved_at": "2026-12-22T18:04:39+00:00",
+  "cohort": "2026",
+  "edition": "2026",
+  "program": "rudn-fresh",
+  "kind": "plan",
+  "publisher": "РУДН им. Патриса Лумумбы",
+  "distribution": "metadata_only",
+  "ext": "pdf",
+  "adapter": "rudn_pdf",
+  "verification": "bytes_verified"
+}

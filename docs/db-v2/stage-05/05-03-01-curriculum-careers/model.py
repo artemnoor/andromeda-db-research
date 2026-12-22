@@ -125,15 +125,20 @@ def possible_selection(rules, choices):
 
 def baseline_totals(rows, adapter):
     """Sum the published accounting route exactly once, with separate bounds."""
-    counted_source = adapter in {"plx", "rudn_pdf"}
+    counted_source = adapter in {"plx", "rudn_pdf", "tsu_pdf"}
     rules = choice_rules(rows, adapter)
     terms = defaultdict(lambda: {"credits": [], "hours": []})
     totals = {"credits": [], "hours": []}
     excluded_unknown = []
+    additional = []
+    partial_hours = set()
     for row in rows:
         if row["category"] not in ({"item"} if counted_source else {"item", "choice"}):
             continue
         if row["scope"] == "optional":
+            continue
+        if row.get("accounting") == "additional_noncredit":
+            additional.append({"locator": row["locator"], "hours": row["hours"]})
             continue
         if counted_source:
             if row["included_marker"] == "-":
@@ -149,13 +154,19 @@ def baseline_totals(rows, adapter):
             if row.get(key) is not None:
                 totals[key].append(row[key])
         for t in row["terms"]:
+            if t["quantities"]["hours"] is None and (t["quantities"]["credits"] is not None or row.get("hours")):
+                partial_hours.add(t["semester"])
             for key, values in terms[t["semester"]].items():
                 val = t["quantities"][key]
                 if val is not None:
                     values.append(val)
     by_semester = {n: {k: sum(v) if v else None for k, v in metrics.items()} for n, metrics in sorted(terms.items())}
-    return dict(by_semester=by_semester, plan_sum={k: sum(v) if v else None for k, v in totals.items()},
+    hour_subtotals = {n: by_semester[n]["hours"] for n in sorted(partial_hours) if n in by_semester}
+    for n in hour_subtotals:
+        by_semester[n]["hours"] = None
+    return dict(by_semester=by_semester, observed_hour_subtotals=hour_subtotals, plan_sum={k: sum(v) if v else None for k, v in totals.items()},
                 basis="publisher_counted_markers" if counted_source else "leaf_items_and_published_slots",
+                additional_noncredit=additional,
                 unknown_groups=[k for k, r in rules.items() if r["maximum"] is None], unknown_items=excluded_unknown)
 
 def compare_vectors(left, right):
