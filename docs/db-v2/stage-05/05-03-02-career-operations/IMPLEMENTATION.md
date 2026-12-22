@@ -30,6 +30,7 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
 & $py -O "$lab/product_validation.py" --product $product --raw $raw --new-raw $holdout --stress --format-probe $dstu --out "$out/product-corpus.json"
 & $py "$ops/run_product_suite.py" --db2 "$product/backend/db_v2" --identities "$lab/remediation/results/test-identities.json" --out "$out/product-tests"
 & $py -O "$ops/dstu_format_probe.py" $dstu "$out/dstu-format.json"
+& $py -O "$lab/classification_acceptance.py" --product $product --out "$out/classification.json"
 ```
 
 Продуктовый скрипт собирает результаты в JSON, сверяет контрольные ответы через SDK и CLI. Допустимо ограничить диагностический запуск ключом `--organization`. Итоговый прогон использует все зарегистрированные вузы. ИТМО сохраняется как публичная схема без подтверждённого набора. Продуктовый скрипт регистрирует байты схемы как источник; прежняя лабораторная сверка исследует поля XLSX отдельно.
