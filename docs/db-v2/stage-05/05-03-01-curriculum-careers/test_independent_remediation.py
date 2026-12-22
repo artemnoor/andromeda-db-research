@@ -10,7 +10,7 @@ import pytest
 from career_catalog import EvidenceCatalog
 from impact import rebuild, update
 from lab import load, reviewed
-from model import choice_rules, compare_vectors, route_query
+from model import choice_rules, compare_vectors, route_query, source_adapter
 from projection_index import ProjectionIndex
 from test_career_operations import accepted_evidence
 
@@ -72,6 +72,18 @@ def test_r1b_explicit_nested_and_ambiguous_relationships():
     assert ambiguous["membership"]["B"] == ["B", "L"]
     with pytest.raises(ValueError, match="publication and cohort"):
         choice_rules([*rows, dict(rows[0], cohort=2026)], "plx")
+
+
+def test_r1b_publisher_scope_keeps_tsu_bundles_with_clipped_children(observed):
+    sources, _ = observed
+    _, rows = sources["tsu-pe-2025"]
+    rules = choice_rules(rows, source_adapter(rows))
+    group = rules["Б.1.В.ДВ.05"]
+    for first in (10, 15):
+        option = f"p3:table1:r{first}"
+        expected = [f"p3:table1:r{n}" for n in range(first, first + 5)]
+        assert group["membership"][option] == expected
+        assert not set(expected).intersection(group.get("uncertain_membership", ()))
 
 
 def test_r2b_nested_reparenting_is_a_structural_change():

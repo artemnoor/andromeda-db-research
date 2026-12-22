@@ -112,6 +112,8 @@ def bundle_members(options, members):
                 while prefix and not parents:
                     parents = by_code.get(prefix, []) + by_code.get(prefix + ".", [])
                     prefix = prefix.rpartition(".")[0]
+                if not parents and child.get("choice_option"):
+                    parents = by_code.get(child["choice_option"], [])
             if len(parents) != 1 or parents[0]["category"] != "option_bundle":
                 uncertain.add(loc)
                 break
