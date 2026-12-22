@@ -387,6 +387,11 @@ def compare_vectors(left, right):
                                if row.get("category") in {"item", "choice", "option_bundle"})
         structures = Counter(canonical([observation_value(by_loc[loc], groups), value])
                              for loc, value in membership.items())
+        for row in rows:
+            if "bundle_parent" in row:
+                parent = by_loc.get(row["bundle_parent"])
+                edge = [observation_value(row, groups), observation_value(parent, groups) if parent else None]
+                structures[canonical(["direct_parent", edge])] += 1
         return observations, structures
 
     (first, left_choices), (second, right_choices) = counts(left), counts(right)

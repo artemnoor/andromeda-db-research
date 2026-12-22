@@ -1,0 +1,64 @@
+{
+  "source": "dstu-pe-2024",
+  "sha256": "f0bde15c83ce65cc72074aa09812ad1cb8d5f541ca11cece989e146825ef6b9a",
+  "origin": "https://back.dstu.ru/sveden/files/eio/UP_09.03.04_Programmnaya_ingheneriya%2C_RPIS_%28OFO%2C_2024%29.pdf",
+  "observations": [
+    {
+      "title": "Менеджмент",
+      "locators": [
+        {
+          "page": 3,
+          "bbox": [
+            75.85,
+            533.55,
+            101.38,
+            539.05
+          ],
+          "observed_code": "Б1.8.ДВ.02.01"
+        },
+        {
+          "page": 5,
+          "bbox": [
+            80.15,
+            540.75,
+            105.48,
+            546.25
+          ],
+          "observed_code": "Б1.В.ДВ.02.01"
+        }
+      ],
+      "status": "needs_review",
+      "reason": "code_readings_disagree",
+      "accepted_copies": 0
+    },
+    {
+      "title": "Машинное обучение",
+      "locators": [
+        {
+          "page": 4,
+          "bbox": [
+            76.8,
+            77.8,
+            119.52,
+            83.3
+          ],
+          "observed_code": "Б1.В.ДВ.04.С1"
+        },
+        {
+          "page": 6,
+          "bbox": [
+            83.5,
+            83.55,
+            125.07,
+            89.05
+          ],
+          "observed_code": "Б1.В.ДВ.04.01"
+        }
+      ],
+      "status": "needs_review",
+      "reason": "code_readings_disagree",
+      "accepted_copies": 0
+    }
+  ],
+  "milliseconds": 340.778
+}

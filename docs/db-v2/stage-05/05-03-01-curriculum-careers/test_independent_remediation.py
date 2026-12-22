@@ -74,6 +74,25 @@ def test_r1b_explicit_nested_and_ambiguous_relationships():
         choice_rules([*rows, dict(rows[0], cohort=2026)], "plx")
 
 
+def test_r2b_nested_reparenting_is_a_structural_change():
+    common = dict(method="openpyxl-plx-v1", block="1", scope="choice", hours=72, credits=2, terms=[])
+    rows = [
+        dict(common, locator="group", category="choice", code="g"),
+        dict(common, locator="root", category="option_bundle", choice="g", code="x", choice_option="x"),
+        dict(common, locator="p1", category="option_bundle", choice="g", code="x.1",
+             choice_option="x", bundle_parent="root"),
+        dict(common, locator="p2", category="option_bundle", choice="g", code="x.2",
+             choice_option="x", bundle_parent="root"),
+        dict(common, locator="leaf", category="item", choice="g", code="x.3",
+             choice_option="x", bundle_parent="p1"),
+    ]
+    edited = [*rows[:-1], dict(rows[-1], bundle_parent="p2")]
+    delta = compare_vectors(rows, edited)
+    assert not delta["added"] and not delta["removed"]
+    assert delta["changed"]["choice_structure"]["added"]
+    assert delta["changed"]["choice_structure"]["removed"]
+
+
 def test_r2b_hours_competencies_and_tsu_literal_deletion(observed):
     sources, _ = observed
     _, rows = sources["nn-rpis-plan-2025"]
