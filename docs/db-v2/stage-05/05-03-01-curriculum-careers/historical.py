@@ -38,7 +38,8 @@ def taxonomy_sources(product):
 
 def historical(product):
     taxonomies = taxonomy_sources(product)
-    assert [len(t["categories"]) for t in taxonomies] == [16, 22]
+    if [len(t["categories"]) for t in taxonomies] != [16, 22]:
+        raise ValueError("unexpected historical taxonomy sizes")
     for taxonomy in taxonomies:
         verify_taxonomy(taxonomy)
     report = json.loads((ROOT.parents[3] / "db-v2/stage-04/raw-results/core043.json").read_bytes())
@@ -74,8 +75,10 @@ def historical(product):
                        "null_forms": sum(not r.get("assessment_type") for r in group)})
     observed = report["first_release"]["plans"]
     for found, row in zip(actual, observed, strict=True):
-        assert all(found[k] == row[k] for k in ("rows", "semesters", "null_semesters", "null_forms")), (found, row)
-    assert sum(r["rows"] for r in actual) == 328
+        if any(found[k] != row[k] for k in ("rows", "semesters", "null_semesters", "null_forms")):
+            raise ValueError(f"historical control mismatch: {found} != {row}")
+    if sum(r["rows"] for r in actual) != 328:
+        raise ValueError("unexpected historical control denominator")
     profile = json.loads(git_blob(product, PROFILE))
     controls = []
     for t in taxonomies:

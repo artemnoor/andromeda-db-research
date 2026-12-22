@@ -1,0 +1,3538 @@
+{
+  "records": [
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A6:CX6",
+      "code": "Б1.О.01",
+      "name": "История России",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "1",
+        "Зачет с оц.": "2"
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A9:CX9",
+      "code": "Б1.О.04",
+      "name": "Иностранный язык",
+      "credits": 7,
+      "academic_hours": 252,
+      "semesters": [
+        1,
+        2,
+        3
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "3": {
+          "credits": 3,
+          "academic_hours": 108
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "3",
+        "Зачет": "12",
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A10:CX10",
+      "code": "Б1.О.05",
+      "name": "Математический анализ",
+      "credits": 12,
+      "academic_hours": 432,
+      "semesters": [
+        1,
+        2,
+        3
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 4,
+          "academic_hours": 144
+        },
+        "2": {
+          "credits": 3,
+          "academic_hours": 108
+        },
+        "3": {
+          "credits": 5,
+          "academic_hours": 180
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Экзамен"
+        ],
+        "2": [
+          "Экзамен"
+        ],
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "123",
+        "Зачет": null,
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A14:CX14",
+      "code": "Б1.О.09",
+      "name": "Теория вероятностей и математическая статистика",
+      "credits": 8,
+      "academic_hours": 288,
+      "semesters": [
+        5,
+        6
+      ],
+      "semester_workload": {
+        "5": {
+          "credits": 4,
+          "academic_hours": 144
+        },
+        "6": {
+          "credits": 4,
+          "academic_hours": 144
+        }
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ],
+        "6": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "6",
+        "Зачет": "5",
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A34:CX34",
+      "code": "Б1.О.29",
+      "name": "Основы российской государственности",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        1
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "1"
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A45:CX45",
+      "code": "Б1.В.09",
+      "name": "Физическая культура и спорт (элективная дисциплина)",
+      "credits": null,
+      "academic_hours": 328,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "2": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "3": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "4": {
+          "credits": null,
+          "academic_hours": 82
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "1234",
+        "Зачет с оц.": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": [
+        "credits"
+      ]
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A48:CX48",
+      "code": "Б1.В.12",
+      "name": "Алгоритмы и структуры данных",
+      "credits": 13,
+      "academic_hours": 468,
+      "semesters": [
+        3,
+        4
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 6,
+          "academic_hours": 216
+        },
+        "4": {
+          "credits": 7,
+          "academic_hours": 252
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "4",
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A62:CX62",
+      "code": "Б1.В.ДВ.01",
+      "name": "Дисциплины по выбору Б1.В.ДВ.1",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "8",
+        "Зачет с оц.": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A63:CX63",
+      "code": "Б1.В.ДВ.01.01",
+      "name": "Наглядный вероятностно-статистический анализ данных",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "8",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A64:CX64",
+      "code": "Б1.В.ДВ.01.02",
+      "name": "Теория выбора и принятия решений",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "8",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A69:CX69",
+      "code": "Б1.В.ДВ.02.04",
+      "name": "Программирование для гетерогенных вычислительных систем",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        6
+      ],
+      "semester_workload": {
+        "6": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "6": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "6",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A75:CX75",
+      "code": "Б2.О.01(У)",
+      "name": "Ознакомительная практика",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        5
+      ],
+      "semester_workload": {
+        "5": {
+          "credits": 5,
+          "academic_hours": 180
+        }
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "5",
+        "Зачет с оц.": null
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A76:CX76",
+      "code": "Б2.О.02(П)",
+      "name": "Технологическая (проектно-технологическая) практика",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        6
+      ],
+      "semester_workload": {
+        "6": {
+          "credits": 5,
+          "academic_hours": 180
+        }
+      },
+      "controls_by_semester": {
+        "6": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "6"
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A78:CX78",
+      "code": "Б2.В.01(П)",
+      "name": "Научно-исследовательская работа",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        7
+      ],
+      "semester_workload": {
+        "7": {
+          "credits": 5,
+          "academic_hours": 180
+        }
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "7"
+      },
+      "context": "research_practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A79:CX79",
+      "code": "Б2.В.02(П)",
+      "name": "Преддипломная практика",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 5,
+          "academic_hours": 180
+        }
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "8"
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A82:CX82",
+      "code": "Б3.01",
+      "name": "Выпускная квалификационная работа - бакалаврская работа",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 9,
+          "academic_hours": 324
+        }
+      },
+      "controls_by_semester": {},
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": null
+      },
+      "context": "state_final_attestation",
+      "counted_in_plan_source": "+",
+      "unavailable": [
+        "controls_by_semester"
+      ]
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A86:CX86",
+      "code": "ФТД.02",
+      "name": "Эффективные алгоритмы и структуры данных",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "12",
+        "Зачет с оц.": null
+      },
+      "context": "optional",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A9:CX9",
+      "code": "Б1.О.04",
+      "name": "Иностранный язык",
+      "credits": 7,
+      "academic_hours": 252,
+      "semesters": [
+        1,
+        2,
+        3
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "3": {
+          "credits": 3,
+          "academic_hours": 108
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "3",
+        "Зачет": "12",
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A10:CX10",
+      "code": "Б1.О.05",
+      "name": "Математический анализ",
+      "credits": 12,
+      "academic_hours": 432,
+      "semesters": [
+        1,
+        2,
+        3
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 4,
+          "academic_hours": 144
+        },
+        "2": {
+          "credits": 4,
+          "academic_hours": 144
+        },
+        "3": {
+          "credits": 4,
+          "academic_hours": 144
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Экзамен"
+        ],
+        "2": [
+          "Экзамен"
+        ],
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "123",
+        "Зачет": null,
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A11:CX11",
+      "code": "Б1.О.06",
+      "name": "Дискретная математика",
+      "credits": 6,
+      "academic_hours": 216,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 3,
+          "academic_hours": 108
+        },
+        "2": {
+          "credits": 3,
+          "academic_hours": 108
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Экзамен"
+        ],
+        "2": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "12",
+        "Зачет": null,
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A12:CX12",
+      "code": "Б1.О.07",
+      "name": "Системная и бизнес аналитика",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        3,
+        4
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "4": {
+          "credits": 3,
+          "academic_hours": 108
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "4",
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A31:CX31",
+      "code": "Б1.О.26",
+      "name": "Основы российской государственности",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        1
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "1"
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A42:CX42",
+      "code": "Б1.В.08",
+      "name": "Физическая культура и спорт (элективная дисциплина)",
+      "credits": null,
+      "academic_hours": 328,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "2": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "3": {
+          "credits": null,
+          "academic_hours": 82
+        },
+        "4": {
+          "credits": null,
+          "academic_hours": 82
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "1234",
+        "Зачет с оц.": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": [
+        "credits"
+      ]
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A44:CX44",
+      "code": "Б1.В.10",
+      "name": "Алгоритмы и структуры данных",
+      "credits": 7,
+      "academic_hours": 252,
+      "semesters": [
+        3,
+        4
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 3,
+          "academic_hours": 108
+        },
+        "4": {
+          "credits": 4,
+          "academic_hours": 144
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "4",
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A52:CX52",
+      "code": "Б1.В.18",
+      "name": "Профессиональное самоопределение",
+      "credits": 3,
+      "academic_hours": 108,
+      "semesters": [
+        3,
+        4
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 1,
+          "academic_hours": 36
+        },
+        "4": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "34",
+        "Зачет с оц.": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A61:CX61",
+      "code": "Б1.В.ДВ.02",
+      "name": "Дисциплины по выбору Б1.В.ДВ.2",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        7
+      ],
+      "semester_workload": {
+        "7": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "7",
+        "Зачет с оц.": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A62:CX62",
+      "code": "Б1.В.ДВ.02.01",
+      "name": "Основы компьютерного зрения",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        7
+      ],
+      "semester_workload": {
+        "7": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "7",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A63:CX63",
+      "code": "Б1.В.ДВ.02.02",
+      "name": "Программирование для графических процессоров",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        7
+      ],
+      "semester_workload": {
+        "7": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "7",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A64:CX64",
+      "code": "Б1.В.ДВ.03",
+      "name": "Дисциплины  по выбору Б1.В.ДВ.3",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        3
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A65:CX65",
+      "code": "Б1.В.ДВ.03.01",
+      "name": "Введение в Интернет вещей",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        3
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A66:CX66",
+      "code": "Б1.В.ДВ.03.02",
+      "name": "Цифровизация бизнеса на основе технологий 1С",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        3
+      ],
+      "semester_workload": {
+        "3": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "3": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "3",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A69:CX69",
+      "code": "Б1.В.ДВ.04.02",
+      "name": "Основы разработки бизнес-приложений на платформе \"1С-Предприятие\"",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        4
+      ],
+      "semester_workload": {
+        "4": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "4": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "4",
+        "Зачет с оц.": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A84:CX84",
+      "code": "Б2.О.01(У)",
+      "name": "Ознакомительная практика",
+      "credits": 30,
+      "academic_hours": 1080,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "3": {
+          "credits": 9,
+          "academic_hours": 324
+        },
+        "4": {
+          "credits": 10,
+          "academic_hours": 360
+        },
+        "5": {
+          "credits": 7,
+          "academic_hours": 252
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Зачет"
+        ],
+        "5": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "12345",
+        "Зачет с оц.": null
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A85:CX85",
+      "code": "Б2.О.02(П)",
+      "name": "Технологическая (проектно-технологическая) практика",
+      "credits": 8,
+      "academic_hours": 288,
+      "semesters": [
+        6
+      ],
+      "semester_workload": {
+        "6": {
+          "credits": 8,
+          "academic_hours": 288
+        }
+      },
+      "controls_by_semester": {
+        "6": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "6"
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A87:CX87",
+      "code": "Б2.В.01(П)",
+      "name": "Научно-исследовательская работа",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        7
+      ],
+      "semester_workload": {
+        "7": {
+          "credits": 9,
+          "academic_hours": 324
+        }
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "7"
+      },
+      "context": "research_practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A88:CX88",
+      "code": "Б2.В.02(П)",
+      "name": "Преддипломная практика",
+      "credits": 7,
+      "academic_hours": 252,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 7,
+          "academic_hours": 252
+        }
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "8"
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A91:CX91",
+      "code": "Б3.01",
+      "name": "Выпускная квалификационная работа - бакалаврская работа",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_workload": {
+        "8": {
+          "credits": 9,
+          "academic_hours": 324
+        }
+      },
+      "controls_by_semester": {},
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": null
+      },
+      "context": "state_final_attestation",
+      "counted_in_plan_source": "+",
+      "unavailable": [
+        "controls_by_semester"
+      ]
+    },
+    {
+      "university": "ННГУ",
+      "document_id": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "locator": "План!A95:CX95",
+      "code": "ФТД.02",
+      "name": "Олимпиадное программирование",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_workload": {
+        "1": {
+          "credits": 2,
+          "academic_hours": 72
+        },
+        "2": {
+          "credits": 2,
+          "academic_hours": 72
+        }
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "12",
+        "Зачет с оц.": null
+      },
+      "context": "optional",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!A2",
+      "semester_header": "Лист1!A1",
+      "code": null,
+      "name": "Линейная алгебра - 1",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        1
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!B2",
+      "semester_header": "Лист1!B1",
+      "code": null,
+      "name": "Линейная алгебра - 2",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        2
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!C2",
+      "semester_header": "Лист1!C1",
+      "code": null,
+      "name": "Вычислительная линейная алгебра",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        3
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!D2",
+      "semester_header": "Лист1!D1",
+      "code": null,
+      "name": "Дифференциальные уравнения",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        4
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!A5",
+      "semester_header": "Лист1!A1",
+      "code": null,
+      "name": "Алгоритмы и СД - 1",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        1
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!B5",
+      "semester_header": "Лист1!B1",
+      "code": null,
+      "name": "Алгоритмы и СД - 2",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        2
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!C5",
+      "semester_header": "Лист1!C1",
+      "code": null,
+      "name": "Машинное обучение - 1",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        3
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!D5",
+      "semester_header": "Лист1!D1",
+      "code": null,
+      "name": "Машинное обучение - 2",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        4
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E5",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "Параллельное программирование",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!F5",
+      "semester_header": "Лист1!F1",
+      "code": null,
+      "name": "Распределенное программирование",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        6
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!A9",
+      "semester_header": "Лист1!A1",
+      "code": null,
+      "name": "Python и введение в\nанализ данных",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        1
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!B9",
+      "semester_header": "Лист1!B1",
+      "code": null,
+      "name": "Python и инструменты\nразработки",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        2
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!C7",
+      "semester_header": "Лист1!C1",
+      "code": null,
+      "name": "Выбор 1",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        3
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "choice_slot",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!D8",
+      "semester_header": "Лист1!D1",
+      "code": null,
+      "name": "Выбор 2",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        4
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "choice_slot",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!F7",
+      "semester_header": "Лист1!F1",
+      "code": null,
+      "name": "Выбор 1",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        6
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "choice_slot",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!H11",
+      "semester_header": "Лист1!H1",
+      "code": null,
+      "name": "РечТех / SelfDrivC / GraphNN",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        8
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "choice_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!H12",
+      "semester_header": "Лист1!H1",
+      "code": null,
+      "name": "Выбор 2",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        8
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "choice_slot",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E14",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "НИС",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "research",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!H14",
+      "semester_header": "Лист1!H1",
+      "code": null,
+      "name": "НИС",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        8
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "research",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!B15",
+      "semester_header": "Лист1!B1",
+      "code": null,
+      "name": "Школа данные от получения до понимания",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        2
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "academic_event",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E15",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "Конференция/внешняя школа",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "academic_event",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!D16",
+      "semester_header": "Лист1!D1",
+      "code": null,
+      "name": "Проект ИИ",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        4
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "project",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E16",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "НИР",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "research",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!G16",
+      "semester_header": "Лист1!G1",
+      "code": null,
+      "name": "НИР",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        7
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "research",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E17",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "Защита проекта ИИ",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "project",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!B20",
+      "semester_header": "Лист1!B1",
+      "code": null,
+      "name": "Коммуникации и \nкомандообразование",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        2
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "course_label",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!E22",
+      "semester_header": "Лист1!E1",
+      "code": null,
+      "name": "Учебная практика",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        5
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "practice",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!F22",
+      "semester_header": "Лист1!F1",
+      "code": null,
+      "name": "КР (учебная практика)",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        6
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "practice",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!G22",
+      "semester_header": "Лист1!G1",
+      "code": null,
+      "name": "Учебная практика",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        7
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "practice",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!H22",
+      "semester_header": "Лист1!H1",
+      "code": null,
+      "name": "Преддипломная практика",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        8
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "practice",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ИТМО",
+      "document_id": "it-ai360-plan",
+      "cohort": null,
+      "locator": "Лист1!H23",
+      "semester_header": "Лист1!H1",
+      "code": null,
+      "name": "Защита ВКР",
+      "credits": null,
+      "academic_hours": null,
+      "semesters": [
+        8
+      ],
+      "controls_by_semester": null,
+      "control_source": null,
+      "context": "state_final_attestation",
+      "unavailable": [
+        "cohort",
+        "code",
+        "credits",
+        "academic_hours",
+        "controls_by_semester",
+        "formal_curriculum_status",
+        "mandatory_status"
+      ]
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 12,
+        "row_anchor_bbox": [
+          49.1,
+          76.0,
+          66.7,
+          81.5
+        ]
+      },
+      "code": "Б.1.О.01",
+      "name": "Введение в компьютерные науки",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        1
+      ],
+      "semester_credits": {
+        "1": 2
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "1",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 14,
+        "row_anchor_bbox": [
+          49.1,
+          84.7,
+          66.7,
+          90.2
+        ]
+      },
+      "code": "Б.1.О.02",
+      "name": "История России",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_credits": {
+        "1": 2,
+        "2": 2
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "1",
+        "Зачет с оц.": "2",
+        "КР": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 22,
+        "row_anchor_bbox": [
+          49.1,
+          119.7,
+          66.7,
+          125.2
+        ]
+      },
+      "code": "Б.1.О.06",
+      "name": "Иностранный язык",
+      "credits": 13,
+      "academic_hours": 468,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_credits": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 4
+      },
+      "controls_by_semester": {
+        "1": [
+          "Зачет с оц."
+        ],
+        "2": [
+          "Зачет с оц."
+        ],
+        "3": [
+          "Зачет с оц."
+        ],
+        "4": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "4",
+        "Зачет": null,
+        "Зачет с оц.": "123",
+        "КР": null
+      },
+      "context": "mandatory",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 24,
+        "row_anchor_bbox": [
+          49.1,
+          128.4,
+          66.7,
+          134.0
+        ]
+      },
+      "code": "Б.1.О.07",
+      "name": "Экономика и предпринимательство",
+      "credits": 6,
+      "academic_hours": 216,
+      "semesters": [
+        2,
+        3
+      ],
+      "semester_credits": {
+        "2": 3,
+        "3": 3
+      },
+      "controls_by_semester": {
+        "2": [
+          "Зачет с оц."
+        ],
+        "3": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "3",
+        "Зачет с оц.": "2",
+        "КР": null
+      },
+      "context": "module_parent",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 26,
+        "row_anchor_bbox": [
+          49.1,
+          137.2,
+          73.1,
+          142.7
+        ]
+      },
+      "code": "Б.1.О.07.01",
+      "name": "Экономика",
+      "credits": 3,
+      "academic_hours": 108,
+      "semesters": [
+        2
+      ],
+      "semester_credits": {
+        "2": 3
+      },
+      "controls_by_semester": {
+        "2": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "2",
+        "КР": null
+      },
+      "context": "module_component",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 37,
+        "row_anchor_bbox": [
+          49.1,
+          189.7,
+          66.7,
+          195.2
+        ]
+      },
+      "code": "Б.1.О.12",
+      "name": "Математика для компьютерных наук",
+      "credits": 10,
+      "academic_hours": 360,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_credits": {
+        "1": 6,
+        "2": 4
+      },
+      "controls_by_semester": {
+        "1": [
+          "Экзамен",
+          "Зачет"
+        ],
+        "2": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "12",
+        "Зачет": "1",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "module_parent",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 41,
+        "row_anchor_bbox": [
+          49.1,
+          207.2,
+          73.1,
+          212.7
+        ]
+      },
+      "code": "Б.1.О.12.02",
+      "name": "Математика для компьютерных наук ч.2",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        1
+      ],
+      "semester_credits": {
+        "1": 4
+      },
+      "controls_by_semester": {
+        "1": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "1",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "module_component",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 65,
+        "row_anchor_bbox": [
+          49.1,
+          312.1,
+          73.9,
+          317.7
+        ]
+      },
+      "code": "Б.1.О.ДВ.01",
+      "name": "Дисциплины по выбору 1",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        5
+      ],
+      "semester_credits": {
+        "5": 2
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "5",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 67,
+        "row_anchor_bbox": [
+          49.1,
+          320.9,
+          80.3,
+          326.4
+        ]
+      },
+      "code": "Б.1.О.ДВ.01.01",
+      "name": "Риторика",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        5
+      ],
+      "semester_credits": {
+        "5": 2
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "5",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 70,
+        "row_anchor_bbox": [
+          49.1,
+          332.3,
+          80.3,
+          337.9
+        ]
+      },
+      "code": "Б.1.О.ДВ.01.02",
+      "name": "Эмоциональный интеллект в публичных и межличностных коммуникациях",
+      "credits": 2,
+      "academic_hours": 72,
+      "semesters": [
+        5
+      ],
+      "semester_credits": {
+        "5": 2
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "5",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 74,
+        "row_anchor_bbox": [
+          49.1,
+          354.8,
+          66.1,
+          360.4
+        ]
+      },
+      "code": "Б.1.В.01",
+      "name": "Элективные дисциплины по физической культуре и спорту",
+      "credits": null,
+      "academic_hours": 328,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "semester_credits": {},
+      "controls_by_semester": {
+        "1": [
+          "Зачет"
+        ],
+        "2": [
+          "Зачет"
+        ],
+        "3": [
+          "Зачет"
+        ],
+        "4": [
+          "Зачет"
+        ],
+        "5": [
+          "Зачет"
+        ],
+        "6": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "123456",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": [
+        "semester_credits",
+        "credits"
+      ]
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 80,
+        "row_anchor_bbox": [
+          49.1,
+          383.8,
+          66.1,
+          389.3
+        ]
+      },
+      "code": "Б.1.В.04",
+      "name": "Основы bасkend-разработки",
+      "credits": 5,
+      "academic_hours": 180,
+      "semesters": [
+        3
+      ],
+      "semester_credits": {
+        "3": 5
+      },
+      "controls_by_semester": {
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "3",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 89,
+        "row_anchor_bbox": [
+          49.1,
+          421.5,
+          66.1,
+          427.0
+        ]
+      },
+      "code": "Б.1.В.08",
+      "name": "Искусственный интеллект в разработке программного обеспечения",
+      "credits": 3,
+      "academic_hours": 108,
+      "semesters": [
+        7
+      ],
+      "semester_credits": {
+        "7": 3
+      },
+      "controls_by_semester": {
+        "7": [
+          "Зачет"
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "7",
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "participant_defined",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 98,
+        "row_anchor_bbox": [
+          49.1,
+          467.3,
+          73.4,
+          472.8
+        ]
+      },
+      "code": "Б.1.В.ДВ.01",
+      "name": "Основы разработки клиентских приложений",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        3
+      ],
+      "semester_credits": {
+        "3": 4
+      },
+      "controls_by_semester": {
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "3",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 102,
+        "row_anchor_bbox": [
+          49.1,
+          487.5,
+          79.7,
+          493.0
+        ]
+      },
+      "code": "Б.1.В.ДВ.01.02",
+      "name": "Основы разработки мобильных приложений",
+      "credits": 4,
+      "academic_hours": 144,
+      "semesters": [
+        3
+      ],
+      "semester_credits": {
+        "3": 4
+      },
+      "controls_by_semester": {
+        "3": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "3",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_option",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 2,
+        "layout_line": 104,
+        "row_anchor_bbox": [
+          49.1,
+          496.3,
+          73.4,
+          501.8
+        ]
+      },
+      "code": "Б.1.В.ДВ.02",
+      "name": "Профессиональная специализация",
+      "credits": 10,
+      "academic_hours": 360,
+      "semesters": [
+        4
+      ],
+      "semester_credits": {
+        "4": 10
+      },
+      "controls_by_semester": {
+        "4": [
+          "Экзамен",
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "44",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "choice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 22,
+        "row_anchor_bbox": [
+          49.1,
+          111.2,
+          73.4,
+          116.7
+        ]
+      },
+      "code": "Б.1.В.ДВ.05",
+      "name": "Квалификационные треки",
+      "credits": 33,
+      "academic_hours": 1188,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_credits": {
+        "5": 10,
+        "6": 11,
+        "7": 6,
+        "8": 6
+      },
+      "controls_by_semester": {
+        "5": [
+          "Экзамен",
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "6": [
+          "Экзамен",
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "7": [
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "8": [
+          "Зачет с оц.",
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": "56",
+        "Зачет": "567",
+        "Зачет с оц.": "56788",
+        "КР": null
+      },
+      "context": "track_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 25,
+        "row_anchor_bbox": [
+          49.1,
+          125.3,
+          79.7,
+          130.9
+        ]
+      },
+      "code": "Б.1.В.ДВ.05.01",
+      "name": "Профессиональный",
+      "credits": 33,
+      "academic_hours": 1188,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_credits": {
+        "5": 10,
+        "6": 11,
+        "7": 6,
+        "8": 6
+      },
+      "controls_by_semester": {
+        "5": [
+          "Экзамен",
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "6": [
+          "Экзамен",
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "7": [
+          "Зачет",
+          "Зачет с оц."
+        ],
+        "8": [
+          "Зачет с оц.",
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": "56",
+        "Зачет": "567",
+        "Зачет с оц.": "56788",
+        "КР": null
+      },
+      "context": "track",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 27,
+        "row_anchor_bbox": [
+          49.1,
+          136.8,
+          81.5,
+          142.3
+        ]
+      },
+      "code": "Б.1.В.ДВ.05.01.01",
+      "name": "Практикум по программной инженерии",
+      "credits": 17,
+      "academic_hours": 612,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_credits": {
+        "5": 4,
+        "6": 5,
+        "7": 4,
+        "8": 4
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет с оц."
+        ],
+        "6": [
+          "Зачет с оц."
+        ],
+        "7": [
+          "Зачет с оц."
+        ],
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "5678",
+        "КР": null
+      },
+      "context": "track_component",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 30,
+        "row_anchor_bbox": [
+          49.1,
+          145.5,
+          81.5,
+          151.0
+        ]
+      },
+      "code": "Б.1.В.ДВ.05.01.02",
+      "name": "Семинар профессионального трека",
+      "credits": 8,
+      "academic_hours": 288,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_credits": {
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет"
+        ],
+        "6": [
+          "Зачет"
+        ],
+        "7": [
+          "Зачет"
+        ],
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": "567",
+        "Зачет с оц.": "8",
+        "КР": null
+      },
+      "context": "track_component",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 41,
+        "row_anchor_bbox": [
+          49.1,
+          185.9,
+          81.5,
+          191.4
+        ]
+      },
+      "code": "Б.1.В.ДВ.05.02.01",
+      "name": "Практикум по наукоемкой разработке",
+      "credits": 17,
+      "academic_hours": 612,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_credits": {
+        "5": 4,
+        "6": 5,
+        "7": 4,
+        "8": 4
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет с оц."
+        ],
+        "6": [
+          "Зачет с оц."
+        ],
+        "7": [
+          "Зачет с оц."
+        ],
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "5678",
+        "КР": null
+      },
+      "context": "track_component",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 55,
+        "row_anchor_bbox": [
+          49.1,
+          237.6,
+          73.9,
+          243.1
+        ]
+      },
+      "code": "Б.2.О.ДВ.01",
+      "name": "Учебная практика",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        5
+      ],
+      "semester_credits": {
+        "5": 9
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "5",
+        "КР": null
+      },
+      "context": "practice_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 58,
+        "row_anchor_bbox": [
+          49.1,
+          249.0,
+          81.5,
+          254.5
+        ]
+      },
+      "code": "Б.2.О.ДВ.01.01(У)",
+      "name": "Ознакомительная практика; профессиональный трек",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        5
+      ],
+      "semester_credits": {
+        "5": 9
+      },
+      "controls_by_semester": {
+        "5": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "5",
+        "КР": null
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 66,
+        "row_anchor_bbox": [
+          49.1,
+          286.1,
+          81.5,
+          291.6
+        ]
+      },
+      "code": "Б.2.О.ДВ.02.01(Пд)",
+      "name": "Преддипломная практика; профессиональный трек",
+      "credits": 9,
+      "academic_hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_credits": {
+        "8": 9
+      },
+      "controls_by_semester": {
+        "8": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "8",
+        "КР": null
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 76,
+        "row_anchor_bbox": [
+          49.1,
+          336.9,
+          81.5,
+          342.4
+        ]
+      },
+      "code": "Б.2.В.ДВ.01.01(П)",
+      "name": "Проектно-технологическая практика; профессиональный трек",
+      "credits": 17,
+      "academic_hours": 612,
+      "semesters": [
+        6,
+        7
+      ],
+      "semester_credits": {
+        "6": 9,
+        "7": 8
+      },
+      "controls_by_semester": {
+        "6": [
+          "Зачет с оц.",
+          "КР"
+        ],
+        "7": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "67",
+        "КР": "6"
+      },
+      "context": "practice",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 79,
+        "row_anchor_bbox": [
+          49.1,
+          351.1,
+          81.5,
+          356.6
+        ]
+      },
+      "code": "Б.2.В.ДВ.01.02(П)",
+      "name": "Научно-исследовательская практика; трек наукоемкой разработки",
+      "credits": 17,
+      "academic_hours": 612,
+      "semesters": [
+        6,
+        7
+      ],
+      "semester_credits": {
+        "6": 9,
+        "7": 8
+      },
+      "controls_by_semester": {
+        "6": [
+          "Зачет с оц.",
+          "КР"
+        ],
+        "7": [
+          "Зачет с оц."
+        ]
+      },
+      "control_source": {
+        "Экзамен": null,
+        "Зачет": null,
+        "Зачет с оц.": "67",
+        "КР": "6"
+      },
+      "context": "research_practice",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 85,
+        "row_anchor_bbox": [
+          49.1,
+          384.6,
+          69.3,
+          390.1
+        ]
+      },
+      "code": "Б.3.ДВ.01",
+      "name": "Подготовка к процедуре защиты и защита выпускной квалификационной работы",
+      "credits": 6,
+      "academic_hours": 216,
+      "semesters": [
+        8
+      ],
+      "semester_credits": {
+        "8": 6
+      },
+      "controls_by_semester": {
+        "8": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "8",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "state_final_attestation_group",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 90,
+        "row_anchor_bbox": [
+          49.1,
+          404.2,
+          82.3,
+          409.7
+        ]
+      },
+      "code": "Б.3.ДВ.01.01(Д)",
+      "name": "Подготовка к процедуре защиты и защита выпускной квалификационной работы; профессиональный трек",
+      "credits": 6,
+      "academic_hours": 216,
+      "semesters": [
+        8
+      ],
+      "semester_credits": {
+        "8": 6
+      },
+      "controls_by_semester": {
+        "8": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "8",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "state_final_attestation",
+      "counted_in_plan_source": "+",
+      "unavailable": []
+    },
+    {
+      "university": "ТГУ",
+      "document_id": "tsu-pe-2025",
+      "cohort": 2025,
+      "locator": {
+        "page": 3,
+        "layout_line": 95,
+        "row_anchor_bbox": [
+          49.1,
+          423.8,
+          82.3,
+          429.3
+        ]
+      },
+      "code": "Б.3.ДВ.01.02(Д)",
+      "name": "Подготовка к процедуре защиты и защита выпускной квалификационной работы; трек наукоемкой разработки",
+      "credits": 6,
+      "academic_hours": 216,
+      "semesters": [
+        8
+      ],
+      "semester_credits": {
+        "8": 6
+      },
+      "controls_by_semester": {
+        "8": [
+          "Экзамен"
+        ]
+      },
+      "control_source": {
+        "Экзамен": "8",
+        "Зачет": null,
+        "Зачет с оц.": null,
+        "КР": null
+      },
+      "context": "state_final_attestation",
+      "counted_in_plan_source": "-",
+      "unavailable": []
+    }
+  ],
+  "counts": {
+    "nn-rpis-plan-2025": 17,
+    "nn-pip-plan-2025": 21,
+    "it-ai360-plan": 31,
+    "tsu-pe-2025": 29
+  },
+  "method": {
+    "ННГУ": "Прямое чтение сохранённых значений XLSX через openpyxl. Лист «План», D:F — формы, H — фактические ЗЕТ, K — часы по плану, восемь пар семестровых колонок; значения из строк альтернатив и заголовки групп различаются полем context.",
+    "ИТМО": "Прямое чтение значений Лист1 и заголовка соответствующего столбца. Текст ячеек включая переносы сохранён дословно. Публичная схема содержит подписи и слоты и не подтверждает полный официальный план.",
+    "ТГУ": "Ручная расшифровка страниц 2–3 PDF по pdftotext -layout, визуальная сверка шапки и сложных строк на растре, отдельная проверка числовых полей и геометрии сетки ЗЕТ через PDF. Нумерация страниц с 1, координаты кода — PDF points с началом в левом верхнем углу.",
+    "controls": "Порядок списков соответствует положению граф слева направо. Повторы цифр в одной графе сохранены как повторения формы. КР ТГУ хранится как исходная отдельная графа. Заголовок PDF ТГУ помещает 8 ГИА в графу «Экзамен», сохранена эта сырьевая подпись. ГИА ННГУ имеет семестровую нагрузку и пустые D:F.",
+    "scope": "Проверены только перечисленные оригиналы из raw. Поле unavailable перечисляет отсутствующие на конкретном источнике значения. Ни исходники адаптера, ни его ожидания и результаты не использовались."
+  }
+}

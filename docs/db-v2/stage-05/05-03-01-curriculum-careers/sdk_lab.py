@@ -16,12 +16,12 @@ from sqlalchemy.engine import URL
 
 from andromeda_db2 import operations_publication as pub
 from andromeda_db2.bootstrap import create_test_login
-from andromeda_db2.extensions import Contract, Item, Writer, value_at
-from andromeda_db2.intake import claim_run
+from andromeda_db2.extensions import Contract, value_at
 from andromeda_db2.sources import CapturedFile
 
-from lab import ROOT, documents, load, read_json, source_file, verify, write_json
-from model import canonical, digest, evaluate, validate_career
+from atomic_import import import_document, install as install_experiment, require, scalar, tokens_for
+from lab import documents, load, programs, reviewed, source_file, write_json
+from model import digest, route_query
 
 DAY = date(2026, 12, 31)
 CHANNEL = "curriculum_lab"
@@ -36,20 +36,11 @@ SCHEMA = Contract({"kind": "ext_curriculum_edition", "channel": CHANNEL, "versio
         "career_payload": {"type": "text", "max_length": 1000000}}})
 
 
-def scalar(conn, query, values=()):
-    return conn.execute(query, values).fetchone()[0]
+def install(fixture):
+    install_experiment(fixture, SCHEMA)
 
 
-def authority(fixture, org, doc, artifact, locator="document"):
-    with fixture.connect("reviewer", autocommit=True) as reviewer:
-        return scalar(reviewer, """SELECT gov.create_decision(%s,%s::uuid,'accept',ARRAY[%s]::text[],
-          'Research transcription with supplied source coordinates','{}'::text[],NULL,NULL,%s)""",
-          (org["roles"]["reviewer"]["token"], org["org_id"], str(artifact),
-           f"curr:accept:{doc['id']}:{doc['sha256']}:{locator}"))
-
-
-def register(conn, token, org_id, raw, doc):
-    data = verify(source_file(raw, doc), doc).read_bytes()
+def register(conn, token, org_id, doc, data):
     source = scalar(conn, """SELECT prv.register_source(%s,%s::uuid,%s,%s,
           'document_repository','official_primary','unknown',NULL)""",
           (token, org_id, f"curr:{org_id}:{doc['publisher']}", doc["publisher"]))
@@ -70,141 +61,44 @@ def observe(conn, token, org_id, artifact, document, locator, raw_value, observe
          (token, org_id, artifact, document, locator, raw_value, "curriculum-plan", observed_at))
 
 
-def academic(fixture, org, program, edition, provenance, anchors):
-    """Use public program commands, with the existing product adapter's fact receipts."""
-    from andromeda_db2.adapters.bmstu import _record_version_facts
-    from test_m3_academic import create_direction, create_implementation, create_program
-
-    cohort = edition["cohort"]
-    if cohort is None:
-        return None
-    oid, roles = org["org_id"], org["roles"]
-    program_states, direction_states = anchors
-    pk, dk = program["id"], (oid, program["code"])
-
-    def facts(result, kind, fields):
-        with fixture.connect("editor", autocommit=True) as editor, fixture.connect("importer", autocommit=True) as importer:
-            _record_version_facts(editor_conn=editor, importer_conn=importer,
-                editor_token=roles["editor"]["token"], importer_token=roles["importer"]["token"],
-                org_id=oid, kind=kind, entity_id=str(result["entity_id"]),
-                version_id=str(result["version_id"]), fields=fields,
-                decision_id=provenance["decision_id"], observation_id=provenance["observation_id"],
-                key=f"curr-academic:{kind}:{result['entity_id']}")
-
-    if dk not in direction_states:
-        direction = create_direction(fixture, oid, roles, provenance,
-                                     code=program["code"], name=program["direction"], level="bachelor")
-        facts(direction, "direction", {"official_code": program["code"], "name": program["direction"], "status": "active"})
-        direction_states[dk] = str(direction["entity_id"])
-    if pk not in program_states:
-        p = create_program(fixture, oid, roles, provenance, direction_id=direction_states[dk],
-                           name=program["name"], year=None)
-        facts(p, "program", {"name": program["name"], "program_kind": "main", "status": "active"})
-        program_states[pk] = {}
-        program_states[pk]["program"] = str(p["entity_id"])
-    state = program_states[pk]
-    if cohort not in state:
-        impl = create_implementation(fixture, oid, roles, provenance, program_id=state["program"],
-                                     year=cohort, language=None, language_status="unknown",
-                                     campus_state="unknown", idem=f"curr:{pk}:{cohort}")
-        facts(impl, "implementation", {"study_form": "очная", "admission_year": cohort, "status": "active"})
-        state[cohort] = str(impl["entity_id"])
-    return state[cohort]
-
-
-def import_document(fixture, org, raw, doc, entries, programs, links, anchors):
-    started = perf_counter()
-    oid, roles = org["org_id"], org["roles"]
-    tokens = {r: v["token"] for r, v in roles.items() if isinstance(v, dict)}
-    with fixture.connect("importer", autocommit=True) as imp, fixture.connect("editor", autocommit=True) as edit:
-        artifact, doc_version = register(imp, tokens["importer"], oid, raw, doc)
-        decision = authority(fixture, org, doc, artifact)
-        prepared = []
-        for edition, rows in entries:
-            coordinate = f"edition:{edition['cohort']}"
-            obs = observe(imp, tokens["importer"], oid, artifact, doc_version, coordinate,
-                          canonical({"rows": len(rows), "first": rows[0]["locator"], "last": rows[-1]["locator"]}),
-                          doc["retrieved_at"])
-            impl = academic(fixture, org, programs[edition["program"]], edition,
-                          {"observation_id": str(obs), "decision_id": str(decision)}, anchors)
-            prepared.append((edition, rows, impl, obs))
-        revision = doc["sha256"]
-        args = (imp, tokens["importer"], oid, f"curr:{doc['id']}", revision, revision, [artifact])
-        with claim_run(*args) as run:
-            if run.result is not None:
-                raise RuntimeError("fresh import unexpectedly replayed")
-            wi = run.writer(imp, tokens["importer"], "ingest")
-            we = run.writer(edit, tokens["editor"], "edit")
-            writer = Writer(oid, we, tokens["editor"], wi, tokens["importer"])
-            result = {}
-            quarantined = 0
-            for edition, rows, impl, obs in prepared:
-                paths = evaluate(edition, links["teaching"], links["requirements"], "career-skills-v1")
-                fields = dict(plan_key=edition["plan"], status=edition["status"],
-                              source_sha=edition["source_sha256"], payload=canonical(
-                                  {"edition": edition["id"], "records": rows}),
-                              career_payload=canonical(paths))
-                if impl:
-                    fields["implementation"] = impl
-                if edition["cohort"] is not None:
-                    fields["cohort"] = edition["cohort"]
-                key = f"{edition['plan']}:{edition['cohort']}"
-                # Batch-scoped command keys are stable across retries of this source.
-                item = Item(SCHEMA, key, fields, obs, decision, valid_from_open=True, valid_to_open=True)
-                result[key] = writer.write([item])[key]
-                for n, row in enumerate(rows, 1):
-                    if row["category"] not in ("unparsed", "excluded_page") and not (n == 1 and edition["status"] == "outline"):
-                        continue
-                    problem = observe(wi, tokens["importer"], oid, artifact, doc_version,
-                                      row["locator"], canonical({"category": row["category"]}), doc["retrieved_at"])
-                    scalar(wi, """SELECT ing.quarantine_row(%s,%s::uuid,%s::uuid,%s,%s,%s,%s,%s,%s::uuid)""",
-                           (tokens["importer"], oid, run.run_id, f"plan-{edition['cohort']}", n, row["locator"],
-                            "layout_needs_review" if edition["status"] != "outline" else "full_plan_unavailable", Jsonb({"reason": row.get("reason", row["category"])}), problem))
-                    quarantined += 1
-            counts = {"canonical_total": len(result)}
-            closed = run.finish(edit, tokens["editor"], "succeeded", counts)
-        with claim_run(*args) as repeated:
-            assert repeated.result == closed
-        return result, closed, quarantined, round((perf_counter()-started)*1000, 3)
-
-
-def experiment(fixture, raw, control, inputs):
+def experiment(fixture, raw, control, inputs, new_raw=None):
     from remediation_helpers import make_org
 
-    assert version("andromeda-db2") == "0.3.0.dev10"
+    require(version("andromeda-db2") == "0.3.0.dev10", "unexpected SDK version")
     with fixture.admin() as admin:
         server = scalar(admin, "SHOW server_version_num")
         migration = scalar(admin, "SELECT version_num FROM db2_meta.alembic_version_db2")
-        assert (server, migration) == ("160012", "0023_adm_disclosure")
-        admin.execute("SET LOCAL ROLE andromeda_db2_owner")
-        SCHEMA.install(admin)
+        require((server, migration) == ("160012", "0023_adm_disclosure"), "unexpected server or migration")
+    install(fixture)
     evidence = {"postgres": server, "sdk": version("andromeda-db2"), "migration": migration,
                 "imports": [], "releases": {}}
     grouped = defaultdict(lambda: defaultdict(list))
     parse_timings = {}
-    for edition, rows in load(raw, control, set(inputs), parse_timings):
+    for edition, rows in load(raw, control, set(inputs), parse_timings, new_raw):
         grouped[edition["organization"]][edition["document"]].append((edition, rows))
-    source_index = {x["id"]: x for x in documents(control)}
-    programs = read_json(ROOT / "data/programs.json") + read_json(ROOT / "data/additional-programs.json") + (read_json(ROOT / "data/control-programs.json") if control else [])
-    programs = {p["id"]: p for p in programs}
-    links = read_json(ROOT / "data/career.json")
-    if control:
-        links["teaching"] += read_json(ROOT / "data/control-career.json")
-    validate_career(links, list(source_index.values()))
+    source_index = {x["id"]: x for x in documents(control, new_raw is not None)}
+    catalog = programs(control, new_raw is not None)
+    ledger = reviewed(raw, control, new_raw)
     organization = {key: make_org(fixture, key) for key in grouped}
-    anchors = ({}, {})
+    for org in organization.values():
+        org["curriculum_tokens"] = tokens_for(fixture, org)
     for org_key, by_doc in grouped.items():
         org = organization[org_key]
         oid = org["org_id"]
         tokens = {r: v["token"] for r, v in org["roles"].items() if isinstance(v, dict)}
         stored = {}
         for source_id, entries in by_doc.items():
-            revisions, receipt, quarantine, duration = import_document(fixture, org, raw,
-                source_index[source_id], entries, programs, links, anchors)
-            stored.update(revisions)
+            doc = source_index[source_id]
+            folder = new_raw if doc.get("corpus") == "holdout" else raw
+            args = (fixture, org, folder, doc, entries, catalog, ledger)
+            initial = import_document(*args)
+            repeated = import_document(*args)
+            require(repeated["replayed"] and not initial["replayed"], "full adapter did not replay")
+            require(stable_import(initial) == stable_import(repeated), "full replay identity changed")
+            stored.update(initial["revisions"])
             evidence["imports"].append(dict(organization=org_key, source=source_id, extract_ms=parse_timings[source_id],
-                run_id=receipt.get("run_id"), quarantined=quarantine, edition_count=len(entries),
-                replayed=True, duration_ms=duration))
+                run_id=initial["receipt"]["run_id"], quarantined=initial["quarantine"], edition_count=len(entries),
+                replayed=repeated["replayed"], duration_ms=initial["duration_ms"], replay_ms=repeated["duration_ms"]))
         with fixture.connect("editor", autocommit=True) as editor, fixture.connect("reviewer", autocommit=True) as review, fixture.connect("reader", autocommit=True) as reader:
             def publish(key):
                 release = pub.publish_release(editor, tokens["editor"], review, tokens["reviewer"], oid,
@@ -217,7 +111,7 @@ def experiment(fixture, raw, control, inputs):
             launch = perf_counter()
             old_view = pub.read_release(reader, tokens["reader"], release_id)
             active = pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)
-            assert active["id"] == old_view["id"] == release_id
+            require(active["id"] == old_view["id"] == release_id, "release did not activate")
             samples = []
             cached_paths = []
             for key, result in stored.items():
@@ -233,68 +127,103 @@ def experiment(fixture, raw, control, inputs):
             first_program = cached_paths[0]["program"] if cached_paths else None
             forward = [r for r in cached_paths if r["program"] == first_program]
             query_ms = (perf_counter()-query_begin)*1000
-            assert pub.verify_release(reader, tokens["reader"], release_id)["valid"]
+            require(pub.verify_release(reader, tokens["reader"], release_id)["valid"], "release invalid")
             evidence["releases"][org_key] = dict(id=release_id, manifest=first["validation"]["manifest_digest"],
                 semantic_digest=digest(sorted(samples)), entry_counts=first["entry_counts"], read_ms=round(read_ms,3),
                 query_ms=round(query_ms, 4), reverse_rows=len(reverse), forward_rows=len(forward))
-            if org_key == next(iter(grouped)):
-                replay_history(fixture, org, raw, source_index, by_doc, stored,
-                               editor, reader, tokens, release_id, old_view, publish, evidence)
+            if "nn-rpis-plan-2025" in by_doc:
+                value = stored["nn-rpis:plan:2025"]
+                details = value_at(reader, tokens["reader"], SCHEMA.kind, value["entity_id"], valid_on=DAY,
+                                   known_at=datetime.fromisoformat(value["recorded_at"]))["canonical_json"]["fields"]
+                evidence["release_routes"] = release_routes(details)
+            if "nn-pip-plan-2025" in by_doc:
+                doc = source_index["nn-pip-plan-2025"]
+                evidence["synthetic_history"] = replay_history(fixture, org, raw, doc, by_doc[doc["id"]], catalog,
+                    ledger, stored, reader, tokens, release_id, old_view, publish)
             other = next((o for k, o in organization.items() if k != org_key), None)
             if other:
                 try:
                     denied = pub.read_release(reader, other["roles"]["reader"]["token"], release_id)
                 except psycopg.errors.InsufficientPrivilege:
                     denied = None
-                assert denied is None
+                require(denied is None, "foreign organization read release")
                 evidence["isolation_verified"] = True
     return evidence
 
 
-def replay_history(fixture, org, raw, source_index, by_doc, stored, editor, reader,
-                   tokens, first_id, first_view, publish, evidence):
-    # Synthetic late editorial correction. The actual source bytes and edition
-    # are kept and the unchanged document is observed with a distinct locator.
-    doc = source_index[next(iter(by_doc))]
-    key, original = next(iter(stored.items()))
-    if not key.startswith(by_doc[doc["id"]][0][0]["plan"]):
-        raise RuntimeError("mismatched correction source")
+def stable_import(result):
+    return {key: result[key] for key in ("revisions", "receipt", "quarantine")}
+
+
+def release_routes(fields):
+    payload = json.loads(fields["payload"])
+    career = json.loads(fields["career_payload"])
+    group = "Б1.В.ДВ.02"
+    result = {}
+    for key, chosen in {"mobile": [66], "java": [67], "both": [66, 67]}.items():
+        choices = {k: [next(loc for loc in v["options"] if loc.startswith(f"План!A{n}:"))]
+                   for k, v in payload["rules"].items() if k != group
+                   for n in (63, 71) if any(loc.startswith(f"План!A{n}:") for loc in v["options"])}
+        choices[group] = [next(loc for loc in payload["rules"][group]["options"] if loc.startswith(f"План!A{n}:"))
+                          for n in chosen]
+        route = route_query(payload["edition"], payload["records"], career, choices)
+        reverse = [row for row in route["career"] if row["requirement"]["function"] == "B/01.5"]
+        result[key] = dict(status=route["status"], forward=route["career"], reverse=reverse, excluded=route["excluded"])
+    require(result["both"]["status"] == "incompatible" and not result["both"]["forward"],
+            "release permits incompatible choices")
+    require(any(r["state"] == "reasoned" for r in result["mobile"]["reverse"]) and
+            not result["java"]["reverse"], "release did not filter the selected alternative")
+    return result
+
+
+def replay_history(fixture, org, raw, doc, entries, catalog, ledger, stored,
+                   reader, tokens, first_id, first_view, publish):
+    from copy import deepcopy
+    from hashlib import sha256
+    from adapters import extract
+    from model import editions
+
     oid = org["org_id"]
+    previous = {f"{edition['plan']}:{edition['cohort']}": stored[f"{edition['plan']}:{edition['cohort']}"]
+                for edition, _ in entries}
+    key, original = next(iter(previous.items()))
+    original_time = datetime.fromisoformat(original["recorded_at"])
     original_view = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
-                             valid_on=DAY, known_at=datetime.fromisoformat(original["recorded_at"]))
-    fields = dict(original_view["canonical_json"]["fields"])
-    career_before = json.loads(fields["career_payload"])
-    fields["career_payload"] = canonical([dict(v, review_context="synthetic_late_review") for v in career_before])
-    with fixture.connect("importer", autocommit=True) as imp:
-        fixture_bytes = (canonical({"synthetic": True, "supersedes_source": doc["sha256"],
-                                     "late_review": "synthetic_late_review"})+"\n").encode("utf-8")
-        captured = CapturedFile(name="synthetic-correction.jsonl", payload=fixture_bytes,
-                                supplier="Stage 05.3.1 synthetic correction", dataset="curriculum_lab",
-                                edition="v2", observed_at=datetime.fromisoformat(doc["retrieved_at"]))
-        stored_correction = captured.store(imp, tokens["importer"], oid)
-        artifact = stored_correction.artifact_id
-        doc_version = scalar(imp, """SELECT prv.register_document_edition(%s,%s::uuid,%s::uuid,
-            'source',%s::uuid,%s,'synthetic_correction',%s,NULL,NULL,'v2',NULL)""",
-            (tokens["importer"], oid, artifact, stored_correction.source_id, "Synthetic correction", "curr-synthetic"))
-        coord = "synthetic-correction"
-        obs = observe(imp, tokens["importer"], oid, artifact, doc_version, coord,
-                      fixture_bytes.decode("utf-8").strip(), doc["retrieved_at"])
-        decision = authority(fixture, org, dict(doc, sha256=captured.content_digest), artifact, coord)
-        correction = Item(SCHEMA, key, fields, obs, decision, valid_from_open=True, valid_to_open=True)
-        writer = Writer(oid, editor, tokens["editor"], imp, tokens["importer"])
-        changed = writer.revise([correction], previous={key: original}, edition="synthetic-late-1")[key]
-    assert changed["entity_id"] == original["entity_id"] and changed["version_id"] != original["version_id"]
+                             valid_on=DAY, known_at=original_time)
+    # This fixture represents a new physical snapshot. No assertion about a revised official plan is made.
+    with tempfile.TemporaryDirectory(prefix="stage0531-correction-") as directory:
+        folder = Path(directory)
+        replacement = deepcopy(doc)
+        payload = source_file(raw, doc).read_bytes() + b"\n"
+        replacement["sha256"] = sha256(payload).hexdigest()
+        replacement_path = source_file(folder, replacement)
+        replacement_path.write_bytes(payload)
+        updated_rows = extract(replacement_path, replacement)
+        updated = list(editions(catalog[doc["program"]], replacement, updated_rows))
+        expected = {k: v["version_id"] for k, v in previous.items()}
+        result = import_document(fixture, org, folder, replacement, updated, catalog, ledger,
+                                 revision_key="synthetic-v2", previous=expected)
+        repeat = import_document(fixture, org, folder, replacement, updated, catalog, ledger,
+                                 revision_key="synthetic-v2", previous=expected)
+        require(repeat["replayed"] and stable_import(repeat) == stable_import(result), "new revision retry changed")
+    changed = result["revisions"][key]
+    require(changed["entity_id"] == original["entity_id"] and changed["version_id"] != original["version_id"],
+            "successor identity or version differs from contract")
     second = publish("curr-second-synthetic")
-    assert pub.read_release(reader, tokens["reader"], first_id) == first_view
-    assert pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)["id"] == second["release_id"]
-    before = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
-                      valid_on=DAY, known_at=datetime.fromisoformat(original["recorded_at"]))
+    before = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"], valid_on=DAY, known_at=original_time)
     after = value_at(reader, tokens["reader"], SCHEMA.kind, original["entity_id"],
                      valid_on=DAY, known_at=datetime.fromisoformat(changed["recorded_at"]))
-    assert before["canonical_json"]["fields"]["career_payload"] != after["canonical_json"]["fields"]["career_payload"]
-    evidence["synthetic_history"] = {"original_release": first_id, "correction_release": second["release_id"],
-         "old_release_equal": True, "old_fields_equal": before == original_view, "different_version": True,
-         "first_source_sha256": doc["sha256"], "synthetic_correction_sha256": captured.content_digest}
+    require(pub.read_release(reader, tokens["reader"], first_id) == first_view and before == original_view,
+            "old release or fields changed")
+    require(pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)["id"] == second["release_id"],
+            "successor release did not activate")
+    require(before["canonical_json"]["fields"]["source_sha"] != after["canonical_json"]["fields"]["source_sha"],
+            "successor source did not change")
+    return {"original_release": first_id, "correction_release": second["release_id"],
+            "old_release_equal": True, "old_fields_equal": True, "different_version": True,
+            "original_career_digest": digest(json.loads(before["canonical_json"]["fields"]["career_payload"])),
+            "amended_career_digest": digest(json.loads(after["canonical_json"]["fields"]["career_payload"])),
+            "first_source_sha256": doc["sha256"], "synthetic_correction_sha256": replacement["sha256"]}
 
 
 def main():
@@ -302,11 +231,12 @@ def main():
     parser.add_argument("--product", type=Path, required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--control", action="store_true")
+    parser.add_argument("--new-raw", type=Path)
     parser.add_argument("--inputs", nargs="+", help="Limit to specific plan IDs")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     product = args.product.resolve()
-    requested = args.inputs or [d["id"] for d in documents(args.control) if d.get("adapter")]
+    requested = args.inputs or [d["id"] for d in documents(args.control, args.new_raw is not None) if d.get("adapter")]
     sys.path.insert(0, str(product / "backend/db_v2/tests"))
     from helpers import DisposableCluster, GROUP_FOR_ROLE, LOGIN_ROLES, TestDatabase
 
@@ -318,10 +248,10 @@ def main():
     import os
     import andromeda_db2
 
-    assert product not in Path(andromeda_db2.__file__).resolve().parents
+    require(product not in Path(andromeda_db2.__file__).resolve().parents, "SDK resolved to product checkout")
     try:
         CapturedFile.read(source_file(args.raw, next(
-            d for d in documents(args.control) if d["id"] == requested[0])),
+            d for d in documents(args.control, args.new_raw is not None) if d["id"] == requested[0])),
             supplier="probe", dataset="curriculum", edition="v1",
             observed_at=datetime.now(UTC))
     except ValueError as error:
@@ -345,7 +275,7 @@ def main():
                 dsns[role] = URL.create("postgresql", username=user, password=password,
                     host="127.0.0.1", port=cluster.port, database=name).render_as_string(hide_password=False)
             fixture = TestDatabase(cluster.admin_dsn(name), name, dsns, deployed["migrator_dsn"])
-            evidence = experiment(fixture, args.raw, args.control, requested)
+            evidence = experiment(fixture, args.raw, args.control, requested, args.new_raw)
             evidence["capture_file_counterexample"] = capture_limit
             write_json(args.out, evidence)
         finally:

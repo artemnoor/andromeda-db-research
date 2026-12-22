@@ -1,10 +1,10 @@
-"""Run corpus checks and recomputation checks in one deterministic extraction."""
+"""Verify independent source transcription and all incremental scenarios."""
 import argparse
 from pathlib import Path
 
 from audit import audit
 from impact import run
-from lab import ROOT, load, read_json, write_json
+from lab import load, reviewed, write_json
 
 
 def main():
@@ -14,12 +14,12 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     pairs = load(args.raw, True)
-    checking = audit(pairs)
+    ledger = reviewed(args.raw, True)
+    checking = audit(pairs, ledger)
     write_json(args.out / "audit.json", checking)
-    links = read_json(ROOT / "data/career.json")
-    links["teaching"] += read_json(ROOT / "data/control-career.json")
-    write_json(args.out / "impact.json", run(pairs, links))
-    if checking["mismatches"] or any(not r["match"] or r["term_errors"] for r in checking["totals"]):
+    write_json(args.out / "impact.json", run(pairs, ledger, args.raw))
+    if (checking["legacy"]["mismatches"] or checking["blind"]["deviations"]
+            or any(m["status"] == "mismatch" for r in checking["totals"] for m in r["metrics"].values())):
         raise SystemExit("Unresolved verification deviations; see audit.json")
 
 

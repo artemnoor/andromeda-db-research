@@ -1,0 +1,2111 @@
+{
+  "method": "Независимая выборка из четырех PDF. Геометрия двухмерной таблицы и текстовый слой PyMuPDF сверены с pdftotext -layout и визуальным рендером отобранных строк. Координаты page_bbox_pt заданы в PDF points от верхнего левого угла; страницы PDF нумеруются с 1. Заголовки восстановлены через видимые переносы строк.",
+  "rows": [
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 1,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          570.852,
+          1166,
+          583.086
+        ],
+        "visible_key": "2 Высокоуровневое программирование",
+        "title_continues_on_page": null
+      },
+      "code": "2",
+      "title": "Высокоуровневое программирование",
+      "credit_units": 8,
+      "hours": 288,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 5,
+          "hours": 180,
+          "contact_hours": 68,
+          "other_hours": 112,
+          "control": "Экз"
+        },
+        {
+          "semester": 2,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 34,
+          "other_hours": 74,
+          "control": "Зчт"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 1,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          595.32,
+          1166,
+          607.554
+        ],
+        "visible_key": "4 Иностранный язык",
+        "title_continues_on_page": null
+      },
+      "code": "4",
+      "title": "Иностранный язык",
+      "credit_units": 12,
+      "hours": 432,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 34,
+          "other_hours": 38,
+          "control": "Зчт"
+        },
+        {
+          "semester": 2,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 34,
+          "other_hours": 38,
+          "control": "Зчт"
+        },
+        {
+          "semester": 3,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 34,
+          "other_hours": 38,
+          "control": "Зчт"
+        },
+        {
+          "semester": 4,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 34,
+          "other_hours": 38,
+          "control": "Зчт"
+        },
+        {
+          "semester": 5,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 34,
+          "other_hours": 38,
+          "control": "Зчт"
+        },
+        {
+          "semester": 6,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 26,
+          "other_hours": 46,
+          "control": "Экз"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 1,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          619.788,
+          1166,
+          632.022
+        ],
+        "visible_key": "6 Математический анализ",
+        "title_continues_on_page": null
+      },
+      "code": "6",
+      "title": "Математический анализ",
+      "credit_units": 5,
+      "hours": 180,
+      "semesters": [
+        1
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 5,
+          "hours": 180,
+          "contact_hours": 68,
+          "other_hours": 112,
+          "control": "Экз"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          115.923,
+          1166,
+          134.157
+        ],
+        "visible_key": "23 Кроссплатформенная разработка программного обеспечения",
+        "title_continues_on_page": null
+      },
+      "code": "23",
+      "title": "Кроссплатформенная разработка программного обеспечения",
+      "credit_units": 7,
+      "hours": 252,
+      "semesters": [
+        4,
+        5
+      ],
+      "semester_cells": [
+        {
+          "semester": 4,
+          "credit_units": 4,
+          "hours": 144,
+          "contact_hours": 51,
+          "other_hours": 93,
+          "control": "Экз"
+        },
+        {
+          "semester": 5,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 0,
+          "other_hours": 108,
+          "control": "КуП"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          525.177,
+          1166,
+          537.411
+        ],
+        "visible_key": "1 Дисциплина по выбору №1",
+        "title_continues_on_page": null
+      },
+      "code": "1",
+      "title": "Дисциплина по выбору №1",
+      "credit_units": 2,
+      "hours": 72,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 36,
+          "other_hours": 36,
+          "control": "Зчт"
+        }
+      ],
+      "category": "elective",
+      "context": "Б1 · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          555.645,
+          1166,
+          567.879
+        ],
+        "visible_key": "Фреймворки web-приложений",
+        "title_continues_on_page": null
+      },
+      "code": null,
+      "title": "Фреймворки web-приложений",
+      "credit_units": null,
+      "hours": null,
+      "semesters": [],
+      "semester_cells": [],
+      "category": "elective_option",
+      "context": "Б1 · Дисциплины по выбору · Дисциплина по выбору №1",
+      "count_in_plan": null,
+      "unavailable": {
+        "code": "Ячейка «Шифр» пустая.",
+        "credit_units": "Ячейка «Общая, з.е.» пустая.",
+        "hours": "Ячейка «Общая, час» пустая.",
+        "semester_cells": "В строке ячейки сетки пусты."
+      }
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          494.709,
+          1166,
+          512.943
+        ],
+        "visible_key": "1 Элективные дисциплины по физической культуре и спорту",
+        "title_continues_on_page": null
+      },
+      "code": "1",
+      "title": "Элективные дисциплины по физической культуре и спорту",
+      "credit_units": null,
+      "hours": 340,
+      "semesters": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 2,
+          "credit_units": null,
+          "hours": null,
+          "contact_hours": null,
+          "other_hours": null,
+          "control": "Зчт"
+        },
+        {
+          "semester": 3,
+          "credit_units": null,
+          "hours": null,
+          "contact_hours": null,
+          "other_hours": null,
+          "control": "Зчт"
+        },
+        {
+          "semester": 4,
+          "credit_units": null,
+          "hours": null,
+          "contact_hours": null,
+          "other_hours": null,
+          "control": "Зчт"
+        },
+        {
+          "semester": 5,
+          "credit_units": null,
+          "hours": null,
+          "contact_hours": null,
+          "other_hours": null,
+          "control": "Зчт"
+        },
+        {
+          "semester": 6,
+          "credit_units": null,
+          "hours": null,
+          "contact_hours": null,
+          "other_hours": null,
+          "control": "Зчт"
+        }
+      ],
+      "category": "elective",
+      "context": "Б1 · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": null,
+      "unavailable": {
+        "semester_hours": "Семестры с отметкой Зчт видны. Числа в ячейках трудоемкости по семестрам пусты.",
+        "credit_units": "Ячейка «Общая, з.е.» пустая."
+      }
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          708.453,
+          1166,
+          720.687
+        ],
+        "visible_key": "1 Ознакомительная практика",
+        "title_continues_on_page": null
+      },
+      "code": "1",
+      "title": "Ознакомительная практика",
+      "credit_units": 2,
+      "hours": 72,
+      "semesters": [
+        1
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "practice",
+      "context": "Б2 · Практика · Часть, формируемая участниками образовательных отношений · Учебная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          757.389,
+          1166,
+          769.623
+        ],
+        "visible_key": "2 Научно-исследовательская работа",
+        "title_continues_on_page": null
+      },
+      "code": "2",
+      "title": "Научно-исследовательская работа",
+      "credit_units": 5,
+      "hours": 180,
+      "semesters": [
+        6,
+        7,
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 1,
+          "hours": 36,
+          "contact_hours": 0,
+          "other_hours": 36,
+          "control": "ДЗчт"
+        },
+        {
+          "semester": 7,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "ДЗчт"
+        },
+        {
+          "semester": 8,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "research",
+      "context": "Б2 · Практика · Часть, формируемая участниками образовательных отношений · Производственная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          769.623,
+          1166,
+          781.857
+        ],
+        "visible_key": "3 Преддипломная практика",
+        "title_continues_on_page": null
+      },
+      "code": "3",
+      "title": "Преддипломная практика",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 0,
+          "other_hours": 108,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "practice",
+      "context": "Б2 · Практика · Часть, формируемая участниками образовательных отношений · Производственная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          794.091,
+          1166,
+          810.708
+        ],
+        "visible_key": "1 Выполнение и защита выпускной квалификационной работы (ВКР), включая подготовку к процедуре защиты и процедуру защиты",
+        "title_continues_on_page": 3,
+        "title_continuation_bbox_pt": [
+          84.321,
+          89.028,
+          198.43,
+          104.448
+        ]
+      },
+      "code": "1",
+      "title": "Выполнение и защита выпускной квалификационной работы (ВКР), включая подготовку к процедуре защиты и процедуру защиты",
+      "credit_units": 9,
+      "hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 9,
+          "hours": 324,
+          "contact_hours": 0,
+          "other_hours": 324,
+          "control": "ГЭК"
+        }
+      ],
+      "category": "gia",
+      "context": "Б3 · Государственная итоговая аттестация",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 1,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          570.852,
+          1166,
+          583.086
+        ],
+        "visible_key": "2 Высокоуровневое программирование",
+        "title_continues_on_page": null
+      },
+      "code": "2",
+      "title": "Высокоуровневое программирование",
+      "credit_units": 8,
+      "hours": 288,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 5,
+          "hours": 180,
+          "contact_hours": 68,
+          "other_hours": 112,
+          "control": "Экз"
+        },
+        {
+          "semester": 2,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 34,
+          "other_hours": 74,
+          "control": "Зчт"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 1,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          705.426,
+          1166,
+          717.66
+        ],
+        "visible_key": "13 Дискретная математика",
+        "title_continues_on_page": null
+      },
+      "code": "13",
+      "title": "Дискретная математика",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        3
+      ],
+      "semester_cells": [
+        {
+          "semester": 3,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 51,
+          "other_hours": 57,
+          "control": "Зчт"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          274.731,
+          1166,
+          286.965
+        ],
+        "visible_key": "35 Инженерия интеллектуальных систем",
+        "title_continues_on_page": null
+      },
+      "code": "35",
+      "title": "Инженерия интеллектуальных систем",
+      "credit_units": 7,
+      "hours": 252,
+      "semesters": [
+        6,
+        7
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 4,
+          "hours": 144,
+          "contact_hours": 52,
+          "other_hours": 92,
+          "control": "Экз"
+        },
+        {
+          "semester": 7,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 0,
+          "other_hours": 108,
+          "control": "КуП"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          348.135,
+          1166,
+          360.369
+        ],
+        "visible_key": "41 Методы интеллектуальной обработки данных",
+        "title_continues_on_page": null
+      },
+      "code": "41",
+      "title": "Методы интеллектуальной обработки данных",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        7,
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 7,
+          "credit_units": 4,
+          "hours": 144,
+          "contact_hours": 68,
+          "other_hours": 76,
+          "control": "Экз"
+        },
+        {
+          "semester": 8,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "КуР"
+        }
+      ],
+      "category": "required",
+      "context": "Б1 · Обязательная часть",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          561.879,
+          1166,
+          574.113
+        ],
+        "visible_key": "2 Дисциплина по выбору №2",
+        "title_continues_on_page": null
+      },
+      "code": "2",
+      "title": "Дисциплина по выбору №2",
+      "credit_units": 2,
+      "hours": 72,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 48,
+          "other_hours": 24,
+          "control": "Зчт"
+        }
+      ],
+      "category": "elective",
+      "context": "Б1 · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          537.411,
+          1166,
+          549.645
+        ],
+        "visible_key": "Системы поддержки принятия решений",
+        "title_continues_on_page": null
+      },
+      "code": null,
+      "title": "Системы поддержки принятия решений",
+      "credit_units": null,
+      "hours": null,
+      "semesters": [],
+      "semester_cells": [],
+      "category": "elective_option",
+      "context": "Б1 · Дисциплины по выбору · Дисциплина по выбору №1",
+      "count_in_plan": null,
+      "unavailable": {
+        "code": "Ячейка «Шифр» пустая.",
+        "credit_units": "Ячейка «Общая, з.е.» пустая.",
+        "hours": "Ячейка «Общая, час» пустая.",
+        "semester_cells": "В строке ячейки сетки пусты."
+      }
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          574.113,
+          1166,
+          586.347
+        ],
+        "visible_key": "Основы программирования и конфигурирования 1С",
+        "title_continues_on_page": null
+      },
+      "code": null,
+      "title": "Основы программирования и конфигурирования 1С",
+      "credit_units": null,
+      "hours": null,
+      "semesters": [],
+      "semester_cells": [],
+      "category": "elective_option",
+      "context": "Б1 · Дисциплины по выбору · Дисциплина по выбору №2",
+      "count_in_plan": null,
+      "unavailable": {
+        "code": "Ячейка «Шифр» пустая.",
+        "credit_units": "Ячейка «Общая, з.е.» пустая.",
+        "hours": "Ячейка «Общая, час» пустая.",
+        "semester_cells": "В строке ячейки сетки пусты."
+      }
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          659.751,
+          1166,
+          671.985
+        ],
+        "visible_key": "1 Технологическая практика",
+        "title_continues_on_page": null
+      },
+      "code": "1",
+      "title": "Технологическая практика",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 3,
+          "hours": 108,
+          "contact_hours": 0,
+          "other_hours": 108,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "practice",
+      "context": "Б2 · Практика · Обязательная часть · Производственная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          751.389,
+          1166,
+          763.623
+        ],
+        "visible_key": "2 Научно-исследовательская работа",
+        "title_continues_on_page": null
+      },
+      "code": "2",
+      "title": "Научно-исследовательская работа",
+      "credit_units": 5,
+      "hours": 180,
+      "semesters": [
+        6,
+        7,
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 1,
+          "hours": 36,
+          "contact_hours": 0,
+          "other_hours": 36,
+          "control": "ДЗчт"
+        },
+        {
+          "semester": 7,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "ДЗчт"
+        },
+        {
+          "semester": 8,
+          "credit_units": 2,
+          "hours": 72,
+          "contact_hours": 0,
+          "other_hours": 72,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "research",
+      "context": "Б2 · Практика · Часть, формируемая участниками образовательных отношений · Производственная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          635.283,
+          1166,
+          647.517
+        ],
+        "visible_key": "1 Проектно-технологическая практика",
+        "title_continues_on_page": null
+      },
+      "code": "1",
+      "title": "Проектно-технологическая практика",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 6,
+          "hours": 216,
+          "contact_hours": 0,
+          "other_hours": 216,
+          "control": "ДЗчт"
+        }
+      ],
+      "category": "practice",
+      "context": "Б2 · Практика · Обязательная часть · Учебная",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "bm-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          56.69,
+          788.091,
+          1166,
+          804.708
+        ],
+        "visible_key": "1 Выполнение и защита выпускной квалификационной работы (ВКР), включая подготовку к процедуре защиты и процедуру защиты",
+        "title_continues_on_page": 3,
+        "title_continuation_bbox_pt": [
+          84.321,
+          89.028,
+          198.43,
+          104.448
+        ]
+      },
+      "code": "1",
+      "title": "Выполнение и защита выпускной квалификационной работы (ВКР), включая подготовку к процедуре защиты и процедуру защиты",
+      "credit_units": 9,
+      "hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 9,
+          "hours": 324,
+          "contact_hours": 0,
+          "other_hours": 324,
+          "control": "ГЭК"
+        }
+      ],
+      "category": "gia",
+      "context": "Б3 · Государственная итоговая аттестация",
+      "count_in_plan": null,
+      "unavailable": {}
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          204.718,
+          824,
+          214.238
+        ],
+        "visible_key": "Б1.О.01.12 Алгебра и аналитическая геометрия",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.12",
+      "title": "Алгебра и аналитическая геометрия",
+      "credit_units": 4,
+      "hours": 144,
+      "semesters": [
+        1
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 2,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          426.849,
+          824,
+          448.156
+        ],
+        "visible_key": "Б1.О.02.03 Про искусственный интеллект (основы, этика, использование в проф.деятельности)",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.02.03",
+      "title": "Про искусственный интеллект (основы, этика, использование в проф.деятельности)",
+      "credit_units": 4,
+      "hours": 144,
+      "semesters": [
+        4
+      ],
+      "semester_cells": [
+        {
+          "semester": 4,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": 2,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.02 Вариативная компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          379.25,
+          824,
+          388.77
+        ],
+        "visible_key": "Б1.О.01.ДВ.01.01 Иностранный язык",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.ДВ.01.01",
+      "title": "Иностранный язык",
+      "credit_units": 10,
+      "hours": 360,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 2,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 2,
+          "credit_units": 2,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 3,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 1
+          },
+          "control": null
+        },
+        {
+          "semester": 4,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 1
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента · Б1.О.01.ДВ.01",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          388.77,
+          824,
+          398.29
+        ],
+        "visible_key": "Б1.О.01.ДВ.01.02 Русский язык (как иностранный)",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.ДВ.01.02",
+      "title": "Русский язык (как иностранный)",
+      "credit_units": 10,
+      "hours": 360,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 2,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 2,
+          "credit_units": 2,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 3,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 1
+          },
+          "control": null
+        },
+        {
+          "semester": 4,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 1
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента · Б1.О.01.ДВ.01",
+      "count_in_plan": "-",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          354.317,
+          824,
+          363.837
+        ],
+        "visible_key": "Б1.О.01.22.02 Химия и экология окружающей среды",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.22.02",
+      "title": "Химия и экология окружающей среды",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        3
+      ],
+      "semester_cells": [
+        {
+          "semester": 3,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": null,
+            "Пр": 1
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 3,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          541.995,
+          824,
+          551.515
+        ],
+        "visible_key": "Б1.В.ДВ.06.02.03 Введение в обучение с подкреплением",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.В.ДВ.06.02.03",
+      "title": "Введение в обучение с подкреплением",
+      "credit_units": 4,
+      "hours": 144,
+      "semesters": [
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": 2,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Часть, формируемая участниками образовательных отношений · Б1.В.ДВ.06",
+      "count_in_plan": "-",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          218.771,
+          824,
+          240.078
+        ],
+        "visible_key": "Б2.О.01.01(У) Научно-исследовательская работа (получение первичных навыков научно-исследовательской работы)",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.О.01.01(У)",
+      "title": "Научно-исследовательская работа (получение первичных навыков научно-исследовательской работы)",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "research",
+      "context": "Блок 2 · Практика · Обязательная часть · Б2.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          255.944,
+          824,
+          265.464
+        ],
+        "visible_key": "Б2.В.01(П) Научно-исследовательская работа",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.В.01(П)",
+      "title": "Научно-исследовательская работа",
+      "credit_units": 9,
+      "hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 9,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "research",
+      "context": "Блок 2 · Практика · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          265.464,
+          824,
+          274.984
+        ],
+        "visible_key": "Б2.В.02(Пд) Преддипломная практика",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.В.02(Пд)",
+      "title": "Преддипломная практика",
+      "credit_units": 9,
+      "hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 9,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "practice",
+      "context": "Блок 2 · Практика · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          284.051,
+          824,
+          293.571
+        ],
+        "visible_key": "Б3.01(Г) Государственный экзамен",
+        "title_continues_on_page": null
+      },
+      "code": "Б3.01(Г)",
+      "title": "Государственный экзамен",
+      "credit_units": 3,
+      "hours": 108,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "gia",
+      "context": "Блок 3 · Государственная итоговая аттестация",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-pi-plan-2025",
+      "cohort": 2025,
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          293.571,
+          824,
+          308.984
+        ],
+        "visible_key": "Б3.02(Д) Защита выпускной квалификационной работы",
+        "title_continues_on_page": null
+      },
+      "code": "Б3.02(Д)",
+      "title": "Защита выпускной квалификационной работы",
+      "credit_units": 9,
+      "hours": 324,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 9,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "gia",
+      "context": "Блок 3 · Государственная итоговая аттестация",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          206.985,
+          824,
+          216.505
+        ],
+        "visible_key": "Б1.О.01.02.01 Линейная алгебра",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.02.01",
+      "title": "Линейная алгебра",
+      "credit_units": 7,
+      "hours": 252,
+      "semesters": [
+        1,
+        2
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 2,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 2,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 2,
+            "Лаб": null,
+            "Пр": 3
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          289.037,
+          824,
+          298.557
+        ],
+        "visible_key": "Б1.О.01.03.02 Программирование на языке Python",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.01.03.02",
+      "title": "Программирование на языке Python",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        2,
+        3
+      ],
+      "semester_cells": [
+        {
+          "semester": 2,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        },
+        {
+          "semester": 3,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 2,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          517.062,
+          824,
+          526.582
+        ],
+        "visible_key": "Б1.О.02.02.01 Методы машинного обучения",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.О.02.02.01",
+      "title": "Методы машинного обучения",
+      "credit_units": 15,
+      "hours": 540,
+      "semesters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 5,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        },
+        {
+          "semester": 6,
+          "credit_units": 5,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        },
+        {
+          "semester": 7,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 1,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        },
+        {
+          "semester": 8,
+          "credit_units": 3,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": 2,
+            "Лаб": null,
+            "Пр": 6
+          },
+          "control": null
+        }
+      ],
+      "category": "required",
+      "context": "Блок 1 · Обязательная часть · Б1.О.02 Вариативная компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 3,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          197.465,
+          824,
+          206.985
+        ],
+        "visible_key": "Б1.В.ДВ.01.01 Прикладная физическая культура",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.В.ДВ.01.01",
+      "title": "Прикладная физическая культура",
+      "credit_units": null,
+      "hours": 328,
+      "semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "semester_cells": [
+        {
+          "semester": 1,
+          "credit_units": null,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 3
+          },
+          "control": null
+        },
+        {
+          "semester": 2,
+          "credit_units": null,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        },
+        {
+          "semester": 3,
+          "credit_units": null,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 3
+          },
+          "control": null
+        },
+        {
+          "semester": 4,
+          "credit_units": null,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 2
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Часть, формируемая участниками образовательных отношений · Б1.В.ДВ.01",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана.",
+        "credit_units": "Ячейка «Факт» (з.е.) пустая."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 3,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          285.411,
+          824,
+          306.717
+        ],
+        "visible_key": "Б1.В.ДВ.04.01.02 Обработка и анализ изображений и видео с помощью методов искусственного интеллекта",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.В.ДВ.04.01.02",
+      "title": "Обработка и анализ изображений и видео с помощью методов искусственного интеллекта",
+      "credit_units": 4,
+      "hours": 144,
+      "semesters": [
+        5
+      ],
+      "semester_cells": [
+        {
+          "semester": 5,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Часть, формируемая участниками образовательных отношений · Б1.В.ДВ.04 · Трек \"Компьютерное зрение\"",
+      "count_in_plan": "-",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 3,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          347.063,
+          824,
+          362.477
+        ],
+        "visible_key": "Б1.В.ДВ.04.02.02 Анализ естественного языка с помощью методов искусственного интеллекта",
+        "title_continues_on_page": null
+      },
+      "code": "Б1.В.ДВ.04.02.02",
+      "title": "Анализ естественного языка с помощью методов искусственного интеллекта",
+      "credit_units": 4,
+      "hours": 144,
+      "semesters": [
+        5
+      ],
+      "semester_cells": [
+        {
+          "semester": 5,
+          "credit_units": 4,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": 4
+          },
+          "control": null
+        }
+      ],
+      "category": "elective_option",
+      "context": "Блок 1 · Часть, формируемая участниками образовательных отношений · Б1.В.ДВ.04 · Трек \"Обработка естественного языка\"",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          70.08,
+          824,
+          91.386
+        ],
+        "visible_key": "Б2.О.01.01(У) Технологическая (проектно-технологическая) практика (учебная)",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.О.01.01(У)",
+      "title": "Технологическая (проектно-технологическая) практика (учебная)",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        2
+      ],
+      "semester_cells": [
+        {
+          "semester": 2,
+          "credit_units": 6,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "practice",
+      "context": "Блок 2 · Практика · Обязательная часть · Б2.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          91.386,
+          824,
+          100.906
+        ],
+        "visible_key": "Б2.О.01.02(У) Эксплуатационная практика (учебная)",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.О.01.02(У)",
+      "title": "Эксплуатационная практика (учебная)",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        4
+      ],
+      "semester_cells": [
+        {
+          "semester": 4,
+          "credit_units": 6,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "practice",
+      "context": "Блок 2 · Практика · Обязательная часть · Б2.О.01 Базовая компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          110.426,
+          824,
+          125.839
+        ],
+        "visible_key": "Б2.О.02.01(П) Эксплуатационная практика (производственная)",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.О.02.01(П)",
+      "title": "Эксплуатационная практика (производственная)",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        6
+      ],
+      "semester_cells": [
+        {
+          "semester": 6,
+          "credit_units": 6,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "practice",
+      "context": "Блок 2 · Практика · Обязательная часть · Б2.О.02 Вариативная компонента",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          163.012,
+          824,
+          172.532
+        ],
+        "visible_key": "Б2.В.01(Пд) Преддипломная практика",
+        "title_continues_on_page": null
+      },
+      "code": "Б2.В.01(Пд)",
+      "title": "Преддипломная практика",
+      "credit_units": 6,
+      "hours": 216,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 6,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "practice",
+      "context": "Блок 2 · Практика · Часть, формируемая участниками образовательных отношений",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    },
+    {
+      "file_id": "rudn-ai-plan-2026",
+      "cohort": 2026,
+      "sha256": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "page": 4,
+      "row_locator": {
+        "page_bbox_pt": [
+          26,
+          181.598,
+          824,
+          202.905
+        ],
+        "visible_key": "Б3.01(Д) Оформление, подготовка к процедуре защиты и защита выпускной квалификационной работы",
+        "title_continues_on_page": null
+      },
+      "code": "Б3.01(Д)",
+      "title": "Оформление, подготовка к процедуре защиты и защита выпускной квалификационной работы",
+      "credit_units": 12,
+      "hours": 432,
+      "semesters": [
+        8
+      ],
+      "semester_cells": [
+        {
+          "semester": 8,
+          "credit_units": 12,
+          "hours": null,
+          "contact_grid_labels": {
+            "Лек": null,
+            "Лаб": null,
+            "Пр": null
+          },
+          "control": null
+        }
+      ],
+      "category": "gia",
+      "context": "Блок 3 · Государственная итоговая аттестация",
+      "count_in_plan": "+",
+      "unavailable": {
+        "semester_hours": "В сетке видны числа в графах Лек/Лаб/Пр. Единица измерения значений отдельной строки в шапке не подписана. Отдельной графы полного объема часов за семестр нет.",
+        "control": "Сетка семестров содержит колонки з.е., Лек, Лаб, Пр. Форма контроля по семестрам в этих PDF-страницах не указана."
+      }
+    }
+  ],
+  "verified_count": {
+    "bm-pe-plan-2026": 11,
+    "bm-ai-plan-2026": 11,
+    "rudn-pi-plan-2025": 11,
+    "rudn-ai-plan-2026": 11
+  },
+  "cohort_profiles": {
+    "bm-pe-plan-2026": "09.03.04/41 · Проектирование программных систем",
+    "bm-ai-plan-2026": "09.03.04/42 · Программное обеспечение систем искусственного интеллекта",
+    "rudn-pi-plan-2025": "Прикладная информатика",
+    "rudn-ai-plan-2026": "02.03.02 / 09.03.03 · Искусственный интеллект: разработка и обучение интеллектуальных систем"
+  },
+  "source_limits": [
+    "Выборка стратифицирована по содержанию и сложности разметки. Она не является переписью всех строк, групп и редакций планов.",
+    "У МГТУ коды числовые и локальны для раздела. Пустая ячейка шифра у альтернативы сохранена как null. Для каждой строки указаны страница и координаты.",
+    "У РУДН семестр зафиксирован при заполнении з.е. или граф Лек/Лаб/Пр. Знак «Считать в плане» переписан как показано в PDF.",
+    "Для МГТУ год набора 2026 и первая последовательность страниц 1–3. Более поздние дубли таблиц внутри PDF остались за рамками этой выборки."
+  ]
+}

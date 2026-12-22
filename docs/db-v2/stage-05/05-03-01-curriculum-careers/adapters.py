@@ -55,10 +55,12 @@ def plx(path, doc):
     sheet = book["План"]
     data = list(sheet.values)
     heads = [clean(x).replace(" ", "") for x in data[2]]
-    assert heads[:3] == ["Считатьвплане", "Индекс", "Наименование"], heads[:3]
+    if heads[:3] != ["Считатьвплане", "Индекс", "Наименование"]:
+        raise ValueError(f"unrecognized PLX header: {heads[:3]}")
     starts = [(int(m[1]), i) for i, value in enumerate(data[1])
               if (m := re.fullmatch(r"Семестр\s+(\d+)", clean(value)))]
-    assert [s for s, _ in starts] == list(range(1, 9))
+    if [v for v, _ in starts] != list(range(1, 9)):
+        raise ValueError(f"unrecognized PLX semester columns: {starts}")
     start = starts[0][1]
     end = heads.index("Компетенции") if "Компетенции" in heads else len(heads)
     starts.append((9, end))
@@ -79,7 +81,7 @@ def plx(path, doc):
             terms = []
             by_term = defaultdict(list)
             for i in ctrl:
-                for semester in dict.fromkeys(split_controls(cells[i])):
+                for semester in split_controls(cells[i]):
                     by_term[semester].append({"label": clean(data[2][i]), "cell": f"{get_column_letter(i+1)}{row_id}"})
             for (n, left), (_, right) in zip(starts, starts[1:]):
                 vals = {(heads[i] or f"column_{i+1}"): number(cells[i])
@@ -161,6 +163,17 @@ def bmstu_pdf(path, doc):
                     loc = f"p{page.number+1}:table{table_id}:r{pos+1}"
                     y0, y1 = table.rows[pos].bbox[1::2]
                     words = [w for w in row_words if y0 <= (w[1] + w[3]) / 2 < y1]
+                    source_box = list(table.rows[pos].bbox)
+                    # The wrapped row starts the next page, with no department or numeric cells.
+                    prior = output[-1] if output else None
+                    if (pos == 4 and prior and prior["cohort"] == year and prior["category"] == "item"
+                            and prior["title"].endswith(" включая") and not code and not department
+                            and not any(clean(x) for x in original[3:]) and title[:1].islower()):
+                        prior["title"] += " " + title
+                        prior["continuation"] = {"locator": loc, "source_box": source_box}
+                        output.append(located(doc, year, loc, category="continuation", code=code, title=title,
+                            source_box=source_box, owner=prior["locator"], method=prior["method"], verification="extracted"))
+                        continue
                     control = re.fullmatch(r"[БB]([1-3])", code)
                     if control or code == "ФТД" or title.startswith("Факультативные дисциплины"):
                         block = control[1] if control else "FTD"
@@ -174,7 +187,7 @@ def bmstu_pdf(path, doc):
                         category = "choice"
                     elif department and not code and group:
                         category = "item"
-                        code = loc
+
                     elif code and re.fullmatch(r"\d+(?:[.\-]\d+)*", code):
                         category = "item"
                         group = None
@@ -198,12 +211,12 @@ def bmstu_pdf(path, doc):
                             slot_terms = terms
                         term_basis = "observed"
                         if category == "item" and not terms and group:
-                            terms = slot_terms
+                            terms = [term(t["semester"], {"credits": None, "hours": None}, []) for t in slot_terms]
                             term_basis = "choice_slot"
                         if category == "item" and not terms:
                             category = "unparsed"
                         output.append(located(doc, year, loc, category=category, code=code,
-                            title=title, department=department, scope=("optional" if block == "FTD" else "choice" if group and group != loc else section),
+                            title=title, department=department, source_box=source_box, scope=("optional" if block == "FTD" else "choice" if group and group != loc else section),
                             block=block, kind="research" if "Научно-исследовательская работа" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
                             term_basis=term_basis, choice=group if category == "item" else None, credits=totals["credits"],
                             accounting="additional_noncredit" if "по физической культуре и спорту" in title
@@ -227,7 +240,8 @@ def bmstu_pdf(path, doc):
 
 def itmo_public_grid(path, doc):
     sheet = openpyxl.load_workbook(path, data_only=True).worksheets[0]
-    assert [clean(sheet.cell(1, i).value) for i in range(1, 9)] == [f"{i} семестр" for i in range(1, 9)]
+    if [clean(sheet.cell(1, i).value) for i in range(1, 9)] != [f"{i} семестр" for i in range(1, 9)]:
+        raise ValueError("unrecognized ITMO outline header")
     return [located(doc, None, f"{sheet.title}!{cell.coordinate}", category="public_outline",
                    code=None, title=clean(cell.value), terms=[term(i, {"credits": None, "hours": None}, [])],
                    scope="unknown", method="itmo-public-outline-v1", verification="extracted")

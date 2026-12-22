@@ -1,0 +1,46 @@
+{
+  "id": "career-skills",
+  "version": "v1",
+  "categories": [
+    {
+      "code": "engineering",
+      "parent": null
+    },
+    {
+      "code": "software_quality",
+      "parent": "engineering"
+    },
+    {
+      "code": "analysis",
+      "parent": "engineering"
+    },
+    {
+      "code": "test_execution",
+      "parent": "software_quality"
+    },
+    {
+      "code": "version_control",
+      "parent": "software_quality"
+    },
+    {
+      "code": "requirements_structure",
+      "parent": "analysis"
+    },
+    {
+      "code": "requirements_agreement",
+      "parent": "analysis"
+    },
+    {
+      "code": "laboratory",
+      "parent": null
+    },
+    {
+      "code": "titrimetry",
+      "parent": "laboratory"
+    },
+    {
+      "code": "lab_readiness",
+      "parent": "laboratory"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ def tsu_pdf(path, doc):
                 if [clean(c) for c in m[2][:3]] == ["Считать в плане", "Индекс", "Наименование"]:
                     if t.col_count != 27 or [clean(c) for c in m[2][16:24]] != ["з.е."] * 8:
                         raise ValueError(f"unrecognized TSU plan columns on p{page.number+1}")
-                    raw.extend((page_ref+str(r), row, [clean(c) for c in m[2]])
+                    raw.extend((page_ref+str(r), row, [clean(c) for c in m[2]], list(t.rows[r-1].bbox))
                                for r, row in enumerate(m[3:], 4) if any(clean(c) for c in row))
                 elif [clean(c) for c in m[0][:3]] == ["№", "Индекс", "Наименование"]:
                     for col, head in enumerate(m[0]):
@@ -50,11 +50,11 @@ def tsu_pdf(path, doc):
                                 course_detail[semester].append(source)
     if not raw:
         raise ValueError("no summary plan tables")
-    codes = {clean(row[1]) for _, row, _ in raw if clean(row[1]) and clean(row[2])}
+    codes = {clean(row[1]) for _, row, _, _ in raw if clean(row[1]) and clean(row[2])}
     parents = {code.rpartition(".")[0] for code in codes}
     result = []
     block = "unknown"
-    for locator, row, headings in raw:
+    for locator, row, headings, source_box in raw:
         marker, code, name = map(clean, row[:3])
         title = name or marker
         observation_title = title
@@ -71,7 +71,7 @@ def tsu_pdf(path, doc):
             terms = []
             by_term = defaultdict(list)
             for i in range(3, 7):
-                for semester in dict.fromkeys(split_controls(row[i])):
+                for semester in split_controls(row[i]):
                     by_term[semester].append({"label": headings[i], "cell": f"{locator}:c{i+1}"})
             for semester, value in enumerate(row[16:24], 1):
                 credits = number(value)
@@ -100,7 +100,7 @@ def tsu_pdf(path, doc):
                      "mandatory" if (".О." in code or block == "3") and marker == "+" else
                      "plan_required" if marker == "+" else "unknown")
             result.append(located(doc, year, locator, category=category, code=code, title=title,
-                block=block, kind="research" if "Научно-исследовательская" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
+                block=block, source_box=source_box, kind="research" if "Научно-исследовательская" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
                 choice=choice, choice_option=option, scope=scope, included_marker=marker,
                 credits=number(row[7]), hours=number(row[8]), hour_unit="academic",
                 terms=terms, competencies=[k.strip() for k in clean(row[26]).split(";") if k.strip()],

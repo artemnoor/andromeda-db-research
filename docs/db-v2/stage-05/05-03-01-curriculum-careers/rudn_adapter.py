@@ -16,22 +16,22 @@ def grids(page):
         indices = [col for col, header in enumerate(matrix[1]) if clean(header).startswith("Семестр ")]
         if len(indices) != 8 or any(b-a != 4 for a, b in zip(indices, indices[1:])):
             raise ValueError(f"unrecognized RUDN semester layout on p{page.number+1}")
-        yield i, matrix, indices
+        yield i, matrix, indices, table.rows
 
 
 def rudn_pdf(path, doc):
     raw = []
     with fitz.open(path) as pdf:
         for page in pdf:
-            for t, matrix, indices in grids(page):
-                raw.extend((f"p{page.number+1}:table{t}:r{i}", row, indices)
+            for t, matrix, indices, geometry in grids(page):
+                raw.extend((f"p{page.number+1}:table{t}:r{i}", row, indices, list(geometry[i-1].bbox))
                            for i, row in enumerate(matrix[3:], 4) if any(clean(c) for c in row))
-    indexed = {clean(row[1]) for _, row, _ in raw if clean(row[1]) and clean(row[2])}
+    indexed = {clean(row[1]) for _, row, _, _ in raw if clean(row[1]) and clean(row[2])}
     parents = {code.rpartition(".")[0] for code in indexed}
     result = []
     block = "unknown"
     year = int(doc["cohort"])
-    for locator, row, indices in raw:
+    for locator, row, indices, source_box in raw:
         marker, code, name = map(clean, row[:3])
         title = name or marker
         header = re.match(r"Блок\s*(\d)", marker)
@@ -56,7 +56,7 @@ def rudn_pdf(path, doc):
                      "mandatory" if ".О." in code or block == "3" else
                      "plan_required" if marker == "+" else "unknown")
             result.append(located(doc, year, locator, category=category, code=code, title=title,
-                block=block, kind="research" if "Научно-исследовательская работа" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
+                block=block, source_box=source_box, kind="research" if "Научно-исследовательская работа" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
                 choice=choice, choice_option=option, scope=scope, included_marker=marker,
                 credits=number(row[3]), hours=number(row[4]), hour_unit="academic",
                 terms=terms, competencies=[], method="pdf-rudn-plx-v1", verification="extracted"))

@@ -1,51 +1,166 @@
-"""Measure whole-matrix vs scoped recomputation on actual normalized editions."""
+"""Recompute changed career pairs and verify them against a full rebuild."""
 import argparse
+from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 from statistics import median
+import tempfile
 from time import perf_counter
 
-from lab import ROOT, load, read_json, write_json
-from model import digest, evaluate, project
+from career_evidence import ReviewedEvidence, decision_key
+from lab import load, reviewed, source_file, write_json
+from model import choice_rules, digest, route_query, source_adapter
 
 
-def run(pairs, catalog):
-    roles = catalog["requirements"]
-    rules = catalog["teaching"]
-    selected = next(p for p in pairs if p[0]["document"] == "nn-pip-plan-2025")
-    changed = next(c for c in rules if c["plan"] == selected[0]["document"] and c["function"] == "В/03.4")
-    requirement = next(r for r in roles if digest(r) == changed["requirement_key"])
-    updated = [dict(r, outcome=r["outcome"]+" [synthetic late annotation]") if r == changed else r for r in rules]
-    initial = project(pairs, rules, roles, "career-skills-v1")
-    key = (selected[0]["id"], digest(requirement))
-    # Stable row grouping by edition/requirement permits alternative paths to the same requirement.
-    index = {(r["edition"], digest(r["requirement"])): [] for r in initial}
-    for r in initial:
-        index[r["edition"], digest(r["requirement"])].append(r)
-    per_trial = []
-    for _ in range(25):
+def enumerate_pairs(pairs, ledger, requests):
+    routes = {e["id"]: rows for e, rows in pairs}
+    inputs = {id_: (request, choice_rules(routes[id_], source_adapter(routes[id_])))
+              for id_, request in requests.items() if id_ in routes}
+    targets = {}
+    for pair, edition in ledger.pairs(pairs):
+        route = requests.get(edition["id"])
+        route_inputs = inputs.get(edition["id"])
+        targets[pair] = (edition, routes[edition["id"]], route, digest([ledger.pair_inputs(edition, pair[1]), route_inputs]))
+    return targets
+
+
+def calculate(ledger, key, target):
+    edition, rows, request, _ = target
+    values = ledger.evaluate_pair(edition, key[1])
+    return {"program": values, "route": route_query(edition, rows, values, request) if request is not None else None}
+
+
+def rebuild(pairs, ledger, requests):
+    return {key: calculate(ledger, key, inputs)
+            for key, inputs in enumerate_pairs(pairs, ledger, requests).items()}
+
+
+def as_records(view):
+    return [{"key": pair, "value": view[pair]} for pair in sorted(view)]
+
+
+def update(previous, old_targets, new_targets, ledger):
+    deleted = previous.keys() - new_targets.keys()
+    recompute = {key for key, target in new_targets.items()
+                 if key not in old_targets or target[-1] != old_targets[key][-1]}
+    result = {key: v for key, v in previous.items() if key not in deleted and key not in recompute}
+    result.update({key: calculate(ledger, key, new_targets[key]) for key in recompute})
+    changed = {key for key in recompute if key not in previous or previous[key] != result[key]} | deleted
+    return result, recompute, deleted, changed
+
+
+def measurements(samples):
+    return {k: {"median_ms": round(median(s[k] for s in samples), 4),
+                "min_ms": round(min(s[k] for s in samples), 4),
+                "max_ms": round(max(s[k] for s in samples), 4)} for k in samples[0]}
+
+
+def trial(pairs, ledger, requests, initial, old_targets, output, repeat):
+    samples = []
+    for _ in range(repeat):
         start = perf_counter()
-        full = project(pairs, updated, roles, "career-skills-v1")
-        bulk_ms = (perf_counter()-start)*1000
-        start = perf_counter()
-        revised = dict(index)
-        revised[key] = evaluate(selected[0], updated, [requirement], "career-skills-v1")
-        incremental = [x for group in revised.values() for x in group]
-        scoped_ms = (perf_counter()-start)*1000
-        assert incremental == full
-        per_trial.append((bulk_ms, scoped_ms))
-    recalculated_taxonomy = project(pairs, rules, roles, "career-skills-v2")
-    old_role = {(r["edition"], r["requirement"]["role"], r["requirement"]["function"])
-                for r in initial}
-    changed_status = sum(a["state"] != b["state"] for a,b in zip(initial, recalculated_taxonomy, strict=True))
-    assert changed_status == 0
-    return dict(pairs=len(pairs), requirements=len(roles), baseline_paths=len(initial), indexed_pairs=len(index),
-                same_semantics=True, affected_pairs_for_content=1, baseline_pairs=len(old_role),
-                full_median_ms=round(median(t[0] for t in per_trial), 4),
-                scoped_median_ms=round(median(t[1] for t in per_trial), 4), repetitions=len(per_trial),
-                content_paths_changed=sum(a["identity"] != b["identity"] for a,b in zip(initial,full,strict=True)),
-                taxonomy_paths_invalidated=sum(a["identity"] != b["identity"] for a,b in zip(initial,recalculated_taxonomy,strict=True)),
-                taxonomy_changed_match_status_count=changed_status, old_view_digest=digest(initial),
-                new_view_digest=digest(full))
+        targets = enumerate_pairs(pairs, ledger, requests)
+        discovered = perf_counter()
+        result, recomputed, deleted, changed = update(initial, old_targets, targets, ledger)
+        computed = perf_counter()
+        write_json(output, as_records(result))
+        written = perf_counter()
+        full = rebuild(pairs, ledger, requests)
+        finished = perf_counter()
+        if result != full:
+            raise RuntimeError("incremental projection disagrees with full rebuild")
+        samples.append(dict(detection=(discovered-start)*1000, recompute=(computed-discovered)*1000,
+                            write=(written-computed)*1000, full_rebuild=(finished-written)*1000))
+    def describe(keys):
+        return [{"edition": key[0], "function": (result if key in result else initial)[key]["program"][0]
+                 ["requirement"]["function"], "requirement": key[1]} for key in sorted(keys)]
+    return dict(checked=len(targets), recomputed=describe(recomputed), deleted=describe(deleted),
+                changed=describe(changed), unchanged=len(result)-len(changed-deleted),
+                repetitions=repeat, timings=measurements(samples), digest=digest(as_records(result)))
+
+
+def selection(document, group, row):
+    return {group: [next(r["locator"] for r in document if r["locator"].startswith(f"План!A{row}:"))]}
+
+
+def run(pairs, ledger, raw, repeat=5):
+    """Apply synthetic deltas to independently verified snapshots of actual plans and RPDs."""
+    original = ledger.inputs
+    rp, rp_rows = next((e,r) for e,r in pairs if e["document"] == "nn-rpis-plan-2025")
+    group = "Б1.В.ДВ.02"
+    requests = {rp["id"]: selection(rp_rows, group, 66)}
+    old_targets = enumerate_pairs(pairs, ledger, requests)
+    initial = {key: calculate(ledger, key, v) for key,v in old_targets.items()}
+    old_digest = digest(as_records(initial))
+    claims = original["links"]["teaching"]
+    position = next(i for i, c in enumerate(claims) if c["content"] == "nn-pip-rpd-154")
+    study = claims[position]
+    work = next(r for r in original["links"]["requirements"] if digest(r) == study["requirement_key"])
+    tests = {}
+    with tempfile.TemporaryDirectory(prefix="stage0531-invalidation-") as scratch:
+        directory = Path(scratch)
+
+        def check(name, mutate=None, changed_pairs=pairs, selected=requests, fresh=None):
+            data = deepcopy(original)
+            if mutate is not None:
+                mutate(data)
+            snapshot = ReviewedEvidence(**data, raw=(fresh, raw))
+            tests[name] = trial(changed_pairs, snapshot, selected, initial, old_targets, directory/"projection.json", repeat)
+
+        def annotation(data):
+            data["links"]["teaching"][position]["outcome"] += " [synthetic clarification]"
+        check("one_annotation", annotation)
+
+        def install_revision(doc):
+            old = next(d for d in original["sources"] if d["id"] == doc)
+            path = directory / (old["id"] + "." + old["ext"])
+            payload = source_file(raw, old).read_bytes() + b"\n"
+            path.write_bytes(payload)
+            updated = sha256(payload).hexdigest()
+
+            def mutate(data):
+                next(d for d in data["sources"] if d["id"] == doc)["sha256"] = updated
+                for c in data["links"]["teaching"]:
+                    if c["content"] == doc:
+                        c["content_sha256"] = updated
+            return mutate
+
+        check("rpd_revision", install_revision(study["content"]), fresh=directory)
+        check("labor_revision", install_revision(work["document"]), fresh=directory)
+        check("remove_teaching_claim", lambda data: data["links"]["teaching"].pop(position))
+
+        def add_claim(data):
+            created = data["links"]["teaching"][position].copy()
+            created["row"] = "synthetic:unobserved"
+            data["links"]["teaching"].append(created)
+        check("add_teaching_claim", add_claim)
+        check("remove_edition", changed_pairs=[(e,r) for e,r in pairs if e["document"] != study["plan"]])
+        changed_pairs = deepcopy(pairs)
+        changed = next(e for e,_ in changed_pairs if e["document"] == study["plan"] and e["cohort"] == study["cohort"])
+        removed = next(r["id"] for r in changed["elements"] if r["locator"] == study["row"])
+        changed["elements"] = [r for r in changed["elements"] if r["id"] != removed]
+        changed["occurrences"] = [r for r in changed["occurrences"] if r["element"] != removed]
+        check("remove_plan_item", changed_pairs=changed_pairs)
+        check("route_option", selected={rp["id"]: selection(rp_rows, group, 67)})
+
+        def revoke(data):
+            events = data["decisions"]
+            key = decision_key(study, work)
+            previous = next(v for v in events if v["key"] == key)
+            events.append(dict(previous, sequence=max(v["sequence"] for v in events)+1,
+                               status="revoked", review="synthetic revocation"))
+        check("decision_revocation", revoke)
+
+        def reclassify(data):
+            skill = next(c for c in data["taxonomy"]["categories"] if c["code"] == study["skill"])
+            skill["parent"] = None
+        check("real_classification_hierarchy", reclassify)
+    if {r["function"] for r in tests["rpd_revision"]["changed"]} != {"В/03.4", "А/04.3"}:
+        raise RuntimeError("shared RPD dependencies were lost")
+    if digest(as_records(initial)) != old_digest:
+        raise RuntimeError("historical projection changed")
+    return dict(scope="synthetic deltas over actual sources", baseline_pairs=len(initial),
+                original_digest=old_digest, scenarios=tests)
 
 
 if __name__ == "__main__":
@@ -53,6 +168,4 @@ if __name__ == "__main__":
     p.add_argument("--raw", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    links = read_json(ROOT / "data/career.json")
-    links["teaching"] += read_json(ROOT / "data/control-career.json")
-    write_json(args.out, run(load(args.raw, True), links))
+    write_json(args.out, run(load(args.raw, True), reviewed(args.raw, True), args.raw))

@@ -36,8 +36,8 @@ def editions(program, document, observations):
             elements.append(element)
             occurrence.extend(dict(t, edition=revision, element=element_id,
                                    discipline=discipline, block=element["block_id"],
-                                   ordinal=f"{ordinal}:{t['semester']}", identity_status="source_local")
-                              for t in row["terms"])
+                                   ordinal=f"{ordinal}:{term_index}", identity_status="source_local")
+                              for term_index, t in enumerate(row["terms"], 1))
         mark_ambiguous(occurrence)
         status = "parsed" if elements else "outline" if rows[0]["category"] == "public_outline" else "unverified"
         result = dict(organization=program["organization"], program=program["id"],
@@ -62,6 +62,10 @@ def validate_edition(edition):
     elements = {r["id"]: r for r in edition["elements"]}
     if len(elements) != len(edition["elements"]):
         raise ValueError("duplicate element identity")
+    if len({r["locator"] for r in edition["elements"]}) != len(elements):
+        raise ValueError("duplicate source locator")
+    if any(element["edition"] != edition["id"] for element in elements.values()):
+        raise ValueError("element outside its single edition")
     ordinals = set()
     for row in rows:
         element = elements.get(row["element"])
@@ -91,11 +95,21 @@ def choice_rules(rows, method):
         key = header["locator"] if method == "bmstu_pdf" else header["code"]
         options = groups.pop(key, [])
         budget = load_vector(header)
-        known = (len(options) >= 2 and bool(budget[2])
+        positive = any(isinstance(v, (int, float)) and v > 0
+                       for v in (*budget[:2], *(v for _, c, h in budget[2] for v in (c, h))))
+        known = (len(options) >= 2 and positive
                  and all(load_vector(r) == budget and r.get("term_basis") != "choice_slot" for r in options))
+        if key in result:
+            raise ValueError(f"duplicate choice group {key}")
+        membership = {}
+        for option in options:
+            code = option.get("choice_option", option.get("code"))
+            children = [r["locator"] for r in rows if r.get("choice") == key
+                        and r.get("choice_option") == code and r["category"] == "item"] if code else []
+            membership[option["locator"]] = sorted({option["locator"], *children})
         result[key] = dict(minimum=1 if known else None, maximum=1 if known else None,
                            status="inferred_local_budget" if known else "unknown",
-                           options=[o["locator"] for o in options], evidence=header["locator"])
+                           options=[o["locator"] for o in options], evidence=header["locator"], membership=membership)
     for key, options in groups.items():
         result[key] = dict(minimum=None, maximum=None, status="header_missing",
                            options=[o["locator"] for o in options], evidence=None)
@@ -107,31 +121,106 @@ def load_vector(row):
             tuple((t["semester"], t["quantities"]["credits"], t["quantities"]["hours"])
                   for t in row.get("terms", [])))
 
-def possible_selection(rules, choices):
-    if set(choices) - set(rules):
+def possible_selection(rules, choices, exclusions=()):
+    if not isinstance(choices, dict) or set(choices) - set(rules):
         return "invalid"
     unknown = False
+    selected_pairs = set()
     for key, selected in choices.items():
         rule = rules[key]
-        if len(set(selected)) != len(selected) or set(selected) - set(rule["options"]):
+        if (not isinstance(selected, list) or not all(isinstance(v, str) for v in selected)
+                or len(set(selected)) != len(selected) or set(selected) - set(rule["options"])):
             return "invalid"
+        selected_pairs.update((key, loc) for loc in selected)
         if rule["maximum"] is None:
             unknown = True
-        elif not rule["minimum"] <= len(selected) <= rule["maximum"]:
+        elif len(selected) > rule["maximum"] or len(selected) < rule["minimum"]:
             return "incompatible"
-    # Local compatibility does not assert global compatibility or actual student choice.
+    if any(set(exclusion) <= selected_pairs for exclusion in exclusions):
+        return "incompatible"
     return "unknown" if unknown or set(choices) != set(rules) else "locally_compatible"
 
 
+def route_query(edition, rows, paths, request, exclusions=()):
+    """Project evidence for a request without declaring student attainment."""
+    if not isinstance(request, dict):
+        raise ValueError("selection must be an object")
+    if "selection" not in request:
+        # Legacy file applies only inside a single explicit edition chosen by the caller.
+        request = {"document": edition["document"], "cohort": edition["cohort"], "selection": request}
+    method = source_adapter(rows)
+    rules = choice_rules(rows, method)
+    selected = request["selection"]
+    right_scope = (request.get("document"), request.get("cohort")) == (edition["document"], edition["cohort"])
+    if "edition" in request:
+        right_scope = right_scope and request["edition"] == edition["id"]
+    status = possible_selection(rules, selected, exclusions) if right_scope else "invalid_scope"
+    result = {"status": status, "edition": edition["id"], "global_compatibility": "unverified",
+              "career": [], "excluded": []}
+    if status in {"invalid", "invalid_scope", "incompatible"}:
+        return result
+    for p in paths:
+        group = p.get("choice")
+        if not group:
+            result["career"].append(dict(p, route_applicability="independent"))
+            continue
+        if group not in selected or group not in rules:
+            result["career"].append(dict(p, route_applicability="undetermined", original_state=p["state"],
+                                         state="conditional"))
+            continue
+        rule = rules[group]
+        membership = rule.get("membership", {})
+        included = {loc for option in selected[group] for loc in membership.get(option, [option])}
+        if p["plan_row"] not in included:
+            result["excluded"].append(p["identity"])
+        else:
+            result["career"].append(dict(p, route_applicability="selected_local" if rule["maximum"] is not None
+                                         else "selected_unverified",
+                                         original_state=p["state"], state=p["state"] if rule["maximum"] is not None
+                                         else "conditional"))
+    return result
+
+
+ADAPTERS = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf",
+            "pdf-rudn-plx-v1": "rudn_pdf", "pdf-tsu-plx-v1": "tsu_pdf"}
+
+
+def source_adapter(rows):
+    method = rows[0]["method"]
+    return ADAPTERS.get(method, method)
+
+
+def quantity(data, key):
+    value = data.get(key)
+    state = data.get("quantity_states", {}).get(key, "known" if value is not None else "unknown")
+    if state not in {"known", "unknown", "not_applicable", "unavailable"}:
+        raise ValueError(f"invalid {key} state {state}")
+    if (state == "known") != (value is not None):
+        raise ValueError(f"{key} value disagrees with {state}")
+    return state, value
+
+
+def quantity_total(observations):
+    states = Counter(s for s, _ in observations)
+    known = [v for s, v in observations if s == "known"]
+    subtotal = sum(known) if known else None
+    incomplete = states["unknown"] or states["unavailable"]
+    if incomplete:
+        status = "partial" if known else "unavailable" if states["unavailable"] and not states["unknown"] else "unknown"
+    else:
+        status = "complete" if known else "not_applicable" if states["not_applicable"] else "unknown"
+    return {"value": subtotal if status == "complete" else None, "known_subtotal": subtotal,
+            "status": status, "observed_counts": dict(sorted(states.items()))}
+
+
 def baseline_totals(rows, adapter):
-    """Sum the published accounting route exactly once, with separate bounds."""
+    """Report one accounting route, with independent completeness per metric."""
     counted_source = adapter in {"plx", "rudn_pdf", "tsu_pdf"}
     rules = choice_rules(rows, adapter)
     terms = defaultdict(lambda: {"credits": [], "hours": []})
     totals = {"credits": [], "hours": []}
     excluded_unknown = []
     additional = []
-    partial_hours = set()
     for row in rows:
         if row["category"] not in ({"item"} if counted_source else {"item", "choice"}):
             continue
@@ -151,33 +240,57 @@ def baseline_totals(rows, adapter):
                 excluded_unknown.append(row["locator"])
             continue
         for key in totals:
-            if row.get(key) is not None:
-                totals[key].append(row[key])
+            totals[key].append(quantity(row, key))
         for t in row["terms"]:
-            if t["quantities"]["hours"] is None and (t["quantities"]["credits"] is not None or row.get("hours")):
-                partial_hours.add(t["semester"])
-            for key, values in terms[t["semester"]].items():
-                val = t["quantities"][key]
-                if val is not None:
-                    values.append(val)
-    by_semester = {n: {k: sum(v) if v else None for k, v in metrics.items()} for n, metrics in sorted(terms.items())}
-    hour_subtotals = {n: by_semester[n]["hours"] for n in sorted(partial_hours) if n in by_semester}
-    for n in hour_subtotals:
-        by_semester[n]["hours"] = None
-    return dict(by_semester=by_semester, observed_hour_subtotals=hour_subtotals, plan_sum={k: sum(v) if v else None for k, v in totals.items()},
+            for key, observations in terms[t["semester"]].items():
+                observations.append(quantity(t["quantities"], key))
+    for _ in excluded_unknown:
+        for observations in totals.values():
+            observations.append(("unknown", None))
+    plan_metrics = {key: quantity_total(obs) for key, obs in totals.items()}
+    semester_metrics = {n: {key: quantity_total(obs) for key, obs in by_key.items()}
+                        for n, by_key in sorted(terms.items())}
+    return dict(by_semester={n: {k: m["value"] for k, m in by_key.items()}
+                             for n, by_key in semester_metrics.items()},
+                plan_sum={k: m["value"] for k, m in plan_metrics.items()}, plan_metrics=plan_metrics,
+                semester_metrics=semester_metrics,
                 basis="publisher_counted_markers" if counted_source else "leaf_items_and_published_slots",
                 additional_noncredit=additional,
                 unknown_groups=[k for k, r in rules.items() if r["maximum"] is None], unknown_items=excluded_unknown)
 
+
+def observation_value(row, groups=None):
+    # Compare observed content, never physical row coordinates or publisher file order.
+    terms = sorted(((t["semester"], quantity(t["quantities"], "credits"), quantity(t["quantities"], "hours"),
+                     sorted(c["label"] for c in t.get("controls", []))) for t in row.get("terms", [])),
+                   key=canonical)
+    return {**{k: row.get(k) for k in ("category", "code", "title", "kind", "block", "scope",
+                                      "choice_option", "credits", "hours", "hour_unit", "term_basis")},
+            "choice": (groups or {}).get(row.get("choice"), row.get("choice")),
+            "term_observations": terms}
+
+
 def compare_vectors(left, right):
-    left_index = {r["code"]: r for r in left if r.get("code") and r["category"] == "item"}
-    right_index = {r["code"]: r for r in right if r.get("code") and r["category"] == "item"}
-    fields = ("title", "credits", "hours", "terms")
-    return dict(added=sorted(right_index.keys()-left_index.keys()),
-                removed=sorted(left_index.keys()-right_index.keys()),
-                changed={k: [f for f in fields if left_index[k][f] != right_index[k][f]]
-                         for k in sorted(left_index.keys() & right_index.keys())
-                         if any(left_index[k][f] != right_index[k][f] for f in fields)})
+    """Compare multisets without asserting cross-edition identity."""
+    def counts(rows):
+        groups = {r["locator"]: {"block": r["block"], "title": r["title"]}
+                  for r in rows if r.get("category") == "choice" and r.get("method") == "pdf-bmstu-grid-v1"}
+        return Counter(canonical(observation_value(row, groups)) for row in rows
+                       if row.get("category") in {"item", "choice", "option_bundle"})
+    first, second = counts(left), counts(right)
+    removed = [dict(json.loads(k), count=n) for k, n in sorted((first-second).items())]
+    added = [dict(json.loads(k), count=n) for k, n in sorted((second-first).items())]
+    candidates = []
+    for i, a in enumerate(removed):
+        for j, b in enumerate(added):
+            if (a["category"] == b["category"] and
+                ((a["code"] and a["code"] == b["code"]) or (a["title"] and a["title"] == b["title"]))):
+                candidates.append((i, j))
+    lr, rr = Counter(i for i, _ in candidates), Counter(j for _, j in candidates)
+    return dict(added=added, removed=removed, changed={},
+                matching=[{"removed": i, "added": j, "status": "ambiguous"
+                           if lr[i] > 1 or rr[j] > 1 or removed[i]["count"] > 1 or added[j]["count"] > 1
+                           else "candidate_unverified"} for i,j in candidates])
 
 
 def verify_taxonomy(taxonomy):
@@ -206,60 +319,20 @@ def classification(content, taxonomy, method, selected, status, decision=None):
                 status=status, decision=decision)
 
 
-VERIFIED_REVIEWS = {"author_source_checked", "independent_document_sample",
-                    "independent_document_sample_with_scope_correction"}
+def evaluate(edition, reviewed):
+    from career_evidence import ReviewedEvidence
+
+    if not isinstance(reviewed, ReviewedEvidence):
+        raise TypeError("evaluation requires checked evidence and versioned decisions")
+    return reviewed.evaluate(edition)
 
 
-def validate_career(links, sources):
-    """Check all rule references against the pinned source register."""
-    by_id = {d["id"]: d for d in sources}
-    requirements = {digest(req): req for req in links["requirements"]}
-    for req in requirements.values():
-        if not by_id.get(req["document"], {}).get("sha256") or not req["locator"].strip():
-            raise ValueError(f"unverified requirement {req['document']}")
-    for row in links["teaching"]:
-        content = by_id.get(row["content"], {})
-        requirement = requirements.get(row["requirement_key"])
-        if (not requirement or not row["content_locator"].strip() or not content.get("sha256")
-                or row["content_sha256"] != content["sha256"]
-                or (row["role"], row["function"]) != (requirement["role"], requirement["function"])):
-            raise ValueError(f"invalid career evidence at {row['plan']}:{row['row']}")
+def project(editions_and_rows, reviewed):
+    from career_evidence import ReviewedEvidence
 
-
-def evaluate(edition, teaching, requirements, classification_version):
-    """Return all rungs with provenance; emit a match only from checked content."""
-    elements = {r["locator"]: r for r in edition["elements"]}
-    output = []
-    for req in requirements:
-        candidates = [s for s in teaching if s.get("requirement_key") == digest(req)
-                      and s["plan"] == edition["document"] and s["cohort"] == edition["cohort"]]
-        for s in candidates or [None]:
-            element = elements.get(s["row"]) if s else None
-            expected = s and element and element["title"] == s["title"]
-            if not expected:
-                state = "absent"
-            elif s.get("decision") in {"rejected", "hypothesis", "contradiction"}:
-                state = s["decision"]
-            elif (s.get("decision") == "support_partial" and s.get("skill") == req["skill"]
-                  and s.get("outcome", "").strip() and s.get("content_locator", "").strip()
-                  and s.get("content_sha256") and s.get("review") in VERIFIED_REVIEWS):
-                state = "reasoned"
-            else:
-                state = "absent"
-            result = dict(program=edition["program"], cohort=edition["cohort"], edition=edition["id"],
-                          requirement=req, state=state,
-                          plan_row=element["locator"] if element else None, content=s,
-                          rule="curated-skill-and-scope-v2", category_version=classification_version)
-            if element:
-                result.update(scope=element["scope"], choice=element["choice"],
-                              semesters=[t["semester"] for t in element["terms"]])
-            output.append(dict(result, identity=digest(result)))
-    return output
-
-
-def project(editions_and_rows, teaching, requirements, classification_version):
-    return [result for edition, _ in editions_and_rows
-            for result in evaluate(edition, teaching, requirements, classification_version)]
+    if not isinstance(reviewed, ReviewedEvidence):
+        raise TypeError("projection requires checked evidence and versioned decisions")
+    return [result for edition, _ in editions_and_rows for result in reviewed.evaluate(edition)]
 
 
 def compare_editions(pairs):
@@ -267,6 +340,6 @@ def compare_editions(pairs):
     for edition, rows in pairs:
         if edition["status"] == "parsed":
             groups[edition["program"]].append((edition, rows))
-    return {f"{left[0]['program']}:{left[0]['cohort']}:{right[0]['cohort']}": compare_vectors(left[1], right[1])
-            for group in groups.values() for left, right in combinations(sorted(group, key=lambda x:x[0]["cohort"]), 2)
-            if left[0]["cohort"] != right[0]["cohort"] and left[1][0]["method"] == "openpyxl-plx-v1"}
+    return {f"{left[0]['program']}:{left[0]['id']}:{right[0]['id']}": compare_vectors(left[1], right[1])
+            for group in groups.values()
+            for left, right in combinations(sorted(group, key=lambda x: (x[0]["cohort"] or 0, x[0]["id"])), 2)}

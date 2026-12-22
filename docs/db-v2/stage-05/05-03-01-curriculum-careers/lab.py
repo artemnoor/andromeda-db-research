@@ -11,7 +11,8 @@ from urllib.parse import urlparse
 import requests
 
 from adapters import extract
-from model import baseline_totals, choice_rules, compare_editions, digest, editions, possible_selection, project, validate_career
+from career_evidence import load_reviewed
+from model import baseline_totals, choice_rules, compare_editions, digest, editions, project, route_query, source_adapter
 
 ROOT = Path(__file__).resolve().parent
 
@@ -24,9 +25,26 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def documents(control=False):
+def documents(control=False, holdout=False):
     base = read_json(ROOT / "data/sources.json") + read_json(ROOT / "data/additional-sources.json")
-    return [*base, *read_json(ROOT / "data/control-sources.json")] if control else base
+    if control:
+        base += read_json(ROOT / "data/control-sources.json")
+    if holdout:
+        base += read_json(ROOT / "remediation/holdout-sources.json")
+    return base
+
+
+def programs(control=False, holdout=False):
+    catalog = read_json(ROOT / "data/programs.json") + read_json(ROOT / "data/additional-programs.json")
+    if control:
+        catalog += read_json(ROOT / "data/control-programs.json")
+    if holdout:
+        catalog += read_json(ROOT / "remediation/holdout-programs.json")
+    return {p["id"]: p for p in catalog}
+
+
+def reviewed(raw, control=False, new_raw=None):
+    return load_reviewed((raw, new_raw), documents(control, new_raw is not None), control, new_raw is not None)
 
 
 def source_file(root, source):
@@ -70,19 +88,17 @@ def fetch(root, sources):
         return failures
 
 
-def load(root, control=False, include=None, timings=None):
-    programs = read_json(ROOT / "data/programs.json") + read_json(ROOT / "data/additional-programs.json")
-    if control:
-        programs += read_json(ROOT / "data/control-programs.json")
-    by_key = {p["id"]: p for p in programs}
+def load(root, control=False, include=None, timings=None, new_raw=None):
+    catalog = programs(control, new_raw is not None)
     result = []
-    for doc in documents(control):
+    for doc in documents(control, new_raw is not None):
         if not doc.get("adapter") or include and doc["id"] not in include:
             continue
         start = perf_counter()
-        path = verify(source_file(root, doc), doc)
+        folder = new_raw if doc.get("corpus") == "holdout" else root
+        path = verify(source_file(folder, doc), doc)
         rows = extract(path, doc)
-        result.extend(editions(by_key[doc["program"]], doc, rows))
+        result.extend(editions(catalog[doc["program"]], doc, rows))
         if timings is not None:
             timings[doc["id"]] = round((perf_counter()-start)*1000,3)
     return result
@@ -91,8 +107,7 @@ def load(root, control=False, include=None, timings=None):
 def summarize(pairs):
     results = []
     for edition, rows in pairs:
-        method = rows[0]["method"]
-        adapter = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf", "pdf-rudn-plx-v1": "rudn_pdf", "pdf-tsu-plx-v1": "tsu_pdf"}.get(method, method)
+        adapter = source_adapter(rows)
         results.append(dict(program=edition["program"], organization=edition["organization"],
                             cohort=edition["cohort"], document=edition["document"], status=edition["status"],
                             rows=dict(Counter(r["category"] for r in rows)),
@@ -117,7 +132,8 @@ def summarize(pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, required=True, help="Local snapshots outside git")
-    parser.add_argument("--control", action="store_true", help="Include post-freeze sources")
+    parser.add_argument("--control", action="store_true", help="Include Stage 05.3.1 RUDN sources")
+    parser.add_argument("--new-raw", type=Path, help="Local Stage 05.3.1-R holdout snapshots")
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--plan", nargs="*")
@@ -129,35 +145,48 @@ def main():
     args = parser.parse_args()
     if args.fetch:
         failures = fetch(args.raw, documents(args.control))
+        if args.new_raw:
+            failures.update(fetch(args.new_raw, read_json(ROOT / "remediation/holdout-sources.json")))
         if failures:
             print(json.dumps({"fetch_failures": failures}, ensure_ascii=False, indent=2))
             return 1
-    pairs = load(args.raw, args.control, set(args.plan or ()))
-    links = read_json(ROOT / "data/career.json")
-    if args.control:
-        links["teaching"] += read_json(ROOT / "data/control-career.json")
-    validate_career(links, documents(args.control))
-    paths = project(pairs, links["teaching"], links["requirements"], "career-skills-v1")
+    pairs = load(args.raw, args.control, set(args.plan or ()), new_raw=args.new_raw)
+    paths = project(pairs, reviewed(args.raw, args.control, args.new_raw))
     if args.program or args.role:
         paths = [r for r in paths if (not args.program or args.program == r["program"])
                  and (not args.cohort or args.cohort == r["cohort"])
                  and (not args.role or args.role == r["requirement"]["role"])]
         selected = [(e, rows) for e, rows in pairs if (not args.cohort or e["cohort"] == args.cohort)
                     and (not args.program or e["program"] == args.program)]
+        request = read_json(args.selection) if args.selection else None
+        if request is not None and (not isinstance(request, dict) or
+                "selection" not in request and len(selected) != 1):
+            raise ValueError("specify an edition, or document and cohort, for cross-program selections")
+        output = {"career": paths}
         if args.program:
             details = []
             for (e, rows), summary in zip(selected, summarize(selected), strict=True):
                 entry = {key: value for key, value in e.items() if key != "occurrences"}
                 entry["projection"] = summary
-                if args.selection:
-                    entry["selection"] = possible_selection(summary["choice"], read_json(args.selection))
                 if e["status"] == "outline":
                     entry["observed_outline"] = rows
                 details.append(entry)
-            output = {"editions": details, "career": paths}
+            output["editions"] = details
         else:
-            output = {"role": args.role, "career": paths, "programs": summarize(selected)}
+            output.update(role=args.role, programs=summarize(selected))
+        if request is not None:
+            routes = [route_query(e, rows, [p for p in paths if p["edition"]==e["id"]], request)
+                      for e, rows in selected]
+            if not routes or all(r["status"] == "invalid_scope" for r in routes):
+                routes.append({"status": "invalid_scope", "edition": None, "career": [], "excluded": []})
+            output["program_career"] = paths
+            output["career"] = [p for route in routes for p in route["career"]]
+            output["routes"] = routes
+            if args.program and len(selected) == 1:
+                output["editions"][0]["selection"] = routes[0]["status"]
     else:
+        if args.selection:
+            raise ValueError("selection needs an explicit program or role query")
         output = {"editions": summarize(pairs), "comparisons": compare_editions(pairs),
                   "paths": paths, "paths_by_state": dict(Counter(r["state"] for r in paths))}
     if args.output:

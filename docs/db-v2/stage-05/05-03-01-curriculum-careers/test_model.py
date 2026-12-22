@@ -1,5 +1,9 @@
 """Synthetic regression checks for the curriculum and evidence contract."""
+from hashlib import sha256
+
 import pytest
+
+from career_evidence import ReviewedEvidence, basis, decision_key
 
 from adapters import number, term
 from model import (baseline_totals, choice_rules, classification, digest, evaluate, mark_ambiguous, possible_selection,
@@ -49,8 +53,8 @@ def test_cur004_no_title_merge():
     left = fixture()
     assert left["elements"][0]["title"] == right["elements"][0]["title"]
     assert left["elements"][0]["discipline"] != right["elements"][0]["discipline"]
-    requirements = [dict(role="programmer", function="test", skill="testing")]
-    assert evaluate(right, [], requirements, "v1")[0]["state"] == "absent"
+    right["occurrences"][0]["discipline"] = right["elements"][0]["discipline"]
+    assert evaluate(right, reviewed_fixture(right)[0])[0]["state"] == "absent"
 
 
 def test_cur005_two_forms_two_semesters_and_zero():
@@ -108,26 +112,73 @@ def test_cls003_repeat_and_version_changes():
         classification("content", t, "method-v1", ["foreign"], "classified")
 
 
-def test_evidence_dependency_and_rejection():
-    ed = fixture()
-    requirement = dict(role="programmer", function="test", skill="testing", document="work", locator="p2, sample")
-    c = dict(role="programmer", function="test", skill="testing", plan="doc", cohort=2025, row="A1",
-             title=ed["elements"][0]["title"], content="rpd.v1", content_locator="p2", content_sha256="sha1",
-             outcome="test suite", review="independent_document_sample", decision="support_partial",
-             requirement_key=digest(requirement))
-    first = evaluate(ed, [c], [requirement], "skills1")
-    assert first[0]["state"] == "reasoned"
-    late = evaluate(ed, [dict(c, content="rpd.v2", content_sha256="sha2")], [requirement], "skills1")
-    assert late[0]["identity"] != first[0]["identity"]
-    assert first[0]["content"]["content"] == "rpd.v1"
-    assert evaluate(ed, [c], [requirement], "skills2")[0]["identity"] != first[0]["identity"]
-    assert evaluate(ed, [dict(c, decision="rejected")], [requirement], "skills1")[0]["state"] == "rejected"
-    assert evaluate(ed, [dict(c, cohort=2024)], [requirement], "skills1")[0]["state"] == "absent"
+def reviewed_fixture(ed, raw=None):
+    text = {"doc": b"plan", "rpd.v1": b"course", "work": b"job"}
+    sources = [dict(id=k, ext="txt", sha256=sha256(v).hexdigest(), program="program", cohort=2025)
+               for k, v in text.items()]
+    if raw is not None:
+        for k, v in text.items():
+            (raw / (k + ".txt")).write_bytes(v)
+    index = {x["id"]: x for x in sources}
+    ed["source_sha256"] = index["doc"]["sha256"]
+    req = dict(role="programmer", function="test", skill="b", document="work", locator="p2, sample")
+    return ReviewedEvidence(dict(teaching=[], requirements=[req]), sources, [], taxonomy(), raw), req
 
-    assert evaluate(ed, [dict(c, review="unreviewed")], [requirement], "skills1")[0]["state"] == "absent"
-    assert evaluate(ed, [dict(c, decision="absent")], [requirement], "skills1")[0]["state"] == "absent"
-    assert evaluate(ed, [dict(c, outcome=" ")], [requirement], "skills1")[0]["state"] == "absent"
-    assert evaluate(ed, [c], [dict(requirement, locator="other action")], "skills1")[0]["state"] == "absent"
+
+def test_evidence_dependency_and_rejection(tmp_path):
+    ed = fixture()
+    empty, requirement = reviewed_fixture(ed, tmp_path)
+    data = empty.inputs
+    index = {x["id"]: x for x in data["sources"]}
+    c = dict(role="programmer", function="test", skill="b", plan="doc", cohort=2025, row="A1",
+             title=ed["elements"][0]["title"], content="rpd.v1", content_locator="p2",
+             content_sha256=index["rpd.v1"]["sha256"], outcome="test suite", review="independent_document_sample",
+             decision="support_partial", requirement_key=digest(requirement))
+    data["links"]["teaching"].append(c)
+    decision = dict(key=decision_key(c, requirement), status="accepted", sequence=1, review="synthetic test")
+    data["decisions"].append(decision)
+
+    def state(raw=tmp_path):
+        return evaluate(ed, ReviewedEvidence(**data, raw=raw))[0]
+
+    def approve():
+        decision["basis_sha256"] = digest(basis(c, requirement, index, data["taxonomy"]))
+
+    approve()
+    first = state()
+    assert first["state"] == "reasoned"
+    assert state(None)["state"] == "unverified_source"
+    assert evaluate(dict(ed, program="other"), ReviewedEvidence(**data, raw=tmp_path))[0]["state"] == "scope_mismatch"
+    assert evaluate(dict(ed, cohort=2024), ReviewedEvidence(**data, raw=tmp_path))[0]["state"] == "absent"
+
+    c["review"] = "changed"
+    assert state()["state"] == "review_required"
+    c["decision"] = "rejected"
+    approve()
+    assert state()["state"] == "rejected"
+    c["decision"] = "support_partial"
+    c["outcome"] = " "
+    approve()
+    assert state()["state"] == "absent"
+    c["outcome"] = "new verified teaching annotation"
+    approve()
+    data["decisions"].append(dict(decision, sequence=2, status="revoked"))
+    assert state()["state"] == "revoked"
+    data["decisions"].pop()
+
+    index["work"]["sha256"] = sha256(b"replacement labor source").hexdigest()
+    with pytest.raises(ValueError, match="byte digest mismatch"):
+        state()
+    (tmp_path / "work.txt").write_bytes(b"replacement labor source")
+    assert state()["state"] == "review_required"
+    approve()
+    (tmp_path / "rpd.v1.txt").write_bytes(b"replacement teaching source")
+    index["rpd.v1"]["sha256"] = c["content_sha256"] = sha256(b"replacement teaching source").hexdigest()
+    assert state()["state"] == "review_required"
+    c["content_sha256"] = "0"*64
+    with pytest.raises(ValueError, match="declared digest"):
+        state()
+    assert first["state"] == "reasoned" and first["basis"]["availability"]["work"] == "bytes_verified"
 
 
 def test_choice_cannot_ignore_hours_without_credits():
