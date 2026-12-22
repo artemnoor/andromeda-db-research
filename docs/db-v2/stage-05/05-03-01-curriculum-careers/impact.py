@@ -165,7 +165,7 @@ def run(pairs, ledger, raw, repeat=5):
         def revoke(data):
             events = data["decisions"]
             key = decision_key(study, work)
-            previous = next(v for v in events if v["key"] == key)
+            previous = max((v for v in events if v["key"] == key), key=lambda v: v["sequence"])
             events.append(dict(previous, sequence=max(v["sequence"] for v in events)+1,
                                status="revoked", review="synthetic revocation"))
         check("decision_revocation", revoke)

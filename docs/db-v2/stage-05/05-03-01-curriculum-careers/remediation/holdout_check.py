@@ -43,7 +43,7 @@ def verify_tusur(path, doc, oracle):
             continue
         row = pool[0]
         counts["matched_indexed_coordinates"] += 1
-        leaf = expected["kind"] not in {"module", "choice_group"}
+        leaf = expected["kind"] not in {"module", "choice_group", "facultative_unpopulated_module"}
         want = {"code": expected["code"], "title": clean(expected["title"]), "credits": expected["credit_units"],
                 "hours": expected["hours"], "forms": {n: v for n, v in expected["controls_by_semester"].items() if v},
                 "credits_by_semester": expected["semester_credits"], "hours_by_semester": expected["semester_hours_derived"],
@@ -66,7 +66,7 @@ def verify_tusur(path, doc, oracle):
                                    "expected": v, "actual": found[k], "leaf": leaf})
     totals = baseline_totals(rows, doc["adapter"])
     return {"document": doc["id"], "source_sha256": doc["sha256"], "indexed_denominator": len(oracle["rows"]),
-            "leaf_denominator": sum(r["kind"] not in {"module", "choice_group"} for r in oracle["rows"]),
+            "leaf_denominator": sum(r["kind"] not in {"module", "choice_group", "facultative_unpopulated_module"} for r in oracle["rows"]),
             "rows": dict(Counter(r["category"] for r in rows)), "comparison": dict(counts),
             "missing": absent, "deviations": deviations, "machine_ms": machine,
             "known_limits": oracle.get("ambiguities", []), "calculated": totals, "data_digest": digest(rows),

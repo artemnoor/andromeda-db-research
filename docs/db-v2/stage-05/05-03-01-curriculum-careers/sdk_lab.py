@@ -1,6 +1,7 @@
 """Run DB 2.0 dev10 on a disposable PG 16.12 cluster, with actual source bytes."""
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from importlib.metadata import version
 import json
@@ -86,7 +87,28 @@ def read_active_career(reader, token, org_id, ledger):
     return release, checked_career(release, ledger)
 
 
-def experiment(fixture, raw, control, inputs, new_raw=None):
+class InjectedBatchAbort(Exception):
+    pass
+
+
+def after_commit_isolation(fixture, attempts, restart):
+    """Retry every complete import after a PostgreSQL stop/start and across sessions."""
+    from remediation.r4_independent import same_snapshot, snapshot
+
+    before = snapshot(fixture)
+    restart()
+    for args, result in attempts:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(import_document, *args) for _ in range(2)]
+            for job in jobs:
+                repeated = job.result()
+                require(repeated["replayed"] and stable_import(repeated) == stable_import(result),
+                        "restart/concurrent replay changed receipt")
+    same_snapshot(before, snapshot(fixture), "all supplies after PostgreSQL restart and concurrent replay")
+    return len(before)
+
+
+def experiment(fixture, raw, control, inputs, new_raw=None, restart=None):
     from remediation_helpers import make_org
 
     require(version("andromeda-db2") == "0.3.0.dev10", "unexpected SDK version")
@@ -107,6 +129,7 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
     organization = {key: make_org(fixture, key) for key in grouped}
     for org in organization.values():
         org["curriculum_tokens"] = tokens_for(fixture, org)
+    import_attempts = []
     for org_key, by_doc in grouped.items():
         org = organization[org_key]
         oid = org["org_id"]
@@ -116,7 +139,22 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
             doc = source_index[source_id]
             folder = new_raw if doc.get("corpus") == "holdout" else raw
             args = (fixture, org, folder, doc, entries, catalog, ledger)
+            if restart:
+                from remediation.r4_independent import same_snapshot, snapshot
+
+                before = snapshot(fixture)
+
+                def abort():
+                    raise InjectedBatchAbort(source_id)
+
+                try:
+                    import_document(*args, before_commit=abort)
+                except InjectedBatchAbort:
+                    same_snapshot(before, snapshot(fixture), f"{source_id} rollback before commit")
+                else:
+                    raise RuntimeError(f"failure injection did not execute for {source_id}")
             initial = import_document(*args)
+            import_attempts.append((args, initial))
             repeated = import_document(*args)
             require(repeated["replayed"] and not initial["replayed"], "full adapter did not replay")
             require(stable_import(initial) == stable_import(repeated), "full replay identity changed")
@@ -181,6 +219,13 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
                     denied = None
                 require(denied is None, "foreign organization read release")
                 evidence["isolation_verified"] = True
+    if restart:
+        # Some editions have acquired a successor by now. Explicit historical
+        # replay must still return its original receipt and no side effects.
+        count = after_commit_isolation(fixture, import_attempts, restart)
+        evidence["stress"] = {"all_supply_rollbacks": len(import_attempts), "post_restart_supplies": len(import_attempts),
+                              "concurrent_replays_per_supply": 2, "table_count": count,
+                              "operation": "PostgreSQL stop/start on the same isolated database"}
     return evidence
 
 
@@ -294,6 +339,7 @@ def main():
     parser.add_argument("--product", type=Path, required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--control", action="store_true")
+    parser.add_argument("--stress", action="store_true", help="Full failure/restart/concurrent replay per supply")
     parser.add_argument("--new-raw", type=Path)
     parser.add_argument("--inputs", nargs="+", help="Limit to specific plan IDs")
     parser.add_argument("--out", type=Path, required=True)
@@ -338,7 +384,15 @@ def main():
                 dsns[role] = URL.create("postgresql", username=user, password=password,
                     host="127.0.0.1", port=cluster.port, database=name).render_as_string(hide_password=False)
             fixture = TestDatabase(cluster.admin_dsn(name), name, dsns, deployed["migrator_dsn"])
-            evidence = experiment(fixture, args.raw, args.control, requested, args.new_raw)
+            def restart():
+                import subprocess
+
+                cluster.stop()
+                with (Path(home) / "restart.log").open("w", encoding="utf-8") as log:
+                    subprocess.run([cluster._bin("pg_ctl"), "-D", str(cluster.data), "-l", str(cluster.log),
+                                    "-w", "start"], check=True, stdout=log, stderr=subprocess.STDOUT, timeout=90)
+            evidence = experiment(fixture, args.raw, args.control, requested, args.new_raw,
+                                  restart=restart if args.stress else None)
             evidence["capture_file_counterexample"] = capture_limit
             write_json(args.out, evidence)
         finally:

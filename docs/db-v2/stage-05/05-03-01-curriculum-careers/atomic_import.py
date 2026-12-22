@@ -95,6 +95,9 @@ def import_document(fixture, org, raw, doc, entries, programs, reviewed, *,
         validate_edition(edition)
         if edition["document"] != document or edition["source_sha256"] != doc["sha256"] or not rows:
             raise ValueError("edition must refer to the supplied source and have observations")
+        if any((row.get("document"), row.get("cohort"), row.get("source_sha256")) !=
+               (document, edition["cohort"], doc["sha256"]) for row in rows):
+            raise ValueError("observation outside its source edition")
         key = f"{edition['plan']}:{edition['cohort']}"
         if key in batch:
             raise ValueError(f"duplicate edition {key}")

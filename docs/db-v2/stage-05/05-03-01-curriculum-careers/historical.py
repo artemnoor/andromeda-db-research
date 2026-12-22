@@ -80,6 +80,21 @@ def historical(product):
     if sum(r["rows"] for r in actual) != 328:
         raise ValueError("unexpected historical control denominator")
     profile = json.loads(git_blob(product, PROFILE))
+    snapshot_counts = {r["plan_key"]: r["plan_item_count"] for r in profile["profiles"]}
+    bundle_counts = {key: len(rows) for key, rows in homes.items()}
+    joined = snapshot_counts.keys() & bundle_counts.keys()
+    profile_only = snapshot_counts.keys() - bundle_counts.keys()
+    bundle_only = bundle_counts.keys() - snapshot_counts.keys()
+    deltas = {key: snapshot_counts[key]-bundle_counts[key] for key in joined}
+    reconciliation = {
+        "matching_plan_keys": len(joined), "same_plan_count": sum(v == 0 for v in deltas.values()),
+        "matched_plan_count_delta": sum(deltas.values()),
+        "profile_only_plans": len(profile_only), "profile_only_rows": sum(snapshot_counts[k] for k in profile_only),
+        "bundle_only_plans": len(bundle_only), "bundle_only_rows": sum(bundle_counts[k] for k in bundle_only),
+        "source_row_sha256": profile["source_curriculum_sha256"],
+        "profiles_plan_item_count_total": sum(snapshot_counts.values()), "snapshot_row_count": profile["total_curriculum_rows"],
+        "matched_plans_with_different_counts": {k:v for k,v in sorted(deltas.items()) if v},
+    }
     controls = []
     for t in taxonomies:
         first = t["categories"][0]["code"]
@@ -92,7 +107,7 @@ def historical(product):
                              "program_count", "classified_rows", "assigned_rows", "review_rows"]},
               "bundle": {"plans": len(plans), "plans_with_rows": len(homes), "rows": len(items),
                          "sha256": sha256(git_blob(product, BUNDLE + "curriculum_items.jsonl")).hexdigest()},
-              "historical_control": actual, "historical_control_rows": sum(r["rows"] for r in actual),
+              "count_reconciliation_by_plan_key": reconciliation, "historical_control": actual, "historical_control_rows": sum(r["rows"] for r in actual),
               "availability": "Stage 04 original plan files and historical 14915-row review export absent from this control"}
     return result
 

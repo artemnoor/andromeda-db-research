@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from collections import defaultdict
 import re
+from statistics import median
 
 import fitz
 
@@ -84,12 +85,64 @@ def detail_grid(page, table, matrix):
     return details
 
 
+def explicit_hours_grid(page):
+    """Recognize the older edition's published per-semester total column."""
+    words = page.get_text("words")
+    centers = [(w[4], (w[0]+w[2])/2, (w[1]+w[3])/2) for w in words]
+    bands = defaultdict(list)
+    for label, x, y in centers:
+        if label == "з.е.":
+            bands[round(y, 1)].append(x)
+    credit_columns = next((sorted(xs) for xs in bands.values() if len(xs) == 8), None)
+    if not credit_columns or sum(label == "Семестр" for label,_,_ in centers) != 8:
+        return {}
+    header_y = next(y for label,x,y in centers if label == "з.е." and x == credit_columns[0])
+    plan_totals = sorted(x for label,x,y in centers if label == "Итого" and abs(y-header_y) < 0.3)
+    pairs = []
+    for i, x in enumerate(credit_columns):
+        right = credit_columns[i+1] if i+1 < len(credit_columns) else x+15
+        totals = [v for v in plan_totals if x < v < right]
+        if len(totals) != 1:
+            return {}
+        pairs.append((x, totals[0]))
+    indices = [x for label,x,y in centers if label == "Индекс" and abs(y-header_y) < 0.3]
+    if len(indices) != 1:
+        return {}
+    code_column = indices[0]
+    shifts = (0, median(hours-credit for credit,hours in pairs)/2)
+    details = defaultdict(list)
+    for code, x, y in centers:
+        if not (abs(x-code_column) < 8 and y > header_y and re.match(r"^(Б[1-3]\.|ФТД\.)", code)):
+            continue
+        numeric = [(position, number(label)) for label,position,baseline in centers
+                   if abs(baseline-y) < 0.8 and re.fullmatch(r"\d+(?:[,.]\d+)?", label)]
+        for shift in shifts:
+            quantities = {}
+            for n, (credit_x, hours_x) in enumerate(pairs, 1):
+                values = {}
+                for field, column in (("з.е.", credit_x), ("Итого", hours_x)):
+                    candidates = [value for position,value in numeric if abs(position-column+shift) <= 1.8]
+                    if len(candidates) == 1:
+                        values[field] = candidates[0]
+                if values:
+                    quantities[n] = values
+            entry = (f"p{page.number+1}:y{round(y,2)}", quantities)
+            if entry not in details[code]:
+                details[code].append(entry)
+    return details
+
+
 def tusur_pdf(path, doc):
     raw = []
     detailed = defaultdict(list)
     heading = None
     with fitz.open(path) as pdf:
         for page in pdf:
+            explicit = explicit_hours_grid(page)
+            if explicit:
+                for code, values in explicit.items():
+                    detailed[code].extend(values)
+                continue
             tables = page.find_tables().tables
             for index, table in enumerate(tables, 1):
                 matrix = table.extract()
@@ -100,7 +153,7 @@ def tusur_pdf(path, doc):
                         detailed[code].extend(values)
                     continue
                 found = next((i for i,r in enumerate(matrix[:4])
-                              if tuple(map(compact, r[1:4])) == SUMMARY_PREFIX), None)
+                              if tuple(map(compact, r[1:4])) in (SUMMARY_PREFIX, ("считатьв", *SUMMARY_PREFIX[1:]))), None)
                 if found is not None:
                     heading = [compact(v) for v in matrix[found]]
                     first = found + 1
@@ -147,8 +200,12 @@ def tusur_pdf(path, doc):
             expected = {n: number(fields[col]) for n,col in enumerate(sem, 1)}
             candidates = [(coordinate, values) for coordinate, values in detailed[code] if all(
                 expected[n] == values.get(n, {}).get("з.е.") for n in expected)]
-            chosen, values = candidates[0] if len(candidates) == 1 else (None, {})
-            workloads = {n: sum(v[k] for k in DETAIL_HOURS if k in v) for n,v in values.items()}
+            balanced = [(coordinate, values) for coordinate,values in candidates if
+                        sum(v.get("Итого", sum(v[k] for k in DETAIL_HOURS if k in v)) for v in values.values()) == hours]
+            eligible = balanced or candidates
+            chosen, values = eligible[0] if len(eligible) == 1 else (None, {})
+            workloads = {n: v["Итого"] if "Итого" in v else sum(v[k] for k in DETAIL_HOURS if k in v)
+                         for n,v in values.items()}
             hours_confirmed = chosen and hours is not None and sum(workloads.values()) == hours
             for n in expected:
                 if expected[n] is None and not forms[n] and n not in values:
@@ -164,6 +221,8 @@ def tusur_pdf(path, doc):
             option = choice + "." + choice_match[2].split(".")[0] if choice else None
             if code in parents:
                 category = "choice" if choice_match and not choice else "option_bundle" if choice and option == code else "header"
+            elif code and block == "FTD" and not terms and credits is None and hours is None:
+                category = "header"
             elif code:
                 category = "item" if marker in {"+", "-"} and name and terms else "unparsed"
             else:

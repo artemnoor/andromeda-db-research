@@ -98,6 +98,8 @@ def load(root, control=False, include=None, timings=None, new_raw=None):
         folder = new_raw if doc.get("corpus") == "holdout" else root
         path = verify(source_file(folder, doc), doc)
         rows = extract(path, doc)
+        if not rows:
+            raise ValueError(f"{doc['id']}: adapter produced no observations")
         result.extend(editions(catalog[doc["program"]], doc, rows))
         if timings is not None:
             timings[doc["id"]] = round((perf_counter()-start)*1000,3)
