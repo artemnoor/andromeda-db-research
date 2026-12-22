@@ -1,0 +1,155 @@
+{
+  "requirements": [
+    {
+      "role": "programmer",
+      "name": "Программист",
+      "function": "В/03.4",
+      "skill": "test_execution",
+      "document": "ps-prog",
+      "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+      "kind": "normative",
+      "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты"
+    },
+    {
+      "role": "programmer",
+      "name": "Программист",
+      "function": "А/04.3",
+      "skill": "version_control",
+      "document": "ps-prog",
+      "locator": "PDF p9, III §3.1.4",
+      "kind": "normative",
+      "interpretation": "работать с системой управления версиями кода"
+    },
+    {
+      "role": "system_analyst",
+      "name": "Системный аналитик",
+      "function": "B/01.5",
+      "skill": "requirements_structure",
+      "document": "ps-sys",
+      "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+      "kind": "normative",
+      "interpretation": "выделять и формулировать требования из собранных исходных данных"
+    },
+    {
+      "role": "system_analyst",
+      "name": "Системный аналитик",
+      "function": "B/05.5",
+      "skill": "requirements_agreement",
+      "document": "ps-sys",
+      "locator": "III §3.2.5, трудовые действия",
+      "kind": "normative",
+      "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами"
+    },
+    {
+      "role": "chemical_lab",
+      "name": "Лаборант химического анализа в металлургии",
+      "function": "B/02.3",
+      "skill": "titrimetry",
+      "document": "ps-chem",
+      "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+      "kind": "qualification",
+      "interpretation": "применять титриметрический анализ в составе контроля металлургического производства"
+    },
+    {
+      "role": "chemical_lab",
+      "name": "Лаборант химического анализа в металлургии",
+      "function": "B/01.3",
+      "skill": "lab_readiness",
+      "document": "ps-chem",
+      "locator": "PDF pp1–3, B/01.3",
+      "kind": "qualification",
+      "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний"
+    }
+  ],
+  "teaching": [
+    {
+      "plan": "bm-pe-plan-2026",
+      "cohort": 2026,
+      "row": "p2:table1:r33",
+      "title": "Тестирование и отладка программного обеспечения",
+      "content": "bm-pe-pdf-51",
+      "content_locator": "PDF p4, §1 и таблица профилей /41–/42; pp9–11, общий практикум; атлас /41 p86",
+      "outcome": "Для /41 атлас подтверждает цель подготовки по тестированию и 24 часа лабораторных работ. Общая РПД содержит практические задания тестирования и отчётности.",
+      "skill": "test_execution",
+      "role": "programmer",
+      "function": "В/03.4",
+      "review": "independent_document_sample_with_scope_correction",
+      "alternative": "ПКС-3 про тестирование ИИ относится к /42 и исключена как основание для /41. РПД обозначает один семестр изучения курса, а абсолютный семестр 8 берётся из плана. Нет данных о тестовых наборах, самостоятельной оценке сроков и полном цикле отчётности.",
+      "corroboration": {
+        "document": "bm-pe-annotation-2026",
+        "locator": "PDF p86, объём и модульное содержание"
+      }
+    },
+    {
+      "plan": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "row": "План!A45:CY45",
+      "title": "Инструменты программирования",
+      "content": "nn-pip-rpd-154",
+      "content_locator": "PDF pp1–3, Б1.В.11, раздел 2, строка умений ПК-14.2",
+      "outcome": "Отладка, тестирование программ и создание автоматических тестов входят в проверяемые умения.",
+      "skill": "test_execution",
+      "role": "programmer",
+      "function": "В/03.4",
+      "review": "independent_document_sample",
+      "alternative": "Учебные тесты не подтверждают опыт тестирования промышленной системы."
+    },
+    {
+      "plan": "nn-pip-plan-2025",
+      "cohort": 2025,
+      "row": "План!A45:CY45",
+      "title": "Инструменты программирования",
+      "content": "nn-pip-rpd-154",
+      "content_locator": "PDF p3, раздел 2, умения ПК-14.2",
+      "outcome": "Работа с системой контроля версий указана в планируемых умениях.",
+      "skill": "version_control",
+      "role": "programmer",
+      "function": "А/04.3",
+      "review": "independent_document_sample",
+      "alternative": "Работу с ветками в командной среде и политику поставки следует проверять отдельно."
+    },
+    {
+      "plan": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "row": "План!A66:CY66",
+      "title": "Программирование мобильных систем",
+      "content": "nn-rpis-rpd-54",
+      "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+      "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+      "skill": "requirements_structure",
+      "role": "system_analyst",
+      "function": "B/01.5",
+      "review": "independent_document_sample",
+      "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет."
+    },
+    {
+      "plan": "nn-rpis-plan-2025",
+      "cohort": 2025,
+      "row": "План!A37:CY37",
+      "title": "Теория систем и системный анализ",
+      "content": "nn-rpis-rpd-0",
+      "content_locator": "PDF pp2–5, разделы 2 и 4",
+      "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+      "skill": "requirements_agreement",
+      "role": "system_analyst",
+      "function": "B/05.5",
+      "decision": "rejected",
+      "review": "independent_document_sample",
+      "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5."
+    },
+    {
+      "plan": "nn-chem-plan-2025",
+      "cohort": 2025,
+      "row": "План!A24:DO24",
+      "title": "Аналитическая химия",
+      "content": "nn-chem-rpd-62",
+      "content_locator": "PDF pp1–5, Б1.О.03.03, §2–4, лабораторные часы титриметрического анализа",
+      "outcome": "Контроль качества и обработка результатов указаны как результаты; есть лабораторные занятия по титриметрии.",
+      "skill": "titrimetry",
+      "role": "chemical_lab",
+      "function": "B/02.3",
+      "review": "independent_document_sample",
+      "alternative": "Переносится метод. Матрицы конкретного металлургического производства, опыт и тарифный разряд из содержания курса не следуют."
+    }
+  ]
+}

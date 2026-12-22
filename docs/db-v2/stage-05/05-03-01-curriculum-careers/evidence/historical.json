@@ -1,0 +1,347 @@
+{
+  "availability": "Stage 04 original plan files and historical 14915-row review export absent from this control",
+  "bundle": {
+    "plans": 152,
+    "plans_with_rows": 127,
+    "rows": 14165,
+    "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004"
+  },
+  "historical_control": [
+    {
+      "cohort": 2026,
+      "digest": "0158e433817e5fcae8620d678fb047638fa718546f89ee0a437103b35ac12c31",
+      "null_forms": 7,
+      "null_semesters": 4,
+      "plan": "study_plan:program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+      "rows": 113,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "cohort": 2025,
+      "digest": "aa28ac75456e1df0aaef225d0bc900204ce7056cb9a3e5998a0b171b29384d76",
+      "null_forms": 1,
+      "null_semesters": 1,
+      "plan": "study_plan:program:bmstu:12.03.04:БМТ1:12.03.04/05:source:1-5",
+      "rows": 84,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cohort": 2026,
+      "digest": "9ee487fde301bcdf4afafe95181b2b08d36122344dd0763455eb652bbc21b38b",
+      "null_forms": 4,
+      "null_semesters": 1,
+      "plan": "study_plan:program:bmstu:27.03.01:МТ4:27.03.01-61:source:1-2",
+      "rows": 131,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "historical_control_rows": 328,
+  "product": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "snapshot": {
+    "assigned_rows": 13080,
+    "classified_rows": 9330,
+    "program_count": 152,
+    "review_rows": 3750,
+    "selected_plan_count": 130,
+    "total_curriculum_rows": 14916
+  },
+  "synthetic_review_controls": [
+    [
+      {
+        "categories": [
+          "01"
+        ],
+        "decision": null,
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "fcbe768a9d87ed2f5960c810d2196d5c81d74f6868988e900cde4b37a5b0807a"
+        },
+        "run": "dda28465e243ff60f93775363494bde7109c6b39f9e3ba8d9537047c869f8ebf",
+        "status": "needs_review"
+      },
+      {
+        "categories": [
+          "01"
+        ],
+        "decision": "synthetic independent decision for bmstu-subject-domain-16",
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "fcbe768a9d87ed2f5960c810d2196d5c81d74f6868988e900cde4b37a5b0807a"
+        },
+        "run": "dda28465e243ff60f93775363494bde7109c6b39f9e3ba8d9537047c869f8ebf",
+        "status": "approved"
+      }
+    ],
+    [
+      {
+        "categories": [
+          "mathematics_statistics"
+        ],
+        "decision": null,
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "0b2e7fc0408a84f75e9d01686b034d4e9b41e24ad8db6734cc4e84f3b2004c2d"
+        },
+        "run": "91a3e0920216403861bd93515687471e4c08f973e962749ae55685da142c938d",
+        "status": "needs_review"
+      },
+      {
+        "categories": [
+          "mathematics_statistics"
+        ],
+        "decision": "synthetic independent decision for taxonomy-22",
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "0b2e7fc0408a84f75e9d01686b034d4e9b41e24ad8db6734cc4e84f3b2004c2d"
+        },
+        "run": "91a3e0920216403861bd93515687471e4c08f973e962749ae55685da142c938d",
+        "status": "approved"
+      }
+    ]
+  ],
+  "taxonomy_catalogs": [
+    {
+      "categories": [
+        {
+          "code": "01",
+          "ordinal": 1,
+          "parent": null
+        },
+        {
+          "code": "02",
+          "ordinal": 2,
+          "parent": null
+        },
+        {
+          "code": "03",
+          "ordinal": 3,
+          "parent": null
+        },
+        {
+          "code": "04",
+          "ordinal": 4,
+          "parent": null
+        },
+        {
+          "code": "05",
+          "ordinal": 5,
+          "parent": null
+        },
+        {
+          "code": "06",
+          "ordinal": 6,
+          "parent": null
+        },
+        {
+          "code": "07",
+          "ordinal": 7,
+          "parent": null
+        },
+        {
+          "code": "08",
+          "ordinal": 8,
+          "parent": null
+        },
+        {
+          "code": "09",
+          "ordinal": 9,
+          "parent": null
+        },
+        {
+          "code": "10",
+          "ordinal": 10,
+          "parent": null
+        },
+        {
+          "code": "11",
+          "ordinal": 11,
+          "parent": null
+        },
+        {
+          "code": "12",
+          "ordinal": 12,
+          "parent": null
+        },
+        {
+          "code": "13",
+          "ordinal": 13,
+          "parent": null
+        },
+        {
+          "code": "14",
+          "ordinal": 14,
+          "parent": null
+        },
+        {
+          "code": "15",
+          "ordinal": 15,
+          "parent": null
+        },
+        {
+          "code": "16",
+          "ordinal": 16,
+          "parent": null
+        }
+      ],
+      "id": "bmstu-subject-domain-16",
+      "source": "backend/services/api/src/andromeda_api/application/classification/taxonomy.py",
+      "version": "v1"
+    },
+    {
+      "categories": [
+        {
+          "code": "mathematics_statistics",
+          "ordinal": 1,
+          "parent": null
+        },
+        {
+          "code": "computer_science_data",
+          "ordinal": 2,
+          "parent": null
+        },
+        {
+          "code": "physics_astronomy",
+          "ordinal": 3,
+          "parent": null
+        },
+        {
+          "code": "chemistry_materials",
+          "ordinal": 4,
+          "parent": null
+        },
+        {
+          "code": "biology_biotechnology",
+          "ordinal": 5,
+          "parent": null
+        },
+        {
+          "code": "earth_environment",
+          "ordinal": 6,
+          "parent": null
+        },
+        {
+          "code": "engineering_technology",
+          "ordinal": 7,
+          "parent": null
+        },
+        {
+          "code": "architecture_construction",
+          "ordinal": 8,
+          "parent": null
+        },
+        {
+          "code": "agriculture_veterinary",
+          "ordinal": 9,
+          "parent": null
+        },
+        {
+          "code": "medicine_health",
+          "ordinal": 10,
+          "parent": null
+        },
+        {
+          "code": "psychology_cognitive",
+          "ordinal": 11,
+          "parent": null
+        },
+        {
+          "code": "society_social_sciences",
+          "ordinal": 12,
+          "parent": null
+        },
+        {
+          "code": "economics_finance",
+          "ordinal": 13,
+          "parent": null
+        },
+        {
+          "code": "business_management",
+          "ordinal": 14,
+          "parent": null
+        },
+        {
+          "code": "law_policy_public_administration",
+          "ordinal": 15,
+          "parent": null
+        },
+        {
+          "code": "languages_linguistics_literature",
+          "ordinal": 16,
+          "parent": null
+        },
+        {
+          "code": "history_philosophy_humanities",
+          "ordinal": 17,
+          "parent": null
+        },
+        {
+          "code": "art_design_media",
+          "ordinal": 18,
+          "parent": null
+        },
+        {
+          "code": "education_pedagogy",
+          "ordinal": 19,
+          "parent": null
+        },
+        {
+          "code": "sport_tourism_hospitality",
+          "ordinal": 20,
+          "parent": null
+        },
+        {
+          "code": "safety_defense_transport",
+          "ordinal": 21,
+          "parent": null
+        },
+        {
+          "code": "universal_interdisciplinary",
+          "ordinal": 22,
+          "parent": null
+        }
+      ],
+      "id": "taxonomy-22",
+      "source": "backend/domain/src/andromeda_ontology/ontology/discipline.py",
+      "version": "taxonomy-22.v1"
+    }
+  ]
+}
