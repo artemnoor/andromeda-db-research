@@ -12,6 +12,12 @@ SHA = re.compile(r"[a-f0-9]{64}\Z")
 ROOT = Path(__file__).resolve().parent
 
 
+def revision_number(value, *, initial=False):
+    if type(value) is not int or not (0 if initial else 1) <= value <= 2**63 - 1:
+        raise ValueError("revision must be a signed 64-bit integer within range")
+    return value
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -69,16 +75,17 @@ class ReviewedEvidence:
         self._candidates = defaultdict(lambda: defaultdict(list))
         self._availability = {}
         self._active = {}
-        sequences = set()
-        for event in sorted(data["decisions"], key=lambda event: event["sequence"]):
-            if (event["sequence"] in sequences or event["status"] not in {"accepted", "revoked"}
+        sequence = 0
+        for event in data["decisions"]:
+            current = revision_number(event["sequence"])
+            if (current <= sequence or event["status"] not in {"accepted", "revoked"}
                     or not SHA.fullmatch(event["basis_sha256"]) or not event.get("review")):
                 raise ValueError("invalid or duplicate decision event")
             previous = self._active.get(event["key"])
             if event["status"] == "revoked" and (previous is None or previous["status"] != "accepted"
                                                   or previous["basis_sha256"] != event["basis_sha256"]):
                 raise ValueError("revocation must identify the active basis")
-            sequences.add(event["sequence"])
+            sequence = current
             self._active[event["key"]] = event
         references = set()
         for req in requirements.values():
@@ -131,7 +138,8 @@ class ReviewedEvidence:
     def inputs(self):
         return json.loads(canonical(self._data))
 
-    def _candidate_inputs(self, edition, records, elements):
+    def _candidate_inputs(self, edition, key, elements):
+        records = self._candidates.get((edition["document"], edition["cohort"]), {}).get(key, ())
         candidates = []
         for decision_id, chain, documents in records:
             claim = chain["claim"]
@@ -158,17 +166,16 @@ class ReviewedEvidence:
     def candidate_dependencies(self, edition):
         groups = self._candidates.get((edition["document"], edition["cohort"]), {})
         elements = {r["locator"]: r for r in edition["elements"]} if groups else {}
-        return {key: digest(self._candidate_inputs(edition, records, elements))
-                for key, records in groups.items()}
+        return {key: digest(self._candidate_inputs(edition, key, elements))
+                for key in groups}
 
     def pair_inputs(self, edition, key):
         """Actual dependencies of one pair, including missing and revoked grounds."""
         groups = self._candidates.get((edition["document"], edition["cohort"]), {})
-        records = groups.get(key, ())
-        elements = {r["locator"]: r for r in edition["elements"]} if records else {}
+        elements = {r["locator"]: r for r in edition["elements"]} if key in groups else {}
         return json.loads(canonical({
             "program": edition["program"], "cohort": edition["cohort"], "edition": edition["id"],
-            **self._requirement_inputs[key], "candidates": self._candidate_inputs(edition, records, elements),
+            **self._requirement_inputs[key], "candidates": self._candidate_inputs(edition, key, elements),
         }))
 
     def evaluate_pair(self, edition, key):

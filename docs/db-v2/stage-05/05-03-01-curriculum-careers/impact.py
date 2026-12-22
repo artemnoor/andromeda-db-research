@@ -54,6 +54,7 @@ def trial(pairs, ledger, requests, initial, old_index, output, repeat):
     for _ in range(repeat):
         start = perf_counter()
         index = ProjectionIndex(pairs, ledger, requests)
+        indexed = perf_counter()
         recomputed, deleted = index.changes_since(old_index)
         discovered = perf_counter()
         result, changed = update(initial, index, ledger, recomputed, deleted)
@@ -64,7 +65,8 @@ def trial(pairs, ledger, requests, initial, old_index, output, repeat):
         finished = perf_counter()
         if result != full:
             raise RuntimeError("incremental projection disagrees with full rebuild")
-        samples.append(dict(detection=(discovered-start)*1000, recompute=(computed-discovered)*1000,
+        samples.append(dict(index=(indexed-start)*1000, detection=(discovered-indexed)*1000,
+                            recompute=(computed-discovered)*1000,
                             write=(written-computed)*1000, full_rebuild=(finished-written)*1000))
     def describe(keys):
         return [{"edition": key[0], "function": (result if key in result else initial)[key]["program"][0]

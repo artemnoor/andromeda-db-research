@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from career_evidence import ReviewedEvidence
+from career_evidence import ReviewedEvidence, revision_number
 from model import canonical, digest
 
 
@@ -46,8 +46,8 @@ class EvidenceCatalog:
 
     def commit(self, inputs, *, expected_revision):
         """Install checked inputs against an explicit predecessor. Editorial events are append-only."""
+        revision_number(expected_revision, initial=True)
         candidate = ReviewedEvidence(**inputs, raw=self._raw).inputs
-        candidate["decisions"].sort(key=lambda event: event["sequence"])
         fingerprint = digest(candidate)
         with self._transaction() as connection:
             connection.execute("""CREATE TABLE IF NOT EXISTS career_catalog (
@@ -62,11 +62,11 @@ class EvidenceCatalog:
             if latest:
                 data = self._decode(latest)
                 events = data["decisions"]
-                if candidate["decisions"][:len(events)] != events:
+                if canonical(candidate["decisions"][:len(events)]) != canonical(events):
                     raise ValueError("catalog update changed prior editorial events")
                 if latest[1] == fingerprint:
                     return previous
-            revision = previous + 1
+            revision = revision_number(previous + 1)
             connection.execute("INSERT INTO career_catalog VALUES (?, ?, ?)",
                                (revision, fingerprint, canonical(candidate)))
             return revision

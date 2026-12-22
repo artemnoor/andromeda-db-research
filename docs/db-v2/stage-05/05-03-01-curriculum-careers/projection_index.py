@@ -18,9 +18,14 @@ class ProjectionIndex:
             if key in self._targets:
                 raise ValueError(f"duplicate career edition: {key}")
             request = requests.get(key)
-            route = (request, choice_rules(rows, source_adapter(rows))) if request is not None else None
+            route = None
+            if request is not None:
+                rules = choice_rules(rows, source_adapter(rows))
+                route = (request, {group: dict(rule, options=sorted(rule["options"])) for group, rule in rules.items()})
             self._targets[key] = (edition, rows, request)
-            self._editions[key] = digest([edition["program"], edition["cohort"], route])
+            self._editions[key] = digest([{field: edition.get(field) for field in
+                                          ("id", "organization", "program", "implementation", "plan", "document",
+                                           "cohort", "source_sha256", "status", "compatibility")}, route])
             self._candidates.update({(key, req): fingerprint
                                      for req, fingerprint in ledger.candidate_dependencies(edition).items()})
 

@@ -84,35 +84,87 @@ def validate_edition(edition):
         raise ValueError("unmarked occurrences with the same discipline and semester")
 
 
+def bundle_members(options, members):
+    """Use a scoped explicit parent or an unambiguous publisher code hierarchy."""
+    by_locator = {row["locator"]: row for row in members}
+    direct = {row["locator"] for row in options}
+    by_code = defaultdict(list)
+    for row in members:
+        if row.get("code"):
+            by_code[row["code"]].append(row)
+
+    membership = {option: {option} for option in direct}
+    uncertain = set()
+    for row in members:
+        loc = row["locator"]
+        if loc in direct or row["category"] != "item":
+            continue
+        child = row
+        visited = {loc}
+        while True:
+            if "bundle_parent" in child:
+                parent = by_locator.get(child["bundle_parent"])
+                parents = [parent] if parent else []
+            else:
+                code = child.get("code") or ""
+                prefix = code.rstrip(".").rpartition(".")[0]
+                parents = []
+                while prefix and not parents:
+                    parents = by_code.get(prefix, []) + by_code.get(prefix + ".", [])
+                    prefix = prefix.rpartition(".")[0]
+            if len(parents) != 1 or parents[0]["category"] != "option_bundle":
+                uncertain.add(loc)
+                break
+            child = parents[0]
+            parent = child["locator"]
+            if parent in visited:
+                uncertain.add(loc)
+                break
+            if parent in direct:
+                membership[parent].add(loc)
+                break
+            visited.add(parent)
+    return {option: sorted(locators) for option, locators in membership.items()}, sorted(uncertain)
+
+
 def choice_rules(rows, method):
     """Infer a local plan budget from the header and direct option records."""
+    scopes = {(r.get("document"), r.get("cohort"), r.get("organization"), r.get("source_sha256")) for r in rows}
+    if len(scopes) > 1:
+        raise ValueError("choice observations must belong to one publication and cohort")
     groups = defaultdict(list)
     for row in rows:
-        if row.get("choice") and row.get("choice_option", row["code"]) == row["code"]:
+        if row.get("choice"):
             groups[row["choice"]].append(row)
     result = {}
+    headers = {}
     for header in (r for r in rows if r["category"] == "choice"):
         key = header["locator"] if method == "bmstu_pdf" else header["code"]
-        options = groups.pop(key, [])
-        budget = load_vector(header)
-        positive = any(isinstance(v, (int, float)) and v > 0
-                       for v in (*budget[:2], *(v for _, c, h in budget[2] for v in (c, h))))
-        known = (len(options) >= 2 and positive
-                 and all(load_vector(r) == budget and r.get("term_basis") != "choice_slot" for r in options))
-        if key in result:
+        if key in headers:
             raise ValueError(f"duplicate choice group {key}")
-        membership = {}
-        for option in options:
-            code = option.get("choice_option", option.get("code"))
-            children = [r["locator"] for r in rows if r.get("choice") == key
-                        and r.get("choice_option") == code and r["category"] == "item"] if code else []
-            membership[option["locator"]] = sorted({option["locator"], *children})
+        headers[key] = header
+    for key in dict.fromkeys([*headers, *groups]):
+        header = headers.get(key)
+        members = groups.get(key, [])
+        if len({r["locator"] for r in members}) != len(members):
+            raise ValueError(f"duplicate locator in choice group {key}")
+        options = [r for r in members if r["category"] in {"item", "option_bundle"}
+                   and "bundle_parent" not in r
+                   and r.get("choice_option", r["code"]) == r["code"]]
+        membership, uncertain = bundle_members(options, members)
+        known = False
+        if header is not None:
+            budget = load_vector(header)
+            positive = any(isinstance(v, (int, float)) and v > 0
+                           for v in (*budget[:2], *(v for _, c, h in budget[2] for v in (c, h))))
+            known = (len(options) >= 2 and positive
+                     and all(load_vector(r) == budget and r.get("term_basis") != "choice_slot" for r in options))
         result[key] = dict(minimum=1 if known else None, maximum=1 if known else None,
-                           status="inferred_local_budget" if known else "unknown",
-                           options=[o["locator"] for o in options], evidence=header["locator"], membership=membership)
-    for key, options in groups.items():
-        result[key] = dict(minimum=None, maximum=None, status="header_missing",
-                           options=[o["locator"] for o in options], evidence=None)
+                           status="inferred_local_budget" if known else "header_missing" if header is None else "unknown",
+                           options=[o["locator"] for o in options], evidence=header["locator"] if header else None,
+                           membership=membership)
+        if uncertain:
+            result[key]["uncertain_membership"] = uncertain
     return result
 
 
@@ -124,21 +176,37 @@ def load_vector(row):
 def possible_selection(rules, choices, exclusions=()):
     if not isinstance(choices, dict) or set(choices) - set(rules):
         return "invalid"
-    unknown = False
-    selected_pairs = set()
     for key, selected in choices.items():
-        rule = rules[key]
         if (not isinstance(selected, list) or not all(isinstance(v, str) for v in selected)
-                or len(set(selected)) != len(selected) or set(selected) - set(rule["options"])):
+                or len(set(selected)) != len(selected) or set(selected) - set(rules[key]["options"])):
             return "invalid"
-        selected_pairs.update((key, loc) for loc in selected)
-        if rule["maximum"] is None:
-            unknown = True
-        elif len(selected) > rule["maximum"] or len(selected) < rule["minimum"]:
-            return "incompatible"
-    if any(set(exclusion) <= selected_pairs for exclusion in exclusions):
+    if any(rules[key]["maximum"] is not None
+           and not rules[key]["minimum"] <= len(selected) <= rules[key]["maximum"]
+           for key, selected in choices.items()):
         return "incompatible"
-    return "unknown" if unknown or set(choices) != set(rules) else "locally_compatible"
+    selected_pairs = {(key, loc) for key, selected in choices.items() for loc in selected}
+    if any(set(map(tuple, exclusion)) <= selected_pairs for exclusion in exclusions):
+        return "incompatible"
+    unknown = (set(choices) != set(rules)
+               or any(rules[key]["maximum"] is None or rules[key].get("uncertain_membership") and selected
+                      for key, selected in choices.items()))
+    return "unknown" if unknown else "locally_compatible"
+
+
+def route_constraints(edition, rules):
+    result = []
+    for rule in edition.get("compatibility", ()):
+        if (rule.get("verdict") not in {"allow", "exclude"} or type(rule.get("synthetic")) is not bool
+                or not all(isinstance(rule.get(k), str) and rule[k].strip()
+                           for k in ("source", "locator", "decision"))
+                or rule.get("edition") != edition["id"]):
+            raise ValueError("invalid compatibility provenance or scope")
+        members = rule.get("members", ())
+        if (len(members) != 2 or any(len(m) != 2 or m[0] not in rules or m[1] not in rules[m[0]]["options"]
+                                     for m in members) or members[0][0] == members[1][0]):
+            raise ValueError("compatibility must relate direct options in distinct groups")
+        result.append(dict(rule, members=sorted(map(list, members))))
+    return sorted(result, key=canonical)
 
 
 def route_query(edition, rows, paths, request, exclusions=()):
@@ -152,11 +220,19 @@ def route_query(edition, rows, paths, request, exclusions=()):
     rules = choice_rules(rows, method)
     selected = request["selection"]
     right_scope = (request.get("document"), request.get("cohort")) == (edition["document"], edition["cohort"])
-    if "edition" in request:
-        right_scope = right_scope and request["edition"] == edition["id"]
-    status = possible_selection(rules, selected, exclusions) if right_scope else "invalid_scope"
+    for key in ("edition", "organization", "program", "source_sha256"):
+        if key in request:
+            right_scope = right_scope and request[key] == edition[("id" if key == "edition" else key)]
+    constraints = route_constraints(edition, rules)
+    excluded_pairs = [*exclusions, *(r["members"] for r in constraints if r["verdict"] == "exclude")]
+    status = possible_selection(rules, selected, excluded_pairs) if right_scope else "invalid_scope"
     result = {"status": status, "edition": edition["id"], "global_compatibility": "unverified",
               "career": [], "excluded": []}
+    if constraints and status not in {"invalid", "invalid_scope"}:
+        applicable = [r for r in constraints if all(loc in selected.get(group, ()) for group, loc in r["members"])]
+        result["compatibility"] = applicable
+        if any(r["verdict"] == "exclude" for r in applicable):
+            result["global_compatibility"] = "known_conflict"
     if status in {"invalid", "invalid_scope", "incompatible"}:
         return result
     for p in paths:
@@ -173,7 +249,10 @@ def route_query(edition, rows, paths, request, exclusions=()):
         rule = rules[group]
         membership = rule.get("membership", {})
         included = {loc for option in selected[group] for loc in membership.get(option, [option])}
-        if p["plan_row"] not in included:
+        if selected[group] and p["plan_row"] in rule.get("uncertain_membership", ()):
+            result["career"].append(dict(p, route_applicability="undetermined", original_state=p["state"],
+                                         state="conditional"))
+        elif p["plan_row"] not in included:
             result["excluded"].append(p["identity"])
         else:
             result["career"].append(dict(p, route_applicability="selected_local" if rule["maximum"] is not None
@@ -266,15 +345,23 @@ def baseline_totals(rows, adapter):
 
 def observation_value(row, groups=None):
     # Compare observed content, never physical row coordinates or publisher file order.
-    terms = sorted(((t["semester"], quantity(t["quantities"], "credits"), quantity(t["quantities"], "hours"),
-                     sorted(c["label"] for c in t.get("controls", []))) for t in row.get("terms", [])),
-                   key=canonical)
+    terms = sorted(({
+        "semester": t["semester"], "credits": quantity(t["quantities"], "credits"),
+        "hours": quantity(t["quantities"], "hours"), "detail": {k: v for k, v in t["quantities"].items() if k not in ("credits", "hours", "quantity_states")},
+        "quantity_states": t["quantities"].get("quantity_states", {}),
+        "control_status": t.get("control_status"),
+        "controls": sorted(({k: v for k, v in c.items() if k not in ("cell", "locator", "source_box")}
+                            for c in t.get("controls", [])), key=canonical),
+    } for t in row.get("terms", [])), key=canonical)
     return {**{k: row.get(k) for k in ("category", "code", "observed_code_prefix", "title", "kind", "block", "scope",
                                       "choice_option", "hour_unit", "term_basis", "included_marker", "accounting")},
             "choice": (groups or {}).get(row.get("choice"), row.get("choice")),
             "credits": row.get("credits"), "hours": row.get("hours"),
             "quantity_states": {key: quantity(row, key)[0] for key in ("credits", "hours")},
-            "term_observations": terms}
+            "term_observations": terms,
+            "quantity_detail": row.get("detail"), "availability": row.get("availability"),
+            "competency_status": row.get("competency_status"),
+            "competencies": sorted(row["competencies"]) if row.get("competencies") is not None else None}
 
 
 def compare_vectors(left, right):
@@ -282,9 +369,27 @@ def compare_vectors(left, right):
     def counts(rows):
         groups = {r["locator"]: {"block": r["block"], "title": r["title"]}
                   for r in rows if r.get("category") == "choice" and r.get("method") == "pdf-bmstu-grid-v1"}
-        return Counter(canonical(observation_value(row, groups)) for row in rows
-                       if row.get("category") in {"item", "choice", "option_bundle"})
-    first, second = counts(left), counts(right)
+        by_loc = {r["locator"]: r for r in rows}
+        rules = choice_rules(rows, source_adapter(rows)) if rows and any(r.get("choice") for r in rows) and rows[0].get("method") else {}
+        membership = {}
+        for rule in rules.values():
+            for option, members in rule["membership"].items():
+                membership[option] = sorted((observation_value(by_loc[loc], groups) for loc in members if loc != option),
+                                            key=canonical)
+            if rule["evidence"] in by_loc:
+                membership[rule["evidence"]] = {
+                    "options": sorted((observation_value(by_loc[loc], groups) for loc in rule["options"]), key=canonical),
+                    "minimum": rule["minimum"], "maximum": rule["maximum"],
+                    "uncertain": sorted((observation_value(by_loc[loc], groups) for loc in rule.get("uncertain_membership", [])),
+                                        key=canonical),
+                }
+        observations = Counter(canonical(observation_value(row, groups)) for row in rows
+                               if row.get("category") in {"item", "choice", "option_bundle"})
+        structures = Counter(canonical([observation_value(by_loc[loc], groups), value])
+                             for loc, value in membership.items())
+        return observations, structures
+
+    (first, left_choices), (second, right_choices) = counts(left), counts(right)
     removed = [dict(json.loads(k), count=n) for k, n in sorted((first-second).items())]
     added = [dict(json.loads(k), count=n) for k, n in sorted((second-first).items())]
     candidates = []
@@ -301,10 +406,19 @@ def compare_vectors(left, right):
         return (lr[i] > 1 or rr[j] > 1 or
                 first_occurrences[canonical({k:v for k,v in a.items() if k != "count"})] > 1 or
                 second_occurrences[canonical({k:v for k,v in b.items() if k != "count"})] > 1)
-    return dict(added=added, removed=removed, changed={},
+    changes = {}
+    if left_choices != right_choices:
+        changes["choice_structure"] = {
+            "added": [dict(value=json.loads(k), count=n) for k, n in sorted((right_choices-left_choices).items())],
+            "removed": [dict(value=json.loads(k), count=n) for k, n in sorted((left_choices-right_choices).items())],
+        }
+    return dict(added=added, removed=removed, changed=changes,
                 matching=[{"removed": i, "added": j, "status": "ambiguous"
                            if ambiguous(i,j)
-                           else "candidate_unverified"} for i,j in candidates])
+                           else "candidate_unverified",
+                           "differing_fields": sorted(k for k in removed[i].keys() | added[j].keys()
+                                                      if k != "count" and removed[i].get(k) != added[j].get(k))}
+                          for i,j in candidates])
 
 
 def verify_taxonomy(taxonomy):
