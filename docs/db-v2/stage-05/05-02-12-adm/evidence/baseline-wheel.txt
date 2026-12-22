@@ -1,0 +1,107 @@
+R1 before/after an empty replay {'status': 'ready', 'head': {'sequence': 1, 'code': 'first', 'seats': 1}} {'status': 'reconciliation_required', 'head': None} quarantine
+FR2 partial/complete (0, 1) {} {'B': 'causal_cycle', 'A': 'causal_cycle'}
+FR2 partial/complete (1, 0) {} {'B': 'causal_cycle', 'A': 'causal_cycle'}
+F.
+================================== FAILURES ===================================
+____________________ test_manifest_with_misdelivered_body _____________________
+
+tmp_path = WindowsPath('<local-profile>/AppData/Local/Temp/pytest-of-Артём/pytest-151/test_manifest_with_misdelivere0')
+
+    def test_manifest_with_misdelivered_body(tmp_path):
+        """The independently trusted manifest is identical in both deliveries."""
+        first = packet(envelope("first", "first"))
+        renew = group(envelope("renew", "first", seats=0),
+                      envelope("renew", "another", owner=uid(4)))
+        batch, trusted, _ = packet(*renew)
+        path = tmp_path / "conflict.db"
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            assert box.accept(*first) == "applied"
+            assert box.accept(batch, trusted, [{**renew[1], "stream": uid(5)}]) == "quarantine"
+            before = state(box)
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            assert state(box) == before
+            repeat = box.accept(batch, trusted, [])
+            after = state(box)
+            print("R1 before/after an empty replay", before, after, repeat)
+>           assert before == after == {"status": "reconciliation_required", "head": None}
+E           AssertionError: assert {'head': {'co...tus': 'ready'} == {'head': None...ion_required'}
+E             
+E             Differing items:
+E             {'head': {'code': 'first', 'seats': 1, 'sequence': 1}} != {'head': None}
+E             {'status': 'ready'} != {'status': 'reconciliation_required'}
+E             Use -v to get more diff
+
+test_independent.py:32: AssertionError
+_______________ test_partial_manifest_dependency_cycle[order0] ________________
+
+order = (0, 1)
+
+    @pytest.mark.parametrize("order", [(0,1),(1,0)])
+    def test_partial_manifest_dependency_cycle(order):
+        """A contains X2 and Y1. B contains Y2 and X1. Only X2 and Y2 arrive."""
+        a = group(envelope("A", "X2", "X1", 2), envelope("A", "Y1", stream=uid(4)))
+        b = group(envelope("B", "Y2", "Y1", 2, stream=uid(4)), envelope("B", "X1"))
+        parts = [a,b]
+        with closing(sqlite3.connect(":memory:")) as db:
+            box = receiver(db)
+            for i in order:
+                batch, manifest, rows = packet(*parts[i])
+                box.accept(batch, manifest, rows[:1])
+            for i in order:
+                batch, manifest, _ = packet(*parts[i])
+                box.accept(batch, manifest, [])
+            before = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            assert not db.execute("SELECT * FROM current_head").fetchall()
+            for i in order:
+                batch, manifest, rows = packet(*parts[i])
+                box.accept(batch, manifest, rows[1:])
+            after = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            print("R2 partial/complete", order, before, after)
+>           assert before == after == {"A":"causal_cycle", "B":"causal_cycle"}
+E           AssertionError: assert {} == {'A': 'causal...causal_cycle'}
+E             
+E             Right contains 2 more items:
+E             {'A': 'causal_cycle', 'B': 'causal_cycle'}
+E             Use -v to get more diff
+
+test_independent.py:55: AssertionError
+_______________ test_partial_manifest_dependency_cycle[order1] ________________
+
+order = (1, 0)
+
+    @pytest.mark.parametrize("order", [(0,1),(1,0)])
+    def test_partial_manifest_dependency_cycle(order):
+        """A contains X2 and Y1. B contains Y2 and X1. Only X2 and Y2 arrive."""
+        a = group(envelope("A", "X2", "X1", 2), envelope("A", "Y1", stream=uid(4)))
+        b = group(envelope("B", "Y2", "Y1", 2, stream=uid(4)), envelope("B", "X1"))
+        parts = [a,b]
+        with closing(sqlite3.connect(":memory:")) as db:
+            box = receiver(db)
+            for i in order:
+                batch, manifest, rows = packet(*parts[i])
+                box.accept(batch, manifest, rows[:1])
+            for i in order:
+                batch, manifest, _ = packet(*parts[i])
+                box.accept(batch, manifest, [])
+            before = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            assert not db.execute("SELECT * FROM current_head").fetchall()
+            for i in order:
+                batch, manifest, rows = packet(*parts[i])
+                box.accept(batch, manifest, rows[1:])
+            after = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            print("R2 partial/complete", order, before, after)
+>           assert before == after == {"A":"causal_cycle", "B":"causal_cycle"}
+E           AssertionError: assert {} == {'A': 'causal...causal_cycle'}
+E             
+E             Right contains 2 more items:
+E             {'A': 'causal_cycle', 'B': 'causal_cycle'}
+E             Use -v to get more diff
+
+test_independent.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED test_independent.py::test_manifest_with_misdelivered_body - AssertionE...
+FAILED test_independent.py::test_partial_manifest_dependency_cycle[order0] - ...
+FAILED test_independent.py::test_partial_manifest_dependency_cycle[order1] - ...
+3 failed, 1 passed in 1.58s

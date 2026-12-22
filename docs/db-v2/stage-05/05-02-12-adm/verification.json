@@ -1,0 +1,143 @@
+{
+  "stage": "05.2.12",
+  "decision": {
+    "contract_05_2_2": "closed",
+    "laboratory_05_2": "closed",
+    "laboratory_05_3": "ready",
+    "production": "open_Q-074_Q-076"
+  },
+  "environment": {
+    "postgresql": "16.12",
+    "python": "3.11.9",
+    "sqlite": "3.45.1",
+    "sdk": "0.3.0.dev9",
+    "postgresql_migration": "0023_adm_disclosure"
+  },
+  "baseline_product": "a48a11d34de856b23b426d22fa27fdf0ba72c6f6",
+  "baseline_research": "d416ecfdad1794efba7efd88b261939664e9a1bd",
+  "product_commit": "47ae8b9d51afc7a1f945c8be514f8e705bf87b4c",
+  "product_tree": "75504f64b71d49da7d89fb78b2f881f60c8bcd97",
+  "publication_branch": "codex/stage-05-2-12-adm",
+  "product_github_sha": "47ae8b9d51afc7a1f945c8be514f8e705bf87b4c",
+  "tests": {
+    "new_baseline_each": {
+      "failed": 3,
+      "passed": 1
+    },
+    "new_final_each": {
+      "passed": 4
+    },
+    "original_review_each": 8,
+    "product": {
+      "baseline": 505,
+      "total": 520,
+      "adm": 117,
+      "added": 15,
+      "removed": 0,
+      "shards": {
+        "release-adm": {
+          "tests": 117,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "release-part0": {
+          "tests": 144,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "release-part1": {
+          "tests": 148,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "release-part2": {
+          "tests": 111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "contract": 35,
+    "delivery_each": 43,
+    "permutations_each": [
+      120,
+      120,
+      720
+    ],
+    "wheel": {
+      "base_package": 11,
+      "postgres_projection": 2,
+      "delivery": 43,
+      "passed": 56
+    },
+    "policy_cases": 648,
+    "postgresql_races": 12,
+    "historical_sdk": [
+      "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+      "d44e99cfb03c4ede425a62b6b58b6817c1970bb4"
+    ],
+    "physical_sqlite_upgrade": [
+      "0.3.0.dev7",
+      "0.3.0.dev8"
+    ]
+  },
+  "wheel": {
+    "path": "dist/andromeda_db2-0.3.0.dev9-py3-none-any.whl",
+    "sha256": "c1cd57edfa78973ca19864430e43a532b56249a7d05994682676f5d16cf5f0d5"
+  },
+  "evidence_sha256": {
+    "adm-files.txt": "eb196eda72d6b49c3918e7f360fe40a6f0f18618887f0330123296b3d2196b36",
+    "adm5211-sdk18.txt": "da69a83d6cf150586b1d793a5ebac10e45ece6da2e9b1fbdbd4291cad1225d4c",
+    "adm5211-sdk20.txt": "5d8db3c6d6610d384f7914a7377aa2157997cd04f4775b893f28e05296e5d9e7",
+    "audit-product.txt": "e3eb9f6345c0353bdeeab34aba04fea7cdb17bdbed4a0abe3bbe405290d3f8ab",
+    "audit-research-preview.txt": "74f231e027b560fff283a4d8709076af114315581720052b2b4f2d5d30a1476e",
+    "baseline-source.txt": "10ec8fc33a4beb2a450bf33e65f0f2aa8396cbb8cf42ccad562771ce7a111165",
+    "baseline-wheel.txt": "44c55c872283d4b4c2d27429df12376d0b29845d2bf61f628243e84e9a3dd7a7",
+    "bench-after-reverse.json": "bda657375e1877eb811330f5e49baf31e9bf4e501e97d7ac3fe6e762c7edd9cd",
+    "bench-after.json": "b5982f4bf9906e0baaa032b68dfcb89f3822e85771469546e928f8977781e42c",
+    "bench-before-reverse.json": "012d7343e85c6b04d2a2b32a15d9a6e6b7fb6174441a7f8bfa036b281c4f8789",
+    "bench-before.json": "d72e8797f4617d75ce48235733f294849403e8fd27258749ea03c74fa9fc3711",
+    "contract.txt": "7622e9a58cc50e8f9c0523ea9b776843c3510afd378b50ba252aaa01d9bcb7bf",
+    "github-collection.txt": "87ef3b473e2af90f42a9da4628ba80368e1d9dce9ebddd3bc8e861985b2f4126",
+    "github-delivery.txt": "fd2ffeee343c09861327e967f65db9e86ccec2239a7f6a3031a9d5aeba4f956a",
+    "github-product-repro.txt": "c59e72eda13853ccbd1de9f704a429d9234ccb21db55240b51863503d3364900",
+    "history-05.2-sha256.json": "9f189d7abd5229dfed2b541a991141fcde03fd3f2fcf9bd732616cb93de7e973",
+    "history-links.json": "0b413294d694dc53bae51101fd5e496cd28f27a440abae2ec801dc1b872a6610",
+    "history-pins.txt": "9f60838f5be64472e255123422db731508590c47a27f8125c75396c9d18d8a63",
+    "part0-files.txt": "6997a995e61be2c89ce562f0189268e5b710f89367483ba3a779fb888072c7ae",
+    "part1-files.txt": "7e197ab3670ea60ef1fedbfceb6a1c5c5802d2d488ac22214e9c9d5431f27444",
+    "part2-files.txt": "d99dd502b7df3123be555a95976924f0f377e56e7cec66e83b8a41076f2f9454",
+    "product-remote.txt": "eb8651e23b1b0054eed9999eb9d4364ec381ea6012e3ce75d3866ffcaaf6a7bf",
+    "release-adm.txt": "3c4d2b1ff3cf15b43d5be9f599bbfbb5f446bfdf0faccd2da442dedead4d05a5",
+    "release-adm.xml": "414a8be5d9fca3068f85d5c12f055f7789f57997b72b1e0119444fabd2948050",
+    "release-collection.txt": "90beaf468b0d778967f8e408f861ee8b97c0283f2c001c1eb4076d7f105cc5af",
+    "release-part0.txt": "47451ee04475aaeaa830fa72d80e3b0fc676a61c48f5b29690773cbb421391fa",
+    "release-part0.xml": "3dec6dc61f8def8d9b0fa15cb323d8b4f438c4bf3aac8cc872e373cbf5e8a4e8",
+    "release-part1.txt": "01f4be4f8c4d1f11a718e5975c8a66f84dc597455b591acdd6af02dca378de98",
+    "release-part1.xml": "5af8691f71c38e7a4842b895750e7c0ea4f253438b87bce6b8fe878b0ecd18b3",
+    "release-part2.txt": "fcd43f2e769bee99f9a938f0157c291cb285f92f32b4f8eff2fd21c8d037b166",
+    "release-part2.xml": "b59017a20b3b35a01ba9611bf3324aa7c5fe4c15623e84a7835e9b2f8719b592",
+    "release-races.txt": "aecfe04111b63305182af65c12986d5723b75579c1af392ad0b384533df6ec6e",
+    "release-source-cases.txt": "41446c4f7330ca270dd8d31c136856ef9cf55704ecaa61ef275a1fcbbac1f9b3",
+    "release-source-independent.txt": "2125e887537529557b461f6890abdbae878bc11a1721c80e862a4cbff82b8302",
+    "release-source-orders.txt": "4098e3d194875e25ef134fda702b8983d7a6db22307ecd5dba178c499998c81d",
+    "release-source-permutations.txt": "4acf015b77e849bca7633f128f49b39f6971e0ea89c1e708282d578f69170d02",
+    "release-source-review.txt": "2a325e1e360eadf3644164d17f3df32a0b183bd72e6b5aa42e9972e40b69e47a",
+    "release-wheel-cases.txt": "41446c4f7330ca270dd8d31c136856ef9cf55704ecaa61ef275a1fcbbac1f9b3",
+    "release-wheel-import.txt": "14ef2f8401db40102fb5c66eecb80415438c33ed76500787c0e6449c8a1af382",
+    "release-wheel-independent.txt": "f26d0794f9e3435d4f6a39ba2a8084e47430af6c7460ff2b1de79cd5ddb35d65",
+    "release-wheel-orders.txt": "4098e3d194875e25ef134fda702b8983d7a6db22307ecd5dba178c499998c81d",
+    "release-wheel-package.txt": "04e18b2239ba35c029d87f8303b48e0a1f49f8fc1334474f4ac654bbb77d7c6f",
+    "release-wheel-package.xml": "c1c928342859ef96e61b62f62638a4b487259c81c9c1c5c9d6d0037989978488",
+    "release-wheel-permutations.txt": "4acf015b77e849bca7633f128f49b39f6971e0ea89c1e708282d578f69170d02",
+    "release-wheel-review.txt": "8abdf3b702f05179c0765ccb94eea372b42eb9d20a7eb7528ba7e34ca86f7c4b",
+    "review-inputs.json": "c901b92104c093fa1051258ea424c6bd79d58040a530e201da2c7dd6ca2e2932",
+    "review-unchanged.txt": "6a0d8b769ae26156cf80ccbe40d3373e47030e734771be91e67e9e80f83261c4",
+    "upgrade-source.txt": "4492206e1173e2346556d2e8ec57f9d39a2fe5b133e950ea4fb9d63927ca4b4f",
+    "upgrade-wheel.txt": "4492206e1173e2346556d2e8ec57f9d39a2fe5b133e950ea4fb9d63927ca4b4f"
+  }
+}

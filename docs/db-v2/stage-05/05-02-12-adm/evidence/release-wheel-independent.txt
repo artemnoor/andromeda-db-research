@@ -1,0 +1,5 @@
+R1 before/after an empty replay {'status': 'reconciliation_required', 'head': None} {'status': 'reconciliation_required', 'head': None} quarantine
+.R2 partial/complete (0, 1) {'B': 'causal_cycle', 'A': 'causal_cycle'} {'B': 'causal_cycle', 'A': 'causal_cycle'}
+.R2 partial/complete (1, 0) {'B': 'causal_cycle', 'A': 'causal_cycle'} {'B': 'causal_cycle', 'A': 'causal_cycle'}
+..
+4 passed in 3.90s
