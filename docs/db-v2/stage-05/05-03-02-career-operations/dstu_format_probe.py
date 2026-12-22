@@ -32,9 +32,8 @@ def observe(page, title):
     return {"page": page.number + 1, "bbox": [round(x, 2) for x in box], "observed_code": identifiers[0]}
 
 
-def inspect(path):
+def inspect_bytes(payload):
     started = perf_counter()
-    payload = path.read_bytes()
     if sha256(payload).hexdigest() != DOCUMENT["sha256"]:
         raise ValueError("unregistered DSTU input")
     observations = []
@@ -56,7 +55,7 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
-    args.out.write_text(json.dumps(inspect(args.source), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(inspect_bytes(args.source.read_bytes()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

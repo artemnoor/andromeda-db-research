@@ -22,7 +22,7 @@ from sqlalchemy.engine import URL
 
 import andromeda_db2
 from andromeda_db2.bootstrap import create_test_login
-from andromeda_db2.curriculum import BinarySource, CurriculumClient
+from andromeda_db2.curriculum import BinarySource, CurriculumClient, PDF, UnsupportedDocument
 
 from lab import documents, load, programs, reviewed, source_file, write_json
 from product_adapter import RegisteredPlanAdapter, capture
@@ -115,9 +115,7 @@ def exercise_org(db, docs, registry, corpus, ledger, raw, new_raw, setup, restar
             return CurriculumClient(conn, tokens["importer"], org).deliver(key, source, adapter)
 
     by_program = {}
-    normalized_inputs = {}
-    for edition, observations in corpus:
-        normalized_inputs.setdefault(edition["document"], []).extend(observations)
+    for edition, _ in corpus:
         if edition["cohort"] is not None:
             by_program.setdefault(edition["program"], set()).add(edition["cohort"])
     roots = {record["id"]: new_raw if record.get("corpus") == "holdout" else raw for record in docs}
@@ -128,8 +126,7 @@ def exercise_org(db, docs, registry, corpus, ledger, raw, new_raw, setup, restar
     for record in docs:
         print(f"apply {record['id']}", flush=True)
         source = capture(source_file(roots[record["id"]], record), record)
-        adapter = (RegisteredPlanAdapter(record, registry[record["program"]], bindings[record["program"]],
-                                         observations=normalized_inputs[record["id"]] if stress else None)
+        adapter = (RegisteredPlanAdapter(record, registry[record["program"]], bindings[record["program"]])
                    if record["adapter"] != "itmo_grid" else None)
         first = table_state(db) if stress else None
         start = perf_counter()
@@ -270,11 +267,43 @@ def exercise_org(db, docs, registry, corpus, ledger, raw, new_raw, setup, restar
         return result
 
 
+
+def format_probe(db, source_path, setup):
+    # This optional source is outside the accepted plan count.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent/"05-03-02-career-operations"))
+    from dstu_format_probe import DOCUMENT, inspect_bytes
+
+    org, roles, _ = setup
+    token = db.issue_token_for("importer", roles["importer"]["actor_id"], ["importer"], org)
+    source = BinarySource.from_file(source_path, source_key=DOCUMENT["source"], edition="2024",
+                                    publisher="Донской государственный технический университет", origin=DOCUMENT["origin"],
+                                    observed_at=datetime(2026, 12, 22, tzinfo=UTC), media_type=PDF,
+                                    expected_sha256=DOCUMENT["sha256"])
+
+    class SplitSemesterProbe:
+        version = "dstu-split-semester-control-v1"
+        result = None
+
+        def parse(self, document):
+            self.result = inspect_bytes(document.payload)
+            raise UnsupportedDocument("unresolved code readings in the compared halves")
+
+    adapter = SplitSemesterProbe()
+    with db.connect("importer", autocommit=True) as conn:
+        ingestion = CurriculumClient(conn, token, org)
+        first = ingestion.deliver("dstu-format-control", source, adapter)
+        replay = ingestion.deliver("dstu-format-control", source, adapter)
+    demand(first["status"]=="quarantined" and first["issue"]=="unsupported_observations"
+           and first["editions"]==[] and replay==dict(first,replayed=True),
+           "ambiguous split-semester PDF did not keep its original quarantine")
+    return {"record": first, "replay": replay, "control": adapter.result}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for argument in ("product", "raw", "new-raw", "out"):
         parser.add_argument(f"--{argument}", required=True, type=Path)
     parser.add_argument("--stress", action="store_true")
+    parser.add_argument("--format-probe", type=Path, help="Registered DSTU PDF outside the accepted plan count")
     parser.add_argument("--organization", action="append", help="Limit a diagnostic run to accepted organization keys")
     args = parser.parse_args()
     product = args.product.resolve()
@@ -311,6 +340,7 @@ def main():
                                        port=cluster.port, database=name).render_as_string(hide_password=False)
             db = TestDatabase(cluster.admin_dsn(name), name, dsns, deployed["migrator_dsn"])
             result = {}
+            experimental = add_org(db, "dstu-control", setup_org_roles, seed_provenance) if args.format_probe else None
             setup = {label: add_org(db, label, setup_org_roles, seed_provenance) for label in sorted(grouped)}
 
             def restart():
@@ -325,8 +355,9 @@ def main():
             with db.admin() as connection:
                 version = int(connection.execute("SHOW server_version_num").fetchone()[0])
             demand(version==160012,"PostgreSQL 16.12 is required")
+            probe = format_probe(db, args.format_probe, experimental) if experimental else None
             write_json(args.out, {"sdk": andromeda_db2.__version__, "postgres": version, "organizations": result,
-                                  "stress": args.stress, "application_tables": len(table_state(db))})
+                                  "stress": args.stress, "application_tables": len(table_state(db)), "format_probe": probe})
         finally:
             cluster.stop()
 

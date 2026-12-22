@@ -71,28 +71,27 @@ def normalize(edition, observations, academic):
 class RegisteredPlanAdapter:
     """Bind a known publisher format and Academic versions before reading captured bytes."""
 
-    def __init__(self, record, program, academic_versions, *, observations=None):
+    def __init__(self, record, program, academic_versions):
         self.record = record.copy()
         self.program = program.copy()
         self.academic_versions = dict(academic_versions)
         self.version = f"{record['adapter']}:research-observations-v1"
-        self._registered_observations = observations
+        self._observations = None
 
     def parse(self, source):
         if (source.source_key != self.record["id"] or source.sha256 != self.record["sha256"]
                 or self.record["adapter"] == "itmo_grid"):
             raise UnsupportedDocument("source outside supported complete curriculum format")
-        observations = self._registered_observations
-        if observations is None:
+        if self._observations is None:
             with tempfile.TemporaryDirectory(prefix="db2-curriculum-parser-") as directory:
                 source_path = Path(directory) / f"payload.{self.record['ext']}"
                 source_path.write_bytes(source.payload)
                 try:
-                    observations = extract(source_path, self.record)
+                    self._observations = extract(source_path, self.record)
                 except (BadZipFile, InvalidFileException, fitz.FileDataError, KeyError, ValueError) as error:
                     raise UnsupportedDocument("unrecognized registered format") from error
         result = []
-        for edition, rows in editions(self.program, self.record, observations):
+        for edition, rows in editions(self.program, self.record, self._observations):
             if edition["cohort"] not in self.academic_versions:
                 raise UnsupportedDocument("no matching Academic implementation version")
             result.append(normalize(edition, rows, self.academic_versions[edition["cohort"]]))

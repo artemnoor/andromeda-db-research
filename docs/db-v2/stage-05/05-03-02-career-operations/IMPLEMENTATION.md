@@ -27,7 +27,7 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
 & $py -m pytest -q -p no:cacheprovider $lab --junitxml="$out/research.xml"
 & $py -O "$lab/verify.py" --raw $raw --out "$out/corpus"
 & $py -O "$lab/impact.py" --raw $raw --new-raw $holdout --out "$out/impact-current.json"
-& $py -O "$lab/product_validation.py" --product $product --raw $raw --new-raw $holdout --stress --out "$out/product-corpus.json"
+& $py -O "$lab/product_validation.py" --product $product --raw $raw --new-raw $holdout --stress --format-probe $dstu --out "$out/product-corpus.json"
 & $py "$ops/run_product_suite.py" --db2 "$product/backend/db_v2" --identities "$lab/remediation/results/test-identities.json" --out "$out/product-tests"
 & $py -O "$ops/dstu_format_probe.py" $dstu "$out/dstu-format.json"
 ```
@@ -38,7 +38,7 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
 
 Адаптер передаёт точную опубликованную редакцию, наблюдения, координаты, семестры, типы величин и прямые связи пакетов. Общая логика принимает список нормализованных редакций. Актор связывает каждую редакцию с версией Academic. Редакционные и карьерные решения отдельны от разбора документа. Пример рабочего адаптера находится в [product_adapter.py](../05-03-01-curriculum-careers/product_adapter.py). Подробности схемы и CLI лежат в Product в `backend/db_v2/CURRICULUM.ru.md`.
 
-Контроль нового формата сверяет два повторённых элемента плана ДГТУ, распределённого по парным страницам. Текстовый слой даёт разные коды. Проба применяет карантин к обеим парам и сохраняет локаторы обоих наблюдений. Инженерный проход по двум строкам занял 28 секунд, включая написание пробы и запуск. Машинная проверка заняла 341 мс. Это измерение частичной адаптации. Полная постановка ДГТУ на учёт потребует покрытия остальных строк, семестров и правил выбора. [Машинный результат](implementation/dstu-format.json)
+Контроль нового формата сверяет два повторённых элемента плана ДГТУ, распределённого по парным страницам. Текстовый слой даёт разные коды. Проба сохраняет локаторы обоих наблюдений. Адаптер передаёт документ в карантин SDK, сохраняя исходную квитанцию при повторе. Инженерный проход по двум строкам занял 28 секунд, включая написание пробы и запуск. Машинная проверка заняла 341 мс. Это измерение частичной адаптации. Полная постановка ДГТУ на учёт потребует покрытия остальных строк, семестров и правил выбора. [Машинный результат](implementation/dstu-format.json)
 
 ## Граница подтверждений
 
