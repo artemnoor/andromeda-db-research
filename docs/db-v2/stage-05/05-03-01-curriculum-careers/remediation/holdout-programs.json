@@ -6,5 +6,13 @@
     "level": "bachelor",
     "name": "Индустриальная разработка программных продуктов",
     "organization": "tusur"
+  },
+  {
+    "code": "09.03.03",
+    "direction": "Прикладная информатика",
+    "id": "tusur-econ",
+    "level": "bachelor",
+    "name": "Прикладная информатика в экономике",
+    "organization": "tusur"
   }
 ]

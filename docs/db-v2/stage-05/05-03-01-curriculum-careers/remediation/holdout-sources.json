@@ -57,5 +57,20 @@
     "retrieved_at": "2026-12-22T19:53:12.431166+00:00",
     "sha256": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9",
     "url": "https://edu.tusur.ru/programs/1344/download"
+  },
+  {
+    "adapter": "tusur_pdf",
+    "cohort": 2023,
+    "corpus": "holdout",
+    "edition": "2023, очная, набор 2023",
+    "ext": "pdf",
+    "final_url": "https://edu.tusur.ru/programs/1727/download",
+    "id": "tusur-econ-2023",
+    "kind": "curriculum_plan",
+    "program": "tusur-econ",
+    "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+    "retrieved_at": "2026-12-22T20:01:23.405606+00:00",
+    "sha256": "e84b9877e321d6cb7c5ac10c0cb22fc883b71fe79bb71c0c894e26d8b48ac10d",
+    "url": "https://edu.tusur.ru/programs/1727/download"
   }
 ]
