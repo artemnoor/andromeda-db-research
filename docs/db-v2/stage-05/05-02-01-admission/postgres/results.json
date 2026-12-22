@@ -1,0 +1,788 @@
+{
+  "catalog": {
+    "enabled": 1,
+    "options": 193,
+    "profiles": 14,
+    "routes": 38,
+    "slots": 78
+  },
+  "decisions": 33,
+  "driver": "3.3.4",
+  "engine_drift_detected": true,
+  "files": {
+    "options.csv": "57d6d40281068ad05d5f9ca925beef284ad9b73d633fbd7eff250cb93bf258fc",
+    "profiles.csv": "ed4f9745d5c8b2b1d38868ee088d57d8034c19d9a08d3fccf2c5836a0abc06d7",
+    "run.py": "5c779949d7075d9c8f682d272186d84640b090291bfd1b27c5434f4e96ad6685",
+    "schema.sql": "58fb4e2463d7bd315a1ab1175ea87dfa9ad3866bc8e690a8131bcd6db2664be5",
+    "sources.csv": "b1ee246dfaae7fc20dcbb33c694b544fb1d44c7dbd235eb6e19907e3004281b2"
+  },
+  "history": [
+    [
+      1,
+      [
+        1,
+        "score",
+        50,
+        50,
+        1,
+        1,
+        1,
+        "A",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          50,
+          50,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        2,
+        "score",
+        80,
+        80,
+        1,
+        1,
+        1,
+        "B",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          50,
+          50,
+          "waiting"
+        ],
+        [
+          80,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        1,
+        "score",
+        80,
+        80,
+        1,
+        1,
+        1,
+        "A",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          80,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        2,
+        "score",
+        50,
+        50,
+        1,
+        1,
+        1,
+        "B",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          50,
+          50,
+          "waiting"
+        ],
+        [
+          80,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        1,
+        "move",
+        null,
+        1,
+        1,
+        2,
+        0,
+        "same",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      []
+    ],
+    [
+      4,
+      [
+        1,
+        "score",
+        2,
+        41,
+        1,
+        1,
+        1,
+        "keep",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          2,
+          41,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        "score",
+        3,
+        40,
+        1,
+        1,
+        1,
+        "win",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          3,
+          40,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      6,
+      [
+        1,
+        "move",
+        null,
+        1,
+        1,
+        2,
+        0,
+        "x",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      []
+    ],
+    [
+      7,
+      [
+        1,
+        "score",
+        1,
+        55,
+        1,
+        1,
+        1,
+        "base",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          55,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      7,
+      [
+        2,
+        "publish",
+        null,
+        2,
+        2,
+        1,
+        1,
+        "new",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          55,
+          "below"
+        ]
+      ]
+    ],
+    [
+      7,
+      [
+        3,
+        "score",
+        2,
+        65,
+        2,
+        1,
+        1,
+        "s",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          55,
+          "below"
+        ],
+        [
+          2,
+          65,
+          "below"
+        ]
+      ]
+    ],
+    [
+      7,
+      [
+        4,
+        "publish",
+        null,
+        1,
+        1,
+        1,
+        1,
+        "back",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          55,
+          "waiting"
+        ],
+        [
+          2,
+          65,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      8,
+      [
+        1,
+        "score",
+        1,
+        70,
+        1,
+        1,
+        1,
+        "base",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      8,
+      [
+        2,
+        "withdraw",
+        1,
+        null,
+        1,
+        1,
+        1,
+        "w",
+        "2026-08-01 11:59:59+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "withdrawn"
+        ]
+      ]
+    ],
+    [
+      8,
+      [
+        3,
+        "close",
+        null,
+        null,
+        1,
+        1,
+        1,
+        "close",
+        "2026-08-01 12:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "withdrawn"
+        ]
+      ]
+    ],
+    [
+      9,
+      [
+        1,
+        "score",
+        1,
+        70,
+        1,
+        1,
+        1,
+        "base",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      9,
+      [
+        2,
+        "close",
+        null,
+        null,
+        1,
+        1,
+        1,
+        "close",
+        "2026-08-01 12:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        "score",
+        1,
+        80,
+        1,
+        1,
+        1,
+        "base",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        2,
+        "use_right",
+        1,
+        1,
+        1,
+        1,
+        1,
+        "first",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        3,
+        "publish",
+        null,
+        2,
+        2,
+        1,
+        1,
+        "edition",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          80,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        4,
+        "cancel",
+        1,
+        null,
+        2,
+        1,
+        1,
+        "cancel",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          null,
+          "cancelled"
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        5,
+        "score",
+        1,
+        70,
+        2,
+        1,
+        1,
+        "appeal",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      11,
+      [
+        1,
+        "score",
+        1,
+        60,
+        1,
+        1,
+        1,
+        "x",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          60,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      11,
+      [
+        2,
+        "score",
+        2,
+        60,
+        1,
+        1,
+        1,
+        "y",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          60,
+          "tie"
+        ],
+        [
+          2,
+          60,
+          "tie"
+        ]
+      ]
+    ],
+    [
+      11,
+      [
+        3,
+        "move",
+        null,
+        1,
+        1,
+        2,
+        0,
+        "add",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          60,
+          "selected"
+        ],
+        [
+          2,
+          60,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      12,
+      [
+        1,
+        "score",
+        1,
+        39,
+        1,
+        1,
+        1,
+        "ok",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          39,
+          "below"
+        ]
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        "score",
+        1,
+        70,
+        1,
+        1,
+        1,
+        "base",
+        "2026-08-01 11:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "selected"
+        ]
+      ]
+    ],
+    [
+      13,
+      [
+        2,
+        "withdraw",
+        1,
+        null,
+        1,
+        1,
+        1,
+        "w",
+        "2026-08-01 11:59:59+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "withdrawn"
+        ]
+      ]
+    ],
+    [
+      13,
+      [
+        3,
+        "close",
+        null,
+        null,
+        1,
+        1,
+        1,
+        "close",
+        "2026-08-01 12:00:00+00:00",
+        "rank_v1"
+      ],
+      [
+        [
+          1,
+          70,
+          "withdrawn"
+        ]
+      ]
+    ]
+  ],
+  "image": "postgres:16.15",
+  "postgres": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "races": [
+    {
+      "blocked": true,
+      "name": "last_seat_50",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "last_seat_80",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "duplicate",
+      "rollback": false,
+      "second": 1
+    },
+    {
+      "blocked": true,
+      "name": "rollback",
+      "rollback": true,
+      "second": 1
+    },
+    {
+      "blocked": true,
+      "name": "transfer_vs_score",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "two_transfers",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "publish_vs_score",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "withdraw_vs_close",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "close_vs_withdraw",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "exclusive_right",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "cancel_vs_refresh",
+      "rollback": false,
+      "second": "stale"
+    },
+    {
+      "blocked": true,
+      "name": "receipt_vs_close",
+      "rollback": false,
+      "second": "pending_receipt"
+    }
+  ],
+  "rejections": [
+    "42501",
+    "42501",
+    "immutable",
+    "immutable",
+    "stale",
+    "stale",
+    "request_conflict",
+    "unavailable",
+    "stale",
+    "unavailable",
+    "stale",
+    "unavailable",
+    "stale",
+    "unapproved",
+    "stale",
+    "stale",
+    "late",
+    "cutoff",
+    "stale",
+    "closed",
+    "stale",
+    "23505",
+    "stale",
+    "unresolved_tie",
+    "23514",
+    "immutable",
+    "pending_receipt",
+    "pending_receipt",
+    "receipt_rejected"
+  ],
+  "restored_equal": true,
+  "revisions": 29,
+  "trace_sha256": "29c194c3e4631c1d7ca0b3e3cb0a9aad9d01cc1d4bccd08509f8898d9b72d07d",
+  "unsafe_allocations_for_one_seat": 2
+}

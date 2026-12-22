@@ -1,0 +1,156 @@
+{
+  "stage": "05.2.11",
+  "decision": {
+    "contract_05_2_2": "closed",
+    "laboratory_05_2": "closed",
+    "production": "open_Q-074_Q-076"
+  },
+  "environment": {
+    "postgresql": "16.12",
+    "python": "3.11.9",
+    "sqlite": "3.45.1",
+    "sdk": "0.3.0.dev8",
+    "postgresql_migration": "0023_adm_disclosure"
+  },
+  "git": {
+    "original_head": "d44e99cfb03c4ede425a62b6b58b6817c1970bb4",
+    "original_index_tree": "614d042ddbaf1625ba25457314088116c512306e",
+    "local_baseline_commit": "36b0d2effb482f8005e1b39a3f0082ce80f6067f",
+    "local_product_commit": "a48a11d34de856b23b426d22fa27fdf0ba72c6f6",
+    "local_product_tree": "3b9ff19482322987fc3fd752934989b9e76632d4",
+    "tested_research_commit": "f5c4f2f35664318cbdd4fe5c40562ce8d21048f9",
+    "local_branch": "codex/stage-05-2-11-adm",
+    "github_product_main": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "github_research_main": "7b8a6a3481c65674d7944c58c981c9bf53bad5ea",
+    "github_research_sdk_recovery": "ed9502bc9c989e6c8e71e4c377c6e8e795c4ed01",
+    "github_stage_05_2_11_branch_exists": false
+  },
+  "tests": {
+    "review_baseline_source_wheel_each": {
+      "failed": 7,
+      "passed": 1
+    },
+    "review_final_source_wheel_each": {
+      "passed": 8
+    },
+    "source_and_wheel_cases_sha256": "41446c4f7330ca270dd8d31c136856ef9cf55704ecaa61ef275a1fcbbac1f9b3",
+    "policy_cases": 648,
+    "finite_delivery_permutations_source_wheel_each": [
+      120,
+      120
+    ],
+    "postgresql_review_races": 12,
+    "additional_postgresql_projection_probes": 2,
+    "historical_sdk_integrations": [
+      "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+      "d44e99cfb03c4ede425a62b6b58b6817c1970bb4"
+    ],
+    "contract": {
+      "original": 12,
+      "new": 23,
+      "passed": 35
+    },
+    "product": {
+      "baseline": 477,
+      "total": 505,
+      "adm": 102,
+      "added": 28,
+      "removed": 0,
+      "shards": {
+        "final-adm": {
+          "tests": 102,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "time_seconds": 586.827
+        },
+        "final-part0": {
+          "tests": 144,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "time_seconds": 692.598
+        },
+        "final-part1": {
+          "tests": 148,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "time_seconds": 668.978
+        },
+        "final-part2": {
+          "tests": 111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "time_seconds": 719.967
+        }
+      }
+    },
+    "wheel": {
+      "packaging": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_seconds": 75.634
+      },
+      "sqlite_delivery": 28,
+      "review": 8
+    }
+  },
+  "wheel": {
+    "path": "dist/andromeda_db2-0.3.0.dev8-py3-none-any.whl",
+    "sha256": "9d24e6293c9a2813fc200a93dbcbed48ed1d27c416c5e36a9f0dbe8948e39c0d"
+  },
+  "evidence_sha256": {
+    "adm-files.txt": "eb196eda72d6b49c3918e7f360fe40a6f0f18618887f0330123296b3d2196b36",
+    "baseline-cases.txt": "f12804f6cc00f32504aa49343ff7d4a31768aaf213e6e1c5506287972a76b997",
+    "baseline-import.txt": "1d25f0609dae02d713067cfafff70c0fdc05368291c8f88a39429f4d17975e3f",
+    "baseline-pins.txt": "196c0c695174050ab74a3e337e2920dd886ff7f5e91770a72f7836a5d7de6c8b",
+    "baseline-product-collected.txt": "0e66d3e3412aef4e734adb41f74c0041c3622936591c88ca2468d2df8064584f",
+    "baseline-races.txt": "aecfe04111b63305182af65c12986d5723b75579c1af392ad0b384533df6ec6e",
+    "baseline-review.txt": "ef0d148123232b4d1643dc10fca2c3fc5a2107c0053216419955c9a65670034d",
+    "baseline-wheel-cases.txt": "f12804f6cc00f32504aa49343ff7d4a31768aaf213e6e1c5506287972a76b997",
+    "baseline-wheel-import.txt": "1d875ee2846ec3838c0066fd2f2d4f01c6368d53d2327ae06dfe7233c5bb580d",
+    "baseline-wheel-review.txt": "0662bb129d8437fd26591e266b71c998fbd4618539f70b9d1e37275384ccb2a1",
+    "final-adm.txt": "cc858d658955d8c505c1d63da6c47dce3bf9cd8cbcb123b31e294c789232fd38",
+    "final-adm.xml": "4b400e490fa72059080013e3da731d8ecbd81bf93d7f1d63dedf3c1f1b0317d1",
+    "final-contract.txt": "85fda0218cf86b026e0418132073feaa576a0fcd1ba1c92595a637f4272f7561",
+    "final-diff-stat.txt": "f21c9e8f52043def6969c4d10953a597022978c380beb869676e04e94169651d",
+    "final-historical-adm5211-sdk18.txt": "da69a83d6cf150586b1d793a5ebac10e45ece6da2e9b1fbdbd4291cad1225d4c",
+    "final-historical-adm5211-sdk20.txt": "5d8db3c6d6610d384f7914a7377aa2157997cd04f4775b893f28e05296e5d9e7",
+    "final-input-integrity.txt": "83111ca5a62262367636f62fafc8e74effb7ee5aec0abba12512312fbe79219a",
+    "final-part0.txt": "8a4885c8150f7d79a457a41e93972384c579de1ae31f2ab9b1ea4234a6dd864c",
+    "final-part0.xml": "79bbf58ccadf4068e50da0cdd37b8f16992e5a639bdf5cca5c3b173d4acaa79a",
+    "final-part1.txt": "42944c464ed437e590a4f33200bc20d59a01c825d7b9af7eb2af670c1a53824a",
+    "final-part1.xml": "291a65cb40432ff1433eee30e401834fcc97fa346919eae682f51a418b198076",
+    "final-part2.txt": "59568be1aee85ddb57318c9e51c90e5d51aad83c85905fadd5ced58718c48119",
+    "final-part2.xml": "f7937f2d84c42c63428be2fb16e0ec1e38d6175b69e284552f2bf5b614fd9eb5",
+    "final-postgres-projection.txt": "f73b953f6e863edc9810e38a079a7c2d8d37eda8ab76f9622725be265eb23ff3",
+    "final-product-collected.txt": "f7c5b161db94717718bb8d6f27c56e52a2ca593ecbe81ea0bb1fe0c4d35cabc8",
+    "final-races.txt": "aecfe04111b63305182af65c12986d5723b75579c1af392ad0b384533df6ec6e",
+    "final-ruff.txt": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "final-source-cases.txt": "41446c4f7330ca270dd8d31c136856ef9cf55704ecaa61ef275a1fcbbac1f9b3",
+    "final-source-import.txt": "a6f6402fda91396813eb9b4c6c354e2fefecc6a83b249511385d89d8401d2151",
+    "final-source-permutations.txt": "4acf015b77e849bca7633f128f49b39f6971e0ea89c1e708282d578f69170d02",
+    "final-source-review.txt": "b130bc1e59864c120d4ecc530107b0fe77a4f534f5db974432110f43c337e832",
+    "final-wheel-cases.txt": "41446c4f7330ca270dd8d31c136856ef9cf55704ecaa61ef275a1fcbbac1f9b3",
+    "final-wheel-contents.txt": "24ca406e6c7e16b2327b1e5f5ee1f36a48de502eb680fd6e09eed4ae0d809d4c",
+    "final-wheel-delivery.txt": "a36aad0c197d196e744d0de4310a8f072ed63b5b3aa76b5b6e81d8f896a59932",
+    "final-wheel-import.txt": "806e90908adfa65d3f71f5de22d876814f9148dd2a5a1a76891422f5f950664e",
+    "final-wheel-permutations.txt": "4acf015b77e849bca7633f128f49b39f6971e0ea89c1e708282d578f69170d02",
+    "final-wheel-review.txt": "9ebb66009c678ef62a4265bad519849b0753102748c0f70d39a77d999ec54cf4",
+    "github-andromeda-db-research.txt": "11eb5328cf4a6b6f7b39aece06a1b0759bb83cec575c51ad66bca480626e81d0",
+    "github-andromeda.txt": "10e96eeeb2907dbc35d6142783fd8d63412c502493ef167135abbe7979af38b0",
+    "github-stage-05-2-11.txt": "86e544ace7b5ff0ed17b87a7170e3609383eda8b1b4fe2b6a96e12426da21d98",
+    "part0-files.txt": "6997a995e61be2c89ce562f0189268e5b710f89367483ba3a779fb888072c7ae",
+    "part1-files.txt": "7e197ab3670ea60ef1fedbfceb6a1c5c5802d2d488ac22214e9c9d5431f27444",
+    "part2-files.txt": "d99dd502b7df3123be555a95976924f0f377e56e7cec66e83b8a41076f2f9454",
+    "review.md": "702681935d18c1aab39da04f949f926bb89b4c00e0de49b8ec3f2b527f596712",
+    "reviewer-input-hashes.json": "5c401dbd16e456ca631e874fbaecec1e524f9db28191b46f53d523d0a3481889",
+    "wheel-11-selectors.txt": "adfe47f9f42a1657d15396a9fa321c8b6ddcf86e30d2995becc7ba7e3566b95c",
+    "wheel-11.txt": "54029e7fbd0c9582f80080b4a4f8beb256a0baf24f0509e0a0615b743cd97946",
+    "wheel-11.xml": "e084a7fd7d4b980a75f60d4e4508c61b7dac5d01a683e9d2539745f730d14c83"
+  }
+}

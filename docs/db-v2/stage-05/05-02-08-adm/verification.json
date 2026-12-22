@@ -1,0 +1,847 @@
+{
+  "stage": "05.2.8",
+  "date": "2026-12-22",
+  "contract": "ADM 1.0",
+  "status": "verified_locally",
+  "base": "d44e99cfb03c4ede425a62b6b58b6817c1970bb4",
+  "baseline_tree": "2ff098b2e2e124fd34b5afa841feaccb2054bf44",
+  "verified_tree": "f687c09cdd66c5d5aba0ea4e40512c9410e6bcc6",
+  "migration": "0023_adm_disclosure",
+  "package": "0.3.0.dev6",
+  "environment": {
+    "data": "synthetic applicants, rights, grants and editorial decisions on disposable PG16 loopback",
+    "corpus": "pinned public document facts from Stage 05.2.7",
+    "python": "3.11.9",
+    "postgres": "16.12",
+    "host": "Windows NT 10.0.19045.0, AMD Ryzen 5 5600X (6 cores / 12 threads), 17090596864 bytes RAM",
+    "note": "The reading benchmark and recovery timings are local measurements with background test activity."
+  },
+  "complete_conformance": false,
+  "remaining": [
+    "Q-074",
+    "Q-075",
+    "coverage.md"
+  ],
+  "tests": {
+    "baseline": [
+      "31 passed; one fixture initially lacked its pinned academic bundle in the SDK-only archive",
+      "1 passed in 38.38s"
+    ],
+    "reproduced_on_0022": "4 failed in 43.84s",
+    "targeted_on_0023": "5 passed in 118.80s (0:01:58)",
+    "product_distinct_total": 471,
+    "product_shards_on_verified_tree": [
+      "160 passed in 931.42s (0:15:31)",
+      "156 passed in 976.01s (0:16:16)",
+      "155 passed in 885.77s (0:14:45)"
+    ],
+    "contract": "12 passed in 4.44s",
+    "installed_wheel": "16 passed in 216.73s (0:03:36)",
+    "orm_guard_execution_context": "The relative-path repository guard runs in the full source suite. The wheel test repeats admission scenarios in the installation directory."
+  },
+  "load_before_read_snapshot": {
+    "input": "synthetic",
+    "configuration": {
+      "block_size": "8192",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "max_connections": "64",
+      "server_version": "16.12",
+      "shared_buffers": "4096",
+      "synchronous_commit": "on"
+    },
+    "applicants": 1000,
+    "pools": 20,
+    "editor_actors": 5,
+    "intake_seconds": 116.749,
+    "prepare_seconds": 2.408,
+    "certify_seconds": 2.414,
+    "windows": [
+      {
+        "connections": 1,
+        "offered_rps": 20,
+        "window_seconds": 40,
+        "completed": 800,
+        "completed_in_window": 800,
+        "in_window_rps": 20.0,
+        "elapsed_seconds": 39.952,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 2.221,
+          "p95_ms": 2.983,
+          "p99_ms": 3.955,
+          "p100_ms": 28.612
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 2.593,
+          "p95_ms": 3.551,
+          "p99_ms": 4.682,
+          "p100_ms": 28.64
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 2.05,
+            "p95_ms": 2.456,
+            "p99_ms": 3.406,
+            "p100_ms": 28.612
+          },
+          "deadline": {
+            "p50_ms": 2.315,
+            "p95_ms": 2.832,
+            "p99_ms": 3.717,
+            "p100_ms": 10.437
+          },
+          "public": {
+            "p50_ms": 2.79,
+            "p95_ms": 3.524,
+            "p99_ms": 5.14,
+            "p100_ms": 7.039
+          },
+          "statistics": {
+            "p50_ms": 1.695,
+            "p95_ms": 1.987,
+            "p99_ms": 3.377,
+            "p100_ms": 3.828
+          },
+          "tuition": {
+            "p50_ms": 2.253,
+            "p95_ms": 2.834,
+            "p99_ms": 3.618,
+            "p100_ms": 4.356
+          }
+        },
+        "wait_samples": {
+          "IO/WALWrite": 2
+        },
+        "writes": []
+      },
+      {
+        "connections": 8,
+        "offered_rps": 100,
+        "window_seconds": 40,
+        "completed": 4000,
+        "completed_in_window": 4000,
+        "in_window_rps": 100.0,
+        "elapsed_seconds": 39.992,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 2.048,
+          "p95_ms": 3.685,
+          "p99_ms": 25.741,
+          "p100_ms": 7726.193
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 2.661,
+          "p95_ms": 5791.976,
+          "p99_ms": 7338.29,
+          "p100_ms": 7726.789
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 1.913,
+            "p95_ms": 3.06,
+            "p99_ms": 27.386,
+            "p100_ms": 7706.87
+          },
+          "deadline": {
+            "p50_ms": 2.058,
+            "p95_ms": 3.197,
+            "p99_ms": 20.431,
+            "p100_ms": 7697.497
+          },
+          "public": {
+            "p50_ms": 2.884,
+            "p95_ms": 4.317,
+            "p99_ms": 23.445,
+            "p100_ms": 7726.193
+          },
+          "statistics": {
+            "p50_ms": 1.449,
+            "p95_ms": 2.274,
+            "p99_ms": 32.721,
+            "p100_ms": 7716.71
+          },
+          "tuition": {
+            "p50_ms": 2.059,
+            "p95_ms": 3.153,
+            "p99_ms": 23.654,
+            "p100_ms": 7687.261
+          }
+        },
+        "wait_samples": {
+          "IO/WALWrite": 4,
+          "LWLock/WALWrite": 13,
+          "Lock/transactionid": 72,
+          "Lock/tuple": 777,
+          "IO/WALInitWrite": 1
+        },
+        "writes": [
+          {
+            "status": "stale",
+            "ms": 7784.427
+          },
+          {
+            "status": "stale",
+            "ms": 7784.854
+          },
+          {
+            "status": "stale",
+            "ms": 7786.361
+          },
+          {
+            "status": "stale",
+            "ms": 7784.298
+          },
+          {
+            "status": "published",
+            "ms": 7754.98
+          }
+        ]
+      },
+      {
+        "connections": 32,
+        "offered_rps": 500,
+        "window_seconds": 40,
+        "completed": 20000,
+        "completed_in_window": 20000,
+        "in_window_rps": 500.0,
+        "elapsed_seconds": 40.0,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 1.616,
+          "p95_ms": 2.435,
+          "p99_ms": 3.971,
+          "p100_ms": 310.179
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 1.989,
+          "p95_ms": 2.871,
+          "p99_ms": 5.51,
+          "p100_ms": 312.904
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 1.531,
+            "p95_ms": 2.181,
+            "p99_ms": 3.145,
+            "p100_ms": 254.182
+          },
+          "deadline": {
+            "p50_ms": 1.669,
+            "p95_ms": 2.235,
+            "p99_ms": 3.197,
+            "p100_ms": 310.179
+          },
+          "public": {
+            "p50_ms": 2.237,
+            "p95_ms": 2.902,
+            "p99_ms": 5.841,
+            "p100_ms": 270.101
+          },
+          "statistics": {
+            "p50_ms": 1.222,
+            "p95_ms": 1.622,
+            "p99_ms": 2.172,
+            "p100_ms": 289.639
+          },
+          "tuition": {
+            "p50_ms": 1.622,
+            "p95_ms": 2.155,
+            "p99_ms": 3.18,
+            "p100_ms": 292.386
+          }
+        },
+        "wait_samples": {
+          "LWLock/WALWrite": 3,
+          "IO/WALWrite": 8,
+          "Client/ClientRead": 3
+        },
+        "writes": []
+      }
+    ],
+    "expected_assignments": 600,
+    "verified_movements": 600,
+    "certificates": 1,
+    "notices": 20,
+    "db_bytes": 27720727,
+    "wal_bytes_from_intake": 15613496,
+    "replay_equal": true,
+    "oracle": "top 30 of 50 independent ranks per pool; movement epochs contiguous"
+  },
+  "load_after_read_snapshot": {
+    "input": "synthetic",
+    "configuration": {
+      "block_size": "8192",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "max_connections": "64",
+      "server_version": "16.12",
+      "shared_buffers": "4096",
+      "synchronous_commit": "on"
+    },
+    "applicants": 1000,
+    "pools": 20,
+    "editor_actors": 5,
+    "intake_seconds": 304.942,
+    "prepare_seconds": 6.016,
+    "certify_seconds": 6.203,
+    "windows": [
+      {
+        "connections": 1,
+        "offered_rps": 20,
+        "window_seconds": 40,
+        "completed": 800,
+        "completed_in_window": 800,
+        "in_window_rps": 20.0,
+        "elapsed_seconds": 39.952,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 2.643,
+          "p95_ms": 3.841,
+          "p99_ms": 5.241,
+          "p100_ms": 50.352
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 3.502,
+          "p95_ms": 7.082,
+          "p99_ms": 17.466,
+          "p100_ms": 51.471
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 2.558,
+            "p95_ms": 3.496,
+            "p99_ms": 5.346,
+            "p100_ms": 50.352
+          },
+          "deadline": {
+            "p50_ms": 3.139,
+            "p95_ms": 4.255,
+            "p99_ms": 6.207,
+            "p100_ms": 16.196
+          },
+          "public": {
+            "p50_ms": 2.021,
+            "p95_ms": 2.904,
+            "p99_ms": 5.055,
+            "p100_ms": 5.89
+          },
+          "statistics": {
+            "p50_ms": 2.054,
+            "p95_ms": 2.759,
+            "p99_ms": 4.381,
+            "p100_ms": 4.659
+          },
+          "tuition": {
+            "p50_ms": 3.072,
+            "p95_ms": 4.254,
+            "p99_ms": 8.278,
+            "p100_ms": 8.337
+          }
+        },
+        "wait_samples": {},
+        "writes": []
+      },
+      {
+        "connections": 8,
+        "offered_rps": 100,
+        "window_seconds": 40,
+        "completed": 4000,
+        "completed_in_window": 4000,
+        "in_window_rps": 100.0,
+        "elapsed_seconds": 39.993,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 2.707,
+          "p95_ms": 3.831,
+          "p99_ms": 5.592,
+          "p100_ms": 148.435
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 3.248,
+          "p95_ms": 5.13,
+          "p99_ms": 10.481,
+          "p100_ms": 148.725
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 2.651,
+            "p95_ms": 3.505,
+            "p99_ms": 10.867,
+            "p100_ms": 79.807
+          },
+          "deadline": {
+            "p50_ms": 3.182,
+            "p95_ms": 4.279,
+            "p99_ms": 6.762,
+            "p100_ms": 100.915
+          },
+          "public": {
+            "p50_ms": 2.108,
+            "p95_ms": 2.858,
+            "p99_ms": 4.471,
+            "p100_ms": 148.435
+          },
+          "statistics": {
+            "p50_ms": 2.088,
+            "p95_ms": 3.032,
+            "p99_ms": 4.814,
+            "p100_ms": 69.23
+          },
+          "tuition": {
+            "p50_ms": 3.059,
+            "p95_ms": 3.946,
+            "p99_ms": 5.442,
+            "p100_ms": 104.744
+          }
+        },
+        "wait_samples": {
+          "Lock/transactionid": 154,
+          "Lock/tuple": 462
+        },
+        "writes": [
+          {
+            "status": "stale",
+            "ms": 17362.224
+          },
+          {
+            "status": "stale",
+            "ms": 17358.705
+          },
+          {
+            "status": "stale",
+            "ms": 17370.577
+          },
+          {
+            "status": "published",
+            "ms": 17364.119
+          },
+          {
+            "status": "stale",
+            "ms": 17369.197
+          }
+        ]
+      },
+      {
+        "connections": 32,
+        "offered_rps": 500,
+        "window_seconds": 40,
+        "completed": 20000,
+        "completed_in_window": 19999,
+        "in_window_rps": 499.975,
+        "elapsed_seconds": 40.0,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 2.539,
+          "p95_ms": 3.465,
+          "p99_ms": 5.458,
+          "p100_ms": 384.395
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 2.962,
+          "p95_ms": 4.746,
+          "p99_ms": 17.492,
+          "p100_ms": 385.114
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 2.518,
+            "p95_ms": 3.421,
+            "p99_ms": 7.121,
+            "p100_ms": 384.395
+          },
+          "deadline": {
+            "p50_ms": 2.897,
+            "p95_ms": 3.686,
+            "p99_ms": 5.774,
+            "p100_ms": 244.039
+          },
+          "public": {
+            "p50_ms": 1.868,
+            "p95_ms": 2.586,
+            "p99_ms": 4.132,
+            "p100_ms": 146.368
+          },
+          "statistics": {
+            "p50_ms": 1.937,
+            "p95_ms": 2.614,
+            "p99_ms": 4.463,
+            "p100_ms": 233.162
+          },
+          "tuition": {
+            "p50_ms": 2.88,
+            "p95_ms": 3.696,
+            "p99_ms": 5.295,
+            "p100_ms": 324.512
+          }
+        },
+        "wait_samples": {
+          "Client/ClientRead": 5
+        },
+        "writes": []
+      }
+    ],
+    "expected_assignments": 600,
+    "verified_movements": 600,
+    "certificates": 1,
+    "notices": 20,
+    "db_bytes": 27827223,
+    "wal_bytes_from_intake": 15145928,
+    "replay_equal": true,
+    "oracle": "top 30 of 50 independent ranks per pool; movement epochs contiguous"
+  },
+  "load_after_without_regression_workload": {
+    "input": "synthetic",
+    "configuration": {
+      "block_size": "8192",
+      "fsync": "on",
+      "full_page_writes": "on",
+      "max_connections": "64",
+      "server_version": "16.12",
+      "shared_buffers": "4096",
+      "synchronous_commit": "on"
+    },
+    "applicants": 1000,
+    "pools": 20,
+    "editor_actors": 5,
+    "intake_seconds": 113.434,
+    "prepare_seconds": 1.626,
+    "certify_seconds": 1.679,
+    "windows": [
+      {
+        "connections": 8,
+        "offered_rps": 100,
+        "window_seconds": 40,
+        "completed": 4000,
+        "completed_in_window": 4000,
+        "in_window_rps": 100.0,
+        "elapsed_seconds": 39.992,
+        "errors": 0,
+        "oracle_mismatches": 0,
+        "sql_latency": {
+          "p50_ms": 1.6,
+          "p95_ms": 2.238,
+          "p99_ms": 3.61,
+          "p100_ms": 28.123
+        },
+        "latency_from_scheduled": {
+          "p50_ms": 2.068,
+          "p95_ms": 2.901,
+          "p99_ms": 4.274,
+          "p100_ms": 29.239
+        },
+        "sql_latency_by_task": {
+          "balance": {
+            "p50_ms": 1.585,
+            "p95_ms": 2.219,
+            "p99_ms": 5.794,
+            "p100_ms": 28.123
+          },
+          "deadline": {
+            "p50_ms": 1.843,
+            "p95_ms": 2.48,
+            "p99_ms": 3.833,
+            "p100_ms": 27.98
+          },
+          "public": {
+            "p50_ms": 1.28,
+            "p95_ms": 1.801,
+            "p99_ms": 2.876,
+            "p100_ms": 17.415
+          },
+          "statistics": {
+            "p50_ms": 1.198,
+            "p95_ms": 1.545,
+            "p99_ms": 2.099,
+            "p100_ms": 18.719
+          },
+          "tuition": {
+            "p50_ms": 1.756,
+            "p95_ms": 2.316,
+            "p99_ms": 3.601,
+            "p100_ms": 27.508
+          }
+        },
+        "wait_samples": {
+          "Lock/transactionid": 47,
+          "Lock/tuple": 141
+        },
+        "writes": [
+          {
+            "status": "stale",
+            "ms": 5174.15
+          },
+          {
+            "status": "stale",
+            "ms": 5175.872
+          },
+          {
+            "status": "stale",
+            "ms": 5174.174
+          },
+          {
+            "status": "stale",
+            "ms": 5178.557
+          },
+          {
+            "status": "published",
+            "ms": 5174.304
+          }
+        ]
+      }
+    ],
+    "expected_assignments": 600,
+    "verified_movements": 600,
+    "certificates": 1,
+    "notices": 20,
+    "db_bytes": 27794455,
+    "wal_bytes_from_intake": 13147088,
+    "replay_equal": true,
+    "oracle": "top 30 of 50 independent ranks per pool; movement epochs contiguous"
+  },
+  "crash_and_synchronous_failover": {
+    "input": "synthetic",
+    "postgres": "16.12",
+    "durable_settings": true,
+    "inflight_transaction_fully_rolled_back": true,
+    "acknowledged_assignment_and_right_spend_survived_restart": true,
+    "replay_equal_after_restart_and_promotion": true,
+    "crash_to_clean_read_seconds": 14.733,
+    "crash_to_verified_replay_seconds": 5.7,
+    "standby_base_and_verify_seconds": 16.348,
+    "fenced_source_to_promoted_verified_seconds": 1.246,
+    "sync_acknowledged_withdrawal_survived_promotion": true,
+    "new_command_committed_on_promoted_standby": true,
+    "synchronous_standbys": 1,
+    "same_host_and_storage_environment": true
+  },
+  "archived_wal_point_in_time_recovery": {
+    "postgres": "16.12",
+    "head": "0023_adm_disclosure",
+    "fsync": true,
+    "backup_verified": true,
+    "before_base_releases": 0,
+    "recovered_releases": 2,
+    "adm_certificate_balance_outbox_replay_equal": true,
+    "after_point_withdrawal_excluded": true,
+    "forced_archive_seconds": 0.535,
+    "entries": 15,
+    "active_payload_equal": true,
+    "digest_equal": true,
+    "verify_before_after": true,
+    "marker_on_primary": 1,
+    "marker_at_target": 0,
+    "promoted_writable": true,
+    "base_and_verify_seconds": 25.655,
+    "start_promote_and_verify_seconds": 7.127
+  },
+  "access_control": {
+    "data": "synthetic",
+    "public_allowed_seats": 5,
+    "public_fields": [
+      "checksum",
+      "operation",
+      "predecessor",
+      "release_code",
+      "seats",
+      "university"
+    ],
+    "protected_tasks_denied": 11,
+    "direct_table_reads_denied": 4,
+    "private_sql_entry_points_denied": 4,
+    "other_organization_and_other_campaign_denied": true,
+    "repeatable_read_denied": true,
+    "public_withheld_after_withdrawal": true,
+    "revocation_preexisting_sessions": 4,
+    "revocation_old_session_checks": 100,
+    "revocation_fresh_session_denied": true
+  },
+  "upgrade_0022_to_0023": {
+    "source": "synthetic 0022 with a published allocation",
+    "head": "0023_adm_disclosure",
+    "repeated_migration_and_original_command_equal": true,
+    "persisted_rows_equal": true,
+    "balance_and_outbox_equal": true,
+    "legacy_empty_marker_retained": true,
+    "unsafe_statistic_withheld": true
+  },
+  "q074_corpus": {
+    "routes": 119,
+    "published_slots_and_options": 461,
+    "unmapped_routes": 29,
+    "threshold_cases": 65516,
+    "outcomes": {
+      "ineligible": 51984,
+      "eligible": 2264,
+      "indeterminate": 11268
+    },
+    "price": {
+      "known": 73,
+      "scope_refused": 148,
+      "unknown": 1
+    },
+    "deadline": {
+      "missing_precision": 6,
+      "boundary_assertions": 60,
+      "scoped_instants": 10
+    },
+    "seats": {
+      "observed_totals": 56,
+      "budget_missing": 20
+    },
+    "merit_sample": 7,
+    "version_trials": {
+      "04.05.01": {
+        "physics_40_status": "indeterminate",
+        "source_variants": [
+          "eligible",
+          "ineligible"
+        ]
+      },
+      "18.03.01": {
+        "physics_40_before": "eligible",
+        "physics_40_after": "ineligible",
+        "valid_from": "2026-03-01"
+      }
+    }
+  },
+  "q074_db2": {
+    "package": "0.3.0.dev6",
+    "corpus_sha256": "ef89eaa1d96fffb65c02b11e693f060dbfe5d261c509baeb395f5f63cb98b390",
+    "campaigns": [
+      {
+        "route": "itmo-6-general",
+        "source": "itmo-exams",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "itmo-6-general",
+        "source": "itmo-exams",
+        "alternative_state": "closed",
+        "status": "certified_fixture",
+        "score": 180
+      },
+      {
+        "route": "hse-2-4",
+        "source": "hse-exams",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "hse-2-4",
+        "source": "hse-exams",
+        "alternative_state": "closed",
+        "tuition_rub": "560000",
+        "status": "certified_fixture",
+        "score": 210
+      },
+      {
+        "route": "unn-1-05.03.06-СОО-standard",
+        "source": "unn-annex2-revision",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "unn-1-05.03.06-СОО-standard",
+        "source": "unn-annex2-revision",
+        "alternative_state": "closed",
+        "status": "certified_fixture",
+        "score": 120
+      }
+    ],
+    "Q-073_guard": "deferred_non_substitutable",
+    "unn_18_03_01": {
+      "initial": "eligible",
+      "amended": "below_minimum"
+    }
+  },
+  "product_files_sha256": {
+    "backend/db_v2/ADM-0019.md": "52a114ae4524739ea63107b2036ceedd2d8c561830f00033d484f1f2a3068934",
+    "backend/db_v2/ADM-0020.md": "3311a2ffea28e0b419319790da94a74bf97b5a3ddcc066bc65aeb638990814bd",
+    "backend/db_v2/ADM-0021.md": "77816c48b09e690730c004c5ab7e4106d0ad4975bb6c128ac034beb852b9c2e8",
+    "backend/db_v2/ADM-0022.md": "ec507e077c79807feb3db6025fea9bc34871b89ec1e4c9ae2f67548346252e99",
+    "backend/db_v2/ADM-0023.md": "79379ce24e7b5e1d5628e00a5c916e81aa1d6809f786bf02a8a7672a3b08827f",
+    "backend/db_v2/ADM.md": "bc3bb9b3f6bffbfcb7cd1ed887ed5988ada815bda19038cb9fe3a07296b75fc0",
+    "backend/db_v2/README.md": "7ae2abdf4a12e4d0191e22d766166faf263897b3616aa2c64cb0f066ad40702e",
+    "backend/db_v2/andromeda_db2/__init__.py": "47cb3018d16f45f2bcc62e45c259d623b823ff3a7aa375ff6857d5fc05ece54d",
+    "backend/db_v2/andromeda_db2/adm/__init__.py": "01b4bca7eb33b49d799f99bd3863db624e4678f2f923d386cef61ebbe3fae6cc",
+    "backend/db_v2/andromeda_db2/adm/assessment.py": "1068f465ead2126b5e642e3d41bca107267e7384e006cda9b026b771d026a265",
+    "backend/db_v2/andromeda_db2/adm/catalog.toml": "c9ddb072a5e3325686cd25f704998c058642262a69c9dbc9479e9ab752bfe3ed",
+    "backend/db_v2/andromeda_db2/adm/delivery.py": "85514dcbb74d5b2048d1c88b624d4c2d2cf67fcbbec0b8d2e5d3672a8e099063",
+    "backend/db_v2/andromeda_db2/adm/engine.py": "47e8018c4730a2aedf6b31ac8f62527607616e8471457558a72f7e4518197641",
+    "backend/db_v2/andromeda_db2/adm/intake.py": "9dbea7050635150e1b98755c8daa6c532af949e330ed49fb5d8e4fa6dbc30f35",
+    "backend/db_v2/andromeda_db2/adm/messages.py": "d9b9c129bb27372c3745dd924804e64a09e37cfb562ec6686f80cec7e6624447",
+    "backend/db_v2/andromeda_db2/adm/network.py": "7fb331451e89e8bb833a3e54f0814123b402890b4b4a0cd82ca29d09acc5f7f7",
+    "backend/db_v2/andromeda_db2/adm/outcome.schema.json": "2686aa7d7839f47f065301b09bc4c969989b021e958506bfe2fac55540190169",
+    "backend/db_v2/andromeda_db2/adm/outcome.toml": "e820c55d7296ab823eeeb75953f469a2a09601584cf55d0aa0444f9511c262aa",
+    "backend/db_v2/andromeda_db2/adm/policy.py": "f3b6f15c542eaf1f88d4679e508f30066c7a302f58b89d5171b856f6414ee3c0",
+    "backend/db_v2/andromeda_db2/adm/reference/__init__.py": "306b9a5e29900f05c8b4d0103f44c585b6502a8ed227addf70445afed355b317",
+    "backend/db_v2/andromeda_db2/adm/reference/place_aggregation.py": "65fc5759dd51c733eb839b9cebbd2296528fec32bbe711c1b85c449a6affac58",
+    "backend/db_v2/andromeda_db2/adm/reference/proof.py": "c40e170ac77f8a657431b23560237a25085d5ad001a9b6c16afec52ddf87047f",
+    "backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py": "7072d1af9af8bac939d08a866df39071faede383eddf4998d981bd261cdeaa3e",
+    "backend/db_v2/andromeda_db2/adm/selection.py": "d5af5444a9c3ddc56f8b19b194b2e28086298b217b1891f787952a216b048642",
+    "backend/db_v2/andromeda_db2/adm/service.py": "0b6c38295c5f238cacf3ed631ff831592b032af4664ff76a61b700a4598b6597",
+    "backend/db_v2/andromeda_db2/migrations/versions/0018_admission.py": "0fb4b535dd9fa3e791dffe59b5f8e8ed20fdcc737dfcdeed1f93b97149abbe51",
+    "backend/db_v2/andromeda_db2/migrations/versions/0019_adm_contract.py": "364fd0cf87eef2ff6d8d30bac8a9ef39359d8ed33a3e20da3376b6a72dddcc98",
+    "backend/db_v2/andromeda_db2/migrations/versions/0020_adm_temporal.py": "af6fa3dfd68f3550aed54988f0a8cbe1847c9e615a75b2c2464e939c8570f14b",
+    "backend/db_v2/andromeda_db2/migrations/versions/0021_adm_selection.py": "65b442df4cbbfae4cfb02592f57025b00168732751e6114987305a8d1d00c3b4",
+    "backend/db_v2/andromeda_db2/migrations/versions/0022_adm_exam_evidence.py": "fe3aaa72a59bc09ad3f57ec46e9f2d1b7e9b88f18f92d5cc1b1c7428ae636295",
+    "backend/db_v2/andromeda_db2/migrations/versions/0023_adm_disclosure.py": "3e4ead0434a7cb82a94537e0e1f2a7156d8422c56e476cb10dab78d105f02805",
+    "backend/db_v2/andromeda_db2/models/__init__.py": "f7173d1f80f2cb9cda985458e1163e111d8f0f7ceaa1d3e85a89f420a72885ee",
+    "backend/db_v2/andromeda_db2/models/admission.py": "3642ad5f077241fd03d570ae4c74c297e81978743779f22378695fade59e158c",
+    "backend/db_v2/andromeda_db2/models/schema-contract.json": "1abd002dc2c4d094ea9cd253106768e8a356b73afcec64515fd8cca98188a82d",
+    "backend/db_v2/andromeda_db2/sql/0018_allocation.sql": "d23a1b9bfc3e076a5d319fa37fa85b9b4d8f4df88e1b4bff932723b8721cceac",
+    "backend/db_v2/andromeda_db2/sql/0018_catalog.sql": "fefa831f17e3026fd5df557288ee19331cc07549d6ee6e6dacf8ed88629993bc",
+    "backend/db_v2/andromeda_db2/sql/0018_commands.sql": "1dcdaf1d645e821cc22db259c6faf2e6e32e8d5c3727d1f47a715a6645fa03f3",
+    "backend/db_v2/andromeda_db2/sql/0018_intake.sql": "822359b02fe5f6c720a9be7c467d9f12482798a12d02cf5fd880a15865b999f6",
+    "backend/db_v2/andromeda_db2/sql/0018_schema.sql": "bc462b4e60e4f75cf4cf11f9f4f59dcef2d7f65ee0a0423743e8a42e7e018379",
+    "backend/db_v2/andromeda_db2/sql/0019_joint.sql": "39b4791206a086496970c14e6acd2b878aeff8866f5c379ce5f9fac74ea24044",
+    "backend/db_v2/andromeda_db2/sql/0019_ledger.sql": "a9380de249035c8d388718cc82caf6715479948a89f404317bb682f21218d0c7",
+    "backend/db_v2/andromeda_db2/sql/0019_operations.sql": "1e2e000921ef3026f2d096b6293993435579cad593a3f5dd93c1a34f9720cb01",
+    "backend/db_v2/andromeda_db2/sql/0019_policy.sql": "dfc2825ce17b0a08856a0c6870ee64dbd52ba5b26e405d12783d30c46804ce1f",
+    "backend/db_v2/andromeda_db2/sql/0019_proof.sql": "8c22e4975ea9a6f6e25a329233b8a4972924fdd667cdf9496a203a4c79ff24de",
+    "backend/db_v2/andromeda_db2/sql/0020_admission.sql": "6decfa04ad59f0cd76c4ca37f8c006d5fca03a4db5333d916f748ba7c1415d3b",
+    "backend/db_v2/andromeda_db2/sql/0020_benefits.sql": "65eb0fe3682bc43456bd21cd78841288267a6b0eb7ad56a58dfc74be33229032",
+    "backend/db_v2/andromeda_db2/sql/0020_catalog.sql": "b3238094854f047a49572d79afe2f9a40b5c006d0e18910090ac61021bf4fd54",
+    "backend/db_v2/andromeda_db2/sql/0020_identity.sql": "a9e1f42f868b0df620cdf5bfa804b0a64e630c36383ae0982317ad3e9c32a8fd",
+    "backend/db_v2/andromeda_db2/sql/0021_apply.sql": "b660aec9f35eeeb1fae57bd7ed5164f1cc30e259b7e41a636ca9748321125845",
+    "backend/db_v2/andromeda_db2/sql/0021_deferred.sql": "0be6eb6f393338964c846105446bcfeaa25647f6c4d3de1329d56716b79bae23",
+    "backend/db_v2/andromeda_db2/sql/0021_linear.sql": "faccc6f2e8c8be9c4b113fa1a6739fd1ad7c1ea01cba69b0f97efa4fa1721569",
+    "backend/db_v2/andromeda_db2/sql/0021_rules.sql": "f182702f12f376ce61d69963d4b23f1d748b29fdd26ead7e4a58ff609ac79519",
+    "backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql": "7244ae15da2b92e1662a7ad1d5a053e661016228d77540a44f690e2ec627b0c6",
+    "backend/db_v2/andromeda_db2/sql/0023_disclosure.sql": "9d4fa7d04824ed1ec7932334976894ce6dda630de80217ccf5e7417f45ebfbe8",
+    "backend/db_v2/pyproject.toml": "b73e62714df42bf6d7b9e40a8b291f369798ecd19ebf33e97c07e43e01958a94",
+    "backend/db_v2/tests/pg16-contract.json": "4705ca67f58ecb25b39d57d450e924ee0bd27b06c63c0c23e981b01b48a12580",
+    "backend/db_v2/tests/test_adm.py": "8278772c6fff23061d6a9f7a48d00d11b483406908d9528ab766e39029f2b51a",
+    "backend/db_v2/tests/test_adm_0019.py": "71e84385aa54bd6e1cb1ed2a76a6f986e77c9ecf70c141eb15e38310364cfe18",
+    "backend/db_v2/tests/test_adm_0020.py": "d6b216aa786238261a544a8c215a188aa7856bb4d1277c02e9c24f014b5ac75b",
+    "backend/db_v2/tests/test_adm_0021.py": "6c58361e43cfe54f3b5e7d275c1d5d4d6c72f766581da632c627de5fa16a957d",
+    "backend/db_v2/tests/test_adm_0022.py": "d2e67f53eb6270eb9c2f2d466a1a414d81905259620ac66dbd8a3aac1756ea85",
+    "backend/db_v2/tests/test_adm_0023.py": "8605b251363a8c189b497b6212b674231af59ac08faae2d931afa5b227c193c9",
+    "backend/db_v2/tests/test_adm_engine.py": "ecd1ee8027aa936289269bde1fa7de65946078ebc762b2b07f2451bd5f6d8a36",
+    "backend/db_v2/tests/test_adm_intake.py": "68f66caca3efd0d813830f5b402ef6c0ab4014b989bf507e8d00255b01b1d596",
+    "backend/db_v2/tests/test_adm_policy.py": "51a9b5b12be40e0a8ab37880e26b72bad70b55ab00121d3f8f9865395e49be48",
+    "backend/db_v2/tests/test_m6_deployment.py": "d45196be56d385b3a7a77d4597b11f2eec55b15fb1da4f86b7d6dccbb1c0c353",
+    "backend/db_v2/tests/test_remediation_orm_contract.py": "e4be6f3babffc4bb8ced1d39d655a690017317639a17357895a55da2102f084f"
+  },
+  "artifact_sha256": {
+    "0022-to-0023.patch": "cdd7e01dc91d7dc47de030b2f99ed4f55487e187004a8c827034e43a4e03464f",
+    "access.py": "4ddf94779b63e389b44511a0701a42915da14764926c43a5afd2be2983237534",
+    "adm-0023.patch": "5b1f7eaabe7134a30f5144665a21d7088cf0b9b1939979f65c34d9f134627d08",
+    "coverage.md": "1b7715a4276a2df3374c0c5e89da4335d91f14f005124d71599409a577e86a41",
+    "dist/andromeda_db2-0.3.0.dev6-py3-none-any.whl": "67a53d699695ed19ed9e583abcd5fd5d3a9c504304ff3c7105cc749c48c7170a",
+    "load.py": "13fd814f04b40d9790f23cdfd63ccb9c884dea916a3476e0e4b48288e121a2a6",
+    "README.md": "b0bec4e1625ef7b3bfae12bb0a2ffce2c4e89eeb705e3f342926d670a2f49cad",
+    "recovery.py": "2fbe621ded418302c6320e9ed95cdd586406b12db60604a390052502dd4b7755",
+    "upgrade.py": "508333a763faa55e4efad3c4cd051c3e02b64ae64d79c7b5de2189a4973d46f9",
+    "../05-02-04-adm/pitr.py": "3483331439ec8dd3e0006595168c302e964ff3f43e5ea8c5e1c3af855df0328b",
+    "../05-02-07-adm/corpus.json": "ef89eaa1d96fffb65c02b11e693f060dbfe5d261c509baeb395f5f63cb98b390"
+  }
+}

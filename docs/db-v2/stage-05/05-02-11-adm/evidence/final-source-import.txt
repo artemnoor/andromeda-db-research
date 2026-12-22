@@ -1,0 +1,4 @@
+D:\adm5211-clean-research\docs\db-v2\stage-05\05-02-02-adm\contract.py
+D:\adm5211-final-product\backend\db_v2\andromeda_db2\__init__.py
+0.3.0.dev8
+3.45.1

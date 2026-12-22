@@ -1,0 +1,1256 @@
+diff --git a/backend/db_v2/ADM-0020.md b/backend/db_v2/ADM-0020.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..55359b0a0ee1dcce7471de2dcf0b421461837417
+--- /dev/null
++++ b/backend/db_v2/ADM-0020.md
+@@ -0,0 +1,25 @@
++# ADM 1.0 в DB 2.0 · Каталог и идентичность
++
++Версия `0.3.0.dev3`, миграция `0020_adm_temporal`. Начальная настройка и отработка каналов описаны в [руководстве 0019](ADM-0019.md).
++
++## Редакции каталога
++
++Сохраняйте полный документ `adm-1` с явными массивами всех разделов, включая пустые, и датами `valid_from` и `valid_to`. Интервал полуоткрытый. Запишите точный digest через `catalog_item` и `Writer`, затем активируйте проверенный выпуск `adm_catalog` с согласованным срезом. Когда редакция заменяет существующую запись SDK, передайте её `entity` и `predecessor` в `catalog_item`. Редактор решений регистрирует редакцию командой `catalog_version` с исходным наблюдением и решением. ADM принимает только признак digest с квитанцией из этого выпуска. После повторной команды с тем же ключом и содержанием возвращается исходный результат.
++
++`Admission.query("catalog", valid_on=V, known_at=K, release=release_id)` разрешён издателю кампании. Возвращаются полный документ, версия, активация, digest и ссылки на основания. Для запросов `tuition` и `deadline` с указанной датой читатель получает только профильную часть. Денежная сумма передаётся строкой. Поправка с прошлым V становится видна с момента её регистрации K. Срез до регистрации воспроизводит прежний вариант. Состояние из неактуального для выбранного K выпуска обозначается `stale`. Прежний каталог фиксируется только на подтверждённую выпуском дату.
++
++Редакция влияет на каталог чтения. Расчёт назначений закреплён за исходным проверенным каталогом кампании. Смена его активации останавливает расчёт. Перенос структурных изменений и назначений между версиями кампании требует отдельной процедуры.
++
++## Заявления и IDN
++
++1. Для кампании одного владельца зарегистрируйте мандат. Команда `person` регистрирует непрозрачный UUID физического лица. Владельцем псевдонима остаётся организация ADM.
++2. Команда `application_link` привязывает уже полученное событие к самостоятельному заявлению и псевдониму. Передайте поля `event`, `application`, `person`, `valid_from`, `valid_to` и `predecessor`. Предшественник равен прежней версии связи или JSON null при первой записи.
++3. Для слияния, разделения и отмены слияния используйте штатные команды IDN с разрешением на операцию и решением соответствующего вида. Разделение создаёт псевдонимы того же владельца. Чтобы выбрать сторону разделения, примите отдельную версию связи. После выдачи исправления связей требуют открытого спора.
++4. `Admission.identity(event, valid_at=V, known_at=K)` возвращает версию связи и исход операции IDN на срезе. Два самостоятельных заявления одного лица могут участвовать в разных конкурсах. Расчёт исключает двойное назначение. Дубли одного конкурсного основания и ветвящееся соответствие блокируют выдачу.
++5. Снимок решения сохраняет использованные связи и рёбра IDN. После смены идентичности публикация ждёт пересмотра. Сертификаты и прежние ссылки остаются доступными по их идентификаторам.
++
++## Составные льготы
++
++Перед открытием канала зарегистрируйте `benefit_bundle` с наблюдением, решением, действующим интервалом и связью `right_id / pool / basis`. В `effects` допустимы `hundred` и `exempt` с номером позиции, а также `bonus` с целыми баллами. Для одной позиции допустим один эффект. Бонусы суммируются до общего лимита. `direct` задаётся отдельно и требует самостоятельного конкурсного режима. Все эффекты расходуют одно утверждённое право. Сочетания проверяются в SQL и Python.
++
++[Интеграционные примеры](tests/test_adm_0020.py)
+diff --git a/backend/db_v2/andromeda_db2/__init__.py b/backend/db_v2/andromeda_db2/__init__.py
+index cfd41faf9dc7fd16f991d48342a8874adc2d3983..87c6b337be59d200858762bc18d282d5a13cb299 100644
+--- a/backend/db_v2/andromeda_db2/__init__.py
++++ b/backend/db_v2/andromeda_db2/__init__.py
+@@ -1,4 +1,4 @@
+ """Andromeda DB 2.0 — isolated academic core and admissions."""
+ 
+ __all__ = ["__version__"]
+-__version__ = "0.3.0.dev2"
++__version__ = "0.3.0.dev3"
+diff --git a/backend/db_v2/andromeda_db2/adm/assessment.py b/backend/db_v2/andromeda_db2/adm/assessment.py
+index 1a1b217e9af8a2d219e8c5744445abd50071c24a..81cfbd09b7afdc0dcf6ddff74682b2b47ea11e8b 100644
+--- a/backend/db_v2/andromeda_db2/adm/assessment.py
++++ b/backend/db_v2/andromeda_db2/adm/assessment.py
+@@ -9,7 +9,7 @@ def _id(key):
+     return str(UUID(str(key)))
+ 
+ 
+-def assess(slots, scores, bonus, cap, *, effect=None):
++def assess(slots, scores, bonus, cap, *, effect=None, bundle=None):
+     """Report admission and exact total separately. No persistence of user answers."""
+     if any(type(n) is not int or n < 0 for n in (bonus, cap)):
+         raise ValueError("invalid_bonus")
+@@ -53,17 +53,40 @@ def assess(slots, scores, bonus, cap, *, effect=None):
+         if type(effect.get("points")) is not int or not 0 <= effect["points"] <= 100:
+             raise ValueError("invalid_bonus")
+         bonus += effect["points"]
++    replacements = {}
++    if kind in {"hundred", "exempt"}:
++        replacements[effect["slot"]] = kind
++    if bundle is not None:
++        if not bundle or kind not in {"quota", "direct"}:
++            raise ValueError("unapproved_effect")
++        for rule in bundle:
++            add = rule.get("effect")
++            if add == "direct" and len(bundle) == 1 and set(rule) == {"effect"}:
++                kind = "direct"
++            elif add == "bonus" and set(rule) == {"effect", "points"}:
++                points = rule["points"]
++                if type(points) is not int or not 0 <= points <= 100:
++                    raise ValueError("invalid_bonus")
++                bonus += points
++            elif add in {"hundred", "exempt"} and set(rule) == {"effect", "slot"}:
++                position = rule["slot"]
++                if type(position) is not int or position not in buckets or position in replacements:
++                    raise ValueError("incompatible_slot_effects")
++                replacements[position] = add
++            else:
++                raise ValueError("unapproved_effect")
+     contributions = []
+     failed = unknown = uncertain = False
+     for slot in sorted(buckets, key=ranks.get):
+         group = buckets[slot]
+-        if kind == "direct" or kind in {"hundred", "exempt"} and effect["slot"] == slot:
++        replacement = "direct" if kind == "direct" else replacements.get(slot)
++        if replacement:
+             contributions.append(
+                 {
+                     "slot": slot,
+                     "priority": ranks[slot],
+-                    "points": 100 if kind == "hundred" else 0,
+-                    "reason": kind,
++                    "points": 100 if replacement == "hundred" else 0,
++                    "reason": replacement,
+                     "options": [],
+                 }
+             )
+@@ -169,6 +192,23 @@ def replay(data):
+     """Reconstruct heads and decisions from primary documents, without SQL views."""
+     catalog = data["source"]
+     people = effective_people(data)
++    if "identity" in data:
++        people = {}
++        for row in data["identity"]:
++            successors = defaultdict(set)
++            for edge in row["edges"]:
++                successors[edge["source"]].add(edge["target"])
++            visited = set()
++            person = row["anchor"]
++            while person in successors:
++                options = successors[person]
++                if len(options) != 1 or person in visited:
++                    raise ValueError("identity_review")
++                visited.add(person)
++                person = next(iter(options))
++            if person is None or row["targets"] != [person]:
++                raise ValueError("identity_review")
++            people[row["event"]] = person
+     packets = {_id(row["event"]): row for row in data["statements"]}
+     parents = {_id(key) for row in packets.values() for key in row["parents"]}
+     withdrawn = set(data["withdrawn"])
+@@ -182,6 +222,10 @@ def replay(data):
+     effects = {
+         (x["right_id"], x["pool"], x["basis"]): x for x in data.get("rights", [])
+     }
++    bundles = {
++        (row["right_id"], row["pool"], row["basis"]): row["effects"]
++        for row in data.get("bundles", [])
++    }
+     for key in packets.keys() - parents:
+         row = packets[key]
+         person = people.get(key, _id(row["person"]))
+@@ -201,6 +245,7 @@ def replay(data):
+                 pref["bonus"],
+                 caps[pool],
+                 effect=effects.get((right, pool, basis)),
++                bundle=bundles.get((right, pool, basis)),
+             )
+             if result["status"] == "ineligible":
+                 decisions.append([*prefix, "below_minimum"])
+diff --git a/backend/db_v2/andromeda_db2/adm/engine.py b/backend/db_v2/andromeda_db2/adm/engine.py
+index c970ab2770ced623fbb54f047fb3bc2698c78720..a9e6ad1a96a5f8fa6bad0c7ccf03b4eada83c95e 100644
+--- a/backend/db_v2/andromeda_db2/adm/engine.py
++++ b/backend/db_v2/andromeda_db2/adm/engine.py
+@@ -131,14 +131,25 @@ def project(data):
+     effects = {
+         (x["right_id"], x["pool"], x["basis"]): x for x in data.get("rights", [])
+     }
++    bundles = {
++        (row["right_id"], row["pool"], row["basis"]): row["effects"]
++        for row in data.get("bundles", [])
++    }
+     options = []
+     for p in data["preferences"]:
+         pool = p["pool"]
+-        effect = effects.get((p["right_id"], pool, p["basis"]), {})
+-        total = min(p["bonus"] + (effect.get("points") or 0), data["bonus"][pool])
++        key = (p["right_id"], pool, p["basis"])
++        effect = effects.get(key, {})
++        bundle = bundles.get(key, [])
++        extra = (effect.get("points") or 0) + sum(row.get("points", 0) for row in bundle)
++        total = min(p["bonus"] + extra, data["bonus"][pool])
++        changes = {row["slot"]: row["effect"] for row in bundle if "slot" in row}
+         for slot, variants in slots[pool].items():
+             if effect.get("effect") == "direct":
+                 continue
++            if slot in changes:
++                total += 100 if changes[slot] == "hundred" else 0
++                continue
+             if effect.get("slot") == slot:
+                 total += 100 if effect["effect"] == "hundred" else 0
+                 continue
+diff --git a/backend/db_v2/andromeda_db2/adm/service.py b/backend/db_v2/andromeda_db2/adm/service.py
+index 1b478e1963a9c0b2540a5572ee38a466dffccbf3..35e7cc2c32fd39ac108b477b18e414f3569bd3bc 100644
+--- a/backend/db_v2/andromeda_db2/adm/service.py
++++ b/backend/db_v2/andromeda_db2/adm/service.py
+@@ -21,13 +21,23 @@ def contracts():
+     return Bundle.load(ROOT / "catalog.toml", ROOT / "outcome.toml")
+ 
+ 
+-def catalog_item(catalog, raw_text, observation, decision):
++def catalog_item(catalog, raw_text, observation, decision, *, entity=None, predecessor=None):
+     """Anchor a reviewed document in the SDK without publishing the private body."""
+     import json
++    from datetime import date
+ 
+     if json.loads(raw_text) != catalog:
+         raise ValueError("catalog_mismatch")
+     digest = hashlib.sha256(raw_text.encode("utf8")).hexdigest()
++    bounds = ("valid_from", "valid_to")
++    if any(key in catalog for key in bounds):
++        if not all(key in catalog for key in bounds):
++            raise ValueError("incomplete_catalog_interval")
++        start, end = (date.fromisoformat(catalog[key]) for key in bounds)
++        if start >= end:
++            raise ValueError("invalid_catalog_interval")
++    else:
++        start = end = None
+     fields = {
+         "campaign": catalog["id"],
+         "university": catalog["owner"],
+@@ -39,8 +49,12 @@ def catalog_item(catalog, raw_text, observation, decision):
+         fields,
+         observation,
+         decision,
+-        valid_from_open=True,
+-        valid_to_open=True,
++        valid_from=start,
++        valid_to=end,
++        valid_from_open=start is None,
++        valid_to_open=end is None,
++        entity_id=entity,
++        supersedes_version_id=predecessor,
+     )
+ 
+ 
+@@ -120,6 +134,15 @@ class Admission:
+         snap = self.read("snapshot")
+         return snap["input"]["revision"], choose(snap)
+ 
++    def identity(self, event, *, valid_at, known_at):
++        """Return the reviewed application and IDN result for an exact V/K."""
++        if any(value.utcoffset() is None for value in (valid_at, known_at)):
++            raise ValueError("ambiguous_time")
++        return self.connection.execute(
++            "SELECT adm.identity_at(%s,%s::uuid,%s::uuid,%s::uuid,%s,%s)",
++            (self.token, self.owner, self.campaign, event, valid_at, known_at),
++        ).fetchone()[0]
++
+     def certify(self, candidate):
+         body = _proposal(candidate)
+         return self.connection.execute(
+diff --git a/backend/db_v2/andromeda_db2/migrations/versions/0020_adm_temporal.py b/backend/db_v2/andromeda_db2/migrations/versions/0020_adm_temporal.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c75354660caabe62d21e284889287b5139aed2aa
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/migrations/versions/0020_adm_temporal.py
+@@ -0,0 +1,17 @@
++"""Preserve catalog editions and integrate reviewed admission identity and policies."""
++
++from andromeda_db2.migrations._util import run_sql
++
++revision = "0020_adm_temporal"
++down_revision = "0019_adm_contract"
++branch_labels = None
++depends_on = None
++
++
++def upgrade() -> None:
++    for name in ("catalog", "identity", "benefits", "admission"):
++        run_sql(f"0020_{name}.sql")
++
++
++def downgrade() -> None:
++    raise RuntimeError("Retain catalog and identity history. Use a verified backup.")
+diff --git a/backend/db_v2/andromeda_db2/models/admission.py b/backend/db_v2/andromeda_db2/models/admission.py
+index 876f3727391c5a11f5ef1b540d43624afcee58af..605e19c6ce8c91d0de22a9c8ed118abd94bf6ed2 100644
+--- a/backend/db_v2/andromeda_db2/models/admission.py
++++ b/backend/db_v2/andromeda_db2/models/admission.py
+@@ -1,4 +1,4 @@
+-"""Static mirror of 0019_adm_contract for SQLAlchemy and Alembic drift checks."""
++"""Static mirror of the ADM tables for SQLAlchemy and Alembic drift checks."""
+ 
+ from sqlalchemy import (
+     BigInteger,
+@@ -996,3 +996,83 @@ class Withdrawal(Base):
+     c = Column(UUID, nullable=False)
+     person = Column(UUID, nullable=False)
+     cert = Column(UUID, nullable=False)
++
++
++class CatalogVersion(Base):
++    __tablename__ = "catalog_version"
++    __table_args__ = (
++        ForeignKeyConstraint(["c"], ["adm.campaign.id"]),
++        ForeignKeyConstraint(["release_id"], ["pub.release.id"]),
++        ForeignKeyConstraint(["activation"], ["pub.release_activation.id"]),
++        ForeignKeyConstraint(["observation"], ["prv.observation.id"]),
++        ForeignKeyConstraint(["decision"], ["gov.editorial_decision.id"]),
++        PrimaryKeyConstraint("c", "version"),
++        UniqueConstraint("c", "activation"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    version = Column(BigInteger, nullable=False)
++    release_id = Column(UUID, nullable=False)
++    activation = Column(UUID, nullable=False)
++    valid_from = Column(Date, nullable=False)
++    valid_to = Column(Date, nullable=False)
++    recorded_at = Column(DateTime(timezone=True), nullable=False)
++    document = Column(JSONB, nullable=False)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++    digest = Column(Text, nullable=False)
++
++
++class AdmissionPerson(Base):
++    __tablename__ = "person"
++    __table_args__ = (
++        ForeignKeyConstraint(["org"], ["core.organization.id"]),
++        ForeignKeyConstraint(["decision"], ["gov.editorial_decision.id"]),
++        ForeignKeyConstraint(["kind", "id"], ["idn.identity.entity_kind", "idn.identity.entity_id"]),
++        PrimaryKeyConstraint("id"),
++        {"schema": "adm"},
++    )
++    id = Column(UUID, nullable=False)
++    org = Column(UUID, nullable=False)
++    kind = Column(Text, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
++class ApplicationLink(Base):
++    __tablename__ = "application_link"
++    __table_args__ = (
++        ForeignKeyConstraint(["c"], ["adm.campaign.id"]),
++        ForeignKeyConstraint(["c", "event"], ["adm.application.c", "adm.application.event"]),
++        ForeignKeyConstraint(["person_id"], ["adm.person.id"]),
++        ForeignKeyConstraint(["observation"], ["prv.observation.id"]),
++        ForeignKeyConstraint(["decision"], ["gov.editorial_decision.id"]),
++        PrimaryKeyConstraint("c", "event", "version"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    event = Column(UUID, nullable=False)
++    version = Column(BigInteger, nullable=False)
++    application_id = Column(UUID, nullable=False)
++    person_id = Column(UUID, nullable=False)
++    valid_from = Column(DateTime(timezone=True), nullable=False)
++    valid_to = Column(DateTime(timezone=True), nullable=False)
++    recorded_at = Column(DateTime(timezone=True), nullable=False)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
++class BenefitBundle(Base):
++    __tablename__ = "benefit_bundle"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "right_id", "pool", "basis"],
++            ["adm.entitlement.c", "adm.entitlement.right_id", "adm.entitlement.pool", "adm.entitlement.basis"],
++        ),
++        PrimaryKeyConstraint("c", "right_id", "pool", "basis"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    right_id = Column(UUID, nullable=False)
++    pool = Column(UUID, nullable=False)
++    basis = Column(UUID, nullable=False)
++    effects = Column(JSONB, nullable=False)
+diff --git a/backend/db_v2/andromeda_db2/models/schema-contract.json b/backend/db_v2/andromeda_db2/models/schema-contract.json
+index 582ec4b4511684c0c4cb34fcc59f24323d63fec4..63d904268475840624dcd7e0d99ec48160ced7d1 100644
+--- a/backend/db_v2/andromeda_db2/models/schema-contract.json
++++ b/backend/db_v2/andromeda_db2/models/schema-contract.json
+@@ -20,7 +20,8 @@
+     "0016_dependencies",
+     "0017_temporal_basis",
+     "0018_admission",
+-    "0019_adm_contract"
++    "0019_adm_contract",
++    "0020_adm_temporal"
+   ],
+   "create_all_policy": "forbidden_for_deployment",
+   "orm_scope": [
+diff --git a/backend/db_v2/andromeda_db2/sql/0020_admission.sql b/backend/db_v2/andromeda_db2/sql/0020_admission.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..3bd03bace14f17fdf6d81d449d2f9553e0b6f611
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0020_admission.sql
+@@ -0,0 +1,161 @@
++CREATE FUNCTION adm.same_person_owner() RETURNS trigger LANGUAGE plpgsql
++SET search_path=pg_catalog,pg_temp AS $$
++BEGIN
++ PERFORM adm.ensure(EXISTS(SELECT FROM adm.person p JOIN adm.person q ON q.org=p.org
++   WHERE p.id=NEW.from_id AND q.id=NEW.to_id),'adm_cross_owner_identity');
++ RETURN NEW;
++END $$;
++CREATE TRIGGER adm_redirect_scope BEFORE INSERT ON idn.identity_redirect
++ FOR EACH ROW WHEN(NEW.from_kind='adm_person') EXECUTE FUNCTION adm.same_person_owner();
++
++-- Preserve 0018 behavior and allow multiple independent applications only
++-- after a campaign starts using the reviewed identity model.
++DO $$
++DECLARE ddl text:=pg_get_functiondef('adm.readiness18(uuid)'::regprocedure);
++ needle text:='IF EXISTS(SELECT FROM leaf WHERE c=k GROUP BY person HAVING count(*)>1)';
++BEGIN
++ PERFORM adm.ensure(strpos(ddl,needle)>0,'unexpected_legacy_readiness');
++ EXECUTE replace(ddl,needle,'IF NOT EXISTS(SELECT FROM application_link WHERE c=k) AND '
++   ||substr(needle,4));
++END $$;
++
++ALTER FUNCTION adm.readiness(uuid) RENAME TO readiness19;
++CREATE FUNCTION adm.readiness(k uuid) RETURNS text LANGUAGE plpgsql STABLE
++SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE state text;
++BEGIN
++ IF EXISTS(SELECT FROM application_link WHERE c=k) THEN
++   IF EXISTS(SELECT FROM campaign WHERE id=k AND blocked) THEN RETURN 'dispute'; END IF;
++   IF EXISTS(SELECT FROM application_identity WHERE c=k AND person IS NULL)
++     OR EXISTS(SELECT FROM application_identity a JOIN packet p USING(c,event)
++        JOIN application_identity parent ON parent.c=a.c AND parent.event=ANY(p.parents)
++        WHERE a.c=k AND a.application_id<>parent.application_id)
++     OR EXISTS(SELECT FROM application_identity i JOIN leaf l USING(c,event)
++        WHERE i.c=k GROUP BY i.application_id HAVING count(*)>1)
++     OR EXISTS(SELECT FROM leaf l JOIN preference p USING(c,event) WHERE l.c=k
++        GROUP BY l.person,p.pool,p.basis HAVING count(*)>1)
++   THEN RETURN 'identity_review'; END IF;
++ END IF;
++ state:=adm.readiness19(k);
++ RETURN state;
++END $$;
++
++CREATE FUNCTION adm.identity_input(k uuid) RETURNS jsonb
++LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
++ SELECT jsonb_agg(jsonb_build_object('event',x.event,'application',x.application_id,
++   'anchor',x.anchor,'targets',x.targets,'version',x.version,'edges',
++   coalesce((SELECT jsonb_agg(to_jsonb(e) ORDER BY e.source,e.target,e.change_id)
++     FROM adm.person_edges(a.org,x.anchor,s.cutoff,clock_timestamp()) e),'[]')) ORDER BY x.event)
++ FROM adm.application_identity x JOIN adm.campaign a ON a.id=x.c
++ JOIN adm.campaign_stage s ON s.c=x.c AND s.action='apply' WHERE x.c=k
++$$;
++
++ALTER FUNCTION adm.snapshot(uuid) RENAME TO snapshot19;
++CREATE FUNCTION adm.snapshot(k uuid) RETURNS jsonb LANGUAGE sql STABLE
++SET search_path=pg_catalog,pg_temp AS $$
++ SELECT s.j
++   || CASE WHEN ids.j IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('identity',ids.j) END
++   || CASE WHEN effects.j IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('bundles',effects.j) END
++ FROM (SELECT adm.snapshot19(k) j) s
++ CROSS JOIN (SELECT adm.identity_input(k) j) ids
++ CROSS JOIN (SELECT jsonb_agg(to_jsonb(b) ORDER BY pool,basis,right_id) j
++     FROM adm.benefit_bundle b WHERE b.c=k) effects
++$$;
++
++CREATE FUNCTION adm.record20(t text,o uuid,k uuid,op text,cmd_key text,expected bigint,b jsonb)
++RETURNS jsonb LANGUAGE plpgsql SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE who uuid; prior receipt; a campaign; j jsonb; h text; d uuid; ref uuid; obs uuid;
++ ans jsonb; v bigint; original_decision uuid;
++BEGIN
++ PERFORM adm.ensure(expected>=0 AND length(btrim(cmd_key)) BETWEEN 1 AND 160
++     AND jsonb_typeof(b)='object' AND b ?& ARRAY['observation','decision']
++     AND b-ARRAY['observation','decision']='{}','invalid_command_body');
++ who:=adm.authorize(t,'decide',o,k,op,k::text);
++ h:=adm.hash(jsonb_build_array(k,expected,b));
++ PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array(o,who,op,cmd_key)::text,0));
++ SELECT * INTO prior FROM receipt r WHERE r.org=o AND r.actor=who AND r.op=$4 AND r.command_key=cmd_key;
++ IF FOUND THEN RETURN CASE WHEN prior.digest=h THEN prior.result ELSE '{"status":"key_conflict"}'::jsonb END; END IF;
++ SELECT * INTO STRICT a FROM campaign WHERE id=k AND org=o FOR UPDATE;
++ IF a.rev<>expected THEN RETURN '{"status":"stale"}'; END IF;
++ obs:=(b->>'observation')::uuid; original_decision:=(b->>'decision')::uuid;
++ j:=adm.evidence(o,obs);
++ PERFORM adm.approval(o,original_decision,who);
++ PERFORM adm.ensure(op='catalog_version' OR (j->>'operation'=op AND j->>'campaign'=k::text),'invalid_evidence');
++ v:=a.rev+1;
++ d:=gov.create_decision(t,o,'resolve',ARRAY[k::text,op,h],'ADM '||op||' / '||cmd_key,
++    ARRAY[original_decision::text,obs::text],expected::text,adm.hash(j),
++    'adm:'||adm.hash(jsonb_build_array(who,op,cmd_key)));
++ IF op='catalog_version' THEN ref:=adm.register_catalog(a,j,obs,original_decision,v);
++ ELSIF op='person' THEN ref:=adm.register_person(a,j,d);
++ ELSIF op='application_link' THEN ref:=adm.register_link(a,j,obs,d,v);
++ ELSIF op='benefit_bundle' THEN ref:=adm.bundle_effects(a,j,obs,d);
++ END IF;
++ PERFORM adm.authorize(t,'decide',o,k,op,k::text);
++ UPDATE campaign SET rev=v WHERE id=k;
++ UPDATE review SET state='blocked' WHERE c=k AND state='prepared';
++ ans:=jsonb_build_object('status','accepted','revision',v,'command_key',cmd_key,'input_digest',h,
++   'observation',obs,'decision',d,'recorded_at',clock_timestamp(),'operation',op,'campaign',k,'ref',ref);
++ INSERT INTO receipt(org,actor,op,command_key,c,digest,result) VALUES(o,who,op,cmd_key,k,h,ans);
++ RETURN ans;
++END $$;
++
++ALTER FUNCTION adm.command(text,uuid,uuid,text,text,bigint,jsonb) RENAME TO command19;
++REVOKE EXECUTE ON FUNCTION adm.command19 FROM andromeda_db2_editor,andromeda_db2_reviewer,andromeda_db2_importer;
++CREATE FUNCTION adm.command(t text,o uuid,k uuid,op text,key text,expected bigint,b jsonb) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE ans jsonb;
++BEGIN
++ IF op IN ('catalog_version','person','application_link','benefit_bundle') THEN
++   RETURN adm.record20(t,o,k,op,key,expected,b);
++ END IF;
++ IF op='commit' AND EXISTS(SELECT FROM adm.application_link WHERE c=k) THEN
++   -- The new snapshot must include a lineage mutation that committed while
++   -- this statement waited, even when its recorded_at is after statement start.
++   PERFORM adm.authorize(t,'publish',o,k,op,k::text);
++   PERFORM pg_advisory_xact_lock_shared(hashtextextended('idn:identity:mutation',0));
++   PERFORM idn._check_lineage_snapshot();
++ END IF;
++ ans:=adm.command19(t,o,k,op,key,expected,b);
++ IF op='catalog' AND ans->>'status'='accepted' THEN PERFORM adm.capture_catalog(k); END IF;
++ RETURN ans;
++END $$;
++
++-- Existing answer shapes are retained. The complete historical catalog is a
++-- separate task requiring publish access.
++ALTER FUNCTION adm.answer(text,uuid,uuid,text,uuid,uuid,date,timestamptz) RENAME TO answer19;
++REVOKE EXECUTE ON FUNCTION adm.answer19 FROM andromeda_db2_editor,andromeda_db2_reader;
++CREATE FUNCTION adm.answer(t text,o uuid,k uuid,task text,ref uuid,release_ref uuid,valid_on date,known_at timestamptz)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++BEGIN
++ IF task='catalog' THEN
++   PERFORM adm.ensure(ref IS NULL,'invalid_catalog_slice');
++   RETURN adm.catalog_at(t,o,k,task,ref,release_ref,valid_on,known_at);
++ ELSIF task IN ('deadline','tuition') AND valid_on IS NOT NULL THEN
++   RETURN adm.catalog_at(t,o,k,task,ref,release_ref,valid_on,known_at);
++ END IF;
++ RETURN adm.answer19(t,o,k,task,ref,release_ref,valid_on,known_at);
++END $$;
++
++ALTER FUNCTION adm.read(text,uuid,uuid,text,uuid) RENAME TO read19;
++REVOKE EXECUTE ON FUNCTION adm.read19 FROM andromeda_db2_editor,andromeda_db2_reader;
++CREATE FUNCTION adm.read(t text,o uuid,k uuid,task text,ref uuid DEFAULT NULL) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE current_identity jsonb;
++BEGIN
++ IF task IN ('public','allocation') THEN
++   PERFORM adm.authorize(t,CASE WHEN task='public' THEN 'read' ELSE 'publish' END,o,k,task,k::text);
++   current_identity:=adm.identity_input(k);
++   IF current_identity IS NOT NULL AND NOT EXISTS(SELECT FROM adm.campaign a JOIN adm.certificate z
++       ON (z.c,z.id)=(a.id,a.last_commit) WHERE a.id=k AND a.org=o AND z.snapshot->'identity'=current_identity)
++   THEN RETURN CASE WHEN task='public' THEN '{"status":"withheld"}'::jsonb
++       ELSE '{"status":"stale","reason":"identity_review"}'::jsonb END; END IF;
++ END IF;
++ RETURN adm.read19(t,o,k,task,ref);
++END $$;
++
++REVOKE ALL ON ALL TABLES IN SCHEMA adm FROM PUBLIC;
++REVOKE ALL ON ALL FUNCTIONS IN SCHEMA adm FROM PUBLIC;
++GRANT EXECUTE ON FUNCTION adm.command TO andromeda_db2_editor,andromeda_db2_reviewer,andromeda_db2_importer;
++GRANT EXECUTE ON FUNCTION adm.read,adm.answer TO andromeda_db2_editor,andromeda_db2_reader;
++GRANT EXECUTE ON FUNCTION adm.identity_at TO andromeda_db2_editor;
+diff --git a/backend/db_v2/andromeda_db2/sql/0020_benefits.sql b/backend/db_v2/andromeda_db2/sql/0020_benefits.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..eacc6585d2550689b96e8d5313cff3b03fcc2507
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0020_benefits.sql
+@@ -0,0 +1,81 @@
++CREATE TABLE adm.benefit_bundle (
++ c uuid, right_id uuid, pool uuid, basis uuid,
++ effects jsonb NOT NULL CHECK(jsonb_typeof(effects)='array' AND jsonb_array_length(effects)>0),
++ PRIMARY KEY(c,right_id,pool,basis),
++ FOREIGN KEY(c,right_id,pool,basis) REFERENCES adm.entitlement(c,right_id,pool,basis)
++);
++SELECT ext._protect('adm.benefit_bundle');
++
++CREATE FUNCTION adm.bundle_effects(a adm.campaign,j jsonb,obs uuid,d uuid)
++RETURNS uuid LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
++DECLARE r uuid:=(j->>'right_id')::uuid; p uuid:=(j->>'pool')::uuid; b uuid:=(j->>'basis')::uuid;
++ direct boolean; ns int; x jsonb; effect_name text; slot_number int;
++BEGIN
++ PERFORM adm.ensure(j ?& ARRAY['right_id','pool','basis','valid_from','valid_to','effects']
++    AND j-ARRAY['campaign','operation','right_id','pool','basis','valid_from','valid_to','effects']='{}'
++    AND jsonb_typeof(j->'effects')='array'
++    AND j->>'valid_from' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++    AND j->>'valid_to' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++    AND EXISTS(SELECT FROM adm.rule_exception WHERE (c,pool,basis)=(a.id,p,b) AND effect='quota')
++    AND EXISTS(SELECT FROM adm.resource WHERE c=a.id AND id=r AND kind='right')
++    AND EXISTS(SELECT FROM adm.mandate WHERE c=a.id)
++    AND NOT EXISTS(SELECT FROM adm.packet WHERE c=a.id)
++    AND NOT EXISTS(SELECT FROM adm.seal WHERE c=a.id),'invalid_bundle');
++ ns:=jsonb_array_length(j->'effects');
++ PERFORM adm.ensure(ns BETWEEN 1 AND 100,'invalid_bundle');
++ direct:=false;
++ FOR x IN SELECT value FROM jsonb_array_elements(j->'effects') LOOP
++   effect_name:=x->>'effect';
++   PERFORM adm.ensure(jsonb_typeof(x)='object' AND effect_name IN ('direct','hundred','exempt','bonus'),
++     'invalid_bundle_effect');
++   IF effect_name='direct' THEN
++     PERFORM adm.ensure(ns=1 AND x-'effect'='{}','incomparable_effects');
++     direct:=true;
++   ELSIF effect_name='bonus' THEN
++     PERFORM adm.ensure(x-ARRAY['effect','points']='{}' AND jsonb_typeof(x->'points')='number'
++       AND x->>'points' ~ '^(0|[1-9][0-9]?|100)$','invalid_bonus');
++   ELSE
++     PERFORM adm.ensure(x-ARRAY['effect','slot']='{}' AND jsonb_typeof(x->'slot')='number'
++       AND x->>'slot' ~ '^[1-9][0-9]*$','invalid_slot');
++     slot_number:=(x->>'slot')::int;
++     PERFORM adm.ensure(EXISTS(SELECT FROM adm.requirement_node WHERE c=a.id AND pool=p AND slot=slot_number),
++       'invalid_slot');
++   END IF;
++ END LOOP;
++ PERFORM adm.ensure(NOT EXISTS(SELECT FROM jsonb_array_elements(j->'effects') AS row_effect(body)
++    WHERE body ? 'slot' GROUP BY body->>'slot' HAVING count(*)>1),'incompatible_slot_effects');
++ INSERT INTO adm.entitlement VALUES(a.id,r,p,b,CASE WHEN direct THEN 'direct' ELSE 'quota' END,NULL,NULL,
++      (j->>'valid_from')::timestamptz,(j->>'valid_to')::timestamptz,obs,d);
++ INSERT INTO adm.benefit_bundle VALUES(a.id,r,p,b,j->'effects');
++ RETURN r;
++END $$;
++
++CREATE OR REPLACE VIEW adm.requirement_evaluation WITH (security_invoker=true) AS
++ WITH slots AS (
++ SELECT p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,
++   CASE WHEN e.effect='direct' THEN 0
++        WHEN eff.slot_effect='hundred' THEN 100 WHEN eff.slot_effect='exempt' THEN 0
++        WHEN n.slot=e.slot THEN CASE WHEN e.effect='hundred' THEN 100 ELSE 0 END
++        ELSE max(f.score) FILTER(WHERE f.score>=n.minimum) END points,
++   CASE WHEN e.effect='direct' OR n.slot=e.slot OR eff.slot_effect IS NOT NULL
++       THEN false ELSE bool_or(f.score IS NULL) END missing,
++   coalesce(e.points,0)+coalesce(eff.bonus,0) extra
++ FROM adm.leaf a JOIN adm.preference p USING(c,event) JOIN adm.requirement_node n USING(c,pool)
++ LEFT JOIN adm.requirement_fact f ON (f.c,f.event,f.exam)=(n.c,p.event,n.exam)
++ LEFT JOIN adm.entitlement e ON (e.c,e.pool,e.basis,e.right_id)=(p.c,p.pool,p.basis,p.right_id)
++ LEFT JOIN adm.benefit_bundle b ON (b.c,b.pool,b.basis,b.right_id)=(p.c,p.pool,p.basis,p.right_id)
++ LEFT JOIN LATERAL (
++     SELECT max(x->>'effect') FILTER(WHERE (x->>'slot')::int=n.slot) slot_effect,
++       sum((x->>'points')::int) FILTER(WHERE x->>'effect'='bonus')::int bonus
++     FROM jsonb_array_elements(b.effects) x
++ ) eff ON true
++ WHERE a.consent AND NOT EXISTS(SELECT FROM adm.withdrawal w WHERE w.c=a.c AND w.person=a.person)
++ GROUP BY p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,e.slot,e.effect,e.points,
++   eff.slot_effect,eff.bonus
++ )
++ SELECT s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,
++   bool_or(s.missing AND coalesce(s.points,0)<100) missing,
++   bool_or(s.points IS NULL AND NOT s.missing) failed,
++   sum(s.points)+least(s.bonus::bigint+s.extra,a.cap) score
++ FROM slots s JOIN adm.achievement_rule a USING(c,pool)
++ GROUP BY s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,s.bonus,s.extra,a.cap;
+diff --git a/backend/db_v2/andromeda_db2/sql/0020_catalog.sql b/backend/db_v2/andromeda_db2/sql/0020_catalog.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..ce17a3c6571640337a6d594ac5e74ba874cd63b8
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0020_catalog.sql
+@@ -0,0 +1,170 @@
++CREATE TABLE adm.catalog_version (
++ c uuid REFERENCES adm.campaign, version bigint,
++ release_id uuid NOT NULL REFERENCES pub.release(id),
++ activation uuid NOT NULL REFERENCES pub.release_activation(id),
++ valid_from date NOT NULL, valid_to date NOT NULL,
++ recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
++ document jsonb NOT NULL,
++ observation uuid NOT NULL REFERENCES prv.observation(id),
++ decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ digest text NOT NULL,
++ PRIMARY KEY(c,version), UNIQUE(c,activation),
++ CHECK(version>=0 AND isfinite(valid_from) AND isfinite(valid_to) AND valid_from<valid_to),
++ CHECK(jsonb_typeof(document)='object' AND digest ~ '^[0-9a-f]{64}$')
++);
++SELECT ext._protect('adm.catalog_version');
++
++-- Freeze the original catalog on its confirmed date only. Its release picture
++-- remains available after deactivation at a K that falls in the old interval.
++CREATE FUNCTION adm.capture_catalog(k uuid) RETURNS void
++LANGUAGE sql SET search_path=pg_catalog,pg_temp AS $$
++ INSERT INTO adm.catalog_version
++    (c,version,release_id,activation,valid_from,valid_to,recorded_at,document,observation,decision,digest)
++ SELECT a.id,0,a.basis_release,r.id,x.day,x.day+1,a.created_at,p.raw_value::jsonb,
++        a.observation,a.decision,a.basis_digest
++ FROM adm.campaign a JOIN prv.observation p ON p.id=a.observation
++ JOIN LATERAL (
++     SELECT s.id,s.validation_id FROM pub.release_activation s
++     WHERE s.release_id=a.basis_release AND s.scope_org_id=a.org AND s.channel='adm_catalog'
++       AND s.activated_at<=a.created_at AND (s.deactivated_at IS NULL OR a.created_at<s.deactivated_at)
++     ORDER BY s.activated_at DESC LIMIT 1
++ ) r ON true
++ JOIN pub.release_validation v ON v.id=r.validation_id
++ CROSS JOIN LATERAL (SELECT (v.coverage_report->>'valid_on')::date AS day) x
++ WHERE a.id=k AND x.day IS NOT NULL AND isfinite(x.day)
++ ON CONFLICT(c,version) DO NOTHING
++$$;
++SELECT adm.capture_catalog(id) FROM adm.campaign;
++
++CREATE FUNCTION adm.register_catalog(a adm.campaign, j jsonb, obs uuid, d uuid, next_rev bigint)
++RETURNS uuid LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
++DECLARE
++ v_from date; v_to date; rel uuid; act uuid; h text;
++ component text;
++BEGIN
++ PERFORM adm.ensure(j ?& ARRAY['id','owner','format','year','level','intake','policy','title',
++  'unresolved','closed_group','proofs','stages','resources','pools','offerings','links','allocations',
++  'relations','exams','routes','slots','bases','prices','statistics','quotas','members','channels',
++  'valid_from','valid_to'] AND
++  j->>'id'=a.id::text AND j->>'owner'=a.org::text AND j->>'format'='adm-1'
++  AND j->>'year'=a.admission_year::text AND j->>'level'=a.level_code
++  AND j->>'intake'=a.intake AND j->>'policy'=a.policy
++  AND j->'unresolved'='[]' AND j->'closed_group'='true'
++  AND (j->>'valid_from') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
++  AND (j->>'valid_to') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
++  AND j-ARRAY['id','owner','format','year','level','intake','policy','title','academic_release',
++  'unresolved','closed_group','proofs','stages','resources','pools','offerings','links','allocations',
++  'relations','exams','routes','slots','bases','prices','statistics','quotas','members','channels',
++  'valid_from','valid_to']='{}','incomplete_catalog');
++ v_from:=(j->>'valid_from')::date; v_to:=(j->>'valid_to')::date;
++ PERFORM adm.ensure(v_from<v_to,'invalid_date_range');
++ FOREACH component IN ARRAY ARRAY['proofs','stages','resources','pools','offerings','links','allocations',
++   'relations','exams','routes','slots','bases','prices','statistics','quotas','members','channels'] LOOP
++   PERFORM adm.ensure(jsonb_typeof(j->component)='array'
++      AND NOT EXISTS(SELECT FROM jsonb_array_elements(j->component) x WHERE jsonb_typeof(x)<>'object'),
++      'invalid_catalog_component');
++ END LOOP;
++ PERFORM adm.shape(j,'prices','pool period amount currency state');
++ PERFORM adm.ensure(NOT EXISTS(SELECT FROM jsonb_array_elements(j->'prices') p
++   WHERE (p ?& ARRAY['pool','period','amount','currency','state']
++      AND EXISTS(SELECT FROM jsonb_array_elements(j->'pools') pool WHERE pool->>'id'=p->>'pool')
++      AND length(btrim(p->>'period'))>0 AND p->>'currency' ~ '^[A-Z]{3}$'
++      AND CASE WHEN p->>'state'='known' THEN jsonb_typeof(p->'amount')='number'
++             AND (p->>'amount')::numeric>=0
++           ELSE p->>'state' IN ('unknown','not_stated','withheld','not_applicable') AND p->'amount'='null'
++           END) IS NOT TRUE)
++   AND NOT EXISTS(SELECT FROM jsonb_array_elements(j->'prices') p
++     GROUP BY p->>'pool',p->>'period',p->>'currency' HAVING count(*)>1),'invalid_prices');
++ PERFORM adm.shape(j,'stages','id action zone local_day local_time inclusive cutoff');
++ PERFORM adm.ensure(NOT EXISTS(SELECT FROM jsonb_array_elements(j->'stages') s
++     WHERE (s ?& ARRAY['id','action','zone','local_day','local_time','inclusive','cutoff']
++       AND (s->>'id')::uuid IS NOT NULL AND length(btrim(s->>'action'))>0
++       AND isfinite((s->>'local_day')::date)
++       AND EXISTS(SELECT FROM pg_timezone_names z WHERE z.name=s->>'zone')
++       AND CASE WHEN s->'cutoff'='null' THEN s->'local_time'='null' AND s->'inclusive'='null'
++        ELSE s->>'cutoff' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++         AND isfinite((s->>'cutoff')::timestamptz)
++         AND (s->>'cutoff')::timestamptz AT TIME ZONE (s->>'zone')=
++              (s->>'local_day')::date + (s->>'local_time')::time
++         AND jsonb_typeof(s->'inclusive')='boolean' END) IS NOT TRUE)
++   AND NOT EXISTS(SELECT FROM jsonb_array_elements(j->'stages') s
++     GROUP BY s->>'id' HAVING count(*)>1),'invalid_stages');
++ PERFORM adm.ensure((SELECT count(*)=5 AND count(DISTINCT p->>'task')=5
++    AND bool_and(p->>'task' IN ('scope','eligibility','rank','seats','deadline')
++       AND coalesce(p->>'corpus' ~ '^[a-f0-9]{64}$',false)
++       AND coalesce(p->>'reviewed_at' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$',false)
++       AND coalesce(p->>'expires' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$',false)
++       AND (p->>'reviewed_at')::timestamptz<=clock_timestamp()
++       AND (p->>'expires')::timestamptz>clock_timestamp())
++   FROM jsonb_array_elements(j->'proofs') p),'incomplete_proof');
++ PERFORM adm.ensure(j->>'academic_release' IS NULL OR EXISTS(
++   SELECT FROM pub.release_activation s WHERE s.release_id=(j->>'academic_release')::uuid
++   AND s.scope_org_id=a.org AND s.channel='academic' AND s.status='active'),'academic_release_mismatch');
++ SELECT raw_value_digest INTO h FROM prv.observation WHERE id=obs;
++ SELECT s.release_id,s.id INTO rel,act FROM pub.release_activation s
++ JOIN pub.release_manifest_entry e USING(release_id)
++ JOIN ext.revision r ON r.version_id=e.row_version_ref AND r.kind=e.component_kind
++ JOIN pub.release_validation v ON v.id=s.validation_id
++ WHERE s.scope_org_id=a.org AND s.channel='adm_catalog' AND s.status='active'
++   AND r.organization_id=a.org AND r.kind='ext_adm_catalog' AND r.observation_id=obs AND r.decision_id=d
++   AND r.valid_from=v_from AND r.valid_to=v_to
++   AND pub._entry_content(e)#>>'{fields,digest}'=h
++   AND pub._entry_content(e)#>>'{fields,campaign}'=a.id::text
++   AND (v.coverage_report->>'valid_on')::date>=v_from
++   AND (v.coverage_report->>'valid_on')::date<v_to
++   AND EXISTS(SELECT FROM prv.accepted_fact f WHERE f.canonical_version_id=r.version_id
++     AND f.id=ANY(v.receipt_ids) AND f.predicate='ext_adm_catalog.digest' AND f.status='accepted');
++ PERFORM adm.ensure(act IS NOT NULL,'catalog_receipt_missing');
++ INSERT INTO adm.catalog_version
++   (c,version,release_id,activation,valid_from,valid_to,document,observation,decision,digest)
++ VALUES(a.id,next_rev,rel,act,v_from,v_to,j,obs,d,h);
++ RETURN rel;
++END $$;
++
++CREATE FUNCTION adm.catalog_at(t text,o uuid,k uuid,task text,ref uuid,release_ref uuid,v date,known_at timestamptz)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE edition adm.catalog_version%ROWTYPE; status text:='ready'; doc jsonb; at_time timestamptz;
++ perm text:=CASE WHEN task='catalog' THEN 'publish' ELSE 'read' END;
++BEGIN
++ -- Full catalog bodies include private operational data and are for editors.
++ PERFORM adm.authorize(t,perm,o,k,task,k::text);
++ PERFORM adm.ensure(EXISTS(SELECT FROM adm.campaign WHERE id=k AND org=o),'missing_scope');
++ at_time:=coalesce(known_at,statement_timestamp());
++ PERFORM adm.ensure(v IS NOT NULL AND isfinite(v) AND isfinite(at_time) AND at_time<=clock_timestamp(),
++   'invalid_catalog_slice');
++ SELECT x.* INTO edition
++ FROM adm.catalog_version x
++ WHERE x.c=k AND x.valid_from<=v AND v<x.valid_to AND x.recorded_at<=at_time
++   AND (release_ref IS NULL OR x.release_id=release_ref)
++ ORDER BY x.version DESC LIMIT 1;
++ IF NOT FOUND THEN
++   status:='unknown';
++ ELSIF NOT EXISTS(SELECT FROM pub.release_activation s WHERE s.id=edition.activation
++             AND s.activated_at<=at_time AND (s.deactivated_at IS NULL OR at_time<s.deactivated_at))
++   OR EXISTS(SELECT FROM jsonb_array_elements(edition.document->'proofs') p
++                 WHERE (p->>'expires')::timestamptz<=at_time)
++   OR (edition.document->>'academic_release' IS NOT NULL AND NOT EXISTS(
++       SELECT FROM pub.release_activation s WHERE s.release_id=(edition.document->>'academic_release')::uuid
++       AND s.scope_org_id=o AND s.channel='academic' AND s.activated_at<=at_time
++       AND (s.deactivated_at IS NULL OR at_time<s.deactivated_at)))
++ THEN status:='stale';
++ ELSIF task='catalog' THEN doc:=edition.document;
++ ELSIF task='tuition' THEN
++   SELECT jsonb_agg(x||jsonb_build_object('amount',x->>'amount','admission_year',edition.document->'year')
++          ORDER BY x->>'period',x->>'currency') INTO doc
++   FROM jsonb_array_elements(edition.document->'prices') x WHERE x->>'pool'=ref::text;
++ ELSIF task='deadline' THEN
++   SELECT CASE WHEN count(*)=1 THEN jsonb_agg(x)->0 END INTO doc
++   FROM jsonb_array_elements(edition.document->'stages') x WHERE x->>'id'=ref::text;
++ END IF;
++ IF status='ready' AND doc IS NULL THEN status:='unknown'; END IF;
++ PERFORM adm.authorize(t,perm,o,k,task,k::text);
++ RETURN jsonb_build_object('task',task,'status',status,'value',doc,'V',v,'K',at_time,
++     'algorithm_version','adm-20','computed_at',clock_timestamp(),'revision',edition.version,
++     'missing',CASE WHEN status='unknown' THEN jsonb_build_array(task) ELSE '[]'::jsonb END,
++     'reasons',CASE WHEN status<>'ready' THEN jsonb_build_array(status) ELSE '[]'::jsonb END,
++     'release_ref',edition.release_id,'activation',edition.activation,'version',edition.version,
++     'digest',edition.digest,'evidence_refs',CASE WHEN edition.c IS NULL THEN '[]'::jsonb
++       ELSE jsonb_build_array(edition.observation,edition.decision) END);
++END $$;
+diff --git a/backend/db_v2/andromeda_db2/sql/0020_identity.sql b/backend/db_v2/andromeda_db2/sql/0020_identity.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..69e5db4fd6948f1ac33aca4a4f911a8152648813
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0020_identity.sql
+@@ -0,0 +1,158 @@
++CREATE TABLE adm.person (
++ id uuid PRIMARY KEY, org uuid NOT NULL REFERENCES core.organization(id),
++ kind text NOT NULL DEFAULT 'adm_person' CHECK(kind='adm_person'),
++ decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ FOREIGN KEY(kind,id) REFERENCES idn.identity(entity_kind,entity_id)
++);
++CREATE TABLE adm.application_link (
++ c uuid REFERENCES adm.campaign, event uuid, version bigint,
++ application_id uuid NOT NULL, person_id uuid NOT NULL REFERENCES adm.person,
++ valid_from timestamptz NOT NULL, valid_to timestamptz NOT NULL,
++ recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
++ observation uuid NOT NULL REFERENCES prv.observation(id),
++ decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ PRIMARY KEY(c,event,version), FOREIGN KEY(c,event) REFERENCES adm.application(c,event),
++ CHECK(version>0 AND isfinite(valid_from) AND isfinite(valid_to) AND valid_from<valid_to)
++);
++SELECT ext._protect('adm.person');
++SELECT ext._protect('adm.application_link');
++
++-- IDN keeps the generic registry and lineage. ADM supplies the owning scope
++-- of its private pseudonyms and never exposes them through the public SDK.
++CREATE OR REPLACE FUNCTION ext._module(kind text) RETURNS text
++LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
++ SELECT CASE WHEN $1='adm_person' THEN 'admission'
++   WHEN left($1,4)='ext_' THEN (SELECT t.channel FROM ext.domain_type t WHERE t.kind=$1)
++   ELSE 'academic' END
++$$;
++CREATE OR REPLACE FUNCTION ext.owner_orgs(p_kind text,p_entity_id uuid) RETURNS uuid[]
++LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
++BEGIN
++ IF p_kind='adm_person' THEN RETURN ARRAY(SELECT org FROM adm.person WHERE id=p_entity_id); END IF;
++ IF left(p_kind,4)<>'ext_' THEN RETURN prv.canonical_owner_orgs(p_kind,p_entity_id); END IF;
++ RETURN ARRAY(SELECT DISTINCT owner_id FROM ext.revision r,
++      LATERAL unnest(r.owners) owner_id WHERE r.kind=p_kind AND r.entity_id=p_entity_id ORDER BY owner_id);
++END $$;
++
++CREATE FUNCTION adm.own_split_person() RETURNS trigger LANGUAGE plpgsql
++SET search_path=pg_catalog,pg_temp AS $$
++BEGIN
++ INSERT INTO adm.person(id,org,decision)
++ SELECT NEW.entity_id,c.organization_id,c.decision_id
++ FROM idn.identity_change c WHERE c.id=NEW.change_id AND c.change_kind='split';
++ RETURN NEW;
++END $$;
++CREATE TRIGGER adm_split_target AFTER INSERT ON idn.identity_change_target
++ FOR EACH ROW WHEN(NEW.entity_kind='adm_person') EXECUTE FUNCTION adm.own_split_person();
++
++-- The reverse operation's recorded time closes the original edge in the
++-- knowledge dimension. Current IDN status alone would erase old answers.
++CREATE FUNCTION adm.person_edges(o uuid,anchor uuid,v timestamptz,k timestamptz)
++RETURNS TABLE(source uuid,target uuid,kind text,change_id uuid)
++LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
++ WITH RECURSIVE graph AS (
++   SELECT r.from_id,r.to_id,r.relation_kind,r.change_id
++   FROM idn.identity_redirect r JOIN idn.identity_change c ON c.id=r.change_id
++   JOIN adm.person p ON p.id=r.from_id AND p.org=o
++   JOIN adm.person q ON q.id=r.to_id AND q.org=o
++   LEFT JOIN idn.identity_change u ON u.id=c.reverted_by_change_id
++   WHERE r.from_kind='adm_person' AND r.to_kind=r.from_kind AND c.organization_id=o
++     AND c.recorded_at<=k AND r.valid_from<=v
++     AND (r.valid_to IS NULL OR v<r.valid_to OR u.recorded_at>k)
++ ), path(id) AS (
++   SELECT anchor
++   UNION
++   SELECT e.to_id FROM path p JOIN graph e ON e.from_id=p.id
++ )
++ SELECT g.from_id,g.to_id,g.relation_kind,g.change_id FROM graph g JOIN path p ON p.id=g.from_id
++$$;
++
++CREATE FUNCTION adm.person_targets(o uuid,anchor uuid,v timestamptz,k timestamptz)
++RETURNS uuid[] LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
++ WITH edges AS MATERIALIZED (SELECT * FROM adm.person_edges(o,anchor,v,k)), nodes AS (
++   SELECT p.id FROM adm.person p JOIN idn.identity i ON i.entity_id=p.id AND i.entity_kind=p.kind
++   JOIN gov.editorial_decision d ON d.id=p.decision
++   WHERE p.id=anchor AND p.org=o AND greatest(i.created_at,d.recorded_at)<=k
++   UNION SELECT target FROM edges
++ )
++ SELECT ARRAY(SELECT n.id FROM nodes n WHERE NOT EXISTS(SELECT FROM edges e WHERE e.source=n.id) ORDER BY 1)
++$$;
++
++CREATE FUNCTION adm.application_at(k uuid,e uuid,v timestamptz,known_at timestamptz)
++RETURNS adm.application_link LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
++ SELECT x FROM adm.application_link x
++ WHERE x.c=k AND x.event=e AND x.valid_from<=v AND v<x.valid_to AND x.recorded_at<=known_at
++ ORDER BY x.version DESC LIMIT 1
++$$;
++
++CREATE FUNCTION adm.identity_at(t text,o uuid,k uuid,e uuid,v timestamptz,known_at timestamptz)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' AS $$
++DECLARE x adm.application_link; targets uuid[]; branched boolean;
++BEGIN
++ PERFORM adm.authorize(t,'publish',o,k,'identity_history',k::text);
++ PERFORM adm.ensure(EXISTS(SELECT FROM adm.campaign WHERE id=k AND org=o),'missing_scope');
++ PERFORM adm.ensure(isfinite(v) AND isfinite(known_at) AND known_at<=clock_timestamp(),'invalid_identity_slice');
++ x:=adm.application_at(k,e,v,known_at);
++ targets:=adm.person_targets(o,x.person_id,v,known_at);
++ branched:=EXISTS(SELECT FROM adm.person_edges(o,x.person_id,v,known_at) g
++    GROUP BY g.source HAVING count(DISTINCT g.target)>1);
++ PERFORM adm.authorize(t,'publish',o,k,'identity_history',k::text);
++ RETURN jsonb_build_object('status',CASE WHEN branched THEN 'identity_review'
++     WHEN cardinality(targets)=0 THEN 'unknown' WHEN cardinality(targets)=1 THEN 'ready'
++     ELSE 'identity_review' END,'application',x.application_id,
++     'person',CASE WHEN cardinality(targets)=1 AND NOT branched THEN targets[1] END,'targets',targets,
++     'version',x.version,'decision',x.decision,'V',v,'K',known_at);
++END $$;
++
++-- Existing campaigns keep the 0019 model until the first approved link.
++CREATE VIEW adm.application_identity WITH (security_invoker=true) AS
++ SELECT a.c,a.event,x.application_id,x.person_id anchor,x.version,p.ids targets,
++        CASE WHEN cardinality(p.ids)=1 AND NOT EXISTS(
++          SELECT FROM adm.person_edges(c.org,x.person_id,s.cutoff,clock_timestamp()) g
++          GROUP BY g.source HAVING count(DISTINCT g.target)>1
++        ) THEN p.ids[1] END person
++ FROM adm.application a JOIN adm.campaign c ON c.id=a.c
++ JOIN adm.campaign_stage s ON s.c=c.id AND s.action='apply'
++ LEFT JOIN LATERAL adm.application_at(a.c,a.event,s.cutoff,clock_timestamp()) x ON true
++ CROSS JOIN LATERAL (SELECT adm.person_targets(c.org,x.person_id,s.cutoff,clock_timestamp()) ids) p
++ WHERE EXISTS(SELECT FROM adm.application_link z WHERE z.c=a.c);
++
++CREATE OR REPLACE VIEW adm.effective_packet WITH (security_invoker=true) AS
++ SELECT p.c,p.channel,p.seq,p.event,p.parents,p.person original_person,
++    CASE WHEN i.c IS NOT NULL THEN i.person WHEN d.seq IS NULL THEN p.person
++      ELSE adm.resolve_external(p.c,p.channel,'application',d.external_application,p.occurred_at,z.rev) END person
++ FROM adm.packet p JOIN adm.campaign z ON z.id=p.c LEFT JOIN adm.delivery d USING(c,channel,seq)
++ LEFT JOIN adm.application_identity i ON (i.c,i.event)=(p.c,p.event);
++
++CREATE FUNCTION adm.register_person(a adm.campaign,j jsonb,d uuid) RETURNS uuid
++LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
++DECLARE person_id uuid:=(j->>'person')::uuid;
++BEGIN
++ PERFORM adm.ensure(j-ARRAY['campaign','operation','person']='{}' AND person_id IS NOT NULL,'invalid_person');
++ INSERT INTO idn.identity(entity_kind,entity_id) VALUES('adm_person',person_id);
++ INSERT INTO adm.person(id,org,decision) VALUES(person_id,a.org,d);
++ RETURN person_id;
++END $$;
++
++CREATE FUNCTION adm.register_link(a adm.campaign,j jsonb,obs uuid,d uuid,next_rev bigint) RETURNS uuid
++LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
++DECLARE e uuid:=(j->>'event')::uuid; app uuid:=(j->>'application')::uuid;
++ p uuid:=(j->>'person')::uuid; valid_start timestamptz; valid_end timestamptz;
++ previous adm.application_link;
++BEGIN
++ PERFORM adm.ensure(j-ARRAY['campaign','operation','event','application','person',
++  'valid_from','valid_to','predecessor']='{}' AND j ? 'predecessor'
++  AND j->>'valid_from' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++  AND j->>'valid_to' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++  AND (a.last_commit IS NULL OR a.blocked)
++  AND EXISTS(SELECT FROM adm.mandate m WHERE m.c=a.id AND cardinality(m.members)=1)
++  AND EXISTS(SELECT FROM adm.person x WHERE x.id=p AND x.org=a.org),'identity_scope_mismatch');
++ valid_start:=(j->>'valid_from')::timestamptz; valid_end:=(j->>'valid_to')::timestamptz;
++ SELECT * INTO previous FROM adm.application_link WHERE c=a.id AND event=e ORDER BY version DESC LIMIT 1;
++ PERFORM adm.ensure(previous.version IS NOT DISTINCT FROM (j->>'predecessor')::bigint
++   AND (previous.application_id IS NULL OR previous.application_id=app),'identity_version_conflict');
++ INSERT INTO adm.application_link(c,event,version,application_id,person_id,valid_from,valid_to,observation,decision)
++ VALUES(a.id,e,next_rev,app,p,valid_start,valid_end,obs,d);
++ RETURN app;
++END $$;
+diff --git a/backend/db_v2/tests/pg16-contract.json b/backend/db_v2/tests/pg16-contract.json
+index 02122b0f6f5d840214b95aa07e9e81646c8affc1..b00b4f4c7455ff4c069145052077fbd08b5ff810 100644
+--- a/backend/db_v2/tests/pg16-contract.json
++++ b/backend/db_v2/tests/pg16-contract.json
+@@ -8,10 +8,14 @@
+   "adm.allocation_relation c allocation_relation_kind_check": "CHECK ((kind = ANY (ARRAY['disjoint'::text, 'partial'::text, 'subset'::text, 'equal'::text, 'unknown'::text])))",
+   "adm.allocation_relation i allocation_relation_pkey": "CREATE UNIQUE INDEX allocation_relation_pkey ON adm.allocation_relation USING btree (c, a, b)",
+   "adm.application i application_pkey": "CREATE UNIQUE INDEX application_pkey ON adm.application USING btree (c, event)",
++  "adm.application_link c application_link_check": "CHECK (((version > 0) AND isfinite(valid_from) AND isfinite(valid_to) AND (valid_from < valid_to)))",
++  "adm.application_link i application_link_pkey": "CREATE UNIQUE INDEX application_link_pkey ON adm.application_link USING btree (c, event, version)",
+   "adm.assignment i assignment_pkey": "CREATE UNIQUE INDEX assignment_pkey ON adm.assignment USING btree (c, cert, person)",
+   "adm.attestation c attestation_last_seq_check": "CHECK ((last_seq >= 0))",
+   "adm.attestation c attestation_manifest_check": "CHECK ((manifest ~ '^[0-9a-f]{64}$'::text))",
+   "adm.attestation i attestation_pkey": "CREATE UNIQUE INDEX attestation_pkey ON adm.attestation USING btree (c, channel)",
++  "adm.benefit_bundle c benefit_bundle_effects_check": "CHECK (((jsonb_typeof(effects) = 'array'::text) AND (jsonb_array_length(effects) > 0)))",
++  "adm.benefit_bundle i benefit_bundle_pkey": "CREATE UNIQUE INDEX benefit_bundle_pkey ON adm.benefit_bundle USING btree (c, right_id, pool, basis)",
+   "adm.binding c binding_check": "CHECK ((isfinite(valid_from) AND isfinite(valid_to) AND (valid_from < valid_to)))",
+   "adm.binding c binding_check1": "CHECK (((version > 0) AND ((predecessor IS NULL) OR (predecessor < version))))",
+   "adm.binding c binding_external_id_check": "CHECK ((length(external_id) > 0))",
+@@ -27,6 +31,10 @@
+   "adm.campaign_stage c campaign_stage_check": "CHECK (((cutoff IS NOT NULL) = ((local_time IS NOT NULL) AND (inclusive IS NOT NULL))))",
+   "adm.campaign_stage i campaign_stage_c_action_key": "CREATE UNIQUE INDEX campaign_stage_c_action_key ON adm.campaign_stage USING btree (c, action)",
+   "adm.campaign_stage i campaign_stage_pkey": "CREATE UNIQUE INDEX campaign_stage_pkey ON adm.campaign_stage USING btree (c, id)",
++  "adm.catalog_version c catalog_version_check": "CHECK (((version >= 0) AND isfinite(valid_from) AND isfinite(valid_to) AND (valid_from < valid_to)))",
++  "adm.catalog_version c catalog_version_check1": "CHECK (((jsonb_typeof(document) = 'object'::text) AND (digest ~ '^[0-9a-f]{64}$'::text)))",
++  "adm.catalog_version i catalog_version_c_activation_key": "CREATE UNIQUE INDEX catalog_version_c_activation_key ON adm.catalog_version USING btree (c, activation)",
++  "adm.catalog_version i catalog_version_pkey": "CREATE UNIQUE INDEX catalog_version_pkey ON adm.catalog_version USING btree (c, version)",
+   "adm.certificate i certificate_c_input_rev_key": "CREATE UNIQUE INDEX certificate_c_input_rev_key ON adm.certificate USING btree (c, input_rev)",
+   "adm.certificate i certificate_pkey": "CREATE UNIQUE INDEX certificate_pkey ON adm.certificate USING btree (c, id)",
+   "adm.channel i channel_pkey": "CREATE UNIQUE INDEX channel_pkey ON adm.channel USING btree (c, id)",
+@@ -69,6 +77,8 @@
+   "adm.packet c packet_seq_check": "CHECK ((seq > 0))",
+   "adm.packet i adm_packet_event": "CREATE INDEX adm_packet_event ON adm.packet USING btree (c, event)",
+   "adm.packet i packet_pkey": "CREATE UNIQUE INDEX packet_pkey ON adm.packet USING btree (c, channel, seq)",
++  "adm.person c person_kind_check": "CHECK ((kind = 'adm_person'::text))",
++  "adm.person i person_pkey": "CREATE UNIQUE INDEX person_pkey ON adm.person USING btree (id)",
+   "adm.preference c preference_bonus_check": "CHECK ((bonus >= 0))",
+   "adm.preference c preference_priority_check": "CHECK (((priority >= 1) AND (priority <= 10000)))",
+   "adm.preference i preference_pkey": "CREATE UNIQUE INDEX preference_pkey ON adm.preference USING btree (c, event, pool, basis)",
+diff --git a/backend/db_v2/tests/test_adm_0020.py b/backend/db_v2/tests/test_adm_0020.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9db548bf49246f013dfaa5f57c131993479effd0
+--- /dev/null
++++ b/backend/db_v2/tests/test_adm_0020.py
+@@ -0,0 +1,227 @@
++"""Exercise contract 1.0 known-time queries and reviewed IDN through real roles."""
++
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import ExitStack
++from dataclasses import replace
++from datetime import UTC, date, datetime
++from time import monotonic, sleep
++from uuid import uuid4
++
++import psycopg
++import pytest
++from auth_helpers import seed_provenance
++from test_0512_legacy import _upgrade
++from test_0512_legacy import legacy as legacy  # noqa: PLC0414
++from test_adm import Lab, application, manifest, u
++from test_adm import lab as lab  # noqa: PLC0414
++from test_adm_0019 import (
++    CUT,
++    END,
++    START,
++    attest,
++    bind,
++    delivery,
++    load_stream,
++    mandate,
++    record,
++)
++
++from andromeda_db2.adm import catalog_item
++
++
++def now(lab):
++    return lab.editor.connection.execute("SELECT clock_timestamp()").fetchone()[0]
++
++
++def scenario_identity(lab, *, overlap=False):
++    catalog = manifest(lab.org)
++    catalog["resources"][0]["capacity"] = catalog["allocations"][0]["quantity"] = 2
++    catalog["quotas"][0].update(lo=1, hi=2)
++    catalog["bases"][1]["effect"] = "standard"
++    lab.setup(catalog)
++    mandate(lab)
++    first, second = application(501, 6, 90), application(502, 6, 80)
++    if not overlap:
++        second["preferences"][0].update(pool=u(7), basis=u(27), priority=2)
++    entries = []
++    for index, row in enumerate((first, second), 1):
++        person = row["person"]
++        record(lab, "person", person=person)
++        values = {**delivery(row), "seq": str(index), "version": str(index),
++                  "application": "A" + str(index), "event": "E" + str(index)}
++        bind(lab, "application", values["application"], person)
++        bind(lab, "event", values["event"], row["event"])
++        entries.append(values)
++    for index, row in enumerate((first, second), 1):
++        rev = lab.reader.read("balance")["revision"]
++        assert lab.packet(row, index, rev)["status"] == "accepted"
++        link(lab, row, u(600 + index))
++    rev = lab.reader.read("balance")["revision"]
++    lab.seal(40, 2, rev)
++    lab.seal(41, 0, rev + 1)
++    attest(lab, 40, entries)
++    attest(lab, 41, [])
++    return first, second
++
++
++def link(lab, row, app, *, person=None, predecessor=None):
++    return record(
++        lab, "application_link", event=row["event"], application=app,
++        person=person or row["person"], valid_from=START, valid_to=END, predecessor=predecessor,
++    )
++
++
++def idn(lab, operation, *params):
++    decision = seed_provenance(
++        lab.db, lab.owner, lab.org["roles"], decision_kind=operation
++    )["decision_id"]
++    args = (lab.editor.token, lab.owner, *params, decision, datetime.fromisoformat(START), uuid4().hex)
++    sql = {
++        "merge": "SELECT idn.merge_identity(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
++        "split": "SELECT idn.split_identity(%s,%s,%s,%s,%s::uuid[],%s,%s,%s)",
++        "unmerge": "SELECT idn.unmerge_identity(%s,%s,%s,%s,%s,%s)",
++    }
++    return lab.editor.connection.execute(sql[operation], args).fetchone()[0]
++
++
++def test_catalog_bitemporal_and_release(lab):
++    catalog = manifest(lab.org)
++    lab.setup(catalog)
++    initial_k = now(lab)
++    first = lab.editor.query("catalog", valid_on=date(2026, 8, 1), known_at=initial_k)
++    assert first["status"] == "ready" and first["value"] == catalog
++    assert lab.editor.query("catalog", valid_on=date(2026, 8, 2), known_at=initial_k)["status"] == "unknown"
++    with pytest.raises(psycopg.errors.InsufficientPrivilege):
++        lab.reader.query("catalog", valid_on=date(2026, 8, 1), known_at=initial_k)
++    revised = {"offerings": [], "links": [], "relations": [], **catalog,
++               "title": "Amended", "valid_from": "2026-07-01", "valid_to": "2026-09-01"}
++    revised["prices"] = [{**catalog["prices"][0], "state": "known", "amount": 425_000.50}]
++    prov, raw = lab.evidence(revised)
++    altered = catalog_item(revised, raw, prov["observation_id"], prov["decision_id"])
++    # The fixture publishes a fresh typed entry. The catalog observation and
++    # accepted digest must occur in the same activation as that entry.
++    altered = replace(altered, key=altered.key + "-updated")
++    lab.writer.write([altered])
++    release = lab.publish("ext_adm_catalog", "catalog-new")
++    keys = {"observation": prov["observation_id"], "decision": prov["decision_id"]}
++    accepted = lab.reviewer.command("catalog_version", "amend", 0, **keys)
++    assert accepted["ref"] == str(release)
++    assert lab.reviewer.command("catalog_version", "amend", 0, **keys) == accepted
++    latest = lab.editor.query("catalog", valid_on=date(2026, 8, 24))
++    assert latest["status"] == "ready" and latest["value"]["title"] == "Amended"
++    latest_price = lab.reader.query("tuition", u(6), valid_on=date(2026, 8, 24))
++    assert latest_price["value"][0]["amount"] == "425000.5"
++    old_price = lab.reader.query("tuition", u(6), valid_on=date(2026, 8, 1), known_at=initial_k)
++    assert old_price["value"][0]["state"] == "unknown"
++    assert lab.editor.query("catalog", valid_on=date(2026, 9, 1))["status"] == "unknown"
++    replayed = lab.editor.query("catalog", valid_on=date(2026, 8, 1), known_at=initial_k)
++    assert replayed.pop("computed_at") and first.pop("computed_at") and replayed == first
++    assert lab.editor.query("catalog", valid_on=date(2026, 8, 1), release=first["release_ref"])["status"] == "stale"
++    assert lab.editor.prepare()[1]["status"] == "source_changed"
++
++
++def test_idn_merge_multiple_applications_and_unmerge(lab):
++    first, second = scenario_identity(lab)
++    cut = datetime.fromisoformat(CUT)
++    before_k = now(lab)
++    before = lab.editor.identity(first["event"], valid_at=cut, known_at=before_k)
++    assert before["person"] == first["person"]
++    kind = "adm_person"
++    merged = idn(lab, "merge", kind, first["person"], kind, second["person"])
++    merge_k = now(lab)
++    current = lab.editor.identity(first["event"], valid_at=cut, known_at=merge_k)
++    assert current["person"] == second["person"] and current["application"] == before["application"]
++    rev, proposal = lab.editor.prepare()
++    assert proposal["status"] == "candidate" and len(proposal["projection"]) == 2
++    assert {row[0] for row in proposal["projection"]} == {second["person"]}
++    assert len(proposal["plan"]) == 1
++    assert lab.editor.certify(proposal)["status"] == "certified"
++    dec = seed_provenance(
++        lab.db, lab.owner, lab.org["roles"], decision_kind="unmerge"
++    )["decision_id"]
++    payload = {field: proposal[field] for field in ("projection", "plan", "stamp")}
++    pid = lab.editor.connection.info.backend_pid
++    with ThreadPoolExecutor(max_workers=1) as pool, lab.db.connect("editor") as changing:
++        changing.execute("SELECT pg_advisory_xact_lock(hashtextextended('idn:identity:mutation',0))")
++        waiting = pool.submit(lab.editor.command, "commit", "outdated", rev, **payload)
++        try:
++            until = monotonic() + 8
++            while not lab.reader.connection.execute(
++                "SELECT EXISTS(SELECT FROM pg_locks WHERE locktype='advisory' AND NOT granted AND pid=%s)",
++                (pid,),
++            ).fetchone()[0]:
++                assert monotonic() < until, "commit did not wait for IDN"
++                sleep(0.01)
++            changing.execute("SELECT idn.unmerge_identity(%s,%s,%s,%s,%s,%s)", (
++                lab.editor.token, lab.owner, merged["change_id"], dec,
++                datetime(2026, 7, 1, tzinfo=UTC), "reverse",
++            ))
++            changing.commit()
++        finally:
++            changing.rollback()
++        assert waiting.result(timeout=10)["status"] == "stale"
++    assert lab.editor.identity(first["event"], valid_at=cut, known_at=merge_k) == current
++    assert lab.editor.identity(first["event"], valid_at=cut, known_at=now(lab))["person"] == first["person"]
++    rev, proposal = lab.editor.prepare()
++    issued = lab.editor.commit("current", rev, proposal)
++    assert issued["status"] == "published" and len(proposal["plan"]) == 2
++    assert lab.editor.read("certificate", issued["certificate"])["snapshot"]["identity"]
++
++
++def test_idn_split_requires_application_decision(lab):
++    first, second = scenario_identity(lab, overlap=True)
++    kind = "adm_person"
++    idn(lab, "merge", kind, first["person"], kind, second["person"])
++    assert lab.editor.prepare()[1]["status"] == "identity_review"
++    # Separate scope with an unresolved split on an unrelated source.
++    source = u(503)
++    record(lab, "person", person=source)
++    moved = link(lab, first, u(601), person=source,
++                 predecessor=lab.editor.identity(first["event"], valid_at=datetime.fromisoformat(CUT),
++                                                 known_at=now(lab))["version"])
++    idn(lab, "split", kind, source, [u(504), u(505)])
++    current = lab.editor.identity(first["event"], valid_at=datetime.fromisoformat(CUT), known_at=now(lab))
++    assert current["status"] == "identity_review" and current["targets"] == [u(504), u(505)]
++    assert lab.editor.prepare()[1]["status"] == "identity_review"
++    link(lab, first, u(601), person=u(504), predecessor=moved["revision"])
++    assert lab.editor.prepare()[1]["status"] == "candidate"
++
++
++def test_combined_right_agrees_with_sql(lab):
++    lab.setup()
++    mandate(lab)
++    statement = application(101, 7, 90)
++    statement["preferences"][0]["bonus"] = 0
++    statement["scores"] = [s for s in statement["scores"] if s["exam"] != u(10)]
++    attrs = {"right_id": u(4), "pool": u(7), "basis": u(27), "valid_from": START, "valid_to": END}
++    with pytest.raises(psycopg.errors.InvalidParameterValue, match="incompatible_slot_effects"):
++        record(lab, "benefit_bundle", **attrs, effects=[
++            {"effect": "exempt", "slot": 2}, {"effect": "hundred", "slot": 2},
++        ])
++    assert record(lab, "benefit_bundle", **attrs, effects=[
++        {"effect": "exempt", "slot": 2}, {"effect": "hundred", "slot": 1},
++        {"effect": "bonus", "points": 7}, {"effect": "bonus", "points": 5},
++    ])["status"] == "accepted"
++    load_stream(lab, statement)
++    rev, plan = lab.editor.prepare()
++    assert plan["status"] == "candidate"
++    assert plan["objective"] == [1, 200, -1]
++    assert lab.editor.certify(plan)["status"] == "certified"
++    assert lab.editor.commit("bundle", rev, plan)["status"] == "published"
++
++
++def test_upgrade_preserves_0019_release_and_registry(legacy):
++    _upgrade(legacy.migrator_dsn, legacy.database, "0019_adm_contract")
++    with ExitStack() as stack:
++        seed = Lab(legacy, stack)
++        seed.ready()
++        rev, plan = seed.editor.prepare()
++        result = seed.editor.commit("previous", rev, plan)
++        saved = seed.editor.read("certificate", result["certificate"])
++        historical_k = now(seed)
++    _upgrade(legacy.migrator_dsn, legacy.database, "head")
++    with legacy.connect("editor", autocommit=True) as conn:
++        editor = replace(seed.editor, connection=conn)
++        assert editor.query("catalog", valid_on=date(2026, 8, 1), known_at=historical_k)["status"] == "ready"
++        assert editor.read("certificate", result["certificate"]) == saved
++        assert editor.commit("previous", rev, plan) == result
+diff --git a/backend/db_v2/tests/test_m6_deployment.py b/backend/db_v2/tests/test_m6_deployment.py
+index 96f2fa7068bc3360bd106837305123d7ba7f93e1..99a9549b5709508ce0f70bb3eb5b0cd207a56026 100644
+--- a/backend/db_v2/tests/test_m6_deployment.py
++++ b/backend/db_v2/tests/test_m6_deployment.py
+@@ -88,7 +88,7 @@ def test_clean_deploy_reproducible_schema_and_repeat_migration(template_cluster)
+                 versions = [r[0] for r in conn.execute(
+                     "SELECT version_num FROM db2_meta.alembic_version_db2 ORDER BY version_num"
+                 ).fetchall()]
+-                assert versions == ["0019_adm_contract"], versions
++                assert versions == ["0020_adm_temporal"], versions
+                 # app roles have no direct table privileges; PUBLIC has no function execute
+                 leaked = conn.execute(
+                     """
+diff --git a/backend/db_v2/tests/test_remediation_orm_contract.py b/backend/db_v2/tests/test_remediation_orm_contract.py
+index afffb2b3cb17bade98293db6d3b61a096eb376a1..9e51947c78884223001408dc98a552feb6e71952 100644
+--- a/backend/db_v2/tests/test_remediation_orm_contract.py
++++ b/backend/db_v2/tests/test_remediation_orm_contract.py
+@@ -47,7 +47,7 @@ def test_orm_schema_contract_authority_and_alembic_guard(db):
+     assert contract["migration_chain"][11:] == [
+         "0012_extension", "0013_registry", "0014_manifest", "0015_receipts",
+         "0016_dependencies", "0017_temporal_basis", "0018_admission",
+-        "0019_adm_contract",
++        "0019_adm_contract", "0020_adm_temporal",
+     ]
+     assert contract["alembic_autogenerate"]["include_object"].endswith("autogen.include_object")
+     assert "check_constraints" in contract["sql_managed_exceptions"]

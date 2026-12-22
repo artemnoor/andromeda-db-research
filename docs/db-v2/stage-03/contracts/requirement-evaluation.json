@@ -1,0 +1,79 @@
+{
+  "contract_id": "requirement-evaluation",
+  "version": "1.0.0",
+  "status": "designed_stage03_reference_stage02_engine",
+  "mechanism": "Оценка версионируемого дерева требований AND/OR/AT_LEAST и исключений с трёхзначной логикой; совместимые исключения компонуются, приоритет разрешает только конкретный конфликт, tie/unknown -> indeterminate; результат объясним и воспроизводим по версии правила и фактам.",
+  "inputs": [
+    "rule_set_ref/version with campaign/organization/applicant_category/scope/valid_period/status/root_node/source_document",
+    "requirement tree nodes: operator AND/OR/AT_LEAST(min_count) or exam(min_score) or achievement(rule); unique ordinal siblings; acyclic single root",
+    "rule exceptions: exception_kind waive/replace/lower_minimum/add_condition, target_scope/node, applicability_condition, added_condition_expression, priority, valid_period, status, category, source",
+    "requirement facts typed with value/status observed_at/evidence; exempt fact statuses; as_of evaluation time"
+  ],
+  "outputs": [
+    "result_status eligible/not_eligible/indeterminate; explanation/trace; applied_exceptions ordered/deterministic",
+    "binding rule_set version, facts refs/digests, algorithm_version, computed_at",
+    "reproducible result for old version/facts; no legal guarantee claim"
+  ],
+  "preconditions": [
+    "rule set/tree valid shape and published; evaluation uses exactly one version",
+    "facts have explicit status satisfied/not_satisfied/unknown/not_applicable; string values not coerced to bool",
+    "exception valid_period contains as_of; rule_set/campaign/category match; expired/future/other rule sets excluded",
+    "no arbitrary code execution in expression fields; DSL operators limited to AND/OR/AT_LEAST and typed conditions"
+  ],
+  "postconditions": [
+    "compatible exceptions compose (e.g., waive X + add_condition Y; waive different nodes; lower different nodes; identical waive/replace); add_condition ANDed with result",
+    "conflict defined per target/operation: replace+lower_minimum, replace+waive, waive+lower_minimum same node, differing lower values or replacements same node; priority resolves only that component; lower effects discarded only inside conflict component",
+    "top conflict tie at equal priority -> indeterminate reason exception_priority_tie independent of input order; unknown applicability of independent exception -> indeterminate; unknown condition not false; low-priority unknown conflicting doesn't block higher-priority winner",
+    "unknown fact -> indeterminate, never not_eligible/eligible; result explanation includes applied exceptions/trace; recomputation from same rule/facts matches"
+  ],
+  "invariants": [
+    "INV-ADM-003",
+    "INV-ADM-004",
+    "INV-TMP-001",
+    "INV-TMP-002",
+    "INV-UNC-001",
+    "INV-UNC-002"
+  ],
+  "allowed_errors": [
+    "invalid_rule_tree",
+    "missing_rule_version",
+    "unknown_fact",
+    "exception_priority_tie",
+    "unknown_exception_applicability",
+    "incompatible_exception_effect",
+    "unknown_condition",
+    "invalid_scope"
+  ],
+  "idempotency": {
+    "key": "rule_set_id/version + facts digests + as_of + algorithm_version",
+    "replay_same_payload": "same result/explanation; save snapshot optional/cache",
+    "rule/fact change": "new evaluation; old version reproducible from old rule/facts"
+  },
+  "concurrency": {
+    "isolation": "rule version immutable; facts/version pinned per evaluation",
+    "locks": "new rule version publishing transaction; no mutation of published rules/nodes",
+    "stale": "if rule/facts change, stale evaluation marked stale; not shown as current"
+  },
+  "provenance_evidence": [
+    "source_document_ref document edition/fragment",
+    "rule version/digest",
+    "facts evidence_refs/observed_at",
+    "applied exceptions/priority/trace",
+    "algorithm_version"
+  ],
+  "required_tests": [
+    "Stage02 fixture requirements 17 cases + BMSTU real tree",
+    "independent waive + add_condition",
+    "priority only conflict; tie indeterminate",
+    "unknown condition/fact",
+    "expired/future exception",
+    "wrong category/rule_set isolated",
+    "old rule version replay"
+  ],
+  "references": [
+    "db-v2/stage-02/validation/requirement_engine.py",
+    "db-v2/stage-02/ADR/ADR-012-exception-composition.md",
+    "db-v2/stage-03/admission-architecture.md"
+  ],
+  "notes": "No universal rule language/Rule DSL selected beyond typed tree + expression schema; arbitrary code forbidden."
+}

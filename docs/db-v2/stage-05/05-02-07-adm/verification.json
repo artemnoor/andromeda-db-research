@@ -1,0 +1,255 @@
+{
+  "stage": "05.2.7",
+  "date": "2026-12-22",
+  "base": "d44e99cfb03c4ede425a62b6b58b6817c1970bb4",
+  "baseline_tree": "66f7397173eb227cf1b77522b7031e37c7028af1",
+  "migration": "0022_adm_exam_evidence",
+  "package": "0.3.0.dev5",
+  "python": "3.11.9",
+  "postgres": "16.12",
+  "contract": "ADM 1.0",
+  "scope": "Official documents of three additional universities. Sampled subject and finance rules. Disposable PostgreSQL and synthetic applications. No production.",
+  "complete_conformance": false,
+  "remaining": "coverage.md",
+  "pinned_sources": 16,
+  "tests": {
+    "baseline": "41 passed in 161.18s (0:02:41)",
+    "reproduced": "3 failed in 18.61s",
+    "fixed_exam_regressions": "3 passed in 18.88s",
+    "collection": "467 tests collected in 4.26s",
+    "shards": [
+      "156 passed in 557.26s (0:09:17)",
+      "156 passed in 611.33s (0:10:11)",
+      "155 passed in 537.36s (0:08:57)"
+    ],
+    "contract": "12 passed in 2.81s",
+    "wheel": "15 passed, 2 deselected in 99.50s (0:01:39)",
+    "sdk": "0019 PASS: catalog, review, rollback, SDK 2/3/5, replay, previous release",
+    "regression_tree": "Frozen complete patch, unchanged while tests ran."
+  },
+  "checkpoint_corpus": {
+    "routes": 119,
+    "published_slots_and_options": 461,
+    "unmapped_routes": 29,
+    "threshold_cases": 65516,
+    "outcomes": {
+      "ineligible": 51984,
+      "eligible": 2264,
+      "indeterminate": 11268
+    },
+    "price": {
+      "known": 73,
+      "scope_refused": 148,
+      "unknown": 1
+    },
+    "deadline": {
+      "missing_precision": 6,
+      "boundary_assertions": 60,
+      "scoped_instants": 10
+    },
+    "seats": {
+      "observed_totals": 56,
+      "budget_missing": 20
+    },
+    "merit_sample": 7,
+    "version_trials": {
+      "04.05.01": {
+        "physics_40_status": "indeterminate",
+        "source_variants": [
+          "eligible",
+          "ineligible"
+        ]
+      },
+      "18.03.01": {
+        "physics_40_before": "eligible",
+        "physics_40_after": "ineligible",
+        "valid_from": "2026-03-01"
+      }
+    }
+  },
+  "pg_document_scenarios": {
+    "package": "0.3.0.dev5",
+    "corpus_sha256": "ef89eaa1d96fffb65c02b11e693f060dbfe5d261c509baeb395f5f63cb98b390",
+    "campaigns": [
+      {
+        "route": "itmo-6-general",
+        "source": "itmo-exams",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "itmo-6-general",
+        "source": "itmo-exams",
+        "alternative_state": "closed",
+        "status": "certified_fixture",
+        "score": 180
+      },
+      {
+        "route": "hse-2-4",
+        "source": "hse-exams",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "hse-2-4",
+        "source": "hse-exams",
+        "alternative_state": "closed",
+        "tuition_rub": "560000",
+        "status": "certified_fixture",
+        "score": 210
+      },
+      {
+        "route": "unn-1-05.03.06-СОО-standard",
+        "source": "unn-annex2-revision",
+        "alternative_state": "unknown",
+        "status": "missing_result"
+      },
+      {
+        "route": "unn-1-05.03.06-СОО-standard",
+        "source": "unn-annex2-revision",
+        "alternative_state": "closed",
+        "status": "certified_fixture",
+        "score": 120
+      }
+    ],
+    "Q-073_guard": "deferred_non_substitutable",
+    "unn_18_03_01": {
+      "initial": "eligible",
+      "amended": "below_minimum"
+    }
+  },
+  "pitr": {
+    "postgres": "16.12",
+    "head": "0022_adm_exam_evidence",
+    "fsync": true,
+    "backup_verified": true,
+    "before_base_releases": 0,
+    "recovered_releases": 2,
+    "adm_certificate_balance_outbox_replay_equal": true,
+    "after_point_withdrawal_excluded": true,
+    "forced_archive_seconds": 0.423,
+    "entries": 15,
+    "active_payload_equal": true,
+    "digest_equal": true,
+    "verify_before_after": true,
+    "marker_on_primary": 1,
+    "marker_at_target": 0,
+    "promoted_writable": true,
+    "base_and_verify_seconds": 5.449,
+    "start_promote_and_verify_seconds": 2.893
+  },
+  "earlier_places": {
+    "held_exam_cells": 4,
+    "queries": {
+      "conflict": 4,
+      "exact": 31,
+      "indeterminate": 8,
+      "invalid_context": 6,
+      "not_applicable": 1,
+      "partial_lower_bound": 4,
+      "unknown": 3
+    },
+    "schema_matches": true,
+    "synthetic_scores": 4995,
+    "with_and_without_proof": 114
+  },
+  "earlier_corpus": {
+    "manifest_rows": 48,
+    "routes": 38,
+    "slots": 78,
+    "threshold_trials": {
+      "indeterminate": 158,
+      "not_eligible": 398,
+      "eligible": 38
+    },
+    "single_alternatives": 193,
+    "prices_and_no_extrapolation": 14,
+    "schedule_events": 171,
+    "unknown_zone_refusals": 171
+  },
+  "patches": {
+    "delta_files": 13,
+    "full_files": 63,
+    "matching_files_after_each": 63,
+    "wheel_built_from_full_patch": true,
+    "wheel_adm_tables": 49
+  },
+  "product_files_sha256": {
+    "backend/db_v2/ADM-0019.md": "52a114ae4524739ea63107b2036ceedd2d8c561830f00033d484f1f2a3068934",
+    "backend/db_v2/ADM-0020.md": "3311a2ffea28e0b419319790da94a74bf97b5a3ddcc066bc65aeb638990814bd",
+    "backend/db_v2/ADM-0021.md": "77816c48b09e690730c004c5ab7e4106d0ad4975bb6c128ac034beb852b9c2e8",
+    "backend/db_v2/ADM-0022.md": "ec507e077c79807feb3db6025fea9bc34871b89ec1e4c9ae2f67548346252e99",
+    "backend/db_v2/ADM.md": "bc3bb9b3f6bffbfcb7cd1ed887ed5988ada815bda19038cb9fe3a07296b75fc0",
+    "backend/db_v2/README.md": "7ae2abdf4a12e4d0191e22d766166faf263897b3616aa2c64cb0f066ad40702e",
+    "backend/db_v2/andromeda_db2/__init__.py": "0d565021ccce5818cd949c880f2de8eb02ca72e0ed5f04a56da7f32e603f2b16",
+    "backend/db_v2/andromeda_db2/adm/__init__.py": "01b4bca7eb33b49d799f99bd3863db624e4678f2f923d386cef61ebbe3fae6cc",
+    "backend/db_v2/andromeda_db2/adm/assessment.py": "1068f465ead2126b5e642e3d41bca107267e7384e006cda9b026b771d026a265",
+    "backend/db_v2/andromeda_db2/adm/catalog.toml": "c9ddb072a5e3325686cd25f704998c058642262a69c9dbc9479e9ab752bfe3ed",
+    "backend/db_v2/andromeda_db2/adm/delivery.py": "85514dcbb74d5b2048d1c88b624d4c2d2cf67fcbbec0b8d2e5d3672a8e099063",
+    "backend/db_v2/andromeda_db2/adm/engine.py": "47e8018c4730a2aedf6b31ac8f62527607616e8471457558a72f7e4518197641",
+    "backend/db_v2/andromeda_db2/adm/intake.py": "9dbea7050635150e1b98755c8daa6c532af949e330ed49fb5d8e4fa6dbc30f35",
+    "backend/db_v2/andromeda_db2/adm/messages.py": "d9b9c129bb27372c3745dd924804e64a09e37cfb562ec6686f80cec7e6624447",
+    "backend/db_v2/andromeda_db2/adm/network.py": "7fb331451e89e8bb833a3e54f0814123b402890b4b4a0cd82ca29d09acc5f7f7",
+    "backend/db_v2/andromeda_db2/adm/outcome.schema.json": "2686aa7d7839f47f065301b09bc4c969989b021e958506bfe2fac55540190169",
+    "backend/db_v2/andromeda_db2/adm/outcome.toml": "e820c55d7296ab823eeeb75953f469a2a09601584cf55d0aa0444f9511c262aa",
+    "backend/db_v2/andromeda_db2/adm/policy.py": "f3b6f15c542eaf1f88d4679e508f30066c7a302f58b89d5171b856f6414ee3c0",
+    "backend/db_v2/andromeda_db2/adm/reference/__init__.py": "306b9a5e29900f05c8b4d0103f44c585b6502a8ed227addf70445afed355b317",
+    "backend/db_v2/andromeda_db2/adm/reference/place_aggregation.py": "65fc5759dd51c733eb839b9cebbd2296528fec32bbe711c1b85c449a6affac58",
+    "backend/db_v2/andromeda_db2/adm/reference/proof.py": "c40e170ac77f8a657431b23560237a25085d5ad001a9b6c16afec52ddf87047f",
+    "backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py": "7072d1af9af8bac939d08a866df39071faede383eddf4998d981bd261cdeaa3e",
+    "backend/db_v2/andromeda_db2/adm/selection.py": "d5af5444a9c3ddc56f8b19b194b2e28086298b217b1891f787952a216b048642",
+    "backend/db_v2/andromeda_db2/adm/service.py": "0b6c38295c5f238cacf3ed631ff831592b032af4664ff76a61b700a4598b6597",
+    "backend/db_v2/andromeda_db2/migrations/versions/0018_admission.py": "0fb4b535dd9fa3e791dffe59b5f8e8ed20fdcc737dfcdeed1f93b97149abbe51",
+    "backend/db_v2/andromeda_db2/migrations/versions/0019_adm_contract.py": "364fd0cf87eef2ff6d8d30bac8a9ef39359d8ed33a3e20da3376b6a72dddcc98",
+    "backend/db_v2/andromeda_db2/migrations/versions/0020_adm_temporal.py": "af6fa3dfd68f3550aed54988f0a8cbe1847c9e615a75b2c2464e939c8570f14b",
+    "backend/db_v2/andromeda_db2/migrations/versions/0021_adm_selection.py": "65b442df4cbbfae4cfb02592f57025b00168732751e6114987305a8d1d00c3b4",
+    "backend/db_v2/andromeda_db2/migrations/versions/0022_adm_exam_evidence.py": "fe3aaa72a59bc09ad3f57ec46e9f2d1b7e9b88f18f92d5cc1b1c7428ae636295",
+    "backend/db_v2/andromeda_db2/models/__init__.py": "f7173d1f80f2cb9cda985458e1163e111d8f0f7ceaa1d3e85a89f420a72885ee",
+    "backend/db_v2/andromeda_db2/models/admission.py": "3642ad5f077241fd03d570ae4c74c297e81978743779f22378695fade59e158c",
+    "backend/db_v2/andromeda_db2/models/schema-contract.json": "f84ee4b3fa99f67dcaf207b239c5d3ce0e4163670d15201397bbdc6fa657c127",
+    "backend/db_v2/andromeda_db2/sql/0018_allocation.sql": "d23a1b9bfc3e076a5d319fa37fa85b9b4d8f4df88e1b4bff932723b8721cceac",
+    "backend/db_v2/andromeda_db2/sql/0018_catalog.sql": "fefa831f17e3026fd5df557288ee19331cc07549d6ee6e6dacf8ed88629993bc",
+    "backend/db_v2/andromeda_db2/sql/0018_commands.sql": "1dcdaf1d645e821cc22db259c6faf2e6e32e8d5c3727d1f47a715a6645fa03f3",
+    "backend/db_v2/andromeda_db2/sql/0018_intake.sql": "822359b02fe5f6c720a9be7c467d9f12482798a12d02cf5fd880a15865b999f6",
+    "backend/db_v2/andromeda_db2/sql/0018_schema.sql": "bc462b4e60e4f75cf4cf11f9f4f59dcef2d7f65ee0a0423743e8a42e7e018379",
+    "backend/db_v2/andromeda_db2/sql/0019_joint.sql": "39b4791206a086496970c14e6acd2b878aeff8866f5c379ce5f9fac74ea24044",
+    "backend/db_v2/andromeda_db2/sql/0019_ledger.sql": "a9380de249035c8d388718cc82caf6715479948a89f404317bb682f21218d0c7",
+    "backend/db_v2/andromeda_db2/sql/0019_operations.sql": "1e2e000921ef3026f2d096b6293993435579cad593a3f5dd93c1a34f9720cb01",
+    "backend/db_v2/andromeda_db2/sql/0019_policy.sql": "dfc2825ce17b0a08856a0c6870ee64dbd52ba5b26e405d12783d30c46804ce1f",
+    "backend/db_v2/andromeda_db2/sql/0019_proof.sql": "8c22e4975ea9a6f6e25a329233b8a4972924fdd667cdf9496a203a4c79ff24de",
+    "backend/db_v2/andromeda_db2/sql/0020_admission.sql": "6decfa04ad59f0cd76c4ca37f8c006d5fca03a4db5333d916f748ba7c1415d3b",
+    "backend/db_v2/andromeda_db2/sql/0020_benefits.sql": "65eb0fe3682bc43456bd21cd78841288267a6b0eb7ad56a58dfc74be33229032",
+    "backend/db_v2/andromeda_db2/sql/0020_catalog.sql": "b3238094854f047a49572d79afe2f9a40b5c006d0e18910090ac61021bf4fd54",
+    "backend/db_v2/andromeda_db2/sql/0020_identity.sql": "a9e1f42f868b0df620cdf5bfa804b0a64e630c36383ae0982317ad3e9c32a8fd",
+    "backend/db_v2/andromeda_db2/sql/0021_apply.sql": "b660aec9f35eeeb1fae57bd7ed5164f1cc30e259b7e41a636ca9748321125845",
+    "backend/db_v2/andromeda_db2/sql/0021_deferred.sql": "0be6eb6f393338964c846105446bcfeaa25647f6c4d3de1329d56716b79bae23",
+    "backend/db_v2/andromeda_db2/sql/0021_linear.sql": "faccc6f2e8c8be9c4b113fa1a6739fd1ad7c1ea01cba69b0f97efa4fa1721569",
+    "backend/db_v2/andromeda_db2/sql/0021_rules.sql": "f182702f12f376ce61d69963d4b23f1d748b29fdd26ead7e4a58ff609ac79519",
+    "backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql": "7244ae15da2b92e1662a7ad1d5a053e661016228d77540a44f690e2ec627b0c6",
+    "backend/db_v2/pyproject.toml": "b73e62714df42bf6d7b9e40a8b291f369798ecd19ebf33e97c07e43e01958a94",
+    "backend/db_v2/tests/pg16-contract.json": "4705ca67f58ecb25b39d57d450e924ee0bd27b06c63c0c23e981b01b48a12580",
+    "backend/db_v2/tests/test_adm.py": "8278772c6fff23061d6a9f7a48d00d11b483406908d9528ab766e39029f2b51a",
+    "backend/db_v2/tests/test_adm_0019.py": "71e84385aa54bd6e1cb1ed2a76a6f986e77c9ecf70c141eb15e38310364cfe18",
+    "backend/db_v2/tests/test_adm_0020.py": "d6b216aa786238261a544a8c215a188aa7856bb4d1277c02e9c24f014b5ac75b",
+    "backend/db_v2/tests/test_adm_0021.py": "6c58361e43cfe54f3b5e7d275c1d5d4d6c72f766581da632c627de5fa16a957d",
+    "backend/db_v2/tests/test_adm_0022.py": "d2e67f53eb6270eb9c2f2d466a1a414d81905259620ac66dbd8a3aac1756ea85",
+    "backend/db_v2/tests/test_adm_engine.py": "ecd1ee8027aa936289269bde1fa7de65946078ebc762b2b07f2451bd5f6d8a36",
+    "backend/db_v2/tests/test_adm_intake.py": "68f66caca3efd0d813830f5b402ef6c0ab4014b989bf507e8d00255b01b1d596",
+    "backend/db_v2/tests/test_adm_policy.py": "51a9b5b12be40e0a8ab37880e26b72bad70b55ab00121d3f8f9865395e49be48",
+    "backend/db_v2/tests/test_m6_deployment.py": "4284111f65d2fdf9602a4333c4f1178ec17ba4aeae84751265c25a1962dfae6c",
+    "backend/db_v2/tests/test_remediation_orm_contract.py": "cf56bcfc741fb568ff0273123d6e9bf029801d1b4c492e7f4a3a505421f53da1"
+  },
+  "artifacts_sha256": {
+    "0021-to-0022.patch": "3806d356ee101d0571027a970715624b0367322427e2ea09f5501a6fe2da67e6",
+    "adm-0022.patch": "3531c03186a0572d8483499dea530128b0bb5c4336c0d81421cf307189d975d0",
+    "check.py": "4d664e308e7de477aaede59aae38b42fca05febae6c86b7198b2fe24701616ae",
+    "corpus.json": "ef89eaa1d96fffb65c02b11e693f060dbfe5d261c509baeb395f5f63cb98b390",
+    "coverage.md": "20516c70d7cc031cc6062cc821b1806ccbb652ccee6fe995bb06441cbe8d80bc",
+    "dist/andromeda_db2-0.3.0.dev5-py3-none-any.whl": "50b63fdd2a5c874fd3eb94fe2c41bca2fa890d3bacc8e5bd18fe78ad9f0dae3e",
+    "extract.py": "90739e76196d53c63760a5ef7c94e7c8e4f28dd02919a3dbb65663c5e1465466",
+    "integration.py": "ed21aa31c20b512a697738b8329e88608e48b6e26dd87d5441f29d6145edd658",
+    "manual.json": "bfb5945f4e2972351f037e0ec08b962455476445a6694aae989567da871a7b3c",
+    "README.md": "c65100063bb03de7b6eb4583f710e9cb8a0ea3f7332ad65f48ed85a2c1cc71e2",
+    "sources.json": "858dd2b6462402dbbf5e31380bde51bcd298f2592945e8a06cad2c80044cc691"
+  }
+}

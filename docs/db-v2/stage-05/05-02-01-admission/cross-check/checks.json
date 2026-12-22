@@ -1,0 +1,259 @@
+{
+  "bmstu": {
+    "appendices": 19,
+    "b5.1": {
+      "conditional_prize": 20,
+      "level_rows": 2038,
+      "missing_last": [
+        [
+          19,
+          19
+        ]
+      ]
+    },
+    "b5.2": {
+      "conditional_prize": 0,
+      "level_rows": 262,
+      "missing_last": []
+    },
+    "b5.3": {
+      "conditional_prize": 0,
+      "level_rows": 526,
+      "missing_last": []
+    },
+    "b6_numbered_items": 46,
+    "b7_numbered_items": 27,
+    "guimc": {
+      "adapted": 6,
+      "total": 23
+    },
+    "housing_subsections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "international": {
+      "direct_entry": 8,
+      "subjects": 8
+    },
+    "law": {
+      "bundle": "38.03.05",
+      "bundle_sha": "553f0c31af6038441770aabdf86acd79c77000cbe5fcb193991f6cf4054597d0",
+      "catalog_status": "unresolved",
+      "public": "40.05.03/40.05.01"
+    },
+    "masters": {
+      "groups": 54,
+      "naive_differences": 7,
+      "reviewed_differences": [
+        [
+          2,
+          "11.04.04",
+          22,
+          12,
+          22,
+          22
+        ]
+      ],
+      "rows": 134
+    },
+    "national": {
+      "direct_entry": 23,
+      "subject_only": [
+        "География",
+        "Литература",
+        "Русский язык"
+      ],
+      "subjects": 26
+    },
+    "pages": 276,
+    "second_degree": {
+      "code_mentions": 70,
+      "fewer_mentions": {
+        "09.03.01": 1,
+        "10.05.03": 1,
+        "15.03.04": 1,
+        "22.03.01": 1,
+        "27.03.01": 1,
+        "27.03.05": 1,
+        "38.03.01": 1,
+        "38.03.02": 1,
+        "38.03.05": 1,
+        "40.05.01": 1,
+        "40.05.03": 1,
+        "45.03.02": 1,
+        "45.03.03": 1
+      }
+    },
+    "spo_tables": {
+      "different_coverage": {
+        "09.03.01": [
+          1,
+          2
+        ],
+        "13.03.01": [
+          2,
+          3
+        ],
+        "13.05.02": [
+          2
+        ],
+        "19.03.01": [
+          3
+        ],
+        "40.05.01": [
+          1,
+          2
+        ]
+      },
+      "unique_codes": [
+        47,
+        49,
+        47
+      ]
+    },
+    "target": {
+      "cell_checks": 4656,
+      "column_sum": 1141,
+      "matched": 582
+    }
+  },
+  "innopolis": {
+    "03": {
+      "profiles": 5,
+      "totals": {
+        "additional": 282,
+        "budget": 171,
+        "paid": 493,
+        "separate": 18,
+        "special": 18
+      }
+    },
+    "04": {
+      "profiles": 9,
+      "totals": {
+        "additional": 312,
+        "budget": 67,
+        "paid": 383
+      }
+    },
+    "achievement_point_pairs": 30,
+    "achievement_rows": [
+      25,
+      5
+    ],
+    "calendar_rows": [
+      9,
+      6,
+      6,
+      6
+    ],
+    "distinct_sources": 20,
+    "exam_cell_pairs": 1136,
+    "exams": {
+      "options": 193,
+      "profile_routes": 38,
+      "rows": 142,
+      "slots": 78
+    },
+    "history_2024": {
+      "missing_score": 9,
+      "rows": 15
+    },
+    "linked_sources": 21,
+    "no_explicit_year": [
+      "i117",
+      "i120",
+      "i121",
+      "i122",
+      "i126",
+      "i127"
+    ],
+    "olympiad_markers": {
+      "2022": 97,
+      "2023": 109,
+      "2024": 108,
+      "2025": 106,
+      "international": 3,
+      "national": 9
+    },
+    "olympiad_review": [
+      [
+        12,
+        10,
+        "digit_level"
+      ],
+      [
+        12,
+        11,
+        "digit_level"
+      ],
+      [
+        13,
+        17,
+        "blank_subject"
+      ],
+      [
+        13,
+        18,
+        "blank_subject"
+      ],
+      [
+        14,
+        10,
+        "blank_subject"
+      ]
+    ],
+    "schedule": {
+      "i113": {
+        "consult": 14,
+        "exam": 49,
+        "reserve": 14
+      },
+      "i114": {
+        "consult": 9,
+        "exam": 36,
+        "reserve": 13
+      },
+      "i116": {
+        "consult": 10,
+        "exam": 13,
+        "reserve": 13
+      }
+    },
+    "split_datetimes": 4,
+    "spo": {
+      "repeated": [
+        [
+          "15.03.06",
+          "15.02.10"
+        ],
+        [
+          "15.03.06",
+          "200111"
+        ]
+      ],
+      "rows": 30,
+      "unique_code_pairs": 28
+    },
+    "target_dash": 8
+  },
+  "synthetic": {
+    "fail": 398,
+    "pass": 38,
+    "single_alternative": 193,
+    "sql_rejections": 6,
+    "transfers": 3,
+    "unknown": 158
+  }
+}

@@ -1,0 +1,8 @@
+ref: refs/heads/main	HEAD
+70d780f3d0c59f3ca2b6b8428136d039af93cfd7	HEAD
+ebcd50f4ff25bb145d6c88aa6d04bd8ce4b4cfc5	refs/heads/codex/stage-05-1-2
+b66b6b69f4e9d73db89c6b7ddc5efdd67da537f0	refs/heads/codex/stage-05-1-3
+e436fbbfe73434d4b07b6c9a3fbc1d198abf7036	refs/heads/codex/stage-05-1-3-acceptance
+8000cceb80313efd7324dd07d828f34fe60b23e0	refs/heads/codex/stage-05-1-3-fixes
+5aaf7c3a83eb652491db6dfe5736f902bb22b733	refs/heads/codex/stage-05-1-3-sdk
+d44e99cfb03c4ede425a62b6b58b6817c1970bb4	refs/heads/codex/stage-05-1-3-sdk-recovery

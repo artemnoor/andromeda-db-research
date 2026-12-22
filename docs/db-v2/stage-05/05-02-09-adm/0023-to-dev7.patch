@@ -1,0 +1,220 @@
+diff --git a/backend/db_v2/ADM-TRANSPORT.md b/backend/db_v2/ADM-TRANSPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..83aa882f803ab5fc5602a47428d06ce06bd8adbf
+--- /dev/null
++++ b/backend/db_v2/ADM-TRANSPORT.md
+@@ -0,0 +1,7 @@
++# ADM · подключение к DB 2.0 в 0.3.0.dev7
++
++При подготовке тестовой БД и выдаче прикладных DSN сохраняются параметры libpq, включая `sslmode`, доверенный сертификат, ограничения TLS и `channel_binding`. Пути со знаком пробела проходят одинаково через libpq и SQLAlchemy.
++
++Мигратор по-прежнему требует маркированную БД `test` или `ci` на loopback. Проверяются итоговое имя базы, основной адрес и дополнительный `hostaddr`. Профили сервисной маршрутизации мигратор отклоняет до подключения. Мигратор использует одну явную конечную точку. Для прикладных клиентов несколько проверенных точек можно указать в libpq DSN с `sslmode=verify-full` и `target_session_attrs=read-write`.
++
++Формат данных ADM и миграция `0023_adm_disclosure` сохраняются. Политика защиты каналов задаётся конфигурацией стенда: проверкой имени и доверенного CA на клиенте и правилами `hostssl` на сервере. Обновление SDK само по себе не настраивает сертификаты и не переключает первичный узел.
+diff --git a/backend/db_v2/andromeda_db2/__init__.py b/backend/db_v2/andromeda_db2/__init__.py
+index 97c4b5d2f07c8c63ad8d559349bfe4354a6f4a33..21ec466a368da3f9d572aae1f1b8c694cc1fbef9 100644
+--- a/backend/db_v2/andromeda_db2/__init__.py
++++ b/backend/db_v2/andromeda_db2/__init__.py
+@@ -1,4 +1,4 @@
+ """Andromeda DB 2.0 — isolated academic core and admissions."""
+ 
+ __all__ = ["__version__"]
+-__version__ = "0.3.0.dev6"
++__version__ = "0.3.0.dev7"
+diff --git a/backend/db_v2/andromeda_db2/bootstrap.py b/backend/db_v2/andromeda_db2/bootstrap.py
+index 9db85bcccdde248a521561ce364656357cc6d853..bc2e62035f6534b610b85cee7b5208fc8f33f4f0 100644
+--- a/backend/db_v2/andromeda_db2/bootstrap.py
++++ b/backend/db_v2/andromeda_db2/bootstrap.py
+@@ -10,7 +10,6 @@ from __future__ import annotations
+ import secrets
+ 
+ import psycopg
+-from sqlalchemy.engine import URL
+ 
+ from .config import (
+     ALLOWED_ENVIRONMENTS,
+@@ -18,6 +17,7 @@ from .config import (
+     DB_NAME_PATTERN,
+     ROLE_MIGRATOR,
+     ROLE_OWNER,
++    connection_url,
+ )
+ 
+ 
+@@ -116,24 +116,13 @@ def _parse(dsn: str) -> dict:
+     return psycopg.conninfo.conninfo_to_dict(dsn.replace("postgresql+psycopg://", "postgresql://", 1))
+ 
+ 
+-def _url_from(info: dict, sqlalchemy: bool = True) -> str:
+-    return URL.create(
+-        "postgresql+psycopg" if sqlalchemy else "postgresql",
+-        username=info.get("user"),
+-        password=info.get("password"),
+-        host=info.get("host"),
+-        port=int(info["port"]) if info.get("port") else None,
+-        database=info.get("dbname"),
+-    ).render_as_string(hide_password=False)
+-
+-
+ def _replace_database(dsn: str, database: str) -> str:
+     info = _parse(dsn)
+     info["dbname"] = database
+-    return _url_from(info, sqlalchemy=False)
++    return connection_url(info, sqlalchemy=False)
+ 
+ 
+ def _replace_user_password(dsn: str, user: str, password: str, database: str, sqlalchemy: bool = False) -> str:
+     info = _parse(dsn)
+     info.update({"user": user, "password": password, "dbname": database})
+-    return _url_from(info, sqlalchemy=sqlalchemy)
++    return connection_url(info, sqlalchemy=sqlalchemy)
+diff --git a/backend/db_v2/andromeda_db2/config.py b/backend/db_v2/andromeda_db2/config.py
+index 802b39634a09b9212de2e0c7b992ce6528ea0d77..6117f5589d656da48cd4d8d02f5b5f8b8a8ac98c 100644
+--- a/backend/db_v2/andromeda_db2/config.py
++++ b/backend/db_v2/andromeda_db2/config.py
+@@ -15,15 +15,18 @@ import os
+ import re
+ from dataclasses import dataclass
+ from pathlib import Path
++from urllib.parse import quote, urlencode
+ 
+ import psycopg.conninfo
+ from sqlalchemy import create_engine
+-from sqlalchemy.engine import Connection, Engine
++from sqlalchemy.engine import URL, Connection, Engine
+ 
+ ALLOWED_ENVIRONMENTS = {"test", "ci"}
+ REQUIRED_SERVER_VERSION_NUM = "160012"
+ DB_NAME_PATTERN = re.compile(r"^andromeda_db2_(test|ci)_[a-z0-9_]+$")
+ LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
++LOOPBACK_ADDRESSES = {"127.0.0.1", "::1"}
++URL_FIELDS = {"user", "password", "host", "port", "dbname"}
+ ROLE_OWNER = "andromeda_db2_owner"
+ ROLE_MIGRATOR = "andromeda_db2_migrator"
+ ROLE_IMPORTER = "andromeda_db2_importer"
+@@ -49,6 +52,21 @@ class Db2Target:
+     database: str
+ 
+ 
++def connection_url(info: dict[str, str], *, sqlalchemy: bool = True) -> str:
++    authority = URL.create(
++        "postgresql+psycopg" if sqlalchemy else "postgresql",
++        username=info.get("user"),
++        password=info.get("password"),
++        host=info.get("host"),
++        port=int(info["port"]) if info.get("port") else None,
++        database=info.get("dbname"),
++    ).render_as_string(hide_password=False)
++    # libpq decodes URI percent escapes, but does not decode '+' as a space.
++    parameters = {key: value for key, value in info.items() if key not in URL_FIELDS}
++    query = urlencode(parameters, quote_via=quote)
++    return f"{authority}?{query}" if query else authority
++
++
+ def target_from_env() -> Db2Target:
+     environment = os.environ.get("ANDROMEDA_DB2_ENVIRONMENT", "")
+     expected = os.environ.get("ANDROMEDA_DB2_EXPECTED_DATABASE", "")
+@@ -64,34 +82,25 @@ def target_from_env() -> Db2Target:
+         problems.append("ANDROMEDA_DB2_URL is required")
+     if problems:
+         raise UnsafeMigrationTarget("unsafe_migration_target: " + "; ".join(problems))
+-    lowered = url.lower()
+-    if "://" not in lowered:
+-        # libpq DSN: convert to URI for SQLAlchemy compatibility and parsing.
+-        try:
+-            info = psycopg.conninfo.conninfo_to_dict(url)
+-        except Exception as exc:
+-            raise UnsafeMigrationTarget(f"unsafe_migration_target: invalid DSN: {exc}") from exc
+-        from sqlalchemy.engine import URL
+-
+-        url = URL.create(
+-            "postgresql+psycopg",
+-            username=info.get("user"),
+-            password=info.get("password"),
+-            host=info.get("host"),
+-            port=int(info["port"]) if info.get("port") else None,
+-            database=info.get("dbname"),
+-        ).render_as_string(hide_password=False)
+     try:
+         info = psycopg.conninfo.conninfo_to_dict(url.replace("postgresql+psycopg://", "postgresql://", 1))
+-    except Exception as exc:
+-        raise UnsafeMigrationTarget(f"unsafe_migration_target: cannot parse URL: {exc}") from exc
++    except psycopg.ProgrammingError:
++        raise UnsafeMigrationTarget("unsafe_migration_target: invalid PostgreSQL connection settings") from None
+     host = info.get("host") or ""
+     database = info.get("dbname") or ""
++    hostaddr = info.get("hostaddr") or os.getenv("PGHOSTADDR")
+     if host not in LOOPBACK_HOSTS:
+         raise UnsafeMigrationTarget("unsafe_migration_target: host must be loopback")
++    if hostaddr and hostaddr not in LOOPBACK_ADDRESSES:
++        raise UnsafeMigrationTarget("unsafe_migration_target: address must be loopback")
++    if info.get("service") or os.getenv("PGSERVICE"):
++        raise UnsafeMigrationTarget("unsafe_migration_target: service routing is unsupported")
+     if database != expected:
+         raise UnsafeMigrationTarget("unsafe_migration_target: url database does not match expected database")
+-    return Db2Target(environment=environment, expected_database=expected, url=url, host=host, database=database)
++    if info.get("port") and not info["port"].isdigit():
++        raise UnsafeMigrationTarget("unsafe_migration_target: port must be numeric")
++    return Db2Target(environment=environment, expected_database=expected, url=connection_url(info),
++                     host=host, database=database)
+ 
+ 
+ def assert_safe_migration_target(connection: Connection) -> dict[str, str]:
+diff --git a/backend/db_v2/tests/test_transport_config.py b/backend/db_v2/tests/test_transport_config.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..434e636f8827737d250ece0d2b7b5eb676d93ca8
+--- /dev/null
++++ b/backend/db_v2/tests/test_transport_config.py
+@@ -0,0 +1,52 @@
++"""TLS options and the isolated DB 2.0 migration boundary."""
++
++import psycopg
++import pytest
++
++from andromeda_db2.bootstrap import _replace_database, _replace_user_password
++from andromeda_db2.config import UnsafeMigrationTarget, target_from_env
++
++DB = "andromeda_db2_test_transport"
++SOURCE = (
++    "host=127.0.0.1 port=5432 dbname=postgres sslmode=verify-full "
++    "sslrootcert='some directory/ca.crt' channel_binding=require gssencmode=disable connect_timeout=3"
++)
++
++
++@pytest.fixture
++def migration_env(monkeypatch):
++    monkeypatch.setenv("ANDROMEDA_DB2_ENVIRONMENT", "test")
++    monkeypatch.setenv("ANDROMEDA_DB2_EXPECTED_DATABASE", DB)
++    monkeypatch.delenv("PGHOSTADDR", raising=False)
++    monkeypatch.delenv("PGSERVICE", raising=False)
++    return monkeypatch
++
++
++def transport(dsn):
++    options = psycopg.conninfo.conninfo_to_dict(dsn.replace("postgresql+psycopg://", "postgresql://", 1))
++    return {key: value for key, value in options.items()
++            if key in {"sslmode", "sslrootcert", "channel_binding", "gssencmode", "connect_timeout"}}
++
++
++def test_bootstrap_retains_transport_when_replacing_database_or_login():
++    assert transport(_replace_database(SOURCE, DB)) == transport(SOURCE)
++    assert transport(_replace_user_password(SOURCE, "test_login", "fixture", DB)) == transport(SOURCE)
++    assert transport(_replace_user_password(SOURCE, "test_migrator", "fixture", DB, sqlalchemy=True)) == transport(SOURCE)
++
++
++def test_migration_guard_retains_transport_in_keyword_dsn(migration_env):
++    migration_env.setenv("ANDROMEDA_DB2_URL", SOURCE.replace("dbname=postgres", f"dbname={DB}"))
++    assert transport(target_from_env().url) == transport(SOURCE)
++
++
++@pytest.mark.parametrize("route", ["hostaddr", "service", "PGHOSTADDR", "PGSERVICE"])
++def test_migration_guard_checks_alternate_routing_before_connecting(migration_env, route):
++    dsn = f"postgresql+psycopg://127.0.0.1/{DB}"
++    value = "192.0.2.1" if route.lower() == "hostaddr" or route == "PGHOSTADDR" else "test-routing-profile"
++    if route.islower():
++        dsn += f"?{route}={value}"
++    else:
++        migration_env.setenv(route, value)
++    migration_env.setenv("ANDROMEDA_DB2_URL", dsn)
++    with pytest.raises(UnsafeMigrationTarget, match="unsafe_migration_target"):
++        target_from_env()

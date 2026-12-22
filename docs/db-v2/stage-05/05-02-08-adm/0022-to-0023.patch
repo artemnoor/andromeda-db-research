@@ -1,0 +1,344 @@
+diff --git a/backend/db_v2/ADM-0023.md b/backend/db_v2/ADM-0023.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d549ac4be51bdb8ebbab85423dc31b5ff20c740
+--- /dev/null
++++ b/backend/db_v2/ADM-0023.md
+@@ -0,0 +1,11 @@
++# ADM · раскрытие статистики в 0023
++
++`Admission.read("statistics")` и `Admission.query("statistics")` используют единый фильтр на сервере. Без разрешения сохраняется совместимость для записей с нулевым числом зачисленных и без балла. Для остальных записей требуется действующее разрешение одной кампании.
++
++Фильтр исключает записи ниже порога. Среди оставшихся записей одной серии (конкурс, год, вид показателя) он проверяет все положительные разницы между датированными численностями. Если разница меньше порога, серия скрывается целиком. Сортировка по численности позволяет проверить минимальную положительную разницу по соседним значениям. После сборки результата проверяются полномочия и срок разрешения. Пустая выдача сохраняет форму `[]`, а запрос с контекстом версии возвращает `status: unknown` и пустое значение.
++
++`balance` нужен для внутренней сверки плана, расхода, дефицитов и последовательности версий. Полномочие на него должно оставаться в доверенном контуре. Публичный канал использует `public` и выдаёт только разрешённые сводные сообщения. При экспорте нескольких кампаний или объединении со сторонними источниками потребуется отдельная проверка раскрытия.
++
++Миграция 0023 сохраняет структуру хранилища и существующие данные. Внешним ролям доступны только действующие точки входа. На обновлённом стенде стоит проверить запросы статистики и права доверенных потребителей баланса.
++
++Баланс, публичные уведомления, статистика, текущие сроки и тарифы формируются из согласованного снимка подтверждённых данных без блокировки строки кампании. Во время записи эти операции могут вернуть предыдущую подтверждённую ревизию. До и после чтения сохраняются серверные проверки действующей сессии и полномочий DB 2.0. Сериализация редакторских команд и проверка сертификата не меняются.
+diff --git a/backend/db_v2/andromeda_db2/__init__.py b/backend/db_v2/andromeda_db2/__init__.py
+index 5f0544054592abb9d25424ca19e1662db08c02ae..97c4b5d2f07c8c63ad8d559349bfe4354a6f4a33 100644
+--- a/backend/db_v2/andromeda_db2/__init__.py
++++ b/backend/db_v2/andromeda_db2/__init__.py
+@@ -1,4 +1,4 @@
+ """Andromeda DB 2.0 — isolated academic core and admissions."""
+ 
+ __all__ = ["__version__"]
+-__version__ = "0.3.0.dev5"
++__version__ = "0.3.0.dev6"
+diff --git a/backend/db_v2/andromeda_db2/migrations/versions/0023_adm_disclosure.py b/backend/db_v2/andromeda_db2/migrations/versions/0023_adm_disclosure.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d85eb58449e89e23db0a9b6897c7921c83a4617
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/migrations/versions/0023_adm_disclosure.py
+@@ -0,0 +1,16 @@
++"""Apply ADM disclosure scope at the common statistics read boundary."""
++
++from andromeda_db2.migrations._util import run_sql
++
++revision = "0023_adm_disclosure"
++down_revision = "0022_adm_exam_evidence"
++branch_labels = None
++depends_on = None
++
++
++def upgrade() -> None:
++    run_sql("0023_disclosure.sql")
++
++
++def downgrade() -> None:
++    raise RuntimeError("Retain ADM disclosure guarantees. Use a verified backup.")
+diff --git a/backend/db_v2/andromeda_db2/models/schema-contract.json b/backend/db_v2/andromeda_db2/models/schema-contract.json
+index bf43aedf9b9deec6af3fc65524fc7efecaec2300..524bb92f82a3b1ad049a3a20945a8037ddefcea6 100644
+--- a/backend/db_v2/andromeda_db2/models/schema-contract.json
++++ b/backend/db_v2/andromeda_db2/models/schema-contract.json
+@@ -23,7 +23,8 @@
+     "0019_adm_contract",
+     "0020_adm_temporal",
+     "0021_adm_selection",
+-    "0022_adm_exam_evidence"
++    "0022_adm_exam_evidence",
++    "0023_adm_disclosure"
+   ],
+   "create_all_policy": "forbidden_for_deployment",
+   "orm_scope": [
+diff --git a/backend/db_v2/andromeda_db2/sql/0023_disclosure.sql b/backend/db_v2/andromeda_db2/sql/0023_disclosure.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6e6ebcd744874a19f0261072b41e9f8302ae379
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0023_disclosure.sql
+@@ -0,0 +1,153 @@
++-- One committed snapshot for the projection. The surrounding volatile entry
++-- points retain the DB 2.0 authorization gates before and after reading it.
++CREATE FUNCTION adm.read_projection(o uuid,k uuid,task text,OUT result jsonb,OUT expires timestamptz)
++LANGUAGE plpgsql STABLE
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE
++  campaign_row adm.campaign;
++  policy adm.mandate;
++  identity_state jsonb;
++BEGIN
++  SELECT * INTO STRICT campaign_row FROM adm.campaign WHERE id=k AND org=o;
++  IF task='balance' THEN
++    SELECT jsonb_build_object('revision',campaign_row.rev,'last_commit',campaign_row.last_commit,
++      'disputed',campaign_row.blocked,
++      'funds',(SELECT jsonb_agg(to_jsonb(f) ORDER BY id) FROM adm.seat_aggregate f WHERE f.c=k),
++      'deficits',coalesce((SELECT jsonb_agg(to_jsonb(g) ORDER BY id) FROM adm.gap g WHERE g.c=k AND deficit>0),'[]'),
++      'heads',coalesce((SELECT jsonb_object_agg(pool,code) FROM (SELECT DISTINCT ON (pool) pool,code
++        FROM adm.notice WHERE c=k ORDER BY pool,rev DESC) z),'{}')) INTO result;
++    RETURN;
++  END IF;
++
++  SELECT * INTO policy FROM adm.mandate WHERE c=k;
++  expires := policy.valid_until;
++  IF task='public' THEN
++    result := '{"status":"withheld"}';
++    IF expires IS NULL OR expires<=clock_timestamp() OR cardinality(policy.members)<>1
++      OR adm.readiness(k)<>'ready' OR NOT EXISTS(SELECT FROM adm.notice WHERE c=k)
++      OR EXISTS(SELECT FROM adm.notice n JOIN adm.competition_pool p ON (p.c,p.id)=(n.c,n.pool)
++         LEFT JOIN adm.notice old ON (old.c,old.code)=(n.c,n.parent)
++         WHERE n.c=k AND (n.seats<policy.threshold OR p.cap-n.seats BETWEEN 1 AND policy.threshold-1
++             OR abs(n.seats-old.seats) BETWEEN 1 AND policy.threshold-1))
++    THEN RETURN; END IF;
++    identity_state := adm.identity_input(k);
++    IF identity_state IS NOT NULL AND NOT EXISTS(SELECT FROM adm.certificate z
++        WHERE (z.c,z.id)=(k,campaign_row.last_commit) AND z.snapshot->'identity'=identity_state)
++    THEN RETURN; END IF;
++    SELECT jsonb_build_object('status','ready','events',jsonb_agg(adm.fields(n,o) ORDER BY rev,pool))
++      INTO result FROM adm.notice n WHERE c=k;
++    RETURN;
++  END IF;
++
++  result := '[]';
++  IF expires IS NULL THEN
++    -- Preserve the legacy, unscored empty-count marker.
++    SELECT coalesce(jsonb_agg(to_jsonb(s) ORDER BY pool,year,kind,as_of),'[]')
++      INTO result FROM adm.admission_statistic s
++      WHERE c=k AND admitted=0 AND score IS NULL;
++  ELSIF cardinality(policy.members)=1 AND expires>clock_timestamp() THEN
++    WITH eligible AS (
++      SELECT s, lag(s.admitted) OVER (
++        PARTITION BY s.pool,s.year,s.kind ORDER BY s.admitted,s.as_of
++      ) AS lower_count
++      FROM adm.admission_statistic s WHERE s.c=k AND s.admitted>=policy.threshold
++    ), screened AS (
++      SELECT e.s, bool_or((e.s).admitted-e.lower_count BETWEEN 1 AND policy.threshold-1)
++        OVER (PARTITION BY (e.s).pool,(e.s).year,(e.s).kind) AS small_delta
++      FROM eligible e
++    )
++    SELECT coalesce(jsonb_agg(to_jsonb(s) ORDER BY (s).pool,(s).year,(s).kind,(s).as_of),'[]')
++      INTO result FROM screened WHERE small_delta IS NOT TRUE;
++  END IF;
++END $$;
++
++ALTER FUNCTION adm.read(text,uuid,uuid,text,uuid) RENAME TO read21;
++REVOKE EXECUTE ON FUNCTION adm.read21 FROM andromeda_db2_reader,andromeda_db2_editor;
++CREATE FUNCTION adm.read(t text,o uuid,k uuid,task text,ref uuid DEFAULT NULL) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE body jsonb; expires timestamptz;
++BEGIN
++  IF task IS NULL OR task NOT IN ('balance','public','statistics') THEN
++    RETURN adm.read21(t,o,k,task,ref);
++  END IF;
++  PERFORM adm.authorize(t,'read',o,k,task,k::text);
++  SELECT p.result,p.expires INTO body,expires FROM adm.read_projection(o,k,task) p;
++  PERFORM adm.authorize(t,'read',o,k,task,k::text);
++  IF expires<=clock_timestamp() THEN
++    RETURN CASE WHEN task='public' THEN '{"status":"withheld"}' ELSE '[]' END;
++  END IF;
++  RETURN body;
++END $$;
++
++CREATE FUNCTION adm.current_answer(o uuid,k uuid,task text,ref uuid,release_ref uuid,
++    valid_on date,known_at timestamptz,OUT result jsonb,OUT expires timestamptz)
++LANGUAGE plpgsql STABLE
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE
++  a adm.campaign;
++  day date; since timestamptz; at_time timestamptz;
++  previous bigint;
++  body jsonb;
++  status text := 'ready';
++BEGIN
++  SELECT * INTO STRICT a FROM adm.campaign WHERE id=k AND org=o;
++  at_time := coalesce(known_at,statement_timestamp());
++  PERFORM adm.ensure(isfinite(at_time) AND at_time<=clock_timestamp(),'invalid_known_at');
++  SELECT (v.coverage_report->>'valid_on')::date,r.activated_at INTO day,since
++    FROM pub.release_activation r JOIN pub.release_validation v ON v.id=r.validation_id
++    WHERE r.release_id=a.basis_release AND r.scope_org_id=o AND r.activated_at<=at_time
++       AND (r.deactivated_at IS NULL OR r.deactivated_at>at_time);
++  SELECT max((r.result->>'revision')::bigint) INTO previous FROM adm.receipt r
++    WHERE r.c=k AND r.recorded_at<=at_time;
++  IF since IS NULL OR previous IS DISTINCT FROM a.rev OR
++     (release_ref IS NOT NULL AND release_ref<>a.basis_release)
++     OR (valid_on IS NOT NULL AND day IS DISTINCT FROM valid_on)
++     OR EXISTS(SELECT FROM adm.completeness_proof p WHERE p.c=k AND p.expires<=at_time)
++     OR (a.academic_release IS NOT NULL AND NOT EXISTS(SELECT FROM pub.release_activation
++          WHERE release_id=a.academic_release AND activated_at<=at_time
++            AND (deactivated_at IS NULL OR deactivated_at>at_time)))
++  THEN status := 'stale';
++  ELSIF task IN ('balance','statistics') THEN
++    SELECT p.result,p.expires INTO body,expires FROM adm.read_projection(o,k,task) p;
++  ELSIF task='tuition' THEN
++    SELECT jsonb_agg(jsonb_build_object('pool',pool,'amount',amount::text,'period',period,
++      'currency',currency,'state',state,'admission_year',a.admission_year) ORDER BY period)
++      INTO body FROM adm.tuition_statement WHERE c=k AND pool=ref;
++  ELSE
++    SELECT to_jsonb(s) INTO body FROM adm.campaign_stage s WHERE c=k AND id=ref;
++  END IF;
++  IF status='ready' AND (body IS NULL OR body='[]') THEN status := 'unknown'; END IF;
++  result := jsonb_build_object('task',task,'status',status,'value',body,'release_ref',a.basis_release,
++    'revision',previous,'V',day,'K',at_time,'algorithm_version','adm-19','computed_at',clock_timestamp(),
++    'evidence_refs',jsonb_build_array(a.observation,a.decision),
++    'missing',CASE WHEN status='unknown' THEN jsonb_build_array(task) ELSE '[]' END,
++    'reasons',CASE WHEN status='ready' THEN '[]'::jsonb ELSE jsonb_build_array(status) END);
++END $$;
++
++ALTER FUNCTION adm.answer(text,uuid,uuid,text,uuid,uuid,date,timestamptz) RENAME TO answer20;
++REVOKE EXECUTE ON FUNCTION adm.answer20 FROM andromeda_db2_reader,andromeda_db2_editor;
++CREATE FUNCTION adm.answer(t text,o uuid,k uuid,task text,ref uuid,release_ref uuid,valid_on date,known_at timestamptz)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
++SET search_path=pg_catalog,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE body jsonb; expires timestamptz;
++BEGIN
++  IF task IS NULL OR (task NOT IN ('balance','statistics') AND
++      (task NOT IN ('deadline','tuition') OR valid_on IS NOT NULL)) THEN
++    RETURN adm.answer20(t,o,k,task,ref,release_ref,valid_on,known_at);
++  END IF;
++  PERFORM adm.authorize(t,'read',o,k,task,k::text);
++  SELECT a.result,a.expires INTO body,expires FROM adm.current_answer(o,k,task,ref,release_ref,valid_on,known_at) a;
++  PERFORM adm.authorize(t,'read',o,k,task,k::text);
++  IF expires<=clock_timestamp() THEN
++    RETURN body || '{"status":"unknown","value":[],"missing":["statistics"],"reasons":["unknown"]}'::jsonb;
++  END IF;
++  RETURN body;
++END $$;
++
++REVOKE ALL ON FUNCTION adm.read_projection(uuid,uuid,text) FROM PUBLIC;
++REVOKE ALL ON FUNCTION adm.current_answer(uuid,uuid,text,uuid,uuid,date,timestamptz) FROM PUBLIC;
++REVOKE ALL ON FUNCTION adm.read(text,uuid,uuid,text,uuid) FROM PUBLIC;
++REVOKE ALL ON FUNCTION adm.answer(text,uuid,uuid,text,uuid,uuid,date,timestamptz) FROM PUBLIC;
++GRANT EXECUTE ON FUNCTION adm.read(text,uuid,uuid,text,uuid) TO andromeda_db2_reader,andromeda_db2_editor;
++GRANT EXECUTE ON FUNCTION adm.answer(text,uuid,uuid,text,uuid,uuid,date,timestamptz) TO andromeda_db2_reader,andromeda_db2_editor;
+diff --git a/backend/db_v2/tests/test_adm_0023.py b/backend/db_v2/tests/test_adm_0023.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbd15188dd1315864540229dd2d0c42b7380bf98
+--- /dev/null
++++ b/backend/db_v2/tests/test_adm_0023.py
+@@ -0,0 +1,91 @@
++"""Disclosure policy at both ADM read entry points, using normal role sessions."""
++
++from dataclasses import replace
++from datetime import UTC, datetime, timedelta
++from time import monotonic, sleep
++
++from test_adm import lab as lab  # noqa: PLC0414
++from test_adm import manifest, u
++from test_adm_0019 import record
++
++
++def statistics_row(day, admitted, *, kind="passing", score=None):
++    return {
++        "pool": u(6), "year": 2025, "kind": kind, "as_of": f"2025-08-{day:02d}",
++        "admitted": admitted, "score": score,
++    }
++
++
++def setup_statistics(lab, rows):
++    catalog = manifest(lab.org)
++    catalog["statistics"] = rows
++    lab.setup(catalog)
++
++
++def set_mandate(lab, until, *, members=None):
++    return record(
++        lab, "mandate", group=u(980), members=members or [u(1)],
++        agreement="approved-fixture", threshold=5, valid_until=until.isoformat(),
++        corpus="a" * 64,
++    )
++
++
++def verify_statistics(lab, dates):
++    result = lab.reader.read("statistics")
++    assert [row["as_of"] for row in result] == dates
++    answer = lab.reader.query("statistics")
++    assert answer["value"] == result
++    assert answer["status"] == ("ready" if dates else "unknown")
++
++
++def test_statistics_without_mandate_only_preserves_empty_count(lab):
++    setup_statistics(lab, [
++        statistics_row(1, 0), statistics_row(2, 0, score=220),
++        statistics_row(3, 1, score=210), statistics_row(4, 20, score=215),
++    ])
++    verify_statistics(lab, ["2025-08-01"])
++
++
++def test_statistics_suppresses_series_with_small_dated_change(lab):
++    setup_statistics(lab, [
++        statistics_row(1, 5), statistics_row(2, 20), statistics_row(3, 6),
++        statistics_row(4, 2, kind="closed"), statistics_row(5, 10, kind="closed"),
++        statistics_row(6, 15, kind="closed"),
++    ])
++    assert set_mandate(lab, datetime(2090, 1, 1, tzinfo=UTC))["status"] == "accepted"
++    verify_statistics(lab, ["2025-08-05", "2025-08-06"])
++
++
++def test_statistics_expire_at_emission(lab):
++    setup_statistics(lab, [statistics_row(1, 12)])
++    until = datetime.now(UTC) + timedelta(seconds=5)
++    assert set_mandate(lab, until)["status"] == "accepted"
++    verify_statistics(lab, ["2025-08-01"])
++    deadline = monotonic() + 10
++    while lab.reader.connection.execute("SELECT clock_timestamp() < %s", (until,)).fetchone()[0]:
++        assert monotonic() < deadline
++        sleep(0.1)
++    verify_statistics(lab, [])
++
++
++def test_read_projections_share_a_committed_revision_during_publication(lab):
++    lab.ready()
++    revision, plan = lab.editor.prepare()
++    assert lab.editor.certify(plan)["status"] == "certified"
++    body = {key: plan[key] for key in ("plan", "projection", "stamp")}
++    reader = lab.reader
++    reader.connection.execute("SET statement_timeout='2s'")
++    with lab.db.connect("editor") as pending:
++        result = replace(lab.editor, connection=pending).command("commit", "open", revision, **body)
++        assert result["status"] == "published"
++        balance = reader.read("balance")
++        assert balance["revision"] == revision and balance["funds"][0]["used"] == 0
++        assert reader.query("balance")["value"] == balance
++        assert reader.read("public") == {"status": "withheld"}
++        verify_statistics(lab, ["2025-08-01"])
++        for task, ref in (("deadline", u(2)), ("tuition", u(6))):
++            answer = reader.query(task, ref)
++            assert answer["status"] == "ready" and answer["revision"] == revision
++    balance = reader.read("balance")
++    assert balance["revision"] == result["revision"] and balance["funds"][0]["used"] == 1
++    assert reader.query("deadline", u(2))["revision"] == result["revision"]
+diff --git a/backend/db_v2/tests/test_m6_deployment.py b/backend/db_v2/tests/test_m6_deployment.py
+index 2bd9fbfd9faa63e68fb8743781a27dca14d0ad33..01fb7fc76789d9faa5da9ef7ae86fd4835b1105e 100644
+--- a/backend/db_v2/tests/test_m6_deployment.py
++++ b/backend/db_v2/tests/test_m6_deployment.py
+@@ -88,7 +88,7 @@ def test_clean_deploy_reproducible_schema_and_repeat_migration(template_cluster)
+                 versions = [r[0] for r in conn.execute(
+                     "SELECT version_num FROM db2_meta.alembic_version_db2 ORDER BY version_num"
+                 ).fetchall()]
+-                assert versions == ["0022_adm_exam_evidence"], versions
++                assert versions == ["0023_adm_disclosure"], versions
+                 # app roles have no direct table privileges; PUBLIC has no function execute
+                 leaked = conn.execute(
+                     """
+diff --git a/backend/db_v2/tests/test_remediation_orm_contract.py b/backend/db_v2/tests/test_remediation_orm_contract.py
+index 2c007f70f1ceb520ab1b8127d20134d7a4936d0b..066e2abd624f187ef6f01991597a695df0d30f8b 100644
+--- a/backend/db_v2/tests/test_remediation_orm_contract.py
++++ b/backend/db_v2/tests/test_remediation_orm_contract.py
+@@ -48,6 +48,7 @@ def test_orm_schema_contract_authority_and_alembic_guard(db):
+         "0012_extension", "0013_registry", "0014_manifest", "0015_receipts",
+         "0016_dependencies", "0017_temporal_basis", "0018_admission",
+         "0019_adm_contract", "0020_adm_temporal", "0021_adm_selection", "0022_adm_exam_evidence",
++        "0023_adm_disclosure",
+     ]
+     assert contract["alembic_autogenerate"]["include_object"].endswith("autogen.include_object")
+     assert "check_constraints" in contract["sql_managed_exceptions"]

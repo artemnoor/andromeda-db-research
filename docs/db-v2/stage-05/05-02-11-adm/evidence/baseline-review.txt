@@ -1,0 +1,87 @@
+.FFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+________________ test_never_select_a_known_fork_by_retry_order ________________
+
+    def test_never_select_a_known_fork_by_retry_order():
+        batches = [envelope(back, 2, 20), envelope(alternative, 2, 50), envelope(root, 1, 10)]
+        states = [delivery(batches, order) for order in [(0, 1, 2), (1, 0, 2)]]
+>       assert states[0][2] == states[1][2]
+E       AssertionError: assert [(2, 'back', 0)] == [(2, 'alt', 1)]
+E         
+E         At index 0 diff: (2, 'back', 0) != (2, 'alt', 1)
+E         Use -v to get more diff
+
+test_review.py:18: AssertionError
+__________________ test_cycle_in_pending_parts_is_not_a_gap ___________________
+
+    def test_cycle_in_pending_parts_is_not_a_gap():
+        for parts in permutations([envelope(x, 2, 30), envelope(y, 3, 40)]):
+            status, counts, head = delivery(parts)
+            assert not head
+>           assert "quarantine" in status and counts["quarantine"] > 0
+E           AssertionError: assert ('quarantine' in ['pending', 'pending', 'pending', 'pending'])
+
+test_review.py:28: AssertionError
+___________________________ test_rows_consumed_once ___________________________
+
+    def test_rows_consumed_once():
+        rows = [root, back]
+>       assert len(outcome_items(iter(rows), owner, uid(7), uid(8), {"first", "back"})) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = len([])
+E        +    where [] = outcome_items(<list_iterator object at 0x0000022A4B459570>, '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000007', '00000000-0000-0000-0000-000000000008', {'back', 'first'})
+E        +      where <list_iterator object at 0x0000022A4B459570> = iter([{'checksum': 'e32c8056d0dabd063d7b07c4982c00ff0b10c84a4a426ec125f496200d7020fe', 'operation': 'initial', 'predecessor...11d9cdfc9e25e188c8f5c51c8cbb1158f456', 'operation': 'withdrawal', 'predecessor': 'first', 'release_code': 'back', ...}])
+E        +      and   '00000000-0000-0000-0000-000000000007' = uid(7)
+E        +      and   '00000000-0000-0000-0000-000000000008' = uid(8)
+
+test_review.py:33: AssertionError
+_____________________ test_closure_handles_one_pass_input _____________________
+
+    def test_closure_handles_one_pass_input():
+        for order in permutations([{1, 2}, {2, 3}, {3, 4}, {5, 6}]):
+>           assert closure({4}, iter(order)) == {1, 2, 3, 4}
+E           assert {3, 4} == {1, 2, 3, 4}
+E             
+E             Extra items in the right set:
+E             1
+E             2
+E             Use -v to get more diff
+
+test_review.py:38: AssertionError
+_______________________ test_missing_basis_not_verified _______________________
+
+    def test_missing_basis_not_verified():
+        facts = [(1, 1, None, 10, 20, True, (46, 46, 46))]
+>       assert check_projection(facts, [(1, 1, None, 10, 20, 138)]) != "verified"
+E       AssertionError: assert 'verified' != 'verified'
+E        +  where 'verified' = check_projection([(1, 1, None, 10, 20, True, ...)], [(1, 1, None, 10, 20, 138)])
+
+test_review.py:43: AssertionError
+___________________________ test_person_not_boolean ___________________________
+
+    def test_person_not_boolean():
+        facts = [(1, 1, 1, 10, 20, True, (46, 46, 46))]
+>       assert check_projection(facts, [(True, 1, 1, 10, 20, 138)]) != "verified"
+E       AssertionError: assert 'verified' != 'verified'
+E        +  where 'verified' = check_projection([(1, 1, 1, 10, 20, True, ...)], [(True, 1, 1, 10, 20, 138)])
+
+test_review.py:48: AssertionError
+__________________________ test_codes_consumed_once ___________________________
+
+    def test_codes_consumed_once():
+>       assert terminal([root], owner, iter(["first"])) == ("ready", {"first": 1})
+E       AssertionError: assert ('pending', {}) == ('ready', {'first': 1})
+E         
+E         At index 0 diff: 'pending' != 'ready'
+E         Use -v to get more diff
+
+test_review.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED test_review.py::test_never_select_a_known_fork_by_retry_order - Assert...
+FAILED test_review.py::test_cycle_in_pending_parts_is_not_a_gap - AssertionEr...
+FAILED test_review.py::test_rows_consumed_once - AssertionError: assert 0 == 2
+FAILED test_review.py::test_closure_handles_one_pass_input - assert {3, 4} ==...
+FAILED test_review.py::test_missing_basis_not_verified - AssertionError: asse...
+FAILED test_review.py::test_person_not_boolean - AssertionError: assert 'veri...
+FAILED test_review.py::test_codes_consumed_once - AssertionError: assert ('pe...
+7 failed, 1 passed in 2.09s

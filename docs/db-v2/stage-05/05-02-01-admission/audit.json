@@ -1,0 +1,81 @@
+{
+  "alternative_rows": 41,
+  "bundle": {
+    "admission_exam_requirements": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d",
+    "admission_exam_source_rows": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220",
+    "admission_statistics": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4",
+    "campaign_dates": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572",
+    "competition_pools": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f",
+    "individual_achievement_policies": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561",
+    "program_offerings": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+    "relationships": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+    "tuition": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a"
+  },
+  "changed_rows": 28,
+  "date_candidates": 37,
+  "date_without_time": 37,
+  "edges": 2571,
+  "join_sum": 10758,
+  "linked_scope": {
+    "guimc": 23,
+    "head": 127,
+    "kal": 50,
+    "myt": 6
+  },
+  "links": 206,
+  "null_values": {
+    "admission_statistics": 93,
+    "individual_achievement_policies": 2,
+    "tuition": 0
+  },
+  "nulls": 50,
+  "offers": 127,
+  "offers_missing_physics": 12,
+  "offers_with_other_scopes": 58,
+  "pdf": "0d1820ede1e3ceaaab7109f3cb32ac723c9b5e3634d68100d74c87e514ed1afd",
+  "pdf_comparison": {
+    "cells": 291,
+    "identical": 248,
+    "missing_cell": 3,
+    "missing_row": 4,
+    "rank": 36,
+    "rows": 82
+  },
+  "pool_scopes": {
+    "direction": 104,
+    "direction_and_target_organization": 582,
+    "offering": 254
+  },
+  "pools": 940,
+  "pymupdf": "1.25.1",
+  "row_sum": 7356,
+  "rules": 81,
+  "synthetic": {
+    "codes": [
+      "12.05.01",
+      "24.05.01",
+      "24.05.04"
+    ],
+    "probes": 4995,
+    "transitions": {
+      "eligible -> eligible": 297,
+      "eligible -> indeterminate": 3,
+      "eligible -> not_eligible": 3,
+      "indeterminate -> indeterminate": 1596,
+      "indeterminate -> not_eligible": 9,
+      "not_eligible -> not_eligible": 3087
+    }
+  },
+  "target_links": {
+    "head": 1935,
+    "kal": 128
+  },
+  "target_pools": {
+    "head": 542,
+    "kal": 25,
+    "myt": 15
+  },
+  "target_unlinked": 49,
+  "treaty_date": 1,
+  "zero": 32
+}

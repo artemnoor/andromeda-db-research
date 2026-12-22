@@ -1,0 +1,424 @@
+diff --git a/backend/db_v2/ADM-0022.md b/backend/db_v2/ADM-0022.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bbe12835e3e8fc6e328645ae6a11fe2bfd681a6
+--- /dev/null
++++ b/backend/db_v2/ADM-0022.md
+@@ -0,0 +1,17 @@
++# ADM 1.0 в DB 2.0 · Доказательства результата экзамена
++
++Версия `0.3.0.dev5`, миграция `0022_adm_exam_evidence`. Правила подготовки выпуска, заявления и решения описаны в [руководстве 0020](ADM-0020.md) и [руководстве 0021](ADM-0021.md).
++
++## Альтернативные испытания
++
++В `application-1.scores` запись с целым баллом по-прежнему означает подтверждённый результат. Для явно подтверждённого отсутствия результата по одному варианту передайте `{"exam": "<uuid>", "score": null, "state": "not_taken"}`. Отсутствие экзамена в массиве означает пробел в сведениях. Значение `null` без статуса отклоняется. Новый статус требует того же происхождения, полномочий канала и подтверждения доставки, что и запись с баллом.
++
++Проверка допуска использует любой вариант, проходящий свой порог. При неизвестном результате второго варианта точный суммарный балл может остаться заблокированным. Подтверждённое отсутствие результата устраняет этот источник неопределённости. Версия заявления, основание и оба вида фактов сохраняются в снимке сертификата.
++
++## Индивидуальные достижения
++
++`achievement_points(rules, facts, cap=...)` рассчитывает баллы по заранее утверждённому набору правил. Запись правила содержит `code`, `points` и `group`. Для непустой группы засчитывается максимум, для `group: null` правило независимо. Общий предел применяется после выбора внутри групп. Для каждого кода передайте подтверждение `True`, опровержение `False` или неопределённое состояние `None`. Ответ с неполным доказательством возвращает нижнюю и верхнюю границы.
++
++Это вычисление для проверенных фактов. Оно не подтверждает подлинность аттестата, диплома или достижения. Применение правил к реальной кампании требует утверждённой карты, проверки источников и действующей политики зачисления.
++
++[Сценарии проверки](tests/test_adm_0022.py)
+diff --git a/backend/db_v2/andromeda_db2/__init__.py b/backend/db_v2/andromeda_db2/__init__.py
+index f837bd864a50e4c43cff697186bf6d5eb3f337a8..5f0544054592abb9d25424ca19e1662db08c02ae 100644
+--- a/backend/db_v2/andromeda_db2/__init__.py
++++ b/backend/db_v2/andromeda_db2/__init__.py
+@@ -1,4 +1,4 @@
+ """Andromeda DB 2.0 — isolated academic core and admissions."""
+ 
+ __all__ = ["__version__"]
+-__version__ = "0.3.0.dev4"
++__version__ = "0.3.0.dev5"
+diff --git a/backend/db_v2/andromeda_db2/adm/__init__.py b/backend/db_v2/andromeda_db2/adm/__init__.py
+index 5f87a922bf546935b927868e841954dced487b09..82fde1320f3077abb3b2d4ea014ed80605a06b41 100644
+--- a/backend/db_v2/andromeda_db2/adm/__init__.py
++++ b/backend/db_v2/andromeda_db2/adm/__init__.py
+@@ -4,7 +4,7 @@ from .assessment import assess, compare
+ from .delivery import Inbox, delivery_manifest
+ from .engine import choose, deadline, project, seats, simulate
+ from .intake import Binding, Change, materialize, resolve_binding
+-from .policy import choose_route, quote, rank, relative_deadline
++from .policy import achievement_points, choose_route, quote, rank, relative_deadline
+ from .reference.requirement_engine import evaluate_rule_set
+ from .service import (
+     Admission,
+@@ -21,6 +21,7 @@ __all__ = [
+     "Binding",
+     "Change",
+     "Inbox",
++    "achievement_points",
+     "assess",
+     "catalog_item",
+     "choose",
+diff --git a/backend/db_v2/andromeda_db2/adm/assessment.py b/backend/db_v2/andromeda_db2/adm/assessment.py
+index 229cfd87798e80c53d5ec9236111ff48f1361f43..ffa9a75ce42d49b9540b2158f67497b7f6ef95c6 100644
+--- a/backend/db_v2/andromeda_db2/adm/assessment.py
++++ b/backend/db_v2/andromeda_db2/adm/assessment.py
+@@ -17,7 +17,10 @@ def assess(slots, scores, bonus, cap, *, effect=None, bundle=None):
+     for row in scores:
+         key = _id(row["exam"])
+         value = row["score"]
+-        if key in marks or type(value) is not int or not 0 <= value <= 100:
++        state = row.get("state", "scored")
++        known = state == "scored" and type(value) is int and 0 <= value <= 100
++        absent = state == "not_taken" and value is None
++        if key in marks or not (known or absent):
+             raise ValueError("invalid_attempt")
+         marks[key] = value
+     buckets = defaultdict(list)
+@@ -92,7 +95,7 @@ def assess(slots, scores, bonus, cap, *, effect=None, bundle=None):
+             )
+             continue
+         best = max((s for _, s, m in group if s is not None and s >= m), default=None)
+-        missing = any(s is None for _, s, _ in group)
++        missing = any(key not in marks for key, _, _ in group)
+         failed |= best is None and not missing
+         unknown |= best is None and missing
+         uncertain |= missing and best != 100
+@@ -107,6 +110,8 @@ def assess(slots, scores, bonus, cap, *, effect=None, bundle=None):
+                         "mark": mark,
+                         "minimum": minimum,
+                         "reason": "missing"
++                        if key not in marks
++                        else "not_taken"
+                         if mark is None
+                         else "below_minimum"
+                         if mark < minimum
+diff --git a/backend/db_v2/andromeda_db2/adm/policy.py b/backend/db_v2/andromeda_db2/adm/policy.py
+index 779d45f1bf1417c92a18dc055c94d8eed051fc7b..24b2a26b31499c8d6f38d7cc69e61e2318689576 100644
+--- a/backend/db_v2/andromeda_db2/adm/policy.py
++++ b/backend/db_v2/andromeda_db2/adm/policy.py
+@@ -1,5 +1,6 @@
+ """Policy queries over independently approved versioned inputs."""
+ 
++from collections import defaultdict
+ from datetime import timedelta
+ from decimal import Decimal
+ from functools import cmp_to_key
+@@ -9,6 +10,53 @@ from .assessment import compare
+ from .engine import deadline
+ 
+ 
++def achievement_points(rules, facts, *, cap):
++    """Evaluate validated merit evidence with one maximum per approved group."""
++    if type(cap) is not int or cap < 0:
++        raise ValueError("invalid_bonus")
++    groups = defaultdict(list)
++    codes = set()
++    for rule in rules:
++        code, group, points = rule["code"], rule["group"], rule["points"]
++        if (
++            not isinstance(code, str)
++            or not code
++            or code in codes
++            or group is not None and (not isinstance(group, str) or not group)
++            or type(points) is not int
++            or points < 0
++        ):
++            raise ValueError("invalid_achievement_rule")
++        codes.add(code)
++        groups[(group is None, code if group is None else group)].append((code, points))
++    if set(facts) - codes or any(flag is not None and type(flag) is not bool for flag in facts.values()):
++        raise ValueError("invalid_achievement_evidence")
++    lower = upper = 0
++    details = []
++    for group, items in sorted(groups.items()):
++        certain = max((points for code, points in items if facts.get(code) is True), default=0)
++        possible = max((points for code, points in items if facts.get(code) is not False), default=0)
++        lower += certain
++        upper += possible
++        details.append({
++            "mode": "single" if group[0] else "maximum",
++            "key": group[1],
++            "lower_bound": certain,
++            "upper_bound": possible,
++            "winning_codes": sorted(
++                code for code, points in items if facts.get(code) is True and points == certain
++            ),
++        })
++    lower, upper = min(cap, lower), min(cap, upper)
++    return {
++        "status": "known" if lower == upper else "indeterminate",
++        "value": lower if lower == upper else None,
++        "lower_bound": lower,
++        "upper_bound": upper,
++        "groups": details,
++    }
++
++
+ def quote(rows, *, scope, valid_on, known_at):
+     """Match the entire tuition scope and retain a decimal at published precision."""
+     required = {
+diff --git a/backend/db_v2/andromeda_db2/migrations/versions/0022_adm_exam_evidence.py b/backend/db_v2/andromeda_db2/migrations/versions/0022_adm_exam_evidence.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab4fbd1b1f6f85f61eb51cd2eec0ef3767bd378f
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/migrations/versions/0022_adm_exam_evidence.py
+@@ -0,0 +1,16 @@
++"""Distinguish confirmed absence of an exam result from missing evidence."""
++
++from andromeda_db2.migrations._util import run_sql
++
++revision = "0022_adm_exam_evidence"
++down_revision = "0021_adm_selection"
++branch_labels = None
++depends_on = None
++
++
++def upgrade() -> None:
++    run_sql("0022_exam_evidence.sql")
++
++
++def downgrade() -> None:
++    raise RuntimeError("Retain admission evidence. Use a verified backup.")
+diff --git a/backend/db_v2/andromeda_db2/models/admission.py b/backend/db_v2/andromeda_db2/models/admission.py
+index 6ccd1e4b337e66a4f9d5b895aead7794cae3d60e..902b421d921cf9fec311ce80a74ea8f9184e7920 100644
+--- a/backend/db_v2/andromeda_db2/models/admission.py
++++ b/backend/db_v2/andromeda_db2/models/admission.py
+@@ -823,7 +823,8 @@ class RequirementFact(Base):
+     c = Column(UUID, nullable=False)
+     event = Column(UUID, nullable=False)
+     exam = Column(UUID, nullable=False)
+-    score = Column(Integer, nullable=False)
++    score = Column(Integer, nullable=True)
++    state = Column(Text, nullable=False)
+ 
+ 
+ class RequirementNode(Base):
+diff --git a/backend/db_v2/andromeda_db2/models/schema-contract.json b/backend/db_v2/andromeda_db2/models/schema-contract.json
+index 4f12889bd30dd87cf26a55a0184cbb35033ad3b1..bf43aedf9b9deec6af3fc65524fc7efecaec2300 100644
+--- a/backend/db_v2/andromeda_db2/models/schema-contract.json
++++ b/backend/db_v2/andromeda_db2/models/schema-contract.json
+@@ -22,7 +22,8 @@
+     "0018_admission",
+     "0019_adm_contract",
+     "0020_adm_temporal",
+-    "0021_adm_selection"
++    "0021_adm_selection",
++    "0022_adm_exam_evidence"
+   ],
+   "create_all_policy": "forbidden_for_deployment",
+   "orm_scope": [
+diff --git a/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql b/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f263de7b81fae5e46c05dcbf181c51c67a0e252
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql
+@@ -0,0 +1,98 @@
++-- An explicit assertion of no available result is not a mark and is not
++-- a gap in the input. Preserve the prior recorded scores as scored facts.
++ALTER TABLE adm.requirement_fact
++ ADD COLUMN state text NOT NULL DEFAULT 'scored',
++ ALTER COLUMN score DROP NOT NULL,
++ ADD CONSTRAINT requirement_fact_state_score CHECK(
++    (state='scored' AND score IS NOT NULL) OR (state='not_taken' AND score IS NULL)
++ );
++
++CREATE OR REPLACE FUNCTION adm.receive(k uuid,o uuid,who uuid,b jsonb,arbitrate boolean)
++RETURNS text LANGUAGE plpgsql SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE obs uuid:=(b->>'observation')::uuid; j jsonb; ch uuid; ev uuid; person_id uuid;
++ n int; at_time timestamptz; ancestors uuid[]; h text; existing text;
++BEGIN
++ j:=adm.evidence(o,obs);
++ PERFORM adm.ensure(j->>'campaign'=k::text AND j->>'format'='application-1' AND
++  jsonb_typeof(j->'consent')='boolean' AND jsonb_typeof(j->'parents')='array'
++  AND jsonb_typeof(j->'scores')='array' AND jsonb_typeof(j->'preferences')='array'
++  AND (j-ARRAY['campaign','format','person','event','occurred_at','parents','consent','scores','preferences'])='{}',
++  'incomplete_application');
++ PERFORM adm.shape(j,'scores','exam score state');
++ PERFORM adm.ensure(NOT EXISTS(SELECT FROM jsonb_array_elements(j->'scores') AS score_row(mark)
++   WHERE (mark ?& ARRAY['exam','score']
++     AND jsonb_typeof(mark->'exam')='string'
++     AND CASE WHEN mark ? 'state' THEN
++          mark->>'state'='not_taken' AND mark->'score'='null'
++          OR mark->>'state'='scored' AND jsonb_typeof(mark->'score')='number'
++        ELSE jsonb_typeof(mark->'score')='number' END) IS NOT TRUE),
++   'invalid_attempt');
++ PERFORM adm.shape(j,'preferences','pool basis priority bonus right_id');
++ ch:=(b->>'channel')::uuid; n:=(b->>'seq')::int;
++ ev:=(j->>'event')::uuid; person_id:=(j->>'person')::uuid;
++ at_time:=(j->>'occurred_at')::timestamptz;
++ PERFORM adm.ensure(EXISTS(SELECT FROM channel WHERE c=k AND id=ch AND epoch=(b->>'epoch')::uuid
++   AND sender=who) AND NOT EXISTS(SELECT FROM seal WHERE c=k AND channel=ch),'unauthorized_or_sealed');
++ PERFORM adm.ensure(EXISTS(SELECT FROM campaign_stage WHERE c=k AND action='apply' AND
++    (at_time<cutoff OR at_time=cutoff AND inclusive)) AND isfinite(at_time) AND at_time<=clock_timestamp()
++    AND (j->>'occurred_at') ~ '(Z|[+-][0-9]{2}:[0-9]{2})$','deadline_violation');
++ ancestors:=ARRAY(SELECT value::uuid FROM jsonb_array_elements_text(j->'parents') ORDER BY 1);
++ PERFORM adm.ensure(cardinality(ancestors)=(SELECT count(DISTINCT a) FROM unnest(ancestors) a)
++   AND NOT ev=ANY(ancestors),'invalid_parents');
++ h:=adm.hash(jsonb_set(j,'{parents}',to_jsonb(ancestors)));
++ SELECT digest INTO existing FROM packet WHERE c=k AND event=ev LIMIT 1;
++ IF existing IS NOT NULL AND existing<>h THEN RETURN 'mirror_conflict'; END IF;
++ IF cardinality(ancestors)>1 THEN
++   IF existing IS NULL THEN
++     PERFORM adm.ensure(arbitrate,'merge_denied');
++     PERFORM adm.approval(o,(b->>'decision')::uuid,who);
++     PERFORM adm.ensure(ancestors=ARRAY(SELECT event FROM leaf WHERE c=k AND person=person_id ORDER BY event),
++       'incomplete_merge');
++   END IF;
++ ELSE
++   PERFORM adm.ensure(NOT arbitrate,'not_a_merge');
++ END IF;
++ INSERT INTO packet(c,channel,seq,event,person,occurred_at,parents,digest,observation)
++ VALUES(k,ch,n,ev,person_id,at_time,ancestors,h,obs);
++ IF existing IS NOT NULL THEN RETURN 'accepted'; END IF;
++ INSERT INTO application VALUES(k,ev,person_id,(j->>'consent')::boolean,arbitrate);
++ INSERT INTO preference SELECT k,ev,* FROM jsonb_to_recordset(j->'preferences')
++   AS x(pool uuid,basis uuid,priority integer,bonus int,right_id uuid);
++ INSERT INTO requirement_fact(c,event,exam,score,state)
++ SELECT k,ev,exam,score,coalesce(state,'scored') FROM jsonb_to_recordset(j->'scores') AS x(exam uuid,score int,state text);
++ PERFORM adm.ensure(NOT EXISTS(
++   SELECT FROM preference p JOIN rule_exception e USING(c,pool,basis)
++   LEFT JOIN resource r ON (r.c,r.id)=(p.c,p.right_id)
++   WHERE p.c=k AND p.event=ev AND ((e.effect='quota')<>(p.right_id IS NOT NULL)
++   OR (p.right_id IS NOT NULL AND (r.holder IS DISTINCT FROM person_id OR r.kind<>'right')))),
++   'invalid_right');
++ RETURN 'accepted';
++END $$;
++
++CREATE OR REPLACE VIEW adm.requirement_evaluation WITH (security_invoker=true) AS
++ WITH slots AS (
++ SELECT p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,
++   CASE WHEN e.effect='direct' THEN 0
++        WHEN eff.slot_effect='hundred' THEN 100 WHEN eff.slot_effect='exempt' THEN 0
++        ELSE max(f.score) FILTER(WHERE f.score>=n.minimum) END points,
++   CASE WHEN e.effect='direct' OR eff.slot_effect IS NOT NULL
++       THEN false ELSE bool_or(f.exam IS NULL) END missing,
++   coalesce(eff.bonus,0) extra
++ FROM adm.leaf a JOIN adm.preference p USING(c,event) JOIN adm.requirement_node n USING(c,pool)
++ LEFT JOIN adm.requirement_fact f ON (f.c,f.event,f.exam)=(n.c,p.event,n.exam)
++ LEFT JOIN adm.entitlement e ON (e.c,e.pool,e.basis,e.right_id)=(p.c,p.pool,p.basis,p.right_id)
++ LEFT JOIN LATERAL (
++     SELECT max(x->>'effect') FILTER(WHERE (x->>'slot')::int=n.slot) slot_effect,
++       sum((x->>'points')::int) FILTER(WHERE x->>'effect'='bonus')::int bonus
++     FROM adm.effects_for(p.c,p.pool,p.basis,adm.rights_for(p.c,p.pool,p.basis,p.right_id)) x
++ ) eff ON true
++ WHERE a.consent AND NOT EXISTS(SELECT FROM adm.withdrawal w WHERE w.c=a.c AND w.person=a.person)
++ GROUP BY p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,e.effect,
++   eff.slot_effect,eff.bonus
++ )
++ SELECT s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,
++   bool_or(s.missing AND coalesce(s.points,0)<100) missing,
++   bool_or(s.points IS NULL AND NOT s.missing) failed,
++   sum(s.points)+least(s.bonus::bigint+s.extra,a.cap) score
++ FROM slots s JOIN adm.achievement_rule a USING(c,pool)
++ GROUP BY s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,s.bonus,s.extra,a.cap;
+diff --git a/backend/db_v2/tests/pg16-contract.json b/backend/db_v2/tests/pg16-contract.json
+index a6cb5281c693be848739349f540d48ab39b96d44..b312078d28dff7ad44c9953f59a292ade0a203d7 100644
+--- a/backend/db_v2/tests/pg16-contract.json
++++ b/backend/db_v2/tests/pg16-contract.json
+@@ -89,6 +89,7 @@
+   "adm.receipt i receipt_pkey": "CREATE UNIQUE INDEX receipt_pkey ON adm.receipt USING btree (org, actor, op, command_key)",
+   "adm.refund i refund_pkey": "CREATE UNIQUE INDEX refund_pkey ON adm.refund USING btree (c, cert, person)",
+   "adm.requirement_fact c requirement_fact_score_check": "CHECK (((score >= 0) AND (score <= 100)))",
++  "adm.requirement_fact c requirement_fact_state_score": "CHECK ((((state = 'scored'::text) AND (score IS NOT NULL)) OR ((state = 'not_taken'::text) AND (score IS NULL))))",
+   "adm.requirement_fact i requirement_fact_pkey": "CREATE UNIQUE INDEX requirement_fact_pkey ON adm.requirement_fact USING btree (c, event, exam)",
+   "adm.requirement_node c requirement_node_minimum_check": "CHECK (((minimum >= 0) AND (minimum <= 100)))",
+   "adm.requirement_node c requirement_node_priority_check": "CHECK ((priority > 0))",
+diff --git a/backend/db_v2/tests/test_adm_0022.py b/backend/db_v2/tests/test_adm_0022.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bb15968e33ad176756b9fc5abfff9177076389
+--- /dev/null
++++ b/backend/db_v2/tests/test_adm_0022.py
+@@ -0,0 +1,73 @@
++"""Regressions from published exam alternatives in the 2026 document sample."""
++
++import psycopg
++import pytest
++from test_adm import application, manifest, u
++from test_adm import lab as lab  # noqa: PLC0414
++
++from andromeda_db2.adm import achievement_points, assess
++
++# ITMO pages 74 and 73, eligibility profile 05.03.06. The marks are synthetic.
++SLOTS = [
++    {"exam": u(exam), "slot": slot, "minimum": 60, "priority": slot}
++    for exam, slot in ((10, 1), (11, 2), (13, 2), (12, 3))
++]
++MARKS = [{"exam": u(exam), "score": score} for exam, score in ((10, 65), (11, 70), (12, 75))]
++ABSENCE = {"exam": u(13), "score": None, "state": "not_taken"}
++
++
++def test_published_alternatives_need_a_confirmed_absence_for_exact_score():
++    unknown = assess(SLOTS, MARKS, 0, 10)
++    assert unknown["status"] == "eligible" and unknown["total"] is None
++    rated = assess(SLOTS, [*MARKS, ABSENCE], 0, 10)
++    assert rated["status"] == "eligible" and rated["total"] == 210
++    assert {row["reason"] for row in rated["contributions"][1]["options"]} == {"best", "not_taken"}
++    no_option = [row for row in MARKS if row["exam"] != u(11)]
++    assert assess(SLOTS, [*no_option, ABSENCE], 0, 10)["status"] == "indeterminate"
++    assert assess(SLOTS, [
++        *no_option, ABSENCE, {"exam": u(11), "score": None, "state": "not_taken"},
++    ], 0, 10)["status"] == "ineligible"
++    with pytest.raises(ValueError, match="invalid_attempt"):
++        assess(SLOTS, [*MARKS, {"exam": u(13), "score": None}], 0, 10)
++
++
++def test_confirmed_absence_is_replayed_and_certified(lab):
++    catalog = manifest(lab.org)
++    catalog["slots"] = [{**slot, "pool": u(pool)} for pool in (6, 7) for slot in SLOTS]
++    lab.setup(catalog)
++    row = application(505, 6, 70)
++    row["preferences"][0]["bonus"] = 0
++    row["scores"] = [*MARKS, ABSENCE]
++    assert lab.packet(row, 1, 0)["status"] == "accepted"
++    lab.seal(40, 1, 1)
++    lab.seal(41, 0, 2)
++    rev, proposed = lab.editor.prepare()
++    assert proposed["objective"] == [1, 210, -1]
++    result = lab.editor.commit("document-alternative", rev, proposed)
++    assert result["status"] == "published"
++    assert lab.editor.read("certificate", result["certificate"])["objective"] == [1, 210, -1]
++
++
++def test_bare_null_and_scored_absence_are_rejected(lab):
++    lab.setup()
++    row = application(505, 6, 70)
++    for mark in [{"exam": u(13), "score": None}, {**ABSENCE, "score": 75}]:
++        row["scores"] = [*MARKS, mark]
++        with pytest.raises(psycopg.errors.InvalidParameterValue, match="invalid_attempt"):
++            lab.packet(row, 1, 0)
++    assert lab.reader.read("balance")["revision"] == 0
++
++
++def test_hse_merit_maximum_precedes_the_total_cap():
++    # Appendix 6, items 2.1, 10 and 11. Evidence flags are synthetic.
++    rules = [
++        {"code": "gto_gold", "points": 2, "group": "4-16"},
++        {"code": "sport_candidate", "points": 5, "group": "4-16"},
++        {"code": "sport_title", "points": 7, "group": "4-16"},
++    ]
++    facts = {rule["code"]: True for rule in rules}
++    assert achievement_points(rules, facts, cap=10)["value"] == 7
++    unresolved = achievement_points(rules, {**facts, "sport_title": None}, cap=10)
++    assert unresolved["status"] == "indeterminate"
++    assert (unresolved["lower_bound"], unresolved["upper_bound"]) == (5, 7)
++    assert achievement_points(rules, {**facts, "sport_title": None}, cap=5)["value"] == 5
+diff --git a/backend/db_v2/tests/test_m6_deployment.py b/backend/db_v2/tests/test_m6_deployment.py
+index cf25ad6289150e28890ac25a2de2b1a5c8f14a94..2bd9fbfd9faa63e68fb8743781a27dca14d0ad33 100644
+--- a/backend/db_v2/tests/test_m6_deployment.py
++++ b/backend/db_v2/tests/test_m6_deployment.py
+@@ -88,7 +88,7 @@ def test_clean_deploy_reproducible_schema_and_repeat_migration(template_cluster)
+                 versions = [r[0] for r in conn.execute(
+                     "SELECT version_num FROM db2_meta.alembic_version_db2 ORDER BY version_num"
+                 ).fetchall()]
+-                assert versions == ["0021_adm_selection"], versions
++                assert versions == ["0022_adm_exam_evidence"], versions
+                 # app roles have no direct table privileges; PUBLIC has no function execute
+                 leaked = conn.execute(
+                     """
+diff --git a/backend/db_v2/tests/test_remediation_orm_contract.py b/backend/db_v2/tests/test_remediation_orm_contract.py
+index 7e82630d732b4a7329c978e235fcea6ad2e39f38..2c007f70f1ceb520ab1b8127d20134d7a4936d0b 100644
+--- a/backend/db_v2/tests/test_remediation_orm_contract.py
++++ b/backend/db_v2/tests/test_remediation_orm_contract.py
+@@ -47,7 +47,7 @@ def test_orm_schema_contract_authority_and_alembic_guard(db):
+     assert contract["migration_chain"][11:] == [
+         "0012_extension", "0013_registry", "0014_manifest", "0015_receipts",
+         "0016_dependencies", "0017_temporal_basis", "0018_admission",
+-        "0019_adm_contract", "0020_adm_temporal", "0021_adm_selection",
++        "0019_adm_contract", "0020_adm_temporal", "0021_adm_selection", "0022_adm_exam_evidence",
+     ]
+     assert contract["alembic_autogenerate"]["include_object"].endswith("autogen.include_object")
+     assert "check_constraints" in contract["sql_managed_exceptions"]

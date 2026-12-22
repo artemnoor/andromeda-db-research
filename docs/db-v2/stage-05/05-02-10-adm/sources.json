@@ -1,0 +1,85 @@
+{
+  "campaign_year": 2026,
+  "documents": {
+    "itmo-signed": {
+      "file": "itmo-rules-complete.pdf",
+      "url": "https://abit.itmo.ru/file_storage/file/pages/80/pravila_bac1.pdf",
+      "sha256": "ceb605a3d7ffb9768a2e47e90c2456846780a6e4797b12864d5d5a851feea3a4",
+      "edition": "ПКУ-СМК-600-2026, версия 2.0, утверждение 12.05.2026",
+      "locators": ["с. 1", "с. 7, п. 12", "с. 12–13, пп. 28 и 33", "с. 41, п. 86", "с. 43–45, пп. 99–106", "с. 61, приложение 2", "с. 63, приложение 3", "с. 83–85, приложение 7", "с. 86–89, приложение 8"]
+    },
+    "itmo-html-exams": {
+      "file": "itmo-exams-current.html",
+      "url": "https://abit.itmo.ru/page/74",
+      "sha256": "b01dc9a886b0810436c98fbc3c66f8650a5ca952e47f0a7ff90bfd909188ea2e",
+      "locators": ["таблица 2, СПО и ВО, строки 2–29"]
+    },
+    "itmo-html-minima": {
+      "file": "itmo-thresholds-current.html",
+      "url": "https://abit.itmo.ru/page/73",
+      "sha256": "dc5160cccc93fc43932cac88f3c4f505b00a8855ab133cf11a4b57e417861e39",
+      "locators": ["общая таблица", "таблица для «Компьютерных технологий»"]
+    },
+    "federal-881": {
+      "file": "ministry-881.pdf",
+      "url": "https://minjust.consultant.ru/files/57750",
+      "sha256": "4b37fc2ee30bca85b88c630064c40fd65f8fd9ff88a6f6332c8f4e51f2692128",
+      "edition": "Приказ Минобрнауки России от 14.11.2025 № 881 для 2026/27",
+      "locators": ["с. 1, п. 1 — область действия", "с. 3 — физика 41"]
+    },
+    "unn-affiliation": {
+      "file": "unn-affiliation.html",
+      "url": "https://www.unn.ru/sveden/common/",
+      "sha256": "18e73f972fed38ea62dd4f7c7f8b7a59465ebb883d0f30b6e47b29fd6e8d5658",
+      "locators": ["Сведения об учредителе"]
+    },
+    "unn-24": {
+      "file": "unn-approved.pdf",
+      "url": "https://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_24-od_26.pdf",
+      "sha256": "4a56b744f3b9ce2b41807051caf5655729cd816f014e2db16ecb5633dc451551",
+      "locators": ["ссылка на 881 в правилах", "с. 50 — 04.05.01, СОО, физика 40"]
+    },
+    "unn-annex": {
+      "file": "unn-annex2-revision.pdf",
+      "url": "https://www.unn.ru/site/images/docs/priem/2026/Pril_2_Pravila_priema_2026_1.pdf",
+      "sha256": "3a231cd710ac075d5917db9b87f2d4ff42436ffa0ec0908c96622ecd4dd7e516",
+      "locators": ["с. 2 — 04.05.01, СОО, физика 41"]
+    },
+    "unn-224": {
+      "file": "unn-amendment.pdf",
+      "url": "https://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_224-od_26.pdf",
+      "sha256": "f8ede5c13cf43363e1b7620b0ca20e5a1701ebcead647c7154f83ef96327bc7a",
+      "locators": ["с. 5 — поправка по 18.03.01"]
+    },
+    "unn-register": {
+      "file": "unn-register.html",
+      "url": "https://www.unn.ru/sveden/document.php",
+      "sha256": "9b084fd9a25b61bb22e91af525683f8d71a1534be7145c03a5d8ac8cf50b4005",
+      "locators": ["локальные нормативные акты — приказ 224-ОД"]
+    }
+  },
+  "manual_readings": {
+    "itmo_appendix7_by_physical_page": {
+      "83": ["01.03.02", "02.03.03", "03.03.02", "04.03.01", "05.03.06", "09.03.01", "09.03.02", "09.03.03", "09.03.04", "10.03.01", "11.03.02"],
+      "84": ["11.03.03", "12.03.01", "12.03.03", "12.03.04", "12.03.05", "13.03.02", "15.03.04", "15.03.06", "16.03.01", "18.03.01", "18.03.02", "19.03.01", "24.03.02", "27.03.04", "27.03.05"],
+      "85": ["38.03.05", "45.03.04", "54.03.01"]
+    },
+    "itmo_extra_row": {
+      "code": "15.03.04",
+      "profile_exams": ["Математика в информационно-коммуникационных технологиях", "Информационные технологии"],
+      "physical_page": 84
+    },
+    "itmo_minima": {
+      "russian": 60,
+      "drawing_and_composition": 60,
+      "mathematics_and_informatics_in_01_03_02_block": 75
+    },
+    "unn_founder_minima_2026_27": {
+      "русский язык": 40,
+      "математика": 40,
+      "физика": 41,
+      "химия": 40,
+      "биология": 40
+    }
+  }
+}

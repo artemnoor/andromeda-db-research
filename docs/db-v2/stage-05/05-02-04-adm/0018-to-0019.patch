@@ -1,0 +1,2816 @@
+diff --git a/backend/db_v2/ADM-0019.md b/backend/db_v2/ADM-0019.md
+new file mode 100644
+index 0000000..8775ad6
+--- /dev/null
++++ b/backend/db_v2/ADM-0019.md
+@@ -0,0 +1,65 @@
++# ADM 1.0 · Управляемая кампания в DB 2.0
++
++Версия пакета `0.3.0.dev2`, PostgreSQL 16, Alembic `0019_adm_contract`. Сохраняются история 0018, действующие идентификаторы и сообщения SDK v1. Контур DB 2.0 принимает только test и ci. Автоматического разрешения на реальный набор у этой сборки нет.
++
++[Начальная настройка](ADM.md) · [Интеграционные примеры](tests/test_adm_0019.py) · [Тесты расчёта](tests/test_adm_policy.py)
++
++## Подготовка
++
++Выполните штатный upgrade head на отдельной копии. Миграция добавляет девять таблиц к 33 существующим, проверку прав, происхождения и совместной выдачи. Чтение и запись доступны через функции с проверкой сессии. Восстановление — из проверенной резервной копии. Сохраняйте соответствующую версию приложения вместе с правилами и журналом.
++
++Для входа нужен проверенный каталог из [версии 0018](ADM.md). Перед первым пакетом регистрируйте мандат проверяющего. В автономном контуре прежний формат без мандата поддержан для воспроизведения. Публичный ответ по такой кампании закрыт. В контуре с внешними данными потребуется обязательная регистрация мандата и независимая аутентификация поставщиков.
++
++## Формат подтверждений
++
++Для каждого действия подготовьте прослеживаемое наблюдение prv с JSON-объектом. Обязательные поля — `campaign`, `operation` и все поля строки ниже. Решение проверяющего должно принадлежать владельцу и действовать на момент команды. В БД создаётся отдельное решение со ссылкой на основание, отпечатком документа и ревизией. Запись через `reviewer.command(operation, key, revision, observation=obs, decision=decision)`. Для incident используется importer.
++
++| operation | Поля документа и эффект |
++|---|---|
++| mandate | group, members, agreement, threshold, valid_until, corpus. Укажите полный список UUID кампаний, ссылку на согласование, порог от 2 и SHA-256 корпуса из пяти проверок. Срок действия ограничен доказательствами. |
++| benefit | right_id, pool, basis, effect, slot, points, valid_from, valid_to. Для основания quota укажите один утверждённый эффект. Неиспользуемые slot и points передаются как null. |
++| bind | channel, epoch, kind, raw, target, valid_from, valid_to, predecessor. Ключи application и event различны. В профиле одной заявки на человека target для application — общий псевдоним в области взаимоисключения. Первое назначение имеет predecessor null, исправление ссылается на прежнюю версию. |
++| attest | channel, epoch, cutoff, deliveries. После seal подтвердите ровно позиции 1…N по порядку, включая пустой массив. Запись содержит строковые seq, application, event, version, delivered_at и digest точного текста исходного наблюдения. При несовпадении источника, времени, карты или digest подтверждение отклоняется. |
++| incident | channel, epoch, event. Позднее сообщение по закрытому каналу сохраняет основание и открывает спор. Отдельно проверяйте своевременность действия и доставки. |
++| transfer_batch | steps. Положительные целые units, разные from и to, последовательные phase с 1. После каждой фазы соблюдаются остатки, при ошибке откатывается весь пакет. |
++| retain_spend | certificate, right_id, epoch. Разрешает рассмотреть замену после подтверждённого отзыва с невозвратным правом. Списание сохраняется и повторно использовать право нельзя. |
++| order | certificate, person, outcome из enrolled или revoked. Только для существовавшего назначения и подтверждённого источника. До первой записи результат enrollment равен unknown. |
++
++Все интервалы полуоткрытые. Время внешнего действия и момент доставки указывайте с UTC-смещением. Для частичных данных `materialize` проверяет версии полей до регистрации полного заявления. Перед исправлением после публикации откройте спор. Исправление application пересчитывает актуальные цели из исходных доставок, не меняя предыдущие сертификаты. Расхождение зеркал, родителя и потомка, держателя права или перенос отозванного назначения требуют разбора. Изменение канонического ID события автоматически не выполняется.
++
++## Расчёт и проверка
++
++```python
++from andromeda_db2.adm import choose, simulate, prepare_joint, commit_joint
++
++snapshot = editor.read("snapshot")
++preview = simulate(snapshot)
++candidate = choose(snapshot)
++receipt = editor.commit(key, snapshot["input"]["revision"], candidate)
++
++# Для нескольких кампаний вместо индивидуальной выдачи
++joint = prepare_joint(editors)
++if joint["status"] == "candidate":
++    receipt = commit_joint(batch_uuid, joint["participants"])
++```
++
++Модельный режим не разрешает списание. Python сопоставляет первичные данные, интервалы идентификаторов, исключения и нормализованную проекцию. SQL независимо проверяет результат до блокировки. Штамп связывает состав, ревизию, тела исходных заявлений, права, границы каналов, мандат и активации. При записи эти основания сверяются вновь. Для совместной кампании берутся полномочия каждого владельца. Сессии должны относиться к одной БД, работать в отдельных соединениях с autocommit. Не записывайте параметры вызовов в журналы.
++
++Сохраняется цель fill-score-preference-v1. Варианты quota, hundred, exempt, bonus и direct дают соответственно квотный расход, 100 за позицию, освобождение от позиции, добавление до общего ограничения и отдельный маршрут без экзаменационных баллов. Смешанный конкурс direct с балльным ранжированием блокируется. Эффекты присваивает проверяющий. Алгоритм не устанавливает право по тексту диплома.
++
++Вместо ограничения 16 вариантами для связанных списков применяется динамическое программирование. Состояние Python задаётся числом назначений по основаниям, SQL хранит вектор заполнения всех ограничений. На каждом шаге есть вариант пропуска и не более одного выбора для человека. Два равных оптимальных пути сохраняют неоднозначность. Проверяются пересекающиеся квоты. Остановка при превышении бюджета 2 000 000 переходов или 25 000 состояний означает unproven. Для одного списка сохранён специализированный алгоритм. При споре, устаревании, неполной группе или недоказанном результате совместная запись отменяется целиком.
++
++## Ответы и доставка
++
++- `query(task, ref, release=..., valid_on=..., known_at=...)` поддерживает tuition и deadline по UUID, balance, statistics, allocation и enrollment. Возвращает предметную дату выпуска, момент знания, основания, ревизию и причину. Если текущая версия не подтверждает запрошенный срез, возвращает stale. Прежний выбор воспроизводите по certificate. Для пересчёта цены с отдельными измерениями используйте quote. Вещественные числа с плавающей точкой не принимаются.
++- `rank` сохраняет блоки равенства. `choose_route` проверяет каждый маршрут целиком. `relative_deadline` принимает календарные дни или полный версионированный рабочий календарь. Пробелы в нём дают deadline_unknown.
++- `read("public")` возвращает withheld при неподтверждённой области или недостаточном размере групп. Внутренние balance, outbox, envelopes и сертификаты нельзя напрямую выдавать публичному клиенту. Стандартные средства SDK сами по себе не проводят анализ малых групп.
++- `read("envelopes")` выдаёт части событий. Соберите доверенный индекс через `delivery_manifest` из независимо проверенного выпуска группы. Получатель `Inbox(connection, recipient, authorize)` использует отдельную SQLite-базу на адресата. В ней сохраняются только агрегаты. `accept(batch, manifest, rows)` возвращает pending при пропуске, quarantine при конфликте, applied при атомарной смене всех голов и duplicate при повторе. После поступления предшественника повторно подайте отложенную группу. После applied подтвердите события через ack в ADM. Самостоятельно построенный получателем индекс из неполной поставки не является доказательством полноты.
++
++## Проверка
++
++```powershell
++python -B -m pytest -q -p no:cacheprovider tests/test_adm_0019.py tests/test_adm_policy.py tests/test_adm.py tests/test_adm_engine.py tests/test_adm_intake.py
++```
++
++Критерии реального запуска включают проверку согласований и карты псевдонимов за пределами одной БД, внешнее подтверждение полноты, прав, подписей поставщиков и приказов, контроль хранения анкет, проверку восстановления и длительную нагрузку на целевой конфигурации.
+diff --git a/backend/db_v2/ADM.md b/backend/db_v2/ADM.md
+index a6593e9..265baa6 100644
+--- a/backend/db_v2/ADM.md
++++ b/backend/db_v2/ADM.md
+@@ -1,5 +1,11 @@
+ # Приём · ADM 1.0 в DB 2.0
+ 
++## Stage 05.2.4 · 0019_adm_contract
++
++Текущая инструкция — [управляемая кампания и совместное решение](ADM-0019.md). Функции 0018 сохранены для исторических выпусков и локальных тестов. Ограничения ниже относятся к исходной версии.
++
++## Stage 05.2.3 · 0018_admission
++
+ Ветка Stage 05.2.3, схема PostgreSQL 16 `0018_admission`. Это локальная реализация для проверки на синтетических заявлениях. Для реальных анкет нужны изолированный контур персональных данных, проверка полномочий, подтверждение правил и источников. Действующие назначения в ADM не удостоверяют выпуск приказа.
+ 
+ ## Быстрый запуск
+diff --git a/backend/db_v2/README.md b/backend/db_v2/README.md
+index 74c0605..ffbdf9b 100644
+--- a/backend/db_v2/README.md
++++ b/backend/db_v2/README.md
+@@ -1,6 +1,6 @@
+ # Andromeda DB 2.0 — isolated physical implementation
+ 
+-## Stage 05.2.3 · 0018_admission
++## Stage 05.2.4 · 0019_adm_contract
+ 
+ The current head includes the [ADM 1.0 service and integration guide](ADM.md).
+ The prior acceptance records below describe their respective historical heads.
+diff --git a/backend/db_v2/andromeda_db2/__init__.py b/backend/db_v2/andromeda_db2/__init__.py
+index 408e5de..cfd41fa 100644
+--- a/backend/db_v2/andromeda_db2/__init__.py
++++ b/backend/db_v2/andromeda_db2/__init__.py
+@@ -1,4 +1,4 @@
+ """Andromeda DB 2.0 — isolated academic core and admissions."""
+ 
+ __all__ = ["__version__"]
+-__version__ = "0.3.0.dev1"
++__version__ = "0.3.0.dev2"
+diff --git a/backend/db_v2/andromeda_db2/adm/__init__.py b/backend/db_v2/andromeda_db2/adm/__init__.py
+index 3c8b0d3..5f87a92 100644
+--- a/backend/db_v2/andromeda_db2/adm/__init__.py
++++ b/backend/db_v2/andromeda_db2/adm/__init__.py
+@@ -1,26 +1,45 @@
+ """ADM 1.0 service API for the guarded DB 2.0 deployment."""
+ 
+ from .assessment import assess, compare
+-from .engine import choose, deadline, project, seats
++from .delivery import Inbox, delivery_manifest
++from .engine import choose, deadline, project, seats, simulate
+ from .intake import Binding, Change, materialize, resolve_binding
++from .policy import choose_route, quote, rank, relative_deadline
+ from .reference.requirement_engine import evaluate_rule_set
+-from .service import Admission, catalog_item, contracts, outcome_items, read_outcomes
++from .service import (
++    Admission,
++    catalog_item,
++    commit_joint,
++    contracts,
++    outcome_items,
++    prepare_joint,
++    read_outcomes,
++)
+ 
+ __all__ = [
+     "Admission",
+     "Binding",
+     "Change",
++    "Inbox",
+     "assess",
+     "catalog_item",
+     "choose",
++    "choose_route",
++    "commit_joint",
+     "compare",
+     "contracts",
+     "deadline",
++    "delivery_manifest",
+     "evaluate_rule_set",
+     "materialize",
+     "outcome_items",
++    "prepare_joint",
+     "project",
++    "quote",
++    "rank",
+     "read_outcomes",
++    "relative_deadline",
+     "resolve_binding",
+     "seats",
++    "simulate",
+ ]
+diff --git a/backend/db_v2/andromeda_db2/adm/assessment.py b/backend/db_v2/andromeda_db2/adm/assessment.py
+index aea929d..1a1b217 100644
+--- a/backend/db_v2/andromeda_db2/adm/assessment.py
++++ b/backend/db_v2/andromeda_db2/adm/assessment.py
+@@ -1,6 +1,7 @@
+ """Independent replay of the approved, single-route admission policy."""
+ 
+ from collections import defaultdict
++from datetime import datetime
+ from uuid import UUID
+ 
+ 
+@@ -8,7 +9,7 @@ def _id(key):
+     return str(UUID(str(key)))
+ 
+ 
+-def assess(slots, scores, bonus, cap):
++def assess(slots, scores, bonus, cap, *, effect=None):
+     """Report admission and exact total separately. No persistence of user answers."""
+     if any(type(n) is not int or n < 0 for n in (bonus, cap)):
+         raise ValueError("invalid_bonus")
+@@ -42,10 +43,31 @@ def assess(slots, scores, bonus, cap):
+         buckets[slot].append((key, marks.get(key), minimum))
+     if not buckets or len(set(ranks.values())) != len(buckets):
+         raise ValueError("incomplete_rule")
++    effect = effect or {}
++    kind = effect.get("effect", "quota")
++    if kind not in {"quota", "direct", "exempt", "hundred", "bonus"}:
++        raise ValueError("unapproved_effect")
++    if kind in {"exempt", "hundred"} and effect.get("slot") not in buckets:
++        raise ValueError("invalid_slot")
++    if kind == "bonus":
++        if type(effect.get("points")) is not int or not 0 <= effect["points"] <= 100:
++            raise ValueError("invalid_bonus")
++        bonus += effect["points"]
+     contributions = []
+     failed = unknown = uncertain = False
+     for slot in sorted(buckets, key=ranks.get):
+         group = buckets[slot]
++        if kind == "direct" or kind in {"hundred", "exempt"} and effect["slot"] == slot:
++            contributions.append(
++                {
++                    "slot": slot,
++                    "priority": ranks[slot],
++                    "points": 100 if kind == "hundred" else 0,
++                    "reason": kind,
++                    "options": [],
++                }
++            )
++            continue
+         best = max((s for _, s, m in group if s is not None and s >= m), default=None)
+         missing = any(s is None for _, s, _ in group)
+         failed |= best is None and not missing
+@@ -107,9 +129,46 @@ def compare(left, right, criteria):
+     return "tie"
+ 
+ 
++def effective_people(data):
++    """Reconstruct temporal bindings independently of the SQL resolver."""
++    if not data.get("mandate"):
++        return {}
++    dead = {b["predecessor"] for b in data["bindings"]}
++    live = defaultdict(list)
++    for b in data["bindings"]:
++        if b["version"] not in dead:
++            live[b["channel"], b["kind"], b["external_id"]].append(b)
++    events = {}
++    deliveries = {(d["channel"], d["seq"]): d for d in data["deliveries"]}
++    for (ch, seq, _), j in zip(data["packets"] or [], data["statements"], strict=True):
++        when = datetime.fromisoformat(j["occurred_at"])
++        targets = {}
++        for kind in ("application", "event"):
++            raw = deliveries[ch, seq]["external_" + kind]
++            matching = [
++                b["target"]
++                for b in live[ch, kind, raw]
++                if datetime.fromisoformat(b["valid_from"])
++                <= when
++                < datetime.fromisoformat(b["valid_to"])
++            ]
++            if len(matching) != 1:
++                raise ValueError("binding_review")
++            targets[kind] = matching[0]
++        event = _id(j["event"])
++        if (
++            targets["event"] != event
++            or events.setdefault(event, targets["application"])
++            != targets["application"]
++        ):
++            raise ValueError("binding_review")
++    return events
++
++
+ def replay(data):
+     """Reconstruct heads and decisions from primary documents, without SQL views."""
+     catalog = data["source"]
++    people = effective_people(data)
+     packets = {_id(row["event"]): row for row in data["statements"]}
+     parents = {_id(key) for row in packets.values() for key in row["parents"]}
+     withdrawn = set(data["withdrawn"])
+@@ -119,19 +178,36 @@ def replay(data):
+     for rule in catalog["slots"]:
+         slots[_id(rule["pool"])].append(rule)
+     rows = []
++    decisions = []
++    effects = {
++        (x["right_id"], x["pool"], x["basis"]): x for x in data.get("rights", [])
++    }
+     for key in packets.keys() - parents:
+         row = packets[key]
+-        person = _id(row["person"])
+-        if person in withdrawn or not row["consent"]:
+-            continue
++        person = people.get(key, _id(row["person"]))
+         for pref in row["preferences"]:
+             pool = _id(pref["pool"])
+-            result = assess(slots[pool], row["scores"], pref["bonus"], caps[pool])
++            basis = _id(pref["basis"])
++            right = _id(pref["right_id"]) if pref.get("right_id") else None
++            prefix = [key, person, row["consent"], pool, basis]
++            if person in withdrawn or not row["consent"]:
++                decisions.append(
++                    [*prefix, "withdrawn" if person in withdrawn else "no_consent"]
++                )
++                continue
++            result = assess(
++                slots[pool],
++                row["scores"],
++                pref["bonus"],
++                caps[pool],
++                effect=effects.get((right, pool, basis)),
++            )
+             if result["status"] == "ineligible":
++                decisions.append([*prefix, "below_minimum"])
+                 continue
+             if result["total"] is None:
+                 raise ValueError("missing_result")
+-            right = pref.get("right_id")
++            decisions.append([*prefix, "eligible"])
+             rows.append(
+                 [
+                     person,
+@@ -143,4 +219,6 @@ def replay(data):
+                     pref["priority"],
+                 ]
+             )
++    if "admissions" in data and sorted(decisions) != data["admissions"]:
++        return None
+     return sorted(rows)
+diff --git a/backend/db_v2/andromeda_db2/adm/delivery.py b/backend/db_v2/andromeda_db2/adm/delivery.py
+new file mode 100644
+index 0000000..7017b8b
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/adm/delivery.py
+@@ -0,0 +1,172 @@
++"""Transactional receiver for aggregate envelopes, separate from the ADM writer."""
++
++import json
++from collections import defaultdict
++from hashlib import sha256
++
++from .messages import validate_event
++
++
++def _canonical(row):
++    return json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False)
++
++
++def delivery_manifest(verified_parts):
++    """Create the recipient's trusted index from a separate verified release."""
++    manifest = defaultdict(dict)
++    batches = set()
++    for item in verified_parts:
++        event = item["event"]
++        validate_event(event)
++        batches.add(item["batch"])
++        owner = event["university"]
++        code = event["release_code"]
++        digest = sha256(_canonical(item).encode()).hexdigest()
++        if manifest[owner].setdefault(code, digest) != digest:
++            raise ValueError("key_conflict")
++    if len(batches) != 1:
++        raise ValueError("invalid_group")
++    return dict(manifest)
++
++
++class Inbox:
++    """One local SQLite database per recipient. Only non-personal aggregates.
++
++    authorize must re-check the receiver's current access for all participants.
++    The trusted manifest is supplied by the release verifier, separately from
++    the envelopes. Never derive it from a partial delivery.
++    """
++
++    def __init__(self, db, recipient, authorize):
++        self.db = db
++        self.recipient = recipient
++        self.authorize = authorize
++        if not recipient or not callable(authorize):
++            raise ValueError("invalid_recipient")
++        with db:
++            db.execute("""CREATE TABLE IF NOT EXISTS part(
++                recipient TEXT,owner TEXT,code TEXT,batch TEXT,body TEXT NOT NULL,
++                PRIMARY KEY(recipient,owner,code))""")
++            db.execute("""CREATE TABLE IF NOT EXISTS processed(
++                recipient TEXT,batch TEXT,manifest TEXT NOT NULL,
++                PRIMARY KEY(recipient,batch))""")
++            db.execute("""CREATE TABLE IF NOT EXISTS current_head(
++                recipient TEXT,owner TEXT,campaign TEXT,stream TEXT,seq INTEGER,code TEXT,seats INTEGER,
++                PRIMARY KEY(recipient,owner,campaign,stream))""")
++            db.execute("""CREATE TABLE IF NOT EXISTS quarantine(
++                recipient TEXT,batch TEXT,reason TEXT,PRIMARY KEY(recipient,batch))""")
++
++    def _check(self, manifest):
++        if not manifest or self.authorize(self.recipient, set(manifest)) is not True:
++            raise PermissionError("denied")
++
++    def accept(self, batch, manifest, rows):
++        self._check(manifest)
++        db = self.db
++        recipient = self.recipient
++        prepared = _canonical(manifest)
++        if db.in_transaction or not batch:
++            raise ValueError("requires_idle_connection")
++        db.execute("BEGIN IMMEDIATE")
++        try:
++            if db.execute(
++                "SELECT 1 FROM quarantine WHERE recipient=? AND batch=?",
++                (recipient, batch),
++            ).fetchone():
++                raise ValueError("quarantine")
++            known = db.execute(
++                "SELECT manifest FROM processed WHERE recipient=? AND batch=?",
++                (recipient, batch),
++            ).fetchone()
++            if known and known[0] != prepared:
++                raise ValueError("manifest_conflict")
++            for part in rows:
++                event = part["event"]
++                validate_event(event)
++                owner = event["university"]
++                code = event["release_code"]
++                expected = manifest.get(owner, {}).get(code)
++                if (
++                    part["batch"] != batch
++                    or part["parts"] != len(manifest)
++                    or expected != sha256(_canonical(part).encode()).hexdigest()
++                    or set(part["manifest"]) != set(manifest[owner])
++                    or part["manifest"][code] != event["checksum"]
++                ):
++                    raise ValueError("part_mismatch")
++                args = (recipient, owner, code)
++                stored = db.execute(
++                    "SELECT body FROM part WHERE recipient=? AND owner=? AND code=?",
++                    args,
++                ).fetchone()
++                if stored and stored[0] != _canonical(part):
++                    raise ValueError("key_conflict")
++                db.execute(
++                    "INSERT OR IGNORE INTO part VALUES (?,?,?,?,?)",
++                    (*args, batch, _canonical(part)),
++                )
++            status = "duplicate" if known else self._apply(batch, manifest)
++            self._check(manifest)
++            db.commit()
++            return status
++        except (KeyError, ValueError, TypeError):
++            db.rollback()
++            with db:
++                db.execute(
++                    "INSERT OR IGNORE INTO quarantine VALUES (?,?,?)",
++                    (recipient, batch, "invalid_envelope"),
++                )
++            return "quarantine"
++        except BaseException:
++            db.rollback()
++            raise
++
++    def _apply(self, batch, manifest):
++        rows = self.db.execute(
++            "SELECT body FROM part WHERE recipient=? AND batch=?",
++            (self.recipient, batch),
++        )
++        actual = defaultdict(dict)
++        assignments = {}
++        pending = False
++        for (stored,) in rows:
++            part = json.loads(stored)
++            event = part["event"]
++            owner = event["university"]
++            actual[owner][event["release_code"]] = sha256(stored.encode()).hexdigest()
++            key = (self.recipient, owner, part["campaign"], part["stream"])
++            if (
++                key in assignments
++                or type(part["sequence"]) is not int
++                or part["sequence"] < 1
++            ):
++                raise ValueError("fork")
++            previous = self.db.execute(
++                """SELECT seq,code FROM current_head
++                  WHERE recipient=? AND owner=? AND campaign=? AND stream=?""",
++                key,
++            ).fetchone()
++            last, code = previous or (0, "root")
++            if part["sequence"] > last + 1:
++                pending = True
++            elif part["sequence"] != last + 1 or event["predecessor"] != code:
++                raise ValueError("fork")
++            assignments[key] = (part["sequence"], event["release_code"], event["seats"])
++        if any(not events for events in manifest.values()) or any(
++            manifest.get(owner, {}).get(code) != h
++            for owner, events in actual.items()
++            for code, h in events.items()
++        ):
++            raise ValueError("manifest_conflict")
++        if pending or actual != manifest:
++            return "pending"
++        for key, row in assignments.items():
++            self.db.execute(
++                "INSERT OR REPLACE INTO current_head VALUES(?,?,?,?,?,?,?)",
++                (*key, *row),
++            )
++        self.db.execute(
++            "INSERT INTO processed VALUES(?,?,?)",
++            (self.recipient, batch, _canonical(manifest)),
++        )
++        return "applied"
+diff --git a/backend/db_v2/andromeda_db2/adm/engine.py b/backend/db_v2/andromeda_db2/adm/engine.py
+index f4a06a2..c970ab2 100644
+--- a/backend/db_v2/andromeda_db2/adm/engine.py
++++ b/backend/db_v2/andromeda_db2/adm/engine.py
+@@ -1,11 +1,13 @@
+ """Read-only admission queries and independent construction of proposed assignments."""
+ 
+ from collections import Counter, defaultdict
++from copy import deepcopy
+ from datetime import datetime
+ from itertools import combinations
+ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+ 
+ from .assessment import replay
++from .network import network
+ from .reference.place_aggregation import aggregate_places
+ from .reference.proof import (
+     GuardError,
+@@ -126,11 +128,20 @@ def project(data):
+         slots[row["pool"]][row["slot"]].append(row)
+     marks = {(row["event"], row["exam"]): row["score"] for row in data["facts"]}
+     funds = {p["id"]: p["fund"] for p in data["pools"]}
++    effects = {
++        (x["right_id"], x["pool"], x["basis"]): x for x in data.get("rights", [])
++    }
+     options = []
+     for p in data["preferences"]:
+         pool = p["pool"]
+-        total = min(p["bonus"], data["bonus"][pool])
+-        for variants in slots[pool].values():
++        effect = effects.get((p["right_id"], pool, p["basis"]), {})
++        total = min(p["bonus"] + (effect.get("points") or 0), data["bonus"][pool])
++        for slot, variants in slots[pool].items():
++            if effect.get("effect") == "direct":
++                continue
++            if effect.get("slot") == slot:
++                total += 100 if effect["effect"] == "hundred" else 0
++                continue
+             passed = [
+                 mark
+                 for opt in variants
+@@ -155,6 +166,23 @@ def project(data):
+     return sorted(options)
+ 
+ 
++def simulate(snapshot):
++    """Use exactly the frozen statements, including non-consenting applicants."""
++    data = deepcopy(snapshot["input"])
++    data["mode"] = "simulation"
++    data["preferences"] = data["all_preferences"]
++    data.pop("admissions", None)
++    for row in data["statements"]:
++        row["consent"] = True
++    try:
++        result = choose({"input": data, "stamp": "simulation"})
++    except ValueError as exc:
++        if str(exc) != "missing_result":
++            raise
++        result = {"status": "missing_result"}
++    return {**result, "mode": "simulation", "source_stamp": snapshot["stamp"]}
++
++
+ def choose(snapshot):
+     """Exact grouped subset search. PostgreSQL independently verifies every proposed optimum."""
+     data = snapshot["input"]
+@@ -175,7 +203,7 @@ def choose(snapshot):
+         evidence = {"stamp": snapshot["stamp"], "projection": options}
+         pairs = {(r[1], r[2]) for r in options}
+         if len(pairs) != 1 or len({r[0] for r in options}) != len(options):
+-            return {"status": "unproven", **evidence}
++            return {**network(data, options), **evidence}
+         pair = next(iter(pairs))
+         limit = min(len(options), cap[options[0][3]], pools[pair[0]], bases[pair])
+         minimum = 0
+diff --git a/backend/db_v2/andromeda_db2/adm/network.py b/backend/db_v2/andromeda_db2/adm/network.py
+new file mode 100644
+index 0000000..5fcc760
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/adm/network.py
+@@ -0,0 +1,86 @@
++"""Exact allocation for linked lists. No floating-point weights or tie breakers."""
++
++from collections import defaultdict
++
++
++def network(data, options, *, budget=2_000_000):
++    """Keep up to two optimal witnesses per occupancy vector.
++
++    Use basis counts as the sufficient statistic. All other limits are
++    linear combinations of those counts, including overlapping quotas.
++    Rights are holder-specific and each holder occurs in a single step.
++    """
++    pairs = sorted({(x[1], x[2]) for x in options})
++    idx = {key: i for i, key in enumerate(pairs)}
++    people = defaultdict(list)
++    for row in options:
++        people[row[0]].append(row)
++    fund = {p["id"]: p["fund"] for p in data["pools"]}
++    groups = []
++    for rule in data["limits"]:
++        key = (rule["pool"], rule["basis"])
++        if key in idx:
++            groups.append(((idx[key],), 0, rule["cap"]))
++    for p in data["pools"]:
++        groups.append(
++            (
++                tuple(i for i, (pool, _) in enumerate(pairs) if pool == p["id"]),
++                0,
++                p["cap"],
++            )
++        )
++    for r in data["resources"]:
++        if r["kind"] == "seat":
++            groups.append(
++                (
++                    tuple(
++                        i for i, (pool, _) in enumerate(pairs) if fund[pool] == r["id"]
++                    ),
++                    0,
++                    r["capacity"],
++                )
++            )
++    members = defaultdict(set)
++    for m in data["members"]:
++        members[m["quota"]].add((m["pool"], m["basis"]))
++    for q in data["quotas"]:
++        groups.append(
++            (tuple(idx[p] for p in members[q["id"]] if p in idx), q["lo"], q["hi"])
++        )
++    states = {(0,) * len(pairs): ((0, 0, 0), [()])}
++    for _, rows in sorted(people.items()):
++        budget -= len(states) * (len(rows) + 1)
++        if budget < 0 or len(states) > 25000:
++            return {"status": "unproven"}
++        nxt = states.copy()
++        for counts, (obj, paths) in states.items():
++            for row in rows:
++                j = idx[(row[1], row[2])]
++                vals = counts[:j] + (counts[j] + 1,) + counts[j + 1 :]
++                if any(sum(vals[i] for i in indices) > hi for indices, _, hi in groups):
++                    continue
++                goal = (obj[0] + 1, obj[1] + row[5], obj[2] - row[6])
++                if vals in nxt and nxt[vals][0] > goal:
++                    continue
++                prev = nxt[vals][1] if vals in nxt and nxt[vals][0] == goal else []
++                nxt[vals] = (goal, (prev + [p + (tuple(row[:3]),) for p in paths])[:2])
++        states = nxt
++    best = None
++    winners = []
++    for counts, (goal, paths) in states.items():
++        if any(sum(counts[i] for i in ids) < lo for ids, lo, _ in groups):
++            continue
++        if best is None or goal > best:
++            best = goal
++            winners = []
++        if goal == best:
++            winners = (winners + paths)[:2]
++    if not winners:
++        return {"status": "infeasible"}
++    plans = [[list(triple) for triple in p] for p in winners]
++    return {
++        "status": "candidate" if len(plans) == 1 else "ambiguous",
++        "objective": list(best),
++        "plan": plans[0],
++        "alternatives": plans[1:],
++    }
+diff --git a/backend/db_v2/andromeda_db2/adm/policy.py b/backend/db_v2/andromeda_db2/adm/policy.py
+new file mode 100644
+index 0000000..779d45f
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/adm/policy.py
+@@ -0,0 +1,187 @@
++"""Policy queries over independently approved versioned inputs."""
++
++from datetime import timedelta
++from decimal import Decimal
++from functools import cmp_to_key
++from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
++
++from .assessment import compare
++from .engine import deadline
++
++
++def quote(rows, *, scope, valid_on, known_at):
++    """Match the entire tuition scope and retain a decimal at published precision."""
++    required = {
++        "course",
++        "year",
++        "payer",
++        "form",
++        "campus",
++        "period",
++        "currency",
++        "pool",
++        "discount",
++        "indexation",
++        "bound",
++    }
++    if (
++        set(scope) != required
++        or any(v is None or v == "" for v in scope.values())
++        or known_at.utcoffset() is None
++    ):
++        return {"status": "invalid_context"}
++    candidates = [
++        r
++        for r in rows
++        if r["scope"] == scope
++        and r["from"] <= valid_on < r["to"]
++        and r["recorded"] <= known_at
++        and (r["retired"] is None or known_at < r["retired"])
++    ]
++    if not candidates:
++        return {"status": "unknown", "reason": "missing_statement"}
++    if len(candidates) > 1:
++        return {"status": "conflict", "reason": "overlapping_statements"}
++    row = candidates[0]
++    if not row.get("evidence") or not row.get("decision"):
++        return {"status": "unverified"}
++    if row["state"] != "known":
++        if row.get("amount") is not None or row["state"] not in {
++            "not_stated",
++            "unknown",
++            "withheld",
++            "not_applicable",
++        }:
++            raise ValueError("invalid_price")
++        return {"status": row["state"], "reason": "statement_state"}
++    if not isinstance(row["amount"], (str, Decimal)):
++        raise TypeError("invalid_price")
++    value = Decimal(row["amount"])
++    if not value.is_finite() or value < 0:
++        raise ValueError("invalid_price")
++    return {
++        "status": "known",
++        "amount": value,
++        "scope": scope,
++        "evidence": row["evidence"],
++        "decision": row["decision"],
++    }
++
++
++def relative_deadline(
++    moment,
++    *,
++    anchor,
++    offset,
++    zone,
++    local_time,
++    inclusive,
++    working_days=None,
++    calendar_version=None,
++    fold=None,
++):
++    """Count from the day after/before the anchor using an explicit work calendar."""
++    if (
++        anchor is None
++        or anchor.utcoffset() is None
++        or local_time is None
++        or local_time.tzinfo is not None
++        or type(offset) is not int
++        or not zone
++        or (working_days is not None and not calendar_version)
++    ):
++        return "deadline_unknown"
++    try:
++        local = anchor.astimezone(ZoneInfo(zone)).replace(
++            tzinfo=None,
++            hour=local_time.hour,
++            minute=local_time.minute,
++            second=local_time.second,
++            microsecond=local_time.microsecond,
++        )
++        if working_days is None:
++            local += timedelta(days=offset)
++        else:
++            remaining = abs(offset)
++            while remaining:
++                local += timedelta(days=1 if offset > 0 else -1)
++                flag = working_days.get(local.date())
++                if type(flag) is not bool:
++                    return "deadline_unknown"
++                remaining -= int(flag)
++    except (ZoneInfoNotFoundError, ValueError, OverflowError):
++        return "deadline_unknown"
++    return deadline(moment, local, zone, inclusive, fold=fold)
++
++
++def rank(rows, criteria, *, scope, version):
++    """Preserve tie blocks and stop if a needed comparison is unresolved."""
++    if (
++        not scope
++        or not version
++        or not criteria
++        or any(row["scope"] != scope for row in rows)
++    ):
++        raise ValueError("incomparable")
++    if len({r["key"] for r in rows}) != len(rows):
++        raise ValueError("duplicate_choice")
++
++    def order(a, b):
++        result = compare(a, b, criteria)
++        if result == "indeterminate":
++            raise ValueError("missing_criterion")
++        return {"tie": 0, "left": -1, "right": 1}[result]
++
++    blocks = []
++    try:
++        ordered = sorted(rows, key=cmp_to_key(order))
++        for i, row in enumerate(ordered):
++            if not i or order(ordered[i - 1], row):
++                blocks.append({"from": i + 1, "keys": []})
++            blocks[-1]["keys"].append(row["key"])
++            blocks[-1]["to"] = i + 1
++    except ValueError as exc:
++        if str(exc) != "missing_criterion":
++            raise
++        return {"status": "indeterminate", "reason": "missing_criterion"}
++    return {
++        "status": "ready",
++        "scope": scope,
++        "version": version,
++        "criteria": criteria,
++        "blocks": blocks,
++    }
++
++
++def choose_route(routes, facts):
++    """Never splice successful slots from alternative routes."""
++    from .assessment import assess
++
++    answers = {}
++    for route in routes:
++        key = route["id"]
++        if key in answers:
++            raise ValueError("duplicate_route")
++        if not route.get("decision") or route.get("applicable") is None:
++            answers[key] = {"status": "indeterminate", "reason": "incomplete_rule"}
++        elif route["applicable"] is False:
++            answers[key] = {"status": "not_applicable"}
++        elif route["applicable"] is True:
++            answers[key] = assess(
++                route["slots"],
++                facts,
++                route["bonus"],
++                route["cap"],
++                effect=route.get("effect"),
++            )
++        else:
++            raise ValueError("invalid_applicability")
++    states = {item["status"] for item in answers.values()}
++    return {
++        "routes": answers,
++        "status": "eligible"
++        if "eligible" in states
++        else "indeterminate"
++        if not states or "indeterminate" in states
++        else "not_eligible",
++    }
+diff --git a/backend/db_v2/andromeda_db2/adm/service.py b/backend/db_v2/andromeda_db2/adm/service.py
+index f27ebea..1b478e1 100644
+--- a/backend/db_v2/andromeda_db2/adm/service.py
++++ b/backend/db_v2/andromeda_db2/adm/service.py
+@@ -9,8 +9,10 @@ from psycopg.types.json import Jsonb
+ 
+ from andromeda_db2.extensions import Bundle, Item
+ 
+-from .engine import choose
++from .assessment import replay
++from .engine import choose, project
+ from .messages import terminal
++from .network import network
+ 
+ ROOT = Path(__file__).parent
+ 
+@@ -97,10 +99,34 @@ class Admission:
+             (self.token, self.owner, self.campaign, task, ref),
+         ).fetchone()[0]
+ 
++    def query(self, task, ref=None, *, release=None, valid_on=None, known_at=None):
++        if known_at is not None and known_at.utcoffset() is None:
++            raise ValueError("invalid_known_at")
++        return self.connection.execute(
++            "SELECT adm.answer(%s,%s::uuid,%s::uuid,%s,%s::uuid,%s::uuid,%s::date,%s::timestamptz)",
++            (
++                self.token,
++                self.owner,
++                self.campaign,
++                task,
++                ref,
++                release,
++                valid_on,
++                known_at,
++            ),
++        ).fetchone()[0]
++
+     def prepare(self):
+         snap = self.read("snapshot")
+         return snap["input"]["revision"], choose(snap)
+ 
++    def certify(self, candidate):
++        body = _proposal(candidate)
++        return self.connection.execute(
++            "SELECT adm.certify(%s,%s::uuid,%s::uuid,%s)",
++            (self.token, self.owner, self.campaign, Jsonb(body)),
++        ).fetchone()[0]
++
+     def commit(self, key, revision, candidate):
+         if (
+             candidate["status"]
+@@ -108,12 +134,102 @@ class Admission:
+             or "stamp" not in candidate
+         ):
+             return {"status": candidate["status"]}
+-        # A negative finding must be checked by the database before blocking a review.
+-        return self.command(
+-            "commit",
+-            key,
+-            revision,
+-            plan=candidate["plan"] if candidate["status"] == "candidate" else None,
+-            projection=candidate["projection"],
+-            stamp=candidate["stamp"],
++        # A retry may have a durable receipt even when its snapshot is old.
++        # The command always checks that receipt before evaluating staleness.
++        if candidate.get("mode") == "simulation":
++            raise ValueError("simulation_only")
++        proof = self.certify(candidate)
++        if proof["status"] in {"not_certified", "projection_mismatch"}:
++            return proof
++        return self.command("commit", key, revision, **_proposal(candidate))
++
++
++def _proposal(candidate):
++    return {
++        "plan": candidate["plan"] if candidate["status"] == "candidate" else None,
++        "projection": candidate["projection"],
++        "stamp": candidate["stamp"],
++    }
++
++
++def prepare_joint(services):
++    """Solve across all campaigns, preserving each local projection and stamp."""
++    data = {name: [] for name in ("pools", "resources", "limits", "members", "quotas")}
++    options = []
++    parts = []
++    services = sorted(services, key=lambda s: str(s.campaign))
++    ids = [str(s.campaign) for s in services]
++    if len(set(ids)) != len(ids) or len(ids) < 2:
++        raise ValueError("invalid_group")
++    for service in services:
++        snap = service.read("snapshot")
++        src = snap["input"]
++        k = str(service.campaign)
++        if not src.get("mandate") or src["mandate"]["members"] != ids:
++            return {"status": "incomplete_group"}
++        if src["readiness"] != "ready":
++            return {"status": src["readiness"]}
++        rows = project(src)
++        if rows != replay(src):
++            return {"status": "projection_mismatch"}
++        for r in rows:
++            options.append([r[0], k + r[1], *r[2:]])
++        data["resources"].extend(src["resources"])
++        data["pools"].extend({**p, "id": k + p["id"]} for p in src["pools"])
++        data["limits"].extend({**p, "pool": k + p["pool"]} for p in src["limits"])
++        data["members"].extend(
++            {**p, "pool": k + p["pool"], "quota": k + p["quota"]}
++            for p in src["members"]
+         )
++        data["quotas"].extend({**p, "id": k + p["id"]} for p in src["quotas"])
++        parts.append(
++            (
++                service,
++                src["revision"],
++                {"projection": rows, "stamp": snap["stamp"], "status": "candidate"},
++            )
++        )
++    answer = network(data, options)
++    if answer["status"] != "candidate":
++        return {"status": answer["status"]}
++    for service, _, part in parts:
++        k = str(service.campaign)
++        part["plan"] = [
++            [person, pool[len(k) :], basis]
++            for person, pool, basis in answer["plan"]
++            if pool.startswith(k)
++        ]
++    return {
++        "status": "candidate",
++        "objective": answer["objective"],
++        "participants": parts,
++    }
++
++
++def commit_joint(batch, participants):
++    """Each tuple is (authorized Admission, revision, candidate) in one database."""
++    parts = sorted(participants, key=lambda x: str(x[0].campaign))
++    if len(parts) < 2 or any(
++        p["status"] != "candidate" or p.get("mode") == "simulation" for _, _, p in parts
++    ):
++        raise ValueError("invalid_group")
++    items = []
++    sessions = []
++    for service, revision, plan in parts:
++        sessions.append(service.token)
++        items.append(
++            {
++                "owner": str(service.owner),
++                "campaign": str(service.campaign),
++                "revision": revision,
++                "proposal": _proposal(plan),
++            }
++        )
++    return (
++        parts[0][0]
++        .connection.execute(
++            "SELECT adm.joint_commit(%s::text[],%s::uuid,%s)",
++            (sessions, batch, Jsonb(items)),
++        )
++        .fetchone()[0]
++    )
+diff --git a/backend/db_v2/andromeda_db2/migrations/versions/0019_adm_contract.py b/backend/db_v2/andromeda_db2/migrations/versions/0019_adm_contract.py
+new file mode 100644
+index 0000000..cc486db
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/migrations/versions/0019_adm_contract.py
+@@ -0,0 +1,17 @@
++"""Admission evidence, independent certification and joint decisions."""
++
++from andromeda_db2.migrations._util import run_sql
++
++revision = "0019_adm_contract"
++down_revision = "0018_admission"
++branch_labels = None
++depends_on = None
++
++
++def upgrade() -> None:
++    for name in ("ledger", "policy", "proof", "operations", "joint"):
++        run_sql(f"0019_{name}.sql")
++
++
++def downgrade() -> None:
++    raise RuntimeError("Retain the decision ledger. Use a verified backup.")
+diff --git a/backend/db_v2/andromeda_db2/models/admission.py b/backend/db_v2/andromeda_db2/models/admission.py
+index 032f4e9..876f372 100644
+--- a/backend/db_v2/andromeda_db2/models/admission.py
++++ b/backend/db_v2/andromeda_db2/models/admission.py
+@@ -1,4 +1,4 @@
+-"""Static mirror of 0018_admission for SQLAlchemy and Alembic drift checks."""
++"""Static mirror of 0019_adm_contract for SQLAlchemy and Alembic drift checks."""
+ 
+ from sqlalchemy import (
+     BigInteger,
+@@ -148,6 +148,77 @@ class Assignment(Base):
+     right_id = Column(UUID, nullable=True)
+ 
+ 
++class Attestation(Base):
++    __tablename__ = "attestation"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "channel"],
++            ["adm.seal.c", "adm.seal.channel"],
++            name="attestation_c_channel_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["decision"],
++            ["gov.editorial_decision.id"],
++            name="attestation_decision_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["observation"], ["prv.observation.id"], name="attestation_observation_fkey"
++        ),
++        PrimaryKeyConstraint("c", "channel", name="attestation_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    channel = Column(UUID, nullable=False)
++    last_seq = Column(Integer, nullable=False)
++    manifest = Column(Text, nullable=False)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
++class Binding(Base):
++    __tablename__ = "binding"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "channel"],
++            ["adm.channel.c", "adm.channel.id"],
++            name="binding_c_channel_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["c", "channel", "kind", "external_id", "predecessor"],
++            [
++                "adm.binding.c",
++                "adm.binding.channel",
++                "adm.binding.kind",
++                "adm.binding.external_id",
++                "adm.binding.version",
++            ],
++            name="binding_c_channel_kind_external_id_predecessor_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["decision"], ["gov.editorial_decision.id"], name="binding_decision_fkey"
++        ),
++        ForeignKeyConstraint(
++            ["observation"], ["prv.observation.id"], name="binding_observation_fkey"
++        ),
++        PrimaryKeyConstraint(
++            "c", "channel", "kind", "external_id", "version", name="binding_pkey"
++        ),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    channel = Column(UUID, nullable=False)
++    kind = Column(Text, nullable=False)
++    external_id = Column(Text, nullable=False)
++    version = Column(BigInteger, nullable=False)
++    target = Column(UUID, nullable=False)
++    valid_from = Column(DateTime(timezone=True), nullable=False)
++    valid_to = Column(DateTime(timezone=True), nullable=False)
++    predecessor = Column(BigInteger, nullable=True)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++    recorded_at = Column(DateTime(timezone=True), nullable=False)
++
++
+ class Campaign(Base):
+     __tablename__ = "campaign"
+     __table_args__ = (
+@@ -259,6 +330,21 @@ class Channel(Base):
+     epoch = Column(UUID, nullable=False)
+ 
+ 
++class CheckedPlan(Base):
++    __tablename__ = "checked_plan"
++    __table_args__ = (
++        ForeignKeyConstraint(["c"], ["adm.campaign.id"], name="checked_plan_c_fkey"),
++        PrimaryKeyConstraint("c", "stamp", "proposal_digest", name="checked_plan_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    stamp = Column(Text, nullable=False)
++    proposal_digest = Column(Text, nullable=False)
++    verifier = Column(Text, nullable=False)
++    conclusion = Column(JSONB, nullable=False)
++    checked_at = Column(DateTime(timezone=True), nullable=False)
++
++
+ class CompetitionPool(Base):
+     __tablename__ = "competition_pool"
+     __table_args__ = (
+@@ -295,6 +381,79 @@ class CompletenessProof(Base):
+     expires = Column(DateTime(timezone=True), nullable=False)
+ 
+ 
++class Delivery(Base):
++    __tablename__ = "delivery"
++    __table_args__ = (
++        UniqueConstraint(
++            "c",
++            "channel",
++            "external_application",
++            "local_version",
++            name="delivery_c_channel_external_application_local_version_key",
++        ),
++        ForeignKeyConstraint(
++            ["c", "channel"],
++            ["adm.attestation.c", "adm.attestation.channel"],
++            name="delivery_c_channel_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["c", "channel", "seq"],
++            ["adm.packet.c", "adm.packet.channel", "adm.packet.seq"],
++            name="delivery_c_channel_seq_fkey",
++        ),
++        PrimaryKeyConstraint("c", "channel", "seq", name="delivery_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    channel = Column(UUID, nullable=False)
++    seq = Column(Integer, nullable=False)
++    external_application = Column(Text, nullable=False)
++    external_event = Column(Text, nullable=False)
++    local_version = Column(Text, nullable=False)
++    delivered_at = Column(DateTime(timezone=True), nullable=False)
++
++
++class Entitlement(Base):
++    __tablename__ = "entitlement"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "pool", "basis"],
++            [
++                "adm.rule_exception.c",
++                "adm.rule_exception.pool",
++                "adm.rule_exception.basis",
++            ],
++            name="entitlement_c_pool_basis_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["c", "right_id"],
++            ["adm.resource.c", "adm.resource.id"],
++            name="entitlement_c_right_id_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["decision"],
++            ["gov.editorial_decision.id"],
++            name="entitlement_decision_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["observation"], ["prv.observation.id"], name="entitlement_observation_fkey"
++        ),
++        PrimaryKeyConstraint("c", "right_id", "pool", "basis", name="entitlement_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    right_id = Column(UUID, nullable=False)
++    pool = Column(UUID, nullable=False)
++    basis = Column(UUID, nullable=False)
++    effect = Column(Text, nullable=False)
++    slot = Column(Integer, nullable=True)
++    points = Column(Integer, nullable=True)
++    valid_from = Column(DateTime(timezone=True), nullable=False)
++    valid_to = Column(DateTime(timezone=True), nullable=False)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
+ class EntranceExam(Base):
+     __tablename__ = "entrance_exam"
+     __table_args__ = (
+@@ -311,6 +470,72 @@ class EntranceExam(Base):
+     channel = Column(Text, nullable=False)
+ 
+ 
++class Incident(Base):
++    __tablename__ = "incident"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "channel"],
++            ["adm.channel.c", "adm.channel.id"],
++            name="incident_c_channel_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["observation"], ["prv.observation.id"], name="incident_observation_fkey"
++        ),
++        PrimaryKeyConstraint("c", "version", name="incident_pkey"),
++        ForeignKeyConstraint(["sender"], ["gov.actor.id"], name="incident_sender_fkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    channel = Column(UUID, nullable=True)
++    version = Column(BigInteger, nullable=False)
++    observation = Column(UUID, nullable=False)
++    sender = Column(UUID, nullable=False)
++    received_at = Column(DateTime(timezone=True), nullable=False)
++
++
++class JointPart(Base):
++    __tablename__ = "joint_part"
++    __table_args__ = (
++        UniqueConstraint("batch", "c", name="joint_part_batch_c_key"),
++        ForeignKeyConstraint(
++            ["c", "cert"],
++            ["adm.certificate.c", "adm.certificate.id"],
++            name="joint_part_c_cert_fkey",
++        ),
++        PrimaryKeyConstraint("c", "cert", name="joint_part_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    cert = Column(UUID, nullable=False)
++    batch = Column(UUID, nullable=False)
++    group_id = Column(UUID, nullable=False)
++    parts = Column(Integer, nullable=False)
++
++
++class Mandate(Base):
++    __tablename__ = "mandate"
++    __table_args__ = (
++        ForeignKeyConstraint(["c"], ["adm.campaign.id"], name="mandate_c_fkey"),
++        ForeignKeyConstraint(
++            ["decision"], ["gov.editorial_decision.id"], name="mandate_decision_fkey"
++        ),
++        ForeignKeyConstraint(
++            ["observation"], ["prv.observation.id"], name="mandate_observation_fkey"
++        ),
++        PrimaryKeyConstraint("c", name="mandate_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    group_id = Column(UUID, nullable=False)
++    members = Column(ARRAY(UUID), nullable=False)
++    agreement = Column(Text, nullable=False)
++    threshold = Column(Integer, nullable=False)
++    valid_until = Column(DateTime(timezone=True), nullable=False)
++    corpus = Column(Text, nullable=False)
++    observation = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
+ class Movement(Base):
+     __tablename__ = "movement"
+     __table_args__ = (
+@@ -409,6 +634,34 @@ class OfferingPoolParticipation(Base):
+     pool = Column(UUID, nullable=False)
+ 
+ 
++class OrderEntry(Base):
++    __tablename__ = "order_entry"
++    __table_args__ = (
++        ForeignKeyConstraint(
++            ["c", "cert", "person"],
++            ["adm.assignment.c", "adm.assignment.cert", "adm.assignment.person"],
++            name="order_entry_c_cert_person_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["decision"],
++            ["gov.editorial_decision.id"],
++            name="order_entry_decision_fkey",
++        ),
++        ForeignKeyConstraint(
++            ["document"], ["prv.observation.id"], name="order_entry_document_fkey"
++        ),
++        PrimaryKeyConstraint("c", "cert", "person", "version", name="order_entry_pkey"),
++        {"schema": "adm"},
++    )
++    c = Column(UUID, nullable=False)
++    cert = Column(UUID, nullable=False)
++    person = Column(UUID, nullable=False)
++    version = Column(BigInteger, nullable=False)
++    outcome = Column(Text, nullable=False)
++    document = Column(UUID, nullable=False)
++    decision = Column(UUID, nullable=False)
++
++
+ class Packet(Base):
+     __tablename__ = "packet"
+     __table_args__ = (
+diff --git a/backend/db_v2/andromeda_db2/models/schema-contract.json b/backend/db_v2/andromeda_db2/models/schema-contract.json
+index 1ecbc41..582ec4b 100644
+--- a/backend/db_v2/andromeda_db2/models/schema-contract.json
++++ b/backend/db_v2/andromeda_db2/models/schema-contract.json
+@@ -19,7 +19,8 @@
+     "0015_receipts",
+     "0016_dependencies",
+     "0017_temporal_basis",
+-    "0018_admission"
++    "0018_admission",
++    "0019_adm_contract"
+   ],
+   "create_all_policy": "forbidden_for_deployment",
+   "orm_scope": [
+diff --git a/backend/db_v2/andromeda_db2/sql/0019_joint.sql b/backend/db_v2/andromeda_db2/sql/0019_joint.sql
+new file mode 100644
+index 0000000..2a26c98
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0019_joint.sql
+@@ -0,0 +1,193 @@
++CREATE FUNCTION adm.command(t text,o uuid,k uuid,op text,key text,expected bigint,b jsonb) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,adm,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++BEGIN
++ IF op IN ('mandate','bind','benefit','incident','attest','order','transfer_batch','retain_spend') THEN
++   RETURN adm.record(t,o,k,op,key,expected,b);
++ END IF;
++ IF op='commit' THEN
++   PERFORM adm.authorize(t,'publish',o,k,op,k::text);
++   PERFORM adm.ensure(NOT EXISTS(SELECT FROM mandate WHERE c=k AND cardinality(members)>1),'joint_required');
++ END IF;
++ RETURN adm.command18(t,o,k,op,key,expected,b);
++END $$;
++
++-- Rebuild the union before locking. Pool and quota IDs are local to the
++-- campaign, whereas the approved exclusion subject is shared.
++CREATE FUNCTION adm.check_joint(ids uuid[],items jsonb) RETURNS jsonb
++LANGUAGE plpgsql STABLE SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE x jsonb; k uuid; s jsonb; options jsonb:='[]'; offered jsonb; local_options jsonb;
++BEGIN
++ FOR x IN SELECT value FROM jsonb_array_elements(items) LOOP
++   k:=(x->>'campaign')::uuid;
++   s:=adm.snapshot(k);
++   PERFORM adm.ensure(s->>'readiness'='ready' AND adm.hash(s)=x#>>'{proposal,stamp}'
++      AND jsonb_typeof(x#>'{proposal,plan}')='array','joint_rejected');
++   SELECT coalesce(jsonb_agg(jsonb_build_array(q.person,q.pool,q.basis,p.fund,q.right_id,q.score,q.priority)
++           ORDER BY q.person,q.pool,q.basis),'[]') INTO local_options
++   FROM requirement_evaluation q JOIN competition_pool p ON p.c=q.c AND p.id=q.pool
++   WHERE q.c=k AND NOT q.failed AND NOT q.missing;
++   PERFORM adm.ensure(local_options=x#>'{proposal,projection}','projection_mismatch');
++   options:=options||(SELECT coalesce(jsonb_agg(v||jsonb_build_array(k)),'[]')
++       FROM jsonb_array_elements(local_options) v);
++ END LOOP;
++ SELECT coalesce(jsonb_agg(v||jsonb_build_array(z->'campaign') ORDER BY (v->>0) COLLATE "C"),'[]')
++   INTO offered FROM jsonb_array_elements(items) z CROSS JOIN LATERAL jsonb_array_elements(z#>'{proposal,plan}') v;
++ RETURN adm.prove_network(ids,options,offered);
++END $$;
++
++CREATE FUNCTION adm.joint_commit(sessions text[],batch_id uuid,items jsonb) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,adm,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE ids uuid[]; x record; gid uuid; answers jsonb:='[]'; reply jsonb; total int; prior int;
++ proof jsonb; proposal jsonb; local_goal jsonb;
++BEGIN
++ total:=jsonb_array_length(items);
++ PERFORM adm.ensure(batch_id IS NOT NULL AND total>=2 AND total=cardinality(sessions),'invalid_group');
++ ids:=ARRAY(SELECT (value->>'campaign')::uuid FROM jsonb_array_elements(items) ORDER BY 1);
++ FOR x IN SELECT value j,ordinality n FROM jsonb_array_elements(items) WITH ORDINALITY LOOP
++   PERFORM adm.authorize(sessions[x.n], 'publish',(x.j->>'owner')::uuid,ids[x.n],'commit',ids[x.n]::text);
++   PERFORM adm.ensure(ids[x.n]::text=x.j->>'campaign' AND EXISTS(
++     SELECT FROM campaign WHERE id=ids[x.n] AND org=(x.j->>'owner')::uuid),'wrong_scope');
++ END LOOP;
++ PERFORM pg_advisory_xact_lock(hashtextextended(batch_id::text,1));
++ SELECT group_id INTO gid FROM mandate WHERE c=ids[1];
++ PERFORM adm.ensure((SELECT count(*)=total AND count(DISTINCT agreement)=1 FROM mandate
++     WHERE c=ANY(ids) AND members=ids AND group_id=gid),'incomplete_group');
++ SELECT count(*) INTO prior FROM joint_part WHERE batch=batch_id;
++ PERFORM adm.ensure(prior=0 OR (prior=total AND NOT EXISTS(SELECT FROM joint_part
++    WHERE batch=batch_id AND NOT c=ANY(ids))),'batch_conflict');
++ IF prior=0 THEN
++   PERFORM adm.ensure(NOT EXISTS(SELECT FROM jsonb_array_elements(items) z
++      CROSS JOIN LATERAL jsonb_array_elements(z->'proposal'->'plan') choice
++      GROUP BY (choice->>0)::uuid HAVING count(*)>1),'joint_choice_conflict');
++   proof:=adm.check_joint(ids,items);
++   PERFORM adm.ensure(proof->>'status'='certified','joint_'||(proof->>'status'));
++ END IF;
++ PERFORM FROM campaign WHERE id=ANY(ids) ORDER BY id FOR UPDATE;
++ FOR x IN SELECT value j,ordinality n FROM jsonb_array_elements(items) WITH ORDINALITY LOOP
++   IF prior=0 THEN
++     proposal:=x.j->'proposal';
++     SELECT jsonb_build_array(count(*),coalesce(sum((r->>5)::bigint),0),-coalesce(sum((r->>6)::bigint),0))
++     INTO local_goal FROM jsonb_array_elements(proposal->'projection') r
++       JOIN jsonb_array_elements(proposal->'plan') choice ON jsonb_build_array(r->0,r->1,r->2)=choice;
++     INSERT INTO checked_plan(c,stamp,proposal_digest,verifier,conclusion)
++     VALUES(ids[x.n],proposal->>'stamp',adm.hash(jsonb_build_array(proposal->'projection',proposal->'plan')),
++        'sql-19',proof||jsonb_build_object('group_objective',proof->'objective','objective',local_goal,
++            'batch',batch_id,'parts_digest',adm.hash(items))) ON CONFLICT DO NOTHING;
++   END IF;
++   reply:=adm.command18(sessions[x.n],(x.j->>'owner')::uuid,ids[x.n],'commit',
++    'joint-'||batch_id||'-'||ids[x.n],(x.j->>'revision')::bigint,x.j->'proposal');
++   PERFORM adm.ensure(reply->>'status'='published','joint_rejected');
++   IF prior=0 THEN
++     INSERT INTO joint_part VALUES(ids[x.n],(reply->>'certificate')::uuid,batch_id,gid,total);
++   ELSE
++     PERFORM adm.ensure(EXISTS(SELECT FROM joint_part WHERE batch=batch_id AND c=ids[x.n]
++       AND cert=(reply->>'certificate')::uuid),'batch_conflict');
++   END IF;
++   answers:=answers||jsonb_build_array(reply);
++ END LOOP;
++ RETURN jsonb_build_object('batch',batch_id,'parts',answers,'group',gid);
++END $$;
++
++CREATE FUNCTION adm.read(t text,o uuid,k uuid,task text,ref uuid DEFAULT NULL) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,adm,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE result jsonb; floor_count integer; perm text; v bigint;
++BEGIN
++ IF task NOT IN ('history','enrollment','allocation','public','envelopes','attestations','statistics') THEN
++    RETURN adm.read18(t,o,k,task,ref);
++ END IF;
++ perm:=CASE WHEN task IN ('public','statistics') THEN 'read' ELSE 'publish' END;
++ PERFORM adm.authorize(t,perm,o,k,task,k::text);
++ SELECT rev INTO STRICT v FROM campaign WHERE id=k AND org=o FOR SHARE;
++ SELECT threshold INTO floor_count FROM mandate WHERE c=k;
++ IF task='history' THEN
++   SELECT coalesce(jsonb_agg(to_jsonb(z) ORDER BY version),'[]') INTO result FROM binding z WHERE c=k AND channel=ref;
++ ELSIF task='attestations' THEN
++   SELECT jsonb_build_object('reports',coalesce((SELECT jsonb_agg(to_jsonb(i) ORDER BY version) FROM incident i WHERE c=k),'[]'),
++     'streams',coalesce((SELECT jsonb_agg(to_jsonb(a) ORDER BY channel) FROM attestation a WHERE c=k),'[]')) INTO result;
++ ELSIF task='allocation' THEN
++   SELECT jsonb_build_object('assignment',to_jsonb(a),'policy',x.policy,'revision',x.rev,'certificate',x.last_commit,
++     'mode','consented','status',CASE WHEN a.person IS NULL THEN 'unassigned' ELSE 'assigned' END)
++   INTO result FROM campaign x LEFT JOIN active a ON a.c=x.id AND a.person=ref WHERE x.id=k;
++ ELSIF task='enrollment' THEN
++   SELECT jsonb_build_object('status',outcome,'observation',document,'certificate',cert,'revision',version)
++   INTO result FROM order_entry WHERE c=k AND person=ref ORDER BY version DESC LIMIT 1;
++   result:=coalesce(result,'{"status":"unknown"}');
++ ELSIF task='statistics' THEN
++   IF floor_count IS NULL THEN RETURN adm.read18(t,o,k,task,ref); END IF;
++   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY pool,year,kind,as_of),'[]') INTO result
++     FROM admission_statistic x WHERE c=k AND admitted>=floor_count;
++ ELSIF task='public' THEN
++   -- All-or-nothing suppression, including complements and linked parts.
++   IF floor_count IS NULL OR EXISTS(SELECT FROM mandate WHERE c=k AND
++      (cardinality(members)>1 OR valid_until<=clock_timestamp()))
++     OR adm.readiness(k)<>'ready' OR NOT EXISTS(SELECT FROM notice WHERE c=k)
++     OR EXISTS(SELECT FROM notice n JOIN competition_pool p ON p.c=n.c AND p.id=n.pool
++        LEFT JOIN notice old ON old.c=n.c AND old.code=n.parent
++        WHERE n.c=k AND (n.seats<floor_count OR p.cap-n.seats BETWEEN 1 AND floor_count-1
++           OR abs(n.seats-old.seats) BETWEEN 1 AND floor_count-1)) THEN
++     result:='{"status":"withheld"}';
++   ELSE
++     SELECT jsonb_build_object('status','ready','events',jsonb_agg(adm.fields(n,o) ORDER BY rev,pool))
++     INTO result FROM notice n WHERE c=k;
++   END IF;
++ ELSIF task='envelopes' THEN
++   SELECT coalesce(jsonb_agg(jsonb_build_object('event',adm.fields(n,o),'stream',n.pool,'revision',n.rev,
++    'sequence',(SELECT count(*) FROM notice y WHERE y.c=k AND y.pool=n.pool AND y.rev<=n.rev),
++    'campaign',k,'batch',coalesce(j.batch::text,a.id::text,adm.hash(jsonb_build_array(k,n.rev))),
++    'parts',coalesce(j.parts,1),
++    'manifest',(SELECT jsonb_object_agg(z.code,adm.fields(z,o)->>'checksum') FROM notice z WHERE z.c=k AND z.rev=n.rev))
++    ORDER BY n.rev,n.pool),'[]') INTO result FROM notice n
++   LEFT JOIN certificate a ON a.c=n.c AND a.input_rev+1=n.rev LEFT JOIN joint_part j ON j.c=a.c AND j.cert=a.id
++   WHERE n.c=k;
++ END IF;
++ PERFORM adm.authorize(t,perm,o,k,task,k::text);
++ RETURN result;
++END $$;
++CREATE FUNCTION adm.answer(t text,o uuid,k uuid,task text,ref uuid,release_ref uuid,valid_on date,known_at timestamptz)
++RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,adm,pg_temp
++ SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE a campaign%ROWTYPE; auth text; day date; since timestamptz; at_time timestamptz;
++  result jsonb; status text:='ready'; answer jsonb; previous bigint;
++BEGIN
++ auth:=CASE WHEN task IN ('enrollment','allocation') THEN 'publish' ELSE 'read' END;
++ PERFORM adm.authorize(t,auth,o,k,task,k::text);
++ SELECT * INTO STRICT a FROM campaign WHERE id=k AND org=o FOR SHARE;
++ at_time:=coalesce(known_at,clock_timestamp());
++ PERFORM adm.ensure(isfinite(at_time) AND at_time<=clock_timestamp(),'invalid_known_at');
++ SELECT (v.coverage_report->>'valid_on')::date,r.activated_at INTO day,since
++   FROM pub.release_activation r JOIN pub.release_validation v ON v.id=r.validation_id
++   WHERE r.release_id=a.basis_release AND r.scope_org_id=o AND r.activated_at<=at_time
++     AND (r.deactivated_at IS NULL OR r.deactivated_at>at_time);
++ SELECT max((result_row.result->>'revision')::bigint) INTO previous FROM receipt result_row
++   WHERE c=k AND recorded_at<=at_time;
++ IF since IS NULL OR previous IS NULL OR previous<>a.rev OR (release_ref IS NOT NULL AND release_ref<>a.basis_release)
++    OR (valid_on IS NOT NULL AND day IS DISTINCT FROM valid_on)
++    OR EXISTS(SELECT FROM completeness_proof WHERE c=k AND expires<=at_time)
++    OR (a.academic_release IS NOT NULL AND NOT EXISTS(SELECT FROM pub.release_activation r
++      WHERE release_id=a.academic_release AND activated_at<=at_time AND (deactivated_at IS NULL OR deactivated_at>at_time)))
++ THEN status:='stale';
++ ELSIF task='tuition' THEN
++   SELECT jsonb_agg(jsonb_build_object('pool',pool,'amount',amount::text,'period',period,
++     'currency',currency,'state',state,'admission_year',a.admission_year) ORDER BY period)
++   INTO result FROM tuition_statement WHERE c=k AND pool=ref;
++ ELSIF task='deadline' THEN
++   SELECT to_jsonb(s) INTO result FROM campaign_stage s WHERE c=k AND id=ref;
++ ELSIF task IN ('balance','enrollment','allocation','statistics') THEN
++   result:=adm.read(t,o,k,task,ref);
++ ELSE RAISE EXCEPTION 'unsupported_query';
++ END IF;
++ IF status='ready' AND (result IS NULL OR result='[]') THEN status:='unknown'; END IF;
++ answer:=jsonb_build_object('task',task,'status',status,'value',result,'release_ref',a.basis_release,
++   'revision',previous,'V',day,'K',at_time,'algorithm_version','adm-19','computed_at',clock_timestamp(),
++   'evidence_refs',jsonb_build_array(a.observation,a.decision),'missing',CASE WHEN status='unknown'
++     THEN jsonb_build_array(task) ELSE '[]' END,'reasons',CASE WHEN status='ready' THEN '[]'::jsonb
++     ELSE jsonb_build_array(status) END);
++ PERFORM adm.authorize(t,auth,o,k,task,k::text);
++ RETURN answer;
++END $$;
++REVOKE ALL ON ALL TABLES IN SCHEMA adm FROM PUBLIC;
++REVOKE ALL ON ALL FUNCTIONS IN SCHEMA adm FROM PUBLIC;
++GRANT EXECUTE ON FUNCTION adm.command TO andromeda_db2_editor,andromeda_db2_reviewer,andromeda_db2_importer;
++GRANT EXECUTE ON FUNCTION adm.read TO andromeda_db2_reader,andromeda_db2_editor;
++GRANT EXECUTE ON FUNCTION adm.answer TO andromeda_db2_reader,andromeda_db2_editor;
++GRANT EXECUTE ON FUNCTION adm.certify,adm.joint_commit TO andromeda_db2_editor;
+diff --git a/backend/db_v2/andromeda_db2/sql/0019_ledger.sql b/backend/db_v2/andromeda_db2/sql/0019_ledger.sql
+new file mode 100644
+index 0000000..eed9556
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0019_ledger.sql
+@@ -0,0 +1,91 @@
++-- Append-only history. Every subject operation is scoped by the campaign PK.
++CREATE TABLE adm.mandate (
++ c uuid PRIMARY KEY REFERENCES adm.campaign, group_id uuid NOT NULL,
++ members uuid[] NOT NULL CHECK(cardinality(members)>0), agreement text NOT NULL,
++ threshold integer NOT NULL CHECK(threshold>=2), valid_until timestamptz NOT NULL,
++ corpus text NOT NULL CHECK(corpus ~ '^[0-9a-f]{64}$'),
++ observation uuid NOT NULL REFERENCES prv.observation(id),
++ decision uuid NOT NULL REFERENCES gov.editorial_decision(id)
++);
++CREATE TABLE adm.binding (
++ c uuid, channel uuid, kind text CHECK(kind IN ('application','event')), external_id text CHECK(length(external_id)>0),
++ version bigint, target uuid NOT NULL, valid_from timestamptz NOT NULL, valid_to timestamptz NOT NULL,
++ predecessor bigint, observation uuid NOT NULL REFERENCES prv.observation(id),
++ decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
++ PRIMARY KEY(c,channel,kind,external_id,version),
++ FOREIGN KEY(c,channel) REFERENCES adm.channel,
++ FOREIGN KEY(c,channel,kind,external_id,predecessor) REFERENCES adm.binding,
++ CHECK(isfinite(valid_from) AND isfinite(valid_to) AND valid_from<valid_to),
++ CHECK(version>0 AND (predecessor IS NULL OR predecessor<version))
++);
++CREATE TABLE adm.attestation (
++ c uuid, channel uuid, last_seq integer NOT NULL CHECK(last_seq>=0),
++ manifest text NOT NULL CHECK(manifest ~ '^[0-9a-f]{64}$'),
++ observation uuid NOT NULL REFERENCES prv.observation(id), decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ PRIMARY KEY(c,channel), FOREIGN KEY(c,channel) REFERENCES adm.seal
++);
++CREATE TABLE adm.delivery (
++ c uuid, channel uuid, seq integer, external_application text NOT NULL, external_event text NOT NULL,
++ local_version text NOT NULL CHECK(length(local_version)>0), delivered_at timestamptz NOT NULL,
++ PRIMARY KEY(c,channel,seq), UNIQUE(c,channel,external_application,local_version),
++ FOREIGN KEY(c,channel,seq) REFERENCES adm.packet, FOREIGN KEY(c,channel) REFERENCES adm.attestation
++);
++CREATE TABLE adm.entitlement (
++ c uuid, right_id uuid, pool uuid, basis uuid, effect text NOT NULL,
++ slot integer, points integer, valid_from timestamptz NOT NULL, valid_to timestamptz NOT NULL,
++ observation uuid NOT NULL REFERENCES prv.observation(id), decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ PRIMARY KEY(c,right_id,pool,basis), FOREIGN KEY(c,right_id) REFERENCES adm.resource,
++ FOREIGN KEY(c,pool,basis) REFERENCES adm.rule_exception,
++ CHECK(effect IN ('quota','hundred','bonus','direct','exempt')),
++ CHECK((effect IN ('hundred','exempt'))=(slot IS NOT NULL)),
++ CHECK((effect='bonus')=(points IS NOT NULL) AND (points IS NULL OR points BETWEEN 0 AND 100)),
++ CHECK(isfinite(valid_from) AND isfinite(valid_to) AND valid_from<valid_to)
++);
++CREATE TABLE adm.order_entry (
++ c uuid, cert uuid, person uuid, version bigint, outcome text NOT NULL CHECK(outcome IN ('enrolled','revoked')),
++ document uuid NOT NULL REFERENCES prv.observation(id), decision uuid NOT NULL REFERENCES gov.editorial_decision(id),
++ PRIMARY KEY(c,cert,person,version), FOREIGN KEY(c,cert,person) REFERENCES adm.assignment
++);
++CREATE TABLE adm.checked_plan (
++ c uuid REFERENCES adm.campaign, stamp text, proposal_digest text,
++ verifier text NOT NULL, conclusion jsonb NOT NULL, checked_at timestamptz NOT NULL DEFAULT clock_timestamp(),
++ PRIMARY KEY(c,stamp,proposal_digest)
++);
++CREATE TABLE adm.joint_part (
++ c uuid, cert uuid, batch uuid NOT NULL, group_id uuid NOT NULL, parts integer NOT NULL CHECK(parts>=2),
++ PRIMARY KEY(c,cert), UNIQUE(batch,c), FOREIGN KEY(c,cert) REFERENCES adm.certificate
++);
++CREATE TABLE adm.incident (
++ c uuid, channel uuid, version bigint, observation uuid NOT NULL REFERENCES prv.observation(id),
++ sender uuid NOT NULL REFERENCES gov.actor(id), received_at timestamptz NOT NULL DEFAULT clock_timestamp(),
++ PRIMARY KEY(c,version), FOREIGN KEY(c,channel) REFERENCES adm.channel
++);
++DO $$
++DECLARE n text;
++BEGIN
++ FOREACH n IN ARRAY ARRAY['mandate','binding','attestation','delivery','entitlement',
++    'order_entry','checked_plan','joint_part','incident'] LOOP
++  EXECUTE format('ALTER TABLE adm.%I ENABLE ROW LEVEL SECURITY',n);
++  EXECUTE format('CREATE TRIGGER immutable BEFORE UPDATE OR DELETE ON adm.%I
++        FOR EACH ROW EXECUTE FUNCTION prv.immutable_row()',n);
++ END LOOP;
++END $$;
++
++ALTER FUNCTION adm.command(text,uuid,uuid,text,text,bigint,jsonb) RENAME TO command18;
++-- PL/pgSQL implicitly labels the outer block with the current function
++-- name. Preserve the 0018 implementation while fixing that single qualifier.
++DO $$
++DECLARE ddl text:=pg_get_functiondef('adm.command18(text,uuid,uuid,text,text,bigint,jsonb)'::regprocedure);
++BEGIN
++ PERFORM adm.ensure(strpos(ddl,'receipt.op=command.op')>0,'unexpected_0018_function');
++ EXECUTE replace(ddl,'receipt.op=command.op','receipt.op=command18.op');
++END $$;
++ALTER FUNCTION adm.read(text,uuid,uuid,text,uuid) RENAME TO read18;
++REVOKE EXECUTE ON FUNCTION adm.command18 FROM PUBLIC,andromeda_db2_editor,andromeda_db2_reviewer,andromeda_db2_importer;
++REVOKE EXECUTE ON FUNCTION adm.read18 FROM PUBLIC,andromeda_db2_reader,andromeda_db2_editor;
++ALTER FUNCTION adm.snapshot(uuid) RENAME TO snapshot18;
++ALTER FUNCTION adm.readiness(uuid) RENAME TO readiness18;
++ALTER FUNCTION adm.prove(uuid,jsonb,jsonb) RENAME TO prove18;
++ALTER FUNCTION adm.prove_list(uuid,jsonb,jsonb) RENAME TO single_list;
++ALTER FUNCTION adm.commit_group(uuid,uuid,text,jsonb) RENAME TO apply18;
+diff --git a/backend/db_v2/andromeda_db2/sql/0019_operations.sql b/backend/db_v2/andromeda_db2/sql/0019_operations.sql
+new file mode 100644
+index 0000000..5385527
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0019_operations.sql
+@@ -0,0 +1,139 @@
++-- Register a reviewed fact. The decision records the digest of the actual
++-- observation, operation, campaign and predecessor, not just a generic approval.
++CREATE FUNCTION adm.record(t text,o uuid,k uuid,op text,key text,expected bigint,b jsonb) RETURNS jsonb
++LANGUAGE plpgsql SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE who uuid; prior receipt%ROWTYPE; camp campaign%ROWTYPE; j jsonb; fingerprint text; ans jsonb;
++ obs uuid:=(b->>'observation')::uuid; d uuid; ch uuid; v bigint; old bigint; x record;
++ parts uuid[]; lo timestamptz; hi timestamptz; names text[]; idx int; h text;
++BEGIN
++ PERFORM adm.ensure(expected>=0 AND length(btrim(key)) BETWEEN 1 AND 160 AND jsonb_typeof(b)='object'
++    AND b-ARRAY['decision','observation']='{}','invalid_command_body');
++ who:=adm.authorize(t,CASE WHEN op='incident' THEN 'ingest' ELSE 'decide' END,o,k,op,k::text);
++ fingerprint:=adm.hash(jsonb_build_array(k,expected,b));
++ PERFORM pg_advisory_xact_lock(hashtextextended(jsonb_build_array(o,who,op,key)::text,0));
++ SELECT * INTO prior FROM receipt r WHERE r.org=o AND r.actor=who AND r.op=$4 AND r.command_key=key;
++ IF FOUND THEN
++   IF prior.digest<>fingerprint THEN RETURN '{"status":"key_conflict"}'; END IF;
++   RETURN prior.result;
++ END IF;
++ SELECT * INTO STRICT camp FROM campaign WHERE id=k AND org=o FOR UPDATE;
++ IF expected<>camp.rev THEN RETURN '{"status":"stale"}'; END IF;
++ v:=expected+1;
++ j:=adm.evidence(o,obs);
++ names:=string_to_array(CASE op
++   WHEN 'mandate' THEN 'group members agreement threshold valid_until corpus'
++   WHEN 'bind' THEN 'channel epoch kind raw target valid_from valid_to predecessor'
++   WHEN 'attest' THEN 'channel epoch cutoff deliveries'
++   WHEN 'benefit' THEN 'right_id pool basis effect slot points valid_from valid_to'
++   WHEN 'order' THEN 'certificate person outcome'
++   WHEN 'retain_spend' THEN 'right_id epoch certificate'
++   WHEN 'incident' THEN 'channel epoch event'
++   WHEN 'transfer_batch' THEN 'steps'
++ END,' ');
++ PERFORM adm.ensure(j->>'campaign'=k::text AND j->>'operation'=op AND j ?& names AND
++    j-ARRAY['operation','campaign']-names='{}','invalid_evidence');
++ IF op<>'incident' THEN
++   PERFORM adm.approval(o,(b->>'decision')::uuid,who);
++   d:=gov.create_decision(t,o,'resolve',ARRAY[k::text,op,fingerprint],'ADM '||op||' / '||key,
++      ARRAY[b->>'decision',obs::text],expected::text,adm.hash(j),'adm:'||adm.hash(jsonb_build_array(who,op,key)));
++ END IF;
++ IF op IN ('mandate','benefit') THEN
++   PERFORM adm.ensure(NOT EXISTS(SELECT FROM packet WHERE c=k) AND NOT EXISTS(SELECT FROM seal WHERE c=k),
++      'frozen_rules');
++ END IF;
++ IF op IN ('bind','incident','attest') THEN
++   ch:=(j->>'channel')::uuid;
++   PERFORM adm.ensure(EXISTS(SELECT FROM channel WHERE c=k AND id=ch AND epoch=(j->>'epoch')::uuid
++     AND (op<>'incident' OR sender=who)),'unknown_channel');
++ END IF;
++ IF op IN ('bind','benefit') THEN
++   PERFORM adm.ensure(j->>'valid_from' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++     AND j->>'valid_to' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$','ambiguous_time');
++   lo:=(j->>'valid_from')::timestamptz; hi:=(j->>'valid_to')::timestamptz;
++ END IF;
++ IF op NOT IN ('mandate','order','incident','transfer_batch','retain_spend') THEN
++   PERFORM adm.ensure(EXISTS(SELECT FROM mandate WHERE c=k),'mandate_required');
++ END IF;
++ IF op='mandate' THEN
++   parts:=ARRAY(SELECT value::uuid FROM jsonb_array_elements_text(j->'members') ORDER BY 1);
++   PERFORM adm.ensure(k=ANY(parts) AND cardinality(parts)=(SELECT count(DISTINCT member) FROM unnest(parts) member)
++     AND length(btrim(j->>'agreement'))>0 AND jsonb_typeof(j->'threshold')='number'
++     AND j->>'valid_until' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$' AND (j->>'valid_until')::timestamptz>clock_timestamp()
++     AND (SELECT count(*)=5 AND bool_and(corpus=j->>'corpus' AND expires>=(j->>'valid_until')::timestamptz)
++          FROM completeness_proof WHERE c=k),'incomplete_mandate');
++   INSERT INTO mandate VALUES(k,(j->>'group')::uuid,parts,j->>'agreement',(j->>'threshold')::int,
++     (j->>'valid_until')::timestamptz,j->>'corpus',obs,d);
++ ELSIF op='benefit' THEN
++   PERFORM adm.ensure(EXISTS(SELECT FROM resource r JOIN rule_exception e ON r.c=e.c
++     WHERE r.c=k AND r.id=(j->>'right_id')::uuid AND r.kind='right' AND e.pool=(j->>'pool')::uuid
++       AND e.basis=(j->>'basis')::uuid AND e.effect='quota') AND
++      (j->'slot'='null' OR EXISTS(SELECT FROM requirement_node WHERE c=k AND pool=(j->>'pool')::uuid
++          AND slot=(j->>'slot')::int)),'invalid_right');
++   INSERT INTO entitlement VALUES(k,(j->>'right_id')::uuid,(j->>'pool')::uuid,(j->>'basis')::uuid,
++      j->>'effect',(j->>'slot')::int,(j->>'points')::int,lo,hi,obs,d);
++ ELSIF op='bind' THEN
++   old:=(j->>'predecessor')::bigint;
++   PERFORM adm.ensure(jsonb_typeof(j->'raw')='string' AND (camp.last_commit IS NULL OR camp.blocked)
++      AND (old IS NULL OR EXISTS(SELECT FROM binding z WHERE z.c=k AND z.channel=ch AND z.kind=j->>'kind'
++      AND z.external_id=j->>'raw' AND z.version=old AND NOT EXISTS(SELECT FROM binding r WHERE r.c=k AND r.predecessor=old)))
++      AND NOT EXISTS(SELECT FROM binding z WHERE z.c=k AND z.channel=ch AND z.kind=j->>'kind'
++       AND z.external_id=j->>'raw' AND z.version IS DISTINCT FROM old AND z.valid_from<hi AND lo<z.valid_to
++       AND NOT EXISTS(SELECT FROM binding r WHERE r.c=k AND r.predecessor=z.version)),'binding_conflict');
++   INSERT INTO binding(c,channel,kind,external_id,version,target,valid_from,valid_to,predecessor,observation,decision)
++   VALUES(k,ch,j->>'kind',j->>'raw',v,(j->>'target')::uuid,lo,hi,old,obs,d);
++ ELSIF op='attest' THEN
++   PERFORM adm.shape(j,'deliveries','seq application event version delivered_at digest');
++   idx:=jsonb_array_length(j->'deliveries');
++   PERFORM adm.ensure(EXISTS(SELECT FROM seal WHERE c=k AND channel=ch AND last_seq=idx)
++     AND EXISTS(SELECT FROM campaign_stage WHERE c=k AND action='apply' AND cutoff=(j->>'cutoff')::timestamptz)
++     AND j->>'cutoff' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$','incomplete_manifest');
++   h:=adm.hash(j);
++   INSERT INTO attestation VALUES(k,ch,idx,h,obs,d);
++   FOR x IN SELECT value a,ordinality n FROM jsonb_array_elements(j->'deliveries') WITH ORDINALITY LOOP
++     PERFORM adm.ensure((x.a->>'seq')::int=x.n AND x.a->>'delivered_at' ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
++       AND EXISTS(SELECT FROM packet p JOIN prv.observation z ON z.id=p.observation
++           JOIN campaign_stage s ON s.c=p.c AND s.action='apply'
++         WHERE p.c=k AND p.channel=ch AND p.seq=x.n AND z.raw_value_digest=x.a->>'digest'
++          AND (x.a->>'delivered_at')::timestamptz BETWEEN p.occurred_at AND p.received_at
++          AND ((x.a->>'delivered_at')::timestamptz<s.cutoff OR s.inclusive AND (x.a->>'delivered_at')::timestamptz=s.cutoff)
++          AND adm.resolve_external(k,ch,'application',x.a->>'application',p.occurred_at,v)=p.person
++          AND adm.resolve_external(k,ch,'event',x.a->>'event',p.occurred_at,v)=p.event),'untrusted_delivery');
++     INSERT INTO delivery VALUES(k,ch,x.n,x.a->>'application',x.a->>'event',x.a->>'version',(x.a->>'delivered_at')::timestamptz);
++   END LOOP;
++ ELSIF op='incident' THEN
++   PERFORM adm.ensure(EXISTS(SELECT FROM seal WHERE c=k AND channel=ch) AND (j->>'event')::uuid IS NOT NULL,
++     'not_sealed');
++   INSERT INTO incident(c,channel,version,observation,sender) VALUES(k,ch,v,obs,who);
++   UPDATE campaign SET blocked=true WHERE id=k;
++   UPDATE review SET state='blocked' WHERE c=k AND state='prepared';
++ ELSIF op='retain_spend' THEN
++   PERFORM adm.ensure(EXISTS(
++     SELECT FROM resource r JOIN assignment a ON a.c=r.c AND a.right_id=r.id
++       JOIN withdrawal w ON (w.c,w.cert,w.person)=(a.c,a.cert,a.person)
++       JOIN movement m ON (m.c,m.resource,m.epoch)=(r.c,r.id,r.epoch)
++     WHERE r.c=k AND r.id=(j->>'right_id')::uuid AND r.epoch=(j->>'epoch')::bigint
++       AND a.cert=(j->>'certificate')::uuid AND NOT r.reusable AND r.used=1 AND m.delta=1
++       AND r.holder=m.person AND m.person=a.person),'invalid_spend');
++ ELSIF op='order' THEN
++   INSERT INTO order_entry VALUES(k,(j->>'certificate')::uuid,(j->>'person')::uuid,v,j->>'outcome',obs,d);
++ ELSIF op='transfer_batch' THEN
++   PERFORM adm.ensure(jsonb_array_length(j->'steps')>0 AND NOT camp.blocked
++     AND NOT EXISTS(SELECT FROM review WHERE c=k AND state IN ('prepared','blocked')),'invalid_transfer');
++   PERFORM FROM resource WHERE c=k ORDER BY id FOR UPDATE;
++   FOR x IN SELECT value a,ordinality n FROM jsonb_array_elements(j->'steps') WITH ORDINALITY LOOP
++     idx:=(x.a->>'units')::int;
++     PERFORM adm.ensure(idx>0 AND x.a-ARRAY['from','to','units','phase']='{}'
++       AND jsonb_typeof(x.a->'units')='number' AND (x.a->>'phase')::int=x.n AND
++       (SELECT count(DISTINCT fund)=2 AND count(DISTINCT funding)=1 AND count(DISTINCT scope_id)=1
++        FROM competition_pool WHERE c=k AND fund IN ((x.a->>'from')::uuid,(x.a->>'to')::uuid)),'invalid_transfer');
++     PERFORM adm.move(k,(x.a->>'from')::uuid,0,-idx,key,NULL);
++     PERFORM adm.move(k,(x.a->>'to')::uuid,0,idx,key,NULL);
++   END LOOP;
++ END IF;
++ UPDATE review SET state='blocked' WHERE c=k AND state='prepared';
++ UPDATE campaign SET rev=v WHERE id=k;
++ ans:=jsonb_build_object('status','accepted','revision',v,'command_key',key,'input_digest',fingerprint,
++   'observation',obs,'decision',d,'recorded_at',clock_timestamp(),'operation',op,'campaign',k,'manifest',h);
++ INSERT INTO receipt(org,actor,op,command_key,c,digest,result) VALUES(o,who,op,key,k,fingerprint,ans);
++ RETURN ans;
++END $$;
+diff --git a/backend/db_v2/andromeda_db2/sql/0019_policy.sql b/backend/db_v2/andromeda_db2/sql/0019_policy.sql
+new file mode 100644
+index 0000000..8ff1b78
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0019_policy.sql
+@@ -0,0 +1,104 @@
++-- Quota effects outside the original profile require a reviewed instance.
++-- The same right can serve alternatives but is tied to exactly one holder.
++CREATE OR REPLACE VIEW adm.requirement_evaluation WITH (security_invoker=true) AS
++ WITH slots AS (
++ SELECT p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,
++   CASE WHEN e.effect='direct' THEN 0
++        WHEN n.slot=e.slot THEN CASE WHEN e.effect='hundred' THEN 100 ELSE 0 END
++        ELSE max(f.score) FILTER(WHERE f.score>=n.minimum) END points,
++   CASE WHEN e.effect='direct' OR n.slot=e.slot THEN false ELSE bool_or(f.score IS NULL) END missing,
++   coalesce(e.points,0) extra
++ FROM adm.leaf a JOIN adm.preference p USING(c,event) JOIN adm.requirement_node n USING(c,pool)
++ LEFT JOIN adm.requirement_fact f ON (f.c,f.event,f.exam)=(n.c,p.event,n.exam)
++ LEFT JOIN adm.entitlement e ON (e.c,e.pool,e.basis,e.right_id)=(p.c,p.pool,p.basis,p.right_id)
++ WHERE a.consent AND NOT EXISTS(SELECT FROM adm.withdrawal w WHERE w.c=a.c AND w.person=a.person)
++ GROUP BY p.c,p.event,a.person,p.pool,p.basis,p.right_id,p.priority,p.bonus,n.slot,e.slot,e.effect,e.points
++ )
++ SELECT s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,
++   bool_or(s.missing AND coalesce(s.points,0)<100) missing,
++   bool_or(s.points IS NULL AND NOT s.missing) failed,
++   sum(s.points)+least(s.bonus::bigint+s.extra,a.cap) score
++ FROM slots s JOIN adm.achievement_rule a USING(c,pool)
++ GROUP BY s.c,s.event,s.person,s.pool,s.basis,s.right_id,s.priority,s.bonus,s.extra,a.cap;
++
++CREATE FUNCTION adm.resolve_external(k uuid,ch uuid,category text,raw text,at_time timestamptz,known_rev bigint)
++RETURNS uuid LANGUAGE sql STABLE SET search_path=pg_catalog,adm,pg_temp AS $$
++ SELECT CASE WHEN count(*)=1 THEN (array_agg(b.target))[1] END
++ FROM binding b WHERE b.c=k AND b.channel=ch AND b.kind=category AND b.external_id=raw
++   AND b.version<=known_rev AND at_time>=b.valid_from AND at_time<b.valid_to AND NOT EXISTS(
++    SELECT FROM binding r WHERE (r.c,r.channel,r.kind,r.external_id,r.predecessor)=
++       (b.c,b.channel,b.kind,b.external_id,b.version) AND r.version<=known_rev)
++$$;
++
++-- Raw packets are immutable. Rebuild the effective owner of an application
++-- from the latest reviewed half-open intervals at the original event time.
++CREATE VIEW adm.effective_packet WITH (security_invoker=true) AS
++ SELECT p.c,p.channel,p.seq,p.event,p.parents,p.person original_person,
++    CASE WHEN d.seq IS NULL THEN p.person ELSE adm.resolve_external(p.c,p.channel,'application',
++         d.external_application,p.occurred_at,z.rev) END person
++ FROM adm.packet p JOIN adm.campaign z ON z.id=p.c LEFT JOIN adm.delivery d USING(c,channel,seq);
++
++CREATE OR REPLACE VIEW adm.leaf WITH (security_invoker=true) AS
++ SELECT a.c,a.event,p.person,a.consent,a.merged FROM adm.application a
++ JOIN (SELECT DISTINCT c,event,person FROM adm.effective_packet) p USING(c,event)
++ WHERE NOT EXISTS(SELECT FROM adm.packet q WHERE q.c=a.c AND a.event=ANY(q.parents));
++
++CREATE FUNCTION adm.readiness(k uuid) RETURNS text LANGUAGE plpgsql STABLE
++SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE pre text:=adm.readiness18(k); policy_row mandate%ROWTYPE;
++BEGIN
++ IF pre<>'ready' THEN RETURN pre; END IF;
++ SELECT * INTO policy_row FROM mandate WHERE c=k;
++ IF NOT FOUND THEN RETURN pre; END IF;
++ IF policy_row.valid_until<=clock_timestamp() THEN RETURN 'source_changed'; END IF;
++ IF EXISTS(SELECT FROM channel s WHERE s.c=k AND NOT EXISTS(
++    SELECT FROM attestation a WHERE a.c=k AND a.channel=s.id)) THEN RETURN 'input_gap'; END IF;
++ IF EXISTS(SELECT FROM packet p JOIN campaign z ON z.id=p.c LEFT JOIN delivery d USING(c,channel,seq)
++   WHERE p.c=k AND (
++    adm.resolve_external(k,p.channel,'application',d.external_application,p.occurred_at,z.rev) IS NULL
++    OR adm.resolve_external(k,p.channel,'event',d.external_event,p.occurred_at,z.rev) IS DISTINCT FROM p.event))
++ THEN RETURN 'binding_review'; END IF;
++ IF EXISTS(SELECT FROM effective_packet WHERE c=k GROUP BY event HAVING count(DISTINCT person)<>1)
++   OR EXISTS(SELECT FROM effective_packet a JOIN effective_packet b ON a.c=b.c AND b.event=ANY(a.parents)
++     WHERE a.c=k AND a.person<>b.person)
++   OR EXISTS(SELECT FROM effective_packet p JOIN withdrawal w ON p.c=w.c AND p.original_person=w.person
++     WHERE p.c=k AND p.person<>p.original_person)
++ THEN RETURN 'binding_review'; END IF;
++ IF EXISTS(SELECT FROM preference x JOIN leaf l USING(c,event)
++   JOIN packet p USING(c,event) LEFT JOIN entitlement e USING(c,pool,basis,right_id)
++   WHERE x.c=k AND x.right_id IS NOT NULL AND (e.right_id IS NULL OR NOT EXISTS(
++      SELECT FROM resource r WHERE r.c=k AND r.id=x.right_id AND r.holder=l.person)
++      OR p.occurred_at<e.valid_from OR p.occurred_at>=e.valid_to))
++ THEN RETURN 'right_review'; END IF;
++ -- Direct routes have a separate contest. Do not mix point scales.
++ IF EXISTS(SELECT FROM requirement_evaluation q LEFT JOIN entitlement e USING(c,pool,basis,right_id)
++     WHERE q.c=k GROUP BY q.pool HAVING count(DISTINCT coalesce(e.effect='direct',false))>1)
++ THEN RETURN 'incomparable'; END IF;
++ RETURN pre;
++END $$;
++
++CREATE FUNCTION adm.snapshot(k uuid) RETURNS jsonb LANGUAGE sql STABLE
++SET search_path=pg_catalog,adm,pg_temp AS $$
++ SELECT adm.snapshot18(k)||jsonb_build_object(
++   'format','adm-snapshot-19','mode','consented','verifier','sql-19','builder','raw-19',
++   'policy_version','fill-score-preference-v1','solver','exact-19',
++   'environment',jsonb_build_object('postgres',current_setting('server_version_num'),'zone',current_setting('TimeZone')),
++   'all_preferences',coalesce((SELECT jsonb_agg(to_jsonb(p)||jsonb_build_object('person',l.person)
++     ORDER BY l.person,p.pool,p.basis) FROM preference p JOIN leaf l USING(c,event)
++     WHERE p.c=k AND NOT EXISTS(SELECT FROM withdrawal w WHERE w.c=k AND w.person=l.person)),'[]'),
++   'mandate',(SELECT to_jsonb(m) FROM mandate m WHERE c=k),
++   'rights',coalesce((SELECT jsonb_agg(to_jsonb(e) ORDER BY pool,basis,right_id) FROM entitlement e WHERE c=k),'[]'),
++   'bindings',coalesce((SELECT jsonb_agg(to_jsonb(b) ORDER BY version) FROM binding b WHERE c=k),'[]'),
++   'deliveries',coalesce((SELECT jsonb_agg(to_jsonb(d) ORDER BY channel,seq) FROM delivery d WHERE c=k),'[]'),
++   'attestations',coalesce((SELECT jsonb_agg(to_jsonb(a) ORDER BY channel) FROM attestation a WHERE c=k),'[]'),
++   'activations',(SELECT jsonb_agg(jsonb_build_array(r.id,r.validation_id,r.manifest_digest) ORDER BY r.id)
++     FROM pub.release_activation r JOIN campaign a ON a.id=k AND r.release_id IN (a.academic_release,a.basis_release)
++     WHERE r.status='active'),
++   'admissions',coalesce((SELECT jsonb_agg(jsonb_build_array(l.event,l.person,l.consent,p.pool,p.basis,
++     CASE WHEN w.person IS NOT NULL THEN 'withdrawn' WHEN NOT l.consent THEN 'no_consent'
++       WHEN q.failed THEN 'below_minimum' WHEN q.missing THEN 'missing_result' ELSE 'eligible' END)
++     ORDER BY l.event,p.pool,p.basis)
++     FROM leaf l JOIN preference p USING(c,event) LEFT JOIN withdrawal w USING(c,person)
++     LEFT JOIN requirement_evaluation q USING(c,event,person,pool,basis) WHERE l.c=k),'[]')
++ )
++$$;
+diff --git a/backend/db_v2/andromeda_db2/sql/0019_proof.sql b/backend/db_v2/andromeda_db2/sql/0019_proof.sql
+new file mode 100644
+index 0000000..dc5f51c
+--- /dev/null
++++ b/backend/db_v2/andromeda_db2/sql/0019_proof.sql
+@@ -0,0 +1,159 @@
++-- Counted state search. Each right is exclusive to its holder by the
++-- foreign key and receive guard, and a person can select at most one row.
++CREATE FUNCTION adm.prove_network(campaigns uuid[],options jsonb,offered jsonb) RETURNS jsonb
++LANGUAGE plpgsql STABLE SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE limits integer[]; floors integer[]; frontier jsonb; group_rows jsonb;
++ winner jsonb; goal bigint[]; ways integer; work bigint:=0;
++BEGIN
++ -- Convert all local and shared limits to incidence vectors in one fixed order.
++ WITH dimensions AS (
++   SELECT 'b'||c||pool||basis label,0 low,cap high FROM rule_exception WHERE c=ANY(campaigns)
++   UNION ALL SELECT 'p'||c||id,0,cap FROM competition_pool WHERE c=ANY(campaigns)
++   UNION ALL SELECT 'f'||id,0,capacity FROM resource WHERE c=ANY(campaigns) AND kind='seat'
++   UNION ALL SELECT 'q'||c||id,lo,hi FROM quota WHERE c=ANY(campaigns)
++ )
++ SELECT array_agg(low ORDER BY label),array_agg(high ORDER BY label)
++ INTO floors,limits FROM dimensions;
++ frontier:=jsonb_build_array(jsonb_build_object('counts',array_fill(0,ARRAY[cardinality(limits)]),
++   'obj',ARRAY[0,0,0],'path','[]'::jsonb,'n',1));
++ FOR group_rows IN
++   WITH dims AS (
++     SELECT 'b'||c||pool||basis label FROM rule_exception WHERE c=ANY(campaigns)
++     UNION ALL SELECT 'p'||c||id FROM competition_pool WHERE c=ANY(campaigns)
++     UNION ALL SELECT 'f'||id FROM resource WHERE c=ANY(campaigns) AND kind='seat'
++     UNION ALL SELECT 'q'||c||id FROM quota WHERE c=ANY(campaigns)
++   ), choices AS (
++     SELECT v,ARRAY(SELECT (label IN ('b'||(v->>7)||(v->>1)||(v->>2),'p'||(v->>7)||(v->>1),'f'||(v->>3))
++        OR label IN (SELECT 'q'||c||quota FROM quota_member WHERE c=(v->>7)::uuid AND
++           pool=(v->>1)::uuid AND basis=(v->>2)::uuid))::int FROM dims ORDER BY label) needs
++     FROM jsonb_array_elements(options) v
++   )
++   SELECT jsonb_agg(jsonb_build_object('v',v,'needs',needs)) FROM choices GROUP BY v->>0 ORDER BY (v->>0) COLLATE "C"
++ LOOP
++   work:=work+jsonb_array_length(frontier)::bigint*(1+jsonb_array_length(group_rows));
++   IF work>2000000 OR jsonb_array_length(frontier)>25000 THEN RETURN '{"status":"unproven"}'; END IF;
++   WITH prev AS (
++     SELECT * FROM jsonb_to_recordset(frontier) AS x(counts int[],obj bigint[],path jsonb,n int)
++   ), step AS (
++     SELECT p.counts,p.obj,p.path,p.n FROM prev p
++     UNION ALL
++     SELECT ARRAY(SELECT a+b FROM unnest(p.counts,z.needs) u(a,b)),
++       ARRAY[p.obj[1]+1,p.obj[2]+(v->>5)::bigint,p.obj[3]-(v->>6)::bigint],
++       p.path||jsonb_build_array(jsonb_build_array(v->0,v->1,v->2,v->7)),p.n
++     FROM prev p CROSS JOIN jsonb_to_recordset(group_rows) z(v jsonb,needs int[])
++     WHERE NOT EXISTS(SELECT FROM unnest(p.counts,z.needs,limits) u(a,b,h) WHERE a+b>h)
++   ), ranked AS (
++     SELECT *,dense_rank() OVER(PARTITION BY counts ORDER BY obj DESC) r FROM step
++   ), kept AS (
++     SELECT counts,obj,min(path::text)::jsonb path,least(2,sum(n)) n FROM ranked WHERE r=1 GROUP BY counts,obj
++   ) SELECT jsonb_agg(to_jsonb(kept)) INTO frontier FROM kept;
++ END LOOP;
++ SELECT x.obj,min(path::text)::jsonb,least(2,sum(n)) INTO goal,winner,ways
++ FROM jsonb_to_recordset(frontier) x(counts int[],obj bigint[],path jsonb,n int)
++ WHERE NOT EXISTS(SELECT FROM unnest(counts,floors) u(a,b) WHERE a<b)
++ GROUP BY x.obj ORDER BY x.obj DESC LIMIT 1;
++ IF NOT FOUND THEN RETURN '{"status":"infeasible"}'; END IF;
++ IF ways<>1 THEN RETURN '{"status":"ambiguous"}'; END IF;
++ IF winner IS DISTINCT FROM offered THEN RETURN '{"status":"not_certified"}'; END IF;
++ RETURN jsonb_build_object('status','certified','objective',goal,'states_checked',work);
++END $$;
++
++CREATE FUNCTION adm.prove_list(k uuid,options jsonb,offered jsonb) RETURNS jsonb
++LANGUAGE plpgsql STABLE SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE result jsonb;
++BEGIN
++ result:=adm.single_list(k,options,offered);
++ IF result->>'status'<>'unproven' THEN RETURN result; END IF;
++ RETURN adm.prove_network(ARRAY[k],
++    (SELECT jsonb_agg(x||jsonb_build_array(k) ORDER BY n) FROM jsonb_array_elements(options) WITH ORDINALITY t(x,n)),
++    (SELECT coalesce(jsonb_agg(x||jsonb_build_array(k) ORDER BY n),'[]')
++        FROM jsonb_array_elements(nullif(offered,'null')) WITH ORDINALITY t(x,n)));
++END $$;
++
++-- Standalone verification before taking any campaign write lock. The cached
++-- answer is valid only for this exact version of the verifier and snapshot.
++CREATE FUNCTION adm.certify(t text,o uuid,k uuid,b jsonb) RETURNS jsonb
++LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,adm,pg_temp SET timezone='UTC' SET datestyle='ISO, YMD' AS $$
++DECLARE s jsonb; ans jsonb; h text; signature text;
++BEGIN
++ PERFORM adm.authorize(t,'publish',o,k,'commit',k::text);
++ PERFORM adm.ensure(EXISTS(SELECT FROM campaign WHERE id=k AND org=o),'missing_scope');
++ s:=adm.snapshot(k); h:=adm.hash(s);
++ IF b->>'stamp' IS DISTINCT FROM h THEN RETURN '{"status":"stale"}'; END IF;
++ IF s->>'readiness'<>'ready' THEN RETURN jsonb_build_object('status',s->>'readiness'); END IF;
++ signature:=adm.hash(jsonb_build_array(b->'projection',b->'plan'));
++ ans:=adm.prove18(k,b->'projection',b->'plan');
++ IF ans->>'status' IN ('certified','ambiguous','infeasible','unproven') THEN
++   INSERT INTO checked_plan(c,stamp,proposal_digest,verifier,conclusion)
++   VALUES(k,h,signature,'sql-19',ans) ON CONFLICT DO NOTHING;
++ END IF;
++ PERFORM adm.authorize(t,'publish',o,k,'commit',k::text);
++ RETURN ans;
++END $$;
++
++CREATE FUNCTION adm.prove(k uuid,projection jsonb,offered jsonb) RETURNS jsonb
++LANGUAGE plpgsql STABLE SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE ans jsonb;
++BEGIN
++ SELECT conclusion INTO ans FROM checked_plan WHERE c=k AND stamp=adm.hash(adm.snapshot(k))
++   AND proposal_digest=adm.hash(jsonb_build_array(projection,offered)) AND verifier='sql-19';
++ IF FOUND THEN RETURN ans; END IF;
++ -- Legacy callers retain the bounded small proof. New governed campaigns
++ -- always require pre-verification, even for one assignment.
++ IF EXISTS(SELECT FROM mandate WHERE c=k) OR jsonb_array_length(projection)>16 THEN
++   RETURN '{"status":"not_certified"}';
++ END IF;
++ RETURN adm.prove18(k,projection,offered);
++END $$;
++
++CREATE FUNCTION adm.commit_group(k uuid,who uuid,key text,b jsonb) RETURNS jsonb
++LANGUAGE plpgsql SET search_path=pg_catalog,adm,pg_temp AS $$
++DECLARE s jsonb; proof jsonb; a record; x record; cert_id uuid:=gen_random_uuid();
++ old uuid; case_id uuid; d uuid; verdict text;
++BEGIN
++ s:=adm.snapshot(k);
++ IF s->>'readiness'<>'ready' THEN RETURN jsonb_build_object('status',s->>'readiness'); END IF;
++ IF b->>'stamp' IS DISTINCT FROM adm.hash(s) THEN RETURN '{"status":"stale"}'; END IF;
++ old:=(s->>'previous')::uuid; case_id:=(s->>'review')::uuid;
++ IF old IS NOT NULL THEN
++  SELECT decision INTO d FROM review WHERE c=k AND id=case_id AND state='prepared'
++    AND base_rev+1=(s->>'revision')::bigint;
++  IF NOT FOUND THEN RETURN '{"status":"review_required"}'; END IF;
++  IF EXISTS(SELECT FROM resource r WHERE r.c=k AND r.kind='right' AND r.used>0 AND NOT r.reusable
++    AND (NOT EXISTS(SELECT FROM receipt z JOIN campaign y ON y.id=z.c WHERE z.c=k AND z.op='retain_spend'
++       AND (adm.evidence(y.org,(z.result->>'observation')::uuid)->>'right_id')::uuid=r.id
++       AND (adm.evidence(y.org,(z.result->>'observation')::uuid)->>'epoch')::bigint=r.epoch)
++     OR EXISTS(SELECT FROM requirement_evaluation q WHERE q.c=k AND q.right_id=r.id)))
++   THEN RETURN '{"status":"right_review"}'; END IF;
++ END IF;
++ proof:=adm.prove(k,b->'projection',b->'plan');
++ verdict:=proof->>'status';
++ IF verdict IS DISTINCT FROM 'certified' THEN RETURN proof; END IF;
++ PERFORM adm.ensure(adm.readiness(k)='ready','source_changed');
++ IF old IS NOT NULL THEN
++  FOR a IN SELECT person FROM active WHERE c=k ORDER BY person LOOP
++   PERFORM adm.refund_one(k,old,a.person,key,'superseded',d);
++  END LOOP;
++  UPDATE review SET state='applied' WHERE c=k AND id=case_id;
++ END IF;
++ INSERT INTO certificate(c,id,input_rev,actor,snapshot,plan,objective,algorithm,review)
++ VALUES(k,cert_id,(s->>'revision')::bigint,who,s||jsonb_build_object('proof',proof,'input_digest',b->>'stamp',
++    'projection_digest',adm.hash(b->'projection'),'policy_digest',adm.hash(s->'source'),
++    'plan_digest',adm.hash(b->'plan'),'tolerance',0),b->'plan',
++  ARRAY(SELECT value::bigint FROM jsonb_array_elements_text(proof->'objective')),
++  CASE WHEN proof ? 'states_checked' THEN 'counted-states-v1' WHEN jsonb_array_length(b->'projection')>16 THEN 'ordered-list-v1' ELSE 'exhaustive-v1' END,case_id);
++ FOR x IN SELECT l.person,p.pool,p.basis,t.fund,p.right_id
++    FROM jsonb_array_elements(b->'plan') g
++    JOIN leaf l ON l.c=k AND l.person=(g->>0)::uuid
++    JOIN preference p ON (p.c,p.event,p.pool,p.basis)=(l.c,l.event,(g->>1)::uuid,(g->>2)::uuid)
++    JOIN competition_pool t ON t.c=p.c AND t.id=p.pool ORDER BY l.person LOOP
++   INSERT INTO assignment VALUES(k,cert_id,x.person,x.pool,x.basis,x.fund,x.right_id);
++   PERFORM adm.move(k,x.fund,1,0,key,x.person);
++   IF x.right_id IS NOT NULL THEN PERFORM adm.move(k,x.right_id,1,0,key,x.person); END IF;
++ END LOOP;
++ PERFORM adm.ensure((SELECT count(*) FROM active WHERE c=k)=jsonb_array_length(b->'plan')
++   AND NOT EXISTS(SELECT FROM gap WHERE c=k AND deficit>0),'assignment_mismatch');
++ UPDATE campaign SET last_commit=cert_id WHERE id=k;
++ PERFORM adm.emit(k,CASE WHEN old IS NULL THEN 'initial' ELSE 'application' END);
++ RETURN jsonb_build_object('status','published','certificate',cert_id,'objective',proof->'objective');
++END $$;
+diff --git a/backend/db_v2/pyproject.toml b/backend/db_v2/pyproject.toml
+index 7a805ba..21597f0 100644
+--- a/backend/db_v2/pyproject.toml
++++ b/backend/db_v2/pyproject.toml
+@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
+ [project]
+ name = "andromeda-db2"
+ dynamic = ["version"]
+-description = "Andromeda DB 2.0 isolated academic core and admissions (Stage 05.2.3)"
++description = "Andromeda DB 2.0 isolated academic core and admissions (Stage 05.2.4)"
+ requires-python = ">=3.11"
+ dependencies = [
+   "jsonschema>=4,<5",
+diff --git a/backend/db_v2/tests/pg16-contract.json b/backend/db_v2/tests/pg16-contract.json
+index 27edea3..02122b0 100644
+--- a/backend/db_v2/tests/pg16-contract.json
++++ b/backend/db_v2/tests/pg16-contract.json
+@@ -9,6 +9,14 @@
+   "adm.allocation_relation i allocation_relation_pkey": "CREATE UNIQUE INDEX allocation_relation_pkey ON adm.allocation_relation USING btree (c, a, b)",
+   "adm.application i application_pkey": "CREATE UNIQUE INDEX application_pkey ON adm.application USING btree (c, event)",
+   "adm.assignment i assignment_pkey": "CREATE UNIQUE INDEX assignment_pkey ON adm.assignment USING btree (c, cert, person)",
++  "adm.attestation c attestation_last_seq_check": "CHECK ((last_seq >= 0))",
++  "adm.attestation c attestation_manifest_check": "CHECK ((manifest ~ '^[0-9a-f]{64}$'::text))",
++  "adm.attestation i attestation_pkey": "CREATE UNIQUE INDEX attestation_pkey ON adm.attestation USING btree (c, channel)",
++  "adm.binding c binding_check": "CHECK ((isfinite(valid_from) AND isfinite(valid_to) AND (valid_from < valid_to)))",
++  "adm.binding c binding_check1": "CHECK (((version > 0) AND ((predecessor IS NULL) OR (predecessor < version))))",
++  "adm.binding c binding_external_id_check": "CHECK ((length(external_id) > 0))",
++  "adm.binding c binding_kind_check": "CHECK ((kind = ANY (ARRAY['application'::text, 'event'::text])))",
++  "adm.binding i binding_pkey": "CREATE UNIQUE INDEX binding_pkey ON adm.binding USING btree (c, channel, kind, external_id, version)",
+   "adm.campaign c campaign_admission_year_check": "CHECK (((admission_year >= 1900) AND (admission_year <= 2300)))",
+   "adm.campaign c campaign_basis_digest_check": "CHECK ((basis_digest ~ '^[0-9a-f]{64}$'::text))",
+   "adm.campaign c campaign_intake_check": "CHECK ((intake = ANY (ARRAY['main'::text, 'additional'::text])))",
+@@ -22,14 +30,31 @@
+   "adm.certificate i certificate_c_input_rev_key": "CREATE UNIQUE INDEX certificate_c_input_rev_key ON adm.certificate USING btree (c, input_rev)",
+   "adm.certificate i certificate_pkey": "CREATE UNIQUE INDEX certificate_pkey ON adm.certificate USING btree (c, id)",
+   "adm.channel i channel_pkey": "CREATE UNIQUE INDEX channel_pkey ON adm.channel USING btree (c, id)",
++  "adm.checked_plan i checked_plan_pkey": "CREATE UNIQUE INDEX checked_plan_pkey ON adm.checked_plan USING btree (c, stamp, proposal_digest)",
+   "adm.competition_pool c competition_pool_cap_check": "CHECK ((cap >= 0))",
+   "adm.competition_pool i competition_pool_pkey": "CREATE UNIQUE INDEX competition_pool_pkey ON adm.competition_pool USING btree (c, id)",
+   "adm.completeness_proof c completeness_proof_check": "CHECK ((isfinite(expires) AND isfinite(reviewed_at) AND (reviewed_at < expires)))",
+   "adm.completeness_proof c completeness_proof_corpus_check": "CHECK ((corpus ~ '^[a-f0-9]{64}$'::text))",
+   "adm.completeness_proof c completeness_proof_task_check": "CHECK ((task = ANY (ARRAY['scope'::text, 'eligibility'::text, 'rank'::text, 'seats'::text, 'deadline'::text])))",
+   "adm.completeness_proof i completeness_proof_pkey": "CREATE UNIQUE INDEX completeness_proof_pkey ON adm.completeness_proof USING btree (c, task)",
++  "adm.delivery c delivery_local_version_check": "CHECK ((length(local_version) > 0))",
++  "adm.delivery i delivery_c_channel_external_application_local_version_key": "CREATE UNIQUE INDEX delivery_c_channel_external_application_local_version_key ON adm.delivery USING btree (c, channel, external_application, local_version)",
++  "adm.delivery i delivery_pkey": "CREATE UNIQUE INDEX delivery_pkey ON adm.delivery USING btree (c, channel, seq)",
++  "adm.entitlement c entitlement_check": "CHECK (((effect = ANY (ARRAY['hundred'::text, 'exempt'::text])) = (slot IS NOT NULL)))",
++  "adm.entitlement c entitlement_check1": "CHECK ((((effect = 'bonus'::text) = (points IS NOT NULL)) AND ((points IS NULL) OR ((points >= 0) AND (points <= 100)))))",
++  "adm.entitlement c entitlement_check2": "CHECK ((isfinite(valid_from) AND isfinite(valid_to) AND (valid_from < valid_to)))",
++  "adm.entitlement c entitlement_effect_check": "CHECK ((effect = ANY (ARRAY['quota'::text, 'hundred'::text, 'bonus'::text, 'direct'::text, 'exempt'::text])))",
++  "adm.entitlement i entitlement_pkey": "CREATE UNIQUE INDEX entitlement_pkey ON adm.entitlement USING btree (c, right_id, pool, basis)",
+   "adm.entrance_exam i entrance_exam_c_subject_channel_key": "CREATE UNIQUE INDEX entrance_exam_c_subject_channel_key ON adm.entrance_exam USING btree (c, subject, channel)",
+   "adm.entrance_exam i entrance_exam_pkey": "CREATE UNIQUE INDEX entrance_exam_pkey ON adm.entrance_exam USING btree (c, id)",
++  "adm.incident i incident_pkey": "CREATE UNIQUE INDEX incident_pkey ON adm.incident USING btree (c, version)",
++  "adm.joint_part c joint_part_parts_check": "CHECK ((parts >= 2))",
++  "adm.joint_part i joint_part_batch_c_key": "CREATE UNIQUE INDEX joint_part_batch_c_key ON adm.joint_part USING btree (batch, c)",
++  "adm.joint_part i joint_part_pkey": "CREATE UNIQUE INDEX joint_part_pkey ON adm.joint_part USING btree (c, cert)",
++  "adm.mandate c mandate_corpus_check": "CHECK ((corpus ~ '^[0-9a-f]{64}$'::text))",
++  "adm.mandate c mandate_members_check": "CHECK ((cardinality(members) > 0))",
++  "adm.mandate c mandate_threshold_check": "CHECK ((threshold >= 2))",
++  "adm.mandate i mandate_pkey": "CREATE UNIQUE INDEX mandate_pkey ON adm.mandate USING btree (c)",
+   "adm.movement c movement_check": "CHECK (((delta = 0) <> (capacity_delta = 0)))",
+   "adm.movement i movement_pkey": "CREATE UNIQUE INDEX movement_pkey ON adm.movement USING btree (c, resource, epoch)",
+   "adm.notice c notice_operation_check": "CHECK ((operation = ANY (ARRAY['initial'::text, 'withdrawal'::text, 'application'::text, 'event'::text])))",
+@@ -39,6 +64,8 @@
+   "adm.notice i notice_pkey": "CREATE UNIQUE INDEX notice_pkey ON adm.notice USING btree (c, pool, rev)",
+   "adm.offering i offering_pkey": "CREATE UNIQUE INDEX offering_pkey ON adm.offering USING btree (c, id)",
+   "adm.offering_pool_participation i offering_pool_participation_pkey": "CREATE UNIQUE INDEX offering_pool_participation_pkey ON adm.offering_pool_participation USING btree (c, offering, pool)",
++  "adm.order_entry c order_entry_outcome_check": "CHECK ((outcome = ANY (ARRAY['enrolled'::text, 'revoked'::text])))",
++  "adm.order_entry i order_entry_pkey": "CREATE UNIQUE INDEX order_entry_pkey ON adm.order_entry USING btree (c, cert, person, version)",
+   "adm.packet c packet_seq_check": "CHECK ((seq > 0))",
+   "adm.packet i adm_packet_event": "CREATE INDEX adm_packet_event ON adm.packet USING btree (c, event)",
+   "adm.packet i packet_pkey": "CREATE UNIQUE INDEX packet_pkey ON adm.packet USING btree (c, channel, seq)",
+diff --git a/backend/db_v2/tests/test_adm_0019.py b/backend/db_v2/tests/test_adm_0019.py
+new file mode 100644
+index 0000000..479e36c
+--- /dev/null
++++ b/backend/db_v2/tests/test_adm_0019.py
+@@ -0,0 +1,443 @@
++"""End-to-end admission evidence, including denials through DB 2.0 roles."""
++
++import json
++from contextlib import ExitStack
++from dataclasses import replace
++from hashlib import sha256
++
++import psycopg
++import pytest
++from test_0512_legacy import _upgrade
++from test_0512_legacy import legacy as legacy  # noqa: PLC0414
++from test_adm import Lab, application, manifest, u
++from test_adm import lab as lab  # noqa: PLC0414
++
++from andromeda_db2.adm import commit_joint, prepare_joint
++
++START = "2026-01-01T00:00:00Z"
++END = "2027-01-01T00:00:00Z"
++CUT = "2026-08-01T09:00:00Z"
++
++
++def record(lab, op, **body):
++    doc = {"operation": op, "campaign": lab.editor.campaign, **body}
++    prov, _ = lab.evidence(doc)
++    rev = lab.reader.read("balance")["revision"]
++    return (lab.importer if op == "incident" else lab.reviewer).command(
++        op,
++        op + str(rev),
++        rev,
++        observation=prov["observation_id"],
++        decision=prov["decision_id"],
++    )
++
++
++def mandate(lab, parts=None):
++    return record(
++        lab,
++        "mandate",
++        group=u(980),
++        members=parts or [u(1)],
++        agreement="approved-fixture",
++        threshold=5,
++        valid_until="2090-01-01T00:00:00Z",
++        corpus="a" * 64,
++    )
++
++
++def bind(lab, kind, raw, target, old=None):
++    return record(
++        lab,
++        "bind",
++        channel=u(40),
++        epoch=u(50),
++        kind=kind,
++        raw=raw,
++        target=target,
++        valid_from=START,
++        valid_to=END,
++        predecessor=old,
++    )
++
++
++def attest(lab, ch, rows):
++    return record(
++        lab, "attest", channel=u(ch), epoch=u(ch + 10), cutoff=CUT, deliveries=rows
++    )
++
++
++def delivery(j):
++    return {
++        "seq": "1",
++        "application": "001",
++        "event": "e1",
++        "version": "1",
++        "delivered_at": CUT,
++        "digest": sha256(json.dumps(j, sort_keys=True).encode()).hexdigest(),
++    }
++
++
++def load_stream(lab, j):
++    bind(lab, "application", "001", j["person"])
++    bind(lab, "event", "e1", j["event"])
++    n = lab.reader.read("balance")["revision"]
++    lab.packet(j, 1, n)
++    lab.seal(40, 1, n + 1)
++    lab.seal(41, 0, n + 2)
++    assert lab.editor.prepare()[1]["status"] == "input_gap"
++    attest(lab, 40, [delivery(j)])
++    attest(lab, 41, [])
++
++
++def test_governed_cycle(lab):
++    lab.setup()
++    mandate(lab)
++    j = application(101, 7, 90)
++    j["scores"] = [x for x in j["scores"] if x["exam"] != u(10)]
++    record(
++        lab,
++        "benefit",
++        right_id=u(4),
++        pool=u(7),
++        basis=u(27),
++        effect="hundred",
++        slot=2,
++        points=None,
++        valid_from=START,
++        valid_to=END,
++    )
++    load_stream(lab, j)
++    rev, plan = lab.editor.prepare()
++    assert plan["objective"] == [1, 290, -1]
++    with pytest.raises(psycopg.errors.InsufficientPrivilege):
++        lab.reader.read("history", u(40))
++    assert (
++        lab.editor.command(
++            "commit",
++            "bypass",
++            rev,
++            **{x: plan[x] for x in ["plan", "projection", "stamp"]},
++        )["status"]
++        == "not_certified"
++    )
++    issued = lab.editor.commit("published", rev, plan)
++    assert issued["status"] == "published"
++    assert lab.reader.read("public") == {"status": "withheld"}
++    assert lab.reader.read("statistics") == []
++    assert lab.editor.read("enrollment", u(101)) == {"status": "unknown"}
++    record(
++        lab,
++        "order",
++        certificate=issued["certificate"],
++        person=u(101),
++        outcome="enrolled",
++    )
++    assert lab.editor.read("enrollment", u(101))["status"] == "enrolled"
++    assert lab.editor.read("allocation", u(101))["status"] == "assigned"
++    record(lab, "incident", channel=u(40), epoch=u(50), event=u(888))
++    assert lab.editor.prepare()[1]["status"] == "dispute"
++    assert len(lab.editor.read("attestations")["reports"]) == 1
++    assert len(lab.editor.read("envelopes")) == 2
++
++
++def test_binding_history_and_invalid_delivery(lab):
++    lab.setup()
++    mandate(lab)
++    wrong = bind(lab, "application", "001", u(700))
++    with pytest.raises(psycopg.errors.InvalidParameterValue, match="binding_conflict"):
++        bind(lab, "application", "001", u(101))
++    bind(lab, "application", "1", u(801))
++    bind(lab, "application", "001", u(101), wrong["revision"])
++    bind(lab, "event", "e1", u(201))
++    assert len(lab.editor.read("history", u(40))) == 4
++    j = application(101, 6, 75)
++    lab.packet(j, 1, 5)
++    lab.seal(40, 1, 6)
++    lab.seal(41, 0, 7)
++    for change in (
++        {"event": "1"},
++        {"application": "1"},
++        {"digest": "b" * 64},
++        {"delivered_at": "2026-08-01T09:00:01Z"},
++    ):
++        with pytest.raises(
++            psycopg.errors.InvalidParameterValue, match="untrusted_delivery"
++        ):
++            attest(lab, 40, [{**delivery(j), **change}])
++    attest(lab, 40, [delivery(j)])
++    attest(lab, 41, [])
++    assert lab.editor.prepare()[1]["status"] == "candidate"
++
++
++def test_rebuild_corrected_identity(lab):
++    lab.setup()
++    mandate(lab)
++    load_stream(lab, application(101, 6, 79))
++    e, r = lab.editor, lab.reviewer
++    before = e.commit("first", *e.prepare())
++    cert = e.read("certificate", before["certificate"])
++    r.command("dispute", "reassign", before["revision"], decision=lab.decision)
++    change = bind(lab, "application", "001", u(600), 2)
++    assert e.read("allocation", u(101))["status"] == "assigned"
++    fixed = r.command("resolve", "accepted", change["revision"], decision=lab.decision)
++    r.command(
++        "prepare", "replace", fixed["revision"], case=u(980), decision=lab.decision
++    )
++    rev, plan = e.prepare()
++    assert plan["plan"] == [[u(600), u(6), u(26)]]
++    assert e.commit("replace", rev, plan)["status"] == "published"
++    assert e.read("certificate", before["certificate"]) == cert
++    assert e.read("allocation", u(101))["status"] == "unassigned"
++    assert e.read("allocation", u(600))["status"] == "assigned"
++
++
++def test_simulation_has_no_authority(lab):
++    from andromeda_db2.adm import choose, simulate
++
++    lab.setup()
++    lab.packet({**application(101, 7, 90), "consent": False}, 1, 0)
++    lab.packet(application(102, 6, 80), 2, 1)
++    lab.seal(40, 2, 2)
++    lab.seal(41, 0, 3)
++    snap = lab.editor.read("snapshot")
++    result = simulate(snap)
++    assert result["plan"][0][0] == u(101)
++    assert choose(snap)["plan"][0][0] == u(102)
++    with pytest.raises(ValueError, match="simulation_only"):
++        lab.editor.commit("sim", 4, result)
++    assert lab.editor.read("outbox") == []
++
++
++def test_reviewed_non_reusable_right_stays_spent(lab):
++    j = manifest(lab.org)
++    j["resources"][1]["reusable"] = False
++    lab.setup(j)
++    lab.packet(application(101, 7, 90), 1, 0)
++    lab.packet(application(102, 6, 80), 2, 1)
++    lab.seal(40, 2, 2)
++    lab.seal(41, 0, 3)
++    e = lab.editor
++    issued = e.commit("issued", *e.prepare())
++    with pytest.raises(psycopg.errors.InvalidParameterValue, match="invalid_spend"):
++        record(
++            lab,
++            "retain_spend",
++            right_id=u(4),
++            epoch=1,
++            certificate=issued["certificate"],
++        )
++    lab.reviewer.command(
++        "withdraw",
++        "back",
++        5,
++        decision=lab.decision,
++        person=u(101),
++        certificate=issued["certificate"],
++    )
++    reviewed = record(
++        lab, "retain_spend", right_id=u(4), epoch=1, certificate=issued["certificate"]
++    )
++    lab.reviewer.command(
++        "prepare", "retry", reviewed["revision"], decision=lab.decision, case=u(555)
++    )
++    assert e.commit("replace", *e.prepare())["status"] == "published"
++    assert e.read("allocation", u(102))["status"] == "assigned"
++    with lab.db.admin() as c:
++        assert c.execute(
++            "SELECT used,epoch FROM adm.resource WHERE id=%s", (u(4),)
++        ).fetchone() == (1, 1)
++
++
++def test_phased_transfers_rollback(lab):
++    j = manifest(lab.org)
++    j["resources"].append({"id": u(9), "kind": "seat", "reusable": True, "capacity": 0})
++    j["pools"][1]["fund"] = u(9)
++    j["allocations"].append(
++        {
++            "id": u(18),
++            "fund": u(9),
++            "quantity": 0,
++            "state": "known",
++            "semantics": "pool_capacity",
++            "locator": "1:2:4",
++        }
++    )
++    j["relations"] = [{"a": u(8), "b": u(18), "kind": "disjoint"}]
++    lab.setup(j)
++    step = {"phase": 1, "from": u(3), "to": u(9), "units": 1}
++    old = lab.reader.read("balance")
++    with pytest.raises(psycopg.errors.CheckViolation):
++        record(lab, "transfer_batch", steps=[step, {**step, "phase": 2}])
++    assert lab.reader.read("balance") == old
++    record(
++        lab,
++        "transfer_batch",
++        steps=[step, {"phase": 2, "from": u(9), "to": u(3), "units": 1}],
++    )
++    assert [r["epoch"] for r in lab.reader.read("balance")["funds"]] == [2, 2]
++
++
++def test_linked_selection(lab):
++    j = manifest(lab.org)
++    j["resources"][0]["capacity"] = j["allocations"][0]["quantity"] = 3
++    for b in j["bases"]:
++        b.update(cap=3, effect="standard")
++    for p in j["pools"]:
++        p["cap"] = 2
++    j["quotas"][0].update(lo=2, hi=3)
++    lab.setup(j)
++    for i in range(10):
++        row = application(200 + i, 6, 60 + i)
++        row["preferences"].append(
++            {**row["preferences"][0], "pool": u(7), "basis": u(27), "priority": 2 + i}
++        )
++        lab.packet(row, i + 1, i)
++    lab.seal(40, 10, 10)
++    lab.seal(41, 0, 11)
++    rev, plan = lab.editor.prepare()
++    assert plan["plan"] == [
++        [u(207), u(7), u(27)],
++        [u(208), u(6), u(26)],
++        [u(209), u(6), u(26)],
++    ]
++    assert (
++        lab.editor.certify({**plan, "plan": plan["plan"][:-1]})["status"]
++        == "not_certified"
++    )
++    issued = lab.editor.commit("linked", rev, plan)
++    assert issued["objective"] == plan["objective"]
++    cert = lab.editor.read("certificate", issued["certificate"])
++    assert cert["algorithm"] == "counted-states-v1"
++    assert cert["snapshot"]["proof"]["states_checked"] > 0
++
++
++@pytest.mark.parametrize("overlap", ["independent", "same", "tie"])
++def test_joint_transaction(db, overlap):
++    with ExitStack() as stack:
++        first = Lab(db, stack)
++        second = Lab(db, stack)
++        for role in ("editor", "importer", "reviewer", "reader"):
++            setattr(second, role, replace(getattr(second, role), campaign=u(501)))
++        for i, org in enumerate([first, second]):
++            j = manifest(org.org)
++            j["id"] = org.editor.campaign
++            j["resources"] = j["resources"][:1]
++            j["resources"][0]["id"] = j["allocations"][0]["fund"] = u(5000 + i)
++            for p in j["pools"]:
++                p["fund"] = u(5000 + i)
++            if overlap != "independent":
++                j["quotas"][0]["lo"] = 0
++            org.setup(j)
++            mandate(org, [u(1), u(501)])
++            row = application(
++                101 + (i if overlap == "independent" else 0),
++                6,
++                88 - (i if overlap == "same" else 0),
++            )
++            row["campaign"] = org.editor.campaign
++            load_stream(org, row)
++        a, b = [(org.editor, *org.editor.prepare()) for org in (first, second)]
++        if overlap != "independent":
++            with pytest.raises(
++                psycopg.errors.InvalidParameterValue, match="joint_choice_conflict"
++            ):
++                commit_joint(u(604), [a, b])
++            solution = prepare_joint([second.editor, first.editor])
++            if overlap == "tie":
++                assert solution["status"] == "ambiguous"
++                assert not first.editor.read("outbox") and not second.editor.read(
++                    "outbox"
++                )
++                return
++            assert solution["status"] == "candidate"
++            a, b = solution["participants"]
++            assert a[2]["plan"] and b[2]["plan"] == []
++            with pytest.raises(
++                psycopg.errors.InvalidParameterValue, match="joint_not_certified"
++            ):
++                commit_joint(u(605), [(a[0], a[1], {**a[2], "plan": []}), b])
++        with pytest.raises(
++            psycopg.errors.InvalidParameterValue, match="joint_required"
++        ):
++            a[0].commit("single", *a[1:])
++        with pytest.raises(
++            psycopg.errors.InvalidParameterValue, match="joint_rejected"
++        ):
++            commit_joint(u(602), [a, (b[0], b[1] - 1, b[2])])
++        assert first.editor.read("outbox") == second.editor.read("outbox") == []
++        result = commit_joint(u(603), [a, b])
++        assert len(result["parts"]) == 2 and result == commit_joint(u(603), [b, a])
++        for org in (first, second):
++            assert org.editor.read("envelopes")[0]["batch"] == u(603)
++            assert org.reader.read("balance")["funds"][0]["used"] == int(
++                org is first or overlap == "independent"
++            )
++
++
++def test_query_and_delivery(lab):
++    import sqlite3
++    from contextlib import closing
++    from datetime import date, datetime
++
++    from andromeda_db2.adm import Inbox, delivery_manifest
++
++    lab.ready()
++    e = lab.editor
++    price = lab.reader.query("tuition", u(6), valid_on=date(2026, 8, 1))
++    assert price["status"] == "ready" and price["value"][0]["state"] == "unknown"
++    assert lab.reader.query("balance", release=u(10))["status"] == "stale"
++    assert lab.reader.query("deadline", u(2))["value"]["zone"] == "Europe/Moscow"
++    issue = e.commit("issued", *e.prepare())
++    lab.reviewer.command(
++        "withdraw",
++        "back",
++        5,
++        decision=lab.decision,
++        person=u(101),
++        certificate=issue["certificate"],
++    )
++    assert (
++        lab.reader.query("balance", known_at=datetime.fromisoformat(price["K"]))[
++            "status"
++        ]
++        == "stale"
++    )
++    initial, change = e.read("envelopes")[:2], e.read("envelopes")[2:]
++    first, second = initial[0]["batch"], change[0]["batch"]
++    m1, m2 = delivery_manifest(initial), delivery_manifest(change)
++    with closing(sqlite3.connect(":memory:")) as db:
++        receiver = Inbox(db, "reader", lambda who, owners: owners == {lab.owner})
++        assert receiver.accept(second, m2, change) == "pending"
++        assert receiver.accept(first, m1, initial[:1]) == "pending"
++        assert not db.execute("SELECT * FROM current_head").fetchall()
++        assert receiver.accept(first, m1, initial[1:]) == "applied"
++        assert receiver.accept(second, m2, []) == "applied"
++        assert receiver.accept(first, m1, initial) == "duplicate"
++        assert db.execute("SELECT sum(seats) FROM current_head").fetchone() == (0,)
++        assert (
++            receiver.accept(first, m1, [{**initial[0], "stream": u(2000)}])
++            == "quarantine"
++        )
++        assert db.execute("SELECT count(*) FROM processed").fetchone() == (2,)
++
++
++def test_preserve_0018(legacy):
++    _upgrade(legacy.migrator_dsn, legacy.database, "0018_admission")
++    with ExitStack() as stack:
++        seed = Lab(legacy, stack)
++        seed.ready()
++        rev, plan = seed.editor.prepare()
++        result = seed.editor.command(
++            "commit",
++            "legacy",
++            rev,
++            **{k: plan[k] for k in ("plan", "projection", "stamp")},
++        )
++        before = seed.editor.read("certificate", result["certificate"])
++        events = seed.editor.read("outbox")
++    _upgrade(legacy.migrator_dsn, legacy.database, "head")
++    with legacy.connect("editor", autocommit=True) as conn:
++        ed = replace(seed.editor, connection=conn)
++        assert before == ed.read("certificate", result["certificate"])
++        assert ed.read("outbox") == events
++        assert ed.commit("legacy", rev, plan) == result
+diff --git a/backend/db_v2/tests/test_adm_policy.py b/backend/db_v2/tests/test_adm_policy.py
+new file mode 100644
+index 0000000..68b4ee8
+--- /dev/null
++++ b/backend/db_v2/tests/test_adm_policy.py
+@@ -0,0 +1,203 @@
++"""Comparison with an independent tiny enumerator and contract-level queries."""
++
++from collections import Counter
++from datetime import date, datetime, time
++from decimal import Decimal
++from itertools import product
++from random import Random
++from uuid import UUID
++
++import pytest
++
++from andromeda_db2.adm import assess, choose_route, quote, rank, relative_deadline
++from andromeda_db2.adm.network import network
++
++
++def test_exact_solver_against_enumeration():
++    rng = Random(1701)
++    statuses = Counter()
++    for _ in range(120):
++        n = rng.randrange(1, 7)
++        hi = rng.randrange(1, n + 1)
++        low = rng.randrange(hi + 1)
++        shared = rng.randrange(1, n + 1)
++        cap = [rng.randrange(1, n + 1) for _ in range(3)]
++        data = {
++            "resources": [{"kind": "seat", "id": "shared", "capacity": shared}],
++            "pools": [{"id": i, "cap": cap[i], "fund": "shared"} for i in range(3)],
++            "limits": [
++                {"pool": i, "basis": "standard", "cap": cap[i]} for i in range(3)
++            ],
++            "quotas": [{"id": 1, "lo": low, "hi": hi}, {"id": 2, "lo": 0, "hi": hi}],
++            "members": [
++                {"quota": q, "pool": i, "basis": "standard"}
++                for q, i in [(1, 0), (1, 1), (2, 1), (2, 2)]
++            ],
++        }
++        options = [
++            [
++                person,
++                p,
++                "standard",
++                "shared",
++                None,
++                rng.randrange(3),
++                rng.randrange(1, 3),
++            ]
++            for person in range(n)
++            for p in rng.sample(range(3), 2)
++        ]
++        choices = [[None, *[r for r in options if r[0] == i]] for i in range(n)]
++        best = None
++        plans = []
++        for path in product(*choices):
++            selected = [x for x in path if x is not None]
++            counts = Counter(x[1] for x in selected)
++            if (
++                len(selected) > shared
++                or any(counts[i] > cap[i] for i in range(3))
++                or not low <= counts[0] + counts[1] <= hi
++                or counts[1] + counts[2] > hi
++            ):
++                continue
++            obj = (
++                len(selected),
++                sum(x[5] for x in selected),
++                -sum(x[6] for x in selected),
++            )
++            if best is None or obj > best:
++                best = obj
++                plans = []
++            if obj == best:
++                plans.append([x[:3] for x in selected])
++        answer = network(data, options)
++        status = (
++            "infeasible"
++            if not plans
++            else "ambiguous"
++            if len(plans) > 1
++            else "candidate"
++        )
++        assert answer["status"] == status
++        statuses[status] += 1
++        if plans:
++            assert answer["plan"] in plans and tuple(answer["objective"]) == best
++            if len(plans) > 1:
++                assert (
++                    answer["alternatives"][0] in plans
++                    and answer["alternatives"][0] != answer["plan"]
++                )
++        assert network(data, options, budget=0) == {"status": "unproven"}
++    assert len(statuses) == 3
++
++
++def test_temporal_prices():
++    ctx = {
++        "course": 1,
++        "year": 2026,
++        "pool": "P",
++        "payer": "A",
++        "form": "F",
++        "campus": "C",
++        "period": "year",
++        "currency": "RUB",
++        "discount": "none",
++        "indexation": "flat",
++        "bound": "max",
++    }
++    t = datetime.fromisoformat("2026-07-01T10:00:00Z")
++    row = {
++        "scope": ctx,
++        "amount": "9999.95",
++        "state": "known",
++        "evidence": "fragment",
++        "decision": "D",
++        "from": date(2026, 1, 1),
++        "to": date(2027, 1, 1),
++        "recorded": t,
++        "retired": None,
++    }
++    assert quote([row], scope=ctx, valid_on=t.date(), known_at=t)["amount"] == Decimal(
++        "9999.95"
++    )
++    assert (
++        quote([row], scope=ctx, valid_on=row["to"], known_at=t)["status"] == "unknown"
++    )
++    assert (
++        quote([row, row], scope=ctx, valid_on=t.date(), known_at=t)["status"]
++        == "conflict"
++    )
++    with pytest.raises(TypeError):
++        quote([{**row, "amount": 1.1}], scope=ctx, valid_on=t.date(), known_at=t)
++
++
++def test_calendar_and_tie_blocks():
++    anchor = datetime.fromisoformat("2026-07-03T08:00:00Z")
++    limit = datetime.fromisoformat("2026-07-06T09:00:00Z")
++    args = {
++        "anchor": anchor,
++        "zone": "Europe/Moscow",
++        "offset": 1,
++        "local_time": time(12),
++        "inclusive": True,
++        "calendar_version": "v1",
++        "working_days": {date(2026, 7, d): d == 6 for d in range(4, 7)},
++    }
++    assert relative_deadline(limit, **args) == "on_time"
++    args["working_days"].pop(date(2026, 7, 5))
++    assert relative_deadline(limit, **args) == "deadline_unknown"
++    rows = [
++        {"key": i, "scope": "exam", "points": n} for i, n in enumerate([20, 20, 19])
++    ]
++    result = rank(rows, [("points", "desc")], scope="exam", version=1)
++    assert result["blocks"] == [
++        {"from": 1, "to": 2, "keys": [0, 1]},
++        {"from": 3, "to": 3, "keys": [2]},
++    ]
++    rows[0]["points"] = None
++    assert (
++        rank(rows, [("points", "desc")], scope="exam", version=1)["status"]
++        == "indeterminate"
++    )
++
++
++def test_whole_routes_and_effects():
++    a, b, c, d = [str(UUID(int=n)) for n in range(1, 5)]
++
++    def route(key, exams):
++        return {
++            "id": key,
++            "decision": "D",
++            "applicable": True,
++            "cap": 10,
++            "bonus": 9,
++            "slots": [
++                {"slot": i, "priority": i, "minimum": 50, "exam": exam}
++                for i, exam in enumerate(exams, 1)
++            ],
++        }
++
++    one, two = route("one", [a, b]), route("two", [c, d])
++    facts = [{"exam": x, "score": y} for x, y in [(a, 60), (b, 40), (c, 40), (d, 70)]]
++    assert choose_route([one, two], facts)["status"] == "not_eligible"
++    assert (
++        assess(one["slots"], facts, 0, 10, effect={"effect": "exempt", "slot": 2})[
++            "total"
++        ]
++        == 60
++    )
++    assert assess(one["slots"], [], 0, 10, effect={"effect": "direct"})["total"] == 0
++    assert (
++        assess(one["slots"], facts, 9, 10, effect={"effect": "hundred", "slot": 2})[
++            "total"
++        ]
++        == 169
++    )
++    assert (
++        assess(one["slots"], facts, 9, 10, effect={"effect": "bonus", "points": 5})[
++            "bonus_after"
++        ]
++        == 10
++    )
++    with pytest.raises(ValueError, match="unapproved_effect"):
++        assess(one["slots"], facts, 1, 1, effect={"effect": "unspecified"})
+diff --git a/backend/db_v2/tests/test_m6_deployment.py b/backend/db_v2/tests/test_m6_deployment.py
+index a472333..96f2fa7 100644
+--- a/backend/db_v2/tests/test_m6_deployment.py
++++ b/backend/db_v2/tests/test_m6_deployment.py
+@@ -88,7 +88,7 @@ def test_clean_deploy_reproducible_schema_and_repeat_migration(template_cluster)
+                 versions = [r[0] for r in conn.execute(
+                     "SELECT version_num FROM db2_meta.alembic_version_db2 ORDER BY version_num"
+                 ).fetchall()]
+-                assert versions == ["0018_admission"], versions
++                assert versions == ["0019_adm_contract"], versions
+                 # app roles have no direct table privileges; PUBLIC has no function execute
+                 leaked = conn.execute(
+                     """
+diff --git a/backend/db_v2/tests/test_remediation_orm_contract.py b/backend/db_v2/tests/test_remediation_orm_contract.py
+index 40e4c4e..afffb2b 100644
+--- a/backend/db_v2/tests/test_remediation_orm_contract.py
++++ b/backend/db_v2/tests/test_remediation_orm_contract.py
+@@ -47,6 +47,7 @@ def test_orm_schema_contract_authority_and_alembic_guard(db):
+     assert contract["migration_chain"][11:] == [
+         "0012_extension", "0013_registry", "0014_manifest", "0015_receipts",
+         "0016_dependencies", "0017_temporal_basis", "0018_admission",
++        "0019_adm_contract",
+     ]
+     assert contract["alembic_autogenerate"]["include_object"].endswith("autogen.include_object")
+     assert "check_constraints" in contract["sql_managed_exceptions"]

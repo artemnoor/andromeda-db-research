@@ -1,0 +1,1587 @@
+{
+  "closed": 47,
+  "collector_cannot_close": true,
+  "collector_cannot_merge": true,
+  "cycles": 75,
+  "decisions": {
+    "12": {
+      "branches": 2,
+      "outcomes": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "13": {
+      "branches": 2,
+      "outcomes": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "15": {
+      "branches": 2,
+      "outcomes": 1,
+      "plan": {
+        "3": 4,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "16": {
+      "branches": 36,
+      "outcomes": 6,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "17": {
+      "branches": 2,
+      "outcomes": 1,
+      "plan": {
+        "1": 3,
+        "2": 3
+      },
+      "status": "unique"
+    },
+    "18": {
+      "branches": 4,
+      "outcomes": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "19": {
+      "status": "tie_budget"
+    },
+    "20": {
+      "feasible": 5,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "3": 4
+      },
+      "status": "unique"
+    },
+    "21": {
+      "feasible": 1,
+      "optima": 1,
+      "plan": {
+        "2": 3
+      },
+      "status": "unique"
+    },
+    "22": {
+      "feasible": 0,
+      "optima": 0,
+      "plan": null,
+      "status": "infeasible"
+    },
+    "23": {
+      "feasible": 2,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "24": {
+      "feasible": 9,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 3,
+        "3": 4
+      },
+      "status": "unique"
+    },
+    "25": {
+      "status": "quota_budget"
+    },
+    "26": {
+      "status": "incomplete_policy"
+    },
+    "30": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {
+        "1": 3
+      },
+      "status": "unique"
+    },
+    "31": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {
+        "1": 3
+      },
+      "status": "unique"
+    },
+    "32": {
+      "status": "fork"
+    },
+    "33": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {
+        "1": 4
+      },
+      "status": "unique"
+    },
+    "34": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {},
+      "status": "unique"
+    },
+    "35": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {
+        "1": 2
+      },
+      "status": "unique"
+    },
+    "36": {
+      "branches": 1,
+      "outcomes": 1,
+      "plan": {},
+      "status": "unique"
+    },
+    "37": {
+      "status": "bad_parent"
+    },
+    "38": {
+      "status": "bad_parent"
+    },
+    "39": {
+      "status": "cycle"
+    },
+    "40": {
+      "status": "time_conflict"
+    },
+    "41": {
+      "status": "fork"
+    },
+    "42": {
+      "status": "disputed"
+    },
+    "43": {
+      "status": "disputed"
+    },
+    "44": {
+      "status": "disputed"
+    },
+    "45": {
+      "status": "disputed"
+    },
+    "46": {
+      "status": "disputed"
+    },
+    "47": {
+      "feasible": 1,
+      "optima": 1,
+      "plan": {
+        "1": 2
+      },
+      "status": "unique"
+    },
+    "48": {
+      "status": "delivery_gap"
+    },
+    "49": {
+      "status": "disputed"
+    },
+    "50": {
+      "status": "disputed"
+    },
+    "100": {
+      "feasible": 12,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "101": {
+      "feasible": 32,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "102": {
+      "feasible": 21,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 2,
+        "3": 5
+      },
+      "status": "unique"
+    },
+    "103": {
+      "feasible": 15,
+      "optima": 1,
+      "plan": {
+        "1": 4,
+        "2": 3,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "104": {
+      "feasible": 15,
+      "optima": 1,
+      "plan": {
+        "2": 2,
+        "3": 5,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "105": {
+      "feasible": 31,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "3": 2,
+        "4": 4
+      },
+      "status": "unique"
+    },
+    "106": {
+      "feasible": 37,
+      "optima": 1,
+      "plan": {
+        "2": 3,
+        "3": 4,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "107": {
+      "feasible": 36,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 2,
+        "4": 5
+      },
+      "status": "unique"
+    },
+    "108": {
+      "feasible": 18,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "2": 2,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "109": {
+      "feasible": 30,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "2": 4,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "110": {
+      "feasible": 7,
+      "optima": 1,
+      "plan": {
+        "2": 4,
+        "3": 3,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "111": {
+      "feasible": 10,
+      "optima": 1,
+      "plan": {
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "status": "unique"
+    },
+    "112": {
+      "feasible": 8,
+      "optima": 1,
+      "plan": {
+        "2": 5,
+        "3": 3,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "113": {
+      "feasible": 13,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "3": 5,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "114": {
+      "feasible": 11,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 4,
+        "3": 2
+      },
+      "status": "unique"
+    },
+    "115": {
+      "feasible": 10,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 4,
+        "3": 2
+      },
+      "status": "unique"
+    },
+    "116": {
+      "feasible": 24,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "117": {
+      "feasible": 6,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "2": 3,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "118": {
+      "feasible": 16,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "119": {
+      "feasible": 10,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "3": 3,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "120": {
+      "feasible": 22,
+      "optima": 1,
+      "plan": {
+        "2": 3,
+        "3": 5,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "121": {
+      "feasible": 18,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "3": 3,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "122": {
+      "feasible": 17,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "2": 3,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "123": {
+      "feasible": 13,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "2": 3,
+        "3": 5
+      },
+      "status": "unique"
+    },
+    "124": {
+      "feasible": 4,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "3": 3,
+        "4": 2
+      },
+      "status": "unique"
+    },
+    "125": {
+      "feasible": 10,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 5,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "126": {
+      "feasible": 28,
+      "optima": 1,
+      "plan": {
+        "1": 4,
+        "2": 2,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "127": {
+      "feasible": 20,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "2": 3,
+        "3": 2
+      },
+      "status": "unique"
+    },
+    "128": {
+      "feasible": 21,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "2": 5,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "129": {
+      "feasible": 18,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "2": 3,
+        "3": 3
+      },
+      "status": "unique"
+    },
+    "130": {
+      "feasible": 7,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "2": 2,
+        "3": 4
+      },
+      "status": "unique"
+    },
+    "131": {
+      "feasible": 10,
+      "optima": 1,
+      "plan": {
+        "1": 5,
+        "3": 2,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "132": {
+      "feasible": 19,
+      "optima": 2,
+      "plan": null,
+      "status": "ambiguous"
+    },
+    "133": {
+      "feasible": 4,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "3": 5,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "134": {
+      "feasible": 8,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "2": 3,
+        "4": 4
+      },
+      "status": "unique"
+    },
+    "135": {
+      "feasible": 26,
+      "optima": 1,
+      "plan": {
+        "1": 4,
+        "2": 2,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "136": {
+      "feasible": 18,
+      "optima": 1,
+      "plan": {
+        "2": 3,
+        "3": 2,
+        "4": 4
+      },
+      "status": "unique"
+    },
+    "137": {
+      "feasible": 24,
+      "optima": 1,
+      "plan": {
+        "1": 3,
+        "3": 2,
+        "4": 5
+      },
+      "status": "unique"
+    },
+    "138": {
+      "feasible": 7,
+      "optima": 1,
+      "plan": {
+        "1": 2,
+        "2": 4,
+        "4": 3
+      },
+      "status": "unique"
+    },
+    "139": {
+      "feasible": 71,
+      "optima": 1,
+      "plan": {
+        "1": 4,
+        "2": 3,
+        "4": 2
+      },
+      "status": "unique"
+    }
+  },
+  "events": {
+    "envelope5": [
+      {
+        "c": 30,
+        "eid": "a",
+        "epoch": 1,
+        "local_v": 900,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 30,
+        "eid": "b",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 30,
+        "eid": "c",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 31,
+        "eid": "a",
+        "epoch": 1,
+        "local_v": 900,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 31,
+        "eid": "b",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 31,
+        "eid": "c",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 32,
+        "eid": "left",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 32,
+        "eid": "origin",
+        "epoch": 1,
+        "local_v": 30,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 32,
+        "eid": "right",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 33,
+        "eid": "left",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 33,
+        "eid": "origin",
+        "epoch": 1,
+        "local_v": 30,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 33,
+        "eid": "review",
+        "epoch": 1,
+        "local_v": 31,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 33,
+        "eid": "right",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 34,
+        "eid": "left",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 34,
+        "eid": "origin",
+        "epoch": 1,
+        "local_v": 30,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 34,
+        "eid": "review",
+        "epoch": 1,
+        "local_v": 31,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 34,
+        "eid": "right",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 35,
+        "eid": "same",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 35,
+        "eid": "same",
+        "epoch": 1,
+        "local_v": 301,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 36,
+        "eid": "new",
+        "epoch": 2,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 36,
+        "eid": "old",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 37,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 8,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 38,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 8,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 38,
+        "eid": "y",
+        "epoch": 1,
+        "local_v": 9,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 39,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 8,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 39,
+        "eid": "y",
+        "epoch": 1,
+        "local_v": 9,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 40,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 40,
+        "eid": "y",
+        "epoch": 1,
+        "local_v": 2,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 41,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 41,
+        "eid": "y",
+        "epoch": 1,
+        "local_v": 2,
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "c": 42,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 10,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 43,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 10,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 44,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 10,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 45,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 10,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 46,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 10,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 47,
+        "eid": "after",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 47,
+        "eid": "before",
+        "epoch": 1,
+        "local_v": 800,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 47,
+        "eid": "other",
+        "epoch": 1,
+        "local_v": 20,
+        "seq": 1,
+        "src": "mail"
+      },
+      {
+        "c": 49,
+        "eid": "x",
+        "epoch": 1,
+        "local_v": 5,
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "c": 50,
+        "eid": "first",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "c": 50,
+        "eid": "second",
+        "epoch": 1,
+        "local_v": 1,
+        "seq": 1,
+        "src": "mail"
+      }
+    ],
+    "head5": [
+      {
+        "c": 30,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "c",
+        "p": 1,
+        "parents": [
+          "b"
+        ],
+        "prefs": [
+          3
+        ]
+      },
+      {
+        "c": 31,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "c",
+        "p": 1,
+        "parents": [
+          "b"
+        ],
+        "prefs": [
+          3
+        ]
+      },
+      {
+        "c": 32,
+        "consent": false,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "left",
+        "p": 1,
+        "parents": [
+          "origin"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 32,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "right",
+        "p": 1,
+        "parents": [
+          "origin"
+        ],
+        "prefs": [
+          5
+        ]
+      },
+      {
+        "c": 33,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "review",
+        "p": 1,
+        "parents": [
+          "left",
+          "right"
+        ],
+        "prefs": [
+          4
+        ]
+      },
+      {
+        "c": 34,
+        "consent": false,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "review",
+        "p": 1,
+        "parents": [
+          "left",
+          "right"
+        ],
+        "prefs": [
+          4
+        ]
+      },
+      {
+        "c": 35,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "same",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 36,
+        "consent": false,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "new",
+        "p": 1,
+        "parents": [
+          "old"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 37,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [
+          "absent"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 38,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 38,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "y",
+        "p": 2,
+        "parents": [
+          "x"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 40,
+        "consent": true,
+        "effective": "2026-08-01T10:59:00+00:00",
+        "eid": "y",
+        "p": 1,
+        "parents": [
+          "x"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 41,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 41,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "y",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 42,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 43,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 44,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 45,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 46,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 47,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "after",
+        "p": 1,
+        "parents": [
+          "before"
+        ],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 47,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "other",
+        "p": 2,
+        "parents": [],
+        "prefs": [
+          3
+        ]
+      },
+      {
+        "c": 49,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "x",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 50,
+        "consent": true,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "first",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      },
+      {
+        "c": 50,
+        "consent": false,
+        "effective": "2026-08-01T11:00:00+00:00",
+        "eid": "second",
+        "p": 1,
+        "parents": [],
+        "prefs": [
+          2
+        ]
+      }
+    ],
+    "incident": [
+      {
+        "body": [
+          1,
+          901,
+          "late",
+          1,
+          [
+            "c"
+          ],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 30,
+        "reason": "review_after_close",
+        "seq": 2,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          901,
+          "late",
+          1,
+          [
+            "c"
+          ],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 31,
+        "reason": "review_after_close",
+        "seq": 2,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          11,
+          "x",
+          1,
+          [],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            3
+          ]
+        ],
+        "c": 42,
+        "reason": "identity_conflict",
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          10,
+          "y",
+          1,
+          [],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 43,
+        "reason": "source_conflict",
+        "seq": 2,
+        "src": "desk"
+      },
+      {
+        "body": [
+          2,
+          11,
+          "y",
+          1,
+          [],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 44,
+        "reason": "outside_manifest",
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          11,
+          "y",
+          1,
+          [
+            "x",
+            "z"
+          ],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 45,
+        "reason": "merge_denied",
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          11,
+          "y",
+          1,
+          [],
+          "2026-08-01T12:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 46,
+        "reason": "outside_window",
+        "seq": 1,
+        "src": "portal"
+      },
+      {
+        "body": [
+          1,
+          6,
+          "y",
+          1,
+          [],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 49,
+        "reason": "source_conflict",
+        "seq": 1,
+        "src": "desk"
+      },
+      {
+        "body": [
+          1,
+          2,
+          "forge",
+          1,
+          [
+            "first",
+            "second"
+          ],
+          "2026-08-01T11:00:00+00:00",
+          true,
+          [
+            2
+          ]
+        ],
+        "c": 50,
+        "reason": "merge_denied",
+        "seq": 1,
+        "src": "desk"
+      }
+    ]
+  },
+  "feasible": 744,
+  "files": {
+    "constraints.py": "113a589182380f499a41eb824f630ec66ad385698c21daba4b362749b0618845",
+    "constraints.sql": "1e485cffecd3c62624e72cdda16690a0d4551fa5098690d13792d4b9cf38f4de",
+    "options.csv": "57d6d40281068ad05d5f9ca925beef284ad9b73d633fbd7eff250cb93bf258fc",
+    "profiles.csv": "ed4f9745d5c8b2b1d38868ee088d57d8034c19d9a08d3fccf2c5836a0abc06d7",
+    "run.py": "5c779949d7075d9c8f682d272186d84640b090291bfd1b27c5434f4e96ad6685",
+    "schema.sql": "58fb4e2463d7bd315a1ab1175ea87dfa9ad3866bc8e690a8131bcd6db2664be5",
+    "shared.py": "de80d3949961c8a122d5c9738c6e36f91c36f01b560ae0f1c6a6de12cc661aac",
+    "shared.sql": "bd6e5273c5ed46e86bc6a311e9f5dcb2dad93ba1fc6bd3ad47ea37874236b840",
+    "sources.csv": "b1ee246dfaae7fc20dcbb33c694b544fb1d44c7dbd235eb6e19907e3004281b2"
+  },
+  "old_cycle15": "unresolved_tie",
+  "placements": 120,
+  "postgres": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "quota_cases": {
+    "20": [
+      5,
+      1
+    ],
+    "21": [
+      1,
+      1
+    ],
+    "22": [
+      0,
+      0
+    ],
+    "23": [
+      2,
+      2
+    ],
+    "24": [
+      9,
+      1
+    ],
+    "100": [
+      12,
+      2
+    ],
+    "101": [
+      32,
+      2
+    ],
+    "102": [
+      21,
+      1
+    ],
+    "103": [
+      15,
+      1
+    ],
+    "104": [
+      15,
+      1
+    ],
+    "105": [
+      31,
+      1
+    ],
+    "106": [
+      37,
+      1
+    ],
+    "107": [
+      36,
+      1
+    ],
+    "108": [
+      18,
+      1
+    ],
+    "109": [
+      30,
+      1
+    ],
+    "110": [
+      7,
+      1
+    ],
+    "111": [
+      10,
+      1
+    ],
+    "112": [
+      8,
+      1
+    ],
+    "113": [
+      13,
+      1
+    ],
+    "114": [
+      11,
+      1
+    ],
+    "115": [
+      10,
+      1
+    ],
+    "116": [
+      24,
+      2
+    ],
+    "117": [
+      6,
+      1
+    ],
+    "118": [
+      16,
+      2
+    ],
+    "119": [
+      10,
+      1
+    ],
+    "120": [
+      22,
+      1
+    ],
+    "121": [
+      18,
+      1
+    ],
+    "122": [
+      17,
+      1
+    ],
+    "123": [
+      13,
+      1
+    ],
+    "124": [
+      4,
+      1
+    ],
+    "125": [
+      10,
+      1
+    ],
+    "126": [
+      28,
+      1
+    ],
+    "127": [
+      20,
+      1
+    ],
+    "128": [
+      21,
+      1
+    ],
+    "129": [
+      18,
+      1
+    ],
+    "130": [
+      7,
+      1
+    ],
+    "131": [
+      10,
+      1
+    ],
+    "132": [
+      19,
+      2
+    ],
+    "133": [
+      4,
+      1
+    ],
+    "134": [
+      8,
+      1
+    ],
+    "135": [
+      26,
+      1
+    ],
+    "136": [
+      18,
+      1
+    ],
+    "137": [
+      24,
+      1
+    ],
+    "138": [
+      7,
+      1
+    ],
+    "139": [
+      71,
+      1
+    ]
+  },
+  "races": [
+    [
+      "merge_33",
+      "accepted",
+      "closed",
+      false
+    ],
+    [
+      "merge_34",
+      "accepted",
+      "delivery_gap",
+      true
+    ],
+    [
+      "quota_close",
+      "closed",
+      "duplicate",
+      false
+    ]
+  ],
+  "restored": true,
+  "snapshot_sha256": "fa9cf6475c422ea84284bafeb2c26e9af31ef8db009baac24501e4363031c5ac"
+}

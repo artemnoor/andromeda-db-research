@@ -1,0 +1,3 @@
+tests/test_transport_config.py
+tests/test_adm_0023.py
+tests/test_adm.py::test_lifecycle

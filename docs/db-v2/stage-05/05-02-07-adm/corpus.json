@@ -1,0 +1,7248 @@
+{
+  "routes": [
+    {
+      "id": "itmo-2-general",
+      "code": "01.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 2",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-2-computer-technologies",
+      "code": "01.03.02",
+      "variant": "computer-technologies",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 2",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 2",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 75,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-3-general",
+      "code": "02.03.03",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 3",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-4-general",
+      "code": "03.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 4",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-5-general",
+      "code": "04.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 5",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-6-general",
+      "code": "05.03.06",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 6",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "биология",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-7-general",
+      "code": "09.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 7",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-8-general",
+      "code": "09.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 8",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-9-general",
+      "code": "09.03.03",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 9",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-10-general",
+      "code": "09.03.04",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 10",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-11-general",
+      "code": "10.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 11",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-12-general",
+      "code": "11.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 12",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-13-general",
+      "code": "12.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 13",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-14-general",
+      "code": "12.03.03",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 14",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-15-general",
+      "code": "12.03.04",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 15",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "биология",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-16-general",
+      "code": "12.03.05",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 16",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-17-general",
+      "code": "13.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 17",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-18-general",
+      "code": "15.03.06",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 18",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-19-general",
+      "code": "16.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 19",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-20-general",
+      "code": "18.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 20",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-21-general",
+      "code": "18.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 21",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-22-general",
+      "code": "19.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 22",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-23-general",
+      "code": "24.03.02",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 23",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-24-general",
+      "code": "27.03.04",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 24",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-25-general",
+      "code": "27.03.05",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 25",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-26-general",
+      "code": "38.03.05",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 26",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-27-general",
+      "code": "45.03.04",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 27",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "itmo-28-general",
+      "code": "54.03.01",
+      "variant": "general",
+      "form": "full-time",
+      "source": "itmo-exams",
+      "location": "table 1 row 28",
+      "threshold_source": "itmo-thresholds",
+      "threshold_location": "table 1",
+      "items": [
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "рисунок и композиция",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-1-4",
+      "code": "10.05.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 1 row 4",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-1-8",
+      "code": "52.05.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 1 row 8",
+      "items": [
+        {
+          "subject": "собеседование",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 50,
+          "priority": 3
+        },
+        {
+          "subject": "литература",
+          "minimum": 50,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "id": "hse-2-4",
+      "code": "01.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 4",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 75,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-7",
+      "code": "01.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 7",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 75,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-11",
+      "code": "01.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 11",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 75,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-14",
+      "code": "01.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 14",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-17",
+      "code": "01.03.02",
+      "variant": "online",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 17",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-21",
+      "code": "01.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 21",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-25",
+      "code": "03.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 25",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-29",
+      "code": "04.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 29",
+      "items": [
+        {
+          "subject": "химия",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-33",
+      "code": "04.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 33",
+      "items": [
+        {
+          "subject": "химия",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-37",
+      "code": "05.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 37",
+      "items": [
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-41",
+      "code": "06.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 41",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-44",
+      "code": "06.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 44",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-48",
+      "code": "07.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 48",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 65,
+          "priority": 3
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 3
+        },
+        {
+          "subject": "география",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-52",
+      "code": "09.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 52",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-56",
+      "code": "09.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 56",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-59",
+      "code": "09.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 59",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-62",
+      "code": "09.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 62",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-65",
+      "code": "09.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 65",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-69",
+      "code": "10.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 69",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-73",
+      "code": "11.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 73",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-77",
+      "code": "27.03.05",
+      "variant": "online",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 77",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-81",
+      "code": "37.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 81",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-85",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 85",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-88",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 88",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-91",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 91",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-94",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 94",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-97",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 97",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "география",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 3
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "id": "hse-2-101",
+      "code": "38.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 101",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-104",
+      "code": "38.03.01",
+      "variant": "online",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 104",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-108",
+      "code": "38.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 108",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-111",
+      "code": "38.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 111",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-114",
+      "code": "38.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 114",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 75,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-118",
+      "code": "38.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 118",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-122",
+      "code": "38.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 122",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-125",
+      "code": "38.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 125",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-128",
+      "code": "38.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 128",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-132",
+      "code": "39.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 132",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-136",
+      "code": "40.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 136",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-139",
+      "code": "40.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 139",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-143",
+      "code": "41.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 143",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-147",
+      "code": "41.03.04",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 147",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "математика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-151",
+      "code": "41.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 151",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 65,
+          "priority": 3
+        },
+        {
+          "subject": "география",
+          "minimum": 65,
+          "priority": 3
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "id": "hse-2-155",
+      "code": "41.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 155",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-159",
+      "code": "41.03.06",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 159",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 75,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-162",
+      "code": "41.03.06",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 162",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-166",
+      "code": "42.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 166",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-169",
+      "code": "42.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 169",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-172",
+      "code": "42.03.01",
+      "variant": "online",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 172",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-176",
+      "code": "42.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 176",
+      "items": [
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-180",
+      "code": "42.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 180",
+      "items": [
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-183",
+      "code": "42.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 183",
+      "items": [
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-186",
+      "code": "42.03.05",
+      "variant": "online",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 186",
+      "items": [
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-189",
+      "code": "42.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 189",
+      "items": [
+        {
+          "subject": "собеседование",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "id": "hse-2-193",
+      "code": "42.03.05",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 193",
+      "items": [
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-197",
+      "code": "45.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 197",
+      "items": [
+        {
+          "subject": "литература",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-200",
+      "code": "45.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 200",
+      "items": [
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-204",
+      "code": "45.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 204",
+      "items": [
+        {
+          "subject": "иностранный язык",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-208",
+      "code": "45.03.03",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 208",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 70,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 65,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 65,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-212",
+      "code": "46.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 212",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 65,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-216",
+      "code": "47.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 216",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-220",
+      "code": "50.03.02",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 220",
+      "items": [
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-224",
+      "code": "50.03.03",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 224",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-228",
+      "code": "51.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 228",
+      "items": [
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 3
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-232",
+      "code": "54.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 232",
+      "items": [
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-235",
+      "code": "54.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 235",
+      "items": [
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-238",
+      "code": "54.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 238",
+      "items": [
+        {
+          "subject": "творческое испытание",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "литература",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-242",
+      "code": "58.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 242",
+      "items": [
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "обществознание",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "география",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-245",
+      "code": "58.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 245",
+      "items": [
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-248",
+      "code": "58.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 248",
+      "items": [
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-251",
+      "code": "58.03.01",
+      "variant": "campus",
+      "form": "очная",
+      "source": "hse-exams",
+      "location": "table 2 row 251",
+      "items": [
+        {
+          "subject": "иностранный язык",
+          "minimum": 60,
+          "priority": 1
+        },
+        {
+          "subject": "история",
+          "minimum": 60,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 60,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "hse-2-256",
+      "code": "40.03.01",
+      "variant": "campus",
+      "form": "очно-заочная",
+      "source": "hse-exams",
+      "location": "table 2 row 256",
+      "items": [
+        {
+          "subject": "профессиональный экзамен (для поступающих на базе среднего профессионального образования (40.00.00 юриспруденция",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "40.02.00 все специальности (профили)) или высшего образования)",
+          "minimum": 40,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "id": "unn-1-06.03.01-СОО-standard",
+      "code": "06.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 06.03.01; СОО",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-05.03.06-СОО-standard",
+      "code": "05.03.06",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 05.03.06; СОО",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "география",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-05.03.06-СПО-standard",
+      "code": "05.03.06",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 05.03.06; СПО",
+      "items": [
+        {
+          "subject": "охрана окружающей среды",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "основы информационных технологий",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-30.05.01-СОО-standard",
+      "code": "30.05.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.01; СОО",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-30.05.02-СОО-standard",
+      "code": "30.05.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.02; СОО",
+      "items": [
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-30.05.02-СПО-standard",
+      "code": "30.05.02",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.02; СПО",
+      "items": [
+        {
+          "subject": "физиология",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "функциональная диагностика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-30.05.03-СОО-standard",
+      "code": "30.05.03",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.03; СОО",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-1-30.05.03-СПО-standard",
+      "code": "30.05.03",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.03; СПО",
+      "items": [
+        {
+          "subject": "функциональная диагностика",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "физиология",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-04.03.01-СОО-standard",
+      "code": "04.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.03.01; СОО",
+      "items": [
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "биология",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-04.03.01-СПО-standard",
+      "code": "04.03.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.03.01; СПО",
+      "items": [
+        {
+          "subject": "химические основы экологии",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "основы математического анализа, логики и теории вероятностей",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-18.03.01-СОО-standard",
+      "code": "18.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 18.03.01; СОО",
+      "items": [
+        {
+          "subject": "химия",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ],
+      "valid_from": "2026-03-01",
+      "decision_source": "unn-amendment"
+    },
+    {
+      "id": "unn-2-18.03.01-СПО-standard",
+      "code": "18.03.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 18.03.01; СПО",
+      "items": [
+        {
+          "subject": "химические основы экологии",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "основы математического анализа, логики и теории вероятностей",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-04.05.01-СПО-standard",
+      "code": "04.05.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.05.01; СПО",
+      "items": [
+        {
+          "subject": "химические основы экологии",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "основы математического анализа, логики и теории вероятностей",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-02.03.02-СОО-standard",
+      "code": "02.03.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 02.03.02; СОО",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-03.03.03-СОО-standard",
+      "code": "03.03.03",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 03.03.03; СОО",
+      "items": [
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 1
+        },
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-03.03.03-СПО-standard",
+      "code": "03.03.03",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 03.03.03; СПО",
+      "items": [
+        {
+          "subject": "основы электротехники",
+          "minimum": 41,
+          "priority": 1
+        },
+        {
+          "subject": "основы математического анализа, логики и теории вероятностей",
+          "minimum": 40,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-10.05.02-СОО-standard",
+      "code": "10.05.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 10.05.02; СОО",
+      "items": [
+        {
+          "subject": "математика",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "информатика",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "физика",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "unn-2-10.05.02-СПО-standard",
+      "code": "10.05.02",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 10.05.02; СПО",
+      "items": [
+        {
+          "subject": "основы математического анализа, логики и теории вероятностей",
+          "minimum": 40,
+          "priority": 1
+        },
+        {
+          "subject": "основы электротехники",
+          "minimum": 41,
+          "priority": 2
+        },
+        {
+          "subject": "основы информационных технологий",
+          "minimum": 46,
+          "priority": 2
+        },
+        {
+          "subject": "русский язык",
+          "minimum": 40,
+          "priority": 3
+        }
+      ]
+    }
+  ],
+  "unmapped_routes": [
+    {
+      "id": "itmo-spo-2",
+      "source": "itmo-exams",
+      "location": "table 2 row 2",
+      "code": "01.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-3",
+      "source": "itmo-exams",
+      "location": "table 2 row 3",
+      "code": "02.03.03",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-4",
+      "source": "itmo-exams",
+      "location": "table 2 row 4",
+      "code": "03.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-5",
+      "source": "itmo-exams",
+      "location": "table 2 row 5",
+      "code": "04.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-6",
+      "source": "itmo-exams",
+      "location": "table 2 row 6",
+      "code": "05.03.06",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-7",
+      "source": "itmo-exams",
+      "location": "table 2 row 7",
+      "code": "09.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-8",
+      "source": "itmo-exams",
+      "location": "table 2 row 8",
+      "code": "09.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-9",
+      "source": "itmo-exams",
+      "location": "table 2 row 9",
+      "code": "09.03.03",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-10",
+      "source": "itmo-exams",
+      "location": "table 2 row 10",
+      "code": "09.03.04",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-11",
+      "source": "itmo-exams",
+      "location": "table 2 row 11",
+      "code": "10.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-12",
+      "source": "itmo-exams",
+      "location": "table 2 row 12",
+      "code": "11.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-13",
+      "source": "itmo-exams",
+      "location": "table 2 row 13",
+      "code": "11.03.03",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-14",
+      "source": "itmo-exams",
+      "location": "table 2 row 14",
+      "code": "12.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-15",
+      "source": "itmo-exams",
+      "location": "table 2 row 15",
+      "code": "12.03.03",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-16",
+      "source": "itmo-exams",
+      "location": "table 2 row 16",
+      "code": "12.03.04",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-17",
+      "source": "itmo-exams",
+      "location": "table 2 row 17",
+      "code": "12.03.05",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-18",
+      "source": "itmo-exams",
+      "location": "table 2 row 18",
+      "code": "13.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-19",
+      "source": "itmo-exams",
+      "location": "table 2 row 19",
+      "code": "15.03.06",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-20",
+      "source": "itmo-exams",
+      "location": "table 2 row 20",
+      "code": "16.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-21",
+      "source": "itmo-exams",
+      "location": "table 2 row 21",
+      "code": "18.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-22",
+      "source": "itmo-exams",
+      "location": "table 2 row 22",
+      "code": "18.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-23",
+      "source": "itmo-exams",
+      "location": "table 2 row 23",
+      "code": "19.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-24",
+      "source": "itmo-exams",
+      "location": "table 2 row 24",
+      "code": "24.03.02",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-25",
+      "source": "itmo-exams",
+      "location": "table 2 row 25",
+      "code": "27.03.04",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-26",
+      "source": "itmo-exams",
+      "location": "table 2 row 26",
+      "code": "27.03.05",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-27",
+      "source": "itmo-exams",
+      "location": "table 2 row 27",
+      "code": "38.03.05",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-28",
+      "source": "itmo-exams",
+      "location": "table 2 row 28",
+      "code": "45.03.04",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "itmo-spo-29",
+      "source": "itmo-exams",
+      "location": "table 2 row 29",
+      "code": "54.03.01",
+      "reason": "requires_independent_spo_threshold_map"
+    },
+    {
+      "id": "unn-2-04.05.01-СОО-standard",
+      "code": "04.05.01",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.05.01; СОО",
+      "reason": "unresolved_threshold_in_official_documents"
+    }
+  ],
+  "tuition": [
+    {
+      "id": "hse-fees-5",
+      "code": "01.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 5",
+      "amount_rub": "560000"
+    },
+    {
+      "id": "hse-fees-6",
+      "code": "01.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 6",
+      "amount_rub": "560000"
+    },
+    {
+      "id": "hse-fees-8",
+      "code": "01.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 8",
+      "amount_rub": "1000000"
+    },
+    {
+      "id": "hse-fees-9",
+      "code": "01.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 9",
+      "amount_rub": "1000000"
+    },
+    {
+      "id": "hse-fees-10",
+      "code": "01.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 10",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-12",
+      "code": "01.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 12",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-15",
+      "code": "03.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 15",
+      "amount_rub": "610000"
+    },
+    {
+      "id": "hse-fees-18",
+      "code": "04.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 18",
+      "amount_rub": "660000"
+    },
+    {
+      "id": "hse-fees-20",
+      "code": "04.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 20",
+      "amount_rub": "610000"
+    },
+    {
+      "id": "hse-fees-23",
+      "code": "05.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 23",
+      "amount_rub": "580000"
+    },
+    {
+      "id": "hse-fees-26",
+      "code": "06.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 26",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-27",
+      "code": "06.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 27",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-30",
+      "code": "07.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 30",
+      "amount_rub": "750000"
+    },
+    {
+      "id": "hse-fees-33",
+      "code": "09.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 33",
+      "amount_rub": "750000"
+    },
+    {
+      "id": "hse-fees-35",
+      "code": "09.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 35",
+      "amount_rub": "980000"
+    },
+    {
+      "id": "hse-fees-36",
+      "code": "09.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 36",
+      "amount_rub": "950000"
+    },
+    {
+      "id": "hse-fees-37",
+      "code": "09.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 37",
+      "amount_rub": "900000"
+    },
+    {
+      "id": "hse-fees-38",
+      "code": "09.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 38",
+      "amount_rub": "950000"
+    },
+    {
+      "id": "hse-fees-41",
+      "code": "10.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 41",
+      "amount_rub": "800000"
+    },
+    {
+      "id": "hse-fees-43",
+      "code": "10.05.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 43",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-46",
+      "code": "11.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 46",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-49",
+      "code": "27.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 49",
+      "amount_rub": "580000"
+    },
+    {
+      "id": "hse-fees-52",
+      "code": "37.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 52",
+      "amount_rub": "750000"
+    },
+    {
+      "id": "hse-fees-55",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 55",
+      "amount_rub": "1000000"
+    },
+    {
+      "id": "hse-fees-56",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 56",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-57",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 57",
+      "amount_rub": "1000000"
+    },
+    {
+      "id": "hse-fees-58",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 58",
+      "amount_rub": "890000"
+    },
+    {
+      "id": "hse-fees-59",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 59",
+      "amount_rub": "1020000"
+    },
+    {
+      "id": "hse-fees-60",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 60",
+      "amount_rub": "1170000"
+    },
+    {
+      "id": "hse-fees-61",
+      "code": "38.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 61",
+      "amount_rub": "590000"
+    },
+    {
+      "id": "hse-fees-63",
+      "code": "38.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 63",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-64",
+      "code": "38.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 64",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-65",
+      "code": "38.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 65",
+      "amount_rub": "1300000"
+    },
+    {
+      "id": "hse-fees-67",
+      "code": "38.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 67",
+      "amount_rub": "720000"
+    },
+    {
+      "id": "hse-fees-69",
+      "code": "38.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 69",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-70",
+      "code": "38.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 70",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-71",
+      "code": "38.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 71",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-74",
+      "code": "39.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 74",
+      "amount_rub": "590000"
+    },
+    {
+      "id": "hse-fees-77",
+      "code": "40.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 77",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-78",
+      "code": "40.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 78",
+      "amount_rub": "700000"
+    },
+    {
+      "id": "hse-fees-81",
+      "code": "41.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 81",
+      "amount_rub": "910000"
+    },
+    {
+      "id": "hse-fees-83",
+      "code": "41.03.04",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 83",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-85",
+      "code": "41.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 85",
+      "amount_rub": "740000"
+    },
+    {
+      "id": "hse-fees-86",
+      "code": "41.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 86",
+      "amount_rub": "870000"
+    },
+    {
+      "id": "hse-fees-88",
+      "code": "41.03.06",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 88",
+      "amount_rub": "870000"
+    },
+    {
+      "id": "hse-fees-89",
+      "code": "41.03.06",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 89",
+      "amount_rub": "910000"
+    },
+    {
+      "id": "hse-fees-92",
+      "code": "42.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 92",
+      "amount_rub": "1030000"
+    },
+    {
+      "id": "hse-fees-93",
+      "code": "42.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 93",
+      "amount_rub": "1030000"
+    },
+    {
+      "id": "hse-fees-94",
+      "code": "42.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 94",
+      "amount_rub": "580000"
+    },
+    {
+      "id": "hse-fees-96",
+      "code": "42.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 96",
+      "amount_rub": "890000"
+    },
+    {
+      "id": "hse-fees-98",
+      "code": "42.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 98",
+      "amount_rub": "990000"
+    },
+    {
+      "id": "hse-fees-99",
+      "code": "42.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 99",
+      "amount_rub": "1030000"
+    },
+    {
+      "id": "hse-fees-100",
+      "code": "42.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 100",
+      "amount_rub": "880000"
+    },
+    {
+      "id": "hse-fees-101",
+      "code": "42.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 101",
+      "amount_rub": "1100000"
+    },
+    {
+      "id": "hse-fees-102",
+      "code": "42.03.05",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 102",
+      "amount_rub": "580000"
+    },
+    {
+      "id": "hse-fees-105",
+      "code": "45.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 105",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-106",
+      "code": "45.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 106",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-108",
+      "code": "45.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 108",
+      "amount_rub": "790000"
+    },
+    {
+      "id": "hse-fees-110",
+      "code": "45.03.03",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 110",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-113",
+      "code": "46.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 113",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-116",
+      "code": "47.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 116",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-119",
+      "code": "50.03.02",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 119",
+      "amount_rub": "750000"
+    },
+    {
+      "id": "hse-fees-121",
+      "code": "50.03.03",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 121",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-124",
+      "code": "51.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 124",
+      "amount_rub": "640000"
+    },
+    {
+      "id": "hse-fees-127",
+      "code": "52.05.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 127",
+      "amount_rub": "830000"
+    },
+    {
+      "id": "hse-fees-130",
+      "code": "54.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 130",
+      "amount_rub": "1080000"
+    },
+    {
+      "id": "hse-fees-131",
+      "code": "54.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 131",
+      "amount_rub": "1060000"
+    },
+    {
+      "id": "hse-fees-132",
+      "code": "54.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 132",
+      "amount_rub": "900000"
+    },
+    {
+      "id": "hse-fees-134",
+      "code": "58.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 134",
+      "amount_rub": null
+    },
+    {
+      "id": "hse-fees-135",
+      "code": "58.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 135",
+      "amount_rub": "510000"
+    },
+    {
+      "id": "hse-fees-136",
+      "code": "58.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 136",
+      "amount_rub": "510000"
+    },
+    {
+      "id": "hse-fees-137",
+      "code": "58.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 137",
+      "amount_rub": "510000"
+    },
+    {
+      "id": "hse-fees-138",
+      "code": "58.03.01",
+      "form": "очное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 138",
+      "amount_rub": "510000"
+    },
+    {
+      "id": "hse-fees-141",
+      "code": "40.03.01",
+      "form": "очно-заочное обучение",
+      "source": "hse-fees",
+      "location": "table 1 row 141",
+      "amount_rub": "450000"
+    }
+  ],
+  "seats": [
+    {
+      "id": "hse-places-4",
+      "code": "01.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 4",
+      "counts": {
+        "budget": {
+          "value": 60,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 25,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-5",
+      "code": "01.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 5",
+      "counts": {
+        "budget": {
+          "value": 25,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 15,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-7",
+      "code": "01.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 7",
+      "counts": {
+        "budget": {
+          "value": 195,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 20,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 12,
+          "footnotes": [
+            "#1"
+          ]
+        },
+        "separate_quota": {
+          "value": 20,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 220,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 10,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-8",
+      "code": "01.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 8",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 220,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 10,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-9",
+      "code": "01.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 9",
+      "counts": {
+        "budget": {
+          "value": 10,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 150,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 10,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-11",
+      "code": "01.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 11",
+      "counts": {
+        "budget": {
+          "value": 80,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 2,
+          "footnotes": [
+            "#2"
+          ]
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 70,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-13",
+      "code": "03.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 13",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 30,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-15",
+      "code": "04.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 15",
+      "counts": {
+        "budget": {
+          "value": 35,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 10,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-17",
+      "code": "04.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 17",
+      "counts": {
+        "budget": {
+          "value": 15,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 5,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-19",
+      "code": "05.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 19",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 20,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-21",
+      "code": "06.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 21",
+      "counts": {
+        "budget": {
+          "value": 25,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 2,
+          "footnotes": [
+            "#3"
+          ]
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 15,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-22",
+      "code": "06.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 22",
+      "counts": {
+        "budget": {
+          "value": 15,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 10,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-24",
+      "code": "07.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 24",
+      "counts": {
+        "budget": {
+          "value": 50,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-26",
+      "code": "09.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 26",
+      "counts": {
+        "budget": {
+          "value": 125,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 13,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 13,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 90,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-28",
+      "code": "09.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 28",
+      "counts": {
+        "budget": {
+          "value": 160,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 16,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 10,
+          "footnotes": [
+            "#4"
+          ]
+        },
+        "separate_quota": {
+          "value": 16,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 125,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-29",
+      "code": "09.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 29",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 90,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-30",
+      "code": "09.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 30",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-31",
+      "code": "09.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 31",
+      "counts": {
+        "budget": {
+          "value": 25,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 35,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-33",
+      "code": "10.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 33",
+      "counts": {
+        "budget": {
+          "value": 80,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": [
+            "#5"
+          ]
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 70,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-35",
+      "code": "10.05.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 35",
+      "counts": {
+        "budget": {
+          "value": 45,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 40,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-37",
+      "code": "11.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 37",
+      "counts": {
+        "budget": {
+          "value": 80,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": [
+            "#6"
+          ]
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 15,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-39",
+      "code": "27.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 39",
+      "counts": {
+        "budget": {
+          "value": 5,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 90,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-41",
+      "code": "37.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 41",
+      "counts": {
+        "budget": {
+          "value": 80,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 29,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-43",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 43",
+      "counts": {
+        "budget": {
+          "value": 100,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 10,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 9,
+          "footnotes": [
+            "#7"
+          ]
+        },
+        "separate_quota": {
+          "value": 10,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 165,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-44",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 44",
+      "counts": {
+        "budget": {
+          "value": 60,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#8"
+          ]
+        },
+        "separate_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 45,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-45",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 45",
+      "counts": {
+        "budget": {
+          "value": 60,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 9,
+          "footnotes": [
+            "#9"
+          ]
+        },
+        "separate_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 110,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 4,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-46",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 46",
+      "counts": {
+        "budget": {
+          "value": 35,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": [
+            "#10"
+          ]
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 120,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-47",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 47",
+      "counts": {
+        "budget": {
+          "value": 10,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 76,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 4,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-48",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 48",
+      "counts": {
+        "budget": {
+          "value": 60,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 103,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-49",
+      "code": "38.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 49",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 278,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 6,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-51",
+      "code": "38.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 51",
+      "counts": {
+        "budget": {
+          "value": 50,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 4,
+          "footnotes": [
+            "#11"
+          ]
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 160,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 17,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-52",
+      "code": "38.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 52",
+      "counts": {
+        "budget": {
+          "value": 30,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 100,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-53",
+      "code": "38.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 53",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 90,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-55",
+      "code": "38.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 55",
+      "counts": {
+        "budget": {
+          "value": 75,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#12"
+          ]
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 51,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-57",
+      "code": "38.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 57",
+      "counts": {
+        "budget": {
+          "value": 100,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 10,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 10,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 110,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-58",
+      "code": "38.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 58",
+      "counts": {
+        "budget": {
+          "value": 30,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 35,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-59",
+      "code": "38.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 59",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 65,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-61",
+      "code": "39.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 61",
+      "counts": {
+        "budget": {
+          "value": 115,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 12,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 12,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-63",
+      "code": "40.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 63",
+      "counts": {
+        "budget": {
+          "value": 150,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 15,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 4,
+          "footnotes": [
+            "#13"
+          ]
+        },
+        "separate_quota": {
+          "value": 15,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 111,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 4,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-64",
+      "code": "40.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 64",
+      "counts": {
+        "budget": {
+          "value": 30,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 2,
+          "footnotes": [
+            "#14"
+          ]
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 38,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-66",
+      "code": "41.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 66",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 24,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-68",
+      "code": "41.03.04",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 68",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-70",
+      "code": "41.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 70",
+      "counts": {
+        "budget": {
+          "value": 45,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 14,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-71",
+      "code": "41.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 71",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 33,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-73",
+      "code": "41.03.06",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 73",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 76,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-74",
+      "code": "41.03.06",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 74",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 94,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-76",
+      "code": "42.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 76",
+      "counts": {
+        "budget": {
+          "value": 20,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 2,
+          "footnotes": [
+            "#15"
+          ]
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 137,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-77",
+      "code": "42.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 77",
+      "counts": {
+        "budget": {
+          "value": 10,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#16"
+          ]
+        },
+        "separate_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 60,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-78",
+      "code": "42.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 78",
+      "counts": {
+        "budget": {
+          "value": 10,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 42,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-80",
+      "code": "42.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 80",
+      "counts": {
+        "budget": {
+          "value": 60,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 6,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 57,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-82",
+      "code": "42.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 82",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 127,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-83",
+      "code": "42.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 83",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 27,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-84",
+      "code": "42.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 84",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 77,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-85",
+      "code": "42.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 85",
+      "counts": {
+        "budget": {
+          "value": 10,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 8,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 25,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-86",
+      "code": "42.03.05",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 86",
+      "counts": {
+        "budget": {
+          "value": 5,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 25,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-88",
+      "code": "45.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 88",
+      "counts": {
+        "budget": {
+          "value": 45,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 21,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-89",
+      "code": "45.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 89",
+      "counts": {
+        "budget": {
+          "value": 20,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 3,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-91",
+      "code": "45.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 91",
+      "counts": {
+        "budget": {
+          "value": 35,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 137,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-93",
+      "code": "45.03.03",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 93",
+      "counts": {
+        "budget": {
+          "value": 50,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 39,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-95",
+      "code": "46.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 95",
+      "counts": {
+        "budget": {
+          "value": 50,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-97",
+      "code": "47.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 97",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 40,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-99",
+      "code": "50.03.02",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 99",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 60,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-101",
+      "code": "50.03.03",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 101",
+      "counts": {
+        "budget": {
+          "value": 30,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#17"
+          ]
+        },
+        "separate_quota": {
+          "value": 3,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 40,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-103",
+      "code": "51.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 103",
+      "counts": {
+        "budget": {
+          "value": 40,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#18"
+          ]
+        },
+        "separate_quota": {
+          "value": 4,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 40,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-105",
+      "code": "52.05.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 105",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 25,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 2,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-107",
+      "code": "54.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 107",
+      "counts": {
+        "budget": {
+          "value": 65,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 7,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": [
+            "#19"
+          ]
+        },
+        "separate_quota": {
+          "value": 7,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 375,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 10,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-108",
+      "code": "54.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 108",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 90,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 3,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-109",
+      "code": "54.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 109",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 50,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-111",
+      "code": "58.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 111",
+      "counts": {
+        "budget": {
+          "value": 50,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 5,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 110,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 5,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-112",
+      "code": "58.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 112",
+      "counts": {
+        "budget": {
+          "value": 16,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 14,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-113",
+      "code": "58.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 113",
+      "counts": {
+        "budget": {
+          "value": 15,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 14,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 1,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-114",
+      "code": "58.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 114",
+      "counts": {
+        "budget": {
+          "value": 16,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 1,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 2,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 20,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-115",
+      "code": "58.03.01",
+      "form": "очная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 115",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": [],
+          "reason": "unparsed_number"
+        },
+        "special_quota": {
+          "value": 291,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 95,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 321,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 5177,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 209,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-118",
+      "code": "40.03.01",
+      "form": "очно-заочная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 118",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 38,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-119",
+      "code": "40.03.01",
+      "form": "очно-заочная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 119",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": []
+        },
+        "special_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": null,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 38,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": null,
+          "footnotes": []
+        }
+      }
+    },
+    {
+      "id": "hse-places-120",
+      "code": "40.03.01",
+      "form": "очно-заочная форма обучения",
+      "source": "hse-places",
+      "location": "table 1 row 120",
+      "counts": {
+        "budget": {
+          "value": null,
+          "footnotes": [],
+          "reason": "unparsed_number"
+        },
+        "special_quota": {
+          "value": 291,
+          "footnotes": []
+        },
+        "target_quota": {
+          "value": 95,
+          "footnotes": []
+        },
+        "separate_quota": {
+          "value": 321,
+          "footnotes": []
+        },
+        "paid": {
+          "value": 5215,
+          "footnotes": []
+        },
+        "foreign_paid": {
+          "value": 209,
+          "footnotes": []
+        }
+      }
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "itmo-dates-1",
+      "source": "itmo-dates",
+      "location": "бюджет; внутренние испытания",
+      "action": "apply",
+      "audience": "внутренние испытания",
+      "local_day": "2026-07-10",
+      "local_time": "17:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-2",
+      "source": "itmo-dates",
+      "location": "бюджет; ЕГЭ и БВИ",
+      "action": "apply",
+      "audience": "ЕГЭ и БВИ",
+      "local_day": "2026-07-25",
+      "local_time": "17:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-3",
+      "source": "itmo-dates",
+      "location": "бюджет; приоритетный этап",
+      "action": "consent",
+      "audience": "БВИ и указанные квоты",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-4",
+      "source": "itmo-dates",
+      "location": "бюджет; основные места",
+      "action": "consent",
+      "audience": "основные места",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-5",
+      "source": "itmo-dates",
+      "location": "магистратура; бюджет",
+      "action": "apply",
+      "audience": "магистратура, бюджет",
+      "local_day": "2026-08-20",
+      "local_time": null,
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-6",
+      "source": "itmo-dates",
+      "location": "магистратура; контракт",
+      "action": "apply",
+      "audience": "магистратура, контракт",
+      "local_day": "2026-08-28",
+      "local_time": null,
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-7",
+      "source": "hse-official",
+      "location": "page 25; § 2.52, приоритетный этап",
+      "action": "consent",
+      "audience": "бюджет, приоритетный этап",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-8",
+      "source": "hse-official",
+      "location": "page 26; § 2.52, основной этап",
+      "action": "consent",
+      "audience": "бюджет, основной этап",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-9",
+      "source": "hse-official",
+      "location": "page 26; § 2.52, дополнительный этап зачисления",
+      "action": "consent",
+      "audience": "бюджет, дополнительный этап",
+      "local_day": "2026-08-09",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-10",
+      "source": "unn-rules",
+      "location": "page 29; § 118.1",
+      "action": "apply",
+      "audience": "бюджет, со вступительными испытаниями",
+      "local_day": "2026-07-11",
+      "local_time": "15:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-11",
+      "source": "unn-rules",
+      "location": "page 29; § 118.1",
+      "action": "apply",
+      "audience": "бюджет, без сдачи вступительных испытаний",
+      "local_day": "2026-07-25",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-12",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3б",
+      "action": "consent",
+      "audience": "бюджет, приоритетный этап",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-13",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3в",
+      "action": "consent",
+      "audience": "бюджет, основной этап",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-14",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3г",
+      "action": "consent",
+      "audience": "бюджет, дополнительный этап",
+      "local_day": "2026-08-09",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-15",
+      "source": "unn-rules",
+      "location": "page 30; § 119.1",
+      "action": "apply",
+      "audience": "допприём, со вступительными испытаниями",
+      "local_day": "2026-08-20",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-16",
+      "source": "unn-rules",
+      "location": "page 30; § 119.1",
+      "action": "apply",
+      "audience": "допприём, без вступительных испытаний",
+      "local_day": "2026-08-21",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    }
+  ],
+  "merits": [
+    {
+      "source": "hse-merit",
+      "location": "page 1 § 2 and pages 2–3 §§ 10, 11, 12, 17",
+      "cap": 10,
+      "rules": [
+        {
+          "code": "gto_gold",
+          "group": "4-16",
+          "points": 2
+        },
+        {
+          "code": "sport_candidate",
+          "group": "4-16",
+          "points": 5
+        },
+        {
+          "code": "sport_title",
+          "group": "4-16",
+          "points": 7
+        },
+        {
+          "code": "national_final",
+          "group": "17-19",
+          "points": 10
+        }
+      ]
+    }
+  ],
+  "source_revisions": [
+    {
+      "code": "04.05.01",
+      "variant": "СОО",
+      "initial_source": "unn-approved",
+      "initial_location": "page 50",
+      "initial_slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            40
+          ],
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ],
+      "standalone_source": "unn-annex2-revision",
+      "standalone_location": "page 2",
+      "standalone_slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ],
+      "status": "unresolved"
+    },
+    {
+      "code": "18.03.01",
+      "variant": "СОО",
+      "initial_source": "unn-approved",
+      "initial_location": "page 50",
+      "initial_slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            40
+          ],
+          [
+            "информатика",
+            46
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ],
+      "standalone_source": "unn-annex2-revision",
+      "standalone_location": "page 2",
+      "standalone_slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "информатика",
+            46
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ],
+      "status": "superseded_by_order",
+      "decision_source": "unn-amendment",
+      "decision_location": "page 1 and page 5; order 224-OD",
+      "valid_from": "2026-03-01"
+    }
+  ]
+}

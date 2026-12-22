@@ -1,0 +1,88 @@
+{
+  "612": "ambiguous",
+  "613": "published",
+  "614": "ambiguous",
+  "615": "ambiguous",
+  "contention": {
+    "closed": 15,
+    "connections": 16,
+    "published": 1
+  },
+  "current": [
+    613,
+    901,
+    911,
+    920,
+    931,
+    940,
+    950,
+    962,
+    971,
+    980,
+    990
+  ],
+  "files": {
+    "constraints.py": "113a589182380f499a41eb824f630ec66ad385698c21daba4b362749b0618845",
+    "constraints.sql": "1e485cffecd3c62624e72cdda16690a0d4551fa5098690d13792d4b9cf38f4de",
+    "debit.py": "9be72a82826acef6116ab7b7756512620065d03e35e5357336dc07de73248f84",
+    "debit.sql": "6a8fff74d4669a9b589aaeb9beb7334ca694115291a65ba97352bb9540040fcd",
+    "ledger.py": "d71a6f814b2df7e2ebf97787fd7b90808e1e071219e85f827debc83982773166",
+    "ledger.sql": "4d40414a4bf6bf9cb8bad5c07e2dcb607997f3072f3b05ecc406e7231bc62a18",
+    "outcome.toml": "e820c55d7296ab823eeeb75953f469a2a09601584cf55d0aa0444f9511c262aa",
+    "release.py": "536266d6a1e8935b3b3221241f9a2e646d4fd7811dc19fead6358706a7dd8458",
+    "release.sql": "a67ca179ddac8b2a0f80b55df873a2b8ee0a3725c77ffff0062dd155ab00b0d5",
+    "run.py": "5c779949d7075d9c8f682d272186d84640b090291bfd1b27c5434f4e96ad6685",
+    "schema.sql": "58fb4e2463d7bd315a1ab1175ea87dfa9ad3866bc8e690a8131bcd6db2664be5",
+    "sdk_check.py": "64bf8406a7638f2460a8f4ee333e8d4e643f2b3d74ada832b88db60231f50203",
+    "shared.py": "de80d3949961c8a122d5c9738c6e36f91c36f01b560ae0f1c6a6de12cc661aac",
+    "shared.sql": "bd6e5273c5ed46e86bc6a311e9f5dcb2dad93ba1fc6bd3ad47ea37874236b840",
+    "source_check.py": "4e686bbe91ff8fb8655eab4347ce778ad3518c96bca272c153e5b6a47f515988"
+  },
+  "postgres": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "races": [
+    [
+      "concurrent_successor",
+      "closed",
+      false
+    ],
+    [
+      "rollback_successor",
+      "published",
+      true
+    ]
+  ],
+  "restored": true,
+  "returns": {
+    "infeasible": 981,
+    "refilled": 971,
+    "vacancy": 980
+  },
+  "sdk": {
+    "active": true,
+    "counts": {
+      "ext_adm_outcome": 19,
+      "organization": 1
+    },
+    "initial": 11,
+    "postgres": "16.12",
+    "previous_verified": true,
+    "product": "e436fbbfe73434d4b07b6c9a3fbc1d198abf7036",
+    "receipts": 95,
+    "records": 19,
+    "replayed": true
+  },
+  "snapshot": "b2496b0edf1f4d86bde5ad899e12b8f759cfd926e152a372e7c4d32518099d6c",
+  "terminal_events": {
+    "r613": 9,
+    "r901": 1,
+    "r911": 1,
+    "r920": 1,
+    "r931": 1,
+    "r940": 1,
+    "r950": 1,
+    "r962": 1,
+    "r971": 1,
+    "r990": 1,
+    "w981": 0
+  }
+}

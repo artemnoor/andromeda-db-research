@@ -1,0 +1,827 @@
+{
+  "routes": [
+    {
+      "id": "unn-1-06.03.01-СОО-standard",
+      "code": "06.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 06.03.01; СОО",
+      "slots": [
+        [
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "химия",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-05.03.06-СОО-standard",
+      "code": "05.03.06",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 05.03.06; СОО",
+      "slots": [
+        [
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "химия",
+            40
+          ],
+          [
+            "география",
+            40
+          ],
+          [
+            "информатика",
+            46
+          ],
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-05.03.06-СПО-standard",
+      "code": "05.03.06",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 05.03.06; СПО",
+      "slots": [
+        [
+          [
+            "охрана окружающей среды",
+            40
+          ]
+        ],
+        [
+          [
+            "основы информационных технологий",
+            46
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-30.05.01-СОО-standard",
+      "code": "30.05.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.01; СОО",
+      "slots": [
+        [
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-30.05.02-СОО-standard",
+      "code": "30.05.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.02; СОО",
+      "slots": [
+        [
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "физика",
+            41
+          ],
+          [
+            "информатика",
+            46
+          ],
+          [
+            "химия",
+            40
+          ],
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-30.05.02-СПО-standard",
+      "code": "30.05.02",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.02; СПО",
+      "slots": [
+        [
+          [
+            "физиология",
+            40
+          ]
+        ],
+        [
+          [
+            "функциональная диагностика",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-30.05.03-СОО-standard",
+      "code": "30.05.03",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.03; СОО",
+      "slots": [
+        [
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "информатика",
+            46
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "химия",
+            40
+          ],
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-1-30.05.03-СПО-standard",
+      "code": "30.05.03",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 1; 30.05.03; СПО",
+      "slots": [
+        [
+          [
+            "функциональная диагностика",
+            40
+          ]
+        ],
+        [
+          [
+            "физиология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-04.03.01-СОО-standard",
+      "code": "04.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.03.01; СОО",
+      "slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-04.03.01-СПО-standard",
+      "code": "04.03.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.03.01; СПО",
+      "slots": [
+        [
+          [
+            "химические основы экологии",
+            40
+          ]
+        ],
+        [
+          [
+            "основы математического анализа, логики и теории вероятностей",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-18.03.01-СОО-standard",
+      "code": "18.03.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 18.03.01; СОО",
+      "slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "информатика",
+            46
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-18.03.01-СПО-standard",
+      "code": "18.03.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 18.03.01; СПО",
+      "slots": [
+        [
+          [
+            "химические основы экологии",
+            40
+          ]
+        ],
+        [
+          [
+            "основы математического анализа, логики и теории вероятностей",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-04.05.01-СОО-standard",
+      "code": "04.05.01",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.05.01; СОО",
+      "slots": [
+        [
+          [
+            "химия",
+            40
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ],
+          [
+            "физика",
+            41
+          ],
+          [
+            "биология",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-04.05.01-СПО-standard",
+      "code": "04.05.01",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 04.05.01; СПО",
+      "slots": [
+        [
+          [
+            "химические основы экологии",
+            40
+          ]
+        ],
+        [
+          [
+            "основы математического анализа, логики и теории вероятностей",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-02.03.02-СОО-standard",
+      "code": "02.03.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 02.03.02; СОО",
+      "slots": [
+        [
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "информатика",
+            46
+          ],
+          [
+            "физика",
+            41
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-03.03.03-СОО-standard",
+      "code": "03.03.03",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 03.03.03; СОО",
+      "slots": [
+        [
+          [
+            "физика",
+            41
+          ]
+        ],
+        [
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-03.03.03-СПО-standard",
+      "code": "03.03.03",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 03.03.03; СПО",
+      "slots": [
+        [
+          [
+            "основы электротехники",
+            41
+          ]
+        ],
+        [
+          [
+            "основы математического анализа, логики и теории вероятностей",
+            40
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-10.05.02-СОО-standard",
+      "code": "10.05.02",
+      "variant": "СОО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 10.05.02; СОО",
+      "slots": [
+        [
+          [
+            "математика",
+            40
+          ]
+        ],
+        [
+          [
+            "информатика",
+            46
+          ],
+          [
+            "физика",
+            41
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unn-2-10.05.02-СПО-standard",
+      "code": "10.05.02",
+      "variant": "СПО",
+      "form": "form_not_resolved",
+      "source": "unn-annex2-revision",
+      "location": "page 2; 10.05.02; СПО",
+      "slots": [
+        [
+          [
+            "основы математического анализа, логики и теории вероятностей",
+            40
+          ]
+        ],
+        [
+          [
+            "основы электротехники",
+            41
+          ],
+          [
+            "основы информационных технологий",
+            46
+          ]
+        ],
+        [
+          [
+            "русский язык",
+            40
+          ]
+        ]
+      ]
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "itmo-dates-1",
+      "source": "itmo-dates",
+      "location": "бюджет; внутренние испытания",
+      "action": "apply",
+      "audience": "внутренние испытания",
+      "local_day": "2026-07-10",
+      "local_time": "17:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-2",
+      "source": "itmo-dates",
+      "location": "бюджет; ЕГЭ и БВИ",
+      "action": "apply",
+      "audience": "ЕГЭ и БВИ",
+      "local_day": "2026-07-25",
+      "local_time": "17:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-3",
+      "source": "itmo-dates",
+      "location": "бюджет; приоритетный этап",
+      "action": "consent",
+      "audience": "БВИ и указанные квоты",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-4",
+      "source": "itmo-dates",
+      "location": "бюджет; основные места",
+      "action": "consent",
+      "audience": "основные места",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-5",
+      "source": "itmo-dates",
+      "location": "магистратура; бюджет",
+      "action": "apply",
+      "audience": "магистратура, бюджет",
+      "local_day": "2026-08-20",
+      "local_time": null,
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "itmo-dates-6",
+      "source": "itmo-dates",
+      "location": "магистратура; контракт",
+      "action": "apply",
+      "audience": "магистратура, контракт",
+      "local_day": "2026-08-28",
+      "local_time": null,
+      "zone": null,
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-7",
+      "source": "hse-official",
+      "location": "page 25; § 2.52, приоритетный этап",
+      "action": "consent",
+      "audience": "бюджет, приоритетный этап",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-8",
+      "source": "hse-official",
+      "location": "page 26; § 2.52, основной этап",
+      "action": "consent",
+      "audience": "бюджет, основной этап",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "hse-official-9",
+      "source": "hse-official",
+      "location": "page 26; § 2.52, дополнительный этап зачисления",
+      "action": "consent",
+      "audience": "бюджет, дополнительный этап",
+      "local_day": "2026-08-09",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-10",
+      "source": "unn-rules",
+      "location": "page 29; § 118.1",
+      "action": "apply",
+      "audience": "бюджет, со вступительными испытаниями",
+      "local_day": "2026-07-11",
+      "local_time": "15:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-11",
+      "source": "unn-rules",
+      "location": "page 29; § 118.1",
+      "action": "apply",
+      "audience": "бюджет, без сдачи вступительных испытаний",
+      "local_day": "2026-07-25",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-12",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3б",
+      "action": "consent",
+      "audience": "бюджет, приоритетный этап",
+      "local_day": "2026-08-01",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-13",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3в",
+      "action": "consent",
+      "audience": "бюджет, основной этап",
+      "local_day": "2026-08-05",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-14",
+      "source": "unn-rules",
+      "location": "page 29; § 118.3г",
+      "action": "consent",
+      "audience": "бюджет, дополнительный этап",
+      "local_day": "2026-08-09",
+      "local_time": "12:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-15",
+      "source": "unn-rules",
+      "location": "page 30; § 119.1",
+      "action": "apply",
+      "audience": "допприём, со вступительными испытаниями",
+      "local_day": "2026-08-20",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    },
+    {
+      "id": "unn-rules-16",
+      "source": "unn-rules",
+      "location": "page 30; § 119.1",
+      "action": "apply",
+      "audience": "допприём, без вступительных испытаний",
+      "local_day": "2026-08-21",
+      "local_time": "17:00",
+      "zone": "Europe/Moscow",
+      "inclusive": null
+    }
+  ],
+  "merits": [
+    {
+      "source": "hse-merit",
+      "location": "page 1 § 2 and pages 2–3 §§ 10, 11, 12, 17",
+      "cap": 10,
+      "rules": [
+        {
+          "code": "gto_gold",
+          "group": "4-16",
+          "points": 2
+        },
+        {
+          "code": "sport_candidate",
+          "group": "4-16",
+          "points": 5
+        },
+        {
+          "code": "sport_title",
+          "group": "4-16",
+          "points": 7
+        },
+        {
+          "code": "national_final",
+          "group": "17-19",
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

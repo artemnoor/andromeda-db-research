@@ -1,0 +1,146 @@
+{
+  "itmo-thresholds": {
+    "url": "https://abit.itmo.ru/page/73",
+    "final_url": "https://abit.itmo.ru/page/73",
+    "file": "itmo-thresholds.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.514891+00:00",
+    "bytes": 41437,
+    "sha256": "1386375e6ec0c4877b95893d543c3662f3074b5ff9af12450a6fa82642768f31"
+  },
+  "itmo-exams": {
+    "url": "https://abit.itmo.ru/page/74",
+    "final_url": "https://abit.itmo.ru/page/74",
+    "file": "itmo-exams.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.718344+00:00",
+    "bytes": 636882,
+    "sha256": "deb45ed54db813c99b8e520e43863a984509230c986985554ecf646c57c963e9"
+  },
+  "itmo-rules": {
+    "url": "https://abit.itmo.ru/page/66",
+    "final_url": "https://abit.itmo.ru/page/66",
+    "file": "itmo-rules.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:35.264981+00:00",
+    "bytes": 1265240,
+    "sha256": "dc6e45c1920ae2c572d39e3b8632923112c0ff446759fa58f45f5108eb8ef2fd"
+  },
+  "itmo-dates": {
+    "url": "https://abit.itmo.ru/page/113",
+    "final_url": "https://abit.itmo.ru/page/113",
+    "file": "itmo-dates.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.616230+00:00",
+    "bytes": 44868,
+    "sha256": "7f7addece44699cb109ec2f05f7ebb5b53ab5a6d012ea4b7ff0b68a90f195a96"
+  },
+  "hse-exams": {
+    "url": "https://ba.hse.ru/minkrit",
+    "final_url": "https://ba.hse.ru/minkrit",
+    "file": "hse-exams.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.590161+00:00",
+    "bytes": 288357,
+    "sha256": "76fcc1ddc366cfaf9a36e937a7594f99bd17a795d9a45511b01935db395fbb12"
+  },
+  "hse-rules": {
+    "url": "https://ba.hse.ru/docs",
+    "final_url": "https://ba.hse.ru/docs",
+    "file": "hse-rules.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:35.317314+00:00",
+    "bytes": 185284,
+    "sha256": "72d611cefe790b02a07cd8787e3d1adf38d3e49987f2ef3c45b8e77812cb9c3d"
+  },
+  "hse-dates": {
+    "url": "https://ba.hse.ru/entr",
+    "final_url": "https://ba.hse.ru/entr",
+    "file": "hse-dates.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.685111+00:00",
+    "bytes": 150321,
+    "sha256": "ba08ab4641beabe4aafa157f98f5f9275868636cb7314ad251ea0ff88813a450"
+  },
+  "hse-fees": {
+    "url": "https://ba.hse.ru/price",
+    "final_url": "https://ba.hse.ru/price",
+    "file": "hse-fees.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:22:34.749273+00:00",
+    "bytes": 175991,
+    "sha256": "4a957894df944956f585fd3e18a3209016b6124d8fad69799beb768b95f1011e"
+  },
+  "hse-official": {
+    "url": "https://ba.hse.ru/mirror/pubs/share/1170720303",
+    "final_url": "https://ba.hse.ru/mirror/pubs/share/1170720303",
+    "file": "hse-official.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:24:05.990128+00:00",
+    "bytes": 360743,
+    "sha256": "e1dece7e32167ee3598a4c2a714a021e938b06a740ef771037de3f11557a04ec"
+  },
+  "hse-merit": {
+    "url": "https://ba.hse.ru/mirror/pubs/share/1134464667",
+    "final_url": "https://ba.hse.ru/mirror/pubs/share/1134464667",
+    "file": "hse-merit.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:22:34.804295+00:00",
+    "bytes": 480412,
+    "sha256": "4e40c5cea4dd35f70b06d775618c73e513d975f56fa59a14722f87d54a3b2cbf"
+  },
+  "hse-places": {
+    "url": "https://ba.hse.ru/kolmest",
+    "final_url": "https://ba.hse.ru/kolmest",
+    "file": "hse-places.html",
+    "media": "text/html",
+    "retrieved_at": "2026-12-22T00:25:07.903835+00:00",
+    "bytes": 229379,
+    "sha256": "0cee8bf4e1a7eb9ccae2a2145cad9a94641bdf6d630289066f3ff5c4232a27ab"
+  },
+  "unn-exams": {
+    "url": "https://www.unn.ru/site/images/docs/priem/2026/Info/Perechen_vstupitelnykh_ispytaniy.pdf",
+    "final_url": "http://www.unn.ru/site/images/docs/priem/2026/Info/Perechen_vstupitelnykh_ispytaniy.pdf",
+    "file": "unn-exams.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:22:35.096624+00:00",
+    "bytes": 732485,
+    "sha256": "d4b31b1ed9a699ddf3e84b3a70063ecee00126a117bee305ff8ab3edbeee54e6"
+  },
+  "unn-rules": {
+    "url": "https://www.unn.ru/site/images/docs/priem/2026/Pravila_priema_2026.pdf",
+    "final_url": "http://www.unn.ru/site/images/docs/priem/2026/Pravila_priema_2026.pdf",
+    "file": "unn-rules.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:22:35.126625+00:00",
+    "bytes": 976764,
+    "sha256": "22868d064e665a5e687e70b132e864b4eb104219bbbc8abcb9b49b3ac8e95fd8"
+  },
+  "unn-annex2-revision": {
+    "url": "https://www.unn.ru/site/images/docs/priem/2026/Pril_2_Pravila_priema_2026_1.pdf",
+    "final_url": "http://www.unn.ru/site/images/docs/priem/2026/Pril_2_Pravila_priema_2026_1.pdf",
+    "file": "unn-annex2-revision.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:25:07.007363+00:00",
+    "bytes": 404921,
+    "sha256": "3a231cd710ac075d5917db9b87f2d4ff42436ffa0ec0908c96622ecd4dd7e516"
+  },
+  "unn-approved": {
+    "url": "https://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_24-od_26.pdf",
+    "final_url": "http://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_24-od_26.pdf",
+    "file": "unn-approved.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:25:07.588464+00:00",
+    "bytes": 4064060,
+    "sha256": "4a56b744f3b9ce2b41807051caf5655729cd816f014e2db16ecb5633dc451551"
+  },
+  "unn-amendment": {
+    "file": "unn-amendment.pdf",
+    "bytes": 306413,
+    "url": "https://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_224-od_26.pdf",
+    "final_url": "http://www.unn.ru/sveden/files/docs/local-norm-akts/2026/pr_224-od_26.pdf",
+    "media": "application/pdf",
+    "retrieved_at": "2026-12-22T00:37:49.166741+00:00",
+    "sha256": "f8ede5c13cf43363e1b7620b0ca20e5a1701ebcead647c7154f83ef96327bc7a"
+  }
+}

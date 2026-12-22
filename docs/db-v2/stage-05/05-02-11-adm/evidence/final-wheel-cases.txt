@@ -1,0 +1,15 @@
+ordered recovery control (['pending', 'applied', 'applied', 'duplicate'], {'current_head': 1, 'processed': 2, 'quarantine': 0}, [(2, 'back', 0)])
+cycle in two pending batches (['pending', 'quarantine', 'quarantine', 'quarantine'], {'current_head': 0, 'processed': 0, 'quarantine': 2}, [])
+cycle in two pending batches (['pending', 'quarantine', 'quarantine', 'quarantine'], {'current_head': 0, 'processed': 0, 'quarantine': 2}, [])
+complete cycle reference incomplete_chain_or_cycle
+two successors before predecessor (0, 1, 2) (['pending', 'quarantine', 'applied', 'quarantine', 'quarantine', 'duplicate'], {'current_head': 1, 'processed': 1, 'quarantine': 2}, [(1, 'first', 1)])
+two successors before predecessor (1, 0, 2) (['pending', 'quarantine', 'applied', 'quarantine', 'quarantine', 'duplicate'], {'current_head': 1, 'processed': 1, 'quarantine': 2}, [(1, 'first', 1)])
+SDK items list 2
+closure list 0 errors out of 24
+codes list ('ready', {'first': 1})
+SDK items iter 2
+closure iter 0 errors out of 24
+codes iter ('ready', {'first': 1})
+fixed policy controls 648
+wrong ID type projection_mismatch
+missing basis input_gap

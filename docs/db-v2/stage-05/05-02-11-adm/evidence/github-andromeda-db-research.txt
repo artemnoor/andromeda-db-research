@@ -1,0 +1,13 @@
+ref: refs/heads/main	HEAD
+7b8a6a3481c65674d7944c58c981c9bf53bad5ea	HEAD
+3ea7b7aee83933fab5a4d6b21a7cc1ed69c60af2	refs/heads/codex/stage-05-1-2
+960022c17865dd7a79fe5c18f4dd083b1cd07166	refs/heads/codex/stage-05-1-3
+4c2c1654b4cc2585678f4a704689e1b5904a6758	refs/heads/codex/stage-05-1-3-acceptance
+3faa5d660f5d834c167ab37b48c7681482b4b2c4	refs/heads/codex/stage-05-1-3-fixes
+98d497ebcbde4b1bb3c91b4ce0fdfaad7a99589d	refs/heads/codex/stage-05-1-3-orbital
+fa006da23c5186188b80192444ea6738b3806c2d	refs/heads/codex/stage-05-1-3-sdk
+ed9502bc9c989e6c8e71e4c377c6e8e795c4ed01	refs/heads/codex/stage-05-1-3-sdk-recovery
+ed6f126e6eae840248b036248fdeb2c7ae3a00e3	refs/heads/db-v2/stage-05-01-02-independent-audit
+8b179039ef55f6ce20a91ba5f6bb8393d03c1093	refs/heads/db-v2/stage-05-01-independent-audit
+225493429a0b6e3c83b87435d2ff5c7baefdc2eb	refs/heads/db-v2/stage-05-01-re-audit
+69530c7ea92b43dd23d1712ee0dcd809e3e03231	refs/heads/db-v2/stage-05-physical-implementation
