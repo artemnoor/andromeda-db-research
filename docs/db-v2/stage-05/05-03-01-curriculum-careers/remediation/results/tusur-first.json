@@ -1,0 +1,259 @@
+{
+  "calculated": {
+    "additional_noncredit": [],
+    "basis": "publisher_counted_markers",
+    "by_semester": {
+      "1": {
+        "credits": 30,
+        "hours": 1080
+      },
+      "2": {
+        "credits": 30,
+        "hours": 1080
+      },
+      "3": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "4": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "5": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "6": {
+        "credits": 30,
+        "hours": 1156
+      },
+      "7": {
+        "credits": 30,
+        "hours": 1080
+      },
+      "8": {
+        "credits": 30,
+        "hours": 1080
+      }
+    },
+    "plan_metrics": {
+      "credits": {
+        "known_subtotal": 240,
+        "observed_counts": {
+          "known": 48,
+          "not_applicable": 1
+        },
+        "status": "complete",
+        "value": 240
+      },
+      "hours": {
+        "known_subtotal": 8968,
+        "observed_counts": {
+          "known": 49
+        },
+        "status": "complete",
+        "value": 8968
+      }
+    },
+    "plan_sum": {
+      "credits": 240,
+      "hours": 8968
+    },
+    "semester_metrics": {
+      "1": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 10
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 10
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      },
+      "2": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      },
+      "3": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 8,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "4": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 9,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 10
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "5": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 9,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 10
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "6": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1156,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 1156
+        }
+      },
+      "7": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 7
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      },
+      "8": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 2
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 2
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      }
+    },
+    "unknown_groups": [],
+    "unknown_items": []
+  },
+  "comparison": {
+    "code_checked": 79,
+    "code_equal": 79,
+    "counted_checked": 79,
+    "counted_equal": 79,
+    "credits_by_semester_checked": 79,
+    "credits_by_semester_equal": 79,
+    "credits_checked": 79,
+    "credits_equal": 79,
+    "forms_checked": 79,
+    "forms_equal": 79,
+    "hours_by_semester_checked": 79,
+    "hours_by_semester_equal": 79,
+    "hours_checked": 79,
+    "hours_equal": 79,
+    "leaf_checked": 79,
+    "leaf_equal": 79,
+    "matched_indexed_coordinates": 79,
+    "semesters_checked": 79,
+    "semesters_equal": 79,
+    "title_checked": 79,
+    "title_equal": 79
+  },
+  "data_digest": "9e949f9a98ca3269dfb5fb2f1b4643de68bb17c11a6df1e0ecc66d7ce0e0fa52",
+  "deviations": [],
+  "document": "tusur-pe-2023",
+  "indexed_denominator": 79,
+  "known_limits": [
+    "Элективы физкультуры не имеют заполненной ячейки з.е. В подробной сетке 84/84/84/76 ч в семестрах 3–6. Формы в краткой таблице «Зачет 46». Те же часы и формы повторяются в родительской строке группы и модуля; в нагрузку включена одна альтернатива со знаком +.",
+    "Б3.01(Д) называется «Выполнение и защита выпускной квалификационной работы». В колонке «Экзамен» стоит 8. Сигнатура сохраняет видимое значение и раздел ГИА, поэтому поле не свидетельствует об отдельной дисциплине «Государственный экзамен».",
+    "Цифровые последовательности форм на родительских строках могут включать дубли и переносы. JSON сохраняет последовательность цифр после снятия пробелов, затем отдельно количество отметок каждого вида на семестр.",
+    "В краткой таблице видна нагрузка в з.е. по семестрам, но поля часов по семестрам взяты из детальной страницы 5. «Контроль» в часовых ячейках — трудоемкость, а форма контроля определяется шестью колонками промежуточной аттестации.",
+    "Протокол, сведения о подписании и состав страниц указывают на полный учебный план по данному профилю и когорте. Подлинность подписи и принадлежность файла внешнему источнику не проверялись."
+  ],
+  "leaf_denominator": 65,
+  "machine_ms": 5912.634,
+  "manual_row_corrections": 0,
+  "missing": [],
+  "rows": {
+    "choice": 6,
+    "header": 17,
+    "item": 65
+  },
+  "source_sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993"
+}

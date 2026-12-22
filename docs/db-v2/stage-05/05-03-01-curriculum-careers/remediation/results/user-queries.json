@@ -1,0 +1,3200 @@
+{
+  "roles": {
+    "chemical_lab": [
+      {
+        "basis": {
+          "availability": {
+            "nn-chem-plan-2025": "bytes_verified",
+            "nn-chem-rpd-62": "bytes_verified",
+            "ps-chem": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Переносится метод. Матрицы конкретного металлургического производства, опыт и тарифный разряд из содержания курса не следуют.",
+              "cohort": 2025,
+              "content": "nn-chem-rpd-62",
+              "content_locator": "PDF pp1–5, Б1.О.03.03, §2–4, лабораторные часы титриметрического анализа",
+              "content_sha256": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398",
+              "decision": "support_partial",
+              "function": "B/02.3",
+              "outcome": "Контроль качества и обработка результатов указаны как результаты; есть лабораторные занятия по титриметрии.",
+              "plan": "nn-chem-plan-2025",
+              "requirement_key": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82",
+              "review": "independent_document_sample",
+              "role": "chemical_lab",
+              "row": "План!A24:DO24",
+              "skill": "titrimetry",
+              "title": "Аналитическая химия"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "titrimetry",
+                  "parent": "laboratory"
+                },
+                {
+                  "code": "laboratory",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-chem-plan-2025",
+              "program": "nn-chem",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "e2ce44bd1c7ca852e28792d671c50e6efc160f0b1c365304d9e75c28f91901f9"
+            },
+            "requirement": {
+              "document": "ps-chem",
+              "function": "B/02.3",
+              "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+              "kind": "qualification",
+              "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+              "name": "Лаборант химического анализа в металлургии",
+              "role": "chemical_lab",
+              "skill": "titrimetry"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "nn-chem",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-chem-rpd-62",
+              "program": "nn-chem",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "27.06600.02, ПС 565н от 14.10.2024",
+              "id": "ps-chem",
+              "program": "work",
+              "publisher": "НАРК",
+              "sha256": "68e8b021694194152629fd43727a4ff4b1238fcda023daeda30612b7f13919c8"
+            }
+          },
+          "decision_id": "1b26da677beb50e41fa671f55927b470c22a7a2998a6b64ac232e30a70a52ef7",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.О.03.03",
+            "locator": "План!A24:DO24",
+            "scope": "mandatory",
+            "semesters": [
+              3,
+              4
+            ],
+            "title": "Аналитическая химия"
+          },
+          "event": {
+            "basis_sha256": "098adc9a99ed99effe52009d68e8d6398bcbe228aeaff921e29be81b848b2ee2",
+            "key": "1b26da677beb50e41fa671f55927b470c22a7a2998a6b64ac232e30a70a52ef7",
+            "review": "independent_document_sample",
+            "row_sha256": "3f6023753dd8ffc282ed37bcc8b01bde7342ec2744086dffdc8e0c1ad3e9210f",
+            "sequence": 13,
+            "status": "accepted"
+          },
+          "row_sha256": "3f6023753dd8ffc282ed37bcc8b01bde7342ec2744086dffdc8e0c1ad3e9210f",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "titrimetry",
+              "parent": "laboratory"
+            },
+            {
+              "code": "laboratory",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Переносится метод. Матрицы конкретного металлургического производства, опыт и тарифный разряд из содержания курса не следуют.",
+          "cohort": 2025,
+          "content": "nn-chem-rpd-62",
+          "content_locator": "PDF pp1–5, Б1.О.03.03, §2–4, лабораторные часы титриметрического анализа",
+          "content_sha256": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398",
+          "decision": "support_partial",
+          "function": "B/02.3",
+          "outcome": "Контроль качества и обработка результатов указаны как результаты; есть лабораторные занятия по титриметрии.",
+          "plan": "nn-chem-plan-2025",
+          "requirement_key": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82",
+          "review": "independent_document_sample",
+          "role": "chemical_lab",
+          "row": "План!A24:DO24",
+          "skill": "titrimetry",
+          "title": "Аналитическая химия"
+        },
+        "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+        "identity": "f946fb7df1ae660a6dbd2c6f3c87517ec9a7546974bc57884186a2de41a7fec8",
+        "plan_row": "План!A24:DO24",
+        "program": "nn-chem",
+        "requirement": {
+          "document": "ps-chem",
+          "function": "B/02.3",
+          "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+          "kind": "qualification",
+          "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+          "name": "Лаборант химического анализа в металлургии",
+          "role": "chemical_lab",
+          "skill": "titrimetry"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "mandatory",
+        "semesters": [
+          3,
+          4
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "lab_readiness",
+              "parent": "laboratory"
+            },
+            {
+              "code": "laboratory",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": null,
+        "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+        "identity": "f0a5c3fb9a8f86deefb6a63f5641f10241a3d4592840094cbfbe6bd9ae7d0c5c",
+        "plan_row": null,
+        "program": "nn-chem",
+        "requirement": {
+          "document": "ps-chem",
+          "function": "B/01.3",
+          "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+          "kind": "qualification",
+          "locator": "PDF pp1–3, B/01.3",
+          "name": "Лаборант химического анализа в металлургии",
+          "role": "chemical_lab",
+          "skill": "lab_readiness"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      }
+    ],
+    "new_tusur": [
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "edb2ae1914591cff4da70cf23f47ffb78b6cf9c19dd24b023a77a2378b965518",
+        "plan_row": null,
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": {
+          "availability": {
+            "ps-prog": "bytes_verified",
+            "tusur-pe-2023": "bytes_verified",
+            "tusur-pe-rpd-technology-2023": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Тематическое соответствие. Уровень квалификации, освоение студентом, обязательное применение Git в указанной работе и все действия трудовой функции остаются без подтверждения.",
+              "cohort": 2023,
+              "content": "tusur-pe-rpd-technology-2023",
+              "content_locator": "PDF p1 (область); p5 §5.2; p7 §5.4, лабораторная 4 ч; p10 §8.2; p16 §9.1.2–9.1.3",
+              "content_sha256": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c",
+              "decision": "support_partial",
+              "function": "А/04.3",
+              "outcome": "РПД предусматривает лабораторную по внедрению системы контроля версий, вопрос к зачёту и указывает Git в перечне оснащения.",
+              "plan": "tusur-pe-2023",
+              "requirement_key": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6",
+              "review": "blind_review_of_primary_sources",
+              "role": "programmer",
+              "row": "p3:table1:r30",
+              "skill": "version_control",
+              "title": "Технологии программирования"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "version_control",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": 2023,
+              "edition": "2023, очная, набор 2023",
+              "id": "tusur-pe-2023",
+              "program": "tusur-pe",
+              "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+              "sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993"
+            },
+            "requirement": {
+              "document": "ps-prog",
+              "function": "А/04.3",
+              "interpretation": "работать с системой управления версиями кода",
+              "kind": "normative",
+              "locator": "PDF p9, III §3.1.4",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "version_control"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "tusur-pe",
+            "teaching": {
+              "cohort": 2023,
+              "edition": "2023, очная, набор 2023",
+              "id": "tusur-pe-rpd-technology-2023",
+              "program": "tusur-pe",
+              "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+              "sha256": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "424н от 20.07.2022",
+              "id": "ps-prog",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
+            }
+          },
+          "decision_id": "d552d384fb729531edfc97f1fc71c66608810d245dc5c85237db8d58a8f76d5e",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.О.03.11",
+            "locator": "p3:table1:r30",
+            "scope": "mandatory",
+            "semesters": [
+              5
+            ],
+            "title": "Технологии программирования"
+          },
+          "event": {
+            "basis_sha256": "91d47af9da4c2d579b725f95c1c94b1007865f54860abd8894fe06547bbf4fef",
+            "key": "d552d384fb729531edfc97f1fc71c66608810d245dc5c85237db8d58a8f76d5e",
+            "review": "blind_tusur_professional",
+            "row_sha256": "6515d68d1a01c4def6b47d5a81841cbe832465ce4b55d5def2b0e9bc1de022c3",
+            "sequence": 15,
+            "status": "accepted"
+          },
+          "row_sha256": "6515d68d1a01c4def6b47d5a81841cbe832465ce4b55d5def2b0e9bc1de022c3",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": {
+          "alternative": "Тематическое соответствие. Уровень квалификации, освоение студентом, обязательное применение Git в указанной работе и все действия трудовой функции остаются без подтверждения.",
+          "cohort": 2023,
+          "content": "tusur-pe-rpd-technology-2023",
+          "content_locator": "PDF p1 (область); p5 §5.2; p7 §5.4, лабораторная 4 ч; p10 §8.2; p16 §9.1.2–9.1.3",
+          "content_sha256": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c",
+          "decision": "support_partial",
+          "function": "А/04.3",
+          "outcome": "РПД предусматривает лабораторную по внедрению системы контроля версий, вопрос к зачёту и указывает Git в перечне оснащения.",
+          "plan": "tusur-pe-2023",
+          "requirement_key": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6",
+          "review": "blind_review_of_primary_sources",
+          "role": "programmer",
+          "row": "p3:table1:r30",
+          "skill": "version_control",
+          "title": "Технологии программирования"
+        },
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "bf787280e1b901e2bd2fe5d626c4dd9a7b4dadf0256e2bceae6f750b4cf829d8",
+        "plan_row": "p3:table1:r30",
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "mandatory",
+        "semesters": [
+          5
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "requirements_structure",
+              "parent": "analysis"
+            },
+            {
+              "code": "analysis",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "5d2a41427a474c6cd46ca66b0f74aaef514e7fe6f57a3c3e4c5f1fad76ef3d9d",
+        "plan_row": null,
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-sys",
+          "function": "B/01.5",
+          "interpretation": "выделять и формулировать требования из собранных исходных данных",
+          "kind": "normative",
+          "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+          "name": "Системный аналитик",
+          "role": "system_analyst",
+          "skill": "requirements_structure"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "requirements_agreement",
+              "parent": "analysis"
+            },
+            {
+              "code": "analysis",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "1c4540717705b9f6cf132274abbc172d2e702487baf80b8d45aec300ae780073",
+        "plan_row": null,
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-sys",
+          "function": "B/05.5",
+          "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+          "kind": "normative",
+          "locator": "III §3.2.5, трудовые действия",
+          "name": "Системный аналитик",
+          "role": "system_analyst",
+          "skill": "requirements_agreement"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "titrimetry",
+              "parent": "laboratory"
+            },
+            {
+              "code": "laboratory",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "08c8a295c76cf03995e4977dd699cb569dc47dbc08f8e7d4983e1d1eee322b14",
+        "plan_row": null,
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-chem",
+          "function": "B/02.3",
+          "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+          "kind": "qualification",
+          "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+          "name": "Лаборант химического анализа в металлургии",
+          "role": "chemical_lab",
+          "skill": "titrimetry"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "lab_readiness",
+              "parent": "laboratory"
+            },
+            {
+              "code": "laboratory",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "tusur-pe:plan:2023:ae7c71be6e9f34d8",
+        "identity": "6038ab45b45327c6c87d041bbccf9a57778df0d3d7d17093c2570a35c374fa71",
+        "plan_row": null,
+        "program": "tusur-pe",
+        "requirement": {
+          "document": "ps-chem",
+          "function": "B/01.3",
+          "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+          "kind": "qualification",
+          "locator": "PDF pp1–3, B/01.3",
+          "name": "Лаборант химического анализа в металлургии",
+          "role": "chemical_lab",
+          "skill": "lab_readiness"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      }
+    ],
+    "programmer": [
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+        "identity": "6d97ec682a1fc2decbfeb2b7a330a6d0232f0a0a89f5527c38cf1b88a6f99401",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2023,
+        "content": null,
+        "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+        "identity": "ac1370618e3a3d7475646f800d49cea90aa9e26ea4cd13fce0402f6c3b7b8b01",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2024,
+        "content": null,
+        "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+        "identity": "23266fe44ab4c295700428a27b436fba6ec11a383ba99bddd48fb7067c47769a",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2024,
+        "content": null,
+        "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+        "identity": "086de25acfa26ad917371c0dc405568ac966afcfeb5675343114a3bb402602c3",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": null,
+        "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+        "identity": "39b5f7d6ebf55e7052b31baed640e12ae2e5455baf038cb47e128c89188a1497",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": null,
+        "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+        "identity": "69c0469aaa1a7b8b3bdb51964ad77591864a36efd219addfe45acd7f9115c546",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": {
+          "availability": {
+            "bm-pe-annotation-2026": "bytes_verified",
+            "bm-pe-pdf-51": "bytes_verified",
+            "bm-pe-plan-2026": "bytes_verified",
+            "ps-prog": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "ПКС-3 про тестирование ИИ относится к /42 и исключена как основание для /41. РПД обозначает один семестр изучения курса, а абсолютный семестр 8 берётся из плана. Нет данных о тестовых наборах, самостоятельной оценке сроков и полном цикле отчётности.",
+              "cohort": 2026,
+              "content": "bm-pe-pdf-51",
+              "content_locator": "PDF p4, §1 и таблица профилей /41–/42; pp9–11, общий практикум; атлас /41 p86",
+              "content_sha256": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7",
+              "corroboration": {
+                "document": "bm-pe-annotation-2026",
+                "locator": "PDF p86, объём и модульное содержание"
+              },
+              "decision": "support_partial",
+              "function": "В/03.4",
+              "outcome": "Для /41 атлас подтверждает цель подготовки по тестированию и 24 часа лабораторных работ. Общая РПД содержит практические задания тестирования и отчётности.",
+              "plan": "bm-pe-plan-2026",
+              "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+              "review": "independent_document_sample_with_scope_correction",
+              "role": "programmer",
+              "row": "p2:table1:r33",
+              "skill": "test_execution",
+              "title": "Тестирование и отладка программного обеспечения"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "test_execution",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": {
+              "citation": {
+                "document": "bm-pe-annotation-2026",
+                "locator": "PDF p86, объём и модульное содержание"
+              },
+              "source": {
+                "cohort": "2026",
+                "edition": "2026",
+                "id": "bm-pe-annotation-2026",
+                "program": "bm-pe",
+                "publisher": "Калужский филиал МГТУ им. Н. Э. Баумана",
+                "sha256": "255ade47bf08366ef5e4278212eb8661a7f63fa00a517c12ae5a5b96563778f2"
+              }
+            },
+            "plan": {
+              "cohort": "2026",
+              "edition": "2026",
+              "id": "bm-pe-plan-2026",
+              "program": "bm-pe",
+              "publisher": "Калужский филиал МГТУ им. Н. Э. Баумана",
+              "sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d"
+            },
+            "requirement": {
+              "document": "ps-prog",
+              "function": "В/03.4",
+              "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+              "kind": "normative",
+              "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "test_execution"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "bm-pe",
+            "teaching": {
+              "cohort": "2026",
+              "edition": "2026",
+              "id": "bm-pe-pdf-51",
+              "program": "bm-pe",
+              "publisher": "Калужский филиал МГТУ им. Н. Э. Баумана",
+              "sha256": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "424н от 20.07.2022",
+              "id": "ps-prog",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
+            }
+          },
+          "decision_id": "15731324bad5ea4aa1df7c991187529c45aece7f07c5769fca5f486b8a65fc2f",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "49",
+            "locator": "p2:table1:r33",
+            "scope": "mandatory",
+            "semesters": [
+              8
+            ],
+            "title": "Тестирование и отладка программного обеспечения"
+          },
+          "event": {
+            "basis_sha256": "49e5c364bca08e892ed6088173b4ddc3764d345a608a3f757d2df6f5d38bdb21",
+            "key": "15731324bad5ea4aa1df7c991187529c45aece7f07c5769fca5f486b8a65fc2f",
+            "review": "independent_document_sample_with_scope_correction",
+            "row_sha256": "98fb938b46abd8db4d8f65b87f4235180102e262c6487d6c47719bcccc50fa81",
+            "sequence": 8,
+            "status": "accepted"
+          },
+          "row_sha256": "98fb938b46abd8db4d8f65b87f4235180102e262c6487d6c47719bcccc50fa81",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2026,
+        "content": {
+          "alternative": "ПКС-3 про тестирование ИИ относится к /42 и исключена как основание для /41. РПД обозначает один семестр изучения курса, а абсолютный семестр 8 берётся из плана. Нет данных о тестовых наборах, самостоятельной оценке сроков и полном цикле отчётности.",
+          "cohort": 2026,
+          "content": "bm-pe-pdf-51",
+          "content_locator": "PDF p4, §1 и таблица профилей /41–/42; pp9–11, общий практикум; атлас /41 p86",
+          "content_sha256": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7",
+          "corroboration": {
+            "document": "bm-pe-annotation-2026",
+            "locator": "PDF p86, объём и модульное содержание"
+          },
+          "decision": "support_partial",
+          "function": "В/03.4",
+          "outcome": "Для /41 атлас подтверждает цель подготовки по тестированию и 24 часа лабораторных работ. Общая РПД содержит практические задания тестирования и отчётности.",
+          "plan": "bm-pe-plan-2026",
+          "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+          "review": "independent_document_sample_with_scope_correction",
+          "role": "programmer",
+          "row": "p2:table1:r33",
+          "skill": "test_execution",
+          "title": "Тестирование и отладка программного обеспечения"
+        },
+        "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+        "identity": "2f5d1b72f3a20a78c0e027388d050433514622b6a1cd1802b51ced5c9a3f76c8",
+        "plan_row": "p2:table1:r33",
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "mandatory",
+        "semesters": [
+          8
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2026,
+        "content": null,
+        "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+        "identity": "0cec74962a8407fc297fd6e32616f2beefbbd43a875fe1dd8b8a35a70fb5937b",
+        "plan_row": null,
+        "program": "bm-pe",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      },
+      {
+        "basis": {
+          "availability": {
+            "nn-pip-plan-2025": "bytes_verified",
+            "nn-pip-rpd-154": "bytes_verified",
+            "ps-prog": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Учебные тесты не подтверждают опыт тестирования промышленной системы.",
+              "cohort": 2025,
+              "content": "nn-pip-rpd-154",
+              "content_locator": "PDF pp1–3, Б1.В.11, раздел 2, строка умений ПК-14.2",
+              "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+              "decision": "support_partial",
+              "function": "В/03.4",
+              "outcome": "Отладка, тестирование программ и создание автоматических тестов входят в проверяемые умения.",
+              "plan": "nn-pip-plan-2025",
+              "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+              "review": "independent_document_sample",
+              "role": "programmer",
+              "row": "План!A45:CY45",
+              "skill": "test_execution",
+              "title": "Инструменты программирования"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "test_execution",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-pip-plan-2025",
+              "program": "nn-pip",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50"
+            },
+            "requirement": {
+              "document": "ps-prog",
+              "function": "В/03.4",
+              "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+              "kind": "normative",
+              "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "test_execution"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "nn-pip",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-pip-rpd-154",
+              "program": "nn-pip",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "424н от 20.07.2022",
+              "id": "ps-prog",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
+            }
+          },
+          "decision_id": "615089b70b7e03732fa4b2e6b7840224103e72bedcadcdf47f59bde5cfdb1f58",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.В.11",
+            "locator": "План!A45:CY45",
+            "scope": "plan_required",
+            "semesters": [
+              2
+            ],
+            "title": "Инструменты программирования"
+          },
+          "event": {
+            "basis_sha256": "d9d67679deab8f5981ccc805ea9470ff744e0d4e0d43eda7e98ed650a5ab60d0",
+            "key": "615089b70b7e03732fa4b2e6b7840224103e72bedcadcdf47f59bde5cfdb1f58",
+            "review": "independent_document_sample",
+            "row_sha256": "ab9b1a27a7a315a0c5f255da2ebbf355418ce35402eb8956448d326474f6fb2e",
+            "sequence": 9,
+            "status": "accepted"
+          },
+          "row_sha256": "ab9b1a27a7a315a0c5f255da2ebbf355418ce35402eb8956448d326474f6fb2e",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Учебные тесты не подтверждают опыт тестирования промышленной системы.",
+          "cohort": 2025,
+          "content": "nn-pip-rpd-154",
+          "content_locator": "PDF pp1–3, Б1.В.11, раздел 2, строка умений ПК-14.2",
+          "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+          "decision": "support_partial",
+          "function": "В/03.4",
+          "outcome": "Отладка, тестирование программ и создание автоматических тестов входят в проверяемые умения.",
+          "plan": "nn-pip-plan-2025",
+          "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+          "review": "independent_document_sample",
+          "role": "programmer",
+          "row": "План!A45:CY45",
+          "skill": "test_execution",
+          "title": "Инструменты программирования"
+        },
+        "edition": "nn-pip:plan:2025:4658d0d619283a96",
+        "identity": "d635e4b046d767197930938ab10652ffaaf0e43df52e044ca0f368bf1d115f31",
+        "plan_row": "План!A45:CY45",
+        "program": "nn-pip",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "plan_required",
+        "semesters": [
+          2
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": {
+          "availability": {
+            "nn-pip-plan-2025": "bytes_verified",
+            "nn-pip-rpd-154": "bytes_verified",
+            "ps-prog": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Работу с ветками в командной среде и политику поставки следует проверять отдельно.",
+              "cohort": 2025,
+              "content": "nn-pip-rpd-154",
+              "content_locator": "PDF p3, раздел 2, умения ПК-14.2",
+              "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+              "decision": "support_partial",
+              "function": "А/04.3",
+              "outcome": "Работа с системой контроля версий указана в планируемых умениях.",
+              "plan": "nn-pip-plan-2025",
+              "requirement_key": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6",
+              "review": "independent_document_sample",
+              "role": "programmer",
+              "row": "План!A45:CY45",
+              "skill": "version_control",
+              "title": "Инструменты программирования"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "version_control",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-pip-plan-2025",
+              "program": "nn-pip",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50"
+            },
+            "requirement": {
+              "document": "ps-prog",
+              "function": "А/04.3",
+              "interpretation": "работать с системой управления версиями кода",
+              "kind": "normative",
+              "locator": "PDF p9, III §3.1.4",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "version_control"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "nn-pip",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-pip-rpd-154",
+              "program": "nn-pip",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "424н от 20.07.2022",
+              "id": "ps-prog",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
+            }
+          },
+          "decision_id": "8ecb15ba42943220e023b64e4d2abd105e7b4d0e721fb18b604a5c2c19ce9a9e",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.В.11",
+            "locator": "План!A45:CY45",
+            "scope": "plan_required",
+            "semesters": [
+              2
+            ],
+            "title": "Инструменты программирования"
+          },
+          "event": {
+            "basis_sha256": "e31ffaef357668738676845243942f833402fff5c033c126be2095ed86c76fdb",
+            "key": "8ecb15ba42943220e023b64e4d2abd105e7b4d0e721fb18b604a5c2c19ce9a9e",
+            "review": "independent_document_sample",
+            "row_sha256": "ab9b1a27a7a315a0c5f255da2ebbf355418ce35402eb8956448d326474f6fb2e",
+            "sequence": 10,
+            "status": "accepted"
+          },
+          "row_sha256": "ab9b1a27a7a315a0c5f255da2ebbf355418ce35402eb8956448d326474f6fb2e",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Работу с ветками в командной среде и политику поставки следует проверять отдельно.",
+          "cohort": 2025,
+          "content": "nn-pip-rpd-154",
+          "content_locator": "PDF p3, раздел 2, умения ПК-14.2",
+          "content_sha256": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+          "decision": "support_partial",
+          "function": "А/04.3",
+          "outcome": "Работа с системой контроля версий указана в планируемых умениях.",
+          "plan": "nn-pip-plan-2025",
+          "requirement_key": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6",
+          "review": "independent_document_sample",
+          "role": "programmer",
+          "row": "План!A45:CY45",
+          "skill": "version_control",
+          "title": "Инструменты программирования"
+        },
+        "edition": "nn-pip:plan:2025:4658d0d619283a96",
+        "identity": "fc8f773ee2375938b1cdfa730e0b386435f72aca2a20f1c7981e7b6b7f15ab82",
+        "plan_row": "План!A45:CY45",
+        "program": "nn-pip",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "plan_required",
+        "semesters": [
+          2
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": {
+          "availability": {
+            "ps-prog": "bytes_verified",
+            "rudn-pi-plan-2025": "bytes_verified",
+            "rudn-pi-rpd-155": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Индикатор подтверждает учебную область. Нет прямого доказательства проведения полного цикла проверки на разработанных наборах данных и оценки характеристик.",
+              "cohort": 2025,
+              "content": "rudn-pi-rpd-155",
+              "content_locator": "PDF pp1–3, §2, ОПК-7.3 и ПК-2.2",
+              "content_sha256": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51",
+              "decision": "support_partial",
+              "function": "В/03.4",
+              "outcome": "Умение тестировать результаты кодирования и навыки отладки и тестирования прототипов.",
+              "plan": "rudn-pi-plan-2025",
+              "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+              "review": "author_source_checked",
+              "role": "programmer",
+              "row": "p2:table1:r23",
+              "skill": "test_execution",
+              "title": "Цифровая грамотность, технология программирования"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "test_execution",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "rudn-pi-plan-2025",
+              "program": "rudn-pi",
+              "publisher": "РУДН им. Патриса Лумумбы",
+              "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb"
+            },
+            "requirement": {
+              "document": "ps-prog",
+              "function": "В/03.4",
+              "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+              "kind": "normative",
+              "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "test_execution"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "rudn-pi",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "rudn-pi-rpd-155",
+              "program": "rudn-pi",
+              "publisher": "РУДН им. Патриса Лумумбы",
+              "sha256": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "424н от 20.07.2022",
+              "id": "ps-prog",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
+            }
+          },
+          "decision_id": "3d92e611c02e530d885d1659caa0d4403c348cfce031c81faee68e1698d63574",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.О.01.17",
+            "locator": "p2:table1:r23",
+            "scope": "mandatory",
+            "semesters": [
+              2
+            ],
+            "title": "Цифровая грамотность, технология программирования"
+          },
+          "event": {
+            "basis_sha256": "8c25468db15a99c40c18bd784c4b19d7dcddb04451a89c627328923b99aa467d",
+            "key": "3d92e611c02e530d885d1659caa0d4403c348cfce031c81faee68e1698d63574",
+            "review": "author_source_checked",
+            "row_sha256": "2283b212d3878fa4c8c2c2b1ba798eee918342af21f51b027f55e55c9c9f2fd6",
+            "sequence": 14,
+            "status": "accepted"
+          },
+          "row_sha256": "2283b212d3878fa4c8c2c2b1ba798eee918342af21f51b027f55e55c9c9f2fd6",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "test_execution",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Индикатор подтверждает учебную область. Нет прямого доказательства проведения полного цикла проверки на разработанных наборах данных и оценки характеристик.",
+          "cohort": 2025,
+          "content": "rudn-pi-rpd-155",
+          "content_locator": "PDF pp1–3, §2, ОПК-7.3 и ПК-2.2",
+          "content_sha256": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51",
+          "decision": "support_partial",
+          "function": "В/03.4",
+          "outcome": "Умение тестировать результаты кодирования и навыки отладки и тестирования прототипов.",
+          "plan": "rudn-pi-plan-2025",
+          "requirement_key": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47",
+          "review": "author_source_checked",
+          "role": "programmer",
+          "row": "p2:table1:r23",
+          "skill": "test_execution",
+          "title": "Цифровая грамотность, технология программирования"
+        },
+        "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+        "identity": "c4de5a15afd84cdfd51c2fb952988a56f45e1dfbf39f820886aae60db288a270",
+        "plan_row": "p2:table1:r23",
+        "program": "rudn-pi",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "В/03.4",
+          "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+          "kind": "normative",
+          "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "test_execution"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "mandatory",
+        "semesters": [
+          2
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "version_control",
+              "parent": "software_quality"
+            },
+            {
+              "code": "software_quality",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": null,
+        "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+        "identity": "eb4a7a623393e8801457fedff4a2ed3604710c91938624622c93823f3de0a3e3",
+        "plan_row": null,
+        "program": "rudn-pi",
+        "requirement": {
+          "document": "ps-prog",
+          "function": "А/04.3",
+          "interpretation": "работать с системой управления версиями кода",
+          "kind": "normative",
+          "locator": "PDF p9, III §3.1.4",
+          "name": "Программист",
+          "role": "programmer",
+          "skill": "version_control"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "state": "absent"
+      }
+    ],
+    "system_analyst": [
+      {
+        "basis": {
+          "availability": {
+            "nn-rpis-plan-2025": "bytes_verified",
+            "nn-rpis-rpd-54": "bytes_verified",
+            "ps-sys": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-54",
+              "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+              "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+              "decision": "support_partial",
+              "function": "B/01.5",
+              "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A66:CY66",
+              "skill": "requirements_structure",
+              "title": "Программирование мобильных систем"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_structure",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-rpis-plan-2025",
+              "program": "nn-rpis",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+            },
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/01.5",
+              "interpretation": "выделять и формулировать требования из собранных исходных данных",
+              "kind": "normative",
+              "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_structure"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "nn-rpis",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-rpis-rpd-54",
+              "program": "nn-rpis",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "367н от 27.04.2023",
+              "id": "ps-sys",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+            }
+          },
+          "decision_id": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+          "element": {
+            "choice": "Б1.В.ДВ.02",
+            "choice_option": "Б1.В.ДВ.02.01",
+            "code": "Б1.В.ДВ.02.01",
+            "locator": "План!A66:CY66",
+            "scope": "choice",
+            "semesters": [
+              6
+            ],
+            "title": "Программирование мобильных систем"
+          },
+          "event": {
+            "basis_sha256": "cfbeea80587f406f186882643b130e795775759edd97a2cff6f296566260005e",
+            "key": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+            "review": "independent_document_sample",
+            "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+            "sequence": 11,
+            "status": "accepted"
+          },
+          "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+          "scope_matches": true
+        },
+        "choice": "Б1.В.ДВ.02",
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "requirements_structure",
+              "parent": "analysis"
+            },
+            {
+              "code": "analysis",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+          "cohort": 2025,
+          "content": "nn-rpis-rpd-54",
+          "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+          "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+          "decision": "support_partial",
+          "function": "B/01.5",
+          "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+          "plan": "nn-rpis-plan-2025",
+          "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+          "review": "independent_document_sample",
+          "role": "system_analyst",
+          "row": "План!A66:CY66",
+          "skill": "requirements_structure",
+          "title": "Программирование мобильных систем"
+        },
+        "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+        "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+        "plan_row": "План!A66:CY66",
+        "program": "nn-rpis",
+        "requirement": {
+          "document": "ps-sys",
+          "function": "B/01.5",
+          "interpretation": "выделять и формулировать требования из собранных исходных данных",
+          "kind": "normative",
+          "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+          "name": "Системный аналитик",
+          "role": "system_analyst",
+          "skill": "requirements_structure"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "choice",
+        "semesters": [
+          6
+        ],
+        "state": "reasoned"
+      },
+      {
+        "basis": {
+          "availability": {
+            "nn-rpis-plan-2025": "bytes_verified",
+            "nn-rpis-rpd-0": "bytes_verified",
+            "ps-sys": "bytes_verified"
+          },
+          "chain": {
+            "claim": {
+              "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-0",
+              "content_locator": "PDF pp2–5, разделы 2 и 4",
+              "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+              "decision": "rejected",
+              "function": "B/05.5",
+              "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A37:CY37",
+              "skill": "requirements_agreement",
+              "title": "Теория систем и системный анализ"
+            },
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_agreement",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "corroboration": null,
+            "plan": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-rpis-plan-2025",
+              "program": "nn-rpis",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+            },
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/05.5",
+              "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+              "kind": "normative",
+              "locator": "III §3.2.5, трудовые действия",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_agreement"
+            },
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "nn-rpis",
+            "teaching": {
+              "cohort": "2025",
+              "edition": "2025",
+              "id": "nn-rpis-rpd-0",
+              "program": "nn-rpis",
+              "publisher": "ННГУ им. Н. И. Лобачевского",
+              "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+            },
+            "work": {
+              "cohort": null,
+              "edition": "367н от 27.04.2023",
+              "id": "ps-sys",
+              "program": "work",
+              "publisher": "Минтруд России",
+              "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+            }
+          },
+          "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+          "element": {
+            "choice": null,
+            "choice_option": null,
+            "code": "Б1.В.01",
+            "locator": "План!A37:CY37",
+            "scope": "plan_required",
+            "semesters": [
+              8
+            ],
+            "title": "Теория систем и системный анализ"
+          },
+          "event": {
+            "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+            "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+            "review": "independent_document_sample",
+            "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+            "sequence": 12,
+            "status": "accepted"
+          },
+          "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+          "scope_matches": true
+        },
+        "choice": null,
+        "classification": {
+          "id": "career-skills",
+          "lineage": [
+            {
+              "code": "requirements_agreement",
+              "parent": "analysis"
+            },
+            {
+              "code": "analysis",
+              "parent": "engineering"
+            },
+            {
+              "code": "engineering",
+              "parent": null
+            }
+          ],
+          "version": "v1"
+        },
+        "cohort": 2025,
+        "content": {
+          "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+          "cohort": 2025,
+          "content": "nn-rpis-rpd-0",
+          "content_locator": "PDF pp2–5, разделы 2 и 4",
+          "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+          "decision": "rejected",
+          "function": "B/05.5",
+          "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+          "plan": "nn-rpis-plan-2025",
+          "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+          "review": "independent_document_sample",
+          "role": "system_analyst",
+          "row": "План!A37:CY37",
+          "skill": "requirements_agreement",
+          "title": "Теория систем и системный анализ"
+        },
+        "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+        "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+        "plan_row": "План!A37:CY37",
+        "program": "nn-rpis",
+        "requirement": {
+          "document": "ps-sys",
+          "function": "B/05.5",
+          "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+          "kind": "normative",
+          "locator": "III §3.2.5, трудовые действия",
+          "name": "Системный аналитик",
+          "role": "system_analyst",
+          "skill": "requirements_agreement"
+        },
+        "rule": "curated-skill-and-scope-v4",
+        "scope": "plan_required",
+        "semesters": [
+          8
+        ],
+        "state": "rejected"
+      }
+    ]
+  },
+  "routes": {
+    "both": {
+      "forward": {
+        "career": [],
+        "excluded": [],
+        "route_status": [
+          "incompatible"
+        ]
+      },
+      "reverse": {
+        "career": [],
+        "excluded": [],
+        "route_status": [
+          "incompatible"
+        ]
+      }
+    },
+    "java": {
+      "forward": {
+        "career": [
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "test_execution",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "61540aff8c8f294b022ebc04b8b0d14f59e952acbdafbc7057d35af30f8ae8ca",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-prog",
+              "function": "В/03.4",
+              "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+              "kind": "normative",
+              "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "test_execution"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "version_control",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "fbda6c31e513f0ad8ea0edaaea876e323c09fcf5425f7253e9a7b0ae1f9782ab",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-prog",
+              "function": "А/04.3",
+              "interpretation": "работать с системой управления версиями кода",
+              "kind": "normative",
+              "locator": "PDF p9, III §3.1.4",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "version_control"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-0": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-0",
+                  "content_locator": "PDF pp2–5, разделы 2 и 4",
+                  "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                  "decision": "rejected",
+                  "function": "B/05.5",
+                  "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A37:CY37",
+                  "skill": "requirements_agreement",
+                  "title": "Теория систем и системный анализ"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_agreement",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/05.5",
+                  "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                  "kind": "normative",
+                  "locator": "III §3.2.5, трудовые действия",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_agreement"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-0",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "element": {
+                "choice": null,
+                "choice_option": null,
+                "code": "Б1.В.01",
+                "locator": "План!A37:CY37",
+                "scope": "plan_required",
+                "semesters": [
+                  8
+                ],
+                "title": "Теория систем и системный анализ"
+              },
+              "event": {
+                "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+                "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+                "review": "independent_document_sample",
+                "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+                "sequence": 12,
+                "status": "accepted"
+              },
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "scope_matches": true
+            },
+            "choice": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_agreement",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-0",
+              "content_locator": "PDF pp2–5, разделы 2 и 4",
+              "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+              "decision": "rejected",
+              "function": "B/05.5",
+              "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A37:CY37",
+              "skill": "requirements_agreement",
+              "title": "Теория систем и системный анализ"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+            "plan_row": "План!A37:CY37",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/05.5",
+              "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+              "kind": "normative",
+              "locator": "III §3.2.5, трудовые действия",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_agreement"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "plan_required",
+            "semesters": [
+              8
+            ],
+            "state": "rejected"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "titrimetry",
+                  "parent": "laboratory"
+                },
+                {
+                  "code": "laboratory",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "1d6d2be80c8432305909fd5c9fa7d311f11737977b716dc8964ab3020fddad0a",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-chem",
+              "function": "B/02.3",
+              "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+              "kind": "qualification",
+              "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+              "name": "Лаборант химического анализа в металлургии",
+              "role": "chemical_lab",
+              "skill": "titrimetry"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "lab_readiness",
+                  "parent": "laboratory"
+                },
+                {
+                  "code": "laboratory",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "49b0f80f4fcabedf5ff7508415231caeb6fc3aae19f9449f463c5875cd3ce780",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-chem",
+              "function": "B/01.3",
+              "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+              "kind": "qualification",
+              "locator": "PDF pp1–3, B/01.3",
+              "name": "Лаборант химического анализа в металлургии",
+              "role": "chemical_lab",
+              "skill": "lab_readiness"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          }
+        ],
+        "excluded": [
+          "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add"
+        ],
+        "route_status": [
+          "locally_compatible"
+        ]
+      },
+      "reverse": {
+        "career": [
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-0": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-0",
+                  "content_locator": "PDF pp2–5, разделы 2 и 4",
+                  "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                  "decision": "rejected",
+                  "function": "B/05.5",
+                  "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A37:CY37",
+                  "skill": "requirements_agreement",
+                  "title": "Теория систем и системный анализ"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_agreement",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/05.5",
+                  "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                  "kind": "normative",
+                  "locator": "III §3.2.5, трудовые действия",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_agreement"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-0",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "element": {
+                "choice": null,
+                "choice_option": null,
+                "code": "Б1.В.01",
+                "locator": "План!A37:CY37",
+                "scope": "plan_required",
+                "semesters": [
+                  8
+                ],
+                "title": "Теория систем и системный анализ"
+              },
+              "event": {
+                "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+                "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+                "review": "independent_document_sample",
+                "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+                "sequence": 12,
+                "status": "accepted"
+              },
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "scope_matches": true
+            },
+            "choice": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_agreement",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-0",
+              "content_locator": "PDF pp2–5, разделы 2 и 4",
+              "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+              "decision": "rejected",
+              "function": "B/05.5",
+              "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A37:CY37",
+              "skill": "requirements_agreement",
+              "title": "Теория систем и системный анализ"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+            "plan_row": "План!A37:CY37",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/05.5",
+              "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+              "kind": "normative",
+              "locator": "III §3.2.5, трудовые действия",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_agreement"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "plan_required",
+            "semesters": [
+              8
+            ],
+            "state": "rejected"
+          }
+        ],
+        "excluded": [
+          "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add"
+        ],
+        "route_status": [
+          "locally_compatible"
+        ]
+      }
+    },
+    "mobile": {
+      "forward": {
+        "career": [
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "test_execution",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "61540aff8c8f294b022ebc04b8b0d14f59e952acbdafbc7057d35af30f8ae8ca",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-prog",
+              "function": "В/03.4",
+              "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+              "kind": "normative",
+              "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "test_execution"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "version_control",
+                  "parent": "software_quality"
+                },
+                {
+                  "code": "software_quality",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "fbda6c31e513f0ad8ea0edaaea876e323c09fcf5425f7253e9a7b0ae1f9782ab",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-prog",
+              "function": "А/04.3",
+              "interpretation": "работать с системой управления версиями кода",
+              "kind": "normative",
+              "locator": "PDF p9, III §3.1.4",
+              "name": "Программист",
+              "role": "programmer",
+              "skill": "version_control"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-54": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-54",
+                  "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+                  "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+                  "decision": "support_partial",
+                  "function": "B/01.5",
+                  "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A66:CY66",
+                  "skill": "requirements_structure",
+                  "title": "Программирование мобильных систем"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_structure",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/01.5",
+                  "interpretation": "выделять и формулировать требования из собранных исходных данных",
+                  "kind": "normative",
+                  "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_structure"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-54",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+              "element": {
+                "choice": "Б1.В.ДВ.02",
+                "choice_option": "Б1.В.ДВ.02.01",
+                "code": "Б1.В.ДВ.02.01",
+                "locator": "План!A66:CY66",
+                "scope": "choice",
+                "semesters": [
+                  6
+                ],
+                "title": "Программирование мобильных систем"
+              },
+              "event": {
+                "basis_sha256": "cfbeea80587f406f186882643b130e795775759edd97a2cff6f296566260005e",
+                "key": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+                "review": "independent_document_sample",
+                "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+                "sequence": 11,
+                "status": "accepted"
+              },
+              "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+              "scope_matches": true
+            },
+            "choice": "Б1.В.ДВ.02",
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_structure",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-54",
+              "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+              "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+              "decision": "support_partial",
+              "function": "B/01.5",
+              "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A66:CY66",
+              "skill": "requirements_structure",
+              "title": "Программирование мобильных систем"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+            "original_state": "reasoned",
+            "plan_row": "План!A66:CY66",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/01.5",
+              "interpretation": "выделять и формулировать требования из собранных исходных данных",
+              "kind": "normative",
+              "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_structure"
+            },
+            "route_applicability": "selected_local",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "choice",
+            "semesters": [
+              6
+            ],
+            "state": "reasoned"
+          },
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-0": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-0",
+                  "content_locator": "PDF pp2–5, разделы 2 и 4",
+                  "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                  "decision": "rejected",
+                  "function": "B/05.5",
+                  "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A37:CY37",
+                  "skill": "requirements_agreement",
+                  "title": "Теория систем и системный анализ"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_agreement",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/05.5",
+                  "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                  "kind": "normative",
+                  "locator": "III §3.2.5, трудовые действия",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_agreement"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-0",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "element": {
+                "choice": null,
+                "choice_option": null,
+                "code": "Б1.В.01",
+                "locator": "План!A37:CY37",
+                "scope": "plan_required",
+                "semesters": [
+                  8
+                ],
+                "title": "Теория систем и системный анализ"
+              },
+              "event": {
+                "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+                "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+                "review": "independent_document_sample",
+                "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+                "sequence": 12,
+                "status": "accepted"
+              },
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "scope_matches": true
+            },
+            "choice": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_agreement",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-0",
+              "content_locator": "PDF pp2–5, разделы 2 и 4",
+              "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+              "decision": "rejected",
+              "function": "B/05.5",
+              "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A37:CY37",
+              "skill": "requirements_agreement",
+              "title": "Теория систем и системный анализ"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+            "plan_row": "План!A37:CY37",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/05.5",
+              "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+              "kind": "normative",
+              "locator": "III §3.2.5, трудовые действия",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_agreement"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "plan_required",
+            "semesters": [
+              8
+            ],
+            "state": "rejected"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "titrimetry",
+                  "parent": "laboratory"
+                },
+                {
+                  "code": "laboratory",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "1d6d2be80c8432305909fd5c9fa7d311f11737977b716dc8964ab3020fddad0a",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-chem",
+              "function": "B/02.3",
+              "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+              "kind": "qualification",
+              "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+              "name": "Лаборант химического анализа в металлургии",
+              "role": "chemical_lab",
+              "skill": "titrimetry"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          },
+          {
+            "basis": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "lab_readiness",
+                  "parent": "laboratory"
+                },
+                {
+                  "code": "laboratory",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": null,
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "49b0f80f4fcabedf5ff7508415231caeb6fc3aae19f9449f463c5875cd3ce780",
+            "plan_row": null,
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-chem",
+              "function": "B/01.3",
+              "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+              "kind": "qualification",
+              "locator": "PDF pp1–3, B/01.3",
+              "name": "Лаборант химического анализа в металлургии",
+              "role": "chemical_lab",
+              "skill": "lab_readiness"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "state": "absent"
+          }
+        ],
+        "excluded": [],
+        "route_status": [
+          "locally_compatible"
+        ]
+      },
+      "reverse": {
+        "career": [
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-54": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-54",
+                  "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+                  "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+                  "decision": "support_partial",
+                  "function": "B/01.5",
+                  "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A66:CY66",
+                  "skill": "requirements_structure",
+                  "title": "Программирование мобильных систем"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_structure",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/01.5",
+                  "interpretation": "выделять и формулировать требования из собранных исходных данных",
+                  "kind": "normative",
+                  "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_structure"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-54",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+              "element": {
+                "choice": "Б1.В.ДВ.02",
+                "choice_option": "Б1.В.ДВ.02.01",
+                "code": "Б1.В.ДВ.02.01",
+                "locator": "План!A66:CY66",
+                "scope": "choice",
+                "semesters": [
+                  6
+                ],
+                "title": "Программирование мобильных систем"
+              },
+              "event": {
+                "basis_sha256": "cfbeea80587f406f186882643b130e795775759edd97a2cff6f296566260005e",
+                "key": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+                "review": "independent_document_sample",
+                "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+                "sequence": 11,
+                "status": "accepted"
+              },
+              "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+              "scope_matches": true
+            },
+            "choice": "Б1.В.ДВ.02",
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_structure",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-54",
+              "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+              "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+              "decision": "support_partial",
+              "function": "B/01.5",
+              "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A66:CY66",
+              "skill": "requirements_structure",
+              "title": "Программирование мобильных систем"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+            "original_state": "reasoned",
+            "plan_row": "План!A66:CY66",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/01.5",
+              "interpretation": "выделять и формулировать требования из собранных исходных данных",
+              "kind": "normative",
+              "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_structure"
+            },
+            "route_applicability": "selected_local",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "choice",
+            "semesters": [
+              6
+            ],
+            "state": "reasoned"
+          },
+          {
+            "basis": {
+              "availability": {
+                "nn-rpis-plan-2025": "bytes_verified",
+                "nn-rpis-rpd-0": "bytes_verified",
+                "ps-sys": "bytes_verified"
+              },
+              "chain": {
+                "claim": {
+                  "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                  "cohort": 2025,
+                  "content": "nn-rpis-rpd-0",
+                  "content_locator": "PDF pp2–5, разделы 2 и 4",
+                  "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                  "decision": "rejected",
+                  "function": "B/05.5",
+                  "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                  "plan": "nn-rpis-plan-2025",
+                  "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                  "review": "independent_document_sample",
+                  "role": "system_analyst",
+                  "row": "План!A37:CY37",
+                  "skill": "requirements_agreement",
+                  "title": "Теория систем и системный анализ"
+                },
+                "classification": {
+                  "id": "career-skills",
+                  "lineage": [
+                    {
+                      "code": "requirements_agreement",
+                      "parent": "analysis"
+                    },
+                    {
+                      "code": "analysis",
+                      "parent": "engineering"
+                    },
+                    {
+                      "code": "engineering",
+                      "parent": null
+                    }
+                  ],
+                  "version": "v1"
+                },
+                "corroboration": null,
+                "plan": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-plan-2025",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+                },
+                "requirement": {
+                  "document": "ps-sys",
+                  "function": "B/05.5",
+                  "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                  "kind": "normative",
+                  "locator": "III §3.2.5, трудовые действия",
+                  "name": "Системный аналитик",
+                  "role": "system_analyst",
+                  "skill": "requirements_agreement"
+                },
+                "rule": "curated-skill-and-scope-v4",
+                "scope": "nn-rpis",
+                "teaching": {
+                  "cohort": "2025",
+                  "edition": "2025",
+                  "id": "nn-rpis-rpd-0",
+                  "program": "nn-rpis",
+                  "publisher": "ННГУ им. Н. И. Лобачевского",
+                  "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+                },
+                "work": {
+                  "cohort": null,
+                  "edition": "367н от 27.04.2023",
+                  "id": "ps-sys",
+                  "program": "work",
+                  "publisher": "Минтруд России",
+                  "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+                }
+              },
+              "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "element": {
+                "choice": null,
+                "choice_option": null,
+                "code": "Б1.В.01",
+                "locator": "План!A37:CY37",
+                "scope": "plan_required",
+                "semesters": [
+                  8
+                ],
+                "title": "Теория систем и системный анализ"
+              },
+              "event": {
+                "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+                "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+                "review": "independent_document_sample",
+                "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+                "sequence": 12,
+                "status": "accepted"
+              },
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "scope_matches": true
+            },
+            "choice": null,
+            "classification": {
+              "id": "career-skills",
+              "lineage": [
+                {
+                  "code": "requirements_agreement",
+                  "parent": "analysis"
+                },
+                {
+                  "code": "analysis",
+                  "parent": "engineering"
+                },
+                {
+                  "code": "engineering",
+                  "parent": null
+                }
+              ],
+              "version": "v1"
+            },
+            "cohort": 2025,
+            "content": {
+              "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+              "cohort": 2025,
+              "content": "nn-rpis-rpd-0",
+              "content_locator": "PDF pp2–5, разделы 2 и 4",
+              "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+              "decision": "rejected",
+              "function": "B/05.5",
+              "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+              "plan": "nn-rpis-plan-2025",
+              "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+              "review": "independent_document_sample",
+              "role": "system_analyst",
+              "row": "План!A37:CY37",
+              "skill": "requirements_agreement",
+              "title": "Теория систем и системный анализ"
+            },
+            "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+            "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+            "plan_row": "План!A37:CY37",
+            "program": "nn-rpis",
+            "requirement": {
+              "document": "ps-sys",
+              "function": "B/05.5",
+              "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+              "kind": "normative",
+              "locator": "III §3.2.5, трудовые действия",
+              "name": "Системный аналитик",
+              "role": "system_analyst",
+              "skill": "requirements_agreement"
+            },
+            "route_applicability": "independent",
+            "rule": "curated-skill-and-scope-v4",
+            "scope": "plan_required",
+            "semesters": [
+              8
+            ],
+            "state": "rejected"
+          }
+        ],
+        "excluded": [],
+        "route_status": [
+          "locally_compatible"
+        ]
+      }
+    }
+  }
+}

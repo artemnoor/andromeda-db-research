@@ -1,0 +1,253 @@
+{
+  "calculated": {
+    "additional_noncredit": [],
+    "basis": "publisher_counted_markers",
+    "by_semester": {
+      "1": {
+        "credits": 31,
+        "hours": 1116
+      },
+      "2": {
+        "credits": 29,
+        "hours": 1044
+      },
+      "3": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "4": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "5": {
+        "credits": 30,
+        "hours": 1164
+      },
+      "6": {
+        "credits": 30,
+        "hours": 1156
+      },
+      "7": {
+        "credits": 30,
+        "hours": 1080
+      },
+      "8": {
+        "credits": 30,
+        "hours": 1080
+      }
+    },
+    "plan_metrics": {
+      "credits": {
+        "known_subtotal": 240,
+        "observed_counts": {
+          "known": 45,
+          "not_applicable": 1
+        },
+        "status": "complete",
+        "value": 240
+      },
+      "hours": {
+        "known_subtotal": 8968,
+        "observed_counts": {
+          "known": 46
+        },
+        "status": "complete",
+        "value": 8968
+      }
+    },
+    "plan_sum": {
+      "credits": 240,
+      "hours": 8968
+    },
+    "semester_metrics": {
+      "1": {
+        "credits": {
+          "known_subtotal": 31,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 31
+        },
+        "hours": {
+          "known_subtotal": 1116,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 1116
+        }
+      },
+      "2": {
+        "credits": {
+          "known_subtotal": 29,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 29
+        },
+        "hours": {
+          "known_subtotal": 1044,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 1044
+        }
+      },
+      "3": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 8,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "4": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 9,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 10
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "5": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 8,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1164,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 1164
+        }
+      },
+      "6": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1156,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 1156
+        }
+      },
+      "7": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 7
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      },
+      "8": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 3
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": 1080,
+          "observed_counts": {
+            "known": 3
+          },
+          "status": "complete",
+          "value": 1080
+        }
+      }
+    },
+    "unknown_groups": [],
+    "unknown_items": []
+  },
+  "comparison": {
+    "code_checked": 77,
+    "code_equal": 77,
+    "counted_checked": 77,
+    "counted_equal": 77,
+    "credits_by_semester_checked": 77,
+    "credits_by_semester_equal": 77,
+    "credits_checked": 77,
+    "credits_equal": 77,
+    "forms_checked": 77,
+    "forms_equal": 77,
+    "hours_by_semester_checked": 77,
+    "hours_by_semester_equal": 77,
+    "hours_checked": 77,
+    "hours_equal": 77,
+    "leaf_checked": 77,
+    "leaf_equal": 77,
+    "matched_indexed_coordinates": 77,
+    "semesters_checked": 77,
+    "semesters_equal": 77,
+    "title_checked": 77,
+    "title_equal": 77
+  },
+  "data_digest": "9297d65fd7dec96e1b849b7ed6c1614a17c7a1c178ce0614215c20b81c1284fe",
+  "deviations": [],
+  "document": "tusur-pe-2020",
+  "indexed_denominator": 77,
+  "known_limits": [],
+  "leaf_denominator": 62,
+  "machine_ms": 6901.296,
+  "manual_row_corrections": 0,
+  "missing": [],
+  "rows": {
+    "choice": 6,
+    "header": 28,
+    "item": 62
+  },
+  "source_sha256": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9"
+}

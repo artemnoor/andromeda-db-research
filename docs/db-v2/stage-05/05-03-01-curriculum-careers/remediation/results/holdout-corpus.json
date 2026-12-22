@@ -1,0 +1,33 @@
+{
+  "career_states": {
+    "absent": 23,
+    "reasoned": 1
+  },
+  "document_rows": [
+    {
+      "document": "tusur-pe-2023",
+      "items": 65,
+      "occurrences": 96,
+      "rows": 88
+    },
+    {
+      "document": "tusur-pe-2021",
+      "items": 62,
+      "occurrences": 96,
+      "rows": 86
+    },
+    {
+      "document": "tusur-pe-2020",
+      "items": 62,
+      "occurrences": 97,
+      "rows": 96
+    },
+    {
+      "document": "tusur-econ-2023",
+      "items": 69,
+      "occurrences": 104,
+      "rows": 92
+    }
+  ],
+  "programs": 2
+}

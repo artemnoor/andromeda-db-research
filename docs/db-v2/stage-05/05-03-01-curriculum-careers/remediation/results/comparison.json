@@ -1,0 +1,136 @@
+{
+  "base": {
+    "full_editions": 22,
+    "full_files": 16,
+    "occurrences": 2043,
+    "occurrences_with_control": 1812,
+    "outline_editions": 1,
+    "path_digest": "1f86c83f41dc5fe7431a314739b3c61ec008757391649e3fd3f47b049fffe64f",
+    "record_types": {
+      "choice": 87,
+      "header": 328,
+      "item": 1522,
+      "option_bundle": 8,
+      "public_outline": 80,
+      "published_course_total": 8
+    },
+    "records": 2033,
+    "semantic": "c1d37053764509e30278d60941afa412499521e0f5c752ae9c3118910bd91537",
+    "states": {
+      "absent": 131,
+      "reasoned": 6,
+      "rejected": 1
+    }
+  },
+  "baseline_product_elapsed_seconds": 773.53,
+  "corrected": {
+    "full_editions": 22,
+    "full_files": 16,
+    "occurrences": 2043,
+    "occurrences_with_control": 1765,
+    "outline_editions": 1,
+    "path_digest": "487ba4731fd85c56e35efe892c877fc04b1f04f29a278a6609e288fb06d03ca5",
+    "record_types": {
+      "choice": 87,
+      "continuation": 6,
+      "header": 322,
+      "item": 1522,
+      "option_bundle": 8,
+      "public_outline": 80,
+      "published_course_total": 8
+    },
+    "records": 2033,
+    "semantic": "7ba63d99ee65e20e2bffbc4d14e4140fb755ab535baae5f1b49753d5132f7cc0",
+    "states": {
+      "absent": 131,
+      "reasoned": 6,
+      "rejected": 1
+    }
+  },
+  "corrected_original_program_count": 11,
+  "direct_and_db_scenario_digests_equal": true,
+  "holdout": {
+    "career_states": {
+      "absent": 23,
+      "reasoned": 1
+    },
+    "document_rows": [
+      {
+        "document": "tusur-pe-2023",
+        "items": 65,
+        "occurrences": 96,
+        "rows": 88
+      },
+      {
+        "document": "tusur-pe-2021",
+        "items": 62,
+        "occurrences": 96,
+        "rows": 86
+      },
+      {
+        "document": "tusur-pe-2020",
+        "items": 62,
+        "occurrences": 97,
+        "rows": 96
+      },
+      {
+        "document": "tusur-econ-2023",
+        "items": 69,
+        "occurrences": 104,
+        "rows": 92
+      }
+    ],
+    "programs": 2
+  },
+  "metric_statuses": {
+    "equal": 302,
+    "incomplete": 94
+  },
+  "new_release_count": 1,
+  "new_semantics": "separate holdout corpus",
+  "old_program_count": 11,
+  "original_release_count": 5,
+  "original_role_pair_count": 138,
+  "postgres": "16.12",
+  "preceding_clean_repeat": "5bf1573f96a13d0024d48f0b45ea60077e4d6b28",
+  "product": "2ce3966f9b9c5c44b888082d667a570022b84d96",
+  "product_elapsed_seconds": 819.7,
+  "product_tree": "ef0e8b4a2bb3588e439d13d131e818257e7d3b74",
+  "release_comparison": {
+    "bm": {
+      "corrected": "7e52729dabafabe9dce50255d1fa3932c401300fa27a7aebc3a3e25f5e3fcbb1",
+      "initial": "128e3425fbf0c4fe3d994c5663d04fd3d4cec08b0531692e424720324a235a10",
+      "prior_remediation": "7e52729dabafabe9dce50255d1fa3932c401300fa27a7aebc3a3e25f5e3fcbb1",
+      "repeated_equal": true
+    },
+    "it": {
+      "corrected": "ea693f667571ea6ac15fa30391a8332a2a59ce41f9d277daa1eae8dc900f5ead",
+      "initial": "5c316a022606848f45db9f4647e945df0b2372a191d7933163b42e563221e677",
+      "prior_remediation": "ea693f667571ea6ac15fa30391a8332a2a59ce41f9d277daa1eae8dc900f5ead",
+      "repeated_equal": true
+    },
+    "nn": {
+      "corrected": "b78729ff6789660996dbe72a956bd6160853708f765b88a898b5c8066a0010fd",
+      "initial": "7ab2dd26ab91216f15f7bb68121b190f92f8067ea8f24c87940819f889f3055f",
+      "prior_remediation": "b78729ff6789660996dbe72a956bd6160853708f765b88a898b5c8066a0010fd",
+      "repeated_equal": true
+    },
+    "rudn": {
+      "corrected": "a6946026b48f2ee495efd334b047bc369a6d759efa45b6ca6db562f86c924644",
+      "initial": "b2d282a2b780c66d3c4330896cb2f6a7232edf78bb740f85a1d165bc13a36c44",
+      "prior_remediation": "a6946026b48f2ee495efd334b047bc369a6d759efa45b6ca6db562f86c924644",
+      "repeated_equal": true
+    },
+    "tsu": {
+      "corrected": "be8d02dda2d7873ca0b6fa46f69da198bde9f2bc6347098cb6492a1c7e1127ed",
+      "initial": "775de35a41fa8556b2f482d72ec3d0990009c2e16c7abb3a81d83407c38e1f1a",
+      "prior_remediation": "be8d02dda2d7873ca0b6fa46f69da198bde9f2bc6347098cb6492a1c7e1127ed",
+      "repeated_equal": true
+    }
+  },
+  "research": "c90e2b18522ce9a78a59320b34b2d1746bf6f440",
+  "research_tree": "54e934284130e95b7479f9fa963e8d41be1451e2",
+  "same_original_audit_bytes_across_fresh_remediation_clones": true,
+  "sdk": "0.3.0.dev10",
+  "wheel_sha": "4c5dd01f234e37269a472ac21833c1f058d5c2157591bade5ef8cec2766ba146"
+}

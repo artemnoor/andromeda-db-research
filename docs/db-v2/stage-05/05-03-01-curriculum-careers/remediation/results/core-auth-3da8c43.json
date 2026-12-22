@@ -1,0 +1,22 @@
+{
+  "adapter_foreign_denied": true,
+  "adapter_invalid_denied": true,
+  "adapter_wrong_operation_denied": true,
+  "all_tables_unchanged": 147,
+  "direct_anchor_delete_denied": true,
+  "direct_anchor_insert_denied": true,
+  "direct_anchor_read_denied": true,
+  "direct_anchor_update_denied": true,
+  "direct_head_delete_denied": true,
+  "direct_head_insert_denied": true,
+  "direct_head_read_denied": true,
+  "direct_head_update_denied": true,
+  "direct_receipt_delete_denied": true,
+  "direct_receipt_insert_denied": true,
+  "direct_receipt_read_denied": true,
+  "direct_receipt_update_denied": true,
+  "foreign_anchor_denied": true,
+  "foreign_heads_denied": true,
+  "foreign_seal_denied": true,
+  "valid_replay_equal": true
+}

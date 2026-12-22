@@ -1,0 +1,26 @@
+{
+  "bmstu_pdf": {
+    "digest": "7d073ad1ab279022fe62ac2265a211e0efdb2b5af9a04191e6fa7cab61457a89",
+    "machine_ms": 4568.361,
+    "rows": {
+      "excluded_page": 14
+    }
+  },
+  "itmo_grid": {
+    "error": "InvalidFileException",
+    "machine_ms": 0.008
+  },
+  "plx": {
+    "error": "InvalidFileException",
+    "machine_ms": 0.025
+  },
+  "rudn_pdf": {
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "machine_ms": 4396.056,
+    "rows": {}
+  },
+  "tsu_pdf": {
+    "error": "ValueError",
+    "machine_ms": 2326.689
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "adapted": {
+    "rudn-fresh-2026": {
+      "control_occurrences": 0,
+      "digest": "3c1a31f75d666ffc059953db8d9c2566becc7e71de738f1c0a7ae1cbfe240a7f",
+      "rows": {
+        "choice": 10,
+        "header": 16,
+        "item": 88,
+        "option_bundle": 4
+      },
+      "sha256": "360f56c0bffcb2fd1e2d10d9c525e6c3c9ff29ba98e7255c19e32232f630b78a"
+    },
+    "rudn-pi-plan-2025": {
+      "control_occurrences": 0,
+      "digest": "1821fa3753d47e25fedbbf79ed7115f0b789b1a67612a3b126a47dd18719f7a0",
+      "rows": {
+        "choice": 8,
+        "header": 17,
+        "item": 85,
+        "option_bundle": 4
+      },
+      "sha256": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb"
+    }
+  },
+  "frozen": {
+    "bmstu_pdf": {
+      "digest": "ce7914e97ddb1b497c328360a0a56cfa83f77f03d1472d7b12968c3de0d3d29c",
+      "machine_ms": 4030.78,
+      "rows": {
+        "excluded_page": 4
+      }
+    },
+    "itmo_grid": {
+      "error": "InvalidFileException",
+      "machine_ms": 0.023
+    },
+    "plx": {
+      "error": "InvalidFileException",
+      "machine_ms": 0.026
+    }
+  },
+  "frozen_sha": "dec2e92e754961ad223ac2606e04aeadc00ad6b5"
+}

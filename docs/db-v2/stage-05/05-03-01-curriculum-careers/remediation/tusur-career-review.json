@@ -433,19 +433,19 @@
     "plan": {
       "file_id": "tusur-pe-2023",
       "pages": 14,
-      "path": "D:/db2ac513/rem0531-holdout/tusur-pe-2023.pdf",
+      "path": "tusur-pe-2023.pdf",
       "sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993"
     },
     "rpd": {
       "file_id": "tusur-pe-rpd-technology-2023",
       "pages": 19,
-      "path": "D:/db2ac513/rem0531-holdout/tusur-pe-rpd-technology-2023.pdf",
+      "path": "tusur-pe-rpd-technology-2023.pdf",
       "sha256": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c"
     },
     "standard": {
       "file_id": "ps-prog",
       "pages": 26,
-      "path": "D:/db2ac513/curr0531-input/raw/ps-prog.pdf",
+      "path": "ps-prog.pdf",
       "sha256": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3"
     }
   }

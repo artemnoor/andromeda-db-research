@@ -1,0 +1,2490 @@
+{
+  "calculated": {
+    "additional_noncredit": [],
+    "basis": "publisher_counted_markers",
+    "by_semester": {
+      "1": {
+        "credits": 31,
+        "hours": null
+      },
+      "2": {
+        "credits": 29,
+        "hours": null
+      },
+      "3": {
+        "credits": 30,
+        "hours": null
+      },
+      "4": {
+        "credits": 30,
+        "hours": null
+      },
+      "5": {
+        "credits": 30,
+        "hours": null
+      },
+      "6": {
+        "credits": 30,
+        "hours": null
+      },
+      "7": {
+        "credits": 30,
+        "hours": null
+      },
+      "8": {
+        "credits": 30,
+        "hours": null
+      }
+    },
+    "plan_metrics": {
+      "credits": {
+        "known_subtotal": 240,
+        "observed_counts": {
+          "known": 45,
+          "not_applicable": 1
+        },
+        "status": "complete",
+        "value": 240
+      },
+      "hours": {
+        "known_subtotal": 8968,
+        "observed_counts": {
+          "known": 46
+        },
+        "status": "complete",
+        "value": 8968
+      }
+    },
+    "plan_sum": {
+      "credits": 240,
+      "hours": 8968
+    },
+    "semester_metrics": {
+      "1": {
+        "credits": {
+          "known_subtotal": 31,
+          "observed_counts": {
+            "known": 9
+          },
+          "status": "complete",
+          "value": 31
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 9
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "2": {
+        "credits": {
+          "known_subtotal": 29,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 29
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 8
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "3": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 8
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "4": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 9,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 10
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "5": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 8
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 8
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "6": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7,
+            "not_applicable": 1
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 8
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "7": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 7
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 7
+          },
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "8": {
+        "credits": {
+          "known_subtotal": 30,
+          "observed_counts": {
+            "known": 3
+          },
+          "status": "complete",
+          "value": 30
+        },
+        "hours": {
+          "known_subtotal": null,
+          "observed_counts": {
+            "unknown": 3
+          },
+          "status": "unknown",
+          "value": null
+        }
+      }
+    },
+    "unknown_groups": [],
+    "unknown_items": []
+  },
+  "comparison": {
+    "code_checked": 77,
+    "code_equal": 57,
+    "counted_checked": 77,
+    "counted_equal": 77,
+    "credits_by_semester_checked": 77,
+    "credits_by_semester_equal": 77,
+    "credits_checked": 77,
+    "credits_equal": 77,
+    "forms_checked": 77,
+    "forms_equal": 77,
+    "hours_by_semester_checked": 77,
+    "hours_by_semester_equal": 2,
+    "hours_checked": 77,
+    "hours_equal": 77,
+    "leaf_checked": 77,
+    "leaf_equal": 77,
+    "matched_indexed_coordinates": 77,
+    "semesters_checked": 77,
+    "semesters_equal": 69,
+    "title_checked": 77,
+    "title_equal": 77
+  },
+  "data_digest": "9a3c062ce4ea19bf7b2137098d0a0825bffc5595623d866da4c7084a06998b1c",
+  "deviations": [
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01",
+      "expected": [
+        324,
+        108,
+        108,
+        216,
+        180,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r6"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.01",
+      "expected": [
+        108,
+        108,
+        108,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r7"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.02",
+      "expected": [
+        144,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r8"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.03",
+      "expected": [
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r9"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.04",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r10"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.05",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r11"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.01.06",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        72,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r12"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.02",
+      "expected": [
+        432,
+        468,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r13"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.02.01",
+      "expected": [
+        216,
+        216,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r14"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.02.02",
+      "expected": [
+        216,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r15"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.02.03",
+      "expected": [
+        null,
+        252,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r16"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03",
+      "expected": [
+        252,
+        216,
+        612,
+        288,
+        288,
+        252,
+        108,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r17"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.01",
+      "expected": [
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r18"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.02",
+      "expected": [
+        null,
+        null,
+        144,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r19"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        108,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r20"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.04",
+      "expected": [
+        null,
+        144,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r21"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.05",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        180,
+        108,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r22"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.06",
+      "expected": [
+        null,
+        null,
+        null,
+        144,
+        108,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r23"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.07",
+      "expected": [
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r24"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.08",
+      "expected": [
+        null,
+        72,
+        180,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r25"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.09",
+      "expected": [
+        180,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r26"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.10",
+      "expected": [
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r27"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.03.11",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r28"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.04",
+      "expected": [
+        36,
+        36,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r29"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.О.04.01",
+      "expected": [
+        36,
+        36,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r30"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r33"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": false,
+      "locator": "p3:table1:r33"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p3:table1:r34"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": false,
+      "locator": "p3:table1:r34"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 1",
+      "code": "Б1.В.01.ДВ.01.01",
+      "expected": "Б1.В.01.ДВ.01.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p3:table1:r35"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.01",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r35"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.01",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p3:table1:r35"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 2",
+      "code": "Б1.В.01.ДВ.01.02",
+      "expected": "Б1.В.01.ДВ.01.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p3:table1:r36"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.02",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r36"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.02",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p3:table1:r36"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 3",
+      "code": "Б1.В.01.ДВ.01.03",
+      "expected": "Б1.В.01.ДВ.01.03",
+      "field": "code",
+      "leaf": true,
+      "locator": "p3:table1:r37"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.03",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r37"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.03",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p3:table1:r37"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 4",
+      "code": "Б1.В.01.ДВ.01.04",
+      "expected": "Б1.В.01.ДВ.01.04",
+      "field": "code",
+      "leaf": true,
+      "locator": "p3:table1:r38"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.04",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p3:table1:r38"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.04",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p3:table1:r38"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 5",
+      "code": "Б1.В.01.ДВ.01.05",
+      "expected": "Б1.В.01.ДВ.01.05",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r1"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.05",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r1"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.05",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p4:table1:r1"
+    },
+    {
+      "actual": "Б1.В.01.ДВ.01.0 6",
+      "code": "Б1.В.01.ДВ.01.06",
+      "expected": "Б1.В.01.ДВ.01.06",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r2"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.01.ДВ.01.06",
+      "expected": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r2"
+    },
+    {
+      "actual": [
+        4,
+        6
+      ],
+      "code": "Б1.В.01.ДВ.01.06",
+      "expected": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "field": "semesters",
+      "leaf": true,
+      "locator": "p4:table1:r2"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02",
+      "expected": [
+        null,
+        108,
+        144,
+        324,
+        468,
+        468,
+        828,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r3"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.01",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        144,
+        108,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r4"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.02",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r5"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r6"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.04",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r7"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.05",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r8"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.06",
+      "expected": [
+        null,
+        108,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r9"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.07",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r10"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.08",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r11"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.09",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r12"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.10",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        180,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r13"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.11",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r14"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.12",
+      "expected": [
+        null,
+        null,
+        144,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r15"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.02.13",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r16"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03",
+      "expected": [
+        72,
+        108,
+        108,
+        252,
+        144,
+        144,
+        144,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r17"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.01",
+      "expected": [
+        72,
+        108,
+        108,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r18"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.01",
+      "expected": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r19"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.01.0 1",
+      "code": "Б1.В.03.ДВ.01.01",
+      "expected": "Б1.В.03.ДВ.01.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r20"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.01.01",
+      "expected": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r20"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.01.0 2",
+      "code": "Б1.В.03.ДВ.01.02",
+      "expected": "Б1.В.03.ДВ.01.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r21"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.01.02",
+      "expected": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r21"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.01.0 3",
+      "code": "Б1.В.03.ДВ.01.03",
+      "expected": "Б1.В.03.ДВ.01.03",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r22"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.01.03",
+      "expected": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r22"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.02",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r23"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.02.0 1",
+      "code": "Б1.В.03.ДВ.02.01",
+      "expected": "Б1.В.03.ДВ.02.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r24"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.02.01",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r24"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.02.0 2",
+      "code": "Б1.В.03.ДВ.02.02",
+      "expected": "Б1.В.03.ДВ.02.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r25"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.02.02",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r25"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.02.0 3",
+      "code": "Б1.В.03.ДВ.02.03",
+      "expected": "Б1.В.03.ДВ.02.03",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r26"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.02.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r26"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r27"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.03.0 1",
+      "code": "Б1.В.03.ДВ.03.01",
+      "expected": "Б1.В.03.ДВ.03.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r28"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.03.01",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r28"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.03.0 2",
+      "code": "Б1.В.03.ДВ.03.02",
+      "expected": "Б1.В.03.ДВ.03.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r29"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.03.02",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r29"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.03.0 3",
+      "code": "Б1.В.03.ДВ.03.03",
+      "expected": "Б1.В.03.ДВ.03.03",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r30"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.03.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r30"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.04",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p4:table1:r31"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.04.0 1",
+      "code": "Б1.В.03.ДВ.04.01",
+      "expected": "Б1.В.03.ДВ.04.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p4:table1:r32"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.04.01",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p4:table1:r32"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.04.0 2",
+      "code": "Б1.В.03.ДВ.04.02",
+      "expected": "Б1.В.03.ДВ.04.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p5:table1:r1"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.04.02",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r1"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.04.0 3",
+      "code": "Б1.В.03.ДВ.04.03",
+      "expected": "Б1.В.03.ДВ.04.03",
+      "field": "code",
+      "leaf": true,
+      "locator": "p5:table1:r2"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.04.03",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r2"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.05",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": false,
+      "locator": "p5:table1:r3"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.05.0 1",
+      "code": "Б1.В.03.ДВ.05.01",
+      "expected": "Б1.В.03.ДВ.05.01",
+      "field": "code",
+      "leaf": true,
+      "locator": "p5:table1:r4"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.05.01",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r4"
+    },
+    {
+      "actual": "Б1.В.03.ДВ.05.0 2",
+      "code": "Б1.В.03.ДВ.05.02",
+      "expected": "Б1.В.03.ДВ.05.02",
+      "field": "code",
+      "leaf": true,
+      "locator": "p5:table1:r5"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б1.В.03.ДВ.05.02",
+      "expected": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r5"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б2.О.01(У)",
+      "expected": [
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r10"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б2.О.02(П)",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        216,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r11"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б2.О.03(П)",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        432
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r12"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б2.В.01(Пд)",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        324
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r15"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "Б3.01",
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        324
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r20"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "ФТД.В.01",
+      "expected": [
+        36,
+        36,
+        36,
+        36,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r25"
+    },
+    {
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "code": "ФТД.В.02",
+      "expected": [
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "field": "hours_by_semester",
+      "leaf": true,
+      "locator": "p5:table1:r26"
+    }
+  ],
+  "document": "tusur-pe-2020",
+  "indexed_denominator": 77,
+  "known_limits": [],
+  "leaf_denominator": 62,
+  "machine_ms": 6383.435,
+  "manual_row_corrections": 0,
+  "missing": [],
+  "rows": {
+    "choice": 6,
+    "header": 28,
+    "item": 62
+  },
+  "source_sha256": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9"
+}

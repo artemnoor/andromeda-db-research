@@ -1,0 +1,5 @@
+{
+  "direct_unauthorized_document_denied": true,
+  "heads_returned_document_outside_grant": true,
+  "seal_accepted_synthetic_receipt_without_product_run_reference": true
+}

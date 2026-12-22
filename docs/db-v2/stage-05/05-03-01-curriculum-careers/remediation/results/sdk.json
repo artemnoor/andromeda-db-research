@@ -1,0 +1,3429 @@
+{
+  "capture_file_counterexample": "use a CSV, TSV or JSONL filename without directories",
+  "imports": [
+    {
+      "duration_ms": 728.841,
+      "edition_count": 2,
+      "extract_ms": 19559.16,
+      "organization": "bm",
+      "quarantined": 0,
+      "replay_ms": 46.05,
+      "replayed": true,
+      "run_id": "102d5a05-abfb-4564-81ce-9f4c2219ccbb",
+      "source": "bm-ai-plan-2026"
+    },
+    {
+      "duration_ms": 792.328,
+      "edition_count": 3,
+      "extract_ms": 28262.92,
+      "organization": "bm",
+      "quarantined": 0,
+      "replay_ms": 64.422,
+      "replayed": true,
+      "run_id": "5102c04c-80f0-4249-9fc8-81f7fe049f12",
+      "source": "bm-ivt-plan-2026"
+    },
+    {
+      "duration_ms": 1048.469,
+      "edition_count": 4,
+      "extract_ms": 32068.829,
+      "organization": "bm",
+      "quarantined": 0,
+      "replay_ms": 67.193,
+      "replayed": true,
+      "run_id": "6ef3c3ed-472e-4e2e-afba-b5c94d2844c6",
+      "source": "bm-pe-plan-2026"
+    },
+    {
+      "duration_ms": 505.932,
+      "edition_count": 1,
+      "extract_ms": 8134.281,
+      "organization": "bm",
+      "quarantined": 0,
+      "replay_ms": 41.51,
+      "replayed": true,
+      "run_id": "fa9415e3-a974-43e9-a6e4-0714c26b7633",
+      "source": "bm-top-plan"
+    },
+    {
+      "duration_ms": 458.631,
+      "edition_count": 1,
+      "extract_ms": 169.846,
+      "organization": "it",
+      "quarantined": 1,
+      "replay_ms": 40.4,
+      "replayed": true,
+      "run_id": "6f57547d-08fb-4c76-8bf2-9b3e38fd54bd",
+      "source": "it-ai360-plan"
+    },
+    {
+      "duration_ms": 506.904,
+      "edition_count": 1,
+      "extract_ms": 1813.085,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 50.815,
+      "replayed": true,
+      "run_id": "b3c4c870-55f6-4406-85f9-cdeb00467429",
+      "source": "nn-chem-plan-2025"
+    },
+    {
+      "duration_ms": 453.302,
+      "edition_count": 1,
+      "extract_ms": 1432.618,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 44.864,
+      "replayed": true,
+      "run_id": "36aa6e13-dbb0-4816-84fc-73466be539c7",
+      "source": "nn-chem-plan-2026"
+    },
+    {
+      "duration_ms": 501.179,
+      "edition_count": 1,
+      "extract_ms": 1221.13,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 38.953,
+      "replayed": true,
+      "run_id": "aeedad82-d318-4ddb-acd2-9e9ec1f5e08c",
+      "source": "nn-is-plan-2024"
+    },
+    {
+      "duration_ms": 446.868,
+      "edition_count": 1,
+      "extract_ms": 1219.112,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 144.57,
+      "replayed": true,
+      "run_id": "e5a36c69-30cd-45de-8dc2-9c4940f5985f",
+      "source": "nn-is-plan-2025"
+    },
+    {
+      "duration_ms": 583.754,
+      "edition_count": 1,
+      "extract_ms": 1347.007,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 41.248,
+      "replayed": true,
+      "run_id": "30a3a690-7d66-4e1b-aa30-0f1a5de29f9d",
+      "source": "nn-is-plan-2026"
+    },
+    {
+      "duration_ms": 495.235,
+      "edition_count": 1,
+      "extract_ms": 1419.186,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 50.265,
+      "replayed": true,
+      "run_id": "f91e4711-5939-482f-85f8-00981d10c5d8",
+      "source": "nn-pip-plan-2025"
+    },
+    {
+      "duration_ms": 466.231,
+      "edition_count": 1,
+      "extract_ms": 1284.695,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 48.853,
+      "replayed": true,
+      "run_id": "bfe05e7f-7954-43c3-b07e-5b840108e51f",
+      "source": "nn-pip-plan-2026"
+    },
+    {
+      "duration_ms": 451.585,
+      "edition_count": 1,
+      "extract_ms": 1294.8,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 142.926,
+      "replayed": true,
+      "run_id": "a341adbd-7d9e-4295-963d-7c3919b8855d",
+      "source": "nn-rpis-plan-2024"
+    },
+    {
+      "duration_ms": 446.162,
+      "edition_count": 1,
+      "extract_ms": 1169.891,
+      "organization": "nn",
+      "quarantined": 0,
+      "replay_ms": 39.162,
+      "replayed": true,
+      "run_id": "546943ed-8afe-4788-accf-962e189d35d4",
+      "source": "nn-rpis-plan-2025"
+    },
+    {
+      "duration_ms": 524.292,
+      "edition_count": 1,
+      "extract_ms": 5787.801,
+      "organization": "tsu",
+      "quarantined": 0,
+      "replay_ms": 44.128,
+      "replayed": true,
+      "run_id": "5287603b-3418-4f73-9fc9-0ed6e3d935f8",
+      "source": "tsu-pe-2025"
+    },
+    {
+      "duration_ms": 500.895,
+      "edition_count": 1,
+      "extract_ms": 2591.431,
+      "organization": "rudn",
+      "quarantined": 0,
+      "replay_ms": 45.803,
+      "replayed": true,
+      "run_id": "2bf79bd8-b41c-4c2f-b747-f36627922c23",
+      "source": "rudn-ai-plan-2026"
+    },
+    {
+      "duration_ms": 503.1,
+      "edition_count": 1,
+      "extract_ms": 2726.958,
+      "organization": "rudn",
+      "quarantined": 0,
+      "replay_ms": 45.559,
+      "replayed": true,
+      "run_id": "474c7c33-ef45-4fad-990e-7235bbed2c6c",
+      "source": "rudn-pi-plan-2025"
+    },
+    {
+      "duration_ms": 502.867,
+      "edition_count": 1,
+      "extract_ms": 4495.375,
+      "organization": "tusur",
+      "quarantined": 0,
+      "replay_ms": 41.755,
+      "replayed": true,
+      "run_id": "8226172a-52f5-40b1-bca6-f766598eda26",
+      "source": "tusur-pe-2023"
+    },
+    {
+      "duration_ms": 503.715,
+      "edition_count": 1,
+      "extract_ms": 2933.271,
+      "organization": "tusur",
+      "quarantined": 0,
+      "replay_ms": 49.03,
+      "replayed": true,
+      "run_id": "97ded6f1-56a7-43db-8f39-9b9e0af60ece",
+      "source": "tusur-pe-2021"
+    },
+    {
+      "duration_ms": 492.47,
+      "edition_count": 1,
+      "extract_ms": 5452.057,
+      "organization": "tusur",
+      "quarantined": 0,
+      "replay_ms": 50.535,
+      "replayed": true,
+      "run_id": "b4001c08-c02f-4b3e-b058-d0f5752b744f",
+      "source": "tusur-pe-2020"
+    },
+    {
+      "duration_ms": 634.692,
+      "edition_count": 1,
+      "extract_ms": 2969.348,
+      "organization": "tusur",
+      "quarantined": 0,
+      "replay_ms": 71.853,
+      "replayed": true,
+      "run_id": "7fb92831-548f-454e-83b1-0d72538673fb",
+      "source": "tusur-econ-2023"
+    }
+  ],
+  "isolation_verified": true,
+  "migration": "0023_adm_disclosure",
+  "postgres": "160012",
+  "release_routes": {
+    "both": {
+      "excluded": [],
+      "forward": [],
+      "reverse": [],
+      "status": "incompatible"
+    },
+    "java": {
+      "excluded": [
+        "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add"
+      ],
+      "forward": [
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "test_execution",
+                "parent": "software_quality"
+              },
+              {
+                "code": "software_quality",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "61540aff8c8f294b022ebc04b8b0d14f59e952acbdafbc7057d35af30f8ae8ca",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-prog",
+            "function": "В/03.4",
+            "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+            "kind": "normative",
+            "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+            "name": "Программист",
+            "role": "programmer",
+            "skill": "test_execution"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "version_control",
+                "parent": "software_quality"
+              },
+              {
+                "code": "software_quality",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "fbda6c31e513f0ad8ea0edaaea876e323c09fcf5425f7253e9a7b0ae1f9782ab",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-prog",
+            "function": "А/04.3",
+            "interpretation": "работать с системой управления версиями кода",
+            "kind": "normative",
+            "locator": "PDF p9, III §3.1.4",
+            "name": "Программист",
+            "role": "programmer",
+            "skill": "version_control"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": {
+            "availability": {
+              "nn-rpis-plan-2025": "bytes_verified",
+              "nn-rpis-rpd-0": "bytes_verified",
+              "ps-sys": "bytes_verified"
+            },
+            "chain": {
+              "claim": {
+                "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                "cohort": 2025,
+                "content": "nn-rpis-rpd-0",
+                "content_locator": "PDF pp2–5, разделы 2 и 4",
+                "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                "decision": "rejected",
+                "function": "B/05.5",
+                "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                "plan": "nn-rpis-plan-2025",
+                "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                "review": "independent_document_sample",
+                "role": "system_analyst",
+                "row": "План!A37:CY37",
+                "skill": "requirements_agreement",
+                "title": "Теория систем и системный анализ"
+              },
+              "classification": {
+                "id": "career-skills",
+                "lineage": [
+                  {
+                    "code": "requirements_agreement",
+                    "parent": "analysis"
+                  },
+                  {
+                    "code": "analysis",
+                    "parent": "engineering"
+                  },
+                  {
+                    "code": "engineering",
+                    "parent": null
+                  }
+                ],
+                "version": "v1"
+              },
+              "corroboration": null,
+              "plan": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-plan-2025",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+              },
+              "requirement": {
+                "document": "ps-sys",
+                "function": "B/05.5",
+                "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                "kind": "normative",
+                "locator": "III §3.2.5, трудовые действия",
+                "name": "Системный аналитик",
+                "role": "system_analyst",
+                "skill": "requirements_agreement"
+              },
+              "rule": "curated-skill-and-scope-v4",
+              "scope": "nn-rpis",
+              "teaching": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-rpd-0",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+              },
+              "work": {
+                "cohort": null,
+                "edition": "367н от 27.04.2023",
+                "id": "ps-sys",
+                "program": "work",
+                "publisher": "Минтруд России",
+                "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+              }
+            },
+            "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+            "element": {
+              "choice": null,
+              "choice_option": null,
+              "code": "Б1.В.01",
+              "locator": "План!A37:CY37",
+              "scope": "plan_required",
+              "semesters": [
+                8
+              ],
+              "title": "Теория систем и системный анализ"
+            },
+            "event": {
+              "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+              "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "review": "independent_document_sample",
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "sequence": 12,
+              "status": "accepted"
+            },
+            "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+            "scope_matches": true
+          },
+          "choice": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "requirements_agreement",
+                "parent": "analysis"
+              },
+              {
+                "code": "analysis",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": {
+            "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+            "cohort": 2025,
+            "content": "nn-rpis-rpd-0",
+            "content_locator": "PDF pp2–5, разделы 2 и 4",
+            "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+            "decision": "rejected",
+            "function": "B/05.5",
+            "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+            "plan": "nn-rpis-plan-2025",
+            "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+            "review": "independent_document_sample",
+            "role": "system_analyst",
+            "row": "План!A37:CY37",
+            "skill": "requirements_agreement",
+            "title": "Теория систем и системный анализ"
+          },
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+          "plan_row": "План!A37:CY37",
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-sys",
+            "function": "B/05.5",
+            "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+            "kind": "normative",
+            "locator": "III §3.2.5, трудовые действия",
+            "name": "Системный аналитик",
+            "role": "system_analyst",
+            "skill": "requirements_agreement"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "scope": "plan_required",
+          "semesters": [
+            8
+          ],
+          "state": "rejected"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "titrimetry",
+                "parent": "laboratory"
+              },
+              {
+                "code": "laboratory",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "1d6d2be80c8432305909fd5c9fa7d311f11737977b716dc8964ab3020fddad0a",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-chem",
+            "function": "B/02.3",
+            "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+            "kind": "qualification",
+            "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+            "name": "Лаборант химического анализа в металлургии",
+            "role": "chemical_lab",
+            "skill": "titrimetry"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "lab_readiness",
+                "parent": "laboratory"
+              },
+              {
+                "code": "laboratory",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "49b0f80f4fcabedf5ff7508415231caeb6fc3aae19f9449f463c5875cd3ce780",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-chem",
+            "function": "B/01.3",
+            "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+            "kind": "qualification",
+            "locator": "PDF pp1–3, B/01.3",
+            "name": "Лаборант химического анализа в металлургии",
+            "role": "chemical_lab",
+            "skill": "lab_readiness"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        }
+      ],
+      "reverse": [],
+      "status": "locally_compatible"
+    },
+    "mobile": {
+      "excluded": [],
+      "forward": [
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "test_execution",
+                "parent": "software_quality"
+              },
+              {
+                "code": "software_quality",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "61540aff8c8f294b022ebc04b8b0d14f59e952acbdafbc7057d35af30f8ae8ca",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-prog",
+            "function": "В/03.4",
+            "interpretation": "выполнять проверки работоспособности ПО и фиксировать результаты",
+            "kind": "normative",
+            "locator": "PDF p14, III §3.2.3, трудовые действия и умения",
+            "name": "Программист",
+            "role": "programmer",
+            "skill": "test_execution"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "version_control",
+                "parent": "software_quality"
+              },
+              {
+                "code": "software_quality",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "fbda6c31e513f0ad8ea0edaaea876e323c09fcf5425f7253e9a7b0ae1f9782ab",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-prog",
+            "function": "А/04.3",
+            "interpretation": "работать с системой управления версиями кода",
+            "kind": "normative",
+            "locator": "PDF p9, III §3.1.4",
+            "name": "Программист",
+            "role": "programmer",
+            "skill": "version_control"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": {
+            "availability": {
+              "nn-rpis-plan-2025": "bytes_verified",
+              "nn-rpis-rpd-54": "bytes_verified",
+              "ps-sys": "bytes_verified"
+            },
+            "chain": {
+              "claim": {
+                "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+                "cohort": 2025,
+                "content": "nn-rpis-rpd-54",
+                "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+                "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+                "decision": "support_partial",
+                "function": "B/01.5",
+                "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+                "plan": "nn-rpis-plan-2025",
+                "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+                "review": "independent_document_sample",
+                "role": "system_analyst",
+                "row": "План!A66:CY66",
+                "skill": "requirements_structure",
+                "title": "Программирование мобильных систем"
+              },
+              "classification": {
+                "id": "career-skills",
+                "lineage": [
+                  {
+                    "code": "requirements_structure",
+                    "parent": "analysis"
+                  },
+                  {
+                    "code": "analysis",
+                    "parent": "engineering"
+                  },
+                  {
+                    "code": "engineering",
+                    "parent": null
+                  }
+                ],
+                "version": "v1"
+              },
+              "corroboration": null,
+              "plan": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-plan-2025",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+              },
+              "requirement": {
+                "document": "ps-sys",
+                "function": "B/01.5",
+                "interpretation": "выделять и формулировать требования из собранных исходных данных",
+                "kind": "normative",
+                "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+                "name": "Системный аналитик",
+                "role": "system_analyst",
+                "skill": "requirements_structure"
+              },
+              "rule": "curated-skill-and-scope-v4",
+              "scope": "nn-rpis",
+              "teaching": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-rpd-54",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf"
+              },
+              "work": {
+                "cohort": null,
+                "edition": "367н от 27.04.2023",
+                "id": "ps-sys",
+                "program": "work",
+                "publisher": "Минтруд России",
+                "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+              }
+            },
+            "decision_id": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+            "element": {
+              "choice": "Б1.В.ДВ.02",
+              "choice_option": "Б1.В.ДВ.02.01",
+              "code": "Б1.В.ДВ.02.01",
+              "locator": "План!A66:CY66",
+              "scope": "choice",
+              "semesters": [
+                6
+              ],
+              "title": "Программирование мобильных систем"
+            },
+            "event": {
+              "basis_sha256": "cfbeea80587f406f186882643b130e795775759edd97a2cff6f296566260005e",
+              "key": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+              "review": "independent_document_sample",
+              "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+              "sequence": 11,
+              "status": "accepted"
+            },
+            "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+            "scope_matches": true
+          },
+          "choice": "Б1.В.ДВ.02",
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "requirements_structure",
+                "parent": "analysis"
+              },
+              {
+                "code": "analysis",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": {
+            "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+            "cohort": 2025,
+            "content": "nn-rpis-rpd-54",
+            "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+            "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+            "decision": "support_partial",
+            "function": "B/01.5",
+            "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+            "plan": "nn-rpis-plan-2025",
+            "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+            "review": "independent_document_sample",
+            "role": "system_analyst",
+            "row": "План!A66:CY66",
+            "skill": "requirements_structure",
+            "title": "Программирование мобильных систем"
+          },
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+          "original_state": "reasoned",
+          "plan_row": "План!A66:CY66",
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-sys",
+            "function": "B/01.5",
+            "interpretation": "выделять и формулировать требования из собранных исходных данных",
+            "kind": "normative",
+            "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+            "name": "Системный аналитик",
+            "role": "system_analyst",
+            "skill": "requirements_structure"
+          },
+          "route_applicability": "selected_local",
+          "rule": "curated-skill-and-scope-v4",
+          "scope": "choice",
+          "semesters": [
+            6
+          ],
+          "state": "reasoned"
+        },
+        {
+          "basis": {
+            "availability": {
+              "nn-rpis-plan-2025": "bytes_verified",
+              "nn-rpis-rpd-0": "bytes_verified",
+              "ps-sys": "bytes_verified"
+            },
+            "chain": {
+              "claim": {
+                "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+                "cohort": 2025,
+                "content": "nn-rpis-rpd-0",
+                "content_locator": "PDF pp2–5, разделы 2 и 4",
+                "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+                "decision": "rejected",
+                "function": "B/05.5",
+                "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+                "plan": "nn-rpis-plan-2025",
+                "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+                "review": "independent_document_sample",
+                "role": "system_analyst",
+                "row": "План!A37:CY37",
+                "skill": "requirements_agreement",
+                "title": "Теория систем и системный анализ"
+              },
+              "classification": {
+                "id": "career-skills",
+                "lineage": [
+                  {
+                    "code": "requirements_agreement",
+                    "parent": "analysis"
+                  },
+                  {
+                    "code": "analysis",
+                    "parent": "engineering"
+                  },
+                  {
+                    "code": "engineering",
+                    "parent": null
+                  }
+                ],
+                "version": "v1"
+              },
+              "corroboration": null,
+              "plan": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-plan-2025",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+              },
+              "requirement": {
+                "document": "ps-sys",
+                "function": "B/05.5",
+                "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+                "kind": "normative",
+                "locator": "III §3.2.5, трудовые действия",
+                "name": "Системный аналитик",
+                "role": "system_analyst",
+                "skill": "requirements_agreement"
+              },
+              "rule": "curated-skill-and-scope-v4",
+              "scope": "nn-rpis",
+              "teaching": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-rpd-0",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1"
+              },
+              "work": {
+                "cohort": null,
+                "edition": "367н от 27.04.2023",
+                "id": "ps-sys",
+                "program": "work",
+                "publisher": "Минтруд России",
+                "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+              }
+            },
+            "decision_id": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+            "element": {
+              "choice": null,
+              "choice_option": null,
+              "code": "Б1.В.01",
+              "locator": "План!A37:CY37",
+              "scope": "plan_required",
+              "semesters": [
+                8
+              ],
+              "title": "Теория систем и системный анализ"
+            },
+            "event": {
+              "basis_sha256": "55dae5c138e0035f83095172807e9cd8669b8d6228072b0293774ab9b1ae88ff",
+              "key": "15cc117e2d87cde2d4339f575c78e3927f75983b08d65c241a891d9ed2388ae5",
+              "review": "independent_document_sample",
+              "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+              "sequence": 12,
+              "status": "accepted"
+            },
+            "row_sha256": "dace84087779b9db8c0379863b466279073c6f0a49b5e93a98a63b55e50dd4eb",
+            "scope_matches": true
+          },
+          "choice": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "requirements_agreement",
+                "parent": "analysis"
+              },
+              {
+                "code": "analysis",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": {
+            "alternative": "Одноимённое направление и общая ПК-11 могли дать ложное соответствие. Нет свидетельства согласования с уполномоченными лицами в объёме B/05.5.",
+            "cohort": 2025,
+            "content": "nn-rpis-rpd-0",
+            "content_locator": "PDF pp2–5, разделы 2 и 4",
+            "content_sha256": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+            "decision": "rejected",
+            "function": "B/05.5",
+            "outcome": "Результаты и задачи курса относятся к моделированию, предпочтениям и принятию решений в учебных задачах.",
+            "plan": "nn-rpis-plan-2025",
+            "requirement_key": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728",
+            "review": "independent_document_sample",
+            "role": "system_analyst",
+            "row": "План!A37:CY37",
+            "skill": "requirements_agreement",
+            "title": "Теория систем и системный анализ"
+          },
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "22cc1716905154ef95f3e2869bba8ab2881c5b2449790c6c2967c40537af2b65",
+          "plan_row": "План!A37:CY37",
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-sys",
+            "function": "B/05.5",
+            "interpretation": "согласовать проектные решения и требования с уполномоченными сторонами",
+            "kind": "normative",
+            "locator": "III §3.2.5, трудовые действия",
+            "name": "Системный аналитик",
+            "role": "system_analyst",
+            "skill": "requirements_agreement"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "scope": "plan_required",
+          "semesters": [
+            8
+          ],
+          "state": "rejected"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "titrimetry",
+                "parent": "laboratory"
+              },
+              {
+                "code": "laboratory",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "1d6d2be80c8432305909fd5c9fa7d311f11737977b716dc8964ab3020fddad0a",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-chem",
+            "function": "B/02.3",
+            "interpretation": "применять титриметрический анализ в составе контроля металлургического производства",
+            "kind": "qualification",
+            "locator": "PDF pp3–5, B/02.3, необходимые умения на p5",
+            "name": "Лаборант химического анализа в металлургии",
+            "role": "chemical_lab",
+            "skill": "titrimetry"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        },
+        {
+          "basis": null,
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "lab_readiness",
+                "parent": "laboratory"
+              },
+              {
+                "code": "laboratory",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": null,
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "49b0f80f4fcabedf5ff7508415231caeb6fc3aae19f9449f463c5875cd3ce780",
+          "plan_row": null,
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-chem",
+            "function": "B/01.3",
+            "interpretation": "готовить оборудование, реагенты и проверять условия для производственных испытаний",
+            "kind": "qualification",
+            "locator": "PDF pp1–3, B/01.3",
+            "name": "Лаборант химического анализа в металлургии",
+            "role": "chemical_lab",
+            "skill": "lab_readiness"
+          },
+          "route_applicability": "independent",
+          "rule": "curated-skill-and-scope-v4",
+          "state": "absent"
+        }
+      ],
+      "reverse": [
+        {
+          "basis": {
+            "availability": {
+              "nn-rpis-plan-2025": "bytes_verified",
+              "nn-rpis-rpd-54": "bytes_verified",
+              "ps-sys": "bytes_verified"
+            },
+            "chain": {
+              "claim": {
+                "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+                "cohort": 2025,
+                "content": "nn-rpis-rpd-54",
+                "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+                "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+                "decision": "support_partial",
+                "function": "B/01.5",
+                "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+                "plan": "nn-rpis-plan-2025",
+                "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+                "review": "independent_document_sample",
+                "role": "system_analyst",
+                "row": "План!A66:CY66",
+                "skill": "requirements_structure",
+                "title": "Программирование мобильных систем"
+              },
+              "classification": {
+                "id": "career-skills",
+                "lineage": [
+                  {
+                    "code": "requirements_structure",
+                    "parent": "analysis"
+                  },
+                  {
+                    "code": "analysis",
+                    "parent": "engineering"
+                  },
+                  {
+                    "code": "engineering",
+                    "parent": null
+                  }
+                ],
+                "version": "v1"
+              },
+              "corroboration": null,
+              "plan": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-plan-2025",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+              },
+              "requirement": {
+                "document": "ps-sys",
+                "function": "B/01.5",
+                "interpretation": "выделять и формулировать требования из собранных исходных данных",
+                "kind": "normative",
+                "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+                "name": "Системный аналитик",
+                "role": "system_analyst",
+                "skill": "requirements_structure"
+              },
+              "rule": "curated-skill-and-scope-v4",
+              "scope": "nn-rpis",
+              "teaching": {
+                "cohort": "2025",
+                "edition": "2025",
+                "id": "nn-rpis-rpd-54",
+                "program": "nn-rpis",
+                "publisher": "ННГУ им. Н. И. Лобачевского",
+                "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf"
+              },
+              "work": {
+                "cohort": null,
+                "edition": "367н от 27.04.2023",
+                "id": "ps-sys",
+                "program": "work",
+                "publisher": "Минтруд России",
+                "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39"
+              }
+            },
+            "decision_id": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+            "element": {
+              "choice": "Б1.В.ДВ.02",
+              "choice_option": "Б1.В.ДВ.02.01",
+              "code": "Б1.В.ДВ.02.01",
+              "locator": "План!A66:CY66",
+              "scope": "choice",
+              "semesters": [
+                6
+              ],
+              "title": "Программирование мобильных систем"
+            },
+            "event": {
+              "basis_sha256": "cfbeea80587f406f186882643b130e795775759edd97a2cff6f296566260005e",
+              "key": "c05cd1bdc23e00e6fcffe2ccd36ba1ed67d8bc7627edd6906aa765529dc74748",
+              "review": "independent_document_sample",
+              "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+              "sequence": 11,
+              "status": "accepted"
+            },
+            "row_sha256": "a3fb58970d90587578144f76ced86b950809edf1bc506b906503c20ca7cecf9d",
+            "scope_matches": true
+          },
+          "choice": "Б1.В.ДВ.02",
+          "classification": {
+            "id": "career-skills",
+            "lineage": [
+              {
+                "code": "requirements_structure",
+                "parent": "analysis"
+              },
+              {
+                "code": "analysis",
+                "parent": "engineering"
+              },
+              {
+                "code": "engineering",
+                "parent": null
+              }
+            ],
+            "version": "v1"
+          },
+          "cohort": 2025,
+          "content": {
+            "alternative": "Результат заявлен для электива, область мобильных систем. Отдельных наблюдений выполнения всех действий B/01.5 нет.",
+            "cohort": 2025,
+            "content": "nn-rpis-rpd-54",
+            "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+            "content_sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+            "decision": "support_partial",
+            "function": "B/01.5",
+            "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+            "plan": "nn-rpis-plan-2025",
+            "requirement_key": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192",
+            "review": "independent_document_sample",
+            "role": "system_analyst",
+            "row": "План!A66:CY66",
+            "skill": "requirements_structure",
+            "title": "Программирование мобильных систем"
+          },
+          "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+          "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+          "original_state": "reasoned",
+          "plan_row": "План!A66:CY66",
+          "program": "nn-rpis",
+          "requirement": {
+            "document": "ps-sys",
+            "function": "B/01.5",
+            "interpretation": "выделять и формулировать требования из собранных исходных данных",
+            "kind": "normative",
+            "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+            "name": "Системный аналитик",
+            "role": "system_analyst",
+            "skill": "requirements_structure"
+          },
+          "route_applicability": "selected_local",
+          "rule": "curated-skill-and-scope-v4",
+          "scope": "choice",
+          "semesters": [
+            6
+          ],
+          "state": "reasoned"
+        }
+      ],
+      "status": "locally_compatible"
+    }
+  },
+  "releases": {
+    "bm": {
+      "entry_counts": {
+        "direction": 2,
+        "ext_curriculum_edition": 10,
+        "implementation": 10,
+        "organization": 1,
+        "program": 4
+      },
+      "forward_rows": 12,
+      "id": "f4e6226c-e81a-48e1-ad35-1a550d275460",
+      "manifest": "5e56a92e6d6583f92eed96e8b862460931fdcb8d9b1f2c31563a45334be6c8f5",
+      "query_ms": 0.0341,
+      "read_ms": 423.556,
+      "reverse_rows": 20,
+      "semantic_digest": "7e52729dabafabe9dce50255d1fa3932c401300fa27a7aebc3a3e25f5e3fcbb1"
+    },
+    "it": {
+      "entry_counts": {
+        "ext_curriculum_edition": 1
+      },
+      "forward_rows": 6,
+      "id": "0ae70581-720a-4c1f-97fd-d94dee244758",
+      "manifest": "950bfcfca77cac30ad16a693854d87b47739340b416a7930da1e942ac3e4ec65",
+      "query_ms": 0.0559,
+      "read_ms": 56.155,
+      "reverse_rows": 2,
+      "semantic_digest": "ea693f667571ea6ac15fa30391a8332a2a59ce41f9d277daa1eae8dc900f5ead"
+    },
+    "nn": {
+      "entry_counts": {
+        "direction": 3,
+        "ext_curriculum_edition": 9,
+        "implementation": 9,
+        "organization": 1,
+        "program": 4
+      },
+      "forward_rows": 12,
+      "id": "b9a85c30-c1de-4fd0-a5ac-2fa222852894",
+      "manifest": "49d48f323296db179c38a358bd05dad0fb1063d8fd8712cf7a2c858ea3cdf3b5",
+      "query_ms": 0.0372,
+      "read_ms": 376.0,
+      "reverse_rows": 18,
+      "semantic_digest": "b78729ff6789660996dbe72a956bd6160853708f765b88a898b5c8066a0010fd"
+    },
+    "rudn": {
+      "entry_counts": {
+        "direction": 1,
+        "ext_curriculum_edition": 2,
+        "implementation": 2,
+        "organization": 1,
+        "program": 2
+      },
+      "forward_rows": 6,
+      "id": "7ebf149f-3cb7-49ce-a6af-1ba53bb56200",
+      "manifest": "58d40b06e1d2eb65c1b4974f559c296ade9d45abe7d25647d114a44aee9b537d",
+      "query_ms": 0.0158,
+      "read_ms": 115.42,
+      "reverse_rows": 4,
+      "semantic_digest": "a6946026b48f2ee495efd334b047bc369a6d759efa45b6ca6db562f86c924644"
+    },
+    "tsu": {
+      "entry_counts": {
+        "direction": 1,
+        "ext_curriculum_edition": 1,
+        "implementation": 1,
+        "organization": 1,
+        "program": 1
+      },
+      "forward_rows": 6,
+      "id": "58baf011-3a86-4197-baa0-81cf2c64f63f",
+      "manifest": "0c501e5ccd8d23a3933d38ec28d9468e9d0e9d11ac74c992c1ce82c8402c7d14",
+      "query_ms": 0.0648,
+      "read_ms": 69.612,
+      "reverse_rows": 2,
+      "semantic_digest": "be8d02dda2d7873ca0b6fa46f69da198bde9f2bc6347098cb6492a1c7e1127ed"
+    },
+    "tusur": {
+      "entry_counts": {
+        "direction": 2,
+        "ext_curriculum_edition": 4,
+        "implementation": 4,
+        "organization": 1,
+        "program": 2
+      },
+      "forward_rows": 18,
+      "id": "a2069ada-d081-469b-b5e0-50c890dd3ff3",
+      "manifest": "2afce84ea2ab2a6832ff4ddc2848958c2efcdf94faa54a32eb2d1088c65a4f97",
+      "query_ms": 0.0319,
+      "read_ms": 192.519,
+      "reverse_rows": 8,
+      "semantic_digest": "6893bf1b2b8a9544482f661039abc29d7fe19d570ba1f5bef82492326399244a"
+    }
+  },
+  "revoked_live_gate": {
+    "activation_blocked": true,
+    "active_career_blocked": true,
+    "current_state": "revoked",
+    "historical_manifest_unchanged": true,
+    "historical_state": "reasoned",
+    "synthetic": true
+  },
+  "sdk": "0.3.0.dev10",
+  "stored_projection": {
+    "history_equal": true,
+    "impact": {
+      "baseline_pairs": 138,
+      "baseline_read_from_postgres": true,
+      "original_digest": "d09f06dcef1a5bfcdbce07c477ce23c3973053d835495ca6c728b55cb2098659",
+      "scenarios": {
+        "add_unobserved_teaching_claim": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "a5a84ab7270e560528f2e57971738130eeb8eca75f344db42c0a211cd43d1c9b",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 15.184,
+          "timings": {
+            "detection": {
+              "max_ms": 9.6651,
+              "median_ms": 9.3277,
+              "min_ms": 8.63
+            },
+            "full_rebuild": {
+              "max_ms": 20.8983,
+              "median_ms": 19.8598,
+              "min_ms": 19.7117
+            },
+            "recompute": {
+              "max_ms": 0.5933,
+              "median_ms": 0.4275,
+              "min_ms": 0.4269
+            },
+            "write": {
+              "max_ms": 9.6015,
+              "median_ms": 9.5105,
+              "min_ms": 9.3325
+            }
+          },
+          "unchanged": 137
+        },
+        "decision_revocation": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "808145f02f15f74c65e01453229fb9380363fe9690a349ecdb285af5c5603f80",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 15.075,
+          "timings": {
+            "detection": {
+              "max_ms": 9.4955,
+              "median_ms": 9.1893,
+              "min_ms": 9.0515
+            },
+            "full_rebuild": {
+              "max_ms": 19.9386,
+              "median_ms": 19.7782,
+              "min_ms": 19.7009
+            },
+            "recompute": {
+              "max_ms": 0.2992,
+              "median_ms": 0.2682,
+              "min_ms": 0.2654
+            },
+            "write": {
+              "max_ms": 9.639,
+              "median_ms": 9.6308,
+              "min_ms": 9.4146
+            }
+          },
+          "unchanged": 137
+        },
+        "labor_revision": {
+          "changed": [
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "5ed2c0191184eac362d2b8c817608adeefcfbd81c1bc0dc31645a4aa3a8e9e39",
+          "recomputed": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 24.6225,
+          "timings": {
+            "detection": {
+              "max_ms": 10.2304,
+              "median_ms": 9.4354,
+              "min_ms": 9.0706
+            },
+            "full_rebuild": {
+              "max_ms": 27.1881,
+              "median_ms": 22.3309,
+              "min_ms": 19.8921
+            },
+            "recompute": {
+              "max_ms": 4.3609,
+              "median_ms": 3.9704,
+              "min_ms": 3.8504
+            },
+            "write": {
+              "max_ms": 9.8096,
+              "median_ms": 9.6399,
+              "min_ms": 9.6364
+            }
+          },
+          "unchanged": 134
+        },
+        "one_annotation": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "0850b864fd0852ebef1458eb5c4468f48123a8b2477b491d89fc46f13505018f",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 18.0394,
+          "timings": {
+            "detection": {
+              "max_ms": 10.2749,
+              "median_ms": 9.747,
+              "min_ms": 8.6436
+            },
+            "full_rebuild": {
+              "max_ms": 19.4225,
+              "median_ms": 19.3342,
+              "min_ms": 19.3318
+            },
+            "recompute": {
+              "max_ms": 0.2892,
+              "median_ms": 0.2749,
+              "min_ms": 0.2708
+            },
+            "write": {
+              "max_ms": 10.4497,
+              "median_ms": 9.7114,
+              "min_ms": 9.6904
+            }
+          },
+          "unchanged": 137
+        },
+        "real_classification_hierarchy": {
+          "changed": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "9fb9fbd94a9f691953ae4ddb2b990a9eb28ba918014939e9bdc7b76220dfa903",
+          "recomputed": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 14.9921,
+          "timings": {
+            "detection": {
+              "max_ms": 15.067,
+              "median_ms": 9.6,
+              "min_ms": 8.7962
+            },
+            "full_rebuild": {
+              "max_ms": 29.652,
+              "median_ms": 21.6449,
+              "min_ms": 20.4908
+            },
+            "recompute": {
+              "max_ms": 2.659,
+              "median_ms": 2.3223,
+              "min_ms": 2.0974
+            },
+            "write": {
+              "max_ms": 15.7204,
+              "median_ms": 10.6787,
+              "min_ms": 9.7093
+            }
+          },
+          "unchanged": 115
+        },
+        "remove_edition": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/02.3",
+              "requirement": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/05.5",
+              "requirement": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/01.5",
+              "requirement": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/01.3",
+              "requirement": "b83b7f7b7be37d6a459431cbccfdcea8e1f9fcc7bfbca5606cf8c00268cccba9"
+            }
+          ],
+          "checked": 138,
+          "deleted": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/02.3",
+              "requirement": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/05.5",
+              "requirement": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/01.5",
+              "requirement": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "B/01.3",
+              "requirement": "b83b7f7b7be37d6a459431cbccfdcea8e1f9fcc7bfbca5606cf8c00268cccba9"
+            }
+          ],
+          "digest": "4d48d4f6c502798cceceb2407d66cd0c9350b83dcb17299cc5d960f0b66b5492",
+          "recomputed": [],
+          "repetitions": 3,
+          "source_verification_ms": 15.121,
+          "timings": {
+            "detection": {
+              "max_ms": 9.3506,
+              "median_ms": 9.1939,
+              "min_ms": 8.5601
+            },
+            "full_rebuild": {
+              "max_ms": 22.2734,
+              "median_ms": 21.6348,
+              "min_ms": 19.0693
+            },
+            "recompute": {
+              "max_ms": 0.0213,
+              "median_ms": 0.0207,
+              "min_ms": 0.0204
+            },
+            "write": {
+              "max_ms": 10.6972,
+              "median_ms": 9.4659,
+              "min_ms": 9.0733
+            }
+          },
+          "unchanged": 132
+        },
+        "remove_plan_item": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "0299a42241e4d6fc650de66947f309594a04ba284430c61d9809097c3bcc24ed",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 16.1601,
+          "timings": {
+            "detection": {
+              "max_ms": 9.1678,
+              "median_ms": 8.9492,
+              "min_ms": 8.9315
+            },
+            "full_rebuild": {
+              "max_ms": 19.7837,
+              "median_ms": 19.6984,
+              "min_ms": 19.1247
+            },
+            "recompute": {
+              "max_ms": 0.4716,
+              "median_ms": 0.3922,
+              "min_ms": 0.3886
+            },
+            "write": {
+              "max_ms": 9.7042,
+              "median_ms": 9.5993,
+              "min_ms": 9.4911
+            }
+          },
+          "unchanged": 136
+        },
+        "remove_teaching_claim": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "8f9a71e09f6a5e3d531de3079e5c2933256bb15a5d0e07e1f7eaaea1065ba910",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 14.9714,
+          "timings": {
+            "detection": {
+              "max_ms": 11.1867,
+              "median_ms": 10.5428,
+              "min_ms": 9.3101
+            },
+            "full_rebuild": {
+              "max_ms": 31.8226,
+              "median_ms": 23.4919,
+              "min_ms": 21.4543
+            },
+            "recompute": {
+              "max_ms": 0.1084,
+              "median_ms": 0.103,
+              "min_ms": 0.0971
+            },
+            "write": {
+              "max_ms": 13.1958,
+              "median_ms": 12.9028,
+              "min_ms": 11.1406
+            }
+          },
+          "unchanged": 137
+        },
+        "replace_labor_document_identity": {
+          "changed": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            }
+          ],
+          "checked": 184,
+          "deleted": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "digest": "c8f4c4c9e6acee5636fcec311b8dbad8075adb8d126301b488d1377bce3b6751",
+          "recomputed": [
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ai:plan:2025:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ai:plan:2026:0870fdd7124c5071",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2023:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2024:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-ivt:plan:2025:f9fcb8760405f7f1",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2023:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2024:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2025:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-pe:plan:2026:066dc54b1bef2b9e",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "bm-top:plan:2025:fa6bd64c20865ef2",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "it-ai360:plan:unknown:c2da2d6f32e171ef",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-chem:plan:2025:e2ce44bd1c7ca852",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-chem:plan:2026:8e3be674727749ca",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2024:4e43edd5fdf09474",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2025:68dd1d546f16db7c",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-is:plan:2026:6cb5c59d1c7e7409",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-pip:plan:2026:957dc3b0372134d8",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-rpis:plan:2024:a6d7e29a706f1795",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "rudn-ai:plan:2026:b55c7c15c491d2a4",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "rudn-pi:plan:2025:844009b3b9e6d49b",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "В/03.4",
+              "requirement": "a03d6ff26493c6204630e8335a60ec5a2490f3091e57f57b78c05eb7f511b6fe"
+            },
+            {
+              "edition": "tsu-pe:plan:2025:bd16d9128dea717d",
+              "function": "А/04.3",
+              "requirement": "fcd357f1bc14dea2e85686dbdec34b7c82d7c2f926f3f4e597d9cfad65413c73"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 29.7684,
+          "timings": {
+            "detection": {
+              "max_ms": 14.0525,
+              "median_ms": 13.2193,
+              "min_ms": 10.415
+            },
+            "full_rebuild": {
+              "max_ms": 27.0661,
+              "median_ms": 26.1286,
+              "min_ms": 23.6024
+            },
+            "recompute": {
+              "max_ms": 5.2632,
+              "median_ms": 5.0023,
+              "min_ms": 4.0757
+            },
+            "write": {
+              "max_ms": 14.3144,
+              "median_ms": 9.8961,
+              "min_ms": 9.2786
+            }
+          },
+          "unchanged": 92
+        },
+        "restore_observed_approved_claim": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "d09f06dcef1a5bfcdbce07c477ce23c3973053d835495ca6c728b55cb2098659",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "timings": {
+            "detection": {
+              "max_ms": 10.5067,
+              "median_ms": 9.7304,
+              "min_ms": 9.6996
+            },
+            "full_rebuild": {
+              "max_ms": 25.9801,
+              "median_ms": 20.2425,
+              "min_ms": 19.854
+            },
+            "recompute": {
+              "max_ms": 0.3077,
+              "median_ms": 0.2982,
+              "min_ms": 0.2818
+            },
+            "write": {
+              "max_ms": 15.8099,
+              "median_ms": 10.3609,
+              "min_ms": 9.4983
+            }
+          },
+          "unchanged": 137
+        },
+        "route_option": {
+          "changed": [
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "B/01.5",
+              "requirement": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "76f83ea9988ed381139a4d7d2b5fc2412f3d80024b7dfd7a7beb0d9fed6a379c",
+          "recomputed": [
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "B/02.3",
+              "requirement": "46e7e42c24808952b3a559259a6106892939218cff0915dfe0896697c073ae82"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "B/05.5",
+              "requirement": "8add2d2d38dd3a5144d8f9536c7f36fd64405a6968c303b46935f991be6e0728"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "B/01.5",
+              "requirement": "96acc05cfb1658005e24ecf2aa1ea4407b2465ab8517e777079f18dba8ec6192"
+            },
+            {
+              "edition": "nn-rpis:plan:2025:eb7660e33a812d86",
+              "function": "B/01.3",
+              "requirement": "b83b7f7b7be37d6a459431cbccfdcea8e1f9fcc7bfbca5606cf8c00268cccba9"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 15.9183,
+          "timings": {
+            "detection": {
+              "max_ms": 12.2749,
+              "median_ms": 10.0206,
+              "min_ms": 8.7383
+            },
+            "full_rebuild": {
+              "max_ms": 23.7056,
+              "median_ms": 20.7685,
+              "min_ms": 20.0506
+            },
+            "recompute": {
+              "max_ms": 1.539,
+              "median_ms": 1.2821,
+              "min_ms": 1.2477
+            },
+            "write": {
+              "max_ms": 11.9138,
+              "median_ms": 9.4205,
+              "min_ms": 9.2047
+            }
+          },
+          "unchanged": 137
+        },
+        "rpd_revision": {
+          "changed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "checked": 138,
+          "deleted": [],
+          "digest": "0ec1dd56b0645374bf59ac7be21832504a75bcbfba02c91756912a4795e29702",
+          "recomputed": [
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "А/04.3",
+              "requirement": "10c93cd7e30b2e218c6351208c5cf72372d5a050314559521524398cce161bc6"
+            },
+            {
+              "edition": "nn-pip:plan:2025:4658d0d619283a96",
+              "function": "В/03.4",
+              "requirement": "314dec6213e2f646887b96b6c3b8b8d5b840b47b502fddfe7bf0804ebcb83b47"
+            }
+          ],
+          "repetitions": 3,
+          "source_verification_ms": 22.7384,
+          "timings": {
+            "detection": {
+              "max_ms": 9.6638,
+              "median_ms": 9.2723,
+              "min_ms": 8.6231
+            },
+            "full_rebuild": {
+              "max_ms": 21.0785,
+              "median_ms": 20.5289,
+              "min_ms": 20.3055
+            },
+            "recompute": {
+              "max_ms": 0.5602,
+              "median_ms": 0.5135,
+              "min_ms": 0.5014
+            },
+            "write": {
+              "max_ms": 10.1243,
+              "median_ms": 9.5299,
+              "min_ms": 9.4629
+            }
+          },
+          "unchanged": 136
+        }
+      },
+      "scope": "synthetic deltas over actual sources"
+    },
+    "tsu_removed": [
+      {
+        "accounting": null,
+        "block": "1",
+        "category": "item",
+        "choice": "Б.1.В.ДВ.05",
+        "choice_option": "Б.1.В.ДВ.05.01",
+        "code": null,
+        "count": 1,
+        "credits": 17,
+        "hour_unit": "academic",
+        "hours": 612,
+        "included_marker": "+",
+        "kind": "discipline",
+        "observed_code_prefix": "Б.1.В.ДВ.05.01.",
+        "quantity_states": {
+          "credits": "known",
+          "hours": "known"
+        },
+        "scope": "choice",
+        "term_basis": null,
+        "term_observations": [
+          [
+            5,
+            [
+              "known",
+              4
+            ],
+            [
+              "known",
+              144
+            ],
+            [
+              "Зачет с оц."
+            ]
+          ],
+          [
+            6,
+            [
+              "known",
+              5
+            ],
+            [
+              "known",
+              180
+            ],
+            [
+              "Зачет с оц."
+            ]
+          ],
+          [
+            7,
+            [
+              "known",
+              4
+            ],
+            [
+              "known",
+              144
+            ],
+            [
+              "Зачет с оц."
+            ]
+          ],
+          [
+            8,
+            [
+              "known",
+              4
+            ],
+            [
+              "known",
+              144
+            ],
+            [
+              "Зачет с оц."
+            ]
+          ]
+        ],
+        "title": "Практикум по программной инженерии"
+      }
+    ]
+  },
+  "stress": {
+    "all_supply_rollbacks": 21,
+    "concurrent_replays_per_supply": 2,
+    "operation": "PostgreSQL stop/start on the same isolated database",
+    "post_restart_supplies": 21,
+    "table_count": 147
+  },
+  "synthetic_history": {
+    "amended_career_digest": "9ba8d84e5ba09932ba44d0a83f983c6afd4a6cb3153a8ee199ea611ab0913a35",
+    "correction_release": "a6d5e576-227e-41d7-8a4d-e4cf8fb19a4c",
+    "different_version": true,
+    "first_source_sha256": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50",
+    "old_fields_equal": true,
+    "old_release_equal": true,
+    "original_career_digest": "3f42f6b03f2aa90b0cbc2338fc2cae98cd83200e701ab981a41a3fff9daf68f6",
+    "original_release": "b9a85c30-c1de-4fd0-a5ac-2fa222852894",
+    "synthetic_correction_sha256": "ee61b41722df6579631a3804d4857ef40046aa0ebf58f0d1713cc3db82b50e9b"
+  }
+}

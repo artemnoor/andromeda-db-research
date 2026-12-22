@@ -1,0 +1,442 @@
+{
+  "availability": "Stage 04 original plan files and historical 14915-row review export absent from this control",
+  "bundle": {
+    "plans": 152,
+    "plans_with_rows": 127,
+    "rows": 14165,
+    "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004"
+  },
+  "count_reconciliation_by_plan_key": {
+    "bundle_only_plans": 0,
+    "bundle_only_rows": 0,
+    "matched_plan_count_delta": 325,
+    "matched_plans_with_different_counts": {
+      "study_plan:program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1": 4,
+      "study_plan:program:bmstu:01.03.03:ФН11:01.03.03-03:source:2-1": 4,
+      "study_plan:program:bmstu:01.03.03:ФН3:01.03.03-02:source:1-1": 4,
+      "study_plan:program:bmstu:01.03.04:ФН12:01.03.04-04:source:3-1": 4,
+      "study_plan:program:bmstu:01.03.04:ФН1:01.03.04-03:source:1-1": 5,
+      "study_plan:program:bmstu:09.03.01:ИУ5:09.03.01-12:source:1-2": 4,
+      "study_plan:program:bmstu:09.03.01:ИУ6:09.03.01-13:source:2-2": 4,
+      "study_plan:program:bmstu:09.03.01:ИУ6:09.03.01-53:source:2-3": 13,
+      "study_plan:program:bmstu:09.03.01:РК6:09.03.01-11:source:3-2": 5,
+      "study_plan:program:bmstu:09.03.03:СГН3:09.03.03/01:source:3-1": 9,
+      "study_plan:program:bmstu:09.03.04:ИУ7:09.03.04/01:source:1-1": 1,
+      "study_plan:program:bmstu:10.05.01:ИУ8:10.05.01-02:source:1-1": 4,
+      "study_plan:program:bmstu:10.05.03:ИУ10:10.05.03-04:source:2-1": 5,
+      "study_plan:program:bmstu:10.05.03:ИУ10:10.05.03/05:source:2-2": 1,
+      "study_plan:program:bmstu:10.05.03:ИУ8:10.05.03-02:source:1-1": 4,
+      "study_plan:program:bmstu:10.05.03:ИУ8:10.05.03/01:source:1-3": 1,
+      "study_plan:program:bmstu:10.05.03:ИУ8:10.05.03/03:source:1-4": 1,
+      "study_plan:program:bmstu:11.03.03:ИУ4:11.03.03-01:source:1-1": 4,
+      "study_plan:program:bmstu:11.03.03:ИУ4:11.03.03-21(РТ2):source:1-2": 4,
+      "study_plan:program:bmstu:11.03.03:Э8:11.03.03-02:source:2-1": 4,
+      "study_plan:program:bmstu:11.03.04:МТ11:11.03.04-01:source:1-1": 4,
+      "study_plan:program:bmstu:11.05.01:РЛ1:11.05.01-01:source:2-1": 4,
+      "study_plan:program:bmstu:11.05.01:РЛ1:11.05.01-21(РТ1):source:2-2": 4,
+      "study_plan:program:bmstu:11.05.01:РЛ6:11.05.01-05:source:3-1": 4,
+      "study_plan:program:bmstu:11.05.01:СМ5:11.05.01-09:source:1-1": 4,
+      "study_plan:program:bmstu:12.05.01:РЛ2:12.05.01-01:source:1-1": 4,
+      "study_plan:program:bmstu:13.03.02:СМ10:13.03.02-02:source:1-1": 4,
+      "study_plan:program:bmstu:13.03.02:ФН7:13.03.02-03:source:3-1": 4,
+      "study_plan:program:bmstu:13.03.02:Э11:13.03.02-04:source:4-1": 4,
+      "study_plan:program:bmstu:13.03.02:Э4:13.03.02-01:source:2-1": 4,
+      "study_plan:program:bmstu:13.03.03:Э10:13.03.03-02:source:2-1": 4,
+      "study_plan:program:bmstu:13.03.03:Э2:13.03.03-01:source:1-1": 4,
+      "study_plan:program:bmstu:14.05.01:Э7:14.05.01-02:source:1-1": 4,
+      "study_plan:program:bmstu:15.03.01:МТ13:15.03.01-02:source:1-1": 4,
+      "study_plan:program:bmstu:15.03.02:Э5:15.03.02-01:source:1-1": 4,
+      "study_plan:program:bmstu:15.03.03:РК5:15.03.03-01:source:1-1": 4,
+      "study_plan:program:bmstu:15.03.04:РК9:15.03.04-01:source:2-1": 5,
+      "study_plan:program:bmstu:15.03.04:Э5:15.03.04-02:source:1-1": 4,
+      "study_plan:program:bmstu:15.03.06:РК4:15.03.06-01:source:5-1": 4,
+      "study_plan:program:bmstu:15.03.06:СМ10:15.03.06/М9:source:2-1": 4,
+      "study_plan:program:bmstu:15.03.06:СМ11:15.03.06-04:source:3-1": 4,
+      "study_plan:program:bmstu:15.03.06:СМ7:15.03.06-03:source:1-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ10:15.05.01-10:source:7-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ12:15.05.01-04:source:8-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ12:15.05.01-04:source:8-2": 4,
+      "study_plan:program:bmstu:15.05.01:МТ1:15.05.01-01:source:1-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ2:15.05.01-02:source:2-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ2:15.05.01-22(РКТ3):source:2-2": 4,
+      "study_plan:program:bmstu:15.05.01:МТ3:15.05.01-03:source:3-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ5:15.05.01-05:source:4-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ6:15.05.01-06:source:5-1": 4,
+      "study_plan:program:bmstu:15.05.01:МТ7:15.05.01-07:source:6-1": 4,
+      "study_plan:program:bmstu:15.05.01:Э5:15.05.01-09:source:9-1": 4,
+      "study_plan:program:bmstu:24.05.01:СМ12:24.05.01-03:source:4-1": 4,
+      "study_plan:program:bmstu:24.05.01:СМ12:24.05.01-23(РКТ4):source:4-2": 4,
+      "study_plan:program:bmstu:24.05.01:СМ13:24.05.01-10:source:5-1": 4,
+      "study_plan:program:bmstu:24.05.01:СМ1:24.05.01-05:source:1-1": 4,
+      "study_plan:program:bmstu:24.05.01:СМ1:24.05.01-25(РКТ2):source:1-2": 4,
+      "study_plan:program:bmstu:24.05.01:СМ2:24.05.01-01:source:2-4": 4,
+      "study_plan:program:bmstu:24.05.01:СМ2:24.05.01-21(АК1):source:2-5": 6,
+      "study_plan:program:bmstu:24.05.01:СМ8:24.05.01-07:source:3-1": 4,
+      "study_plan:program:bmstu:24.05.01:СМ8:24.05.01-14(ПС3):source:3-2": 6,
+      "study_plan:program:bmstu:24.05.01:Э4:24.05.01-12:source:6-1": 4,
+      "study_plan:program:bmstu:24.05.02:Э1:24.05.02-03:source:1-1": 4,
+      "study_plan:program:bmstu:24.05.02:Э2:24.05.02-09:source:2-1": 4,
+      "study_plan:program:bmstu:24.05.02:Э3:24.05.02-01:source:3-1": 4,
+      "study_plan:program:bmstu:24.05.02:Э6:24.05.02-07:source:4-1": 5,
+      "study_plan:program:bmstu:24.05.02:Э8:24.05.02-05:source:5-1": 4,
+      "study_plan:program:bmstu:24.05.04:СМ3:24.05.04-02:source:1-1": 4,
+      "study_plan:program:bmstu:24.05.06:ИУ11:24.05.06-20(ПС4):source:3-1": 6,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-02:source:1-1": 4,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-03:source:1-2": 4,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-21(ПС2):source:1-3": 5,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-22(АК4):source:1-4": 4,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-22(РТ4):source:1-5": 4,
+      "study_plan:program:bmstu:24.05.06:ИУ1:24.05.06-29(РКТ1):source:1-6": 1,
+      "study_plan:program:bmstu:24.05.06:ИУ2:24.05.06-04:source:2-1": 5,
+      "study_plan:program:bmstu:27.03.04:СМ5:27.03.04-02:source:2-1": 2,
+      "study_plan:program:bmstu:45.03.02:Л4:45.03.02/01:source:1-1": 1,
+      "study_plan:program:bmstu:45.03.03:Л4:45.03.03/01:source:1-1": 1,
+      "study_plan:program:bmstu:54.03.01:МТ9:54.03.01/01:source:1-1": 1
+    },
+    "matching_plan_keys": 127,
+    "profile_only_plans": 3,
+    "profile_only_rows": 426,
+    "profiles_plan_item_count_total": 14916,
+    "same_plan_count": 46,
+    "snapshot_row_count": 14916,
+    "source_row_sha256": "dcb005d7789156ebf6a14735b10d52c063f004790ea4881abd94742118c1b342"
+  },
+  "historical_control": [
+    {
+      "cohort": 2026,
+      "digest": "0158e433817e5fcae8620d678fb047638fa718546f89ee0a437103b35ac12c31",
+      "null_forms": 7,
+      "null_semesters": 4,
+      "plan": "study_plan:program:bmstu:01.03.02:ИУ9:01.03.02-01:source:1-1",
+      "rows": 113,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "cohort": 2025,
+      "digest": "aa28ac75456e1df0aaef225d0bc900204ce7056cb9a3e5998a0b171b29384d76",
+      "null_forms": 1,
+      "null_semesters": 1,
+      "plan": "study_plan:program:bmstu:12.03.04:БМТ1:12.03.04/05:source:1-5",
+      "rows": 84,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "cohort": 2026,
+      "digest": "9ee487fde301bcdf4afafe95181b2b08d36122344dd0763455eb652bbc21b38b",
+      "null_forms": 4,
+      "null_semesters": 1,
+      "plan": "study_plan:program:bmstu:27.03.01:МТ4:27.03.01-61:source:1-2",
+      "rows": 131,
+      "semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "historical_control_rows": 328,
+  "product": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+  "snapshot": {
+    "assigned_rows": 13080,
+    "classified_rows": 9330,
+    "program_count": 152,
+    "review_rows": 3750,
+    "selected_plan_count": 130,
+    "total_curriculum_rows": 14916
+  },
+  "synthetic_review_controls": [
+    [
+      {
+        "categories": [
+          "01"
+        ],
+        "decision": null,
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "fcbe768a9d87ed2f5960c810d2196d5c81d74f6868988e900cde4b37a5b0807a"
+        },
+        "run": "dda28465e243ff60f93775363494bde7109c6b39f9e3ba8d9537047c869f8ebf",
+        "status": "needs_review"
+      },
+      {
+        "categories": [
+          "01"
+        ],
+        "decision": "synthetic independent decision for bmstu-subject-domain-16",
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "fcbe768a9d87ed2f5960c810d2196d5c81d74f6868988e900cde4b37a5b0807a"
+        },
+        "run": "dda28465e243ff60f93775363494bde7109c6b39f9e3ba8d9537047c869f8ebf",
+        "status": "approved"
+      }
+    ],
+    [
+      {
+        "categories": [
+          "mathematics_statistics"
+        ],
+        "decision": null,
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "0b2e7fc0408a84f75e9d01686b034d4e9b41e24ad8db6734cc4e84f3b2004c2d"
+        },
+        "run": "91a3e0920216403861bd93515687471e4c08f973e962749ae55685da142c938d",
+        "status": "needs_review"
+      },
+      {
+        "categories": [
+          "mathematics_statistics"
+        ],
+        "decision": "synthetic independent decision for taxonomy-22",
+        "inputs": {
+          "content": "96323509886432b89d143d9366d9fab9b07d51d712d45b8f823a9913a27de6ca",
+          "method": "synthetic-v1",
+          "taxonomy": "0b2e7fc0408a84f75e9d01686b034d4e9b41e24ad8db6734cc4e84f3b2004c2d"
+        },
+        "run": "91a3e0920216403861bd93515687471e4c08f973e962749ae55685da142c938d",
+        "status": "approved"
+      }
+    ]
+  ],
+  "taxonomy_catalogs": [
+    {
+      "categories": [
+        {
+          "code": "01",
+          "ordinal": 1,
+          "parent": null
+        },
+        {
+          "code": "02",
+          "ordinal": 2,
+          "parent": null
+        },
+        {
+          "code": "03",
+          "ordinal": 3,
+          "parent": null
+        },
+        {
+          "code": "04",
+          "ordinal": 4,
+          "parent": null
+        },
+        {
+          "code": "05",
+          "ordinal": 5,
+          "parent": null
+        },
+        {
+          "code": "06",
+          "ordinal": 6,
+          "parent": null
+        },
+        {
+          "code": "07",
+          "ordinal": 7,
+          "parent": null
+        },
+        {
+          "code": "08",
+          "ordinal": 8,
+          "parent": null
+        },
+        {
+          "code": "09",
+          "ordinal": 9,
+          "parent": null
+        },
+        {
+          "code": "10",
+          "ordinal": 10,
+          "parent": null
+        },
+        {
+          "code": "11",
+          "ordinal": 11,
+          "parent": null
+        },
+        {
+          "code": "12",
+          "ordinal": 12,
+          "parent": null
+        },
+        {
+          "code": "13",
+          "ordinal": 13,
+          "parent": null
+        },
+        {
+          "code": "14",
+          "ordinal": 14,
+          "parent": null
+        },
+        {
+          "code": "15",
+          "ordinal": 15,
+          "parent": null
+        },
+        {
+          "code": "16",
+          "ordinal": 16,
+          "parent": null
+        }
+      ],
+      "id": "bmstu-subject-domain-16",
+      "source": "backend/services/api/src/andromeda_api/application/classification/taxonomy.py",
+      "version": "v1"
+    },
+    {
+      "categories": [
+        {
+          "code": "mathematics_statistics",
+          "ordinal": 1,
+          "parent": null
+        },
+        {
+          "code": "computer_science_data",
+          "ordinal": 2,
+          "parent": null
+        },
+        {
+          "code": "physics_astronomy",
+          "ordinal": 3,
+          "parent": null
+        },
+        {
+          "code": "chemistry_materials",
+          "ordinal": 4,
+          "parent": null
+        },
+        {
+          "code": "biology_biotechnology",
+          "ordinal": 5,
+          "parent": null
+        },
+        {
+          "code": "earth_environment",
+          "ordinal": 6,
+          "parent": null
+        },
+        {
+          "code": "engineering_technology",
+          "ordinal": 7,
+          "parent": null
+        },
+        {
+          "code": "architecture_construction",
+          "ordinal": 8,
+          "parent": null
+        },
+        {
+          "code": "agriculture_veterinary",
+          "ordinal": 9,
+          "parent": null
+        },
+        {
+          "code": "medicine_health",
+          "ordinal": 10,
+          "parent": null
+        },
+        {
+          "code": "psychology_cognitive",
+          "ordinal": 11,
+          "parent": null
+        },
+        {
+          "code": "society_social_sciences",
+          "ordinal": 12,
+          "parent": null
+        },
+        {
+          "code": "economics_finance",
+          "ordinal": 13,
+          "parent": null
+        },
+        {
+          "code": "business_management",
+          "ordinal": 14,
+          "parent": null
+        },
+        {
+          "code": "law_policy_public_administration",
+          "ordinal": 15,
+          "parent": null
+        },
+        {
+          "code": "languages_linguistics_literature",
+          "ordinal": 16,
+          "parent": null
+        },
+        {
+          "code": "history_philosophy_humanities",
+          "ordinal": 17,
+          "parent": null
+        },
+        {
+          "code": "art_design_media",
+          "ordinal": 18,
+          "parent": null
+        },
+        {
+          "code": "education_pedagogy",
+          "ordinal": 19,
+          "parent": null
+        },
+        {
+          "code": "sport_tourism_hospitality",
+          "ordinal": 20,
+          "parent": null
+        },
+        {
+          "code": "safety_defense_transport",
+          "ordinal": 21,
+          "parent": null
+        },
+        {
+          "code": "universal_interdisciplinary",
+          "ordinal": 22,
+          "parent": null
+        }
+      ],
+      "id": "taxonomy-22",
+      "source": "backend/domain/src/andromeda_ontology/ontology/discipline.py",
+      "version": "taxonomy-22.v1"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "added": {
+    "registered": 5,
+    "unique_verified_bytes": 5,
+    "verified": 5
+  },
+  "original": {
+    "no_archive_digest": 9,
+    "registered": 395,
+    "unique_verified_bytes": 365,
+    "verified": 386
+  }
+}

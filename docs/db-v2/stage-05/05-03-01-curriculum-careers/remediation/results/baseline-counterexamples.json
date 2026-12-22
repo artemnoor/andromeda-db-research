@@ -1,0 +1,81 @@
+{
+  "import_retry": "RuntimeError fresh import unexpectedly replayed",
+  "old_rudn_machine_output": [
+    "plx InvalidFileException",
+    "bmstu_pdf Counter({'excluded_page': 4}) ce7914e97ddb1b497c328360a0a56cfa83f77f03d1472d7b12968c3de0d3d29c",
+    "itmo_grid InvalidFileException"
+  ],
+  "original_import_started": true,
+  "original_review": "external engineering acceptance, independently reproduced before edits",
+  "original_route_stdout": [
+    "mobile locally_compatible [('План!A66:CY66', 'reasoned', 'choice'), ('План!A37:CY37', 'rejected', 'plan_required')]",
+    "java locally_compatible [('План!A66:CY66', 'reasoned', 'choice'), ('План!A37:CY37', 'rejected', 'plan_required')]",
+    "both incompatible [('План!A66:CY66', 'reasoned', 'choice'), ('План!A37:CY37', 'rejected', 'plan_required')]",
+    "All career outputs identical: True"
+  ],
+  "research": "adf3e3d1e570009c599919d38b4097cd5f78e9d3",
+  "source_probe": {
+    "missing_hours": {
+      "additional_noncredit": [],
+      "basis": "publisher_counted_markers",
+      "by_semester": {
+        "1": {
+          "credits": null,
+          "hours": null
+        }
+      },
+      "observed_hour_subtotals": {
+        "1": null
+      },
+      "plan_sum": {
+        "credits": null,
+        "hours": 36
+      },
+      "unknown_groups": [],
+      "unknown_items": []
+    },
+    "new_rpd_with_old_decisions": [
+      [
+        "nn-pip",
+        "В/03.4",
+        "reasoned"
+      ],
+      [
+        "nn-pip",
+        "А/04.3",
+        "reasoned"
+      ]
+    ],
+    "nn-pip-rpd-154_rejected": "invalid career evidence at nn-pip-plan-2025:План!A45:CY45",
+    "order_a_b": {
+      "added": [],
+      "changed": {},
+      "removed": []
+    },
+    "order_b_a": {
+      "added": [],
+      "changed": {
+        "D": [
+          "title"
+        ]
+      },
+      "removed": []
+    },
+    "ps-prog_accepted_equal": true,
+    "registered_sources": 395,
+    "unvalidated_project": [
+      [
+        "В/03.4",
+        "reasoned"
+      ],
+      [
+        "А/04.3",
+        "reasoned"
+      ]
+    ],
+    "verified_sources": 386
+  },
+  "successful_terminal_claim": true,
+  "tsu_removal_before": "empty added/removed/changed",
+  "tsu_reorder_before": "two false changes"
+}
