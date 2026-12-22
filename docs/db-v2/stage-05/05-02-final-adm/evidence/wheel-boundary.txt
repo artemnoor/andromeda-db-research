@@ -1,0 +1,6 @@
+json quarantine manifest and valid part 1 1 {'status': 'reconciliation_required', 'head': None} {'status': 'reconciliation_required', 'head': None}
+.gzip quarantine manifest and valid part 1 1 {'status': 'reconciliation_required', 'head': None} {'status': 'reconciliation_required', 'head': None}
+.same owner False quarantine {'child': 'invalid_chain'} {'child': 'invalid_chain'}
+.same owner True quarantine {'child': 'invalid_chain'} {'child': 'invalid_chain'}
+..
+5 passed in 1.68s

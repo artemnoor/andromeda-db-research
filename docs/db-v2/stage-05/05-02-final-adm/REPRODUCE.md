@@ -41,10 +41,33 @@ python -B test_graphs_standalone.py
 Для пакетной проверки соберите `python -m pip wheel --no-build-isolation --no-deps -w <каталог wheel> .` из Product `backend/db_v2` и установите wheel с pytest в чистый venv. Скопируйте `tests` и `alembic.ini` в отдельную папку, замените в копии INI `script_location` на `andromeda_db2:migrations` и добавьте `test_postgres_projection.py` из этапа 05.2.11 в `tests`. Проверьте путь импорта с `python -I -c "import andromeda_db2; print(andromeda_db2.__file__)"`. Выполните пакетные тесты из отдельной папки, без пути к исходникам Product. Повторите независимые сценарии, графы и перестановки с установленным SDK. При запуске проб укажите в `PYTHONPATH` только каталог контракта Research и копию тестовых фикстур.
 
 ~~~powershell
+Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+Set-Location $db2
+python -m pip wheel --no-build-isolation --no-deps -w D:/adm-final-dist .
+python -m venv D:/adm-final-venv
+$pythonVenv = 'D:/adm-final-venv/Scripts/python.exe'
+& $pythonVenv -m pip install 'D:/adm-final-dist/andromeda_db2-0.3.0.dev10-py3-none-any.whl' 'pytest==8.3.4'
+$runner = 'D:/adm-final-wheel-tests'
+New-Item -ItemType Directory -Path $runner
+Copy-Item -LiteralPath 'tests','alembic.ini' -Destination $runner -Recurse
+Copy-Item -LiteralPath "$stage/05-02-11-adm/test_postgres_projection.py" -Destination "$runner/tests"
+$ini = "$runner/alembic.ini"
+[IO.File]::WriteAllText($ini, [IO.File]::ReadAllText($ini).Replace(
+  'script_location = %(here)s/andromeda_db2/migrations', 'script_location = andromeda_db2:migrations'
+))
+Set-Location $runner
+& $pythonVenv -I -c 'import andromeda_db2; print(andromeda_db2.__file__, andromeda_db2.__version__)'
 & $pythonVenv -B -m pytest -q -p no:cacheprovider tests/test_transport_config.py tests/test_adm_0023.py tests/test_adm.py::test_lifecycle tests/test_postgres_projection.py tests/test_adm_delivery.py
+$env:PYTHONPATH = "$contract;$runner/tests"
+Set-Location "$accept/probes"
+& $pythonVenv -B -m pytest -q -p no:cacheprovider test_boundary.py
+& $pythonVenv -B test_graphs_standalone.py
+& $pythonVenv -B check_dag_requirements.py
 ~~~
 
 В новом временном каталоге выполните `upgrade_final.py create-dev7`, `create-dev8` и `create-dev9` из окружений с соответствующими установленными wheel. В том же каталоге выполните `upgrade_final.py verify-dev10` из текущего окружения. Каждый вызов принимает имя фазы и временный каталог. В `PYTHONPATH` передайте каталог тестовых фикстур. [Проверка физических файлов](upgrade_final.py)
+
+Исторические wheel находятся в каталогах [dev7](../05-02-09-adm/dist), [dev8](../05-02-11-adm/dist) и [dev9](../05-02-12-adm/dist). Установите каждый в отдельный venv.
 
 Скрипт `benchmark.py` сравнивает одинаковые истории из 100, 1 000 и 5 000 событий. Укажите исходники и тестовые фикстуры версии в `PYTHONPATH`. Запустите сначала dev9, затем dev10 и повторите в обратном порядке. В каждом прогоне измеряются девять вызовов для каждого размера. Отдельно записываются длительность приёма, интервал от `BEGIN IMMEDIATE` до возврата из вызова и пустой идемпотентный повтор. [Методика](benchmark.py)
 

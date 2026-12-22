@@ -1,0 +1,110 @@
+json quarantine manifest and valid part 1 1 {'status': 'reconciliation_required', 'head': None} {'status': 'reconciliation_required', 'head': None}
+.gzip EOFError manifest and valid part 0 0 {'status': 'ready', 'head': {'sequence': 1, 'code': 'first', 'seats': 1}} {'status': 'reconciliation_required', 'head': None}
+Fsame owner False pending {} {'child': 'invalid_chain'}
+Fsame owner True pending {} {'child': 'invalid_chain'}
+F.
+================================== FAILURES ===================================
+_____________ test_failed_decoder_persists_trusted_conflict[gzip] _____________
+
+tmp_path = WindowsPath('<local-profile>/AppData/Local/Temp/pytest-of-Артём/pytest-190/test_failed_decoder_persists_t1')
+decoder = 'gzip'
+
+    @pytest.mark.parametrize("decoder", ["json", "gzip"])
+    def test_failed_decoder_persists_trusted_conflict(tmp_path, decoder):
+        first = packet(envelope("init", "first"))
+        renew = packet(*group(envelope("renew", "first", seats=0),
+                              envelope("renew", "peer", owner=uid(4))))
+        def read_rows():
+            yield renew[2][1]
+            if decoder == "json":
+                json.loads("[")
+            else:
+                gzip.decompress(gzip.compress(b"[]")[:-1])
+    
+        path = tmp_path / "conflict.db"
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            assert box.accept(*first) == "applied"
+            try:
+                status = box.accept(*renew[:2], read_rows())
+            except EOFError as exc:
+                status = type(exc).__name__
+    
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            before = inspect(box)
+            retained = db.execute("SELECT COUNT(*) FROM received WHERE batch='renew'").fetchone()[0]
+            valid_part = db.execute("SELECT COUNT(*) FROM part WHERE batch='renew' AND verified").fetchone()[0]
+            assert box.accept(*renew[:2], []) == "quarantine"
+            after = inspect(box)
+            print(decoder, status, "manifest and valid part", retained, valid_part, before, after)
+>           assert before == after == {"status":"reconciliation_required", "head":None}
+E           AssertionError: assert {'head': {'co...tus': 'ready'} == {'head': None...ion_required'}
+E             
+E             Differing items:
+E             {'status': 'ready'} != {'status': 'reconciliation_required'}
+E             {'head': {'code': 'first', 'seats': 1, 'sequence': 1}} != {'head': None}
+E             Use -v to get more diff
+
+test_boundary.py:45: AssertionError
+_____ test_one_atomic_batch_cannot_use_same_parent_in_two_streams[False] ______
+
+tmp_path = WindowsPath('<local-profile>/AppData/Local/Temp/pytest-of-Артём/pytest-190/test_one_atomic_batch_cannot_u0')
+index_first = False
+
+    @pytest.mark.parametrize("index_first", [False, True])
+    def test_one_atomic_batch_cannot_use_same_parent_in_two_streams(tmp_path, index_first):
+        parent = packet(envelope("parent", "P"))
+        child = packet(*group(envelope("child", "X2", "P", 2),
+                              envelope("child", "Y2", "P", 2, stream=uid(4))))
+        path = tmp_path / "two-scopes.db"
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            index = (*parent[:2], [])
+            for value in ([index,child] if index_first else [child,index]):
+                box.accept(*value)
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            status = box.accept(*child[:2], [])
+            before = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            assert not db.execute("SELECT 1 FROM current_head").fetchall()
+            box.accept(*parent)
+            after = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            print("same owner", index_first, status, before, after)
+>           assert "child" in before and status == "quarantine"
+E           AssertionError: assert ('child' in {})
+
+test_boundary.py:69: AssertionError
+______ test_one_atomic_batch_cannot_use_same_parent_in_two_streams[True] ______
+
+tmp_path = WindowsPath('<local-profile>/AppData/Local/Temp/pytest-of-Артём/pytest-190/test_one_atomic_batch_cannot_u1')
+index_first = True
+
+    @pytest.mark.parametrize("index_first", [False, True])
+    def test_one_atomic_batch_cannot_use_same_parent_in_two_streams(tmp_path, index_first):
+        parent = packet(envelope("parent", "P"))
+        child = packet(*group(envelope("child", "X2", "P", 2),
+                              envelope("child", "Y2", "P", 2, stream=uid(4))))
+        path = tmp_path / "two-scopes.db"
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            index = (*parent[:2], [])
+            for value in ([index,child] if index_first else [child,index]):
+                box.accept(*value)
+        with closing(sqlite3.connect(path)) as db:
+            box = receiver(db)
+            status = box.accept(*child[:2], [])
+            before = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            assert not db.execute("SELECT 1 FROM current_head").fetchall()
+            box.accept(*parent)
+            after = dict(db.execute("SELECT batch,reason FROM quarantine"))
+            print("same owner", index_first, status, before, after)
+>           assert "child" in before and status == "quarantine"
+E           AssertionError: assert ('child' in {})
+
+test_boundary.py:69: AssertionError
+=========================== short test summary info ===========================
+FAILED test_boundary.py::test_failed_decoder_persists_trusted_conflict[gzip]
+FAILED test_boundary.py::test_one_atomic_batch_cannot_use_same_parent_in_two_streams[False]
+FAILED test_boundary.py::test_one_atomic_batch_cannot_use_same_parent_in_two_streams[True]
+3 failed, 2 passed in 2.35s

@@ -1,0 +1,1 @@
+{"sdk": "0.3.0.dev10", "physical_upgrade": [7, 8, 9], "historical_receipts_preserved": true, "read_only_restart": true}
