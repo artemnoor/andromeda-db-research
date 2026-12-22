@@ -3,7 +3,7 @@ from hashlib import sha256
 
 import pytest
 
-from career_evidence import ReviewedEvidence, basis, decision_key
+from career_evidence import ReviewedEvidence, basis, decision_key, element_fingerprint
 
 from adapters import number, term
 from model import (baseline_totals, choice_rules, classification, digest, evaluate, mark_ambiguous, possible_selection,
@@ -143,10 +143,17 @@ def test_evidence_dependency_and_rejection(tmp_path):
 
     def approve():
         decision["basis_sha256"] = digest(basis(c, requirement, index, data["taxonomy"]))
+        decision["row_sha256"] = element_fingerprint(ed["elements"][0])
 
     approve()
     first = state()
     assert first["state"] == "reasoned"
+    snapshot = ReviewedEvidence(**data, raw=tmp_path)
+    altered = dict(ed, elements=[dict(ed["elements"][0], code="changed")])
+    assert evaluate(altered, snapshot)[0]["state"] == "review_required"
+    abandoned_copy = snapshot.pair_inputs(ed, digest(requirement))
+    abandoned_copy["candidates"][0]["event"]["status"] = "revoked"
+    assert evaluate(ed, snapshot)[0]["state"] == "reasoned"
     assert state(None)["state"] == "unverified_source"
     assert evaluate(dict(ed, program="other"), ReviewedEvidence(**data, raw=tmp_path))[0]["state"] == "scope_mismatch"
     assert evaluate(dict(ed, cohort=2024), ReviewedEvidence(**data, raw=tmp_path))[0]["state"] == "absent"
@@ -178,7 +185,13 @@ def test_evidence_dependency_and_rejection(tmp_path):
     c["content_sha256"] = "0"*64
     with pytest.raises(ValueError, match="declared digest"):
         state()
-    assert first["state"] == "reasoned" and first["basis"]["availability"]["work"] == "bytes_verified"
+    assert first["state"] == "reasoned"
+    snapshot = ReviewedEvidence(**data, raw=tmp_path)
+    altered = dict(ed, elements=[dict(ed["elements"][0], code="changed")])
+    assert evaluate(altered, snapshot)[0]["state"] == "review_required"
+    abandoned_copy = snapshot.pair_inputs(ed, digest(requirement))
+    abandoned_copy["candidates"][0]["event"]["status"] = "revoked"
+    assert evaluate(ed, snapshot)[0]["state"] == "reasoned" and first["basis"]["availability"]["work"] == "bytes_verified"
 
 
 def test_choice_cannot_ignore_hours_without_credits():

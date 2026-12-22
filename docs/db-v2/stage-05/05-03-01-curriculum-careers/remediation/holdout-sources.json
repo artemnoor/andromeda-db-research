@@ -1,0 +1,31 @@
+[
+  {
+    "adapter": "tusur_pdf",
+    "cohort": 2023,
+    "corpus": "holdout",
+    "edition": "2023, очная, набор 2023",
+    "ext": "pdf",
+    "final_url": "https://edu.tusur.ru/programs/1723/download",
+    "id": "tusur-pe-2023",
+    "kind": "curriculum_plan",
+    "program": "tusur-pe",
+    "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+    "retrieved_at": "2026-12-22T19:33:08Z",
+    "sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993",
+    "url": "https://edu.tusur.ru/programs/1723/download"
+  },
+  {
+    "cohort": 2023,
+    "corpus": "holdout",
+    "edition": "2023, очная, набор 2023",
+    "ext": "pdf",
+    "final_url": "https://tusur.ru/sveden/files/tehnologii-programmirovaniya%289%29.pdf",
+    "id": "tusur-pe-rpd-technology-2023",
+    "kind": "course_syllabus",
+    "program": "tusur-pe",
+    "publisher": "Томский государственный университет систем управления и радиоэлектроники",
+    "retrieved_at": "2026-12-22T19:33:08Z",
+    "sha256": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c",
+    "url": "https://tusur.ru/sveden/files/tehnologii-programmirovaniya%289%29.pdf"
+  }
+]

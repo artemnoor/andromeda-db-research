@@ -45,9 +45,9 @@ def split_controls(value):
     if re.fullmatch(r"[1-8]+", text):
         return list(map(int, text))
     tokens = re.findall(r"\d+", text)
-    if not tokens or any(not 1 <= int(t) <= 8 for t in tokens):
+    if not tokens or any(not re.fullmatch(r"[1-8]+", t) for t in tokens):
         raise ValueError(f"ambiguous semester list {text!r}")
-    return list(map(int, tokens))
+    return list(map(int, "".join(tokens)))
 
 
 def plx(path, doc):
@@ -250,6 +250,9 @@ def itmo_public_grid(path, doc):
 
 
 def extract(path: Path, doc):
+    if doc["adapter"] == "tusur_pdf":
+        from tusur_adapter import tusur_pdf
+        return tusur_pdf(path, doc)
     if doc["adapter"] == "tsu_pdf":
         from tsu_adapter import tsu_pdf
         return tsu_pdf(path, doc)

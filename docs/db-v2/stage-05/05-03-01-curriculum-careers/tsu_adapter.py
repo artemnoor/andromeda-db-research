@@ -99,7 +99,8 @@ def tsu_pdf(path, doc):
             scope = ("optional" if block == "FTD" else "choice" if choice else
                      "mandatory" if (".О." in code or block == "3") and marker == "+" else
                      "plan_required" if marker == "+" else "unknown")
-            result.append(located(doc, year, locator, category=category, code=code, title=title,
+            result.append(located(doc, year, locator, category=category, code=None if code.endswith((".", "(")) else code, title=title,
+                observed_code_prefix=code if code.endswith((".", "(")) else None,
                 block=block, source_box=source_box, kind="research" if "Научно-исследовательская" in title else KINDS.get(block, "optional" if block == "FTD" else "unknown"),
                 choice=choice, choice_option=option, scope=scope, included_marker=marker,
                 credits=number(row[7]), hours=number(row[8]), hour_unit="academic",

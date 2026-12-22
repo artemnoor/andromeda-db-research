@@ -22,13 +22,14 @@ def legacy_checks(pairs):
             if r is None:
                 mismatches.append(dict(locator=key, issue="row_missing"))
                 continue
+            terms = index[key[:2]+(r["choice"],)]["terms"] if r.get("term_basis") == "choice_slot" else r["terms"]
             fields = {
                 "credits": str(r.get("credits")) if r.get("credits") is not None else "",
                 "hours": str(r.get("hours")) if r.get("hours") is not None else "",
-                "semesters": ",".join(str(t["semester"]) for t in r["terms"]),
+                "semesters": ",".join(str(t["semester"]) for t in terms),
                 # The original worksheet's audit recorded unique control labels only.
                 "control_signature": ",".join("/".join(dict.fromkeys(c["label"] for c in t["controls"]))
-                                              for t in r["terms"]).strip(","),
+                                              for t in terms).strip(","),
             }
             errors = {k: {"expected": expected[k], "actual": v} for k, v in fields.items() if expected[k] != v}
             if errors:
@@ -73,12 +74,10 @@ def check_blind(pairs, expected=None):
     for expected in expected_rows() if expected is None else expected:
         doc = expected["document_id"]
         key = doc, expected["cohort"]
-        if key not in rows_by_doc:
-            continue
         counter = counts[expected["university"]]
         counter["sample"] += 1
         counter["unavailable_fields"] += len(expected["unavailable"])
-        pool = [r for r in rows_by_doc[key] if coordinate_match(expected["locator"], r)]
+        pool = [r for r in rows_by_doc.get(key, []) if coordinate_match(expected["locator"], r)]
         locator = expected["locator"]
         if len(pool) != 1:
             counter["coordinate_error"] += 1
@@ -90,6 +89,14 @@ def check_blind(pairs, expected=None):
                   "academic_hours": row.get("hours"), "semesters": list(map(int, terms))}
         target = {k: expected[k] for k in checks}
         target["name"] = clean(target["name"])
+        if expected.get("observed_code_prefix") is not None:
+            checks["observed_code_prefix"] = row.get("observed_code_prefix")
+            target["observed_code_prefix"] = expected["observed_code_prefix"]
+        unknown = set(expected["unavailable"])
+        for field in ("code", "credits", "academic_hours"):
+            if field in unknown and target[field] is None:
+                checks.pop(field)
+                target.pop(field)
         if expected.get("sha256"):
             checks["sha256"], target["sha256"] = row["source_sha256"], expected["sha256"]
         if expected.get("counted_in_plan_source") is not None:

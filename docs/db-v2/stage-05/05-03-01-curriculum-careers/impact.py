@@ -39,14 +39,18 @@ def as_records(view):
     return [{"key": pair, "value": view[pair]} for pair in sorted(view)]
 
 
-def update(previous, old_targets, new_targets, ledger):
+def differences(previous, old_targets, new_targets):
     deleted = previous.keys() - new_targets.keys()
     recompute = {key for key, target in new_targets.items()
                  if key not in old_targets or target[-1] != old_targets[key][-1]}
+    return recompute, deleted
+
+
+def update(previous, new_targets, ledger, recompute, deleted):
     result = {key: v for key, v in previous.items() if key not in deleted and key not in recompute}
     result.update({key: calculate(ledger, key, new_targets[key]) for key in recompute})
     changed = {key for key in recompute if key not in previous or previous[key] != result[key]} | deleted
-    return result, recompute, deleted, changed
+    return result, changed
 
 
 def measurements(samples):
@@ -60,8 +64,9 @@ def trial(pairs, ledger, requests, initial, old_targets, output, repeat):
     for _ in range(repeat):
         start = perf_counter()
         targets = enumerate_pairs(pairs, ledger, requests)
+        recomputed, deleted = differences(initial, old_targets, targets)
         discovered = perf_counter()
-        result, recomputed, deleted, changed = update(initial, old_targets, targets, ledger)
+        result, changed = update(initial, targets, ledger, recomputed, deleted)
         computed = perf_counter()
         write_json(output, as_records(result))
         written = perf_counter()
@@ -74,7 +79,7 @@ def trial(pairs, ledger, requests, initial, old_targets, output, repeat):
     def describe(keys):
         return [{"edition": key[0], "function": (result if key in result else initial)[key]["program"][0]
                  ["requirement"]["function"], "requirement": key[1]} for key in sorted(keys)]
-    return dict(checked=len(targets), recomputed=describe(recomputed), deleted=describe(deleted),
+    return dict(checked=len(targets.keys() | old_targets.keys()), recomputed=describe(recomputed), deleted=describe(deleted),
                 changed=describe(changed), unchanged=len(result)-len(changed-deleted),
                 repetitions=repeat, timings=measurements(samples), digest=digest(as_records(result)))
 
@@ -104,8 +109,11 @@ def run(pairs, ledger, raw, repeat=5):
             data = deepcopy(original)
             if mutate is not None:
                 mutate(data)
+            started = perf_counter()
             snapshot = ReviewedEvidence(**data, raw=(fresh, raw))
+            verification_ms = (perf_counter()-started)*1000
             tests[name] = trial(changed_pairs, snapshot, selected, initial, old_targets, directory/"projection.json", repeat)
+            tests[name]["source_verification_ms"] = round(verification_ms, 4)
 
         def annotation(data):
             data["links"]["teaching"][position]["outcome"] += " [synthetic clarification]"
@@ -113,7 +121,9 @@ def run(pairs, ledger, raw, repeat=5):
 
         def install_revision(doc):
             old = next(d for d in original["sources"] if d["id"] == doc)
-            path = directory / (old["id"] + "." + old["ext"])
+            revision_folder = directory / doc
+            revision_folder.mkdir()
+            path = source_file(revision_folder, old)
             payload = source_file(raw, old).read_bytes() + b"\n"
             path.write_bytes(payload)
             updated = sha256(payload).hexdigest()
@@ -123,17 +133,26 @@ def run(pairs, ledger, raw, repeat=5):
                 for c in data["links"]["teaching"]:
                     if c["content"] == doc:
                         c["content_sha256"] = updated
-            return mutate
+            return mutate, revision_folder
 
-        check("rpd_revision", install_revision(study["content"]), fresh=directory)
-        check("labor_revision", install_revision(work["document"]), fresh=directory)
+        amendment, location = install_revision(study["content"])
+        check("rpd_revision", amendment, fresh=location)
+        amendment, location = install_revision(work["document"])
+        check("labor_revision", amendment, fresh=location)
         check("remove_teaching_claim", lambda data: data["links"]["teaching"].pop(position))
+        omitted = deepcopy(original)
+        omitted["links"]["teaching"].pop(position)
+        missing_ledger = ReviewedEvidence(**omitted, raw=raw)
+        missing_targets = enumerate_pairs(pairs, missing_ledger, requests)
+        missing_view = {key: calculate(missing_ledger, key, v) for key,v in missing_targets.items()}
+        tests["restore_observed_approved_claim"] = trial(pairs, ledger, requests, missing_view,
+            missing_targets, directory/"projection.json", repeat)
 
         def add_claim(data):
             created = data["links"]["teaching"][position].copy()
             created["row"] = "synthetic:unobserved"
             data["links"]["teaching"].append(created)
-        check("add_teaching_claim", add_claim)
+        check("add_unobserved_teaching_claim", add_claim)
         check("remove_edition", changed_pairs=[(e,r) for e,r in pairs if e["document"] != study["plan"]])
         changed_pairs = deepcopy(pairs)
         changed = next(e for e,_ in changed_pairs if e["document"] == study["plan"] and e["cohort"] == study["cohort"])

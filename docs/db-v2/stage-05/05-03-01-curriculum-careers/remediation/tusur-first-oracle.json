@@ -1,0 +1,9564 @@
+{
+  "aggregates": {
+    "choice_groups": {
+      "blank_credits": 1,
+      "blank_hours": 0,
+      "by_kind": {
+        "choice_group": 6
+      },
+      "by_semester": [
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 1
+        },
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 2
+        },
+        {
+          "credits": 0,
+          "derived_hours": 84,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 1,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 1,
+          "semester": 3
+        },
+        {
+          "credits": 7,
+          "derived_hours": 336,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 2,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 3,
+          "rows_with_credit": 2,
+          "rows_with_derived_hours": 3,
+          "semester": 4
+        },
+        {
+          "credits": 4,
+          "derived_hours": 228,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 2,
+          "rows_with_credit": 1,
+          "rows_with_derived_hours": 2,
+          "semester": 5
+        },
+        {
+          "credits": 4,
+          "derived_hours": 220,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 2,
+          "rows_with_credit": 1,
+          "rows_with_derived_hours": 2,
+          "semester": 6
+        },
+        {
+          "credits": 4,
+          "derived_hours": 144,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 1,
+          "rows_with_credit": 1,
+          "rows_with_derived_hours": 1,
+          "semester": 7
+        },
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 8
+        }
+      ],
+      "count_in_plan": {
+        "+": 6
+      },
+      "credits": 19,
+      "hours": 1012,
+      "rows": 6
+    },
+    "choice_options": {
+      "blank_credits": 6,
+      "blank_hours": 0,
+      "by_kind": {
+        "choice_option": 21
+      },
+      "by_semester": [
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 1
+        },
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 2
+        },
+        {
+          "credits": 0,
+          "derived_hours": 504,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 6,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 6,
+          "semester": 3
+        },
+        {
+          "credits": 21,
+          "derived_hours": 1260,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 6,
+            "Зачет с оц.": 6,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 12,
+          "rows_with_credit": 6,
+          "rows_with_derived_hours": 12,
+          "semester": 4
+        },
+        {
+          "credits": 12,
+          "derived_hours": 936,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 3,
+          "rows_with_derived_hours": 9,
+          "semester": 5
+        },
+        {
+          "credits": 12,
+          "derived_hours": 888,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 6,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 3,
+          "rows_with_derived_hours": 9,
+          "semester": 6
+        },
+        {
+          "credits": 12,
+          "derived_hours": 432,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 3,
+          "rows_with_credit": 3,
+          "rows_with_derived_hours": 3,
+          "semester": 7
+        },
+        {
+          "credits": 0,
+          "derived_hours": 0,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 0,
+            "КП": 0,
+            "Экзамен": 0
+          },
+          "rows_with_any_degree_evidence": 0,
+          "rows_with_credit": 0,
+          "rows_with_derived_hours": 0,
+          "semester": 8
+        }
+      ],
+      "count_in_plan": {
+        "+": 6,
+        "-": 15
+      },
+      "credits": 57,
+      "hours": 4020,
+      "rows": 21
+    },
+    "choice_options_by_group": {
+      "Б1.В.01.ДВ.01": {
+        "blank_credits": 6,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 6
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 504,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 6,
+            "semester": 3
+          },
+          {
+            "credits": 0,
+            "derived_hours": 504,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 6,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 6,
+            "semester": 4
+          },
+          {
+            "credits": 0,
+            "derived_hours": 504,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 6,
+            "semester": 5
+          },
+          {
+            "credits": 0,
+            "derived_hours": 456,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 6,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 6,
+            "semester": 6
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 5
+        },
+        "credits": 0,
+        "hours": 1968,
+        "rows": 6
+      },
+      "Б1.В.03.ДВ.01": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 3
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 3
+          },
+          {
+            "credits": 12,
+            "derived_hours": 432,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 4
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 5
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 6
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 2
+        },
+        "credits": 12,
+        "hours": 432,
+        "rows": 3
+      },
+      "Б1.В.03.ДВ.02": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 3
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 3
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 4
+          },
+          {
+            "credits": 12,
+            "derived_hours": 432,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 5
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 6
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 2
+        },
+        "credits": 12,
+        "hours": 432,
+        "rows": 3
+      },
+      "Б1.В.03.ДВ.03": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 3
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 3
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 4
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 5
+          },
+          {
+            "credits": 12,
+            "derived_hours": 432,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 6
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 2
+        },
+        "credits": 12,
+        "hours": 432,
+        "rows": 3
+      },
+      "Б1.В.03.ДВ.04": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 3
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 3
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 4
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 5
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 6
+          },
+          {
+            "credits": 12,
+            "derived_hours": 432,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 2
+        },
+        "credits": 12,
+        "hours": 432,
+        "rows": 3
+      },
+      "Б1.В.03.ДВ.05": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 3
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 2
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 3
+          },
+          {
+            "credits": 9,
+            "derived_hours": 324,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 4
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 5
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 6
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 1,
+          "-": 2
+        },
+        "credits": 9,
+        "hours": 324,
+        "rows": 3
+      }
+    },
+    "detailed_repeats": {
+      "5": 79
+    },
+    "indexed_rows": {
+      "3": {
+        "blank_credits": 8,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_group": 1,
+          "choice_option": 6,
+          "module": 6,
+          "regular_variable": 6,
+          "required": 26
+        },
+        "by_semester": [
+          {
+            "credits": 60,
+            "derived_hours": 2160,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 4,
+              "Зачет с оц.": 6,
+              "КП": 0,
+              "Экзамен": 6
+            },
+            "rows_with_any_degree_evidence": 14,
+            "rows_with_credit": 14,
+            "rows_with_derived_hours": 14,
+            "semester": 1
+          },
+          {
+            "credits": 56,
+            "derived_hours": 2016,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 6,
+              "Зачет с оц.": 6,
+              "КП": 0,
+              "Экзамен": 4
+            },
+            "rows_with_any_degree_evidence": 13,
+            "rows_with_credit": 13,
+            "rows_with_derived_hours": 13,
+            "semester": 2
+          },
+          {
+            "credits": 50,
+            "derived_hours": 2472,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 2,
+              "Зачет с оц.": 8,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 17,
+            "rows_with_credit": 9,
+            "rows_with_derived_hours": 17,
+            "semester": 3
+          },
+          {
+            "credits": 46,
+            "derived_hours": 2328,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 10,
+              "Зачет с оц.": 6,
+              "КП": 2,
+              "Экзамен": 4
+            },
+            "rows_with_any_degree_evidence": 18,
+            "rows_with_credit": 10,
+            "rows_with_derived_hours": 18,
+            "semester": 4
+          },
+          {
+            "credits": 52,
+            "derived_hours": 2544,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 2,
+              "Зачет с оц.": 8,
+              "КП": 2,
+              "Экзамен": 4
+            },
+            "rows_with_any_degree_evidence": 19,
+            "rows_with_credit": 11,
+            "rows_with_derived_hours": 19,
+            "semester": 5
+          },
+          {
+            "credits": 25,
+            "derived_hours": 1508,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 10,
+              "Зачет с оц.": 1,
+              "КП": 2,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 12,
+            "rows_with_credit": 4,
+            "rows_with_derived_hours": 12,
+            "semester": 6
+          },
+          {
+            "credits": 37,
+            "derived_hours": 1332,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 4,
+              "КП": 0,
+              "Экзамен": 4
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 6,
+            "rows_with_derived_hours": 6,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 40,
+          "-": 5
+        },
+        "credits": 326,
+        "hours": 14360,
+        "rows": 45
+      },
+      "4": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_group": 5,
+          "choice_option": 15,
+          "facultative": 1,
+          "gia": 1,
+          "module": 2,
+          "practice": 3,
+          "regular_variable": 7
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 8,
+            "derived_hours": 288,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 4,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 4,
+            "rows_with_credit": 4,
+            "rows_with_derived_hours": 4,
+            "semester": 2
+          },
+          {
+            "credits": 7,
+            "derived_hours": 252,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 2,
+              "Зачет с оц.": 1,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 3
+          },
+          {
+            "credits": 35,
+            "derived_hours": 1260,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 10,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 9,
+            "rows_with_credit": 9,
+            "rows_with_derived_hours": 9,
+            "semester": 4
+          },
+          {
+            "credits": 20,
+            "derived_hours": 720,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 5,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 5,
+            "rows_with_credit": 5,
+            "rows_with_derived_hours": 5,
+            "semester": 5
+          },
+          {
+            "credits": 41,
+            "derived_hours": 1476,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 7,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 9,
+            "rows_with_credit": 9,
+            "rows_with_derived_hours": 9,
+            "semester": 6
+          },
+          {
+            "credits": 35,
+            "derived_hours": 1260,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 5,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 8,
+            "rows_with_credit": 8,
+            "rows_with_derived_hours": 8,
+            "semester": 7
+          },
+          {
+            "credits": 30,
+            "derived_hours": 1080,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 1,
+              "КП": 0,
+              "Экзамен": 1
+            },
+            "rows_with_any_degree_evidence": 2,
+            "rows_with_credit": 2,
+            "rows_with_derived_hours": 2,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 24,
+          "-": 10
+        },
+        "credits": 176,
+        "hours": 6336,
+        "rows": 34
+      }
+    },
+    "selected_leaves_including_facultatives": {
+      "blank_credits": 1,
+      "blank_hours": 0,
+      "by_kind": {
+        "choice_option": 6,
+        "facultative": 1,
+        "gia": 1,
+        "practice": 3,
+        "regular_variable": 13,
+        "required": 26
+      },
+      "by_semester": [
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 10,
+          "rows_with_derived_hours": 10,
+          "semester": 1
+        },
+        {
+          "credits": 32,
+          "derived_hours": 1152,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 5,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 10,
+          "rows_with_derived_hours": 10,
+          "semester": 2
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 5,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 8,
+          "rows_with_derived_hours": 9,
+          "semester": 3
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 5,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 10,
+          "semester": 4
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 5,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 10,
+          "semester": 5
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1156,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 3,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 8,
+          "rows_with_credit": 7,
+          "rows_with_derived_hours": 8,
+          "semester": 6
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 7,
+          "rows_with_credit": 7,
+          "rows_with_derived_hours": 7,
+          "semester": 7
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 2,
+          "rows_with_credit": 2,
+          "rows_with_derived_hours": 2,
+          "semester": 8
+        }
+      ],
+      "count_in_plan": {
+        "+": 50
+      },
+      "credits": 242,
+      "hours": 9040,
+      "rows": 50
+    },
+    "selected_program_leaves_without_facultatives": {
+      "blank_credits": 1,
+      "blank_hours": 0,
+      "by_kind": {
+        "choice_option": 6,
+        "gia": 1,
+        "practice": 3,
+        "regular_variable": 13,
+        "required": 26
+      },
+      "by_semester": [
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 10,
+          "rows_with_derived_hours": 10,
+          "semester": 1
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 4,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 9,
+          "semester": 2
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 5,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 8,
+          "rows_with_derived_hours": 9,
+          "semester": 3
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 5,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 10,
+          "semester": 4
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1164,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 5,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 10,
+          "semester": 5
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1156,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 3,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 8,
+          "rows_with_credit": 7,
+          "rows_with_derived_hours": 8,
+          "semester": 6
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 7,
+          "rows_with_credit": 7,
+          "rows_with_derived_hours": 7,
+          "semester": 7
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 2,
+          "rows_with_credit": 2,
+          "rows_with_derived_hours": 2,
+          "semester": 8
+        }
+      ],
+      "count_in_plan": {
+        "+": 49
+      },
+      "credits": 240,
+      "hours": 8968,
+      "rows": 49
+    },
+    "semantic_leaves": {
+      "blank_credits": 6,
+      "blank_hours": 0,
+      "by_kind": {
+        "choice_option": 21,
+        "facultative": 1,
+        "gia": 1,
+        "practice": 3,
+        "regular_variable": 13,
+        "required": 26
+      },
+      "by_semester": [
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 10,
+          "rows_with_derived_hours": 10,
+          "semester": 1
+        },
+        {
+          "credits": 32,
+          "derived_hours": 1152,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 5,
+            "Зачет с оц.": 3,
+            "КП": 0,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 10,
+          "rows_with_credit": 10,
+          "rows_with_derived_hours": 10,
+          "semester": 2
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1584,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 2,
+            "Зачет с оц.": 5,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 14,
+          "rows_with_credit": 8,
+          "rows_with_derived_hours": 14,
+          "semester": 3
+        },
+        {
+          "credits": 44,
+          "derived_hours": 2088,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 7,
+            "Зачет с оц.": 9,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 19,
+          "rows_with_credit": 13,
+          "rows_with_derived_hours": 19,
+          "semester": 4
+        },
+        {
+          "credits": 38,
+          "derived_hours": 1872,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 7,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 17,
+          "rows_with_credit": 11,
+          "rows_with_derived_hours": 17,
+          "semester": 5
+        },
+        {
+          "credits": 38,
+          "derived_hours": 1824,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 7,
+            "Зачет с оц.": 5,
+            "КП": 1,
+            "Экзамен": 2
+          },
+          "rows_with_any_degree_evidence": 15,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 15,
+          "semester": 6
+        },
+        {
+          "credits": 38,
+          "derived_hours": 1368,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 1,
+            "Зачет с оц.": 5,
+            "КП": 0,
+            "Экзамен": 3
+          },
+          "rows_with_any_degree_evidence": 9,
+          "rows_with_credit": 9,
+          "rows_with_derived_hours": 9,
+          "semester": 7
+        },
+        {
+          "credits": 30,
+          "derived_hours": 1080,
+          "forms": {
+            "ДКР": 0,
+            "Др": 0,
+            "Зачет": 0,
+            "Зачет с оц.": 1,
+            "КП": 0,
+            "Экзамен": 1
+          },
+          "rows_with_any_degree_evidence": 2,
+          "rows_with_credit": 2,
+          "rows_with_derived_hours": 2,
+          "semester": 8
+        }
+      ],
+      "count_in_plan": {
+        "+": 50,
+        "-": 15
+      },
+      "credits": 280,
+      "hours": 12048,
+      "rows": 65
+    },
+    "semantic_leaves_per_page": {
+      "3": {
+        "blank_credits": 6,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 6,
+          "regular_variable": 6,
+          "required": 26
+        },
+        "by_semester": [
+          {
+            "credits": 30,
+            "derived_hours": 1080,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 2,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 3
+            },
+            "rows_with_any_degree_evidence": 10,
+            "rows_with_credit": 10,
+            "rows_with_derived_hours": 10,
+            "semester": 1
+          },
+          {
+            "credits": 28,
+            "derived_hours": 1008,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 3,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 8,
+            "rows_with_credit": 8,
+            "rows_with_derived_hours": 8,
+            "semester": 2
+          },
+          {
+            "credits": 25,
+            "derived_hours": 1404,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 4,
+              "КП": 0,
+              "Экзамен": 1
+            },
+            "rows_with_any_degree_evidence": 12,
+            "rows_with_credit": 6,
+            "rows_with_derived_hours": 12,
+            "semester": 3
+          },
+          {
+            "credits": 23,
+            "derived_hours": 1332,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 7,
+              "Зачет с оц.": 3,
+              "КП": 1,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 13,
+            "rows_with_credit": 7,
+            "rows_with_derived_hours": 13,
+            "semester": 4
+          },
+          {
+            "credits": 26,
+            "derived_hours": 1440,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 4,
+              "КП": 1,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 14,
+            "rows_with_credit": 8,
+            "rows_with_derived_hours": 14,
+            "semester": 5
+          },
+          {
+            "credits": 5,
+            "derived_hours": 636,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 7,
+              "Зачет с оц.": 0,
+              "КП": 1,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 8,
+            "rows_with_credit": 2,
+            "rows_with_derived_hours": 8,
+            "semester": 6
+          },
+          {
+            "credits": 11,
+            "derived_hours": 396,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 2,
+              "КП": 0,
+              "Экзамен": 1
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 7
+          },
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 33,
+          "-": 5
+        },
+        "credits": 148,
+        "hours": 7296,
+        "rows": 38
+      },
+      "4": {
+        "blank_credits": 0,
+        "blank_hours": 0,
+        "by_kind": {
+          "choice_option": 15,
+          "facultative": 1,
+          "gia": 1,
+          "practice": 3,
+          "regular_variable": 7
+        },
+        "by_semester": [
+          {
+            "credits": 0,
+            "derived_hours": 0,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 0,
+            "rows_with_credit": 0,
+            "rows_with_derived_hours": 0,
+            "semester": 1
+          },
+          {
+            "credits": 4,
+            "derived_hours": 144,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 2,
+              "Зачет с оц.": 0,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 2,
+            "rows_with_credit": 2,
+            "rows_with_derived_hours": 2,
+            "semester": 2
+          },
+          {
+            "credits": 5,
+            "derived_hours": 180,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 1,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 2,
+            "rows_with_credit": 2,
+            "rows_with_derived_hours": 2,
+            "semester": 3
+          },
+          {
+            "credits": 21,
+            "derived_hours": 756,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 6,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 6,
+            "rows_with_derived_hours": 6,
+            "semester": 4
+          },
+          {
+            "credits": 12,
+            "derived_hours": 432,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 0
+            },
+            "rows_with_any_degree_evidence": 3,
+            "rows_with_credit": 3,
+            "rows_with_derived_hours": 3,
+            "semester": 5
+          },
+          {
+            "credits": 33,
+            "derived_hours": 1188,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 5,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 7,
+            "rows_with_credit": 7,
+            "rows_with_derived_hours": 7,
+            "semester": 6
+          },
+          {
+            "credits": 27,
+            "derived_hours": 972,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 1,
+              "Зачет с оц.": 3,
+              "КП": 0,
+              "Экзамен": 2
+            },
+            "rows_with_any_degree_evidence": 6,
+            "rows_with_credit": 6,
+            "rows_with_derived_hours": 6,
+            "semester": 7
+          },
+          {
+            "credits": 30,
+            "derived_hours": 1080,
+            "forms": {
+              "ДКР": 0,
+              "Др": 0,
+              "Зачет": 0,
+              "Зачет с оц.": 1,
+              "КП": 0,
+              "Экзамен": 1
+            },
+            "rows_with_any_degree_evidence": 2,
+            "rows_with_credit": 2,
+            "rows_with_derived_hours": 2,
+            "semester": 8
+          }
+        ],
+        "count_in_plan": {
+          "+": 17,
+          "-": 10
+        },
+        "credits": 132,
+        "hours": 4752,
+        "rows": 27
+      }
+    }
+  },
+  "ambiguities": [
+    "Элективы физкультуры не имеют заполненной ячейки з.е. В подробной сетке 84/84/84/76 ч в семестрах 3–6. Формы в краткой таблице «Зачет 46». Те же часы и формы повторяются в родительской строке группы и модуля; в нагрузку включена одна альтернатива со знаком +.",
+    "Б3.01(Д) называется «Выполнение и защита выпускной квалификационной работы». В колонке «Экзамен» стоит 8. Сигнатура сохраняет видимое значение и раздел ГИА, поэтому поле не свидетельствует об отдельной дисциплине «Государственный экзамен».",
+    "Цифровые последовательности форм на родительских строках могут включать дубли и переносы. JSON сохраняет последовательность цифр после снятия пробелов, затем отдельно количество отметок каждого вида на семестр.",
+    "В краткой таблице видна нагрузка в з.е. по семестрам, но поля часов по семестрам взяты из детальной страницы 5. «Контроль» в часовых ячейках — трудоемкость, а форма контроля определяется шестью колонками промежуточной аттестации.",
+    "Протокол, сведения о подписании и состав страниц указывают на полный учебный план по данному профилю и когорте. Подлинность подписи и принадлежность файла внешнему источнику не проверялись."
+  ],
+  "cohort": 2023,
+  "cross_view_differences": [],
+  "file_id": "tusur-pe-2023",
+  "index_checks": {
+    "all_row_derived_hours_sum_to_printed_total_hours": true,
+    "competence_codes_missing_from_load": [
+      "Б1.В",
+      "Б1.О",
+      "Б2.В",
+      "Б2.О",
+      "ФТД.О"
+    ],
+    "competence_index_pages": [
+      11,
+      12,
+      13
+    ],
+    "load_codes_missing_from_competence_index": [],
+    "poppler_index_and_mark_order_matches_geometric_index": {
+      "3": 45,
+      "4": 34,
+      "5": 79
+    },
+    "printed_form_counts_match_selected_leaves": true
+  },
+  "method": [
+    "PDF-страницы 3–4 содержат краткую нагрузочную таблицу, страница 5 содержит ее редакцию с поколоночными семестровыми часами. На этих страницах коды сверены по порядку строк и геометрии таблицы. Фрагменты исходного рендера проверены для 27 строк.",
+    "Страница 1 является титулом, 2 календарным графиком, 6–10 перечисляют связи компетенций и компонентов, 11–13 дают индексы с компетенциями, 14 содержит сводку. Краткая и подробная нагрузочные таблицы учтены как повторное представление одних компонентов.",
+    "Координаты с верхнего левого угла PDF в пунктах. Указаны рамки строки и точные координаты кода на обеих страницах. Название и числовые ячейки взяты по соответствующим границам строк.",
+    "Код с дочерними кодами учтен как модуль или группа выбора, а не как самостоятельная дисциплина. Все альтернативы перечислены отдельно, в том числе со знаком + в колонке «Считать в плане». Агрегаты по зачетным единицам и часам для программы рассчитаны по листовым строкам с +.",
+    "Семестр входит в разрез, если в детальной сетке есть цифра или если его цифра присутствует в ячейке формы контроля. Цифры контрольных форм сохранены как сигнатуры в порядке исходных колонок. Повтор цифры у модулей означает несколько вхождений; у дочерних строк повтор не заменяется отдельным значением.",
+    "В семестровой сетке сохранены исходные компоненты часов, отдельного общего столбца часов по семестру нет. Расчетные часы = Лек + Лаб + Пр + КРП + СР + Контроль, без двух подстолбцов практической подготовки, входящих в Пр и СР соответственно. Пустая ячейка сохранена как пропуск, а не ноль."
+  ],
+  "nonindexed_section_totals": {
+    "3": 3,
+    "4": 6,
+    "5": 9,
+    "description": "Строки-заголовки с итогами по блокам, обязательной и формируемой частям и надзаголовком модуля факультативов. Размеры не включены в знаменатель индексированных строк."
+  },
+  "official_aggregates": {
+    "block_hours_source_pages": [
+      3,
+      4,
+      5
+    ],
+    "blocks": {
+      "Б1": {
+        "credits": 201,
+        "hours": 7564
+      },
+      "Б2": {
+        "credits": 30,
+        "hours": 1080
+      },
+      "Б3": {
+        "credits": 9,
+        "hours": 324
+      },
+      "ФТД": {
+        "credits": 2,
+        "hours": 72
+      }
+    },
+    "control_by_semester_from_page_14": {
+      "Зачет": [
+        2,
+        4,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "Зачет с оц.": [
+        3,
+        3,
+        5,
+        5,
+        5,
+        3,
+        3,
+        1
+      ],
+      "КП": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "Экзамен": [
+        3,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ]
+    },
+    "program_credits": 240,
+    "program_credits_by_semester": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "program_plus_facultatives_by_semester": [
+      30,
+      32,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "program_plus_facultatives_credits": 242,
+    "program_plus_facultatives_hours_sum_of_printed_block_hours": 9040,
+    "program_total_hours_sum_of_printed_block_hours": 8968,
+    "source_page": 14
+  },
+  "page_count": 14,
+  "provenance": {
+    "approval_protocol": "№ 2 от 22.02.2023",
+    "degree": "бакалавр",
+    "format": "очная",
+    "institution": "Томский государственный университет систем управления и радиоэлектроники",
+    "page": 1,
+    "profile": "Индустриальная разработка программных продуктов",
+    "program": "09.03.04 · Программная инженерия",
+    "signature_metadata_present": true
+  },
+  "rows": [
+    {
+      "active_semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        76.86,
+        779.16,
+        94.98
+      ],
+      "code": "Б1.О.01",
+      "code_bbox_pt": [
+        43.079,
+        83.04,
+        60.086,
+        88.829
+      ],
+      "control_raw": {
+        "Зачет": "125",
+        "Зачет с оц.": "111223457"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет": 1,
+          "Зачет с оц.": 3
+        },
+        "2": {
+          "Зачет": 1,
+          "Зачет с оц.": 2
+        },
+        "3": {
+          "Зачет с оц.": 1
+        },
+        "4": {
+          "Зачет с оц.": 1
+        },
+        "5": {
+          "Зачет": 1,
+          "Зачет с оц.": 1
+        },
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 31,
+      "detailed_bbox_pt": [
+        7.2,
+        34.62,
+        739.68,
+        40.86
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        36.6,
+        26.294,
+        38.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 31,
+      "expert_hours": 1116,
+      "flags": [],
+      "hours": 1116,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        11,
+        6,
+        3,
+        3,
+        5,
+        null,
+        3,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 72,
+          "Пр": 198,
+          "СР": 126,
+          "з.е.": 11
+        },
+        {
+          "Лек": 18,
+          "Пр": 126,
+          "СР": 72,
+          "з.е.": 6
+        },
+        {
+          "Пр": 36,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {
+          "Пр": 36,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {
+          "Лек": 36,
+          "Пр": 54,
+          "СР": 90,
+          "з.е.": 5
+        },
+        {},
+        {
+          "Лаб": 16,
+          "Лек": 18,
+          "СР": 74,
+          "з.е.": 3
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        396,
+        216,
+        108,
+        108,
+        180,
+        null,
+        108,
+        null
+      ],
+      "title": "Общеобразовательный модуль (soft skills – SS )"
+    },
+    {
+      "active_semesters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        94.98,
+        779.16,
+        103.62
+      ],
+      "code": "Б1.О.01.01",
+      "code_bbox_pt": [
+        43.079,
+        96.36,
+        66.795,
+        102.149
+      ],
+      "control_raw": {
+        "Зачет с оц.": "1234"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет с оц.": 1
+        },
+        "2": {
+          "Зачет с оц.": 1
+        },
+        "3": {
+          "Зачет с оц.": 1
+        },
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 12,
+      "detailed_bbox_pt": [
+        7.2,
+        40.86,
+        739.68,
+        43.86
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        41.28,
+        28.812,
+        43.451
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 12,
+      "expert_hours": 432,
+      "flags": [],
+      "hours": 432,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        3,
+        3,
+        3,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Пр": 72,
+          "СР": 36,
+          "з.е.": 3
+        },
+        {
+          "Пр": 72,
+          "СР": 36,
+          "з.е.": 3
+        },
+        {
+          "Пр": 36,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {
+          "Пр": 36,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        108,
+        108,
+        108,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Иностранный язык"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        103.62,
+        779.16,
+        112.26
+      ],
+      "code": "Б1.О.01.02",
+      "code_bbox_pt": [
+        43.079,
+        105.0,
+        66.795,
+        110.789
+      ],
+      "control_raw": {
+        "Зачет с оц.": "12"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет с оц.": 1
+        },
+        "2": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        43.86,
+        739.68,
+        46.86
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        44.28,
+        28.812,
+        46.451
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        2,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 36,
+          "Пр": 36,
+          "з.е.": 2
+        },
+        {
+          "Лек": 18,
+          "Пр": 36,
+          "СР": 18,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        72,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "История России"
+    },
+    {
+      "active_semesters": [
+        1
+      ],
+      "bbox_pt": [
+        7.8,
+        112.26,
+        779.16,
+        120.9
+      ],
+      "code": "Б1.О.01.03",
+      "code_bbox_pt": [
+        43.08,
+        113.64,
+        66.795,
+        119.429
+      ],
+      "control_raw": {
+        "Зачет": "1"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        46.86,
+        739.68,
+        49.86
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        47.28,
+        28.812,
+        49.451
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Деловые коммуникации"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        120.9,
+        779.16,
+        129.54
+      ],
+      "code": "Б1.О.01.04",
+      "code_bbox_pt": [
+        43.079,
+        122.28,
+        66.795,
+        128.069
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        49.86,
+        739.68,
+        52.86
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        50.28,
+        28.812,
+        52.451
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 36,
+          "СР": 54,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null
+      ],
+      "title": "Философия"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        129.54,
+        779.16,
+        141.54
+      ],
+      "code": "Б1.О.01.05",
+      "code_bbox_pt": [
+        43.079,
+        132.6,
+        66.795,
+        138.389
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        52.86,
+        739.68,
+        57.06
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        53.88,
+        28.812,
+        56.051
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 16,
+          "Лек": 18,
+          "СР": 74,
+          "з.е.": 3
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        108,
+        null
+      ],
+      "title": "Безопасность жизнедеятельности"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        141.54,
+        779.16,
+        159.66
+      ],
+      "code": "Б1.О.01.06",
+      "code_bbox_pt": [
+        43.08,
+        147.72,
+        66.796,
+        153.509
+      ],
+      "control_raw": {
+        "Зачет": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        57.06,
+        739.68,
+        63.3
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        59.04,
+        28.811,
+        61.211
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        72,
+        null,
+        null,
+        null
+      ],
+      "title": "Правовые основы профессиональной деятельности"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        159.66,
+        779.16,
+        171.66
+      ],
+      "code": "Б1.О.01.07",
+      "code_bbox_pt": [
+        43.08,
+        162.72,
+        66.796,
+        168.509
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "1": {},
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        63.3,
+        739.68,
+        67.5
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        64.32,
+        28.811,
+        66.491
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Пр": 36,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {
+          "Пр": 18,
+          "СР": 18,
+          "з.е.": 1
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        72,
+        36,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Проектирование индивидуальной траектории развития"
+    },
+    {
+      "active_semesters": [
+        1
+      ],
+      "bbox_pt": [
+        7.8,
+        171.66,
+        779.16,
+        180.3
+      ],
+      "code": "Б1.О.01.08",
+      "code_bbox_pt": [
+        43.08,
+        173.04,
+        66.795,
+        178.829
+      ],
+      "control_raw": {
+        "Зачет с оц.": "1"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        67.5,
+        739.68,
+        70.5
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        67.92,
+        28.811,
+        70.091
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.01",
+      "semester_credits": [
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 18,
+          "Пр": 36,
+          "СР": 18,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Основы российской государственности"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        180.3,
+        779.16,
+        198.42
+      ],
+      "code": "Б1.О.02",
+      "code_bbox_pt": [
+        43.079,
+        186.48,
+        60.086,
+        192.269
+      ],
+      "control_raw": {
+        "Экзамен": "1122"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Экзамен": 2
+        },
+        "2": {
+          "Экзамен": 2
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 25,
+      "detailed_bbox_pt": [
+        7.2,
+        70.5,
+        739.68,
+        76.74
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        72.48,
+        26.294,
+        74.651
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 25,
+      "expert_hours": 900,
+      "flags": [],
+      "hours": 900,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        12,
+        13,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Контроль": 72,
+          "Лаб": 36,
+          "Лек": 76,
+          "Пр": 82,
+          "СР": 166,
+          "з.е.": 12
+        },
+        {
+          "Контроль": 72,
+          "Лаб": 36,
+          "Лек": 76,
+          "Пр": 82,
+          "СР": 202,
+          "з.е.": 13
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        432,
+        468,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль укрупненной группы специальностей и направлений (general hard skills – GHS)"
+    },
+    {
+      "active_semesters": [
+        1
+      ],
+      "bbox_pt": [
+        7.8,
+        198.42,
+        779.16,
+        210.42
+      ],
+      "code": "Б1.О.02.01",
+      "code_bbox_pt": [
+        43.08,
+        201.48,
+        66.795,
+        207.269
+      ],
+      "control_raw": {
+        "Экзамен": "1"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 6,
+      "detailed_bbox_pt": [
+        7.2,
+        76.74,
+        739.68,
+        80.94
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        77.76,
+        28.811,
+        79.931
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 6,
+      "expert_hours": 216,
+      "flags": [],
+      "hours": 216,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.02",
+      "semester_credits": [
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 26,
+          "Пр": 18,
+          "СР": 100,
+          "з.е.": 6
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        216,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Информатика"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        210.42,
+        779.16,
+        219.06
+      ],
+      "code": "Б1.О.02.02",
+      "code_bbox_pt": [
+        43.079,
+        211.8,
+        66.795,
+        217.589
+      ],
+      "control_raw": {
+        "Экзамен": "12"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Экзамен": 1
+        },
+        "2": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 12,
+      "detailed_bbox_pt": [
+        7.2,
+        80.94,
+        739.68,
+        83.94
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        81.36,
+        28.811,
+        83.531
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 12,
+      "expert_hours": 432,
+      "flags": [],
+      "hours": 432,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.02",
+      "semester_credits": [
+        6,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Контроль": 36,
+          "Лек": 50,
+          "Пр": 64,
+          "СР": 66,
+          "з.е.": 6
+        },
+        {
+          "Контроль": 36,
+          "Лек": 50,
+          "Пр": 64,
+          "СР": 66,
+          "з.е.": 6
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        216,
+        216,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Математика"
+    },
+    {
+      "active_semesters": [
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        219.06,
+        779.16,
+        231.06
+      ],
+      "code": "Б1.О.02.03",
+      "code_bbox_pt": [
+        43.079,
+        222.12,
+        66.795,
+        227.909
+      ],
+      "control_raw": {
+        "Экзамен": "2"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 7,
+      "detailed_bbox_pt": [
+        7.2,
+        83.94,
+        739.68,
+        88.14
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        84.96,
+        28.811,
+        87.131
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 7,
+      "expert_hours": 252,
+      "flags": [],
+      "hours": 252,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.02",
+      "semester_credits": [
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 26,
+          "Пр": 18,
+          "СР": 136,
+          "з.е.": 7
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        252,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Программирование"
+    },
+    {
+      "active_semesters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        231.06,
+        779.16,
+        249.18
+      ],
+      "code": "Б1.О.03",
+      "code_bbox_pt": [
+        43.079,
+        237.24,
+        60.086,
+        243.029
+      ],
+      "control_raw": {
+        "Зачет": "136",
+        "Зачет с оц.": "233344557",
+        "КП": "456",
+        "Экзамен": "1447"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет": 1,
+          "Экзамен": 1
+        },
+        "2": {
+          "Зачет с оц.": 1
+        },
+        "3": {
+          "Зачет": 1,
+          "Зачет с оц.": 3
+        },
+        "4": {
+          "Зачет с оц.": 2,
+          "КП": 1,
+          "Экзамен": 2
+        },
+        "5": {
+          "Зачет с оц.": 2,
+          "КП": 1
+        },
+        "6": {
+          "Зачет": 1,
+          "КП": 1
+        },
+        "7": {
+          "Зачет с оц.": 1,
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 65,
+      "detailed_bbox_pt": [
+        7.2,
+        88.14,
+        739.68,
+        94.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        90.12,
+        26.293,
+        92.291
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 65,
+      "expert_hours": 2340,
+      "flags": [],
+      "hours": 2340,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        6,
+        3,
+        17,
+        17,
+        9,
+        5,
+        8,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Контроль": 36,
+          "Лек": 44,
+          "Пр": 54,
+          "СР": 82,
+          "з.е.": 6
+        },
+        {
+          "Лек": 26,
+          "Пр": 26,
+          "СР": 56,
+          "з.е.": 3
+        },
+        {
+          "Лаб": 84,
+          "Лек": 98,
+          "Пр": 36,
+          "СР": 394,
+          "з.е.": 17
+        },
+        {
+          "КРП": 18,
+          "Контроль": 72,
+          "Лаб": 144,
+          "Лек": 106,
+          "СР": 272,
+          "з.е.": 17
+        },
+        {
+          "КРП": 18,
+          "Лаб": 68,
+          "Лек": 44,
+          "Пр": 18,
+          "СР": 176,
+          "з.е.": 9
+        },
+        {
+          "КРП": 28,
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 98,
+          "з.е.": 5
+        },
+        {
+          "Контроль": 36,
+          "Лаб": 72,
+          "Лек": 62,
+          "СР": 118,
+          "з.е.": 8
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        216,
+        108,
+        612,
+        612,
+        324,
+        180,
+        288,
+        null
+      ],
+      "title": "Модуль направления подготовки (special hard skills – SHS)"
+    },
+    {
+      "active_semesters": [
+        1
+      ],
+      "bbox_pt": [
+        7.8,
+        249.18,
+        779.16,
+        261.18
+      ],
+      "code": "Б1.О.03.01",
+      "code_bbox_pt": [
+        43.079,
+        252.24,
+        66.794,
+        258.029
+      ],
+      "control_raw": {
+        "Экзамен": "1"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        94.38,
+        739.68,
+        98.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        95.4,
+        28.81,
+        97.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Контроль": 36,
+          "Лек": 26,
+          "Пр": 36,
+          "СР": 46,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        144,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Дискретная математика"
+    },
+    {
+      "active_semesters": [
+        1
+      ],
+      "bbox_pt": [
+        7.8,
+        261.18,
+        779.16,
+        273.18
+      ],
+      "code": "Б1.О.03.02",
+      "code_bbox_pt": [
+        43.078,
+        264.24,
+        66.794,
+        270.029
+      ],
+      "control_raw": {
+        "Зачет": "1"
+      },
+      "controls_by_semester": {
+        "1": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        98.58,
+        739.68,
+        102.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        99.6,
+        28.811,
+        101.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Введение в профессию"
+    },
+    {
+      "active_semesters": [
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        273.18,
+        779.16,
+        285.18
+      ],
+      "code": "Б1.О.03.03",
+      "code_bbox_pt": [
+        43.078,
+        276.24,
+        66.794,
+        282.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "2"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        102.78,
+        739.68,
+        106.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        103.8,
+        28.81,
+        105.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Лек": 26,
+          "Пр": 26,
+          "СР": 56,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        108,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Математическая логика и теория алгоритмов"
+    },
+    {
+      "active_semesters": [
+        3,
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        285.18,
+        779.16,
+        297.18
+      ],
+      "code": "Б1.О.03.04",
+      "code_bbox_pt": [
+        43.078,
+        288.24,
+        66.794,
+        294.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "3",
+        "КП": "4"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Зачет с оц.": 1
+        },
+        "4": {
+          "КП": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 7,
+      "detailed_bbox_pt": [
+        7.2,
+        106.98,
+        739.68,
+        111.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        108.0,
+        28.81,
+        110.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 7,
+      "expert_hours": 252,
+      "flags": [],
+      "hours": 252,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        4,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Лаб": 32,
+          "Лек": 26,
+          "СР": 86,
+          "з.е.": 4
+        },
+        {
+          "КРП": 18,
+          "СР": 90,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        144,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Объектно-ориентированное программирование"
+    },
+    {
+      "active_semesters": [
+        3,
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        297.18,
+        779.16,
+        309.18
+      ],
+      "code": "Б1.О.03.05",
+      "code_bbox_pt": [
+        43.078,
+        300.24,
+        66.793,
+        306.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "3",
+        "Экзамен": "4"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Зачет с оц.": 1
+        },
+        "4": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 8,
+      "detailed_bbox_pt": [
+        7.2,
+        111.18,
+        739.68,
+        115.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        112.2,
+        28.811,
+        114.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 8,
+      "expert_hours": 288,
+      "flags": [],
+      "hours": 288,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        4,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Лек": 36,
+          "Пр": 36,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 36,
+          "СР": 36,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        144,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Теория вероятностей и математическая статистика"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        309.18,
+        779.16,
+        321.18
+      ],
+      "code": "Б1.О.03.06",
+      "code_bbox_pt": [
+        43.077,
+        312.24,
+        66.793,
+        318.029
+      ],
+      "control_raw": {
+        "Экзамен": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        115.38,
+        739.68,
+        119.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        116.4,
+        28.811,
+        118.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 36,
+          "СР": 72,
+          "з.е.": 5
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "title": "Исследование операций и теория принятия решений"
+    },
+    {
+      "active_semesters": [
+        3
+      ],
+      "bbox_pt": [
+        7.8,
+        321.18,
+        779.16,
+        333.18
+      ],
+      "code": "Б1.О.03.07",
+      "code_bbox_pt": [
+        43.079,
+        324.24,
+        66.795,
+        330.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "3"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        119.58,
+        739.68,
+        123.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        120.6,
+        28.811,
+        122.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 126,
+          "з.е.": 5
+        },
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        180,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Базовые информационные технологии и процессы"
+    },
+    {
+      "active_semesters": [
+        4,
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        333.18,
+        779.16,
+        345.18
+      ],
+      "code": "Б1.О.03.08",
+      "code_bbox_pt": [
+        43.079,
+        336.24,
+        66.794,
+        342.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4",
+        "КП": "5"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        },
+        "5": {
+          "КП": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 6,
+      "detailed_bbox_pt": [
+        7.2,
+        123.78,
+        739.68,
+        127.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        124.8,
+        28.811,
+        126.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 6,
+      "expert_hours": 216,
+      "flags": [],
+      "hours": 216,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        3,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 26,
+          "СР": 46,
+          "з.е.": 3
+        },
+        {
+          "КРП": 18,
+          "СР": 90,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        108,
+        null,
+        null,
+        null
+      ],
+      "title": "Организация баз данных"
+    },
+    {
+      "active_semesters": [
+        3,
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        345.18,
+        779.16,
+        357.18
+      ],
+      "code": "Б1.О.03.09",
+      "code_bbox_pt": [
+        43.078,
+        348.24,
+        66.794,
+        354.029
+      ],
+      "control_raw": {
+        "Зачет": "3",
+        "Экзамен": "4"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Зачет": 1
+        },
+        "4": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 8,
+      "detailed_bbox_pt": [
+        7.2,
+        127.98,
+        739.68,
+        132.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        129.0,
+        28.812,
+        131.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 8,
+      "expert_hours": 288,
+      "flags": [],
+      "hours": 288,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        4,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Лаб": 16,
+          "Лек": 18,
+          "СР": 110,
+          "з.е.": 4
+        },
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 54,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        144,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Операционные системы"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        357.18,
+        779.16,
+        369.18
+      ],
+      "code": "Б1.О.03.10",
+      "code_bbox_pt": [
+        43.078,
+        360.24,
+        66.794,
+        366.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        132.18,
+        739.68,
+        136.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        133.2,
+        28.812,
+        135.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 26,
+          "СР": 46,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Вычислительная математика"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        369.18,
+        779.16,
+        381.18
+      ],
+      "code": "Б1.О.03.11",
+      "code_bbox_pt": [
+        43.078,
+        372.24,
+        66.794,
+        378.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        136.38,
+        739.68,
+        140.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        137.4,
+        28.811,
+        139.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 54,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null
+      ],
+      "title": "Технологии программирования"
+    },
+    {
+      "active_semesters": [
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        381.18,
+        779.16,
+        393.18
+      ],
+      "code": "Б1.О.03.12",
+      "code_bbox_pt": [
+        43.078,
+        384.24,
+        66.794,
+        390.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5",
+        "КП": "6"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        },
+        "6": {
+          "КП": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        140.58,
+        739.68,
+        144.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        141.6,
+        28.812,
+        143.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        3,
+        2,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 32,
+          "Лек": 26,
+          "Пр": 18,
+          "СР": 32,
+          "з.е.": 3
+        },
+        {
+          "КРП": 28,
+          "СР": 44,
+          "з.е.": 2
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        108,
+        72,
+        null,
+        null
+      ],
+      "title": "Компьютерная графика"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        393.18,
+        779.16,
+        405.18
+      ],
+      "code": "Б1.О.03.13",
+      "code_bbox_pt": [
+        43.078,
+        396.24,
+        66.794,
+        402.029
+      ],
+      "control_raw": {
+        "Зачет": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        144.78,
+        739.68,
+        148.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        145.8,
+        28.812,
+        147.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 54,
+          "з.е.": 3
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        108,
+        null,
+        null
+      ],
+      "title": "Проектирование и архитектура программных систем"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        405.18,
+        779.16,
+        417.18
+      ],
+      "code": "Б1.О.03.14",
+      "code_bbox_pt": [
+        43.08,
+        408.24,
+        66.796,
+        414.029
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        148.98,
+        739.68,
+        153.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        150.0,
+        28.811,
+        152.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 26,
+          "СР": 46,
+          "з.е.": 3
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        108,
+        null
+      ],
+      "title": "Тестирование программного обеспечения"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        417.18,
+        779.16,
+        425.82
+      ],
+      "code": "Б1.О.04",
+      "code_bbox_pt": [
+        43.08,
+        418.56,
+        60.087,
+        424.349
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "1": {},
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        153.18,
+        739.68,
+        156.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        153.6,
+        26.294,
+        155.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        1,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 6,
+          "Пр": 30,
+          "з.е.": 1
+        },
+        {
+          "Пр": 34,
+          "СР": 2,
+          "з.е.": 1
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        36,
+        36,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль физической культуры и спорта"
+    },
+    {
+      "active_semesters": [
+        1,
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        425.82,
+        779.16,
+        434.46
+      ],
+      "code": "Б1.О.04.01",
+      "code_bbox_pt": [
+        43.08,
+        427.2,
+        66.795,
+        432.989
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "1": {},
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        156.18,
+        739.68,
+        159.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        156.6,
+        28.811,
+        158.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "required",
+      "page": 3,
+      "parent_code": "Б1.О.04",
+      "semester_credits": [
+        1,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {
+          "Лек": 6,
+          "Пр": 30,
+          "з.е.": 1
+        },
+        {
+          "Пр": 34,
+          "СР": 2,
+          "з.е.": 1
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        36,
+        36,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Физическая культура и спорт"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        443.1,
+        779.16,
+        451.74
+      ],
+      "code": "Б1.В.01",
+      "code_bbox_pt": [
+        43.08,
+        444.48,
+        59.602,
+        450.269
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        162.18,
+        739.68,
+        165.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        162.6,
+        26.054,
+        164.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Модуль физической культуры и спорта"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        451.74,
+        779.16,
+        463.74
+      ],
+      "code": "Б1.В.01.ДВ.01",
+      "code_bbox_pt": [
+        43.081,
+        454.8,
+        73.865,
+        460.589
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        165.18,
+        739.68,
+        169.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        166.2,
+        31.449,
+        168.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_group",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Элективные дисциплины по физической культуре и спорту"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        463.74,
+        779.16,
+        472.38
+      ],
+      "code": "Б1.В.01.ДВ.01.01",
+      "code_bbox_pt": [
+        43.08,
+        465.24,
+        79.458,
+        470.884
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        169.38,
+        739.68,
+        172.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        169.92,
+        31.808,
+        171.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Игровые виды спорта"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        472.38,
+        779.16,
+        481.02
+      ],
+      "code": "Б1.В.01.ДВ.01.02",
+      "code_bbox_pt": [
+        43.081,
+        473.88,
+        79.459,
+        479.524
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        172.38,
+        739.68,
+        175.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        172.92,
+        31.808,
+        174.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Единоборства"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        481.02,
+        779.16,
+        489.66
+      ],
+      "code": "Б1.В.01.ДВ.01.03",
+      "code_bbox_pt": [
+        43.082,
+        482.52,
+        79.46,
+        488.164
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        175.38,
+        739.68,
+        178.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        175.92,
+        31.807,
+        177.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Силовые виды спорта"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        489.66,
+        779.16,
+        498.3
+      ],
+      "code": "Б1.В.01.ДВ.01.04",
+      "code_bbox_pt": [
+        43.083,
+        491.16,
+        79.461,
+        496.804
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        178.38,
+        739.68,
+        181.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        178.92,
+        31.807,
+        180.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Фитнес"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        498.3,
+        779.16,
+        506.94
+      ],
+      "code": "Б1.В.01.ДВ.01.05",
+      "code_bbox_pt": [
+        43.084,
+        499.8,
+        79.462,
+        505.444
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        181.38,
+        739.68,
+        184.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        181.92,
+        31.807,
+        183.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Академическая гребля"
+    },
+    {
+      "active_semesters": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        506.94,
+        779.16,
+        515.58
+      ],
+      "code": "Б1.В.01.ДВ.01.06",
+      "code_bbox_pt": [
+        43.085,
+        508.44,
+        79.463,
+        514.084
+      ],
+      "control_raw": {
+        "Зачет": "46"
+      },
+      "controls_by_semester": {
+        "3": {},
+        "4": {
+          "Зачет": 1
+        },
+        "5": {},
+        "6": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": null,
+      "detailed_bbox_pt": [
+        7.2,
+        184.38,
+        739.68,
+        187.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        184.92,
+        31.806,
+        186.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": null,
+      "expert_hours": 328,
+      "flags": [
+        "blank_credit_total"
+      ],
+      "hours": 328,
+      "kind": "choice_option",
+      "page": 3,
+      "parent_code": "Б1.В.01.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 72,
+          "СР": 12
+        },
+        {
+          "Пр": 56,
+          "СР": 20
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        84,
+        84,
+        84,
+        76,
+        null,
+        null
+      ],
+      "title": "Адаптивная физическая культура"
+    },
+    {
+      "active_semesters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        515.58,
+        779.16,
+        527.58
+      ],
+      "code": "Б1.В.02",
+      "code_bbox_pt": [
+        43.085,
+        518.64,
+        59.607,
+        524.429
+      ],
+      "control_raw": {
+        "Зачет": "247",
+        "Зачет с оц.": "56",
+        "Экзамен": "3556677"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        },
+        "3": {
+          "Экзамен": 1
+        },
+        "4": {
+          "Зачет": 1
+        },
+        "5": {
+          "Зачет с оц.": 1,
+          "Экзамен": 2
+        },
+        "6": {
+          "Зачет с оц.": 1,
+          "Экзамен": 2
+        },
+        "7": {
+          "Зачет": 1,
+          "Экзамен": 2
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 55,
+      "detailed_bbox_pt": [
+        7.2,
+        187.38,
+        739.68,
+        191.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        188.4,
+        26.053,
+        190.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 55,
+      "expert_hours": 1980,
+      "flags": [],
+      "hours": 1980,
+      "kind": "module",
+      "page": 3,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        5,
+        5,
+        3,
+        12,
+        15,
+        15,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Лаб": 32,
+          "Лек": 18,
+          "СР": 130,
+          "з.е.": 5
+        },
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 26,
+          "СР": 82,
+          "з.е.": 5
+        },
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {
+          "Контроль": 72,
+          "Лаб": 100,
+          "Лек": 54,
+          "СР": 206,
+          "з.е.": 12
+        },
+        {
+          "Контроль": 72,
+          "Лаб": 92,
+          "Лек": 58,
+          "СР": 318,
+          "з.е.": 15
+        },
+        {
+          "Контроль": 72,
+          "Лаб": 88,
+          "Лек": 62,
+          "СР": 318,
+          "з.е.": 15
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        180,
+        180,
+        108,
+        432,
+        540,
+        540,
+        null
+      ],
+      "title": "Модуль направленности (профиля) (major)"
+    },
+    {
+      "active_semesters": [
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        527.58,
+        779.16,
+        539.58
+      ],
+      "code": "Б1.В.02.01",
+      "code_bbox_pt": [
+        43.079,
+        530.64,
+        66.31,
+        536.429
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        191.58,
+        739.68,
+        195.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        192.6,
+        28.572,
+        194.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Лаб": 32,
+          "Лек": 18,
+          "СР": 130,
+          "з.е.": 5
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        180,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Интерфейсы программных систем"
+    },
+    {
+      "active_semesters": [
+        3
+      ],
+      "bbox_pt": [
+        7.8,
+        539.58,
+        779.16,
+        551.58
+      ],
+      "code": "Б1.В.02.02",
+      "code_bbox_pt": [
+        43.079,
+        542.64,
+        66.31,
+        548.429
+      ],
+      "control_raw": {
+        "Экзамен": "3"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        195.78,
+        739.68,
+        199.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        196.8,
+        28.571,
+        198.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 26,
+          "СР": 82,
+          "з.е.": 5
+        },
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        180,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Управление жизненным циклом программных систем"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        551.58,
+        779.16,
+        563.58
+      ],
+      "code": "Б1.В.02.03",
+      "code_bbox_pt": [
+        43.079,
+        554.64,
+        66.31,
+        560.429
+      ],
+      "control_raw": {
+        "Зачет": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        199.98,
+        739.68,
+        204.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        201.0,
+        28.572,
+        203.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Веб-разработка на Python"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        563.58,
+        779.16,
+        575.58
+      ],
+      "code": "Б1.В.02.04",
+      "code_bbox_pt": [
+        43.079,
+        566.64,
+        66.31,
+        572.429
+      ],
+      "control_raw": {
+        "Экзамен": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        204.18,
+        739.68,
+        208.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        205.2,
+        28.572,
+        207.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 54,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Современные СУБД"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        575.58,
+        779.16,
+        587.58
+      ],
+      "code": "Б1.В.02.05",
+      "code_bbox_pt": [
+        43.078,
+        578.64,
+        66.309,
+        584.429
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        208.38,
+        739.68,
+        212.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        209.4,
+        28.572,
+        211.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 90,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Разработка интернет-приложений"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        587.58,
+        779.16,
+        599.58
+      ],
+      "code": "Б1.В.02.06",
+      "code_bbox_pt": [
+        43.079,
+        590.64,
+        66.31,
+        596.429
+      ],
+      "control_raw": {
+        "Экзамен": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        212.58,
+        739.68,
+        216.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        213.6,
+        28.573,
+        215.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "regular_variable",
+      "page": 3,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 28,
+          "Лек": 18,
+          "СР": 62,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Моделирование и анализ бизнес-процессов"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        14.82,
+        779.16,
+        26.82
+      ],
+      "code": "Б1.В.02.07",
+      "code_bbox_pt": [
+        43.08,
+        17.88,
+        66.311,
+        23.669
+      ],
+      "control_raw": {
+        "Экзамен": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        216.78,
+        739.68,
+        220.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        217.8,
+        28.573,
+        219.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 32,
+          "Лек": 26,
+          "СР": 86,
+          "з.е.": 5
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null,
+        null
+      ],
+      "title": "Управление IT-сервисами и контентом"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        26.82,
+        779.16,
+        38.82
+      ],
+      "code": "Б1.В.02.08",
+      "code_bbox_pt": [
+        43.079,
+        29.88,
+        66.31,
+        35.669
+      ],
+      "control_raw": {
+        "Экзамен": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        220.98,
+        739.68,
+        225.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        222.0,
+        28.572,
+        224.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 24,
+          "Лек": 14,
+          "СР": 106,
+          "з.е.": 5
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null,
+        null
+      ],
+      "title": "Управление программными проектами"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        38.82,
+        779.16,
+        50.82
+      ],
+      "code": "Б1.В.02.09",
+      "code_bbox_pt": [
+        43.078,
+        41.88,
+        66.309,
+        47.669
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        225.18,
+        739.68,
+        229.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        226.2,
+        28.572,
+        228.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 126,
+          "з.е.": 5
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null,
+        null
+      ],
+      "title": "Разработка мобильных приложений"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        50.82,
+        779.16,
+        62.82
+      ],
+      "code": "Б1.В.02.10",
+      "code_bbox_pt": [
+        43.078,
+        53.88,
+        66.309,
+        59.669
+      ],
+      "control_raw": {
+        "Экзамен": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 5,
+      "detailed_bbox_pt": [
+        7.2,
+        229.38,
+        739.68,
+        233.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        230.4,
+        28.572,
+        232.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 5,
+      "expert_hours": 180,
+      "flags": [],
+      "hours": 180,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 28,
+          "Лек": 26,
+          "СР": 90,
+          "з.е.": 5
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        180,
+        null
+      ],
+      "title": "Функциональное программирование"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        62.82,
+        779.16,
+        74.82
+      ],
+      "code": "Б1.В.02.11",
+      "code_bbox_pt": [
+        43.078,
+        65.88,
+        66.308,
+        71.669
+      ],
+      "control_raw": {
+        "Зачет": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        233.58,
+        739.68,
+        237.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        234.6,
+        28.572,
+        236.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Лаб": 24,
+          "Лек": 18,
+          "СР": 102,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "title": "Разработка прикладных решений на платформе 1С"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        74.82,
+        779.16,
+        86.82
+      ],
+      "code": "Б1.В.02.12",
+      "code_bbox_pt": [
+        43.078,
+        77.88,
+        66.308,
+        83.669
+      ],
+      "control_raw": {
+        "Экзамен": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 6,
+      "detailed_bbox_pt": [
+        7.2,
+        237.78,
+        739.68,
+        241.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        238.8,
+        28.572,
+        240.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 6,
+      "expert_hours": 216,
+      "flags": [],
+      "hours": 216,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Контроль": 36,
+          "Лаб": 36,
+          "Лек": 18,
+          "СР": 126,
+          "з.е.": 6
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        216,
+        null
+      ],
+      "title": "Виртуальная и дополненная реальность"
+    },
+    {
+      "active_semesters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        86.82,
+        779.16,
+        98.82
+      ],
+      "code": "Б1.В.03",
+      "code_bbox_pt": [
+        43.077,
+        89.88,
+        59.599,
+        95.669
+      ],
+      "control_raw": {
+        "Зачет": "23",
+        "Зачет с оц.": "44567"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        },
+        "3": {
+          "Зачет": 1
+        },
+        "4": {
+          "Зачет с оц.": 2
+        },
+        "5": {
+          "Зачет с оц.": 1
+        },
+        "6": {
+          "Зачет с оц.": 1
+        },
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 23,
+      "detailed_bbox_pt": [
+        7.2,
+        241.98,
+        739.68,
+        246.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        243.0,
+        26.055,
+        245.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 23,
+      "expert_hours": 828,
+      "flags": [],
+      "hours": 828,
+      "kind": "module",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        2,
+        2,
+        7,
+        4,
+        4,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Пр": 36,
+          "Пр пр. подгот": 36,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {
+          "Пр": 36,
+          "Пр пр. подгот": 36,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {
+          "Лек": 18,
+          "Пр": 90,
+          "Пр пр. подгот": 72,
+          "СР": 144,
+          "з.е.": 7
+        },
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {
+          "Пр": 56,
+          "Пр пр. подгот": 56,
+          "СР": 88,
+          "з.е.": 4
+        },
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        72,
+        72,
+        252,
+        144,
+        144,
+        144,
+        null
+      ],
+      "title": "Модуль проектной деятельности (minor)"
+    },
+    {
+      "active_semesters": [
+        2,
+        3
+      ],
+      "bbox_pt": [
+        7.8,
+        98.82,
+        779.16,
+        107.46
+      ],
+      "code": "Б1.В.03.01",
+      "code_bbox_pt": [
+        43.079,
+        100.2,
+        66.31,
+        105.989
+      ],
+      "control_raw": {
+        "Зачет": "23"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        },
+        "3": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        246.18,
+        739.68,
+        249.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        246.6,
+        28.572,
+        248.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "regular_variable",
+      "page": 4,
+      "parent_code": "Б1.В.03",
+      "semester_credits": [
+        null,
+        2,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Пр": 36,
+          "Пр пр. подгот": 36,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {
+          "Пр": 36,
+          "Пр пр. подгот": 36,
+          "СР": 36,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        72,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Основы проектной деятельности"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        107.46,
+        779.16,
+        119.46
+      ],
+      "code": "Б1.В.03.ДВ.01",
+      "code_bbox_pt": [
+        43.08,
+        110.52,
+        73.864,
+        116.309
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        249.18,
+        739.68,
+        253.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        250.2,
+        31.449,
+        252.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_group",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль проектной деятельности (по выбору- 1)"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        119.46,
+        779.16,
+        131.46
+      ],
+      "code": "Б1.В.03.ДВ.01.01",
+      "code_bbox_pt": [
+        43.08,
+        122.64,
+        79.458,
+        128.284
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        253.38,
+        739.68,
+        257.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        254.52,
+        31.807,
+        256.401
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Проектная деятельность (ГПО-1)"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        131.46,
+        779.16,
+        143.46
+      ],
+      "code": "Б1.В.03.ДВ.01.02",
+      "code_bbox_pt": [
+        43.08,
+        134.64,
+        79.458,
+        140.284
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        257.58,
+        739.68,
+        261.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        258.72,
+        31.808,
+        260.601
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Учебно-проектная деятельность (УПД-1)"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        143.46,
+        779.16,
+        152.1
+      ],
+      "code": "Б1.В.03.ДВ.01.03",
+      "code_bbox_pt": [
+        43.08,
+        144.96,
+        79.458,
+        150.604
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        261.78,
+        739.68,
+        264.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        262.32,
+        31.808,
+        264.201
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.01",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Социальная активность лиц с инвалидностью"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        152.1,
+        779.16,
+        164.1
+      ],
+      "code": "Б1.В.03.ДВ.02",
+      "code_bbox_pt": [
+        43.08,
+        155.16,
+        73.865,
+        160.949
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        264.78,
+        739.68,
+        268.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        265.8,
+        31.449,
+        267.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_group",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль проектной деятельности (по выбору- 2)"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        164.1,
+        779.16,
+        176.1
+      ],
+      "code": "Б1.В.03.ДВ.02.01",
+      "code_bbox_pt": [
+        43.08,
+        167.28,
+        79.458,
+        172.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        268.98,
+        739.68,
+        273.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        270.12,
+        31.808,
+        272.001
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Проектная деятельность (ГПО-2)"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        176.1,
+        779.16,
+        188.1
+      ],
+      "code": "Б1.В.03.ДВ.02.02",
+      "code_bbox_pt": [
+        43.08,
+        179.28,
+        79.458,
+        184.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        273.18,
+        739.68,
+        277.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        274.32,
+        31.808,
+        276.201
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Учебно-проектная деятельность (УПД-2)"
+    },
+    {
+      "active_semesters": [
+        5
+      ],
+      "bbox_pt": [
+        7.8,
+        188.1,
+        779.16,
+        200.1
+      ],
+      "code": "Б1.В.03.ДВ.02.03",
+      "code_bbox_pt": [
+        43.08,
+        191.28,
+        79.458,
+        196.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "5"
+      },
+      "controls_by_semester": {
+        "5": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        277.38,
+        739.68,
+        281.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        278.52,
+        31.808,
+        280.401
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.02",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null,
+        null
+      ],
+      "title": "Основы коммуникации и самоорганизации студентов с инвалидностью"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        200.1,
+        779.16,
+        212.1
+      ],
+      "code": "Б1.В.03.ДВ.03",
+      "code_bbox_pt": [
+        43.08,
+        203.16,
+        73.864,
+        208.949
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        281.58,
+        739.68,
+        285.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        282.6,
+        31.449,
+        284.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_group",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 56,
+          "Пр пр. подгот": 56,
+          "СР": 88,
+          "з.е.": 4
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "title": "Модуль проектной деятельности (по выбору- 3)"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        212.1,
+        779.16,
+        224.1
+      ],
+      "code": "Б1.В.03.ДВ.03.01",
+      "code_bbox_pt": [
+        43.08,
+        215.28,
+        79.458,
+        220.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        285.78,
+        739.68,
+        289.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        286.92,
+        31.808,
+        288.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 56,
+          "Пр пр. подгот": 56,
+          "СР": 88,
+          "з.е.": 4
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "title": "Проектная деятельность (ГПО-3)"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        224.1,
+        779.16,
+        236.1
+      ],
+      "code": "Б1.В.03.ДВ.03.02",
+      "code_bbox_pt": [
+        43.08,
+        227.28,
+        79.458,
+        232.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        289.98,
+        739.68,
+        294.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        291.12,
+        31.807,
+        293.001
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 56,
+          "Пр пр. подгот": 56,
+          "СР": 88,
+          "з.е.": 4
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "title": "Учебно-проектная деятельность (УПД-3)"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        236.1,
+        779.16,
+        248.1
+      ],
+      "code": "Б1.В.03.ДВ.03.03",
+      "code_bbox_pt": [
+        43.08,
+        239.28,
+        79.458,
+        244.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        294.18,
+        739.68,
+        298.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        295.32,
+        31.807,
+        297.201
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.03",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 56,
+          "СР": 88,
+          "з.е.": 4
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null,
+        null
+      ],
+      "title": "Формирование личностных ценностей в контексте образовательного пространства"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        248.1,
+        779.16,
+        260.1
+      ],
+      "code": "Б1.В.03.ДВ.04",
+      "code_bbox_pt": [
+        43.08,
+        251.16,
+        73.864,
+        256.949
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        298.38,
+        739.68,
+        302.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        299.4,
+        31.449,
+        301.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_group",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "title": "Модуль проектной деятельности (по выбору- 4)"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        260.1,
+        779.16,
+        272.1
+      ],
+      "code": "Б1.В.03.ДВ.04.01",
+      "code_bbox_pt": [
+        43.08,
+        263.28,
+        79.457,
+        268.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        302.58,
+        739.68,
+        306.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        303.72,
+        31.808,
+        305.601
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.04",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "title": "Проектная деятельность (ГПО-4)"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        272.1,
+        779.16,
+        284.1
+      ],
+      "code": "Б1.В.03.ДВ.04.02",
+      "code_bbox_pt": [
+        43.08,
+        275.28,
+        79.458,
+        280.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        306.78,
+        739.68,
+        310.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        307.92,
+        31.808,
+        309.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.04",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "Пр пр. подгот": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "title": "Учебно-проектная деятельность (УПД-4)"
+    },
+    {
+      "active_semesters": [
+        7
+      ],
+      "bbox_pt": [
+        7.8,
+        284.1,
+        779.16,
+        296.1
+      ],
+      "code": "Б1.В.03.ДВ.04.03",
+      "code_bbox_pt": [
+        43.08,
+        287.28,
+        79.458,
+        292.924
+      ],
+      "control_raw": {
+        "Зачет с оц.": "7"
+      },
+      "controls_by_semester": {
+        "7": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 4,
+      "detailed_bbox_pt": [
+        7.2,
+        310.98,
+        739.68,
+        315.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        312.12,
+        31.808,
+        314.001
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 4,
+      "expert_hours": 144,
+      "flags": [],
+      "hours": 144,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.04",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "Пр": 72,
+          "СР": 72,
+          "з.е.": 4
+        },
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        144,
+        null
+      ],
+      "title": "Разработка и проведение тренингов по интеграции личности в общество"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        296.1,
+        779.16,
+        308.1
+      ],
+      "code": "Б1.В.03.ДВ.05",
+      "code_bbox_pt": [
+        43.079,
+        299.16,
+        73.864,
+        304.949
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        315.18,
+        739.68,
+        319.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        316.2,
+        31.449,
+        318.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "choice_group",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль проектной деятельности (по выбору- 5)"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        308.1,
+        779.16,
+        316.74
+      ],
+      "code": "Б1.В.03.ДВ.05.01",
+      "code_bbox_pt": [
+        43.08,
+        309.6,
+        79.458,
+        315.244
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        319.38,
+        739.68,
+        322.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        319.92,
+        31.808,
+        321.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.05",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Экономика и финансы предприятий"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        316.74,
+        779.16,
+        325.38
+      ],
+      "code": "Б1.В.03.ДВ.05.02",
+      "code_bbox_pt": [
+        43.081,
+        318.24,
+        79.459,
+        323.884
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        322.38,
+        739.68,
+        325.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        322.92,
+        31.807,
+        324.801
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.05",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Оценка эффективности проектов"
+    },
+    {
+      "active_semesters": [
+        4
+      ],
+      "bbox_pt": [
+        7.8,
+        325.38,
+        779.16,
+        337.38
+      ],
+      "code": "Б1.В.03.ДВ.05.03",
+      "code_bbox_pt": [
+        43.082,
+        328.56,
+        79.46,
+        334.204
+      ],
+      "control_raw": {
+        "Зачет с оц.": "4"
+      },
+      "controls_by_semester": {
+        "4": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "-",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        325.38,
+        739.68,
+        329.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.799,
+        326.52,
+        31.807,
+        328.401
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "choice_option",
+      "page": 4,
+      "parent_code": "Б1.В.03.ДВ.05",
+      "semester_credits": [
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {
+          "Лек": 18,
+          "Пр": 18,
+          "СР": 72,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Финансово-инвестиционный анализ инновационного проекта"
+    },
+    {
+      "active_semesters": [
+        3
+      ],
+      "bbox_pt": [
+        7.8,
+        354.66,
+        779.16,
+        366.66
+      ],
+      "code": "Б2.О.01(У)",
+      "code_bbox_pt": [
+        43.081,
+        357.72,
+        66.499,
+        363.509
+      ],
+      "control_raw": {
+        "Зачет с оц.": "3"
+      },
+      "controls_by_semester": {
+        "3": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 3,
+      "detailed_bbox_pt": [
+        7.2,
+        335.58,
+        739.68,
+        339.78
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        336.6,
+        28.759,
+        338.771
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 3,
+      "expert_hours": 108,
+      "flags": [],
+      "hours": 108,
+      "kind": "practice",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {
+          "Пр": 18,
+          "Пр пр. подгот": 18,
+          "СР": 90,
+          "СР пр. подгот": 90,
+          "з.е.": 3
+        },
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        108,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Ознакомительная практика"
+    },
+    {
+      "active_semesters": [
+        6
+      ],
+      "bbox_pt": [
+        7.8,
+        366.66,
+        779.16,
+        378.66
+      ],
+      "code": "Б2.О.02(П)",
+      "code_bbox_pt": [
+        43.079,
+        369.72,
+        66.977,
+        375.509
+      ],
+      "control_raw": {
+        "Зачет с оц.": "6"
+      },
+      "controls_by_semester": {
+        "6": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 6,
+      "detailed_bbox_pt": [
+        7.2,
+        339.78,
+        739.68,
+        343.98
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        340.8,
+        28.88,
+        342.971
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 6,
+      "expert_hours": 216,
+      "flags": [],
+      "hours": 216,
+      "kind": "practice",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "СР": 216,
+          "СР пр. подгот": 216,
+          "з.е.": 6
+        },
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        216,
+        null,
+        null
+      ],
+      "title": "Технологическая (проектно-технологическая) практика"
+    },
+    {
+      "active_semesters": [
+        8
+      ],
+      "bbox_pt": [
+        7.8,
+        387.3,
+        779.16,
+        399.3
+      ],
+      "code": "Б2.В.01(Пд)",
+      "code_bbox_pt": [
+        43.08,
+        390.36,
+        69.132,
+        396.149
+      ],
+      "control_raw": {
+        "Зачет с оц.": "8"
+      },
+      "controls_by_semester": {
+        "8": {
+          "Зачет с оц.": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 21,
+      "detailed_bbox_pt": [
+        7.2,
+        346.98,
+        739.68,
+        351.18
+      ],
+      "detailed_code_bbox_pt": [
+        19.801,
+        348.0,
+        29.601,
+        350.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 21,
+      "expert_hours": 756,
+      "flags": [],
+      "hours": 756,
+      "kind": "practice",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        21
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "СР": 756,
+          "СР пр. подгот": 756,
+          "з.е.": 21
+        }
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        756
+      ],
+      "title": "Преддипломная практика"
+    },
+    {
+      "active_semesters": [
+        8
+      ],
+      "bbox_pt": [
+        7.8,
+        407.94,
+        779.16,
+        419.94
+      ],
+      "code": "Б3.01(Д)",
+      "code_bbox_pt": [
+        43.079,
+        411.0,
+        62.179,
+        416.789
+      ],
+      "control_raw": {
+        "Экзамен": "8"
+      },
+      "controls_by_semester": {
+        "8": {
+          "Экзамен": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 9,
+      "detailed_bbox_pt": [
+        7.2,
+        354.18,
+        739.68,
+        358.38
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        355.2,
+        26.965,
+        357.371
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 9,
+      "expert_hours": 324,
+      "flags": [],
+      "hours": 324,
+      "kind": "gia",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        9
+      ],
+      "semester_grid": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "СР": 324,
+          "з.е.": 9
+        }
+      ],
+      "semester_hours_derived": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        324
+      ],
+      "title": "Выполнение и защита выпускной квалификационной работы"
+    },
+    {
+      "active_semesters": [
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        437.22,
+        779.16,
+        449.22
+      ],
+      "code": "ФТД.О.01",
+      "code_bbox_pt": [
+        43.079,
+        440.28,
+        64.175,
+        446.069
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        364.38,
+        739.68,
+        368.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        365.4,
+        27.853,
+        367.571
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": false,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "module",
+      "page": 4,
+      "parent_code": null,
+      "semester_credits": [
+        null,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Лек": 16,
+          "Пр": 16,
+          "СР": 40,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Модуль общеуниверситетских факультативов"
+    },
+    {
+      "active_semesters": [
+        2
+      ],
+      "bbox_pt": [
+        7.8,
+        449.22,
+        779.16,
+        457.86
+      ],
+      "code": "ФТД.О.01.01",
+      "code_bbox_pt": [
+        43.079,
+        450.6,
+        70.884,
+        456.389
+      ],
+      "control_raw": {
+        "Зачет": "2"
+      },
+      "controls_by_semester": {
+        "2": {
+          "Зачет": 1
+        }
+      },
+      "count_in_plan": "+",
+      "credit_units": 2,
+      "detailed_bbox_pt": [
+        7.2,
+        368.58,
+        739.68,
+        371.58
+      ],
+      "detailed_code_bbox_pt": [
+        19.8,
+        369.0,
+        30.371,
+        371.171
+      ],
+      "detailed_page": 5,
+      "direct_visual_sample": true,
+      "expert_credit_units": 2,
+      "expert_hours": 72,
+      "flags": [],
+      "hours": 72,
+      "kind": "facultative",
+      "page": 4,
+      "parent_code": "ФТД.О.01",
+      "semester_credits": [
+        null,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "semester_grid": [
+        {},
+        {
+          "Лек": 16,
+          "Пр": 16,
+          "СР": 40,
+          "з.е.": 2
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "semester_hours_derived": [
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "title": "Управление личными финансами"
+    }
+  ],
+  "sha256": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993",
+  "work_measurement": {
+    "finished_utc": "2026-12-22T19:38:30Z",
+    "seconds_approx": 185,
+    "started_utc": "2026-12-22T19:35:25Z",
+    "visual_sample_rows": 27
+  }
+}

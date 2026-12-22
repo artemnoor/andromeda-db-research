@@ -35,6 +35,8 @@ def test_incomplete_totals_and_other_quantity_states():
     assert observed["plan_sum"] == {"hours": None, "credits": 2}
     assert observed["plan_metrics"]["hours"]["known_subtotal"] == 36
     assert observed["semester_metrics"][4]["hours"]["status"] == "partial"
+    uncertainty = baseline_totals([row("A"), row("B", included_marker="")], "plx")
+    assert uncertainty["semester_metrics"][4]["hours"]["status"] == "partial"
     assert quantity_total([quantity({"hours": 0}, "hours")])["value"] == 0
     assert quantity_total([quantity({"quantity_states": {"hours": "not_applicable"}}, "hours")])["status"] == "not_applicable"
     assert quantity_total([quantity({"quantity_states": {"hours": "unavailable"}}, "hours")])["status"] == "unavailable"
@@ -47,10 +49,12 @@ def test_nested_routes_identity_conflicts_and_scope():
             row("AC", code="a.1", choice="g1", choice_option="a"), row("B", code="b", choice="g1", choice_option="b"),
             row("H2", code="g2", category="choice"), row("X", code="x", choice="g2"), row("Y", code="y", choice="g2")]
     edition = dict(id="e", document="doc", cohort=2026)
-    paths = [dict(identity="a", plan_row="AC", state="reasoned", choice="g1"),
-             dict(identity="b", plan_row="A1", state="reasoned", choice=None)]
+    paths = [dict(identity="a", plan_row="AC", state="reasoned", choice="g1", edition="e"),
+             dict(identity="b", plan_row="A1", state="reasoned", choice=None, edition="e")]
     assert route_query(edition, rows, paths, {"g1": ["AC"]})["status"] == "invalid"
     assert route_query(edition, rows, paths, {"document": "doc", "cohort": 2025, "selection": {}})["status"] == "invalid_scope"
+    with pytest.raises(ValueError, match="outside"):
+        route_query(edition, rows, [dict(paths[0], edition="foreign")], {})
     excluded = [[("g1", "A"), ("g2", "X")]]
     denied = route_query(edition, rows, paths, {"g1": ["A"], "g2": ["X"]}, excluded)
     assert denied["status"] == "incompatible" and not denied["career"]
@@ -69,6 +73,9 @@ def test_multiset_matching_without_identity_joins():
     diff = compare_vectors([first, same], [same])
     assert len(diff["removed"]) == 1 and diff["removed"][0]["count"] == 1
     assert diff == compare_vectors([same, first], [same])
+    residual = compare_vectors([first, same], [same, dict(first, title="Different")])
+    assert residual["matching"][0]["status"] == "ambiguous"
+    assert compare_vectors([first], [dict(first, included_marker="-")])["added"]
     cases = [row("A2", "New title", "Same"), row("A3", "Same", "New code"), row("A4", "Same", "Same", semester=8)]
     ambiguous = compare_vectors([first, same], cases)
     assert {m["status"] for m in ambiguous["matching"]} == {"ambiguous"}

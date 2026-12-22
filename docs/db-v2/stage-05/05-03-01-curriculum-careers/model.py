@@ -148,6 +148,9 @@ def route_query(edition, rows, paths, request, exclusions=()):
     if "selection" not in request:
         # Legacy file applies only inside a single explicit edition chosen by the caller.
         request = {"document": edition["document"], "cohort": edition["cohort"], "selection": request}
+    for path in paths:
+        if path.get("edition") != edition["id"]:
+            raise ValueError("career projection outside the requested edition")
     method = source_adapter(rows)
     rules = choice_rules(rows, method)
     selected = request["selection"]
@@ -182,7 +185,7 @@ def route_query(edition, rows, paths, request, exclusions=()):
 
 
 ADAPTERS = {"openpyxl-plx-v1": "plx", "pdf-bmstu-grid-v1": "bmstu_pdf",
-            "pdf-rudn-plx-v1": "rudn_pdf", "pdf-tsu-plx-v1": "tsu_pdf"}
+            "pdf-rudn-plx-v1": "rudn_pdf", "pdf-tusur-plan-v1": "tusur_pdf", "pdf-tsu-plx-v1": "tsu_pdf"}
 
 
 def source_adapter(rows):
@@ -215,7 +218,7 @@ def quantity_total(observations):
 
 def baseline_totals(rows, adapter):
     """Report one accounting route, with independent completeness per metric."""
-    counted_source = adapter in {"plx", "rudn_pdf", "tsu_pdf"}
+    counted_source = adapter in {"plx", "rudn_pdf", "tsu_pdf", "tusur_pdf"}
     rules = choice_rules(rows, adapter)
     terms = defaultdict(lambda: {"credits": [], "hours": []})
     totals = {"credits": [], "hours": []}
@@ -233,20 +236,23 @@ def baseline_totals(rows, adapter):
             if row["included_marker"] == "-":
                 continue
             if row["included_marker"] != "+" or row.get("choice") and rules.get(row["choice"], {}).get("status") == "header_missing":
-                excluded_unknown.append(row["locator"])
+                excluded_unknown.append(row)
                 continue
         elif row["category"] != "choice" and (row.get("choice") or row["scope"] not in {"mandatory", "plan_required"}):
             if not row.get("choice"):
-                excluded_unknown.append(row["locator"])
+                excluded_unknown.append(row)
             continue
         for key in totals:
             totals[key].append(quantity(row, key))
         for t in row["terms"]:
             for key, observations in terms[t["semester"]].items():
                 observations.append(quantity(t["quantities"], key))
-    for _ in excluded_unknown:
+    for row in excluded_unknown:
         for observations in totals.values():
             observations.append(("unknown", None))
+        for t in row["terms"]:
+            for observations in terms[t["semester"]].values():
+                observations.append(("unknown", None))
     plan_metrics = {key: quantity_total(obs) for key, obs in totals.items()}
     semester_metrics = {n: {key: quantity_total(obs) for key, obs in by_key.items()}
                         for n, by_key in sorted(terms.items())}
@@ -256,7 +262,7 @@ def baseline_totals(rows, adapter):
                 semester_metrics=semester_metrics,
                 basis="publisher_counted_markers" if counted_source else "leaf_items_and_published_slots",
                 additional_noncredit=additional,
-                unknown_groups=[k for k, r in rules.items() if r["maximum"] is None], unknown_items=excluded_unknown)
+                unknown_groups=[k for k, r in rules.items() if r["maximum"] is None], unknown_items=[row["locator"] for row in excluded_unknown])
 
 
 def observation_value(row, groups=None):
@@ -265,8 +271,10 @@ def observation_value(row, groups=None):
                      sorted(c["label"] for c in t.get("controls", []))) for t in row.get("terms", [])),
                    key=canonical)
     return {**{k: row.get(k) for k in ("category", "code", "title", "kind", "block", "scope",
-                                      "choice_option", "credits", "hours", "hour_unit", "term_basis")},
+                                      "choice_option", "hour_unit", "term_basis", "included_marker", "accounting")},
             "choice": (groups or {}).get(row.get("choice"), row.get("choice")),
+            "credits": row.get("credits"), "hours": row.get("hours"),
+            "quantity_states": {key: quantity(row, key)[0] for key in ("credits", "hours")},
             "term_observations": terms}
 
 
@@ -287,9 +295,16 @@ def compare_vectors(left, right):
                 ((a["code"] and a["code"] == b["code"]) or (a["title"] and a["title"] == b["title"]))):
                 candidates.append((i, j))
     lr, rr = Counter(i for i, _ in candidates), Counter(j for _, j in candidates)
+    first_occurrences = {canonical(json.loads(k)): v for k,v in first.items()}
+    second_occurrences = {canonical(json.loads(k)): v for k,v in second.items()}
+    def ambiguous(i,j):
+        a,b = removed[i],added[j]
+        return (lr[i] > 1 or rr[j] > 1 or
+                first_occurrences[canonical({k:v for k,v in a.items() if k != "count"})] > 1 or
+                second_occurrences[canonical({k:v for k,v in b.items() if k != "count"})] > 1)
     return dict(added=added, removed=removed, changed={},
                 matching=[{"removed": i, "added": j, "status": "ambiguous"
-                           if lr[i] > 1 or rr[j] > 1 or removed[i]["count"] > 1 or added[j]["count"] > 1
+                           if ambiguous(i,j)
                            else "candidate_unverified"} for i,j in candidates])
 
 

@@ -21,7 +21,7 @@ from andromeda_db2.sources import CapturedFile
 
 from atomic_import import import_document, install as install_experiment, require, scalar, tokens_for
 from lab import documents, load, programs, reviewed, source_file, write_json
-from model import digest, route_query
+from model import digest, evaluate, route_query
 
 DAY = date(2026, 12, 31)
 CHANNEL = "curriculum_lab"
@@ -59,6 +59,31 @@ def observe(conn, token, org_id, artifact, document, locator, raw_value, observe
     return scalar(conn, """SELECT prv.record_observation(%s,%s::uuid,%s::uuid,%s::uuid,
          'other',%s,%s,%s,'import',%s::timestamptz,'ok','known','curriculum-extractor-v1')""",
          (token, org_id, artifact, document, locator, raw_value, "curriculum-plan", observed_at))
+
+
+class StaleCareer(ValueError):
+    """The pinned publication is older than its governing review snapshot."""
+
+
+def checked_career(release, ledger):
+    paths = {}
+    for entry in release["entries"]:
+        if entry["component_kind"] != SCHEMA.kind:
+            continue
+        data = entry["canonical"]
+        fields = data.get("fields") or data["canonical_json"]["fields"]
+        payload = json.loads(fields["payload"])
+        planned = json.loads(fields["career_payload"])
+        edition = payload["edition"]
+        if planned != evaluate(edition, ledger):
+            raise StaleCareer(f"career snapshot requires regeneration for {edition['id']}")
+        paths[edition["id"]] = fields
+    return paths
+
+
+def read_active_career(reader, token, org_id, ledger):
+    release = pub.read_active_release(reader, token, org_id, CHANNEL)
+    return release, checked_career(release, ledger)
 
 
 def experiment(fixture, raw, control, inputs, new_raw=None):
@@ -100,17 +125,20 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
                 run_id=initial["receipt"]["run_id"], quarantined=initial["quarantine"], edition_count=len(entries),
                 replayed=repeated["replayed"], duration_ms=initial["duration_ms"], replay_ms=repeated["duration_ms"]))
         with fixture.connect("editor", autocommit=True) as editor, fixture.connect("reviewer", autocommit=True) as review, fixture.connect("reader", autocommit=True) as reader:
-            def publish(key):
+            def publish(key, current=ledger):
                 release = pub.publish_release(editor, tokens["editor"], review, tokens["reviewer"], oid,
-                            CHANNEL, key, valid_on=DAY, policy_key=SCHEMA.kind, policy_version="1")
+                            CHANNEL, key, valid_on=DAY, policy_key=SCHEMA.kind, policy_version="1", activate=False)
                 if release["validation"]["status"] != "passed":
                     raise RuntimeError(f"release validation: {release['validation']}")
+                candidate = pub.read_release(reader, tokens["reader"], release["release_id"])
+                checked_career(candidate, current)
+                pub.activate_release(editor, tokens["editor"], release["release_id"], "checked career snapshot")
                 return release
             first = publish(f"curr-first-{org_key}")
             release_id = first["release_id"]
             launch = perf_counter()
             old_view = pub.read_release(reader, tokens["reader"], release_id)
-            active = pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)
+            active, active_career = read_active_career(reader, tokens["reader"], oid, ledger)
             require(active["id"] == old_view["id"] == release_id, "release did not activate")
             samples = []
             cached_paths = []
@@ -136,6 +164,11 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
                 details = value_at(reader, tokens["reader"], SCHEMA.kind, value["entity_id"], valid_on=DAY,
                                    known_at=datetime.fromisoformat(value["recorded_at"]))["canonical_json"]["fields"]
                 evidence["release_routes"] = release_routes(details)
+                active_fields = next(fields for fields in active_career.values() if fields["plan_key"] == "nn-rpis:plan"
+                                     and fields["cohort"] == 2025)
+                require(evidence["release_routes"] == release_routes(active_fields), "active and historical route differ")
+                evidence["revoked_live_gate"] = revoke_live(ledger, (raw, new_raw), reader, tokens["reader"],
+                    oid, old_view, details, publish)
             if "nn-pip-plan-2025" in by_doc:
                 doc = source_index["nn-pip-plan-2025"]
                 evidence["synthetic_history"] = replay_history(fixture, org, raw, doc, by_doc[doc["id"]], catalog,
@@ -149,6 +182,36 @@ def experiment(fixture, raw, control, inputs, new_raw=None):
                 require(denied is None, "foreign organization read release")
                 evidence["isolation_verified"] = True
     return evidence
+
+
+def revoke_live(ledger, roots, reader, token, oid, historical, fields, publish):
+    from career_evidence import ReviewedEvidence
+
+    data = ledger.inputs
+    paths = json.loads(fields["career_payload"])
+    target = next(p for p in paths if p["state"] == "reasoned" and p["requirement"]["function"] == "B/01.5")
+    events = data["decisions"]
+    old = target["basis"]["event"]
+    events.append(dict(old, sequence=max(e["sequence"] for e in events)+1,
+                      status="revoked", review="synthetic acceptance-only withdrawal"))
+    current = ReviewedEvidence(**data, raw=roots)
+    edition = json.loads(fields["payload"])["edition"]
+    new = evaluate(edition, current)
+    after = next(p for p in new if p["basis"] and p["basis"]["decision_id"] == target["basis"]["decision_id"])
+    require(after["state"] == "revoked", "withdrawn decision remains current")
+    for action in (lambda: read_active_career(reader, token, oid, current),
+                   lambda: publish("synthetic-stale-candidate", current)):
+        try:
+            action()
+        except StaleCareer:
+            pass
+        else:
+            raise RuntimeError("stale career accepted")
+    require(pub.read_active_release(reader, token, oid, CHANNEL)["id"] == historical["id"],
+            "stale release replaced the active pointer")
+    require(pub.read_release(reader, token, historical["id"]) == historical, "historical release changed")
+    return {"current_state": after["state"], "active_career_blocked": True, "activation_blocked": True,
+            "historical_state": target["state"], "historical_manifest_unchanged": True, "synthetic": True}
 
 
 def stable_import(result):
@@ -215,7 +278,7 @@ def replay_history(fixture, org, raw, doc, entries, catalog, ledger, stored,
                      valid_on=DAY, known_at=datetime.fromisoformat(changed["recorded_at"]))
     require(pub.read_release(reader, tokens["reader"], first_id) == first_view and before == original_view,
             "old release or fields changed")
-    require(pub.read_active_release(reader, tokens["reader"], oid, CHANNEL)["id"] == second["release_id"],
+    require(read_active_career(reader, tokens["reader"], oid, ledger)[0]["id"] == second["release_id"],
             "successor release did not activate")
     require(before["canonical_json"]["fields"]["source_sha"] != after["canonical_json"]["fields"]["source_sha"],
             "successor source did not change")

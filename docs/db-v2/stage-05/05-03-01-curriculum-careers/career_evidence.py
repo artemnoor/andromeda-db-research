@@ -7,7 +7,7 @@ import re
 
 from model import canonical, digest, validate_edition, verify_taxonomy
 
-RULE = "curated-skill-and-scope-v3"
+RULE = "curated-skill-and-scope-v4"
 SHA = re.compile(r"[a-f0-9]{64}\Z")
 ROOT = Path(__file__).resolve().parent
 
@@ -32,6 +32,12 @@ def taxonomy_skill(taxonomy, code):
         parents.append(entry)
         code = entry.get("parent")
     return {"id": taxonomy["id"], "version": taxonomy["version"], "lineage": parents}
+
+
+def element_fingerprint(element):
+    fields = ("locator", "title", "code", "observed_code_prefix", "scope", "choice", "choice_option",
+              "terms", "kind", "block", "credits", "hours", "hour_unit", "included_marker", "source_sha256")
+    return digest({key: element.get(key) for key in fields})
 
 
 def basis(claim, req, sources, taxonomy):
@@ -130,6 +136,7 @@ class ReviewedEvidence:
             claim = chain["claim"]
             element = elements.get(claim["row"])
             event = self._active.get(decision_id)
+            row_sha256 = element_fingerprint(element) if element else None
             scope_matches = (edition["program"] == chain["scope"]
                              and edition.get("source_sha256") == chain["plan"]["sha256"]
                              and chain["teaching"]["program"] == edition["program"]
@@ -139,12 +146,13 @@ class ReviewedEvidence:
                                    and str(chain["corroboration"]["source"]["cohort"]) == str(edition["cohort"]))))
             candidates.append({"chain": chain, "decision_id": decision_id, "event": event,
                 "availability": {d: self._availability[d] for d in documents}, "scope_matches": scope_matches,
+                "row_sha256": row_sha256,
                 "element": {k: element.get(k) for k in ("locator", "title", "code", "scope", "choice", "choice_option")}
                            | {"semesters": [t["semester"] for t in element["terms"]]} if element else None})
-        return {"program": edition["program"], "cohort": edition["cohort"], "edition": edition["id"],
+        return json.loads(canonical({"program": edition["program"], "cohort": edition["cohort"], "edition": edition["id"],
                 "requirement": req, "work": source_version(self._sources[req["document"]]),
                 "classification": taxonomy_skill(self._data["taxonomy"], req["skill"]),
-                "candidates": candidates, "rule": RULE}
+                "candidates": candidates, "rule": RULE}))
 
     def evaluate_pair(self, edition, key):
         values = self.pair_inputs(edition, key)
@@ -161,7 +169,8 @@ class ReviewedEvidence:
                     state = "scope_mismatch"
                 elif event and event["status"] == "revoked":
                     state = "revoked"
-                elif not event or event["basis_sha256"] != digest(candidate["chain"]):
+                elif (not event or event["basis_sha256"] != digest(candidate["chain"])
+                      or event.get("row_sha256") != candidate["row_sha256"]):
                     state = "review_required"
                 elif "bytes_unavailable" in candidate["availability"].values():
                     state = "unverified_source"

@@ -1,5 +1,6 @@
 """Laboratory transaction boundary around the pinned Product APIs."""
 from hashlib import sha256
+from pathlib import Path
 from time import perf_counter
 
 from psycopg import sql
@@ -25,20 +26,9 @@ def install(fixture, schema):
         login = sql.Identifier(LOGIN_ROLES["importer"])
         conn.execute(sql.SQL("GRANT {}, {} TO {}").format(
             sql.Identifier(GROUP_FOR_ROLE["editor"]), sql.Identifier(GROUP_FOR_ROLE["reviewer"]), login))
-        conn.execute("""
-            CREATE SCHEMA curriculum_experiment;
-            CREATE TABLE curriculum_experiment.receipt (
-                org uuid, document text, revision text, fingerprint text NOT NULL,
-                result jsonb NOT NULL, PRIMARY KEY (org, document, revision));
-            CREATE TABLE curriculum_experiment.anchor (
-                org uuid, kind text, handle text, entity uuid NOT NULL,
-                PRIMARY KEY (org, kind, handle));
-            CREATE TABLE curriculum_experiment.head (
-                org uuid, edition text, document text NOT NULL, value jsonb NOT NULL,
-                PRIMARY KEY (org, edition));
-        """)
+        conn.execute((Path(__file__).parent / "atomic_schema.sql").read_text(encoding="utf-8"))
         conn.execute(sql.SQL("GRANT USAGE ON SCHEMA curriculum_experiment TO {}").format(login))
-        conn.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA curriculum_experiment TO {}").format(login))
+        conn.execute(sql.SQL("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA curriculum_experiment TO {}").format(login))
         conn.execute("SET LOCAL ROLE andromeda_db2_owner")
         schema.install(conn)
 
@@ -55,18 +45,18 @@ def academic(conn, oid, tokens, program, cohort, obs, decision):
         return None
 
     def anchor(kind, handle, query, args, fields):
-        prior = conn.execute("SELECT entity FROM curriculum_experiment.anchor WHERE org=%s AND kind=%s AND handle=%s",
-                             (oid, kind, handle)).fetchone()
+        prior = scalar(conn, "SELECT curriculum_experiment.anchor_value(%s,%s,%s,%s,NULL)",
+                       (tokens["editor"], oid, kind, handle))
         if prior:
-            return str(prior[0])
+            return str(prior)
         key = f"curr-academic:{kind}:{handle}"
         result = scalar(conn, query, (tokens["editor"], oid, *args, obs, decision, key))
         _record_version_facts(editor_conn=conn, importer_conn=conn, editor_token=tokens["editor"],
             importer_token=tokens["importer"], org_id=oid, kind=kind, entity_id=str(result["entity_id"]),
             version_id=str(result["version_id"]), fields=fields, decision_id=str(decision),
             observation_id=str(obs), key=key)
-        conn.execute("INSERT INTO curriculum_experiment.anchor VALUES (%s,%s,%s,%s)",
-                     (oid, kind, handle, result["entity_id"]))
+        scalar(conn, "SELECT curriculum_experiment.anchor_value(%s,%s,%s,%s,%s)",
+               (tokens["editor"], oid, kind, handle, result["entity_id"]))
         return str(result["entity_id"])
 
     direction = anchor("direction", program["code"],
@@ -122,30 +112,23 @@ def import_document(fixture, org, raw, doc, entries, programs, reviewed, *,
     tokens = org["curriculum_tokens"]
     imp, edit, reviewer = (tokens[k] for k in ("importer", "editor", "reviewer"))
     with fixture.connect("importer", autocommit=True) as conn, conn.transaction():
-        conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"curriculum:{oid}",))
-        row = conn.execute("""SELECT fingerprint, result FROM curriculum_experiment.receipt
-                              WHERE org=%s AND document=%s AND revision=%s""",
-                           (oid, document, revision_key)).fetchone()
+        row = scalar(conn, "SELECT curriculum_experiment.prior(%s,%s,%s,%s)",
+                     (imp, oid, document, revision_key))
         if row:
-            if row[0] != fingerprint:
+            if row["fingerprint"] != fingerprint:
                 raise ValueError("revision key conflict")
-            return dict(row[1], replayed=True, duration_ms=round((perf_counter()-started)*1000, 3))
+            return dict(row["result"], replayed=True, duration_ms=round((perf_counter()-started)*1000, 3))
 
         heads = {}
-        for key in batch:
-            head = conn.execute("SELECT document, value FROM curriculum_experiment.head WHERE org=%s AND edition=%s",
-                                (oid, key)).fetchone()
-            if head:
-                if head[0] != document:
-                    raise ValueError(f"edition anchor belongs to a different source: {key}")
-                heads[key] = head[1]
+        for key, source, value in conn.execute("SELECT * FROM curriculum_experiment.heads(%s,%s,%s,%s)",
+                                                (imp, oid, document, list(batch))):
+            if source != document:
+                raise ValueError(f"edition anchor belongs to a different source: {key}")
+            if key not in batch:
+                raise ValueError("source revision must carry every prior edition or an explicit retirement operation")
+            heads[key] = value
         if {key: value["version_id"] for key, value in heads.items()} != (previous or {}):
             raise ValueError("explicit current predecessor required")
-        if heads:
-            edition_keys = {key for key, in conn.execute(
-                "SELECT edition FROM curriculum_experiment.head WHERE org=%s AND document=%s", (oid, document))}
-            if not edition_keys <= batch.keys():
-                raise ValueError("source revision must carry every prior edition or an explicit retirement operation")
 
         artifact, doc_version = register(conn, imp, oid, doc, source_bytes)
         decision = scalar(conn, """SELECT gov.create_decision(%s,%s::uuid,'accept',ARRAY[%s]::text[],
@@ -198,14 +181,11 @@ def import_document(fixture, org, raw, doc, entries, programs, reviewed, *,
             require(put(fields, obs, key) == result, "revision changed while attaching run evidence")
             receipts = accept_fields(conn, edit, oid, result["version_id"], decision, claims)
             revisions[key] = dict(result, source_key=key, claims=claims, receipts=receipts)
-            conn.execute("""INSERT INTO curriculum_experiment.head VALUES (%s,%s,%s,%s)
-                ON CONFLICT (org, edition) DO UPDATE SET value=excluded.value""",
-                (oid, key, document, Jsonb(result)))
         closed = scalar(conn, "SELECT ing.finish_ingestion_run(%s,%s::uuid,%s::uuid,'succeeded',%s)",
                         (edit, oid, run_id, Jsonb(dict(canonical_total=len(revisions), quarantine=quarantined))))
         result = dict(revisions=revisions, receipt=closed, quarantine=quarantined)
-        conn.execute("INSERT INTO curriculum_experiment.receipt VALUES (%s,%s,%s,%s,%s)",
-                     (oid, document, revision_key, fingerprint, Jsonb(result)))
+        scalar(conn, "SELECT curriculum_experiment.seal(%s,%s,%s,%s,%s,%s)",
+               (edit, oid, document, revision_key, fingerprint, Jsonb(result)))
         if before_commit is not None:
             before_commit()
     return dict(result, replayed=False, duration_ms=round((perf_counter()-started)*1000, 3))

@@ -3049,7 +3049,7 @@
           142.3
         ]
       },
-      "code": "Б.1.В.ДВ.05.01.01",
+      "code": null,
       "name": "Практикум по программной инженерии",
       "credits": 17,
       "academic_hours": 612,
@@ -3087,7 +3087,39 @@
       },
       "context": "track_component",
       "counted_in_plan_source": "+",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.1.В.ДВ.05.01.",
+      "summary_layout_extraction_token": "Б.1.В.ДВ.05.01.01",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 43,
+          "index_bbox": [
+            [
+              18.0,
+              187.29,
+              44.21,
+              191.2
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.01.01"
+        },
+        {
+          "page": 7,
+          "layout_line": 43,
+          "index_bbox": [
+            [
+              17.76,
+              188.68,
+              43.0,
+              192.44
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.01.01"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3103,7 +3135,7 @@
           151.0
         ]
       },
-      "code": "Б.1.В.ДВ.05.01.02",
+      "code": null,
       "name": "Семинар профессионального трека",
       "credits": 8,
       "academic_hours": 288,
@@ -3141,7 +3173,39 @@
       },
       "context": "track_component",
       "counted_in_plan_source": "+",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.1.В.ДВ.05.01.",
+      "summary_layout_extraction_token": "Б.1.В.ДВ.05.01.02",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 44,
+          "index_bbox": [
+            [
+              18.0,
+              193.77,
+              44.21,
+              197.68
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.01.02"
+        },
+        {
+          "page": 7,
+          "layout_line": 44,
+          "index_bbox": [
+            [
+              17.76,
+              195.04,
+              43.0,
+              198.8
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.01.02"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3157,7 +3221,7 @@
           191.4
         ]
       },
-      "code": "Б.1.В.ДВ.05.02.01",
+      "code": null,
       "name": "Практикум по наукоемкой разработке",
       "credits": 17,
       "academic_hours": 612,
@@ -3195,7 +3259,39 @@
       },
       "context": "track_component",
       "counted_in_plan_source": "-",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.1.В.ДВ.05.02.",
+      "summary_layout_extraction_token": "Б.1.В.ДВ.05.02.01",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 51,
+          "index_bbox": [
+            [
+              18.0,
+              227.43,
+              44.21,
+              231.55
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.02.01"
+        },
+        {
+          "page": 7,
+          "layout_line": 48,
+          "index_bbox": [
+            [
+              17.76,
+              211.07,
+              43.0,
+              215.04
+            ]
+          ],
+          "code": "Б.1.В.ДВ.05.02.01"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3250,7 +3346,7 @@
           254.5
         ]
       },
-      "code": "Б.2.О.ДВ.01.01(У)",
+      "code": null,
       "name": "Ознакомительная практика; профессиональный трек",
       "credits": 9,
       "academic_hours": 324,
@@ -3273,7 +3369,26 @@
       },
       "context": "practice",
       "counted_in_plan_source": "+",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.2.О.ДВ.01.01(",
+      "summary_layout_extraction_token": "Б.2.О.ДВ.01.01(У)",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 56,
+          "index_bbox": [
+            [
+              18.0,
+              255.45,
+              47.91,
+              259.36
+            ]
+          ],
+          "code": "Б.2.О.ДВ.01.01(У)"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3289,7 +3404,7 @@
           291.6
         ]
       },
-      "code": "Б.2.О.ДВ.02.01(Пд)",
+      "code": null,
       "name": "Преддипломная практика; профессиональный трек",
       "credits": 9,
       "academic_hours": 324,
@@ -3312,7 +3427,26 @@
       },
       "context": "practice",
       "counted_in_plan_source": "+",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.2.О.ДВ.02.01(",
+      "summary_layout_extraction_token": "Б.2.О.ДВ.02.01(Пд)",
+      "course_table_cross_references": [
+        {
+          "page": 7,
+          "layout_line": 51,
+          "index_bbox": [
+            [
+              17.76,
+              225.76,
+              48.88,
+              229.52
+            ]
+          ],
+          "code": "Б.2.О.ДВ.02.01(Пд)"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3328,7 +3462,7 @@
           342.4
         ]
       },
-      "code": "Б.2.В.ДВ.01.01(П)",
+      "code": null,
       "name": "Проектно-технологическая практика; профессиональный трек",
       "credits": 17,
       "academic_hours": 612,
@@ -3357,7 +3491,39 @@
       },
       "context": "practice",
       "counted_in_plan_source": "+",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.2.В.ДВ.01.01(",
+      "summary_layout_extraction_token": "Б.2.В.ДВ.01.01(П)",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 62,
+          "index_bbox": [
+            [
+              18.0,
+              275.73,
+              47.95,
+              279.64
+            ]
+          ],
+          "code": "Б.2.В.ДВ.01.01(П)"
+        },
+        {
+          "page": 7,
+          "layout_line": 57,
+          "index_bbox": [
+            [
+              17.76,
+              245.44,
+              46.6,
+              249.2
+            ]
+          ],
+          "code": "Б.2.В.ДВ.01.01(П)"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3373,7 +3539,7 @@
           356.6
         ]
       },
-      "code": "Б.2.В.ДВ.01.02(П)",
+      "code": null,
       "name": "Научно-исследовательская практика; трек наукоемкой разработки",
       "credits": 17,
       "academic_hours": 612,
@@ -3402,7 +3568,39 @@
       },
       "context": "research_practice",
       "counted_in_plan_source": "-",
-      "unavailable": []
+      "unavailable": [
+        "complete_visually_observed_code_in_summary"
+      ],
+      "observed_code_prefix": "Б.2.В.ДВ.01.02(",
+      "summary_layout_extraction_token": "Б.2.В.ДВ.01.02(П)",
+      "course_table_cross_references": [
+        {
+          "page": 6,
+          "layout_line": 65,
+          "index_bbox": [
+            [
+              18.0,
+              285.63,
+              47.95,
+              289.75
+            ]
+          ],
+          "code": "Б.2.В.ДВ.01.02(П)"
+        },
+        {
+          "page": 7,
+          "layout_line": 60,
+          "index_bbox": [
+            [
+              17.76,
+              255.11,
+              46.6,
+              259.08
+            ]
+          ],
+          "code": "Б.2.В.ДВ.01.02(П)"
+        }
+      ]
     },
     {
       "university": "ТГУ",
@@ -3533,6 +3731,7 @@
     "ИТМО": "Прямое чтение значений Лист1 и заголовка соответствующего столбца. Текст ячеек включая переносы сохранён дословно. Публичная схема содержит подписи и слоты и не подтверждает полный официальный план.",
     "ТГУ": "Ручная расшифровка страниц 2–3 PDF по pdftotext -layout, визуальная сверка шапки и сложных строк на растре, отдельная проверка числовых полей и геометрии сетки ЗЕТ через PDF. Нумерация страниц с 1, координаты кода — PDF points с началом в левом верхнем углу.",
     "controls": "Порядок списков соответствует положению граф слева направо. Повторы цифр в одной графе сохранены как повторения формы. КР ТГУ хранится как исходная отдельная графа. Заголовок PDF ТГУ помещает 8 ГИА в графу «Экзамен», сохранена эта сырьевая подпись. ГИА ННГУ имеет семестровую нагрузку и пустые D:F.",
-    "scope": "Проверены только перечисленные оригиналы из raw. Поле unavailable перечисляет отсутствующие на конкретном источнике значения. Ни исходники адаптера, ни его ожидания и результаты не использовались."
+    "scope": "Проверены только перечисленные оригиналы из raw. Поле unavailable перечисляет отсутствующие на конкретном источнике значения. Ни исходники адаптера, ни его ожидания и результаты не использовались.",
+    "ТГУ: усечённые индексы": "В семи выбранных строках страница 3 показывает лишь префикс индекса. Поле code оставлено пустым, визуальный префикс хранится в observed_code_prefix. Токен Poppler -layout с обрезанными символами текстового слоя сохранён отдельно в summary_layout_extraction_token как диагностическое наблюдение. Поля course_table_cross_references содержат видимые полные индексы в курсовых таблицах, найденные по названию и семестру и проверенные по растру. Идентичность строк этим наблюдением не присваивается."
   }
 }
