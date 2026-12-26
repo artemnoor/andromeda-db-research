@@ -1,0 +1,69 @@
+{
+  "inputs_lf_sha256": {
+    "0027_academic.sql": "4358fb59688274efedae382606203c028e20b875bc03e0086222dd68e4f3d176",
+    "0027_adm_details.sql": "9bf11c865d85c16987651359814193df08b41ef324d553087ea203093f35c29b",
+    "0027_resolution.sql": "56a1579142b2fa345b34b038bc3ebac70b1e595078143d8dec008ab60f3b34f0",
+    "0027_vocabulary.sql": "8fec424bc040b946f266b6e0daa4a69675f2518335c2179c717cd981f31ce267",
+    "resolution.py": "0489b8c9342906676efacfbf8933c437d841505fb765a762a4ef7475ada2d6b7",
+    "registry.py": "57860b03c7ecfeea5293d59fb2d22bafec7314d1ac444d4e45a523c5d2f0148d",
+    "0027_review.py": "5bc80a521d8ace16307c694c45aa033d43c9f9019edf25ce856f25f254099ecd"
+  },
+  "synthetic": {
+    "cross_source": {
+      "status": "FAIL",
+      "observed": {
+        "primary_retained": false,
+        "outcome": "ready",
+        "contradiction": false,
+        "applied": true
+      }
+    },
+    "same_source": {
+      "status": "PASS",
+      "observed": 1
+    },
+    "late_contradiction": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "vocabulary_decision_for_name": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "policy_decision_for_earlier_name": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "ordinary_receipt_in_review_window": {
+      "status": "PASS",
+      "observed": "22023"
+    },
+    "code_case": {
+      "status": "PASS",
+      "observed": "22023"
+    },
+    "schema_decision_for_asset": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "book_decision_for_asset": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "registry_datestyle": {
+      "status": "PASS",
+      "observed": [
+        true,
+        true
+      ]
+    },
+    "archive_during_write": {
+      "status": "PASS",
+      "observed": "22023"
+    },
+    "new_write_after_archive": {
+      "status": "PASS",
+      "observed": "22023"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "product": "00686d4ca70c05f7d0f51ff54bd1b1c6bada001f",
+  "working_tree_delta": [
+    "backend/db_v2/COMPAT_RESULTS.md",
+    "backend/db_v2/andromeda_db2/adm/engine.py",
+    "backend/db_v2/andromeda_db2/adm/policy.py",
+    "backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py",
+    "backend/db_v2/andromeda_db2/compat.py",
+    "backend/db_v2/andromeda_db2/models/portal.py",
+    "backend/db_v2/andromeda_db2/sql/0025_portal.sql",
+    "backend/db_v2/andromeda_db2/sql/0026_compat.sql",
+    "backend/db_v2/tests/pg16-portal-contract.json",
+    "backend/db_v2/tests/test_compat.py",
+    "backend/services/api/src/andromeda_api/dependencies/db2.py",
+    "backend/services/api/src/andromeda_api/main.py",
+    "backend/tests/integration/test_postgres_import.py"
+  ],
+  "initial": {
+    "neutralSaved": 0,
+    "neutralPdf": 5,
+    "ranked": 127,
+    "firstScore": 95,
+    "normal": 200,
+    "score": 200,
+    "reason": 200,
+    "rank": 200,
+    "label": 200,
+    "missing": 200,
+    "answers": 200,
+    "neutral": 200
+  },
+  "replay": {
+    "normal": {
+      "exact": true,
+      "score": 95,
+      "expected": 95
+    },
+    "score": {
+      "exact": false,
+      "score": 96,
+      "expected": 95
+    },
+    "reason": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "rank": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "label": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "missing": {
+      "exact": false,
+      "expected": 95
+    },
+    "answers": {
+      "exact": false,
+      "score": 95,
+      "expected": 96
+    },
+    "neutral": {
+      "exact": true
+    }
+  },
+  "registry": {
+    "algorithm": "title-rules-v1+rankPrograms-v1",
+    "active": 8,
+    "model_matches": true
+  },
+  "stopped": true
+}

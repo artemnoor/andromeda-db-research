@@ -1,0 +1,108 @@
+{
+  "sdk": "0.4.0rc1",
+  "sha256": {
+    "adm/reference/requirement_engine.py": "7072d1af9af8bac939d08a866df39071faede383eddf4998d981bd261cdeaa3e",
+    "adm/engine.py": "47e8018c4730a2aedf6b31ac8f62527607616e8471457558a72f7e4518197641",
+    "adm/policy.py": "f3b6f15c542eaf1f88d4679e508f30066c7a302f58b89d5171b856f6414ee3c0",
+    "adm/reference/place_aggregation.py": "65fc5759dd51c733eb839b9cebbd2296528fec32bbe711c1b85c449a6affac58"
+  },
+  "cases": 43,
+  "mismatch_actual_expected": {
+    "seat_semantics_None": [
+      "exact",
+      "rejected"
+    ],
+    "quantity_semantics_None": [
+      "exact",
+      "rejected"
+    ],
+    "quantity_semantics_alien": [
+      "exact",
+      "rejected"
+    ],
+    "target_scope_type_None": [
+      "exact",
+      "rejected"
+    ],
+    "target_scope_type_alien": [
+      "exact",
+      "rejected"
+    ],
+    "distribution_kind_None": [
+      "exact",
+      "rejected"
+    ],
+    "distribution_kind_alien": [
+      "exact",
+      "rejected"
+    ],
+    "score_True": [
+      "not_eligible",
+      "indeterminate"
+    ],
+    "score_NaN": [
+      "not_eligible",
+      "indeterminate"
+    ],
+    "score_Infinity": [
+      "eligible",
+      "indeterminate"
+    ],
+    "score_49.999999999999999999": [
+      "eligible",
+      "not_eligible"
+    ],
+    "replacement_zero": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "replacement_text": [
+      "ValueError",
+      "indeterminate"
+    ],
+    "replacement_empty": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_empty": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_zero": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_boolean": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_unrecognized": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_missing_exam": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "nested_null_constant": [
+      "exception_applied",
+      "indeterminate"
+    ],
+    "price_blank": [
+      "known",
+      "invalid_context"
+    ],
+    "price_digit": [
+      "known",
+      "invalid_context"
+    ],
+    "price_false": [
+      "known",
+      "invalid_context"
+    ],
+    "price_period": [
+      "known",
+      "invalid_context"
+    ]
+  }
+}

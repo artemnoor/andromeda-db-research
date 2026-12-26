@@ -1,0 +1,173 @@
+{
+  "schema": "0027_review",
+  "cohorts": [
+    {
+      "cohort": 2025,
+      "sha256": "5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9",
+      "edition": "4e4a0d22-be62-4aeb-a88e-4b9069be3383",
+      "document": "61c3723b-04dd-4d4e-ad61-88d17b6060dd",
+      "before": "102859fe-c829-46c2-9256-792d0d9dfb40",
+      "release": "ac3bd880-f384-4ecb-a5da-765e92171b55",
+      "snapshot": "ca031dd7-6739-4792-aa77-3199058f161b",
+      "run_ref": "76ef5c73-f2d7-40d9-afa0-e6d39f144fbf",
+      "blocks": [
+        {
+          "name": "Блок 1.Дисциплины",
+          "ordinal": 1,
+          "block_key": "Б1",
+          "block_kind": "other",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 1"
+        },
+        {
+          "name": "Блок 2.Практика",
+          "ordinal": 2,
+          "block_key": "Б2",
+          "block_kind": "practice",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 64"
+        },
+        {
+          "name": "Блок 3.Государственная итоговая аттестация",
+          "ordinal": 3,
+          "block_key": "Б3",
+          "block_kind": "final_attestation",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 72"
+        },
+        {
+          "name": "ФТД.Факультативные дисциплины",
+          "ordinal": 4,
+          "block_key": "ФТД",
+          "block_kind": "other",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 75"
+        }
+      ],
+      "components": 60,
+      "identity_status": {
+        "unique": 55,
+        "ambiguous": 2,
+        "unverified": 3
+      },
+      "local_rule_needs_review": [
+        {
+          "run_ref": "76ef5c73-f2d7-40d9-afa0-e6d39f144fbf",
+          "sequence": 1,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "e45f64d2c87a310da0f2a9a492549e4a6f6ce7112f35441b3e329571c706259c",
+          "plan_locator": "с. 2 / Б2.О.01.01(У)",
+          "review_status": "needs_review"
+        },
+        {
+          "run_ref": "76ef5c73-f2d7-40d9-afa0-e6d39f144fbf",
+          "sequence": 2,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "9d68643f218782b993b218ee5e9b4785ea918b7ac1d3433cb2e51b2d676e95a7",
+          "plan_locator": "с. 2 / Б2.В.01.01(П)",
+          "review_status": "needs_review"
+        },
+        {
+          "run_ref": "76ef5c73-f2d7-40d9-afa0-e6d39f144fbf",
+          "sequence": 3,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "d7e992ca67c7c39a4a2f6ead94d0a5773fb3632f41f8a42670ba550f98efb95c",
+          "plan_locator": "с. 2 / Б2.В.01.02(П)",
+          "review_status": "needs_review"
+        }
+      ],
+      "result_sha256": "f5d99acb2be5522cb45c6f1676fa2e86a9548e085d16cb4b399f64c7a58a53b8"
+    },
+    {
+      "cohort": 2026,
+      "sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+      "edition": "dd6f5961-2d84-40ad-aeac-b5cdb26837f8",
+      "document": "4daf0439-708c-4540-917f-4d18bdcf8261",
+      "before": "3625e9ee-d10e-43e7-b692-b504e5968cf0",
+      "release": "13d3a721-fe10-424e-a688-1728eaa988b7",
+      "snapshot": "19bf3850-10a9-436b-ac4a-e9c40afb1885",
+      "run_ref": "ea065680-69c3-49bd-80ba-359ebef2f4ac",
+      "blocks": [
+        {
+          "name": "Блок 1.Дисциплины",
+          "ordinal": 1,
+          "block_key": "Б1",
+          "block_kind": "other",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 1"
+        },
+        {
+          "name": "Блок 2.Практика",
+          "ordinal": 2,
+          "block_key": "Б2",
+          "block_kind": "practice",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 64"
+        },
+        {
+          "name": "Блок 3.Государственная итоговая аттестация",
+          "ordinal": 3,
+          "block_key": "Б3",
+          "block_kind": "final_attestation",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 72"
+        },
+        {
+          "name": "ФТД.Факультативные дисциплины",
+          "ordinal": 4,
+          "block_key": "ФТД",
+          "block_kind": "other",
+          "parent_key": null,
+          "credits_range": null,
+          "source_locator": "с. 2 / строка сетки 75"
+        }
+      ],
+      "components": 60,
+      "identity_status": {
+        "unique": 55,
+        "ambiguous": 2,
+        "unverified": 3
+      },
+      "local_rule_needs_review": [
+        {
+          "run_ref": "ea065680-69c3-49bd-80ba-359ebef2f4ac",
+          "sequence": 4,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "59e168ce15ada20252964b2e4b77bda3a4bcc235ed8c4f1e89908f45f2922051",
+          "plan_locator": "с. 2 / Б2.О.01.01(У)",
+          "review_status": "needs_review"
+        },
+        {
+          "run_ref": "ea065680-69c3-49bd-80ba-359ebef2f4ac",
+          "sequence": 5,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "1549715efa4c69a82a6b499a0bee75dc39acfc723452b156b1b3d0eb9e35edce",
+          "plan_locator": "с. 2 / Б2.В.01.01(П)",
+          "review_status": "needs_review"
+        },
+        {
+          "run_ref": "ea065680-69c3-49bd-80ba-359ebef2f4ac",
+          "sequence": 6,
+          "confidence": null,
+          "category_id": "76a93de0-9a7a-46e0-803a-9b04785607a2",
+          "input_sha256": "871c64bc18c40ab696bceb5d6b6a2a6debbbbb8853faa789b8ec0f1f522c96e2",
+          "plan_locator": "с. 2 / Б2.В.01.02(П)",
+          "review_status": "needs_review"
+        }
+      ],
+      "result_sha256": "a33ce10c8c0b9649464f71ff4263790211cfef67d313bcff7da1a46ecbbd9adb"
+    }
+  ]
+}

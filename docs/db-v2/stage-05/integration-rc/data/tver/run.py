@@ -12,6 +12,7 @@ from uuid import NAMESPACE_DNS, uuid5
 
 from andromeda_db2.catalog_intake import AcademicBinder, QuarantinedExtract, canonical
 from andromeda_db2.curriculum import CurriculumClient
+from andromeda_db2.curriculum.details import DetailsClient
 from andromeda_db2.portal import Portal, PortalError
 from andromeda_db2.sandbox import Sandbox, need
 
@@ -62,7 +63,23 @@ def deliver(sandbox, connections, inputs, previous, retained, replay=None):
         release = replay["curriculum_release"]
     else:
         rev = client("reader").answer(plan=PROGRAM + ":plan")["revision"]
-        release = client("editor").publish(rev)["release"]
+        need(len(adapter.group_titles) == 3, "Missing PDF group headings")
+        labels = DetailsClient(connections["reviewer"], tokens["reviewer"], owner).observe(
+            rev,
+            observation_id=uuid5(OWNER, "tver-labels:" + source.sha256),
+            edition=edition["id"],
+            document=receipt["document"],
+            sha256=source.sha256,
+            evidence={
+                "kind": "snapshot",
+                "review": "Названия групп выбора сверены по коду и заголовку строки на второй странице",
+                "blocks": [],
+                "components": [],
+                "choice_groups": adapter.group_titles,
+            },
+        )
+        need(labels["status"] == "recorded", "Group observation refused")
+        release = client("editor").publish(labels["revision"])["release"]
     card.update(edition_id=edition["id"], curriculum_release=release)
     cards = [dict(old, curriculum_release=release) for old in retained] + [card]
     batch = str(uuid5(OWNER, "delivery:" + digest(cards)))
@@ -132,6 +149,11 @@ def check_public(portal, raw, adapter, receipt):
             },
             "Public row mismatch " + e["code"],
         )
+    need(
+        {g["key"]: (g["name"], g["source_locator"]) for g in plan["choice_groups"]}
+        == {g["group_key"]: (g["name"], g["source_locator"]) for g in adapter.group_titles},
+        "Published choice headings differ from the observed PDF",
+    )
     groups = {g["key"]: g["options"] for g in plan["choice_groups"]}
     need(
         groups

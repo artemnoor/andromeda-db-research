@@ -63,6 +63,12 @@ try {
   }
   report.checked.push(step);
   await image(step);
+  await expect(page.locator("legend").filter({hasText:"Элективные дисциплины по физической культуре и спорту"})).toHaveCount(1);
+  await expect(page.locator("legend").filter({hasText:/Элективные дисциплины [12] · число вариантов неизвестно/})).toHaveCount(2);
+  for (const code of ["Б1.О.ДВ.01","Б1.В.ДВ.01","Б1.В.ДВ.02"]) {
+    await expect(page.getByText("Источник · с. 2 / " + code, {exact:true})).toBeVisible();
+  }
+  report.groupTitles=3;
   step="held-choice";
   const option=page.getByRole("checkbox",{name:/Адаптивная физическая культура/}).first();
   const response=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith("/evaluate")&&r.request().method()==="POST");

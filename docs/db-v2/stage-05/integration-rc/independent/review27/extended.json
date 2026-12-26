@@ -1,0 +1,155 @@
+{
+  "inputs_lf_sha256": {
+    "0027_academic.sql": "4358fb59688274efedae382606203c028e20b875bc03e0086222dd68e4f3d176",
+    "0027_adm_details.sql": "9bf11c865d85c16987651359814193df08b41ef324d553087ea203093f35c29b",
+    "0027_decisions.sql": "6df268b4d33f26fd8f3091f78e312221b0fc4999671c294bb6a62736bb715f60",
+    "0027_resolution.sql": "b2d11007c61da1ddac5ef1ffacab7f5af2e48f7536a6a3048abb9fb57c827a05",
+    "0027_vocabulary.sql": "8fec424bc040b946f266b6e0daa4a69675f2518335c2179c717cd981f31ce267",
+    "resolution.py": "0489b8c9342906676efacfbf8933c437d841505fb765a762a4ef7475ada2d6b7",
+    "registry.py": "57860b03c7ecfeea5293d59fb2d22bafec7314d1ac444d4e45a523c5d2f0148d",
+    "0027_review.py": "9dae614000483092885e2234a0b151967c4d8c29b40e20d31a9af828352d8223"
+  },
+  "synthetic": {
+    "cross_source": {
+      "status": "PASS",
+      "observed": {
+        "primary_retained": true,
+        "outcome": "not_canonical",
+        "contradiction": true,
+        "applied": false
+      }
+    },
+    "same_source": {
+      "status": "PASS",
+      "observed": 1
+    },
+    "late_contradiction": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "stale_evidence"
+      }
+    },
+    "vocabulary_decision_for_name": {
+      "status": "PASS",
+      "observed": {
+        "state": "23514",
+        "reason": "decision_scope_mismatch"
+      }
+    },
+    "policy_decision_for_earlier_name": {
+      "status": "PASS",
+      "observed": {
+        "state": "23514",
+        "reason": "decision_scope_mismatch"
+      }
+    },
+    "ordinary_receipt_in_review_window": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "reviewed_receipt_required"
+      }
+    },
+    "code_case": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "stale_or_unknown_vocabulary_code"
+      }
+    },
+    "schema_decision_for_asset": {
+      "status": "PASS",
+      "observed": {
+        "state": "23514",
+        "reason": "decision_scope_mismatch"
+      }
+    },
+    "book_decision_for_asset": {
+      "status": "PASS",
+      "observed": {
+        "state": "23514",
+        "reason": "decision_scope_mismatch"
+      }
+    },
+    "registry_datestyle": {
+      "status": "PASS",
+      "observed": [
+        true,
+        true
+      ]
+    },
+    "archive_during_write": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "stale_or_unknown_vocabulary_code"
+      }
+    },
+    "new_write_after_archive": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "stale_or_unknown_vocabulary_code"
+      }
+    },
+    "partner_scope": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "reviewed_receipt_required"
+      }
+    },
+    "unranked_coowner": {
+      "status": "PASS",
+      "observed": "unranked"
+    },
+    "two_joint_policies": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "joint_priority_conflict"
+      }
+    },
+    "blank_rationale": {
+      "status": "FAIL",
+      "observed": "committed"
+    },
+    "mixed_observation_fragment": {
+      "status": "FAIL",
+      "observed": {
+        "source_differs": true,
+        "outcome": "ready"
+      }
+    },
+    "unapplied_decision": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "reviewed_receipt_required"
+      }
+    },
+    "reuse_applied_decision": {
+      "status": "PASS",
+      "observed": {
+        "state": "22023",
+        "reason": "reviewed_receipt_required"
+      }
+    },
+    "approved_replay": {
+      "status": "PASS",
+      "observed": [
+        "proposed",
+        "approved",
+        "applied"
+      ]
+    },
+    "upgraded_mixed_link": {
+      "status": "FAIL",
+      "observed": {
+        "original_retained": true,
+        "outcome": "ready"
+      }
+    }
+  }
+}

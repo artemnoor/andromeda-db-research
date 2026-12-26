@@ -1,0 +1,129 @@
+{
+  "sdk": "0.4.0rc1",
+  "schema": "0027_review",
+  "institution": "Тверской государственный университет",
+  "package_sha256": {
+    "resolution.py": "d3cf7e4a83b86277ff8d3f2da4b843b63519c7550bdf277da40387b9ad38c84a",
+    "sql/0027_resolution.sql": "90de15abf0de07ce9f3e3c46192d279bae66210f478605c6a350204fb7fd48e7"
+  },
+  "code": "01.03.02",
+  "programme": "Искусственный интеллект и анализ данных",
+  "comparison": "distinct_text_same_casefold",
+  "sources": [
+    {
+      "file": "bachelor.html",
+      "sha256": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e",
+      "media": "text/html",
+      "locator_type": "row",
+      "locator": "HTML line 960, tr 29, td 2, after 01.03.02",
+      "value": "Прикладная математика и информатика",
+      "source_id": "214f58c3-c770-4672-bfca-ecc36bb9782d",
+      "edition_id": "2434b3a4-c374-4125-bbf2-16831147ac62",
+      "observation_id": "e4233950-71f1-45bc-a92e-d0c3480e23e2",
+      "claim_id": "3911aded-77d3-4413-ad58-1f1a870d170c"
+    },
+    {
+      "file": "plan2026.pdf",
+      "sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+      "media": "application/pdf",
+      "locator_type": "page",
+      "locator": "PDF page 1, line 17, bbox pt [285.44, 301.12, 505.63, 311.84]",
+      "value": "ПРИКЛАДНАЯ МАТЕМАТИКА И ИНФОРМАТИКА",
+      "source_id": "474004d4-69a7-4837-827a-0bc22d2f8081",
+      "edition_id": "2f7106bb-46d5-4aa5-8424-5da24b3e7b81",
+      "observation_id": "f17f6ebb-cb8c-4e7c-a281-e198982fbf47",
+      "claim_id": "94d854aa-c9cb-43ca-8a25-85ca4ef60e62"
+    }
+  ],
+  "review": {
+    "subject": "f4e32828-fedb-4f3a-83f0-4bcfdd39aad9",
+    "base_version": "f5d2c1ae-dcaa-4639-834b-a1ce9f47e5c4",
+    "task": "046b8b43-d4e8-4835-bc97-b59928082b8c",
+    "lab_day": "2026-09-01",
+    "next_day": "unknown",
+    "previous_day": "unknown",
+    "policy_scope": "laboratory_only",
+    "timeline": [
+      {
+        "event": 1,
+        "policy_version": 1,
+        "ranks_html_pdf": [
+          1,
+          null
+        ],
+        "outcome": "unranked",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 2,
+        "policy_version": 2,
+        "ranks_html_pdf": [
+          1,
+          1
+        ],
+        "outcome": "indeterminate",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 4,
+        "policy_version": 3,
+        "ranks_html_pdf": [
+          2,
+          1
+        ],
+        "outcome": "not_canonical",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 5,
+        "policy_version": 4,
+        "ranks_html_pdf": [
+          1,
+          2
+        ],
+        "outcome": "ready",
+        "alternatives": 2,
+        "winning_digest": "2f4e1b9b40b06e970b68f9553c34dc05d53107cb60d1f1607a556a3c3ca09970"
+      },
+      {
+        "event": 7,
+        "policy_version": 6,
+        "ranks_html_pdf": [
+          1,
+          2
+        ],
+        "outcome": "ready",
+        "alternatives": 2,
+        "winning_digest": "2f4e1b9b40b06e970b68f9553c34dc05d53107cb60d1f1607a556a3c3ca09970"
+      }
+    ],
+    "refusals": [
+      "missing_priority_policy",
+      "unresolved_evidence",
+      "unresolved_evidence",
+      "unresolved_evidence",
+      "stale_proposal",
+      "stale_evidence",
+      "unknown_proposal_event"
+    ],
+    "prefixes_verified": 8,
+    "events": [
+      "proposed",
+      "revised",
+      "returned",
+      "revised",
+      "revised",
+      "approved",
+      "revised",
+      "approved",
+      "applied"
+    ],
+    "decision_id": "99219418-bcdf-473f-962c-0ce6dbff77fb",
+    "receipt_id": "ef0ab310-d2b1-43c3-bfad-06aa7d5a9946",
+    "value": "Прикладная математика и информатика",
+    "mapping_factory_supported": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "blank_exam": "eligible",
+    "boolean_minimum": "eligible",
+    "boolean_position": "eligible",
+    "conflicting_period": "eligible",
+    "negative_position": "eligible",
+    "text_minimum": "eligible"
+  },
+  "control": "eligible",
+  "sdk": "0.4.0rc1",
+  "sources": {
+    "andromeda_db2.adm.details": "6deec72f27beca24c19f5400e68cd69b269509a2ac97802d1965b872aaafaf91",
+    "andromeda_db2.adm.reference.requirement_engine": "2d961703b3d233432a50c89c9370d5648de8d919ff5ab82768e25e2f6c8e606e"
+  },
+  "status": "FAIL"
+}

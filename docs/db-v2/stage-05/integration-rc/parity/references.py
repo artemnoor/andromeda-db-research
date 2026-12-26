@@ -1,0 +1,88 @@
+"""Recheck the original Stage 03 field audit on RC, keeping its pins intact."""
+
+import argparse
+import hashlib
+import json
+import runpy
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OLD = HERE.parent / "independent/scope5"
+AUDIT = runpy.run_path(str(OLD / "validate.py"))
+check, read = AUDIT["check"], AUDIT["source"]
+ENGINE = "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#"
+LIFETIME = "P/backend/db_v2/tests/test_compat.py#"
+RELOCATED = {
+    # Validate applicant category, typed explicit facts, subject and node
+    # context, then the returned evidence. See scope6 for revised verdicts.
+    ENGINE + "L337-L347": "L377-L387",
+    ENGINE + "L519-L533": "L637-L651",
+    ENGINE + "L537-L539": "L658-L698",
+    ENGINE + "L562-L568": "L703-L709",
+    ENGINE + "L704-L725": "L819-L839",
+    ENGINE + "L705-L725": "L819-L839",
+    ENGINE + "L809-L818": "L907-L916",
+    LIFETIME + "L152": "L159",
+    LIFETIME + "L189-L203": "L196-L210",
+}
+
+
+def assess(product):
+    subjects, ncases = AUDIT["check_baseline"](product)
+    scope = {
+        k: v
+        for k, v in subjects.items()
+        if not v["logical_id"].startswith(("car.", "prv."))
+    }
+    missing = {k for k, v in scope.items() if v["kind"] == "unmapped"}
+    expected = json.loads(read(OLD / "evidence.json"))
+    check(len(missing) == 170 and len(expected) == 183, "scope")
+    delta, visited = {}, set()
+    anchors = Counter()
+    for name, keys in (("mapping", missing), ("cautions", AUDIT["CAUTIONS"])):
+        rows = AUDIT["index"](
+            AUDIT["rows"](OLD / (name + ".csv")), "source_attribute_id"
+        )
+        check(rows.keys() == keys and not visited.intersection(keys), "coverage")
+        for key, row in rows.items():
+            check(list(row) == AUDIT["HEADER"], "columns")
+            check(all(row[k] == scope[key][k] for k in AUDIT["KEY"]), "identity")
+            refs = row["evidence"].split(";")
+            if row["nearby_case"]:
+                refs.append(row["nearby_case"])
+            updated = []
+            for ref in refs:
+                if ref in RELOCATED:
+                    anchors[ref] += 1
+                    ref = ref.split("#")[0] + "#" + RELOCATED[ref]
+                updated.append(ref)
+            contents = [*row.values(), *[AUDIT["excerpt"](x, product) for x in updated]]
+            digest = hashlib.sha256(
+                json.dumps(contents, ensure_ascii=False).encode()
+            ).hexdigest()
+            if refs == updated:
+                check(digest == expected[key], "unreviewed_change_" + key)
+            else:
+                delta[key] = {
+                    "current": updated,
+                    "sha256": digest,
+                    "previous": expected[key],
+                }
+            visited.add(key)
+    check(visited == expected.keys() and anchors.keys() == RELOCATED.keys(), "anchors")
+    check(len(delta) == 17, "unexpected_remap")
+    return {
+        "baseline_cases": ncases,
+        "reviewed_fields": len(visited),
+        "unchanged": len(visited) - len(delta),
+        "remapped": delta,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", type=Path, required=True)
+    data = assess(parser.parse_args().product.resolve(strict=True))
+    check(data == json.loads(read(HERE / "references.json")), "changed_RC_references")
+    print(json.dumps({"ok": True, **data}, sort_keys=True))

@@ -237,6 +237,10 @@ class Adapter:
             )
         self.competences = {c: r.get("competences") for c, r in indexed.items()}
         self.check(rows, indexed, parents, elements)
+        self.group_titles = [
+            {"group_key": g["key"], "name": indexed[g["key"]]["title"], "source_locator": g["locator"]}
+            for g in groups if indexed[g["key"]].get("title")
+        ]
         self.edition = {
             "plan": PROGRAM + ":plan",
             "cohort": self.year,

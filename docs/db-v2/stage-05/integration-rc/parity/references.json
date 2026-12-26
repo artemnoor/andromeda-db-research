@@ -1,0 +1,175 @@
+{
+  "baseline_cases": 67,
+  "remapped": {
+    "ATT-023-01": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L377-L387",
+        "P/backend/db_v2/tests/test_adm_policy.py#L164"
+      ],
+      "previous": "10b5dc265302f44595a7ff9ede113d5fa2eb9dcb80de18176cbcfdd73dd4a005",
+      "sha256": "10b5dc265302f44595a7ff9ede113d5fa2eb9dcb80de18176cbcfdd73dd4a005"
+    },
+    "ATT-023-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L377-L387",
+        "P/backend/db_v2/tests/test_adm_policy.py#L164"
+      ],
+      "previous": "71794d786bc95fb1c6225ef94393697fff87327d825b5dfe45fc396b54a9d994",
+      "sha256": "71794d786bc95fb1c6225ef94393697fff87327d825b5dfe45fc396b54a9d994"
+    },
+    "ATT-023-03": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L377-L387",
+        "P/backend/db_v2/tests/test_adm_policy.py#L164"
+      ],
+      "previous": "de1537ae3024d4d4f0805aea43915fa7a04a16f17e0a17e3f8def7adefa4fb17",
+      "sha256": "de1537ae3024d4d4f0805aea43915fa7a04a16f17e0a17e3f8def7adefa4fb17"
+    },
+    "ATT-023-04": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L377-L387",
+        "P/backend/db_v2/tests/test_adm_policy.py#L164"
+      ],
+      "previous": "d4e1a170026f9b6741462f8f7f4889414fe970a63f0993386084e2ae0ed7ada1",
+      "sha256": "d4e1a170026f9b6741462f8f7f4889414fe970a63f0993386084e2ae0ed7ada1"
+    },
+    "ATT-034-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L134-L137",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L658-L698",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L819-L839",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "33d1c0f7576e55281d4a077b4c033e18e6c08157ab27741e7ee527f6a1d5297d",
+      "sha256": "564b179ba4386c56707080ae2ab5e7a54d9f45057964f917d52c96ac3f1863f6"
+    },
+    "ATT-034-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L124-L137",
+        "P/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql#L55-L62",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L75-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql#L81-L82",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L819-L839",
+        "P/backend/db_v2/tests/test_adm_0022.py#L34"
+      ],
+      "previous": "bb199611a8d87ff50281d3c17cb56332c8b854f58271f08396c120b38510b172",
+      "sha256": "bf556524b4e9a8868df36b75dcee57c98513972798120e21d1ace5df01e00b50"
+    },
+    "ATT-034-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L134-L137",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L658-L698",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L819-L839",
+        "P/backend/db_v2/andromeda_db2/sql/0022_exam_evidence.sql#L1-L8",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "4224aa7f3f4fe418ae89babfb9f9efde8c0d1f4edeb4e590d5f0cbcf019061d5",
+      "sha256": "660526748678086a3729c74c3420f92960cac89e6ea947e46501c3fd89e42954"
+    },
+    "ATT-035-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L658-L698",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L703-L709",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L907-L916",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "8b7c402043905f0d1327b88dec95e7f8172c9d506fe80b8b1dcb81113f56eeb9",
+      "sha256": "b9deeeb71de3395b0fae8e2fadb18acc66b533104221200ae932f90f73954c17"
+    },
+    "ATT-035-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L658-L698",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L703-L709",
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L907-L916",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "0adeec635f28c00c7b37133b4d538b82b0fb12ec954aed52dfabb08ca21de938",
+      "sha256": "2ce7e9c19e5bf6ae4cb1ceb79eb38360e9f7e6b895004472f87d016a0a0201b4"
+    },
+    "ATT-035-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L637-L651",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L144-L149",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "86f4db32e0063f7ceb5104586d995835914cac655e645d843524331d67c552a1",
+      "sha256": "86f4db32e0063f7ceb5104586d995835914cac655e645d843524331d67c552a1"
+    },
+    "ATT-035-07": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#L637-L651",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L144-L149",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "bd31f8d44f01dc50a3b59e9df14e72e7e6b30c0638c0f5b98852c8bc84fb2f47",
+      "sha256": "bd31f8d44f01dc50a3b59e9df14e72e7e6b30c0638c0f5b98852c8bc84fb2f47"
+    },
+    "ATT-089-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "1a11bb580c22a2ae40fb06d584999681bc9bf3741be79f34df7bc769fdb52140",
+      "sha256": "1a11bb580c22a2ae40fb06d584999681bc9bf3741be79f34df7bc769fdb52140"
+    },
+    "ATT-089-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "d0707fec6871496fdf735e458703ed8cd92aa5b387efa0e70b0c55ff37a8aeb6",
+      "sha256": "d0707fec6871496fdf735e458703ed8cd92aa5b387efa0e70b0c55ff37a8aeb6"
+    },
+    "ATT-089-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L95-L108",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L315-L317",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L340-L345",
+        "P/backend/db_v2/tests/test_compat.py#L196-L210",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "224ee171eab86484a89e81e73c5b413923dda08b169318d7b816c6df6575e511",
+      "sha256": "34ab63d85c34938958f684e35ce02085b9c933bef58b5b3a239a6341f36e484d"
+    },
+    "ATT-089-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L117-L122",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L340-L345",
+        "P/backend/db_v2/tests/test_compat.py#L196-L210",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "741080780b33504cde59ea7bf6bc610e508f577a3f2e26f1e3f4595345ab319d",
+      "sha256": "97df6aea3da0d10ee34d1557d60b881885e87e6569524df42c6ac9ee321cdb48"
+    },
+    "ATT-089-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "bd7e26406b7a135bb41d622b5d6447ac1f628d210a450f00ade022383fad9cc7",
+      "sha256": "bd7e26406b7a135bb41d622b5d6447ac1f628d210a450f00ade022383fad9cc7"
+    },
+    "ATT-089-08": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59-L74",
+        "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76-L88",
+        "P/backend/db_v2/tests/test_compat.py#L159"
+      ],
+      "previous": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8",
+      "sha256": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8"
+    }
+  },
+  "reviewed_fields": 183,
+  "unchanged": 166
+}

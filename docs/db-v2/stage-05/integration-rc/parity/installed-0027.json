@@ -1,0 +1,360 @@
+{
+  "attributes": 1203,
+  "by_domain": {
+    "adm": {
+      "editor": 12,
+      "partial": 1,
+      "runtime": 10
+    },
+    "car": {
+      "gap": 10,
+      "optional": 8,
+      "partial": 8,
+      "runtime": 11,
+      "scoped": 9
+    },
+    "cls": {
+      "partial": 2,
+      "scoped": 5
+    },
+    "cur": {
+      "gap": 1,
+      "optional": 2,
+      "partial": 3,
+      "runtime": 1,
+      "scoped": 9
+    },
+    "deferred": {
+      "deferred": 6
+    },
+    "ext": {
+      "registry": 26
+    },
+    "gov": {
+      "gap": 2,
+      "open": 5,
+      "optional": 2,
+      "partial": 6,
+      "scoped": 7
+    },
+    "prv": {
+      "gap": 1,
+      "partial": 7,
+      "scoped": 45
+    },
+    "pub": {
+      "partial": 1
+    }
+  },
+  "by_finding": {
+    "deferred": 6,
+    "editor": 12,
+    "gap": 14,
+    "open": 5,
+    "optional": 12,
+    "partial": 28,
+    "registry": 26,
+    "runtime": 22,
+    "scoped": 75
+  },
+  "contracts": {
+    "access-revocation": [
+      "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L1179",
+      "P/backend/db_v2/tests/test_portal.py#L411"
+    ],
+    "editorial-change": [
+      "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L316",
+      "P/backend/db_v2/tests/test_resolution.py#L247"
+    ],
+    "extension-registration": [
+      "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L241",
+      "P/backend/db_v2/tests/test_registry_approval.py#L149"
+    ],
+    "fact-acceptance": [
+      "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L367",
+      "P/backend/db_v2/tests/test_resolution.py#L122"
+    ],
+    "identity-resolution": [
+      "P/backend/db_v2/andromeda_db2/sql/0012_identity.sql#L71",
+      "P/backend/db_v2/tests/test_0513_identity.py#L47"
+    ],
+    "ingestion": [
+      "P/backend/db_v2/andromeda_db2/sql/0012_ingest.sql#L122",
+      "P/backend/db_v2/tests/test_0513_ingest.py#L51"
+    ],
+    "projection-rebuild": [
+      "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L1044",
+      "P/backend/db_v2/tests/test_portal.py#L267"
+    ],
+    "publication": [
+      "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L819",
+      "P/backend/db_v2/tests/test_portal.py#L356"
+    ],
+    "recovery": [
+      "P/backend/db_v2/andromeda_db2/sql/0012_ingest.sql#L137",
+      "P/backend/db_v2/tests/test_0513_recovery.py#L130"
+    ],
+    "requirement-evaluation": [
+      "P/backend/db_v2/andromeda_db2/adm/details.py#L35",
+      "P/backend/db_v2/tests/test_adm_details.py#L329"
+    ],
+    "seat-aggregation": [
+      "P/backend/db_v2/andromeda_db2/adm/details.py#L126",
+      "P/backend/db_v2/tests/test_adm_details.py#L366"
+    ],
+    "semantic-search": [
+      "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L1205",
+      "P/backend/db_v2/tests/test_portal.py#L232"
+    ],
+    "temporal-query": [
+      "P/backend/db_v2/andromeda_db2/sql/0017_selection.sql#L2",
+      "P/backend/db_v2/tests/test_0513_temporal_basis.py#L127"
+    ]
+  },
+  "installed_tables": 215,
+  "mandatory": 382,
+  "models": 101,
+  "new_functions": 38,
+  "new_tables": 35,
+  "nullable_previous": {
+    "005-06": [
+      "core.org_relation.valid_from",
+      "core.org_relation.valid_to"
+    ],
+    "006-01": [
+      "core.campus_version.name"
+    ],
+    "008-02": [
+      "idn.external_identifier.publisher_id"
+    ],
+    "016-02": [
+      "prg.implementation_version.study_form"
+    ],
+    "016-03": [
+      "prg.implementation_version.language"
+    ],
+    "026-01": [
+      "adm.seat_allocation.quantity"
+    ],
+    "036-02": [
+      "adm.tuition_statement.amount"
+    ],
+    "047-04": [
+      "cur.choice_group.minimum",
+      "cur.choice_group.maximum"
+    ],
+    "047-05": [
+      "cur.element.group_key"
+    ],
+    "057-01": [
+      "prv.document.issuer_id"
+    ],
+    "064-05": [
+      "prv.accepted_fact_scope.scope_id"
+    ],
+    "077-05": [
+      "compat.result.payload_sha256"
+    ],
+    "077-06": [
+      "compat.result.payload"
+    ],
+    "090-05": [
+      "pub.release.manifest_digest"
+    ]
+  },
+  "parity_unmapped": {
+    "deferred": 6,
+    "editor": 12,
+    "gap": 14,
+    "open": 5,
+    "optional": 12,
+    "partial": 24,
+    "registry": 26,
+    "runtime": 11,
+    "scoped": 28
+  },
+  "prior_cases": 67,
+  "references": {
+    "10": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L55",
+    "11": "P/backend/db_v2/andromeda_db2/adm/details.py#L126",
+    "12": "P/backend/db_v2/andromeda_db2/adm/details.py#L35",
+    "13": "P/backend/db_v2/andromeda_db2/adm/details.py#L115",
+    "14": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L15",
+    "15": "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L64",
+    "16": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L26",
+    "17": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L62",
+    "18": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L75",
+    "19": "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L117",
+    "2": "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L9",
+    "20": "P/backend/db_v2/andromeda_db2/curriculum/routes.py#L79",
+    "21": "R/docs/db-v2/stage-05/integration-rc/parity/components.csv#L50",
+    "22": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L95",
+    "23": "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql#L117",
+    "24": "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L1",
+    "25": "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L19",
+    "26": "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L3",
+    "27": "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L19",
+    "28": "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L45",
+    "29": "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql#L219",
+    "3": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L26",
+    "30": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L94",
+    "31": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L49",
+    "32": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L98",
+    "33": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L61",
+    "34": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L74",
+    "35": "P/backend/db_v2/andromeda_db2/sql/0012_decision.sql#L62",
+    "36": "R/docs/db-v2/stage-05/integration-rc/parity/components.csv#L60",
+    "37": "R/docs/db-v2/stage-05/integration-rc/parity/components.csv#L61",
+    "38": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59",
+    "39": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76",
+    "4": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L36",
+    "40": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L337",
+    "41": "P/backend/db_v2/andromeda_db2/sql/0005_publication.sql#L284",
+    "42": "R/docs/db-v2/stage-05/integration-rc/parity/components.csv#L53",
+    "43": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L815",
+    "44": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L830",
+    "45": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L859",
+    "46": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L859",
+    "47": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L887",
+    "48": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L920",
+    "49": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L975",
+    "5": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L97",
+    "50": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L1010",
+    "51": "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql#L1100",
+    "52": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L49",
+    "53": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L298",
+    "54": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L73",
+    "55": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L61",
+    "56": "P/backend/db_v2/andromeda_db2/sql/0012_provenance.sql#L334",
+    "57": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L29",
+    "58": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L43",
+    "59": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L204",
+    "6": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L45",
+    "60": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L61",
+    "61": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L49",
+    "62": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L94",
+    "63": "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql#L49",
+    "64": "P/frontend/src/features/prof-test/prof-test-page.tsx#L711",
+    "65": "P/frontend/src/features/prof-test/session.ts#L164",
+    "66": "P/frontend/src/features/prof-test/model.ts#L469",
+    "67": "P/frontend/src/features/prof-test/questionnaire.ts#L8",
+    "68": "P/frontend/src/features/prof-test/model.ts#L13",
+    "69": "P/frontend/src/features/prof-test/session.ts#L24",
+    "7": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L66",
+    "70": "P/frontend/src/features/prof-test/session.ts#L24",
+    "71": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76",
+    "72": "P/frontend/src/features/prof-test/model.ts#L451",
+    "73": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59",
+    "74": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L86",
+    "75": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L59",
+    "76": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L307",
+    "77": "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql#L76",
+    "78": "R/docs/db-v2/stage-05/integration-rc/parity/components.csv#L21",
+    "8": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L87",
+    "9": "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql#L75"
+  },
+  "review_required": "Source delta. Field verdicts describe the original snapshot only.",
+  "reviewed": 200,
+  "scope5_gap": {
+    "editor": 10,
+    "gap": 3,
+    "partial": 7,
+    "registry": 22,
+    "runtime": 3,
+    "scoped": 15
+  },
+  "service_references": [],
+  "sources": {
+    "P/backend/db_v2/andromeda_db2/adm/details.py": "837e0d76892b67a2b79cbfefc7c1eca2f4e6727cab4c724cc191f9a51d766eff",
+    "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py": "8fe84dc0e21ec862c9cd990924867180e13afb8a3be5139fed77b2574a7babe2",
+    "P/backend/db_v2/andromeda_db2/curriculum/routes.py": "5514ff957f86259e3e4bf9392775e121aac5f3805523c72a7c5c48c979c77429",
+    "P/backend/db_v2/andromeda_db2/migrations/versions/0027_review.py": "8f76ee001cea0d5c18da7d079f986b2d61c4957f21cb3136b0f2212af3d62ed0",
+    "P/backend/db_v2/andromeda_db2/models/review.py": "bc98defeebcd2572d37b0caef9b0c404edf8440248fdcf034bc6a36eef9dff2a",
+    "P/backend/db_v2/andromeda_db2/sql/0001_foundation.sql": "84e5b49c9da58a53fba9bf5cd32c419d78202fcb2ff081cf8b05203407dfabf3",
+    "P/backend/db_v2/andromeda_db2/sql/0005_publication.sql": "7484173b342d71c1cb8b6f275137f64ab7125e9808c5c600fec9802e45f9eed0",
+    "P/backend/db_v2/andromeda_db2/sql/0012_decision.sql": "596684217f2633307b21ac3c7928800869f316aa43cfa48f622d59e60417cca2",
+    "P/backend/db_v2/andromeda_db2/sql/0012_identity.sql": "fd56b87d74065aefd8b4427acfdd7411b1a99a92bf2bf438d3b7842a92d9daa3",
+    "P/backend/db_v2/andromeda_db2/sql/0012_ingest.sql": "61f92d53caf427b009b18cb1013e65ea8f3b6881b4d61689768777c8afa13a8f",
+    "P/backend/db_v2/andromeda_db2/sql/0012_provenance.sql": "ba10e230a3d8fdab030ad5c659781ab516149bfe272c687a62a5502e7c4e0a19",
+    "P/backend/db_v2/andromeda_db2/sql/0017_selection.sql": "bf8dd9ddfd608e4f6323d9cdbbec9467b946140cd86ab8216ba580989e23fcc6",
+    "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql": "bc462b4e60e4f75cf4cf11f9f4f59dcef2d7f65ee0a0423743e8a42e7e018379",
+    "P/backend/db_v2/andromeda_db2/sql/0024_career.sql": "183ad0e690fe1e100f9efa0b4185471cfe5b84a8a54f33e6590aabdf9c3801c7",
+    "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql": "35ab3901c1ad778e14b368dafad9a119780317295a3e7db1f56242fa7a7f13cd",
+    "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql": "e3dd6bb9237616cb517767938cb648493a5890a2afaed8049bc1db72d047e4d8",
+    "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql": "1c18b2d842884a16471fb12f584643ac98fc295ed7c4f9cf6c79872afdaa65c5",
+    "P/backend/db_v2/andromeda_db2/sql/0027_academic.sql": "0fdd4c6eb54e5d1057cf9f8e9f1c972ba201d0ea962086180347e905141bcfe7",
+    "P/backend/db_v2/andromeda_db2/sql/0027_adm_details.sql": "c90725b22001d3ee1f7c61c2a37e401fe19513aabfeabb5b7f286fa2cfe8942d",
+    "P/backend/db_v2/andromeda_db2/sql/0027_career.sql": "a1d94874208fa9ae9ce9ca221606bb5451c8e183e1a295351d5aa490843e46f1",
+    "P/backend/db_v2/andromeda_db2/sql/0027_decisions.sql": "6df268b4d33f26fd8f3091f78e312221b0fc4999671c294bb6a62736bb715f60",
+    "P/backend/db_v2/andromeda_db2/sql/0027_labels.sql": "c1fe1c98368844ad2836d293260b819308e5575eae70c42d7107078a5faff640",
+    "P/backend/db_v2/andromeda_db2/sql/0027_resolution.sql": "49190d2f4131f449ec9589548c18479e541ca5a62e5930616e16d9ee4bb0542a",
+    "P/backend/db_v2/andromeda_db2/sql/0027_vocabulary.sql": "755293e7ee1d5ffae3e2dd09b24d18d82b8ce8cdcc991278707e08fa774e7188",
+    "P/frontend/src/features/prof-test/model.ts": "83dfe20d2177ea29d48a20eef2d70b24d1f3e0a8b03ddbbeea143c88535b8a75",
+    "P/frontend/src/features/prof-test/prof-test-page.tsx": "4685473fbb5c349dd89ec4b3e0e9716113789e7b13af1f939d730d2e0613843c",
+    "P/frontend/src/features/prof-test/questionnaire.ts": "11dcbf5933055cf3817132f2da3281029ed6ce34fde9e5b052cf5b45c9ace56c",
+    "P/frontend/src/features/prof-test/session.ts": "9094538b954eb858204e4346c71429f26eb16f4aa59326684de2a33d4d9988ca",
+    "R/db-v2/stage-03/contracts/access-revocation.json": "06c7864b76e5bdc9388d249e17df9ac8007250e5a5a4c2f54fc5a79025587043",
+    "R/db-v2/stage-03/contracts/editorial-change.json": "3c4a1c2b21dd2f2cf654dcabafa348a3e68935694e27c57dc9f18a641702be4c",
+    "R/db-v2/stage-03/contracts/extension-registration.json": "6a3d5f59efb7affbb1e45dc033accf850dfd72260feddd4e8f1b0d5998671153",
+    "R/db-v2/stage-03/contracts/fact-acceptance.json": "a21139c91a6347468e7b1455c4422fb4c04ebba3b91badf19929f5f3f4794a3f",
+    "R/db-v2/stage-03/contracts/identity-resolution.json": "f7ab2b50aaa0f19da7983ef517315ee3f665d85e2cb8952fe26ecc5cc22ef13e",
+    "R/db-v2/stage-03/contracts/ingestion.json": "0653d5cc82e312d655f0fa8fc0ce388f8afc38b1b917f3dac4ddd2805e8a7522",
+    "R/db-v2/stage-03/contracts/projection-rebuild.json": "400c11064b5c4e7204b8875740a76960aa05fe9d102123c02fcff9426a7fbed1",
+    "R/db-v2/stage-03/contracts/publication.json": "da912b33fe81663e412a63271cd9b94314bb71c904fbfae1b00a790c600b1ab2",
+    "R/db-v2/stage-03/contracts/recovery.json": "6239002a68d5efbb2cfca4d9bc3fa6181c670bc71b382e9f9e5b7e267cde0e65",
+    "R/db-v2/stage-03/contracts/requirement-evaluation.json": "597331d9fbe14e1829cbf2f52f7747a32255a1956499ab10a250bdd55f58491d",
+    "R/db-v2/stage-03/contracts/seat-aggregation.json": "459eed3f4f617a60e4fa87703a48023139df35e09daa241849b4fe750d2cc99a",
+    "R/db-v2/stage-03/contracts/semantic-search.json": "3bbe81c4a9043ad29dea9d8c9e4ca2be9ab8f349b7b0e0e259ade46e2f616a51",
+    "R/db-v2/stage-03/contracts/temporal-query.json": "e9444f8dc059218b5b84c2a4c00053e17af68a3b35cb5f1fe3af6502765e5fb8",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/after.json": "f2cee1888f97c176cd8a00482e511f707799e8ea14bdeaa244838945746fb19e",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/before.json": "820e0c63727432cb9a36e347815a971446f8c5d3ec219e2bb2dcc712924e07e8",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/contracts.psv": "771cf133892d58bb6d7398da716bf85c888fede1bf97d2182293944fc9be5c3e",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/probe.py": "a7eba495cb586c1a826507e3735795695058f18a43b7a0038f3705d534ce2a0a",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/recheck.json": "3c79f8d7567a9e0c949a47a905e868dd00a5be4f494975eb8f62b15eb8892324",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/review.psv": "b8f0dfedfe6a3f798dd9360080bdf2732525fe7ea22274789cb4ff333d5f4fa8",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/tree-after.json": "f64de35887ef1a8b1b7813be18a37be321d9215ff8f823831d03fa2a8a11c745",
+    "R/docs/db-v2/stage-05/integration-rc/independent/scope6/tree-before.json": "ad1a4210c796bbf978e02d4cdef575409077f10a00d6d58f7042849eb8950f35",
+    "R/docs/db-v2/stage-05/integration-rc/parity/components.csv": "ebd0d5697104f46f7d4499856da078b689f27d3c38c69682bc428920865a47d5"
+  },
+  "tests_found": {
+    "P/backend/db_v2/tests/test_adm_details.py": [
+      "test_detail_replay_revision_and_historical_withdrawal",
+      "test_typed_endpoints_and_independent_source_links",
+      "test_reject_foreign_malformed_and_unauthorized",
+      "test_two_writers_one_head",
+      "test_new_catalog_never_inherits_private_supplement",
+      "test_explicit_node_subject_version_and_indeterminate_answer",
+      "test_seat_question_and_clock_are_preserved_without_evidence",
+      "test_observation_must_match_document_line",
+      "test_explicit_fact_cannot_bypass_tree_validation",
+      "test_explicit_period_has_one_canonical_form",
+      "test_explicit_sibling_order_and_choice_group"
+    ],
+    "P/backend/db_v2/tests/test_curriculum_details.py": [
+      "test_append_only_details",
+      "test_invalid_observations_and_authorization",
+      "test_concurrent_details",
+      "test_run_is_not_approval",
+      "test_replacement_does_not_inherit_details"
+    ],
+    "P/backend/db_v2/tests/test_registry_approval.py": [
+      "test_scopes_and_exact_history",
+      "test_conditional_fields_and_duplicate_codes",
+      "test_definition_pins_actual_revision_and_stays_immutable",
+      "test_stale_snapshot_before_enrollment_must_retry",
+      "test_foreign_vocabulary_and_invalid_field_are_rejected"
+    ],
+    "P/backend/db_v2/tests/test_resolution.py": [
+      "test_receipt_is_order_independent_and_pinned_to_reviewed_day",
+      "test_tie_requires_a_revision_and_cannot_be_approved_by_position",
+      "test_gaps_do_not_let_an_incomplete_primary_elect_a_winner",
+      "test_changes_between_steps_require_new_revision",
+      "test_role_scope_bounds_and_immutable_review",
+      "test_two_reviewers_cannot_commit_opposite_decisions",
+      "test_all_decision_consumers_check_the_review_scope",
+      "test_new_evidence_is_part_of_the_historical_basis_and_requires_review",
+      "test_empty_editorial_text_cannot_authorize_a_transition",
+      "test_typed_review_workflow_and_task_priority_are_pinned_to_the_command"
+    ]
+  }
+}

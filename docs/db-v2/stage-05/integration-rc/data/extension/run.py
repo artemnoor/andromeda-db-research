@@ -11,6 +11,7 @@ from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from time import perf_counter
+from uuid import UUID, uuid4
 
 import andromeda_db2
 import psycopg
@@ -25,6 +26,7 @@ from andromeda_db2.extensions import (
     install_order,
     value_at,
 )
+from andromeda_db2.extensions.registry import Registry
 
 HERE = Path(__file__).resolve().parent
 SERIES = Contract.load(HERE / "contracts/series.toml")
@@ -200,6 +202,41 @@ def exercise(db, original):
         db.connect("reader", autocommit=True) as rd,
     ):
         bindings = provenance(i, r, oid, it, rt, data, payload, original)
+        reviewer = Registry(r, rt, UUID(str(oid)))
+        dictionary = Registry(rd, read, UUID(str(oid)))
+        terms = [
+            {"code": "soviet_ruble", "label": "Советский рубль", "ordinal": 1},
+            {"code": "russian_ruble", "label": "Российский рубль", "ordinal": 2},
+        ]
+        units = reviewer.publish(
+            "museum_currency",
+            "custom",
+            "Единицы цены",
+            "Разделять периоды",
+            0,
+            terms,
+            "Раздельное хранение денежных единиц",
+            uuid4(),
+        )
+        assert (
+            dictionary.read("museum_currency")["vocabulary_id"]
+            == units["vocabulary_id"]
+        )
+        receipt = reviewer.review(
+            PRICE.kind,
+            PRICE.version,
+            0,
+            "relation_type",
+            "Цена, приведённая для указанной музейной серии",
+            "approved",
+            {"unit": UUID(units["vocabulary_id"])},
+            "Утверждение структуры и справочника",
+            uuid4(),
+        )
+        assert receipt["status"] == "approved"
+        first_definition = dictionary.history(PRICE.kind)
+        assert set(first_definition[0]["applies_to"]) == {"organization", SERIES.kind}
+        assert first_definition[0]["vocabularies"] == {"unit": units["vocabulary_id"]}
 
         def item(schema, key, fields):
             return Item(
@@ -266,7 +303,41 @@ def exercise(db, original):
             entity_id=prior["entity_id"],
             supersedes_version_id=prior["version_id"],
         )
+        units_v2 = reviewer.publish(
+            "museum_currency",
+            "custom",
+            "Единицы цены",
+            "Уточнённая подпись",
+            1,
+            [dict(terms[0], label="Советский рубль (СССР)"), terms[1]],
+            "Уточнение страны",
+            uuid4(),
+        )
+        with pytest.raises(psycopg.Error, match="stale_or_unknown_vocabulary_code"):
+            writer.write([amendment])
+        assert (
+            dictionary.read("museum_currency", version=1)["values"][0]["label"]
+            == "Советский рубль"
+        )
+        updated = reviewer.review(
+            PRICE.kind,
+            PRICE.version,
+            1,
+            "relation_type",
+            "Цитата цены определённой серии",
+            "approved",
+            {"unit": UUID(units_v2["vocabulary_id"])},
+            "Проверка обновлённых подписей",
+            uuid4(),
+        )
+        assert dictionary.history(PRICE.kind, through_event=1) == first_definition
         actual = writer.write([amendment])["dated"]
+        with db.admin() as admin:
+            for row, decision in ((prior, receipt), (actual, updated)):
+                assert admin.execute(
+                    "SELECT definition_id::text FROM ext.definition_binding WHERE version_id=%s",
+                    (row["version_id"],),
+                ).fetchall() == [(decision["definition_id"],)]
         assert writer.write([amendment])["dated"] == actual
         assert actual["version_id"] != prior["version_id"]
         with pytest.raises(psycopg.Error) as stale:
@@ -312,6 +383,9 @@ def exercise(db, original):
         + len(actual["claims"])
         + len(receipts["series"]["claims"]),
         "quoted_year": [None, 1949],
+        "vocabulary_editions": 2,
+        "distinct_definition_bindings": 2,
+        "unapproved_vocabulary_change": "rejected",
         "denials_after_revocation": 6,
         "snapshot_verified": True,
         "contracts": {
