@@ -51,6 +51,22 @@
       ]
     }
   },
+  "verified": {
+    "2025": {
+      "cards": 4,
+      "rows": 5,
+      "subjects": 14,
+      "known": 14,
+      "sha256": "057bb7f9af480cd0845090155d193fcd9fa1d3ceb2a41fedc7b0668aee951d06"
+    },
+    "2026": {
+      "cards": 5,
+      "rows": 7,
+      "subjects": 22,
+      "known": 22,
+      "sha256": "c8c47a03d0206fc5ca551ce8aadb4cd46cef4f24a8e421cb80de186cd71bbe02"
+    }
+  },
   "rejected_mutations": [
     [
       59,

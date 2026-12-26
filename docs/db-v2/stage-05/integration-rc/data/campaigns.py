@@ -7,7 +7,11 @@ DOCUMENTS = {d["id"]: d for d in json.loads(Path(__file__).with_name("campaign-s
 
 
 def fact(year, source, locator, statement):
-    return {"year": year, "statement": statement, "source": dict(DOCUMENTS["adm-" + source], locator=locator)}
+    return {
+        "year": year,
+        "statement": statement,
+        "source": dict(DOCUMENTS["adm-" + source], locator=locator),
+    }
 
 
 def admission(program, year):
@@ -101,8 +105,9 @@ def admission(program, year):
                 year,
                 "itmo-rules",
                 "Правила, с. 7 и 63, приложение 3, 01.03.02",
-                "Для 01.03.02 в подписанных правилах указаны минимумы 75 по математике и информатике. "
-                "Область применения расходится с общей таблицей сайта. Автоматический вывод о допуске удержан.",
+                "В подписанных правилах для 01.03.02 минимум по русскому языку — 60, по математике и по предмету «Информатика и ИКТ» — 75. "
+                "На странице ИТМО /page/73 таблица с 75 подписана только для программы «Компьютерные технологии». "
+                "Применимость порога 75 к AI360 требует уточнения. Автоматический вывод о допуске удержан.",
             ),
             fact(
                 year,
@@ -116,47 +121,13 @@ def admission(program, year):
 
 
 def polytechnic():
-    """Distinct applications under a common publisher code, including the split on pages 59–60."""
-    ordinary = (
-        "СОО — математика, физика или информатика на выбор, русский язык. "
-        "Профессиональное образование — элементы высшей математики, информационные технологии, русский язык."
-    )
-    accelerated = (
-        "Профессиональное образование — информационные технологии, элементы высшей математики, "
-        "основы непрерывного образования. Отдельный конкурс при выполнении условий правил."
-    )
-    variants = [
-        ("se", "Программная инженерия, очная", "51", ordinary),
-        (
-            "online",
-            "Разработка программного обеспечения, ускоренная онлайн-программа",
-            "59, строка 1",
-            (
-                "СОО — информатика, физика, русский язык. Профессиональное образование — информационные технологии, "
-                "элементы высшей математики, русский язык."
-            ),
-        ),
-        ("spo", "Разработка программного обеспечения, профильное СПО, 3 года", "59, строка 2", accelerated),
-        (
-            "vo",
-            "Разработка программного обеспечения, высшее образование, 2,5 года",
-            "59–60, строка 3",
-            accelerated,
-        ),
-    ]
-    for suffix, name, page, statement in variants:
-        code = "09.03.04" if suffix == "se" else "09.03.04_03"
-        mode = "Очная" if suffix == "se" else "Очно-заочная"
-        info = fact(
-            2026,
-            "spb",
-            f"Пункт 10.1, с. 5, приложение 1, с. {page}, {code}",
-            f"{mode} форма. {statement} Минимум по каждому из этих испытаний — 47 баллов.",
+    from spb import ROUTES, describe
+
+    for year, key in ROUTES:
+        name, locator, statement = describe(year, key)
+        yield (
+            key,
+            name,
+            year,
+            fact(year, "spb25" if year == 2025 else "spb", locator, statement),
         )
-        yield "spb-" + suffix, name, 2026, info
-    yield (
-        "spb-se",
-        variants[0][1],
-        2025,
-        fact(2025, "spb25", "Приложение 1, с. 43, 50, 09.03.04", f"Очная форма. {ordinary}"),
-    )

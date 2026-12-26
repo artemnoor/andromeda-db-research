@@ -198,6 +198,14 @@ def publish_cards(s,conns,programs,originals):
         rows=[c for c in programs if c["organization"]==slug]
         cards=AcademicBinder(o,conns["importer"],conns["reviewer"],conns["editor"],tokens).bind(
             rows,existing_owner=slug=="bm")
+        if slug=="bm":
+            # The bundle carries a long official name. Register the reviewed
+            # local display designation as such, never overwrite the official one.
+            first=cards[0]
+            conns["editor"].execute("""SELECT core.add_designation(%s,%s,'organization',%s,%s,
+                'short','ru',NULL,NULL,false,false,'active',NULL,%s,%s,%s)""",(
+                    tokens["editor"],o,o,first["university"],first["observation_id"],
+                    first["academic_decision_id"],"rc:short:"+first["observation_id"]))
         if originals is not None:
             events=originals.publish(slug,client("importer"),cards)
         elif slug=="nn":

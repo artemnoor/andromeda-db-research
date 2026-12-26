@@ -7,8 +7,9 @@ from pathlib import Path
 
 import fitz
 
-from campaigns import DOCUMENTS, polytechnic
-from prepare import check_bytes
+from campaigns import DOCUMENTS
+from prepare import check_bytes, polytechnic_rows
+from spb_check import check_cards, check_pdf
 
 
 def recognize(pages):
@@ -45,7 +46,10 @@ def recognize(pages):
     if not regular:
         raise ValueError("unresolved online route")
     answers = {}
-    for key, subjects, mode in [("se", ordinary[0], "очная"), ("online", regular.groups(), "очно-заочная")]:
+    for key, subjects, mode in [
+        ("se", ordinary[0], "очная"),
+        ("online", regular.groups(), "очно-заочная"),
+    ]:
         answers[key] = {
             "mode": mode,
             "school": [subjects[0], subjects[1].split(" или "), subjects[2]],
@@ -68,7 +72,11 @@ def recognize(pages):
         )
         if not parsed:
             raise ValueError(f"unresolved acceleration scope {key}")
-        answers[key] = {"mode": "очно-заочная", "school": None, "professional": list(parsed.groups())}
+        answers[key] = {
+            "mode": "очно-заочная",
+            "school": None,
+            "professional": list(parsed.groups()),
+        }
     return {"minimum": int(minima[0]), "routes": answers}
 
 
@@ -78,23 +86,11 @@ def verify(path, earlier):
     with fitz.open(path) as doc:
         pages = {n: doc[n - 1].get_text() for n in (5, 51, 59, 60)}
     result = recognize(pages)
-    with fitz.open(earlier) as doc:
-        old = " ".join(doc[49].get_text().split())
-    if (
-        "09.03.04 Программная инженерия на базе среднего общего образования Математика Физика или Информатика Русский язык"
-        not in old
-    ):
-        raise ValueError("2025 control failed")
-    for key, name, year, entry in polytechnic():
-        if year != 2026:
-            continue
-        route = result["routes"][key.removeprefix("spb-")]
-        terms = [route["mode"], str(result["minimum"]), *route["professional"]]
-        if route["school"]:
-            first, choices, last = route["school"]
-            terms.extend([first, *choices, last])
-        if not all(term.casefold() in entry["statement"].casefold() for term in terms):
-            raise ValueError(f"{name}: discrepancy with reviewed fields")
+    result["verified"] = {}
+    for year, source in ((2025, earlier), (2026, path)):
+        sha = check_pdf(source, year)
+        cards = [c for c in polytechnic_rows() if c["cohort"] == year]
+        result["verified"][str(year)] = dict(check_cards(cards, year), sha256=sha)
     rejects = []
     for n, term in [
         (59, "09.03.04_03"),
@@ -122,5 +118,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     evidence = verify(args.campaigns / "adm-spb.pdf", args.campaigns / "adm-spb25.pdf")
     args.out.write_text(
-        json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        json.dumps(evidence, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )

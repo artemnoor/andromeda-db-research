@@ -5,8 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from exams import exams
 from campaigns import admission, polytechnic
+from exams import exams
 
 ROOT = Path(__file__).resolve().parent
 LAB = ROOT.parents[1] / "05-03-01-curriculum-careers"
@@ -68,7 +68,7 @@ def card(meta, year, source, status, facts):
         campus=campus,
         cohort=year,
         source=source,
-        admission=[dict(fact,exams=exams(key,fact)) for fact in facts],
+        admission=[dict(fact, exams=exams(key, fact)) for fact in facts],
         coverage=status,
     )
 
@@ -138,17 +138,23 @@ def catalog_rows(catalog):
             meta["level"] = "basic_higher"
         facts = admission(key, 2026)
         yield card(meta, 2026, facts[-1]["source"], "catalog", facts)
+    yield from polytechnic_rows()
+
+
+def polytechnic_rows():
     for key, name, year, info in polytechnic():
         meta = {
             "id": key,
             "name": name,
             "organization": "spb",
             "level": "bachelor",
-            "campus": "Санкт-Петербург",
+            "campus": None,  # Publisher address is not proof of a teaching campus.
             "code": "09.03.04",
             "direction": "Программная инженерия",
         }
-        yield card(meta, year, info["source"], "catalog", [info])
+        from spb import route
+
+        yield {**card(meta,year,info["source"],"catalog",[info]),"route":route(key)}
 
 
 def prepare(raw=None, holdout=None):
@@ -160,7 +166,7 @@ def prepare(raw=None, holdout=None):
         raise ValueError("Duplicate program/cohort identity")
     if raw is None:
         items = [p for p in items if p["id"] in DEMO]
-        next(p for p in items if p["id"]=="nn-rpis-2025")["coverage"]="excerpt"
+        next(p for p in items if p["id"] == "nn-rpis-2025")["coverage"] = "excerpt"
         if len(items) != len(DEMO):
             raise ValueError("Demo scope changed")
     return {
@@ -184,9 +190,15 @@ def main():
     result = prepare(args.raw, args.holdout)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
-    print(result["mode"], len(result["programs"]), hashlib.sha256(args.out.read_bytes()).hexdigest())
+    print(
+        result["mode"],
+        len(result["programs"]),
+        hashlib.sha256(args.out.read_bytes()).hexdigest(),
+    )
 
 
 if __name__ == "__main__":

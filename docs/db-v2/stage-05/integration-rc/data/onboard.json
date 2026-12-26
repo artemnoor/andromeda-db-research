@@ -1,0 +1,57 @@
+{
+  "postgresql": "16.12",
+  "sdk": "0.4.0rc1",
+  "schema": "0026_compat",
+  "setup_seconds": 8.769005400012247,
+  "releases": [
+    {
+      "year": 2025,
+      "source_sha256": "057bb7f9af480cd0845090155d193fcd9fa1d3ceb2a41fedc7b0668aee951d06",
+      "input_sha256": "431e7ded2380fcf30009d093431e2ed04c8e6f2106c996cc1a934370cdc4b577",
+      "cards": 4,
+      "rows": 5,
+      "subjects": 14,
+      "known": 14,
+      "visible": 4,
+      "release": "e9e121cc-7551-48af-98d6-e0ab4545536d",
+      "manifest": "364514c60a901000ceffc3580dc9660ce1a1f8a8706536d28c504563acf26934",
+      "answer_sha256": "80d2e3b0d3b5e885167b26ea0650895b17d64252c13c6270026d30d17f625eea",
+      "replayed": true,
+      "unchanged_tables": 175,
+      "tables_sha256": "93afc3563ba1dc6a31caac459baa86fae76a02306b9216f25cf3e4fe6962a803",
+      "verification_seconds": 0.567493399954401,
+      "delivery_seconds": 0.41118510003434494,
+      "replay_seconds": 0.2953490000218153,
+      "total_seconds": 2.8255290999659337
+    },
+    {
+      "year": 2026,
+      "source_sha256": "c8c47a03d0206fc5ca551ce8aadb4cd46cef4f24a8e421cb80de186cd71bbe02",
+      "input_sha256": "fcf532f03a370a91db621b36132b9edf731abcf5bc7a9b18c0c876bb4824588a",
+      "cards": 5,
+      "rows": 7,
+      "subjects": 22,
+      "known": 22,
+      "visible": 9,
+      "release": "f0c6599b-2f92-461a-83f1-b354ff0a42b3",
+      "manifest": "35813ac890731e389419c37577fdf847cccaefd4ee7e4414a6dfc2f4a3d5878a",
+      "answer_sha256": "e765587f5cbdf7714809b641260551bed04777cecf924807bcafcd7743f3416e",
+      "replayed": true,
+      "unchanged_tables": 175,
+      "tables_sha256": "0d0820ec3fd6c9272838d52207aff9dafed2537bc83f2c01ce546e557581112e",
+      "verification_seconds": 0.6152735999785364,
+      "delivery_seconds": 0.42457829997874796,
+      "replay_seconds": 0.3063211999833584,
+      "total_seconds": 3.0645127999596298
+    }
+  ],
+  "control": {
+    "manually_mapped_routes": 9,
+    "reviewed_input_rows": 12,
+    "known_positions": 36,
+    "unresolved": 0
+  },
+  "history_equal": 9,
+  "current_equal": 9,
+  "seconds": 16.27656530000968
+}

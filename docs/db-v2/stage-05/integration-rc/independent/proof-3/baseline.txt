@@ -1,0 +1,39 @@
+0.4.0rc1 05509e170611a5ebfcc0ad94a4e3015cdd78c7f2fb04861ccdce45d4d807da23
+0026_compat
+baseline published
+M1 academic_scope
+M4 owner_conflict
+M2 update published
+M2 direct 422
+M2 mixed mixed_editions
+M2 gap published
+M2 late 422
+M5 invalid invalid_exam
+M5 corrected published
+empty True
+M3 academic_scope
+alias 422
+cross-purpose published
+two editions published
+a 41 [('edition', '3'), ('edition', '0')]
+u 41 [('edition', '0'), ('rules', '0')]
+v 75 [('edition', '0'), ('rules', '5')]
+trailing subject published
+scores [('Тест', 41), ('Тест', 75)]
+direction mismatch published
+directions 01.03.02 Прикладная математика 04.03.01 Химия
+historic collision published
+same instant two purposes published
+0026_compat
+SPbPU published
+spb-se-2025 очная None None 09.03.04
+spb-evening-spo-2025 очно-заочная None None 09.03.04
+spb-evening-vo-2025 очно-заочная None None 09.03.04
+spb-foreign-2025 очная None None 09.03.04
+spb-se-2026 очная None None 09.03.04
+spb-online-2026 очно-заочная None online 09.03.04_03
+spb-spo-2026 очно-заочная 36 online 09.03.04_03
+spb-vo-2026 очно-заочная 30 online 09.03.04_03
+spb-foreign-2026 очная None None 09.03.04
+programs 2
+PDF checks passed

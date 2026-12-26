@@ -1,0 +1,3 @@
+# Preserve byte-for-byte, independently recorded transcripts with CRLF line endings.
+data/spb-control.json -text whitespace=cr-at-eol
+independent/blind-spb/first.json -text whitespace=cr-at-eol
