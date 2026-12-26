@@ -1,0 +1,101 @@
+{
+  "estimated_students": {
+    "optional_field_preview": true,
+    "integer_to_text_blocked": true,
+    "candidate_sha256": "7374ba634ff54e6c1da49aece1f4288b11466c81f7a0aa124cfdb2188b57abac",
+    "unverified_before_review": true,
+    "observations": 4,
+    "returned_estimates": [
+      15,
+      20,
+      20,
+      20
+    ],
+    "synthetic_invalid": 8,
+    "verified_2021_10_01": {
+      "direction": 1,
+      "ext_intake_estimate": 2,
+      "implementation": 2,
+      "joint_agreement": 1,
+      "organization": 3,
+      "program": 1
+    }
+  },
+  "source": "https://smlouvy.gov.cz/smlouva/soubor/13945940/PRF_2019_0236_Redig.pdf",
+  "sha256": "fcdb46f884ea932b389d280816c41a5e2be2a5ed88606974df05bc1cfb9ee58b",
+  "sdk": "0.4.0rc1",
+  "observed_at": "2026-12-26T16:18:18+00:00",
+  "coordinator": "University of Salzburg",
+  "partners": [
+    "University of South Brittany",
+    "Palacký University Olomouc"
+  ],
+  "initial_term_half_open": [
+    "2018-10-01",
+    "2024-10-01"
+  ],
+  "scheduled_intakes_half_open": {
+    "2019": [
+      "2019-10-01",
+      "2021-10-01"
+    ],
+    "2020": [
+      "2020-10-01",
+      "2022-10-01"
+    ],
+    "2021": [
+      "2021-10-01",
+      "2023-10-01"
+    ],
+    "2022": [
+      "2022-10-01",
+      "2024-10-01"
+    ]
+  },
+  "permission_denials": 2,
+  "idempotent_replay": true,
+  "days_per_school": [
+    "2018-09-30",
+    "2018-10-01",
+    "2019-10-01",
+    "2021-09-30",
+    "2021-10-01",
+    "2022-10-01",
+    "2024-09-30",
+    "2024-10-01"
+  ],
+  "before_recording_absent": true,
+  "candidate_2021_10_01": {
+    "direction": 1,
+    "implementation": 2,
+    "implementation_participant": 6,
+    "joint_agreement": 1,
+    "organization": 3,
+    "program": 1,
+    "program_owner": 3
+  },
+  "publication_refused_missing": [
+    "campus",
+    "designation",
+    "implementation_campus",
+    "implementation_unit",
+    "org_relation",
+    "org_unit",
+    "profile",
+    "program_unit",
+    "taxonomy_category",
+    "taxonomy_version"
+  ],
+  "evidence": {
+    "issues": {
+      "same_source_same_version_new_bytes": "document_version_conflict",
+      "missing_predecessor": "document_predecessor_mismatch",
+      "workload_review": "unsupported_observations",
+      "archive_sha_not_interchangeable": "hash_mismatch"
+    },
+    "raw_documents": 3,
+    "curriculum_editions": 0,
+    "released": false
+  },
+  "postgresql": "160012"
+}

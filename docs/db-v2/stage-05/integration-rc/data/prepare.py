@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from exams import exams
 from campaigns import admission, polytechnic
 
 ROOT = Path(__file__).resolve().parent
@@ -67,7 +68,7 @@ def card(meta, year, source, status, facts):
         campus=campus,
         cohort=year,
         source=source,
-        admission=facts,
+        admission=[dict(fact,exams=exams(key,fact)) for fact in facts],
         coverage=status,
     )
 
@@ -159,6 +160,7 @@ def prepare(raw=None, holdout=None):
         raise ValueError("Duplicate program/cohort identity")
     if raw is None:
         items = [p for p in items if p["id"] in DEMO]
+        next(p for p in items if p["id"]=="nn-rpis-2025")["coverage"]="excerpt"
         if len(items) != len(DEMO):
             raise ValueError("Demo scope changed")
     return {

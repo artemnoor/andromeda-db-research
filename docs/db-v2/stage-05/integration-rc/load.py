@@ -91,7 +91,7 @@ class Originals:
 
     def publish(self, slug, curr, cards):
         from lab import source_file
-        from product_adapter import RegisteredPlanAdapter,capture
+        from product_adapter import capture,normalize
         versions=defaultdict(dict)
         for card in cards:
             if card["coverage"]=="parsed":
@@ -110,8 +110,22 @@ class Originals:
             prog=doc["program"]
             if self.registry[prog]["organization"]!=slug:
                 continue
-            adapter=None if doc["adapter"]=="itmo_grid" else RegisteredPlanAdapter(
-                doc,self.registry[prog],versions[prog])
+            # lab.load has just verified and parsed these same bytes once. Use
+            # the same normalization as RegisteredPlanAdapter without a second
+            # PDF/XLSX extraction. Re-check the captured bytes and key, even
+            # when two publisher files happen to have identical contents.
+            def build_adapter(metadata, bindings):
+                class ReviewedPlan:
+                    version = metadata["adapter"]+":research-observations-v1"
+                    def parse(adapter_self, source):
+                        need(source.source_key==metadata["id"] and source.sha256==metadata["sha256"],
+                             "Source identity changed during import")
+                        pairs=[(e,obs) for e,obs in self.corpus if e["document"]==metadata["id"]]
+                        need(bool(pairs) and all(e["cohort"] in bindings for e,_ in pairs),
+                             "Missing academic binding")
+                        return [normalize(e,obs,bindings[e["cohort"]]) for e,obs in pairs]
+                return ReviewedPlan()
+            adapter=None if doc["adapter"]=="itmo_grid" else build_adapter(doc,versions[prog])
             register(doc["id"],adapter)
         if not receipts:
             return []

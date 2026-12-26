@@ -1,0 +1,63 @@
+{
+  "postgres": "16.12",
+  "sdk": "0.4.0rc1",
+  "migration": "0026_compat",
+  "synthetic": {
+    "S18": "PASS",
+    "initial": [
+      [
+        "E",
+        "CA",
+        "A"
+      ],
+      [
+        "E",
+        "CB",
+        "B"
+      ]
+    ],
+    "cycle": [
+      [
+        "E",
+        "CA",
+        "A"
+      ],
+      [
+        "E",
+        "CB",
+        "B"
+      ]
+    ],
+    "cycle_candidates": 4,
+    "hidden": [
+      [
+        "E",
+        "CA",
+        "A"
+      ]
+    ],
+    "portal_only": "denied",
+    "historical": "unchanged",
+    "S19": "PARTIAL",
+    "automated": "PASS",
+    "correction_published": true,
+    "write_retry": "identical",
+    "human_trial": "BLOCKED",
+    "participants": 0
+  },
+  "public_extract": {
+    "source": {
+      "url": "https://mgsu.ru/student/studencheskiy-sovet/",
+      "retrieved": "2026-12-26",
+      "sha256": "fd71555c66f524ad55577c1003da69577329964b8417bec2f73805df9382f6c5",
+      "locator": "Breakpoint, открытие четвёртого форума"
+    },
+    "paths": [
+      [
+        "Открытие Breakpoint IV",
+        "Студенческий совет",
+        "НИУ МГСУ"
+      ]
+    ]
+  }
+}

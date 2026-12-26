@@ -1,0 +1,19 @@
+{
+  "sdk": "0.4.0rc1",
+  "migration": "0026_compat",
+  "mode": "automation",
+  "editor": {
+    "chromium": "156.0.8078.4",
+    "external": 0,
+    "denied": 403
+  },
+  "reviewer": {
+    "chromium": "156.0.8078.4",
+    "external": 0,
+    "denied": 403
+  },
+  "before": 0,
+  "after": 1,
+  "old_link_published": false,
+  "result": "Форум проектов → Совет Севера → Учебный вуз"
+}
