@@ -1,0 +1,62 @@
+[
+  {
+    "id": "adm-spb",
+    "url": "https://www.spbstu.ru/upload/sveden/Pravila_priema.pdf?v=2026",
+    "sha256": "c8c47a03d0206fc5ca551ce8aadb4cd46cef4f24a8e421cb80de186cd71bbe02",
+    "observed_at": "2026-12-26T15:41:42+00:00"
+  },
+  {
+    "id": "adm-spb25",
+    "url": "https://ie.spbstu.ru/userfiles/files/pravila_priema.pdf",
+    "sha256": "057bb7f9af480cd0845090155d193fcd9fa1d3ceb2a41fedc7b0668aee951d06",
+    "observed_at": "2026-12-26T15:42:51+00:00"
+  },
+  {
+    "id": "adm-tsu",
+    "url": "https://info.abiturient.tsu.ru/sites/default/files/prilozhenie_1_k_pp._bazovoe_vysshee_obrazovanie-bakalavriat.pdf",
+    "sha256": "be3d064b48b9a5ae7278b19599de2e1ab46d1dfa36e93e918404495d54aa3ffc",
+    "observed_at": "2026-12-26T15:41:41+00:00"
+  },
+  {
+    "id": "adm-bm",
+    "url": "https://api.www.bmstu.ru/file/123748/download",
+    "sha256": "0d1820ede1e3ceaaab7109f3cb32ac723c9b5e3634d68100d74c87e514ed1afd",
+    "observed_at": "2026-12-26T15:41:42+00:00"
+  },
+  {
+    "id": "adm-rudn",
+    "url": "https://admission.rudn.ru/pk/2026/adm_rules/bs/Pravila_priema_RUDN_BSM.pdf",
+    "sha256": "77650bf35b1db5765356847e2d1efdb40a6d3763f286242479f3ba6c4fc66843",
+    "observed_at": "2026-12-26T15:41:41+00:00"
+  },
+  {
+    "id": "adm-tusur",
+    "url": "https://abiturient.tusur.ru/upload/constructor/11c/vz6xxk2gye4x2g61roz4wyx86zn6wjzw.pdf",
+    "sha256": "8c3ae199ff92bad47bca9ef1d46977d824f9165d4fbfc4be1564efb71ddc9173",
+    "observed_at": "2026-12-26T15:42:51+00:00"
+  },
+  {
+    "id": "adm-unn",
+    "url": "https://www.unn.ru/site/images/docs/priem/2026/Pril_2_Pravila_priema_2026_1.pdf",
+    "sha256": "3a231cd710ac075d5917db9b87f2d4ff42436ffa0ec0908c96622ecd4dd7e516",
+    "observed_at": "2026-12-26T15:45:03+00:00"
+  },
+  {
+    "id": "adm-unn25",
+    "url": "https://www.unn.ru/site/images/docs/priem/2025/Pril_2_Pravila_priema_2025.pdf",
+    "sha256": "66ea34e9ae9e9751e91b0b1d3a0ef3372bf0545b43d41c431b3c6465cf59631f",
+    "observed_at": "2026-12-26T15:47:33+00:00"
+  },
+  {
+    "id": "adm-itmo-ai",
+    "url": "https://abit.itmo.ru/program/bachelor/ai",
+    "sha256": "b54f4b9fd426c6b63d14ff912cb6a9d8a57457cc2493c0d8d075fe1be4ab8026",
+    "observed_at": "2026-12-26T15:47:33+00:00"
+  },
+  {
+    "id": "adm-itmo-rules",
+    "url": "https://abit.itmo.ru/file_storage/file/pages/80/pravila_bac1.pdf",
+    "sha256": "ceb605a3d7ffb9768a2e47e90c2456846780a6e4797b12864d5d5a851feea3a4",
+    "observed_at": "2026-12-26T15:47:36+00:00"
+  }
+]

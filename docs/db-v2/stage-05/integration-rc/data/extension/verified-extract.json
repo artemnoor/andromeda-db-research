@@ -1,0 +1,22 @@
+{
+  "sdk": "0.4.0rc1",
+  "source": "extract",
+  "artifact_sha256": "ea95d9aa5f32c79c23b77882df89447d352dd0760ac681810c3130a3009c7675",
+  "types": [
+    "ext_museum_series",
+    "ext_museum_quote"
+  ],
+  "releases": 2,
+  "claims": 10,
+  "quoted_year": [
+    null,
+    1949
+  ],
+  "denials_after_revocation": 6,
+  "snapshot_verified": true,
+  "contracts": {
+    "quote.toml": "de0ffe1ef92b824b319e7df6f68ec9099b1972a7c5e04e09de8bd16e85cf62bc",
+    "series.toml": "525225b7aa0b7d96c4c9fe2e0a8c44bb1282dc5fbc91ae707513447be4e9cdcd"
+  },
+  "postgresql": "160012"
+}

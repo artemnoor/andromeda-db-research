@@ -1,0 +1,198 @@
+{
+  "server_version": "16.12",
+  "source": "backend/data/bmstu-2026",
+  "legacy_tests": {
+    "classification_repair": {
+      "passed": [
+        "test_dry_run_reports_the_audited_base",
+        "test_apply_publishes_a_mixed_sparse_run",
+        "test_second_apply_is_exactly_idempotent",
+        "test_append_only_guards_block_mutation",
+        "test_rollback_restores_and_is_idempotent",
+        "test_drifted_package_is_rejected_without_writing"
+      ],
+      "expected": 6,
+      "exit_code": 0
+    },
+    "prof_test_results": {
+      "passed": [
+        "test_real_database_roundtrip_survives_a_service_restart",
+        "test_database_stores_only_the_token_digest_and_least_privilege_role",
+        "test_token_collision_does_not_overwrite_on_the_second_token"
+      ],
+      "expected": 3,
+      "exit_code": 0
+    }
+  },
+  "reference_runtime": "andromeda_api_runtime",
+  "legacy": {
+    "release": {
+      "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5",
+      "source_bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+      "mapper_version": "bmstu-2026-bundle-v5",
+      "activated_at": "2026-12-26T19:15:34.575188+03:00",
+      "reconciliation_status": "passed_with_gaps",
+      "schema_revision": "d1f4c7a92b60"
+    },
+    "taxonomy_http": 200
+  },
+  "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+  "current": {
+    "release": {
+      "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+      "source_bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+      "mapper_version": "bmstu-2026-bundle-v5+db2-profile-1",
+      "activated_at": "2026-12-26T19:16:31.223739+03:00",
+      "reconciliation_status": "passed_with_gaps",
+      "schema_revision": "0026_compat"
+    },
+    "taxonomy_http": 200
+  },
+  "collections": {
+    "admission": {
+      "legacy_rows": 318,
+      "current_rows": 318,
+      "legacy_sha256": "5f839c50531f83b28000d3f03cb749789eb2036d21111ac2f0f06a9c7c42d070",
+      "current_sha256": "5f839c50531f83b28000d3f03cb749789eb2036d21111ac2f0f06a9c7c42d070",
+      "different_fields": [],
+      "equal": true
+    },
+    "calendar": {
+      "legacy_rows": 37,
+      "current_rows": 37,
+      "legacy_sha256": "b2ab24701786570b27c07c2b1b80504cf8a98b7f86f41d62bea7ad2e1562a770",
+      "current_sha256": "b2ab24701786570b27c07c2b1b80504cf8a98b7f86f41d62bea7ad2e1562a770",
+      "different_fields": [],
+      "equal": true
+    },
+    "campaigns": {
+      "legacy_rows": 1,
+      "current_rows": 1,
+      "legacy_sha256": "73cd6a4aedd40c62b71bb9748a521f5a319053f54d6676ffadcfcac8eb1323d5",
+      "current_sha256": "73cd6a4aedd40c62b71bb9748a521f5a319053f54d6676ffadcfcac8eb1323d5",
+      "different_fields": [],
+      "equal": true
+    },
+    "competition-pools": {
+      "legacy_rows": 940,
+      "current_rows": 940,
+      "legacy_sha256": "3c27dd5c9d653dd7cf8f062c42808e53fb7d53814ad62e080289fa2bd4b4ce5c",
+      "current_sha256": "3c27dd5c9d653dd7cf8f062c42808e53fb7d53814ad62e080289fa2bd4b4ce5c",
+      "different_fields": [],
+      "equal": true
+    },
+    "data-gaps": {
+      "legacy_rows": 560,
+      "current_rows": 560,
+      "legacy_sha256": "03c259cce1b4e4b799f6e207e81197c21d4bad3fe4ff72184143b2741dab069e",
+      "current_sha256": "03c259cce1b4e4b799f6e207e81197c21d4bad3fe4ff72184143b2741dab069e",
+      "different_fields": [],
+      "equal": true
+    },
+    "departments": {
+      "legacy_rows": 77,
+      "current_rows": 77,
+      "legacy_sha256": "5407cd28bb71eace42ddc4acebc64346d32ee99bd79245536d69aaefa1cc52f1",
+      "current_sha256": "5407cd28bb71eace42ddc4acebc64346d32ee99bd79245536d69aaefa1cc52f1",
+      "different_fields": [],
+      "equal": true
+    },
+    "directions": {
+      "legacy_rows": 53,
+      "current_rows": 53,
+      "legacy_sha256": "93bc5af7be8c71654c236286ad5851b511f3ba60b37fa18814162aabead14bb0",
+      "current_sha256": "93bc5af7be8c71654c236286ad5851b511f3ba60b37fa18814162aabead14bb0",
+      "different_fields": [],
+      "equal": true
+    },
+    "exams": {
+      "legacy_rows": 11,
+      "current_rows": 11,
+      "legacy_sha256": "205d67fafb3c5d21c12ce2c474fead30fb691897475785d205166966c07ceeda",
+      "current_sha256": "205d67fafb3c5d21c12ce2c474fead30fb691897475785d205166966c07ceeda",
+      "different_fields": [],
+      "equal": true
+    },
+    "historical": {
+      "legacy_rows": 889,
+      "current_rows": 889,
+      "legacy_sha256": "f1af1dd13cab5d61a919a4c7bd31f1786a83ebf30d91cb44a47bb7e0b99be9de",
+      "current_sha256": "f1af1dd13cab5d61a919a4c7bd31f1786a83ebf30d91cb44a47bb7e0b99be9de",
+      "different_fields": [],
+      "equal": true
+    },
+    "individual-achievements": {
+      "legacy_rows": 31,
+      "current_rows": 31,
+      "legacy_sha256": "e2fb263d7bb70ed47bd532e24d17633bb0f2fd011c083f39778156ba3ac4c3c7",
+      "current_sha256": "e2fb263d7bb70ed47bd532e24d17633bb0f2fd011c083f39778156ba3ac4c3c7",
+      "different_fields": [],
+      "equal": true
+    },
+    "items": {
+      "legacy_rows": 14165,
+      "current_rows": 14165,
+      "legacy_sha256": "549aff2b1cb664e871845e3fdb2f0140d72883fa3a8775df6be1ef2ecbffe8fd",
+      "current_sha256": "549aff2b1cb664e871845e3fdb2f0140d72883fa3a8775df6be1ef2ecbffe8fd",
+      "different_fields": [],
+      "equal": true
+    },
+    "offerings": {
+      "legacy_rows": 127,
+      "current_rows": 127,
+      "legacy_sha256": "0e130dbca3198bf1d60bd30caf37fcd2ad608e264e5e0770b90d0308843c9438",
+      "current_sha256": "0e130dbca3198bf1d60bd30caf37fcd2ad608e264e5e0770b90d0308843c9438",
+      "different_fields": [],
+      "equal": true
+    },
+    "place-quotas": {
+      "legacy_rows": 0,
+      "current_rows": 0,
+      "legacy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "different_fields": [],
+      "equal": true
+    },
+    "programs": {
+      "legacy_rows": 152,
+      "current_rows": 152,
+      "legacy_sha256": "3a8cb35d3e3d2e6cc850142471227e3f0a68ada989f2a27619ce2fa4815c7caa",
+      "current_sha256": "3a8cb35d3e3d2e6cc850142471227e3f0a68ada989f2a27619ce2fa4815c7caa",
+      "different_fields": [],
+      "equal": true
+    },
+    "requirements": {
+      "legacy_rows": 81,
+      "current_rows": 81,
+      "legacy_sha256": "911f0d95062b84ce8cb71a1d4e0fce2dd93af410209863f4b72c1b33bda8b39f",
+      "current_sha256": "911f0d95062b84ce8cb71a1d4e0fce2dd93af410209863f4b72c1b33bda8b39f",
+      "different_fields": [],
+      "equal": true
+    },
+    "study-plans": {
+      "legacy_rows": 152,
+      "current_rows": 152,
+      "legacy_sha256": "92052b31912dd550b90c09b4796e33fd77aff785c847042ca23b352bfb2a1c87",
+      "current_sha256": "92052b31912dd550b90c09b4796e33fd77aff785c847042ca23b352bfb2a1c87",
+      "different_fields": [],
+      "equal": true
+    },
+    "taxonomy": {
+      "legacy_rows": 1,
+      "current_rows": 1,
+      "legacy_sha256": "dc771755f1f9db59a79bb651768b97298afc9c6caa3b828652028efa1d03781a",
+      "current_sha256": "dc771755f1f9db59a79bb651768b97298afc9c6caa3b828652028efa1d03781a",
+      "different_fields": [],
+      "equal": true
+    },
+    "tuition": {
+      "legacy_rows": 340,
+      "current_rows": 340,
+      "legacy_sha256": "7006e90692895f312a1a07a91f06cabc2af356e3b9f97b0ce2effab993ccda63",
+      "current_sha256": "7006e90692895f312a1a07a91f06cabc2af356e3b9f97b0ce2effab993ccda63",
+      "different_fields": [],
+      "equal": true
+    }
+  },
+  "status": "PASS"
+}

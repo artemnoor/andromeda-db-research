@@ -1,0 +1,48 @@
+{
+  "baseline": "a7c11392fc5bf749ede102a0c50358064ba52855",
+  "python": "3.11.9",
+  "trials": {
+    "before": {
+      "runs": [
+        {
+          "mapper_seconds": 19.338,
+          "dto_seconds": 1.164
+        },
+        {
+          "mapper_seconds": 23.947,
+          "dto_seconds": 1.572
+        },
+        {
+          "mapper_seconds": 30.69,
+          "dto_seconds": 1.094
+        }
+      ],
+      "mapper_median_seconds": 23.947
+    },
+    "after": {
+      "runs": [
+        {
+          "mapper_seconds": 7.056,
+          "dto_seconds": 1.171
+        },
+        {
+          "mapper_seconds": 4.978,
+          "dto_seconds": 1.081
+        },
+        {
+          "mapper_seconds": 6.229,
+          "dto_seconds": 1.055
+        }
+      ],
+      "mapper_median_seconds": 6.229
+    }
+  },
+  "data": {
+    "table_rows": 88366,
+    "table_sha256": "7904d856bcfb2e95d936ddf569c091c7111c62bbf53a53960ddc39a41fa6d38d",
+    "dto_rows": 17936,
+    "dto_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+    "bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c"
+  },
+  "status": "PASS"
+}

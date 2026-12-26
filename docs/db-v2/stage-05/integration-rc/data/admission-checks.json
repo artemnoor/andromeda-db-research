@@ -1,0 +1,25 @@
+{
+  "stage_05_2_7": {
+    "sha256": "ef89eaa1d96fffb65c02b11e693f060dbfe5d261c509baeb395f5f63cb98b390",
+    "equal": true,
+    "records": {
+      "routes": 119,
+      "unmapped_routes": 29,
+      "tuition": 74,
+      "seats": 76,
+      "deadlines": 16,
+      "merits": 1,
+      "source_revisions": 2
+    },
+    "items": 461
+  },
+  "stage_05_2_10": {
+    "signed_spo_routes": 29,
+    "exam_list_conflicts": [
+      "12.03.01",
+      "13.03.02"
+    ],
+    "unknown_professional_minima": 57,
+    "effective_unn_04_05_01_physics_minimum": 41
+  }
+}

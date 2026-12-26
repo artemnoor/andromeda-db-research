@@ -1,0 +1,310 @@
+[
+  {
+    "document": "bm-ai-plan-2026",
+    "pinned": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/up/2026/09.03.04.42_iuk4.pdf",
+    "pinned_at": "2026-12-22T17:45:13+00:00",
+    "retrieved_at": "2026-12-26T15:44:59+00:00",
+    "observed": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+    "status": "exact"
+  },
+  {
+    "document": "bm-ivt-plan-2026",
+    "pinned": "f9fcb8760405f7f15d83e76418ba6048b6e20c87ec61bf87e3686d619713ddde",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/up/2026/09.03.01.41_iuk2.pdf",
+    "pinned_at": "2026-12-22T17:45:12+00:00",
+    "retrieved_at": "2026-12-26T15:44:59+00:00",
+    "observed": "f9fcb8760405f7f15d83e76418ba6048b6e20c87ec61bf87e3686d619713ddde",
+    "status": "exact"
+  },
+  {
+    "document": "bm-pe-annotation-2026",
+    "pinned": "255ade47bf08366ef5e4278212eb8661a7f63fa00a517c12ae5a5b96563778f2",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/aa/2026/09.03.04.41_iuk4.pdf",
+    "pinned_at": "2026-12-22T17:45:13+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "255ade47bf08366ef5e4278212eb8661a7f63fa00a517c12ae5a5b96563778f2",
+    "status": "exact"
+  },
+  {
+    "document": "bm-pe-pdf-51",
+    "pinned": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/rpd_2026/090304_41/51_Testirovanie_i_otladka_programmnogo_obespechenija.pdf",
+    "pinned_at": "2026-12-22T17:51:52+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "ad91dfb5e54a77d460764c0b7344d17661aaf450a134ac9bb5eb78128af967f7",
+    "status": "exact"
+  },
+  {
+    "document": "bm-pe-plan-2026",
+    "pinned": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/up/2026/09.03.04.41_iuk4.pdf",
+    "pinned_at": "2026-12-22T17:45:12+00:00",
+    "retrieved_at": "2026-12-26T15:44:59+00:00",
+    "observed": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+    "status": "exact"
+  },
+  {
+    "document": "bm-top-plan",
+    "pinned": "fa6bd64c20865ef223dd3afd7d271692a3112bd66f0ae1fa622b16efb932a05b",
+    "url": "https://s3-oris.bmstu.ru/cms.bmstu.ru/topit/Документы/02_uchebnyy_plan_priem_2025.pdf",
+    "pinned_at": "2026-12-22T17:45:13+00:00",
+    "retrieved_at": "2026-12-26T15:44:59+00:00",
+    "observed": "fa6bd64c20865ef223dd3afd7d271692a3112bd66f0ae1fa622b16efb932a05b",
+    "status": "exact"
+  },
+  {
+    "document": "it-ai360-plan",
+    "pinned": "c2da2d6f32e171ef3f517d72f5d682f84ce055420578101a9a4213655a49f2a5",
+    "url": "https://docs.google.com/spreadsheets/d/1vsfRuPlrWfDuyjuQBHLVgibJBYDKVzkuR7HL0F2FZFw/export?format=xlsx",
+    "pinned_at": "2026-12-22T17:42:25+00:00",
+    "retrieved_at": "2026-12-26T15:45:01+00:00",
+    "observed": "ba9e36752967a5a0c2f890e23a3ea4ae55dff4844f19ed4756aef1d337b6f4ec",
+    "status": "different",
+    "same_zip_members": true
+  },
+  {
+    "document": "nn-chem-plan-2025",
+    "pinned": "e2ce44bd1c7ca852e28792d671c50e6efc160f0b1c365304d9e75c28f91901f9",
+    "url": "https://opop2.unn.ru/files/file.php?hash=cc2389702dfea798",
+    "pinned_at": "2026-12-22T17:45:10+00:00",
+    "retrieved_at": "2026-12-26T15:45:00+00:00",
+    "observed": "e2ce44bd1c7ca852e28792d671c50e6efc160f0b1c365304d9e75c28f91901f9",
+    "status": "exact"
+  },
+  {
+    "document": "nn-chem-plan-2026",
+    "pinned": "8e3be674727749cae0a50457a0f81c85867cecc93df9b30cfc56bfe60faf64b5",
+    "url": "https://opop2.unn.ru/files/file.php?hash=6b21a805aa976c8b",
+    "pinned_at": "2026-12-22T17:45:10+00:00",
+    "retrieved_at": "2026-12-26T15:45:00+00:00",
+    "observed": "8e3be674727749cae0a50457a0f81c85867cecc93df9b30cfc56bfe60faf64b5",
+    "status": "exact"
+  },
+  {
+    "document": "nn-chem-rpd-62",
+    "pinned": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398",
+    "url": "https://opop2.unn.ru/files/file.php?hash=77361aa53f305894",
+    "pinned_at": "2026-12-22T17:45:10+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "8defed95b6c38008b6f0a7e2a668896d8bd8038f86a3a6d83dd2f119f5674398",
+    "status": "exact"
+  },
+  {
+    "document": "nn-is-plan-2024",
+    "pinned": "4e43edd5fdf0947475b20282cb97eba34523ead0a0642564da706bd9975ba763",
+    "url": "https://opop2.unn.ru/files/file.php?hash=2f46a2107b659122",
+    "pinned_at": "2026-12-22T17:45:00+00:00",
+    "retrieved_at": "2026-12-26T15:45:00+00:00",
+    "observed": "4e43edd5fdf0947475b20282cb97eba34523ead0a0642564da706bd9975ba763",
+    "status": "exact"
+  },
+  {
+    "document": "nn-is-plan-2025",
+    "pinned": "68dd1d546f16db7ca5004577a3a1d1993bbd75099b53e7a8742b3d0d3585dbde",
+    "url": "https://opop2.unn.ru/files/file.php?hash=2f4bc7db111a4d5c",
+    "pinned_at": "2026-12-22T17:45:00+00:00",
+    "retrieved_at": "2026-12-26T15:45:00+00:00",
+    "observed": "68dd1d546f16db7ca5004577a3a1d1993bbd75099b53e7a8742b3d0d3585dbde",
+    "status": "exact"
+  },
+  {
+    "document": "nn-is-plan-2026",
+    "pinned": "6cb5c59d1c7e74097a7d629717a38fd4d866eec4110982fe556d042c459fa4c3",
+    "url": "https://opop2.unn.ru/files/file.php?hash=9a75082f3530f17d",
+    "pinned_at": "2026-12-22T17:45:00+00:00",
+    "retrieved_at": "2026-12-26T15:45:00+00:00",
+    "observed": "6cb5c59d1c7e74097a7d629717a38fd4d866eec4110982fe556d042c459fa4c3",
+    "status": "exact"
+  },
+  {
+    "document": "nn-pip-plan-2025",
+    "pinned": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50",
+    "url": "https://opop2.unn.ru/files/file.php?hash=e8a27745c4474fc9",
+    "pinned_at": "2026-12-22T17:45:04+00:00",
+    "retrieved_at": "2026-12-26T15:45:01+00:00",
+    "observed": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50",
+    "status": "exact"
+  },
+  {
+    "document": "nn-pip-plan-2026",
+    "pinned": "957dc3b0372134d8f476d5ef99cbb213536f80adb0b94c34c858b434c2406870",
+    "url": "https://opop2.unn.ru/files/file.php?hash=aba2887a26e77ad2",
+    "pinned_at": "2026-12-22T17:45:04+00:00",
+    "retrieved_at": "2026-12-26T15:45:01+00:00",
+    "observed": "957dc3b0372134d8f476d5ef99cbb213536f80adb0b94c34c858b434c2406870",
+    "status": "exact"
+  },
+  {
+    "document": "nn-pip-rpd-154",
+    "pinned": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+    "url": "https://opop2.unn.ru/files/file.php?hash=63f23dd29d1271a5",
+    "pinned_at": "2026-12-22T17:45:05+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "15c06ba50b3f74d8e36784560bf6a39987ed0bf580c59e06e88467de8aaed6ed",
+    "status": "exact"
+  },
+  {
+    "document": "nn-rpis-plan-2024",
+    "pinned": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+    "url": "https://opop2.unn.ru/files/file.php?hash=7e52e0f75687caa2",
+    "pinned_at": "2026-12-22T17:45:06+00:00",
+    "retrieved_at": "2026-12-26T15:45:01+00:00",
+    "observed": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+    "status": "exact"
+  },
+  {
+    "document": "nn-rpis-plan-2025",
+    "pinned": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "url": "https://opop2.unn.ru/files/file.php?hash=28c6d0db2dbd08a4",
+    "pinned_at": "2026-12-22T17:45:06+00:00",
+    "retrieved_at": "2026-12-26T15:45:01+00:00",
+    "observed": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "status": "exact"
+  },
+  {
+    "document": "nn-rpis-rpd-0",
+    "pinned": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+    "url": "https://opop2.unn.ru/files/file.php?hash=7fd47d1e0992e57c",
+    "pinned_at": "2026-12-22T17:45:07+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "8a66c8a6ef007789fec2c05b04c0ab899a5a3e93055cb76c0e7592793c0ec7f1",
+    "status": "exact"
+  },
+  {
+    "document": "nn-rpis-rpd-54",
+    "pinned": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+    "url": "https://opop2.unn.ru/files/file.php?hash=5653654711c8f22f",
+    "pinned_at": "2026-12-22T17:45:07+00:00",
+    "retrieved_at": "2026-12-26T15:52:56+00:00",
+    "observed": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+    "status": "exact"
+  },
+  {
+    "document": "ps-chem",
+    "pinned": "68e8b021694194152629fd43727a4ff4b1238fcda023daeda30612b7f13919c8",
+    "url": "https://nok-nark.ru/download/pk/27.06600.02",
+    "pinned_at": "2026-12-22T17:42:23+00:00",
+    "retrieved_at": "2026-12-26T15:52:57+00:00",
+    "observed": "ef18a7ad7ef47abb548a733637a53200b0b6f7da385daff16745a6d64f042029",
+    "status": "different",
+    "same_page_text": true,
+    "different_metadata_fields": [
+      "creationDate",
+      "modDate"
+    ]
+  },
+  {
+    "document": "ps-prog",
+    "pinned": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3",
+    "url": "https://lgpu.org/data/docs/1553073501/42152673765f2b6aa8374b8.49651097.pdf",
+    "pinned_at": "2026-12-22T17:42:23+00:00",
+    "retrieved_at": "2026-12-26T15:52:57+00:00",
+    "observed": "626ad59751082ea6c845fce2bf89ba43b4f795a346d8eb892dcd91715374cef3",
+    "status": "exact"
+  },
+  {
+    "document": "ps-sys",
+    "pinned": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39",
+    "url": "https://www.kontur-extern.ru/info/normativ/document/1/453834-prikaz-mintruda-rf-ot-27-04-2023-n-367n",
+    "pinned_at": "2026-12-22T17:42:23+00:00",
+    "retrieved_at": "2026-12-26T15:52:57+00:00",
+    "observed": "44aed18c63d3bce7ed0adc4ae76a2d368abb3e7b5cce40616516d87f1ef193e7",
+    "status": "different"
+  },
+  {
+    "document": "tsu-pe-2025",
+    "pinned": "bd16d9128dea717d34432401be6c71c19f40eb8f7f6ff7bf88ddb7fc2c363698",
+    "url": "https://tsu.ru/upload/iblock/f04/uaoyfr3a8hbuj5j7dzbuf7pgecgnnlsu/UP-09.03.04-Programmnaya-inzheneriya-2025.pdf",
+    "pinned_at": "2026-12-22T18:07:27+00:00",
+    "status": "HTTP_403",
+    "attempt_date": "2026-12-26"
+  },
+  {
+    "document": "rudn-ai-plan-2026",
+    "pinned": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+    "url": "https://www.rudn.ru/sveden/files/zir/Ucheb_plan_ZPIbd02r_2026.pdf",
+    "pinned_at": "2026-12-22T17:57:59+00:00",
+    "retrieved_at": "2026-12-26T15:44:59+00:00",
+    "observed": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+    "status": "exact"
+  },
+  {
+    "document": "rudn-pi-plan-2025",
+    "pinned": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+    "url": "https://www.rudn.ru/sveden/files/aia/Ucheb_plan_NPIbd00r_2025.pdf",
+    "pinned_at": "2026-12-22T17:57:47+00:00",
+    "status": "timeout_twice",
+    "attempt_date": "2026-12-26"
+  },
+  {
+    "document": "rudn-pi-rpd-155",
+    "pinned": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51",
+    "url": "https://www.rudn.ru/sveden/files/riu/Progr_CGTP_09.03.03_PI_2025.pdf",
+    "pinned_at": "2026-12-22T17:57:57+00:00",
+    "retrieved_at": "2026-12-26T15:52:57+00:00",
+    "observed": "dcce763096cec435bc2e564934bdc4fe990cb741329b76d60115c78163376f51",
+    "status": "exact"
+  },
+  {
+    "document": "tusur-pe-2023",
+    "pinned": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993",
+    "url": "https://edu.tusur.ru/programs/1723/download",
+    "pinned_at": "2026-12-22T19:35:06.663925+00:00",
+    "retrieved_at": "2026-12-26T15:45:02+00:00",
+    "observed": "6a36ef83ead38a11931fdf37db3fc5ba8ba750b6985a27cfab86b5607005c22d",
+    "status": "different",
+    "same_page_text": true,
+    "different_metadata_fields": [
+      "creationDate"
+    ]
+  },
+  {
+    "document": "tusur-pe-rpd-technology-2023",
+    "pinned": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c",
+    "url": "https://tusur.ru/sveden/files/tehnologii-programmirovaniya%289%29.pdf",
+    "pinned_at": "2026-12-22T19:35:07.696228+00:00",
+    "retrieved_at": "2026-12-26T15:52:57+00:00",
+    "observed": "52d77c6802f25da103ec745e4036fc1527187cfba45daf8c5d378835e3d8ed0c",
+    "status": "exact"
+  },
+  {
+    "document": "tusur-pe-2021",
+    "pinned": "551902bb74b0eb4b0c83ac4983639353272f419c916c7bc1a6f296bd5d738303",
+    "url": "https://edu.tusur.ru/programs/1441/download",
+    "pinned_at": "2026-12-22T19:47:56.511076+00:00",
+    "retrieved_at": "2026-12-26T15:45:05+00:00",
+    "observed": "ee905a26a1b8ceeb6ff54b07676b230d5ec6df5d19bf98f3c23f5b53854c09d0",
+    "status": "different",
+    "same_page_text": true,
+    "different_metadata_fields": [
+      "creationDate"
+    ]
+  },
+  {
+    "document": "tusur-pe-2020",
+    "pinned": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9",
+    "url": "https://edu.tusur.ru/programs/1344/download",
+    "pinned_at": "2026-12-22T19:53:12.431166+00:00",
+    "retrieved_at": "2026-12-26T15:45:04+00:00",
+    "observed": "147748fd281373cc80c21ad49e3d0bad20bef7e7b3152b3bd0e28bf701059aab",
+    "status": "different",
+    "same_page_text": true,
+    "different_metadata_fields": [
+      "creationDate"
+    ]
+  },
+  {
+    "document": "tusur-econ-2023",
+    "pinned": "e84b9877e321d6cb7c5ac10c0cb22fc883b71fe79bb71c0c894e26d8b48ac10d",
+    "url": "https://edu.tusur.ru/programs/1727/download",
+    "pinned_at": "2026-12-22T20:01:23.405606+00:00",
+    "retrieved_at": "2026-12-26T15:45:02+00:00",
+    "observed": "e3d2416b271398de66f2496b73b17e973529a105d23397e99efe3a40f7434ada",
+    "status": "different",
+    "same_page_text": true,
+    "different_metadata_fields": [
+      "creationDate"
+    ]
+  }
+]

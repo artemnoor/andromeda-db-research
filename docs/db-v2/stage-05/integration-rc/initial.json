@@ -1,0 +1,175 @@
+{
+  "stage": "development observations, not the final acceptance",
+  "api_base": "c0fdc2bf39b1dc1de19ffdfed02bc25fdddea3e2",
+  "profile": "Windows, 16.12, shared host. Independent HTTP requests in a keepalive session. First observation is warm.",
+  "http": {
+    "samples_per_operation": 120,
+    "operations": {
+      "card": {
+        "n": 120,
+        "first_ms": 116.025,
+        "p50_ms": 137.011,
+        "p95_ms": 315.992,
+        "p99_ms": 426.498,
+        "sha256": "113b4cb827d60642fcdc4b1b7610e46a083d2c7bb809f9ec7f8e6bd66e3d1dfe"
+      },
+      "search": {
+        "n": 120,
+        "first_ms": 77.188,
+        "p50_ms": 95.794,
+        "p95_ms": 167.562,
+        "p99_ms": 230.353,
+        "sha256": "08d3b2e3fdf09469c6bfdd52b9cc328664866dbc2fc10346cc1d9a1ee749be48"
+      },
+      "compare": {
+        "n": 120,
+        "first_ms": 228.683,
+        "p50_ms": 277.968,
+        "p95_ms": 650.97,
+        "p99_ms": 1218.213,
+        "sha256": "03d96cad0adfbce6ab993168cb4e9b8e5be37c706cd631f3d3cbfab811fef916"
+      },
+      "route": {
+        "n": 120,
+        "first_ms": 104.509,
+        "p50_ms": 121.611,
+        "p95_ms": 244.138,
+        "p99_ms": 384.165,
+        "sha256": "0cd957a05b7dfca5a5fed59cd3c4fb14a99c0b29da3b694601504d6e93eb6772"
+      },
+      "v1_release": {
+        "n": 120,
+        "first_ms": 40.504,
+        "p50_ms": 47.216,
+        "p95_ms": 106.701,
+        "p99_ms": 145.756,
+        "sha256": "2bd5ce12b2c20580ba879034152b44bfe2ab0684ff503988be8fd23cf6cef9ac"
+      },
+      "v1_search": {
+        "n": 120,
+        "first_ms": 47.473,
+        "p50_ms": 57.515,
+        "p95_ms": 103.927,
+        "p99_ms": 230.51,
+        "sha256": "62b7afdebb4e7b11eb3f16bf33536bfed02033b782f14ec8b76c3f46f22f13b5"
+      }
+    },
+    "errors": 0,
+    "releases": {
+      "v2": "4d99129c-9581-462e-9f71-7192d3f841aa",
+      "v1": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1"
+    },
+    "unique_requests": 840
+  },
+  "full": {
+    "elapsed": 331.2120031999657,
+    "mode": "full",
+    "manifest": "296b014595934f980c43ed8442c9343d2ee046ad315fbb5e7dcdeef4ceb13aa2",
+    "cards": 36,
+    "parse_seconds": 149.35675340000307,
+    "compat_seconds": 10.035722700005863,
+    "visible": 36
+  },
+  "demo": {
+    "elapsed": 37.482056899985764,
+    "mode": "demo",
+    "manifest": "4f7f86c86cf8e2fb0433f6f4b83e03be5e6d0babe35d18ee4a9bb63263f6ad93",
+    "cards": 8,
+    "compat_seconds": 9.362970600021072,
+    "visible": 8
+  },
+  "recovery": {
+    "label": "earlier operator demo (development DTO pin), published then revoked one other card",
+    "tables": 173,
+    "seconds": 11.064,
+    "table_mismatches": 0,
+    "content_before_and_after": "478b72a8b11d8052f441b8c66cec28a91e923c673df77e02d9b43e71190e5ae1"
+  },
+  "dev0117": {
+    "checks": [
+      "home",
+      "search",
+      "choices",
+      "comparison",
+      "bmstu",
+      "bmstu-program",
+      "profile-load",
+      "profile-answers",
+      "profile-save",
+      "profile-resolve",
+      "compare-recommendations",
+      "reviewer-denied",
+      "editor-publication",
+      "privileged-history",
+      "historical-choice",
+      "revocation",
+      "trace"
+    ],
+    "requests": 128,
+    "forbidden": 0,
+    "errors": 0,
+    "result": "PASS"
+  },
+  "dev015": {
+    "checks": [
+      "home",
+      "search",
+      "choices",
+      "post-restore",
+      "trace"
+    ],
+    "requests": 18,
+    "forbidden": 0,
+    "errors": 0,
+    "result": "PASS"
+  },
+  "full0141": {
+    "checks": [
+      "polytechnic-search",
+      "polytechnic-admission",
+      "polytechnic-distinct-variants",
+      "all-organizations",
+      "mobile-bm-ai-2025",
+      "mobile-bm-ai-2026",
+      "mobile-bm-ivt-2023",
+      "mobile-bm-ivt-2024",
+      "mobile-bm-ivt-2025",
+      "mobile-bm-pe-2023",
+      "mobile-bm-pe-2024",
+      "mobile-bm-pe-2025",
+      "mobile-bm-pe-2026",
+      "mobile-bm-top-2025",
+      "mobile-it-ai360-2026",
+      "mobile-it-ai360-unknown",
+      "mobile-nn-chem-2025",
+      "mobile-nn-chem-2026",
+      "mobile-nn-is-2024",
+      "mobile-nn-is-2025",
+      "mobile-nn-is-2026",
+      "mobile-nn-pip-2025",
+      "mobile-nn-pip-2026",
+      "mobile-nn-rpis-2024",
+      "mobile-nn-rpis-2025",
+      "mobile-rudn-ai-2026",
+      "mobile-rudn-pi-2025",
+      "mobile-rudn-pi-2026",
+      "mobile-spb-online-2026",
+      "mobile-spb-se-2025",
+      "mobile-spb-se-2026",
+      "mobile-spb-spo-2026",
+      "mobile-spb-vo-2026",
+      "mobile-tsu-pe-2025",
+      "mobile-tsu-se-ru-2026",
+      "mobile-tusur-econ-2023",
+      "mobile-tusur-pe-2020",
+      "mobile-tusur-pe-2021",
+      "mobile-tusur-pe-2023",
+      "mobile-tusur-se-2026",
+      "trace"
+    ],
+    "requests": 82,
+    "forbidden": 0,
+    "errors": 0,
+    "result": "PASS"
+  }
+}

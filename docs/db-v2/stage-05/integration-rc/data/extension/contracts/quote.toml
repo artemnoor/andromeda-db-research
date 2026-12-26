@@ -1,0 +1,21 @@
+kind = "ext_museum_quote"
+channel = "museum_prices"
+version = 1
+
+[fields.series]
+type = "reference"
+target = "ext_museum_series"
+
+[fields.amount]
+type = "decimal"
+min = 0
+
+[fields.unit]
+type = "enum"
+values = ["soviet_ruble", "russian_ruble"]
+
+[fields.cited_year]
+type = "integer"
+min = 1800
+max = 2100
+required = false
