@@ -13,7 +13,13 @@ AUDIT = runpy.run_path(str(OLD / "validate.py"))
 check, read = AUDIT["check"], AUDIT["source"]
 ENGINE = "P/backend/db_v2/andromeda_db2/adm/reference/requirement_engine.py#"
 LIFETIME = "P/backend/db_v2/tests/test_compat.py#"
+PORTAL = "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#"
 RELOCATED = {
+    # Review decisions now pin owners by card as well as payload and actor.
+    PORTAL + "L772-L794": "L836-L860",
+    PORTAL + "L779-L794": "L841-L860",
+    PORTAL + "L782-L794": "L845-L860",
+    PORTAL + "L791-L794": "L857-L860",
     # Validate applicant category, typed explicit facts, subject and node
     # context, then the returned evidence. See scope6 for revised verdicts.
     ENGINE + "L337-L347": "L377-L387",
@@ -71,7 +77,7 @@ def assess(product):
                 }
             visited.add(key)
     check(visited == expected.keys() and anchors.keys() == RELOCATED.keys(), "anchors")
-    check(len(delta) == 17, "unexpected_remap")
+    check(len(delta) == 28, "unexpected_remap")
     return {
         "baseline_cases": ncases,
         "reviewed_fields": len(visited),

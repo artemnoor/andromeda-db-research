@@ -209,9 +209,15 @@ def linked(s, client, prior, after, answers):
 
 
 def failures(s, client, expected, repeats):
-    start = perf_counter()
+    # A reservation alone does not publish a revision. Readers can use the
+    # last committed head until the writer enters portal.activate's gate.
     with s.connect() as control:
         control.execute("SELECT FROM portal.head FOR UPDATE")
+        need(get(client, CARD) == expected, "Reservation changed the committed view")
+    with s.connect() as control:
+        control.execute("LOCK TABLE portal.head IN SHARE ROW EXCLUSIVE MODE")
+        control.execute("SELECT FROM portal.head FOR UPDATE")
+        start = perf_counter()
         error = get(client, CARD, 503)
         need(
             error["error"]["code"] == "database_busy",
@@ -243,6 +249,8 @@ def failures(s, client, expected, repeats):
         get(client, OLD, 404)
         times.append(1000 * (perf_counter() - start))
     return {
+        "reservation_read_verified": True,
+        "activation_lock": "SHARE ROW EXCLUSIVE",
         "blocked_seconds": timeout,
         "stopped_get_503": 3,
         "stopped_post_503": 1,

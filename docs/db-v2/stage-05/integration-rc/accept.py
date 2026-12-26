@@ -390,6 +390,16 @@ class Acceptance:
 
     def parity(self):
         self.run(
+            "adm-wheel",
+            self.py,
+            "-BI",
+            RC / "order/adm_wheel.py",
+            "--product",
+            self.p,
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        self.run(
             "adm-controls",
             self.py,
             "-BI",
