@@ -32,7 +32,7 @@ def main():
     target = out.with_name("table-comparisons.json")
     require(not out.exists() and not target.exists(), "Use a clean output directory")
     names = json.loads((HERE / "tables.json").read_bytes())
-    require(len(names) == len(set(names)) == 179, "Table list changed")
+    require(len(names) == len(set(names)) == 215, "Table list changed")
     observe = original.table_state
     snapshots = []
 

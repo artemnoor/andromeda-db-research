@@ -18,17 +18,20 @@ RESEARCH = RC.parents[3]
 PYTHON = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 CORE = (
     "components",
+    "parity",
     "emission",
     "integrity",
     "demo",
     "full",
     "replay",
     "upgrade",
+    "pitr",
     "regression",
     "reverse",
 )
 EXTRA = (
     "sources",
+    "legacy",
     "extensions",
     "relations",
     "studio",
@@ -228,6 +231,91 @@ class Acceptance:
         if as_json:
             data = read(self.out / name)
             conditions = self.info["external_conditions"]
+            if label == "legacy-suite":
+                need(
+                    data["status"] in ("PASS", "PARTIAL"), "Legacy integration failure"
+                )
+                conditions["legacy_integrations"] = data["status"]
+            if label == "legacy-directus":
+                need(
+                    data["status"] == "PASS"
+                    and data["release_changed"]
+                    and data["passed"] == 1
+                    and data["skipped"] == 0,
+                    "Invalid release change",
+                )
+            if label in ("legacy-suite", "legacy-directus") and all(
+                (self.out / filename).is_file()
+                for filename in ("legacy-suite.json", "legacy-directus.json")
+            ):
+                old = read(self.out / "legacy-suite.json")["modules"]
+                extra = read(self.out / "legacy-directus.json")
+                primary = old["directus_runtime"]
+                need(
+                    set(primary["cases"]) == set(extra["cases"])
+                    and set(extra["cases"].values()) == {"PASS"}
+                    and sum(
+                        item["passed"]
+                        for k, item in old.items()
+                        if k != "directus_runtime"
+                    )
+                    == 31
+                    and all(
+                        item["status"] == "PASS"
+                        for k, item in old.items()
+                        if k != "directus_runtime"
+                    )
+                    and extra["release_changed"]
+                    and extra["status"] == "PASS",
+                    "Legacy case names or statuses differ",
+                )
+                self.info["integrations_by_identity"] = {
+                    "cases": 32,
+                    "passed": 32,
+                    "supplement": sorted(extra["cases"]),
+                    "initial_skip": primary["skipped"],
+                }
+                conditions["legacy_integrations"] = "PASS"
+            if label == "pitr":
+                need(
+                    data["status"] == "PASS" and data["phase"] == "clean",
+                    "Incomplete PITR",
+                )
+            if label == "review-27":
+                need(
+                    len(data["synthetic"]) >= 25
+                    and all(v["status"] == "PASS" for v in data["synthetic"].values()),
+                    "Decision scoping failed",
+                )
+            if label == "scope-06":
+                need(
+                    data["installed_tables"] == 215
+                    and data["new_tables"] == 35
+                    and all(data["references"].values())
+                    and data == read(RC / "parity/installed-0027.json"),
+                    "Schema or reviewed source references changed",
+                )
+            if label == "parity-implementation":
+                need(
+                    data == read(RC / "parity/implementation.json")
+                    and data["source_check"] == "PASS",
+                    "BMSTU plan and implementation audit changed",
+                )
+                conditions["inv_car_001"] = data["status"]
+            if label == "parity-check":
+                need(
+                    not data["failures"] and data["sdk_cases"] >= 43,
+                    "SDK controls missing",
+                )
+                for key in ("ob08", "ob23"):
+                    conditions[key] = data[key].upper()
+            if label == "adm-controls":
+                need(
+                    data["with_and_without_proof"] == 114
+                    and data["schema_matches"]
+                    and data["synthetic_scores"] == 4995,
+                    "ADM control sample changed",
+                )
             if label == "directus":
                 rules = data["granular_permissions"]
                 need(set(rules) == {"rows", "fields"}, "Missing Directus policy probes")
@@ -278,10 +366,10 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0026_compat"
+            and data["revision"] == "0027_review"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
-            and data["recovery"]["tables"] == data["resupply"]["tables"] == 179
+            and data["recovery"]["tables"] == data["resupply"]["tables"] == 215
             and data["warm_http"]["errors"] == 0
             and data["warm_http"]["unique_requests"] == 840,
             "Incomplete end-to-end report",
@@ -299,6 +387,111 @@ class Acceptance:
                     0 < value <= limit,
                     f"HTTP latency budget exceeded for {operation} {metric}",
                 )
+
+    def parity(self):
+        self.run(
+            "adm-controls",
+            self.py,
+            "-BI",
+            RC / "adm_controls.py",
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        for name in ("check", "postgres", "implementation"):
+            self.run(
+                "parity-" + name,
+                self.py,
+                "-BI",
+                RC / "parity" / (name + ".py"),
+                "--product",
+                self.p,
+                cwd=RESEARCH,
+                as_json=True,
+            )
+        self.run(
+            "parity-ranking",
+            "node",
+            RC / "parity/ranking.mjs",
+            "--product",
+            self.p,
+            cwd=self.p / "frontend",
+            as_json=True,
+        )
+
+        self.run(
+            "scope-05",
+            self.py,
+            "-BI",
+            RC / "parity/references.py",
+            "--product",
+            self.p,
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        six = RC / "independent/scope6"
+        self.run(
+            "scope-06",
+            self.py,
+            "-B",
+            six / "verify.py",
+            self.p,
+            "--installed",
+            "--print",
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        for name, flags in (("typed-facts", ()), ("typed-tree", ("--tree",))):
+            self.run(
+                name,
+                self.py,
+                "-B",
+                six / "probe.py",
+                *flags,
+                cwd=RESEARCH,
+                as_json=True,
+            )
+        self.run(
+            "review-27",
+            self.py,
+            "-B",
+            RC / "independent/review27/audit.py",
+            self.p,
+            self.tmp,
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        self.run(
+            "profile-attribution",
+            self.py,
+            "-B",
+            RC / "profile_attribution/check.py",
+            cwd=self.p,
+            as_json=True,
+        )
+        self.run(
+            "profile-05",
+            self.py,
+            "-B",
+            RC / "independent/profile5/check.py",
+            "--browser",
+            cwd=self.p,
+            as_json=True,
+        )
+
+    def pitr(self):
+        self.run(
+            "pitr", self.py, "-B", RC / "pitr/check.py", cwd=RESEARCH, as_json=True
+        )
+
+    def legacy(self):
+        self.run(
+            "legacy-suite",
+            self.py,
+            "-B",
+            RC / "api/legacy_suite.py",
+            cwd=self.server,
+            as_json=True,
+        )
 
     def emission(self):
         for label in ["emission", "privacy"]:
@@ -390,7 +583,7 @@ class Acceptance:
         )
         report = read(self.out / key / "report.json")
         need(
-            report["tables"] == 179
+            report["tables"] == 215
             and report["sdk"] == self.info["sdk"]
             and report["modules"] >= 83
             and (("reversed" in report) == reverse),
@@ -662,6 +855,18 @@ class Acceptance:
             self.out / "etu.json",
         )
 
+        for name in ("details", "resolution"):
+            self.run(
+                name,
+                self.py,
+                "-B",
+                d / name / "check.py",
+                "--corpus",
+                a.tver,
+                "--out",
+                self.out / (name + ".json"),
+                cwd=RC,
+            )
         controls = d / "tver-control"
         self.run(
             "tver-reads",
@@ -778,6 +983,14 @@ class Acceptance:
                 self.run("stop", *sandbox, "stop")
 
     def directus(self):
+        self.run(
+            "legacy-directus",
+            self.py,
+            "-B",
+            RC / "api/legacy_directus/runtime.py",
+            cwd=self.server,
+            as_json=True,
+        )
         self.run(
             "viewer", self.py, "-B", RC / "directus/test_viewer.py", cwd=self.server
         )

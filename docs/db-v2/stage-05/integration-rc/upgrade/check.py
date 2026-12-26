@@ -23,7 +23,7 @@ def verify(path, revision, version):
     report = json.loads(path.read_bytes())
     assert (
         report["source_revision"] == revision
-        and report["target_revision"] == "0026_compat"
+        and report["target_revision"] == "0027_review"
     )
     assert report["status"] == "PASS"
     steps = report["observations"]
@@ -64,7 +64,7 @@ def verify(path, revision, version):
     assert not set(base["tables"]).intersection(upgrade["added"])
     union = {**base["tables"], **upgrade["added"]}
     assert fingerprint(union) == updated["sha256"]
-    assert updated["schema"] == shadow["schema"] == "0026_compat"
+    assert updated["schema"] == shadow["schema"] == "0027_review"
     assert updated["tables"] == shadow["tables"] == len(union)
     assert catalog["comparison"] == shadow and updated["sha256"] != shadow["sha256"]
     assert catalog["catalog"]["v1_records"] == 17936

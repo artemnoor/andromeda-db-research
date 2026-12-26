@@ -11,13 +11,14 @@ import os
 import secrets
 import sys
 import tempfile
+from contextlib import closing
+from http.client import HTTPConnection
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
 from andromeda_db2 import compat
-from andromeda_db2.sandbox import Sandbox, need
+from andromeda_db2.sandbox import Sandbox, need, reserve_port, runtime
 from scale.seed import seed
 
 
@@ -99,13 +100,19 @@ async def results(app, box, product):
     from andromeda_api.application.prof_test_results import token_sha256
 
     sys.path.insert(0, str(product / "backend/db_v2/tests"))
-    from test_compat import _request, profile_db
+    from andromeda_api.application.compat_import import publish_bundle
+    from test_compat import _request
 
-    profile_db.__wrapped__(SimpleNamespace(admin=box.connect))
+    release = publish_bundle(box.dsn("importer"), product / "backend/data/bmstu-2026")
     save = "/api/v1/prof-test/results"
     resolve = save + "/resolve"
     value = secrets.token_urlsafe(32)
-    payload = _request()["payload"]
+    payload = _request(
+        releaseKey=release["release_key"],
+        programCount=152,
+        rankedProgramCount=127,
+        otherPrograms=[],
+    )["payload"]
     command = {"token": value, "snapshot": payload}
     status, headers, _ = await request(app, save, payload=command)
     need(
@@ -134,7 +141,45 @@ async def results(app, box, product):
             and b"no-store" in headers[b"cache-control"],
             "quota not enforced",
         )
-    held["per_process_quotas"] = [60, 180]
+    held["per_database_quotas"] = [60, 180]
+    # A fresh OS process has its own FastAPI lifespan and cannot rely on
+    # memory belonging to the parent. Both POST budgets must still be spent.
+    port = reserve_port()
+    cmd = [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "andromeda_api.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(port),
+        "--no-proxy-headers",
+        "--no-access-log",
+        "--log-level",
+        "warning",
+    ]
+    with runtime.child(
+        cmd,
+        box.home,
+        {**runtime.local_env(), **box.api_environment()},
+        box.home / "peer.log",
+    ) as peer:
+        runtime.ready(peer, runtime.origin(port), box.portal().catalog()["release_id"])
+        statuses = []
+        for path in (save, resolve):
+            with closing(HTTPConnection("127.0.0.1", port, timeout=10)) as client:
+                client.request(
+                    "POST",
+                    path,
+                    body=b"{}",
+                    headers={"Content-Type": "application/json"},
+                )
+                result = client.getresponse()
+                result.read()
+                statuses.append(result.status)
+        need(statuses == [429, 429], f"Quotas reset across workers: {statuses}")
+        held["new_process"] = statuses
     return held
 
 

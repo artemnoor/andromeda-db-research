@@ -13,7 +13,6 @@ from importlib.metadata import version
 from pathlib import Path
 
 import andromeda_db2
-
 from reconcile import LAB, require, summary
 
 HERE = Path(__file__).resolve().parent
@@ -62,6 +61,7 @@ def run(args):
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
         CURRICULUM_RAW=str(raw),
         ANDROMEDA_DB2_PG_BIN=os.environ["ANDROMEDA_DB2_PG_BIN"],
+        ANDROMEDA_DB2_PRODUCT_ROOT=str(product),
         TMP=str(temporary),
         TEMP=str(temporary),
         TMPDIR=str(temporary),
@@ -90,6 +90,8 @@ def run(args):
             "--tb=short",
             "-p",
             "no:cacheprovider",
+            "--rootdir=" + str(LAB),
+            "--confcutdir=" + str(LAB),
             LAB,
             "--junitxml=" + str(out / "research.xml"),
         ),
@@ -156,7 +158,9 @@ def run(args):
         with (out / (name + ".log")).open("wb") as stream:
             rc = subprocess.run(
                 [sys.executable, *map(str, params)],
-                cwd=out,
+                # A cross-volume output path must not make pytest scan
+                # unrelated directories at the root of the source drive.
+                cwd=LAB if name == "research" else out,
                 env=child_env,
                 stdin=subprocess.DEVNULL,
                 stdout=stream,
@@ -179,7 +183,7 @@ def run(args):
     output = summary(out)
     tables = json.loads((out / "table-comparisons.json").read_bytes())
     require(
-        output["tables"] == len(tables["tables"]) == 179
+        output["tables"] == len(tables["tables"]) == 215
         and len(tables["comparisons"]) == 27,
         "Missing application tables",
     )

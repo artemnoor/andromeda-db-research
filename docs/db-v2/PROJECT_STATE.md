@@ -197,3 +197,11 @@ Product `a63962b22a82b772b7ed468d55b49f9f0eff6d13`, SDK 0.4.0rc1, схема 002
 ## Интеграция RC · 26.12.2026 · версии в пределах года и повторная установка
 
 Product [fbaf246](https://github.com/artemnoor/andromeda/commit/fbaf2464c4cbc321057b9e69de5720129ff6f5d4) и Research 3c7e5d8 с последующими локальными изменениями. SDK 0.4.0rc1, сборка `226ed1ff65b3312ec44d46bbe8d7b783f66526159e0f8682dc2532ea38b36240`, голова `0026_compat`. Зафиксированы [два слепых чтения ТвГУ](stage-05/integration-rc/data/tver-control/README.md), [проверка ЛЭТИ](stage-05/integration-rc/data/etu/README.md), [условия допуска](stage-05/integration-rc/independent/gates/obligations.csv). Для итоговой приёмки нужны повтор из чистых опубликованных клонов, длинные окна и финальный контроль независимого разработчика.
+
+## Интеграция RC · 26.12.2026 · независимая сверка правил и общего доступа
+
+Product [64f4163](https://github.com/artemnoor/andromeda/commit/64f4163531a4b83b285228332b54d7ed6b0915c6), SDK 0.4.0rc1, локальный wheel `84f9ba2d01737dd2e31ace5249ca8ac94a44e5a95c8a29c860a7af7664c734f0` и `0026_compat`. [Сверка контракта Stage 03](stage-05/integration-rc/parity/README.md), [проверка переноса WAL](stage-05/integration-rc/pitr/README.md), [интеграционные тесты старого приложения](stage-05/integration-rc/api/LEGACY.md). Ветка промежуточная. Срезы разработки имеют разные входы, окончательный повтор проводится отдельно.
+
+## Интеграция RC · 27.12.2026 · редакции, первоначальная проверка целой поставки
+
+Product [361ad7e](https://github.com/artemnoor/andromeda/commit/361ad7e5d2675ca5b4ecfdd682292810d2f751d8), SDK 0.4.0rc1, локальный wheel `58fa85bcde10f7d056024ad7078ed8be980e68b2535383df33f8123572d50c0c`, голова `0027_review`. Две развёртки PostgreSQL 16.12 совпали. В базовой установке 215 прикладных таблиц и 1 760 столбцов, включая 35 новых таблиц. [Изменения после независимой инвентаризации](stage-05/integration-rc/parity/changes-0027.md), [проверка спорных фактов](stage-05/integration-rc/independent/review27/README.md), [повторное чтение МГТУ](stage-05/integration-rc/parity/implementation.md), [диагностика HTTP](stage-05/integration-rc/http_matrix/PILOTS.md). Идёт подготовка чистого повтора из GitHub. Производственный допуск остаётся закрытым.

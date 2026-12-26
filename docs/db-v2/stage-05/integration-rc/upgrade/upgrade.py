@@ -25,7 +25,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0026_compat"
+HEAD = "0027_review"
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -141,7 +141,7 @@ class Trial:
             "postgresql": "16.12",
             "python": sys.version.split()[0],
             "files": {
-                p.name: sha(p)
+                (p.relative_to(package).as_posix() if p.is_relative_to(package) else p.name): sha(p)
                 for p in (
                     HERE / "client.py",
                     HERE / "upgrade.py",
@@ -153,6 +153,18 @@ class Trial:
                     package / "compat.py",
                     package / "sql" / "0025_portal.sql",
                     package / "sql" / "0026_compat.sql",
+                    package / "sql/0027_academic.sql",
+                    package / "sql/0027_adm_details.sql",
+                    package / "sql/0027_decisions.sql",
+                    package / "sql/0027_career.sql",
+                    package / "sql/0027_labels.sql",
+                    package / "sql/0027_resolution.sql",
+                    package / "sql/0027_vocabulary.sql",
+                    package / "migrations/versions/0027_review.py",
+                    package / "resolution.py",
+                    package / "extensions/registry.py",
+                    package / "adm/details.py",
+                    package / "curriculum/details.py",
                     package / "sandbox" / "integrity.py",
                     product / "backend/db_v2/tests/test_adm.py",
                 )
