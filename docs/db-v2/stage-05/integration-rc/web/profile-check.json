@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "bmstu",
+    "bmstu-program",
+    "profile-load",
+    "profile-answers",
+    "profile-save",
+    "profile-resolve",
+    "compare-recommendations",
+    "trace"
+  ],
+  "result": "PASS",
+  "forbidden": 0,
+  "pageErrors": 0,
+  "scope": "unpublished working tree, compatibility release only, excludes portal user paths",
+  "command": "DB2_PROFILE_ONLY=1 npm run test:db2",
+  "release": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+  "source": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+  "requests": 91,
+  "status200": 91,
+  "db2_no_store": 91,
+  "counts": {
+    "/api/v1/release": 18,
+    "/api/v1/directions": 7,
+    "/api/v1/departments": 7,
+    "/api/v1/programs": 14,
+    "/api/v1/campaigns": 3,
+    "/api/v1/study-plans": 6,
+    "/api/v1/campaigns/campaign%3Abmstu%3A2026/offerings": 4,
+    "/api/v1/requirements": 4,
+    "/api/v1/place-quotas": 2,
+    "/api/v1/campaigns/campaign%3Abmstu%3A2026/calendar": 2,
+    "/api/v1/competition-pools": 3,
+    "/api/v1/statistics": 6,
+    "/api/v1/tuition": 3,
+    "/api/v1/study-plans/{key}/items": 6,
+    "/api/v1/subject-taxonomies/bmstu-subject-domain-16/v1": 3,
+    "/api/v2/prof-test/profiles": 1,
+    "/api/v1/prof-test/results": 1,
+    "/api/v1/prof-test/results/resolve": 1
+  }
+}
