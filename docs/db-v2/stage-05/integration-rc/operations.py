@@ -1,0 +1,581 @@
+"""Fresh application, deterministic resupply, outage, restore, rollback and revocation tests."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+from time import perf_counter, sleep
+from uuid import uuid4
+
+import httpx
+import psutil
+from andromeda_db2 import __version__, compat
+from andromeda_db2.portal import Portal, PortalError
+from andromeda_db2.sandbox import Sandbox, need
+from andromeda_db2.sandbox.integrity import diagnostics, snapshot
+from andromeda_db2.sandbox.runtime import application, browser
+
+from equivalence import compare
+from load import load
+from timing import measure, stats
+
+LIST = "/api/v2/programs"
+KEY = "nn-rpis-2025"
+REMOVED = "nn-rpis-2024"
+CARD, OLD = (LIST + "/" + k for k in (KEY, REMOVED))
+V1 = "/api/v1/programs?limit=1"
+NOTE = "Для сверки учебного плана используйте лист «План», строки 63–71."
+
+
+def sha(item):
+    return hashlib.sha256(
+        json.dumps(item, sort_keys=True, default=str).encode()
+    ).hexdigest()
+
+
+def write(path, data):
+    path.write_text(
+        json.dumps(
+            data,
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+            default=str,
+            allow_nan=False,
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
+@contextmanager
+def temporary():
+    area = tempfile.TemporaryDirectory(prefix="rc-ops-")
+    try:
+        yield Path(area.name)
+    finally:
+        # Windows can hold the pg_ctl log briefly after a successful stop.
+        for n in range(20):
+            try:
+                area.cleanup()
+                break
+            except PermissionError:
+                if n == 19:
+                    raise
+                sleep(0.25)
+
+
+def get(client, path, status=200, **kwargs):
+    response = client.get(path, **kwargs)
+    need(
+        response.status_code == status,
+        f"GET {path} returned {response.status_code}, expected {status}",
+    )
+    need(
+        response.headers.get("x-db-mode") == "db2"
+        and response.headers.get("x-request-id")
+        and "no-store" in response.headers.get("cache-control", ""),
+        "Untraceable read " + path,
+    )
+    return response.json()
+
+
+def credentials(s):
+    return {"authorization": "Bearer " + s.local["tokens"]["auditor"]}
+
+
+def selection(card, alternate=False):
+    selected = {}
+    for group in card["plan"]["choice_groups"]:
+        choices = group["options"]
+        selected[group["key"]] = [
+            choices[1] if alternate and "План!A66:CY66" in choices else choices[0]
+        ]
+    return selected
+
+
+def outcomes(client, card, auditor=None):
+    original = card["release_id"]
+    results = []
+    for alternate in (False, True):
+        body = {"choices": selection(card, alternate)}
+        route = CARD
+        if auditor:
+            route += "/history/" + original
+        else:
+            body["release_id"] = original
+        r = client.post(route + "/evaluate", json=body, headers=auditor or {})
+        r.raise_for_status()
+        value = r.json()
+        need(
+            value["status"] == "locally_compatible"
+            and value["global_compatibility"] == "unverified",
+            "No global compatibility evidence",
+        )
+        need(
+            value["release_id"] == r.headers["x-release-id"] == original
+            and r.headers["x-source-id"] == card["source"]["sha256"],
+            "Evaluation trace",
+        )
+        valid = [
+            g
+            for item in value["career"]
+            for g in item["grounds"]
+            if g["state"] == "reasoned"
+        ]
+        need(
+            bool(valid) != alternate and all(g["extent"] == "partial" for g in valid),
+            "Changing a selected subject must affect only supported grounds",
+        )
+        results.append(
+            {"selection": body["choices"], "positive": len(valid), "sha256": sha(value)}
+        )
+    return results
+
+
+def exercise_browser(s, args, evaluations):
+    report = {}
+    for label, flags in evaluations:
+        started = perf_counter()
+        data = browser(
+            s,
+            args.product,
+            args.web_port,
+            args.out / (label + ".json"),
+            modes=flags,
+            check_pdf=label == "applicant",
+        )
+        need(
+            data["result"] == "PASS" and data["forbidden"] == data["pageErrors"] == 0,
+            "UI " + label,
+        )
+        report[label] = {
+            "checks": data["checks"],
+            "requests": len(data["requests"]),
+            "exam_rows": data.get("examRows"),
+            "page_errors": data["pageErrors"],
+            "external": data["forbidden"],
+            "seconds": perf_counter() - started,
+        }
+        if label == "applicant":
+            import pymupdf
+
+            with pymupdf.open(s.home / "applicant.pdf") as document:
+                text = " ".join(" ".join(page.get_text().split()) for page in document)
+                need(
+                    "title-rules-v1" in text and "Jev" not in text,
+                    "Profile classification basis",
+                )
+                measures = "".join(text.split())
+                need(
+                    "99,53%" in measures and "15336из15408" in measures,
+                    "Rounded-away hours in PDF",
+                )
+                report[label]["pdf"] = {
+                    "pages": len(document),
+                    "hours": 15336,
+                    "total": 15408,
+                    "percent": 99.53,
+                    "classifier": "title-rules-v1",
+                }
+    return report
+
+
+def in_service(s, args, *, build=False):
+    return application(s, args.product, args.api_port, args.web_port, build=build)
+
+
+def linked(s, client, prior, after, answers):
+    archived = get(
+        client, CARD + "/history/" + prior["release_id"], headers=credentials(s)
+    )
+    need(
+        archived == prior and get(client, CARD) == after,
+        "Unexpected current or historical data",
+    )
+    need(
+        outcomes(client, prior, credentials(s)) == answers,
+        "Historical evaluation changed",
+    )
+    get(client, OLD, 404)
+    absent = get(client, LIST + "?organization=nn")
+    need(REMOVED not in [r["id"] for r in absent["items"]], "Stale catalog item")
+    return sha(archived)
+
+
+def failures(s, client, expected, repeats):
+    start = perf_counter()
+    with s.connect() as control:
+        control.execute("SELECT FROM portal.head FOR UPDATE")
+        error = get(client, CARD, 503)
+        need(
+            error["error"]["code"] == "database_busy",
+            "Timeout did not surface as a database error",
+        )
+    timeout = perf_counter() - start
+    need(get(client, CARD) == expected, "Stale reply after lock timeout")
+    # Keep both HTTP processes up, including the live connection pools.
+    s.stop()
+    try:
+        for path in (V1, LIST, CARD):
+            get(client, path, 503)
+        post = client.post(
+            CARD + "/evaluate",
+            json={"release_id": expected["release_id"], "choices": {}},
+        )
+        need(post.status_code == 503, "An evaluation succeeded with PostgreSQL offline")
+    finally:
+        t = perf_counter()
+        s.start()
+    need(
+        get(client, CARD) == expected and get(client, V1)["items"],
+        "Pool failed to recover",
+    )
+    recovered = perf_counter() - t
+    times = []
+    for _ in range(repeats):
+        start = perf_counter()
+        get(client, OLD, 404)
+        times.append(1000 * (perf_counter() - start))
+    return {
+        "blocked_seconds": timeout,
+        "stopped_get_503": 3,
+        "stopped_post_503": 1,
+        "stale_replies": 0,
+        "fresh_checks": stats(times),
+        "recovery_seconds": recovered,
+    }
+
+
+def replay(s, args, before):
+    start = perf_counter()
+    repeat = load(s, args.product, args.raw, args.holdout)
+    need(
+        repeat["academic"]["replayed"]
+        and repeat["v1"]["replayed"]
+        and all(org["replayed"] for org in repeat["v2"].values()),
+        "Non-idempotent source delivery",
+    )
+    seconds = perf_counter() - start
+    after = snapshot(s)
+    need(
+        before["tables"] == after["tables"],
+        "Replaying inputs changed the current database",
+    )
+    return {
+        "seconds": seconds,
+        "release": repeat["release_id"],
+        "visible": repeat["visible"],
+        "tables": after["count"],
+        "sha256": after["sha256"],
+    }
+
+
+def rollback(s, prior, expected, command):
+    response = s.portal("curator").rollback(KEY, expected, command, prior["release_id"])
+    need(not response["replayed"], "Incorrect rollback receipt")
+    receipt = s.portal("curator").rollback(KEY, expected, command, prior["release_id"])
+    need(receipt == dict(response, replayed=True), "Rollback retry changed receipt")
+    return response
+
+
+def check_recovery(
+    target,
+    args,
+    archive,
+    prior,
+    after,
+    answers,
+    saved,
+    state,
+    old,
+    missing_command,
+    missing_result,
+):
+    clock = perf_counter()
+    restore = target.restore(archive)
+    verified = snapshot(target)
+    need(saved["tables"] == verified["tables"], "Restore lost rows or receipts")
+    now = diagnostics(target)
+    for k in (
+        "release_id",
+        "programs",
+        "organizations",
+        "profile_results",
+        "v1_records",
+        "releases",
+    ):
+        need(now[k] == state[k], "Restore lost " + k)
+    target.provision([])
+    try:
+        Portal(target.dsn("reader"), old).catalog()
+    except PortalError as e:
+        need(e.status_code == 401, "Unexpected session rotation result")
+    else:
+        raise RuntimeError("An archived credential survived rotation")
+    rotated = snapshot(target)
+    differences = sorted(
+        k for k in rotated["tables"] if rotated["tables"][k] != verified["tables"][k]
+    )
+    need(
+        differences == ["gov.server_session"],
+        "Unexpected change during rotation " + str(differences),
+    )
+    with (
+        in_service(target, args) as (api, _, _),
+        httpx.Client(base_url=api, trust_env=False, timeout=30) as client,
+    ):
+        linked(target, client, prior, after, answers)
+        ready = perf_counter() - clock
+        ui = exercise_browser(target, args, [("restored", ("readonly", "after"))])
+        with target.connect() as db:
+            absent = db.execute(
+                "SELECT count(*) FROM portal.release WHERE command_id=%s",
+                (missing_command,),
+            ).fetchone()[0]
+        need(
+            absent == 0 and sha(after) != missing_result["answer"],
+            "Backup does not predate probe",
+        )
+        t = perf_counter()
+        receipt = rollback(target, prior, after["release_id"], missing_command)
+        duration = perf_counter() - t
+        actual = get(client, CARD)
+        need(
+            actual == dict(prior, release_id=receipt["release_id"]),
+            "Rollback changed unrelated fields",
+        )
+        need(
+            get(
+                client,
+                CARD + "/history/" + after["release_id"],
+                headers=credentials(target),
+            )
+            == after,
+            "Rollback rewrote the intervening publication",
+        )
+        get(client, OLD, 404)
+        with target.connect() as db:
+            release = db.execute(
+                "SELECT release_key FROM compat.publication"
+            ).fetchone()[0]
+        get(client, V1)
+        compat.withdraw(target.dsn("editor"), release)
+        for path in (V1, "/api/v1/release", "/api/v2/prof-test/profiles"):
+            get(client, path, 503)
+        need(get(client, CARD) == actual, "Unexpected cross-release withdrawal")
+    return {
+        "archive": restore,
+        "verified_seconds_to_answers": ready,
+        "columns_and_rows": verified["sha256"],
+        "tables": verified["count"],
+        "rotated": differences,
+        "original_session_rejected": True,
+        "history": sha(after),
+        "post_backup_absent": 1,
+        "reissued": receipt,
+        "rollback_seconds": duration,
+        "v1_withdrawal_503": 3,
+        "ui": ui,
+        "status": diagnostics(target),
+    }
+
+
+def scenario(s, args, report, work):
+    start = perf_counter()
+    s.init_cluster()
+    s.prepare_roles()
+    report["revision"] = s.migrate()
+    need(
+        report["revision"] == s.migrate() == "0026_compat",
+        "Incorrect or non-repeatable head",
+    )
+    report["bootstrap_seconds"] = perf_counter() - start
+    full = args.raw is not None
+    t = perf_counter()
+    loaded = load(s, args.product, args.raw, args.holdout)
+    need(
+        loaded["cards"] == loaded["visible"] == (40 if full else 8), "Unexpected corpus"
+    )
+    report["load"] = {
+        "seconds": perf_counter() - t,
+        "manifest": loaded["manifest"],
+        "cards": loaded["cards"],
+        "academic": loaded["academic"],
+        "v1_seconds": loaded["compat_seconds"],
+        "parse_seconds": loaded["parse_seconds"],
+        "deliveries": loaded["v2"],
+    }
+    report["initial"] = diagnostics(s)
+    print("Loaded", report["load"]["cards"], flush=True)
+    t = perf_counter()
+    with (
+        in_service(s, args, build=not args.reuse_build) as (api, site, processes),
+        httpx.Client(base_url=api, trust_env=False, timeout=30) as client,
+    ):
+        report["services_seconds"] = perf_counter() - t
+        t = perf_counter()
+        prior = get(client, CARD)
+        report["first_card_ms"] = 1000 * (perf_counter() - t)
+        need(not prior["editorial"], "Unclean initial release")
+        report["origins"] = compare(s, client, full)
+        need(
+            report["origins"]["subjects"] == (97 if full else 36),
+            "Exam evidence coverage",
+        )
+        answers = outcomes(client, prior)
+        report["selections"] = answers
+        measured = measure(args.api_port, args.samples)
+        report["warm_http"] = measured
+        report["process_tree_rss_bytes"] = [
+            sum(c.memory_info().rss for c in [p, *p.children(recursive=True)])
+            for p in (psutil.Process(child.pid) for child in processes)
+        ]
+        print("Verified", measured["unique_requests"], "requests", flush=True)
+        flags = ("full",) if full else ()
+        report["browser"] = exercise_browser(
+            s,
+            args,
+            [
+                ("sources", ("spb", *flags)),
+                ("applicant", ("readonly", *flags)),
+                ("editor", flags),
+                ("after", ("readonly", "after", *flags)),
+            ],
+        )
+        after = get(client, CARD)
+        need(
+            after["source"] == dict(prior["source"], locator="План!A63:CY71")
+            and after["editorial"]["note"] == NOTE
+            and after["plan"] == prior["plan"],
+            "Unexpected editorial change",
+        )
+        get(client, CARD + "/history/" + prior["release_id"], 401)
+        linked(s, client, prior, after, answers)
+        report["example"] = {
+            "id": KEY,
+            "before": prior["release_id"],
+            "after": after["release_id"],
+            "document": prior["source"]["sha256"],
+            "old_locator": prior["source"]["locator"],
+            "locator": after["source"]["locator"],
+            "note": after["editorial"]["note"],
+            "decision": after["editorial"]["decision_id"],
+        }
+        with s.connect() as control:
+            operations = control.execute("""SELECT r.revision,r.id,r.action,r.manifest_sha256,g.status
+                FROM portal.release r JOIN gov.editorial_decision g ON g.id=r.decision_id
+                ORDER BY r.revision""").fetchall()
+        need(
+            [row[2] for row in operations[-2:]] == ["publish", "revoke"]
+            and all(row[-1] == "effective" for row in operations),
+            "Missing release evidence",
+        )
+        report["release_log"] = operations
+        report["failures"] = failures(s, client, after, max(100, args.samples))
+        linked(s, client, prior, after, answers)
+        with httpx.Client(base_url=site, trust_env=False, timeout=10) as proxy:
+            need(get(proxy, CARD) == after, "Web proxy returned a different version")
+    saved = snapshot(s)
+    write(args.out / "table-hashes.json", saved)
+    report["resupply"] = replay(s, args, saved)
+    with (
+        in_service(s, args) as (fresh_api, _, _),
+        httpx.Client(base_url=fresh_api, trust_env=False, timeout=30) as fresh,
+    ):
+        report["restart_history"] = linked(s, fresh, prior, after, answers)
+    state = diagnostics(s)
+    need(
+        state["profile_results"] >= 1 and state["programs"] == loaded["cards"] - 1,
+        "Lost history or profile results",
+    )
+    report["before_backup"] = state
+    archive = work / "copy.dump"
+    report["backup"] = s.backup(archive)
+    finished = perf_counter()
+    old = s.local["tokens"]["public"]
+    # One deliberately committed operation after the recovery point.
+    command = uuid4()
+    receipt = rollback(s, prior, after["release_id"], command)
+    current = s.portal().program(KEY)
+    need(current == dict(prior, release_id=receipt["release_id"]), "Bad pre-loss probe")
+    report["later_operation"] = {
+        "receipt": receipt,
+        "after_dump_seconds": perf_counter() - finished,
+        "answer": sha(current),
+    }
+    s.stop()
+    target = Sandbox(work / "restored", creating=True)
+    try:
+        report["recovery"] = check_recovery(
+            target,
+            args,
+            archive,
+            prior,
+            after,
+            answers,
+            saved,
+            state,
+            old,
+            command,
+            report["later_operation"],
+        )
+    finally:
+        target.stop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--raw", type=Path)
+    parser.add_argument("--holdout", type=Path)
+    parser.add_argument("--api-port", type=int, default=8181)
+    parser.add_argument("--web-port", type=int, default=4181)
+    parser.add_argument("--samples", type=int, default=120)
+    parser.add_argument(
+        "--reuse-build",
+        action="store_true",
+        help="Require an existing DB2-only web build",
+    )
+    args = parser.parse_args()
+    args.product = args.product.resolve(strict=True)
+
+    args.out = args.out.resolve()
+    need(
+        args.samples > 0 and (args.raw is None) == (args.holdout is None),
+        "Unpaired inputs",
+    )
+    need(
+        not args.out.exists()
+        and not any((d / ".git").exists() for d in args.out.parents),
+        "Choose a new reports folder outside Git",
+    )
+    args.out.mkdir(mode=0o700, parents=True)
+    start = perf_counter()
+    report = {
+        "sdk": __version__,
+        "mode": "full" if args.raw else "demo",
+        "status": "FAIL",
+    }
+    try:
+        with temporary() as root:
+            s = Sandbox(root / "source", creating=True)
+            try:
+                scenario(s, args, report, root)
+            finally:
+                s.stop()
+        report["status"] = "PASS"
+    finally:
+        report["seconds"] = perf_counter() - start
+        write(args.out / "operations.json", report)
+    print("PASS", report["mode"], "seconds", round(report["seconds"], 1), flush=True)
+
+
+if __name__ == "__main__":
+    main()
