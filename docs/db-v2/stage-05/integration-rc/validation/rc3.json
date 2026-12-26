@@ -1,0 +1,127 @@
+{
+  "builds": 2,
+  "catalog": {
+    "after": {
+      "passed": 5
+    },
+    "before": {
+      "failed": 2,
+      "passed": 1
+    },
+    "broad": {
+      "passed": 82
+    }
+  },
+  "cli": {
+    "admission_rows": 7,
+    "commands": 23,
+    "refused": 10,
+    "repair": {
+      "current": "b84ad739-da0d-41a6-b9e6-3394590b61bb",
+      "history_sha256": "9a16a86020f875f610c1c0059a86b337c7098656510344a6d1529a5af930534b",
+      "id": "nn-rpis-2025",
+      "old_cursor_status": 409,
+      "pages": 2,
+      "pending_status": 503,
+      "prior": "3d1e5365-19c2-4cfc-8c8c-c232a6244599",
+      "scope": "synthetic_revocation_on_real_excerpt",
+      "supported_after": 0,
+      "supported_before": 1
+    },
+    "tests": 30
+  },
+  "demo": {
+    "cards": 8,
+    "checked_requests": 840,
+    "pdf": {
+      "checked_cells": 4,
+      "downloaded_after": 0,
+      "downloaded_before": 1,
+      "forbidden": 0,
+      "hidden_after_refresh": true,
+      "page_errors": 0,
+      "pages": 6,
+      "release_check_after": 503,
+      "seat_queries": 8,
+      "status": "PASS"
+    },
+    "post_backup_absent": 1,
+    "replay_tables": 215,
+    "rollback_seconds": 0.3000043999636546,
+    "seats": {
+      "answered": 6,
+      "kinds": [
+        "accessible_competition_capacity",
+        "aggregate_capacity",
+        "dedicated_allocation",
+        "pool_capacity",
+        "sum_dedicated_allocations"
+      ],
+      "participants": 2,
+      "raw": [
+        0,
+        null
+      ],
+      "rejected": 13,
+      "release": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+      "shared_pools": 1,
+      "source": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+      "verified_totals": 0,
+      "withdrawn": 503
+    },
+    "tables": 215,
+    "verified_seconds_to_answers": 23.539945999975316
+  },
+  "pilot": {
+    "errors": 0,
+    "full_s15": false,
+    "number": 121,
+    "per_organization": 100,
+    "phase_seconds": [
+      40,
+      90,
+      90
+    ],
+    "synthetic_organizations": 100,
+    "workers": 4
+  },
+  "product_including_fixes": "bfa36b38c181a7fde368d1ce0d351f1862eb0b56",
+  "revision": "0029_catalog_coherence",
+  "scope": "Development. Separate runs from a working tree. Does not constitute H.",
+  "sdk": "0.4.0rc3",
+  "sha256": {
+    "after29catalog.log": "d74e9561952ba376e5d78a226bb410cc3dec117ed1ae0a2a096e52dcf84cc007",
+    "broad-29a.log": "19d707131d94c593c243c7603a609d9bd5126a4dd4f57884b48c2a095b9d8c16",
+    "cli-29a.log": "78ec339b9719d7b0739624b487974330e0ad28b9d7ccbe872f79a380d47ebc36",
+    "e14-demo/operations.json": "065f8a4d475197d1b95cfe7a695cf02447328b8b7897014dbb07a463c8a1a071",
+    "front-29-1.json": "666585786ba6aa87e19523f62326caf6ed88cca50785a34a31bbc06de7decd83",
+    "http-215-4.log": "7c11a088683caf8ed16f92ce9139677e16e322b89e847b28730a7ee2394b3aa4",
+    "meter28b.log": "d2c3a49764e17b8fa0a20297ecdb964a5b5567b24c089055539e35fd455c7e7e",
+    "op29a.json": "7b704b6bfb71ff8f22487d4d2b2e1d9f5df9ab93bab8c286779d8d2c4e6c04ed",
+    "pilot121.log": "cf20cbc395e1a0ab66935e848f9ccb682a13e6ad473b3d402017f2453b1a57d7",
+    "pre28meter.log": "9dc67157a60052833ee81b8d6bb18fd60e669282400e08190e26b5eef7efbce4",
+    "pre29catalog.log": "6d4af8822c8a25698f11952716c6ca5e16c8589ca11b39373060a37536684250",
+    "review29a-finalcheck.log": "c452d991125fd47a293956976bb1ecd1b506943cfa589fa3ea339305a9758441",
+    "review29a-offer-identity.log": "a6e2ace5a7ed95c14647b815a2d98b019aff79f048dfa3dcf66ee21d6cc048b6",
+    "review29a-recheck.log": "cf6c40451be37c2a944727231314cd56863c21b56722152b84e227dadfbdefcd",
+    "web29seat-test.log": "99246f3f38ec12e796d13a878b5242460513d6093ca5e4f7c639954a2c462e15",
+    "web29seat-typecheck.log": "847939a310371aa2145cbdf1a9f1eb6db37b1f7ef395b03f07032d6711fc4426",
+    "web29seat2-lint.log": "ddffe58922ec4728490909a9727db4327c148fdbdd0fc01e33d6aee7e10bf439",
+    "web29seat2-test.log": "5ca52d56a91ee7ea22408e0cc776926a3364b176b56048155b3d63dae68505d8",
+    "web29seat2-typecheck.log": "2e20c8ad965c5b113e573eb2564bf55955925265a0f5cce6e3b7f1e3fcb56df8"
+  },
+  "web": {
+    "after": {
+      "db2_passed": 327,
+      "default_passed": 327,
+      "files": 40,
+      "focused": 34
+    },
+    "before": {
+      "passed": 314,
+      "tests_missing_release_mock": 12,
+      "type_errors_in_new_tests": 2
+    }
+  },
+  "wheel_sha256": "f38350ad58f70bd589a79bf00ee76a3aeba02a0edb72bb221c552ef964142079"
+}
