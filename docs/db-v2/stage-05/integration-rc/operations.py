@@ -296,6 +296,7 @@ def check_recovery(
     old,
     missing_command,
     missing_result,
+    source,
 ):
     clock = perf_counter()
     restore = target.restore(archive)
@@ -326,6 +327,19 @@ def check_recovery(
         differences == ["gov.server_session"],
         "Unexpected change during rotation " + str(differences),
     )
+    need(
+        restore["results_sealed"] and now["profile_links_sealed"],
+        "Recovered shares were not gated",
+    )
+    source.start()
+    try:
+        settled = target.reconcile_results(source)
+        need(
+            settled["matched"] == state["profile_results"] and settled["changed"] == 0,
+            "Share history changed",
+        )
+    finally:
+        source.stop()
     with (
         in_service(target, args) as (api, _, _),
         httpx.Client(base_url=api, trust_env=False, timeout=30) as client,
@@ -371,6 +385,7 @@ def check_recovery(
         need(get(client, CARD) == actual, "Unexpected cross-release withdrawal")
     return {
         "archive": restore,
+        "share_reconciliation": settled,
         "verified_seconds_to_answers": ready,
         "columns_and_rows": verified["sha256"],
         "tables": verified["count"],
@@ -524,6 +539,7 @@ def scenario(s, args, report, work):
             old,
             command,
             report["later_operation"],
+            s,
         )
     finally:
         target.stop()

@@ -1,0 +1,885 @@
+"""Run one or several isolated acceptance groups on the installed Git pair."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zipfile import ZipFile
+
+RC = Path(__file__).resolve().parent
+RESEARCH = RC.parents[3]
+PYTHON = "Scripts/python.exe" if os.name == "nt" else "bin/python"
+CORE = (
+    "components",
+    "emission",
+    "integrity",
+    "demo",
+    "full",
+    "replay",
+    "upgrade",
+    "regression",
+    "reverse",
+)
+EXTRA = (
+    "sources",
+    "extensions",
+    "relations",
+    "studio",
+    "directus",
+    "capacity",
+    "diagnostics",
+)
+
+
+def need(condition, description):
+    if not condition:
+        raise RuntimeError(description)
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, data):
+    text = json.dumps(
+        data, ensure_ascii=False, indent=2, allow_nan=False, sort_keys=True
+    )
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
+def git(path, *args):
+    return subprocess.check_output(["git", "-C", path, *args], text=True).strip()
+
+
+def require_checkout(root, version):
+    need(
+        git(root, "rev-parse", "HEAD") == version, "Checkout differs from installation"
+    )
+    need(not git(root, "status", "--porcelain"), "Use a clean checkout")
+
+
+def check_package(python, archive, env, source):
+    code = "import andromeda_db2 as a,pathlib;print(pathlib.Path(a.__file__).resolve().parent)"
+    folder = Path(
+        subprocess.check_output(
+            [python, "-I", "-X", "utf8", "-c", code], env=env, encoding="utf-8"
+        ).strip()
+    )
+    need(folder.parent.name == "site-packages", "The SDK must be installed as a wheel")
+    with ZipFile(archive) as distribution:
+        members = {n for n in distribution.namelist() if n.startswith("andromeda_db2/")}
+        inputs = {
+            f.relative_to(source).as_posix(): f
+            for f in (source / "andromeda_db2").rglob("*")
+            if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"
+        }
+        need(
+            set(inputs) == members
+            and all(
+                path.read_bytes().replace(b"\r\n", b"\n") == distribution.read(name)
+                for name, path in inputs.items()
+            ),
+            "Wheel does not reproduce the checkout",
+        )
+        files = {
+            f.relative_to(folder.parent).as_posix()
+            for f in folder.rglob("*")
+            if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"
+        }
+        need(
+            members == files
+            and all(
+                distribution.read(n) == (folder.parent / n).read_bytes()
+                for n in members
+            ),
+            "Installed package differs from the built wheel",
+        )
+
+
+class Acceptance:
+    def __init__(self, args):
+        self.args = args
+        self.p = args.product.resolve(strict=True)
+        self.server = self.p / "backend"
+        self.web = self.p / "frontend"
+        self.py = self.server / ".venv" / PYTHON
+        self.lab = args.setup / "lab" / PYTHON
+        self.out = args.out
+        need(
+            not self.out.exists()
+            and not any((d / ".git").exists() for d in self.out.parents),
+            "Choose a new private report directory outside Git",
+        )
+        info = read(args.setup / "installation.json")
+        self.info = {
+            k: info[k]
+            for k in (
+                "product",
+                "research",
+                "wheel",
+                "sdk",
+                "postgres",
+                "npm",
+                "node",
+                "uv",
+            )
+        }
+        self.assert_checkout()
+        for key, path in (
+            ("uv_lock_sha256", self.server / "uv.lock"),
+            ("npm_lock_sha256", self.web / "package-lock.json"),
+            ("research_lock_sha256", RC / "requirements.txt"),
+        ):
+            need(digest(path) == info[key], "Dependency lock changed")
+        archive = args.setup / "distribution" / info["wheel"]["wheel"]
+        need(
+            digest(archive) == info["wheel"]["sha256"] and info["wheel"]["builds"] == 2,
+            "Wheel differs from the reproducible build",
+        )
+        self.env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.upper().startswith(
+                (
+                    "PG",
+                    "ANDROMEDA_",
+                    "VITE_",
+                    "PYTHON",
+                    "PYTEST",
+                    "ACADEMIC_DATA_",
+                    "DATABASE_URL",
+                    "PROF_TEST_",
+                    "API_PROXY_",
+                    "SEO_API_ORIGIN",
+                    "DB2_",
+                    "UV_PROJECT_",
+                    "VIRTUAL_ENV",
+                )
+            )
+        }
+        self.env.update(
+            PYTHONDONTWRITEBYTECODE="1",
+            PYTHONUTF8="1",
+            UV_NO_PROGRESS="1",
+            ANDROMEDA_DB2_PG_BIN=str(
+                Path(os.environ["ANDROMEDA_DB2_PG_BIN"]).resolve(strict=True)
+            ),
+        )
+        for interpreter in [self.py, self.lab]:
+            check_package(interpreter, archive, self.env, self.server / "db_v2")
+        self.out.mkdir(parents=True, mode=0o700)
+        self.tmp = self.out / "tmp"
+        self.tmp.mkdir()
+        self.env["ANDROMEDA_DB2_TMP"] = str(self.tmp)
+        self.info.update(status="RUNNING", steps=[], jobs=[], external_conditions={})
+        self.save()
+
+    def save(self):
+        save(self.out / "run.json", self.info)
+
+    def assert_checkout(self):
+        for path, key in ((self.p, "product"), (RESEARCH, "research")):
+            require_checkout(path, self.info[key])
+
+    def run(self, label, *cmd, cwd=None, env=None, as_json=False):
+        print(label, flush=True)
+        name = label + (".json" if as_json else ".log")
+        begin = time.perf_counter()
+        if not Path(cmd[0]).is_absolute():
+            cmd = (shutil.which(cmd[0]) or cmd[0], *cmd[1:])
+        job = {"name": label, "status": "FAIL"}
+        self.info["jobs"].append(job)
+        self.save()
+        with (
+            (self.out / name).open("xb") as log,
+            (self.out / (label + ".stderr")).open("xb") as err,
+        ):
+            proc = subprocess.run(
+                [str(x) for x in cmd],
+                cwd=cwd or self.out,
+                env={**self.env, **(env or {})},
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=err,
+                timeout=28800,
+                check=False,
+            )
+        job.update(
+            exit=proc.returncode,
+            seconds=round(time.perf_counter() - begin, 3),
+            sha256=digest(self.out / name),
+        )
+        self.save()
+        need(
+            not proc.returncode, "Failed " + label + " (see its private log and stderr)"
+        )
+        if as_json:
+            data = read(self.out / name)
+            conditions = self.info["external_conditions"]
+            if label == "directus":
+                rules = data["granular_permissions"]
+                need(set(rules) == {"rows", "fields"}, "Missing Directus policy probes")
+                for kind, rule in rules.items():
+                    need(
+                        rule["status"] in ("PASS", "BLOCKED"),
+                        "Directus policy check failed",
+                    )
+                    conditions["directus_" + kind] = rule["status"]
+            if label == "estimate":
+                need(
+                    data["comparison"]["total_cost_status"] == "PARTIAL",
+                    "Expected scoped cost estimate",
+                )
+                conditions["total_cost"] = data["comparison"]["total_cost_status"]
+            if label == "ex09":
+                need(
+                    data["participants"] == 0 and data["human_trial"] == "BLOCKED",
+                    "Automated trials cannot substitute for participants",
+                )
+                conditions["human_editors"] = data["human_trial"]
+                conditions["S19"] = data["S19"]
+        job["status"] = "PASS"
+        self.save()
+
+    def raw(self):
+        need(self.args.corpus, "Specify --corpus")
+        return [
+            "--raw",
+            self.args.corpus / "raw",
+            "--holdout",
+            self.args.corpus / "holdout",
+        ]
+
+    def scenario(self, full):
+        key = "full" if full else "demo"
+        self.run(
+            key,
+            self.py,
+            "-B",
+            RC / "operations.py",
+            "--product",
+            self.p,
+            "--out",
+            self.out / key,
+            *(self.raw() if full else []),
+        )
+        data = read(self.out / key / "operations.json")
+        need(
+            data["status"] == "PASS"
+            and data["revision"] == "0026_compat"
+            and data["sdk"] == self.info["sdk"]
+            and data["initial"]["programs"] == (40 if full else 8)
+            and data["recovery"]["tables"] == data["resupply"]["tables"] == 179
+            and data["warm_http"]["errors"] == 0
+            and data["warm_http"]["unique_requests"] == 840,
+            "Incomplete end-to-end report",
+        )
+        timings = data["warm_http"]["operations"]
+        for operation, limit in (
+            ("card", 300),
+            ("search", 500),
+            ("compare", 800),
+            ("v1_search", 500),
+        ):
+            for metric in ("p95_ms", "p99_ms"):
+                value = timings[operation][metric]
+                need(
+                    0 < value <= limit,
+                    f"HTTP latency budget exceeded for {operation} {metric}",
+                )
+
+    def emission(self):
+        for label in ["emission", "privacy"]:
+            self.run(
+                label,
+                self.py,
+                "-B",
+                RC / (label + ".py"),
+                "--product",
+                self.p,
+                as_json=True,
+            )
+
+    def integrity(self):
+        required = {
+            "recheck": (
+                "current unchanged True",
+                "rollback locator row 17 decision row 17",
+                "blank correction rejected invalid_publication",
+                "two scopes rejected quarantined_extract",
+                "level quarantine unknown_education_level",
+                "portal.delivery 1",
+                "prv.observation 0",
+                "prg.program_version 0",
+                "parallel direction activation rejected 422",
+                "parallel rebind quarantined academic_scope",
+                "stale direction refused and history unchanged",
+                "direction latest True issue None",
+                "direction count 1",
+                "offset-time, late update, two owners, race, revoke, replay and history OK",
+                "compat exact item 1 get returned None False",
+                "post-withdraw replayed True",
+                "post-withdraw unavailable",
+            ),
+            "finalcheck": (
+                "before allowed accepted academic_scope",
+                "after allowed accepted academic_scope",
+                "december refused academic_scope academic_scope",
+                "jan refused academic_scope academic_scope",
+                "undated refused academic_scope accepted",
+                "independent refused academic_scope academic_scope",
+                "missingyear refused academic_scope accepted",
+                "explicit undated successor selected by academic model [(True,)]",
+                "partial refused academic_scope accepted",
+            ),
+        }
+        for script, expected in required.items():
+            label = "catalog-" + script
+            self.run(
+                label,
+                self.py,
+                "-I",
+                "-X",
+                "utf8",
+                "-B",
+                RC / "independent/review4" / (script + ".py"),
+                cwd=self.p,
+            )
+            lines = (
+                (self.out / (label + ".log")).read_text(encoding="utf-8").splitlines()
+            )
+            need(
+                all(lines.count(text) == 1 for text in expected),
+                "Review counterexample failed " + script,
+            )
+        self.info["catalog_assertions"] = sum(map(len, required.values()))
+
+    def demo(self):
+        self.scenario(False)
+
+    def full(self):
+        self.scenario(True)
+
+    def regress(self, reverse):
+        key = "reverse" if reverse else "regression"
+        self.run(
+            key,
+            self.lab,
+            "-B",
+            RC / "regression.py",
+            "--product",
+            self.p,
+            "--out",
+            self.out / key,
+            *self.raw(),
+            "--groups",
+            self.args.groups,
+            *(["--reverse"] if reverse else []),
+        )
+        report = read(self.out / key / "report.json")
+        need(
+            report["tables"] == 179
+            and report["sdk"] == self.info["sdk"]
+            and report["modules"] >= 83
+            and (("reversed" in report) == reverse),
+            "Partial group",
+        )
+        second = self.out / ("regression" if reverse else "reverse") / "report.json"
+        if second.exists():
+            other = read(second)
+            for name in (
+                "tests",
+                "tables",
+                "sdk",
+                "postgres",
+                "semantic",
+                "modules",
+                "table_names",
+            ):
+                need(
+                    report[name] == other[name],
+                    "Different regression outcomes in " + name,
+                )
+            self.info["both_orders_match"] = True
+
+    def regression(self):
+        self.regress(False)
+
+    def reverse(self):
+        self.regress(True)
+
+    def replay(self):
+        self.run(
+            "shadow",
+            self.py,
+            "-B",
+            RC / "api/replay.py",
+            "--backend",
+            self.server,
+            "--out",
+            self.out / "shadow",
+            cwd=self.server,
+        )
+        self.run(
+            "mapper",
+            self.py,
+            "-B",
+            RC / "api/mapper.py",
+            "--out",
+            self.out / "mapper",
+            cwd=self.server,
+        )
+
+    def upgrade(self):
+        self.run(
+            "upgrade",
+            self.py,
+            "-B",
+            RC / "upgrade/upgrade.py",
+            "--product",
+            self.p,
+            "--out",
+            self.out / "upgrade",
+        )
+        self.run(
+            "verify-upgrade",
+            self.py,
+            "-B",
+            RC / "upgrade/check.py",
+            self.out / "upgrade",
+        )
+
+    def components(self):
+        self.run("lint-python", self.py, "-m", "ruff", "check", ".", cwd=self.server)
+        self.run(
+            "openapi-v1",
+            self.py,
+            "-B",
+            self.web / "scripts/export_openapi.py",
+            "--check",
+            cwd=self.server,
+        )
+        self.run(
+            "pytest",
+            self.py,
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "--tb=short",
+            "-m",
+            "not integration",
+            "--junitxml",
+            self.out / "backend.xml",
+            cwd=self.server,
+        )
+        root = ET.parse(self.out / "backend.xml").getroot()
+        self.info["pytest"] = {
+            key: len(root.findall(".//" + key))
+            for key in ["testcase", "skipped", "failure", "error"]
+        }
+        self.info["pytest"]["skips"] = [
+            case.attrib["name"]
+            for case in root.iter("testcase")
+            if case.find("skipped") is not None
+        ]
+        webenv = {
+            "VITE_ANDROMEDA_DB2": "1",
+            "API_PROXY_TARGET": "http://127.0.0.1:8181",
+            "SEO_API_ORIGIN": "http://127.0.0.1:8181",
+        }
+        for label in ["api:db2:check", "lint", "typecheck"]:
+            self.run(
+                label.replace(":", "-"), "npm", "run", label, cwd=self.web, env=webenv
+            )
+        for label, env in [
+            ("web-default", {"VITE_ANDROMEDA_DB2": "0"}),
+            ("web-db2", webenv),
+        ]:
+            self.run(
+                label,
+                "npm",
+                "test",
+                "--",
+                "--maxWorkers=2",
+                "--reporter=json",
+                "--outputFile",
+                self.out / (label + "-tests.json"),
+                cwd=self.web,
+                env=env,
+            )
+            data = read(self.out / (label + "-tests.json"))
+            self.info[label] = {
+                k: data.get(k)
+                for k in (
+                    "numTotalTests",
+                    "numPassedTests",
+                    "numFailedTests",
+                    "numPendingTests",
+                    "numTodoTests",
+                )
+            }
+            need(data["success"] and data["numTotalTests"] > 0, "Vitest result missing")
+        self.run(
+            "viewer-unit",
+            self.py,
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            RC / "directus/test_viewer.py",
+            cwd=self.server,
+        )
+        self.run("sources-unit", self.lab, "-B", RC / "data/test_sources.py")
+
+    def sources(self):
+        raw = self.raw()
+        need(self.args.adm7 and self.args.adm10, "Use both admission snapshots")
+        reg = ["--adm7", self.args.adm7, "--adm10", self.args.adm10]
+        d = RC / "data"
+        campaigns = self.args.corpus / "campaigns"
+        for label, script, params in [
+            ("byte-evidence", "verify_sources.py", ["--product", self.p, *raw, *reg]),
+            ("coordinates", "coordinates.py", raw),
+            ("admissions", "replay_admission.py", ["--product", self.p, *reg]),
+            ("polytechnic", "polytechnic.py", ["--campaigns", campaigns]),
+            ("onboard", "onboard.py", ["--campaigns", campaigns, "--tmp", self.tmp]),
+        ]:
+            self.run(
+                label,
+                self.lab,
+                "-B",
+                d / script,
+                *params,
+                "--out",
+                self.out / (label + ".json"),
+            )
+        self.run(
+            "second-review",
+            self.py,
+            "-B",
+            RC / "independent/current_probe.py",
+            d,
+            campaigns,
+        )
+        self.run(
+            "sources-review",
+            self.py,
+            "-B",
+            RC / "independent/proof-3/sources.py",
+            d,
+            self.args.corpus,
+        )
+        self.run(
+            "source-pack",
+            self.lab,
+            "-B",
+            d / "acquire.py",
+            "--research",
+            "--campaigns",
+            "--from-raw",
+            self.args.corpus / "raw",
+            "--from-holdout",
+            self.args.corpus / "holdout",
+            "--from-campaigns",
+            campaigns,
+            "--out",
+            self.out / "checked-sources",
+        )
+
+    def extensions(self):
+        a = self.args
+        need(
+            a.documents and a.museum and a.etu and a.tver,
+            "Provide --documents, --museum, --etu and --tver",
+        )
+        d = RC / "data"
+        self.run(
+            "museum",
+            self.lab,
+            "-B",
+            d / "extension/run.py",
+            "--product",
+            self.p,
+            "--original",
+            a.museum,
+            "--tmp",
+            self.tmp,
+            "--out",
+            self.out / "museum.json",
+        )
+        self.run(
+            "followup",
+            self.lab,
+            "-B",
+            d / "followup/review.py",
+            "--corpus",
+            a.documents,
+            "--out",
+            self.out / "followup.json",
+        )
+        self.run(
+            "joint",
+            self.lab,
+            "-B",
+            d / "followup/joint.py",
+            "--product",
+            self.p,
+            "--original",
+            a.documents / "cde.pdf",
+            "--with-plans",
+            a.documents,
+            "--estimates",
+            "--tmp",
+            self.tmp,
+            "--out",
+            self.out / "joint.json",
+        )
+        self.run(
+            "etu",
+            self.py,
+            "-B",
+            d / "etu/run.py",
+            "--corpus",
+            a.etu,
+            "--out",
+            self.out / "etu.json",
+        )
+
+        controls = d / "tver-control"
+        self.run(
+            "tver-reads",
+            self.py,
+            "-B",
+            controls / "compare.py",
+            "--corpus",
+            a.tver,
+            "--out",
+            self.out / "tver-agreement.json",
+        )
+        need(
+            read(self.out / "tver-agreement.json") == read(controls / "agreement.json"),
+            "Tver control drift",
+        )
+        self.run(
+            "tver",
+            self.py,
+            "-B",
+            d / "tver/run.py",
+            "--corpus",
+            a.tver,
+            "--out",
+            self.out / "tver.json",
+        )
+        self.run(
+            "tver-ui",
+            self.py,
+            "-B",
+            controls / "application.py",
+            "--corpus",
+            a.tver,
+            "--product",
+            self.p,
+            "--out",
+            self.out / "tver-application",
+            "--build",
+        )
+
+    def relations(self):
+        self.run("relations", self.py, "-B", RC / "relations/check.py", as_json=True)
+        self.run(
+            "editor", self.py, "-B", RC / "relations/editor.py", self.web, as_json=True
+        )
+
+        self.run(
+            "ex09", self.py, "-B", RC / "relations/ex09.py", self.web, as_json=True
+        )
+
+    def studio(self):
+        path = self.out / "private-studio"
+        studio = path / PYTHON
+        self.run("studio-env", "uv", "venv", "--python", "3.11", path)
+        self.run(
+            "studio-install",
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            studio,
+            "--require-hashes",
+            "-r",
+            self.server / "services/sqladmin/requirements.txt",
+        )
+        self.run(
+            "studio-httpx",
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            studio,
+            "--require-hashes",
+            "--no-deps",
+            "-r",
+            RC / "api/studio-httpx.txt",
+        )
+        self.run("studio-pins", "uv", "pip", "check", "--python", studio)
+        self.run(
+            "site-text", studio, "-B", RC / "api/studio.py", "--backend", self.server
+        )
+        home = self.out / "private-home"
+        sandbox = [self.py, "-B", "-m", "andromeda_db2.sandbox", "--home", home]
+        try:
+            self.run(
+                "create", *sandbox, "init", "--product", self.p, "--research", RESEARCH
+            )
+            self.run("verify", *sandbox, "verify")
+            self.run(
+                "site-build",
+                "npm",
+                "run",
+                "build",
+                cwd=self.web,
+                env={
+                    "VITE_ANDROMEDA_DB2": "1",
+                    "API_PROXY_TARGET": "http://127.0.0.1:8181",
+                    "SEO_API_ORIGIN": "http://127.0.0.1:8181",
+                },
+            )
+            self.run(
+                "studio-browser",
+                self.py,
+                "-B",
+                RC / "api/studio_browser.py",
+                "--home",
+                home,
+                "--product",
+                self.p,
+                "--studio-python",
+                studio,
+            )
+        finally:
+            if (home / "private.json").exists():
+                self.run("stop", *sandbox, "stop")
+
+    def directus(self):
+        self.run(
+            "viewer", self.py, "-B", RC / "directus/test_viewer.py", cwd=self.server
+        )
+        self.run(
+            "directus",
+            self.py,
+            "-B",
+            RC / "directus/runtime.py",
+            cwd=self.server,
+            as_json=True,
+        )
+
+    def diagnostics(self):
+        for folder in ["s15", "http_matrix"]:
+            self.run(
+                folder + "-check", self.py, "-B", RC / folder / "check.py", cwd=RESEARCH
+            )
+
+    def capacity(self):
+        sizes = (2, 5, 10, 30)
+        for size in sizes:
+            self.run(
+                "scale-" + str(size),
+                self.py,
+                "-B",
+                RC / "scale/bench.py",
+                "--universities",
+                size,
+                "--repeats",
+                "100",
+                as_json=True,
+            )
+        self.run("batches", self.py, "-B", RC / "cost/measure.py", as_json=True)
+        self.run(
+            "estimate",
+            self.py,
+            "-B",
+            RC / "cost/estimate.py",
+            self.out / "batches.json",
+            *[self.out / ("scale-" + str(n) + ".json") for n in sizes],
+            as_json=True,
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in (
+        "product",
+        "setup",
+        "out",
+        "corpus",
+        "adm7",
+        "adm10",
+        "documents",
+        "museum",
+        "etu",
+        "tver",
+    ):
+        parser.add_argument(
+            "--" + name,
+            type=lambda s: Path(s).resolve(),
+            required=name in ("product", "setup", "out"),
+        )
+    parser.add_argument("--groups", type=int, choices=(1, 2, 3, 4), default=3)
+    parser.add_argument(
+        "--step",
+        choices=(*CORE, *EXTRA, "core", "all"),
+        action="append",
+        help="Default demo. 'all' excludes the two multi-hour load runs.",
+    )
+    args = parser.parse_args()
+    need(__debug__, "Do not disable assertions")
+    selection = []
+    for group in args.step or ["demo"]:
+        selection.extend(
+            CORE + EXTRA if group == "all" else CORE if group == "core" else (group,)
+        )
+    test = Acceptance(args)
+    started = time.perf_counter()
+    passed = False
+    try:
+        for step in dict.fromkeys(selection):
+            getattr(test, step)()
+            test.assert_checkout()
+            test.info["steps"].append(step)
+            test.save()
+        passed = True
+    finally:
+        test.info.update(
+            status=(
+                "PARTIAL"
+                if any(v != "PASS" for v in test.info["external_conditions"].values())
+                else "PASS"
+            )
+            if passed
+            else "FAIL",
+            execution="PASS" if passed else "FAIL",
+            seconds=round(time.perf_counter() - started, 3),
+        )
+        test.save()
+    print(test.info["status"], ", ".join(test.info["steps"]))
+
+
+if __name__ == "__main__":
+    main()

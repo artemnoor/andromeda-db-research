@@ -14,7 +14,7 @@ from uuid import NAMESPACE_DNS, UUID, uuid5
 
 from andromeda_api.application.compat_import import publish_bundle
 from andromeda_db2.adapters import bmstu
-from andromeda_db2.catalog_intake import AcademicBinder, canonical
+from andromeda_db2.catalog_intake import AcademicBinder, QuarantinedExtract, canonical
 from andromeda_db2.curriculum import BinarySource, CurriculumClient
 from andromeda_db2.portal import Portal
 from andromeda_db2.sandbox import Sandbox, need
@@ -196,16 +196,20 @@ def publish_cards(s,conns,programs,originals):
         def client(name):
             return CurriculumClient(conns[name],tokens[name],o)
         rows=[c for c in programs if c["organization"]==slug]
-        cards=AcademicBinder(o,conns["importer"],conns["reviewer"],conns["editor"],tokens).bind(
-            rows,existing_owner=slug=="bm")
+        binder=AcademicBinder(o,conns["importer"],conns["reviewer"],conns["editor"],tokens)
         if slug=="bm":
             # The bundle carries a long official name. Register the reviewed
-            # local display designation as such, never overwrite the official one.
-            first=cards[0]
+            # local display designation before validating the existing owner.
+            # Both evidence and the designation command have stable receipts.
+            first=min(rows,key=lambda r:r["id"])
+            observation,decision=binder.evidence(first)
             conns["editor"].execute("""SELECT core.add_designation(%s,%s,'organization',%s,%s,
                 'short','ru',NULL,NULL,false,false,'active',NULL,%s,%s,%s)""",(
-                    tokens["editor"],o,o,first["university"],first["observation_id"],
-                    first["academic_decision_id"],"rc:short:"+first["observation_id"]))
+                    tokens["editor"],o,o,first["university"],observation,decision,"rc:short:"+str(observation)))
+        try:
+            cards=binder.bind(rows,existing_owner=slug=="bm")
+        except QuarantinedExtract as error:
+            raise RuntimeError(f"Quarantine {slug}: {error.receipt['issue']}") from None
         if originals is not None:
             events=originals.publish(slug,client("importer"),cards)
         elif slug=="nn":

@@ -129,7 +129,7 @@ def run(args):
         (
             "product-corpus",
             "-O",
-            LAB / "product_validation.py",
+            HERE / "observe_stress.py",
             "--product",
             product,
             "--raw",
@@ -148,9 +148,10 @@ def run(args):
         name, *params = job
         start = time.perf_counter()
         child_env = env.copy()
-        if args.reverse and name in ("research", "product-tests"):
+        if name in ("research", "product-tests"):
             child_env.update(
-                PYTHONPATH=str(HERE / "order"), PYTEST_ADDOPTS="-p rc_order"
+                PYTHONPATH=str(HERE / "order"),
+                PYTEST_ADDOPTS="-p rc_wheel" + (" -p rc_order" if args.reverse else ""),
             )
         with (out / (name + ".log")).open("wb") as stream:
             rc = subprocess.run(
@@ -176,7 +177,31 @@ def run(args):
         statuses.append(future.result())
     require(not any(statuses), "See individual private logs and statuses")
     output = summary(out)
-    require(output["tables"] >= 177, "Missing application tables")
+    tables = json.loads((out / "table-comparisons.json").read_bytes())
+    require(
+        output["tables"] == len(tables["tables"]) == 179
+        and len(tables["comparisons"]) == 27,
+        "Missing application tables",
+    )
+    output["table_names"] = tables["tables"]
+    origins = [
+        json.loads(p.read_bytes())
+        for p in sorted((out / "product-tests").glob("group-*/pytest.sdk.json"))
+    ]
+    research_sdk = json.loads((out / "research.sdk.json").read_bytes())
+    require(
+        len(origins) == args.groups
+        and sum(x["collected"] for x in origins) == output["tests"]["product"]["total"]
+        and research_sdk["collected"] == output["tests"]["research"]["total"]
+        and all(
+            x["sdk"] == "0.4.0rc1"
+            and x["exitstatus"] == 0
+            and x["origin"] == "site-packages"
+            for x in [*origins, research_sdk]
+        ),
+        "Incomplete wheel origin checks",
+    )
+    output["sdk_imports"] = {"groups": origins, "research": research_sdk}
     if args.reverse:
         groups = [
             json.loads(path.read_bytes())
