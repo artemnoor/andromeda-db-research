@@ -1,0 +1,32 @@
+kind = "ext_etu_places"
+version = 1
+channel = "etu_places_observations"
+
+[fields.intake]
+type = "reference"
+target = "implementation"
+evidence = "row"
+
+[fields.scope]
+type = "enum"
+values = ["direction"]
+
+[fields.budget]
+type = "integer"
+min = 0
+
+[fields.paid]
+type = "integer"
+min = 0
+
+[fields.special]
+type = "integer"
+min = 0
+
+[fields.separate]
+type = "integer"
+min = 0
+
+[fields.target]
+type = "integer"
+min = 0

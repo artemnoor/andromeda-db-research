@@ -1,0 +1,351 @@
+{
+  "final_cohorts": [
+    2025,
+    2026
+  ],
+  "synthetic_first_draft_replayed": "invalid_route",
+  "deliveries": [
+    {
+      "year": 2025,
+      "receipt": {
+        "batch": "62eb5d46-fbe4-5f60-bd69-32c40b96d2c2",
+        "document": "a293e969-96b4-4b37-a46d-5d6a70b0ebb1",
+        "edition": "14c7e25a-ded8-47b8-9f1c-e281a14a01de",
+        "curriculum_release": "b08e3063-ced8-40da-b909-88b3c305267e",
+        "release": "fa49c9fc-09e3-4d6a-af51-cf2c30c63f64",
+        "manifest_sha256": "8c961eee1324307138ab3d9472e221b57e75e4c492aeceaabcacff4fb9cb6246"
+      },
+      "metrics": {
+        "rows": 77,
+        "indexed": 69,
+        "subtotals": 9,
+        "items": 60,
+        "counted_with_optional": 53,
+        "terms": 98,
+        "controls": 102,
+        "known_quantities": 565,
+        "blank_credits": 16,
+        "blocks": {
+          "Б1": {
+            "credits": 207,
+            "academic_hours": 7780
+          },
+          "Б2": {
+            "credits": 24,
+            "academic_hours": 864
+          },
+          "Б3": {
+            "credits": 9,
+            "academic_hours": 324
+          },
+          "ФТД": {
+            "credits": 4,
+            "academic_hours": 144
+          }
+        },
+        "main": {
+          "credits": 240,
+          "academic_hours": 8968
+        }
+      },
+      "replayed": true,
+      "profile_alignment": {
+        "lines": [
+          402,
+          414,
+          426
+        ],
+        "link_count": 61,
+        "exact": 52,
+        "differing_links": [
+          "Научно-исследовательская работа (производственная)",
+          "Технологическая (проектно-технологическая) практика (производственная)",
+          "Технологическая (проектно-технологическая) практика (учебная)",
+          "Выполнение и защита ВКР",
+          "Подготовка к сдаче и сдача ГЭ",
+          "Методы программирования_2025",
+          "Набор и верстка в системе LATEX",
+          "Обучение служением технологии создания социального проекта",
+          "Методы программирования_2026"
+        ],
+        "differing_pdf": [
+          "Методы программирования",
+          "Набор и верстка в LaTeX",
+          "Технологическая (проектно-технологическая) практика",
+          "Технологическая (проектно-технологическая) практика",
+          "Научно-исследовательская работа",
+          "Подготовка к сдаче и сдача государственного экзамена",
+          "Выполнение и защита выпускной квалификационной работы",
+          "Обучение служением: технологии создания социального проекта"
+        ]
+      },
+      "item_sha256": "9c90e26151a83882e217f62465a6db445d07b8c56f9fb795af082ac374a16dc2",
+      "installed_cards": 1,
+      "groups": {
+        "Б1.В.ДВ.01": 4,
+        "Б1.В.ДВ.02": 2,
+        "Б1.О.ДВ.01": 4
+      },
+      "public_sha256": "086729463df8e8b387a00e0b0b9f14c581ca17494a58ec5d5e458db90102e299",
+      "passed_rows": 60,
+      "seconds": 2.168
+    },
+    {
+      "year": 2026,
+      "receipt": {
+        "batch": "ca64dcda-77ae-573f-9fab-e345b1fce017",
+        "document": "d8dfbc41-c27a-4760-97cf-69396c9393ae",
+        "edition": "80ef918f-9336-4981-9cb9-46e42eefaee0",
+        "curriculum_release": "3a8a0969-bfcb-4c1b-89a5-4a8aa2e57f35",
+        "release": "9fb83c6d-8441-49cc-907e-8867b48565a2",
+        "manifest_sha256": "68e76f9e5c41fc2bcc1b91d327d0f2e7f5e74ec3e30ee7edc36a1f4a1bbbd3e0"
+      },
+      "metrics": {
+        "rows": 77,
+        "indexed": 69,
+        "subtotals": 9,
+        "items": 60,
+        "counted_with_optional": 53,
+        "terms": 98,
+        "controls": 102,
+        "known_quantities": 565,
+        "blank_credits": 16,
+        "blocks": {
+          "Б1": {
+            "credits": 207,
+            "academic_hours": 7780
+          },
+          "Б2": {
+            "credits": 24,
+            "academic_hours": 864
+          },
+          "Б3": {
+            "credits": 9,
+            "academic_hours": 324
+          },
+          "ФТД": {
+            "credits": 4,
+            "academic_hours": 144
+          }
+        },
+        "main": {
+          "credits": 240,
+          "academic_hours": 8968
+        }
+      },
+      "replayed": true,
+      "profile_alignment": {
+        "lines": [
+          402,
+          414,
+          426
+        ],
+        "link_count": 61,
+        "exact": 52,
+        "differing_links": [
+          "Научно-исследовательская работа (производственная)",
+          "Технологическая (проектно-технологическая) практика (производственная)",
+          "Технологическая (проектно-технологическая) практика (учебная)",
+          "Выполнение и защита ВКР",
+          "Подготовка к сдаче и сдача ГЭ",
+          "Методы программирования_2025",
+          "Набор и верстка в системе LATEX",
+          "Обучение служением технологии создания социального проекта",
+          "Методы программирования_2026"
+        ],
+        "differing_pdf": [
+          "Методы программирования",
+          "Набор и верстка в LaTeX",
+          "Технологическая (проектно-технологическая) практика",
+          "Технологическая (проектно-технологическая) практика",
+          "Научно-исследовательская работа",
+          "Подготовка к сдаче и сдача государственного экзамена",
+          "Выполнение и защита выпускной квалификационной работы",
+          "Обучение служением: технологии создания социального проекта"
+        ]
+      },
+      "item_sha256": "9c90e26151a83882e217f62465a6db445d07b8c56f9fb795af082ac374a16dc2",
+      "installed_cards": 2,
+      "groups": {
+        "Б1.В.ДВ.01": 4,
+        "Б1.В.ДВ.02": 2,
+        "Б1.О.ДВ.01": 4
+      },
+      "public_sha256": "8f5ae1821dae20e8f2ba86760e6b8c6636d80ffc43da0590b4b168ae26f260c0",
+      "passed_rows": 60,
+      "seconds": 2.101
+    }
+  ],
+  "restart": true,
+  "history": true,
+  "future_in_past": "program_not_found",
+  "public_history": "permission_denied",
+  "stale": "stale_release",
+  "competence_changes": {
+    "Б1.О.03": [
+      "ОПК-3.1; ОПК-3.2; ОПК-3.3; ПК-9.1",
+      "ОПК-3.1; ОПК-3.2; ОПК-3.3; ОПК-5.1; ОПК-5.2; ОПК-5.3; ПК-9.1"
+    ],
+    "Б1.О.03.08": [
+      "ОПК-2.1; ОПК-2.2; ОПК-2.3",
+      "ОПК-2.1; ОПК-2.2; ОПК-2.3; ОПК-5.1; ОПК-5.2; ОПК-5.3"
+    ]
+  },
+  "selection_per_cohort": {
+    "unknown": 2,
+    "invalid": 1,
+    "career_claims": 0
+  },
+  "exams": [
+    {
+      "slot": 1,
+      "basis": "ЕГЭ",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 40,
+      "subject": "Русский язык",
+      "applicability": "documented",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 1,
+      "basis": "ВИ, проводимое организацией самостоятельно",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 40,
+      "subject": "Русский язык",
+      "applicability": "limited",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 2,
+      "basis": "ЕГЭ",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 40,
+      "subject": "Математика",
+      "applicability": "documented",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 2,
+      "basis": "ВИ, проводимое организацией самостоятельно",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 40,
+      "subject": "Математика",
+      "applicability": "limited",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 3,
+      "basis": "ЕГЭ",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 46,
+      "subject": "Информатика и ИКТ",
+      "applicability": "documented",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 3,
+      "basis": "ВИ, проводимое организацией самостоятельно",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 46,
+      "subject": "Информатика и ИКТ",
+      "applicability": "limited",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 3,
+      "basis": "ЕГЭ",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 41,
+      "subject": "Физика",
+      "applicability": "documented",
+      "minimum_state": "known"
+    },
+    {
+      "slot": 3,
+      "basis": "ВИ, проводимое организацией самостоятельно",
+      "funding": "Основные места, платные места, целевая, особая и отдельная квоты",
+      "minimum": 41,
+      "subject": "Физика",
+      "applicability": "limited",
+      "minimum_state": "known"
+    }
+  ],
+  "schema": "0026_compat",
+  "sources": {
+    "bachelor.html": {
+      "id": "tversu-bachelor.html",
+      "observed_at": "2026-12-26T18:17:56+00:00",
+      "url": "https://tversu.ru/abitur/bachelor/",
+      "sha256": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e"
+    },
+    "catalog.html": {
+      "id": "tversu-catalog.html",
+      "observed_at": "2026-12-26T18:17:56+00:00",
+      "url": "https://tversu.ru/programs/187",
+      "sha256": "11831ae4e09f091a9e0b910defa46c87205b8880e130f5628e3e39f50b107364"
+    },
+    "plan2025.pdf": {
+      "id": "tversu-plan2025.pdf",
+      "observed_at": "2026-12-26T18:17:56+00:00",
+      "url": "https://tversu.ru/sveden/files/vir/01.03.02_PMiI_IIiAD_2025.plx(1).pdf",
+      "sha256": "5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9"
+    },
+    "plan2026.pdf": {
+      "id": "tversu-plan2026.pdf",
+      "observed_at": "2026-12-26T18:17:56+00:00",
+      "url": "https://tversu.ru/sveden/files/ziq/01.03.02_PMiI_IIiAD_2026.plx.pdf",
+      "sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18"
+    },
+    "profile.html": {
+      "id": "tversu-profile.html",
+      "observed_at": "2026-12-26T18:17:56+00:00",
+      "url": "https://tversu.ru/sveden/education/programs/iskusstvennyy-intellekt-i-analiz-dannyh-01.03.02.html",
+      "sha256": "9327f451ee479525a1784a2b8dadd736b63b441ff911bd1cdfa8eb4f08902f16"
+    }
+  },
+  "admission": {
+    "seats": {
+      "total": 37,
+      "budget": 33,
+      "regular": 26,
+      "target": 1,
+      "special": 3,
+      "separate": 3,
+      "paid": 4
+    },
+    "annual_rub": 160000,
+    "exam_rows": 8,
+    "duplicate_rows": 8,
+    "catalog_undated": {
+      "lines": [
+        502,
+        549
+      ],
+      "facts": {
+        "Форма обучения": "Очная",
+        "Срок обучения": "4 года",
+        "Бюджетных мест": "26",
+        "Платных мест": "4",
+        "Стоимость в год": "160 000 ₽",
+        "Проходной балл прошлого года": "213"
+      },
+      "exams": [
+        "Русский язык 40",
+        "Профильная математика 40",
+        "Информатика 46 или Физика 41"
+      ]
+    },
+    "profile_lines": [
+      324,
+      350,
+      378
+    ],
+    "campaign": 2026
+  },
+  "packages": {
+    "andromeda-db2": "0.4.0rc1",
+    "pymupdf": "1.28.2",
+    "beautifulsoup4": "4.15.0"
+  },
+  "seconds": 17.247
+}

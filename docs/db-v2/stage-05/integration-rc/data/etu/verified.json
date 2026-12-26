@@ -1,0 +1,235 @@
+{
+  "postgresql": "16.12",
+  "sdk": "0.4.0rc1",
+  "schema": "0026_compat",
+  "setup_seconds": 8.739126299973577,
+  "releases": [
+    {
+      "release": "b68a9e6a-dfcf-4a61-9bd2-2b125dcb63b7",
+      "input_sha256": "e592b278c11a07edc2659d75ee216484c6839d5668fb45590f091f4a8a2b116a",
+      "manifest": "6b6ac5c17bc924861c4ae518513012364d975103062e5d6e7dec5dcdaf4dbf0d",
+      "added": 4,
+      "visible": 4,
+      "answer_sha256": "822d2a9ae556734732c0e245e9fd9e22c1602e15411a3f3e0d97a2c9fd17875b",
+      "history_equal": 4,
+      "unchanged_tables": 180,
+      "tables_sha256": "c8b84b36bf05218cdadd34d64e98046d8f25d3c82d26a4841c20d1b40e67cf2d",
+      "replayed": true,
+      "delivery_seconds": 1.8162333000218496,
+      "replay_seconds": 0.4957917000283487
+    },
+    {
+      "release": "9843c61c-7fd2-4c56-ac4d-848fefdb35ce",
+      "input_sha256": "c223b19cfdf224f45dd309fb7def91f2705fbb60df7dfa5f4025e98267d6ad30",
+      "manifest": "e3a4c2ccdeef5366b2bd0ba4534326d21e9ad19204cfb735ef6d8b39899781b6",
+      "added": 1,
+      "visible": 5,
+      "answer_sha256": "fa41735e1b673288b33bffcbb88a8158548ed8420b740a1252979bcac0860859",
+      "history_equal": 5,
+      "unchanged_tables": 180,
+      "tables_sha256": "892521386f57ca365f1fc00cf5ff35d1857f896f5c3d67a6bb65722a2ffae0ae",
+      "replayed": true,
+      "delivery_seconds": 1.6625571000040509,
+      "replay_seconds": 0.40328019997105
+    }
+  ],
+  "extensions": {
+    "ext_etu_plan": {
+      "release": "6efa33ee-8d30-4b6b-9595-ccff9770f08b",
+      "count": 4
+    },
+    "ext_etu_places": {
+      "release": "106d6a06-4acc-4aef-b638-de0f89948430",
+      "count": 1
+    },
+    "ext_etu_fees": {
+      "release": "a0b85455-90d4-4e00-adb8-8be92189b5f0",
+      "count": 1
+    }
+  },
+  "control": {
+    "answers": {
+      "first.json": "c642bc9adbb9caa17ae99ce956fb96308e9bed79bc1648b90726f516d84dfd5e",
+      "observations.json": "126dad3e2dee8977a7e1b1f18faaf4c981d02b717ded00ae8c070454b3fc9579"
+    },
+    "originals": {
+      "rules.pdf": "deb16785c93b610417e4d8a725335e19b7f0c2f4f3bb406c0acc7a4cb8ce853e",
+      "directions.pdf": "610bb3c28a868be43e6868aecb69f9406595048959a51eca741a5ab5f80b150b",
+      "seats.pdf": "fd6743a60c4fa34268569993ca7581a136a03fedee3179dce68f9e9caf94108e",
+      "minimum.pdf": "dba2c6e2ead2757025ebd89db678c5c836c3530ced97d8afdb095c52f948fc50",
+      "exams.pdf": "9581c85a11ddaa91d5da9bfc2bfed1562f35903dbf7f65e957f9d7608b96aab5",
+      "spo.pdf": "418fc72756d8a6f5decc82344220fb52a941ed53fde3b94aa9df2e81a7ed45f8",
+      "primary.json": "ef00f1c2f2defc516ab386da98f5b33405902ea3e816214f6c17389ecfa5df9b",
+      "tuition.pdf": "1ec97aaeabd7117daa6a0e9e47d922483af5a8a021f911b57ebdda8b9cb2b7be"
+    },
+    "matched": {
+      "program": 18,
+      "year": 20,
+      "plan": 19,
+      "excluded": 2,
+      "campaign": 4,
+      "exam": 1,
+      "slots": 3,
+      "minima": 8,
+      "places": 5,
+      "derived": 1,
+      "fees": 3
+    },
+    "matched_total": 84,
+    "disagreements": 0,
+    "synthetic_rejections": [
+      "root_order_instead_of_link",
+      "quota_added_twice",
+      "wrong_language_category",
+      "double_credit",
+      "both_readings_copy_legacy_score",
+      "profile_inherits_competition"
+    ],
+    "out_of_scope": [
+      "SPO and HE exam routes",
+      "special rights",
+      "ranking and ties",
+      "individual eligibility"
+    ],
+    "missing_opop_ids": [
+      8513
+    ],
+    "missing_plan_contents": 4,
+    "additional_spo_undated": [
+      "09.00.00",
+      "10.00.00",
+      "06130100"
+    ],
+    "excluded_2022": [
+      "exams.pdf",
+      "minimum.pdf"
+    ]
+  },
+  "verification_seconds": 0.7864496000111103,
+  "seconds": 20.397827500011772,
+  "plans": [
+    {
+      "cohort": 2026,
+      "external_plan_id": 8513,
+      "course": 1,
+      "study_year": 2026,
+      "plan_filename": "01.03.02_26_305.plx",
+      "opop_filename": "01.03.02_26_305.2026-2027.pdf"
+    },
+    {
+      "cohort": 2025,
+      "external_plan_id": 8512,
+      "course": 2,
+      "study_year": 2026,
+      "plan_filename": "01.03.02_25_305.plx",
+      "opop_filename": "01.03.02_25_305.2026-2027.pdf",
+      "external_opop_id": 1632
+    },
+    {
+      "cohort": 2024,
+      "external_plan_id": 8895,
+      "course": 3,
+      "study_year": 2026,
+      "plan_filename": "01.03.02_24_305.plx",
+      "opop_filename": "01.03.02_24_305.2026-2027.pdf",
+      "external_opop_id": 1800
+    },
+    {
+      "cohort": 2023,
+      "external_plan_id": 8903,
+      "course": 4,
+      "study_year": 2026,
+      "plan_filename": "01.03.02_23_305.plx",
+      "opop_filename": "01.03.02_23_305.2026-2027.pdf",
+      "external_opop_id": 972
+    }
+  ],
+  "direction_2026": {
+    "exams": [
+      {
+        "basis": "СОО",
+        "funding": "Бюджет",
+        "subject": "Математика",
+        "slot": 1,
+        "minimum": 70,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Контракт",
+        "subject": "Математика",
+        "slot": 1,
+        "minimum": 55,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Бюджет",
+        "subject": "Физика",
+        "slot": 2,
+        "minimum": 70,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Контракт",
+        "subject": "Физика",
+        "slot": 2,
+        "minimum": 45,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Бюджет",
+        "subject": "Информатика",
+        "slot": 2,
+        "minimum": 70,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Контракт",
+        "subject": "Информатика",
+        "slot": 2,
+        "minimum": 55,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Бюджет",
+        "subject": "Русский язык",
+        "slot": 3,
+        "minimum": 70,
+        "minimum_state": "known",
+        "applicability": "documented"
+      },
+      {
+        "basis": "СОО",
+        "funding": "Контракт",
+        "subject": "Русский язык",
+        "slot": 3,
+        "minimum": 50,
+        "minimum_state": "known",
+        "applicability": "documented"
+      }
+    ],
+    "places": {
+      "budget": 100,
+      "special": 10,
+      "separate": 10,
+      "target": 6,
+      "paid": 80
+    },
+    "fees": {
+      "full": 180000,
+      "no_extra": 210000,
+      "extra": 220000
+    }
+  }
+}

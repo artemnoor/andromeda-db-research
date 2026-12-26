@@ -1,0 +1,66 @@
+{
+  "originals": 5,
+  "plans": [
+    {
+      "start": 2025,
+      "read_rows": 77,
+      "differences_in_raw_fields": 0,
+      "accounting_rows": [
+        38,
+        39,
+        56,
+        57,
+        61,
+        62
+      ],
+      "elements": 60,
+      "semesters_with_credits_or_hours": 98,
+      "main": [
+        240,
+        8968
+      ],
+      "with_optional": [
+        244,
+        9112
+      ]
+    },
+    {
+      "start": 2026,
+      "read_rows": 77,
+      "differences_in_raw_fields": 0,
+      "accounting_rows": [
+        38,
+        39,
+        56,
+        57,
+        61,
+        62
+      ],
+      "elements": 60,
+      "semesters_with_credits_or_hours": 98,
+      "main": [
+        240,
+        8968
+      ],
+      "with_optional": [
+        244,
+        9112
+      ]
+    }
+  ],
+  "admission": {
+    "campaign": "2026/2027",
+    "categories": {
+      "total": 37,
+      "budget": 33,
+      "regular": 26,
+      "target": 1,
+      "special": 3,
+      "separate": 3,
+      "paid": 4
+    },
+    "undated_budget_label": 26,
+    "typed_exams": 8,
+    "maxima_in_statement_only": 8
+  }
+}
