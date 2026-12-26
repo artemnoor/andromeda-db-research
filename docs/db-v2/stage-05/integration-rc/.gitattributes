@@ -2,3 +2,4 @@
 data/spb-control.json -text whitespace=cr-at-eol
 independent/blind-spb/first.json -text whitespace=cr-at-eol
 data/tver-control/* -text whitespace=cr-at-eol
+data/final-probes/*/*.json -text whitespace=cr-at-eol
