@@ -21,12 +21,12 @@ $corpus = (Resolve-Path corpus).Path
 & $py @run --step core --corpus $corpus --out "$work/core"
 ~~~
 
-В `corpus` ожидаются `raw` и `holdout`. Для `core` нужны полный корпус, включая отдельный PDF ДГТУ, и история Git Product до старых версий SDK. Для системной регрессии используются два порядка. Чтобы сопоставить результаты, передайте оба порядка в одном вызове с общим `--out`. Для повторения одной группы можно передать один или несколько `--step`.
+В `corpus` ожидаются `raw` и `holdout`. Для `core` нужны полный корпус, включая отдельный PDF ДГТУ, и история Git Product до старых версий SDK. Два порядка системной регрессии сравниваются с [историческими наборами](identities.json) и [независимо собранным списком 831 теста](order/expected-product.json). Чтобы сопоставить результаты, передайте оба порядка в одном вызове с общим `--out`. Для повторения одной группы можно передать один или несколько `--step`.
 
 | Группа | Проверка | Как отыскать первопричину |
 | --- | --- | --- |
 | `components` | Ruff, backend, OpenAPI v1 и v2, типы, линтер и тесты интерфейса в двух режимах | `backend.xml`, `run.json`, журналы именованных задач и stderr |
-| `parity` | [Пересчёт профтеста и отзыв ссылки](independent/profile5/review.md), прежний корпус ADM, [отрицательные проверки](parity/check.py), сопоставление cо Stage 03, сеансы PostgreSQL и ранжирование | [Срез 0027](parity/changes-0027.md), [споры](independent/review27/README.md), [границы реализации](parity/implementation.md), [история профилей](profile_attribution/README.md), `parity-check.json` |
+| `parity` | [Пересчёт профтеста и отзыв ссылки](independent/profile5/review.md), прежний корпус ADM, [81 пакетный тест и пять дополнительных](order/adm_wheel.py), [отрицательные проверки](parity/check.py), сопоставление cо Stage 03, сеансы PostgreSQL и ранжирование | [Срез 0027](parity/changes-0027.md), [споры](independent/review27/README.md), [границы реализации](parity/implementation.md), [история профилей](profile_attribution/README.md), `parity-check.json` |
 | `pitr` | Два восстановления до заданных точек с отдельными проверками по WAL | [Порядок и ограничения](pitr/README.md) |
 | `emission` | Задержка последней отправки HTTP, смена прав и выпусков, удаление и срок жизни ссылок | [Передача](emission.py) и [восстановление](privacy.py) |
 | `integrity` | Контрпримеры рецензента из двух независимых проверок | [История](independent/review4/recheck.md) и [границы дат](independent/review4/finalcheck.md) |

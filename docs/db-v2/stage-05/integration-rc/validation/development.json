@@ -1,0 +1,502 @@
+{
+  "adm_package": {
+    "case_digest": "051301198706a0dd073ea961c8656f69aa2e855c6f1c3837abf304d66feec9b0",
+    "initial": "FileNotFoundError: wrong parent for archived wheel XML",
+    "recheck": {
+      "earlier": 81,
+      "external_projection_sha256": "d4a85d90b09d44cca58b036b168d55df07d6ad97123bad61642470e1de814eb6",
+      "graphs": {
+        "check_dag_requirements.py": "PASS 2048 independent DAG variants including independently applicable branches",
+        "test_graphs_standalone.py": "PASS: 4096 directed graphs without self-loops, both partial and complete = 8192 checks"
+      },
+      "passed": 86,
+      "status": "PASS"
+    }
+  },
+  "installs": {
+    "pre21": {
+      "product": {
+        "collected": 794,
+        "details": [
+          [
+            "tests.test_0513_intake",
+            "test_bound_claim_requires_input_and_matching_fragment",
+            "failure"
+          ],
+          [
+            "tests.test_0513_intake",
+            "test_bundle_transaction_coverage",
+            "error"
+          ],
+          [
+            "tests.test_0513_recovery",
+            "test_pinned_resume_after_committed_quarantine",
+            "failure"
+          ],
+          [
+            "tests.test_adm",
+            "test_catalog_on_imported_academic_release",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_career",
+            "test_choice_career_and_compatibility_history",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_details",
+            "test_append_only_details",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_details",
+            "test_concurrent_details",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_details",
+            "test_invalid_observations_and_authorization",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_details",
+            "test_replacement_does_not_inherit_details",
+            "error"
+          ],
+          [
+            "tests.test_curriculum_details",
+            "test_run_is_not_approval",
+            "error"
+          ],
+          [
+            "tests.test_m5_import",
+            "test_real_import_counts_quarantine_idempotency_and_roundtrip",
+            "error"
+          ],
+          [
+            "tests.test_m5_release",
+            "test_first_and_second_release_controlled_change_historical_reproduction",
+            "error"
+          ],
+          [
+            "tests.test_m5_release",
+            "test_incomplete_release_fails_validation_and_tamper_is_blocked",
+            "error"
+          ],
+          [
+            "tests.test_m6_provenance_publication",
+            "test_publication_corrupted_manifest_corrupted_version_and_policy_mismatch",
+            "error"
+          ],
+          [
+            "tests.test_m6_provenance_publication",
+            "test_publication_reference_closure_failure_detected",
+            "error"
+          ],
+          [
+            "tests.test_m6_recovery",
+            "test_pg_dump_restore_preserves_release_verification",
+            "error"
+          ],
+          [
+            "tests.test_m6_security",
+            "test_interorganization_isolation_revocation_historical_and_joint_program",
+            "error"
+          ],
+          [
+            "tests.test_remediation_performance",
+            "test_remediation_f14_publication_scaling_over_10k_entries",
+            "error"
+          ]
+        ],
+        "errors": 16,
+        "failed": 2,
+        "passed": 776
+      },
+      "research": {
+        "cause": "cross-volume pytest root discovery",
+        "exit": 4
+      },
+      "status": "FAIL"
+    },
+    "pre22": {
+      "modules": 89,
+      "status": "PASS",
+      "tables": 215,
+      "tests": {
+        "product": {
+          "digest": "d6d4355b6dbecdc45bc06596758552563f413df0d351aefc0a46e35ea20640f6",
+          "earlier": 338,
+          "retained": 547,
+          "total": 795
+        },
+        "research": {
+          "digest": "13234a737688d3d8c2565121a308722b4ab1a9ec8c32ff6323fcc8e3a10f0f5c",
+          "earlier": 19,
+          "operations": 23,
+          "retained": 37,
+          "total": 37
+        }
+      }
+    }
+  },
+  "inventory": {
+    "negative_checks": [
+      "missing new test",
+      "extra test",
+      "pre22 is incomplete"
+    ],
+    "statuses": [
+      "rejected",
+      "rejected",
+      "rejected"
+    ],
+    "verified": 831
+  },
+  "local_clone": {
+    "demo": {
+      "error": "RuntimeError: GET /api/v2/programs/nn-rpis-2025 returned 200, expected 503",
+      "repeat": "e9-demo",
+      "sha256": "86bd0aa1e4edd2cc148f34c007c13a9f37ea4185dea70872d947adae919382f4",
+      "status": "FAIL"
+    },
+    "product": "361ad7e5d2675ca5b4ecfdd682292810d2f751d8",
+    "research": "98aa1ee880558eb33bd09ef27eca7450b243aa47"
+  },
+  "logs": [
+    {
+      "case": "visibility-before",
+      "result": "Tests  2 failed | 22 passed (24)",
+      "sha256": "49638c4514f49c05c0553e0a2efb40861428c9f646a4c23d2bc03b1b430694de",
+      "status": "FAIL"
+    },
+    {
+      "case": "visibility-blur-before",
+      "result": "Tests  1 failed | 6 passed (7)",
+      "sha256": "2bacd23dbc732f7eaeb33605cce988b3e4834239eb67685ee5149ff337f0fb8a",
+      "status": "FAIL"
+    },
+    {
+      "case": "visibility-final",
+      "result": "Tests  28 passed (28)",
+      "sha256": "a4023540618bd3a22fb7798ca2b159d18d43aadf9e153aaa6d140e17d4445b07",
+      "status": "PASS"
+    },
+    {
+      "case": "visibility-campaign-baseline",
+      "result": "Tests  6 failed (6)",
+      "sha256": "d684608bde81ada0f7c5b86403d6397108df7ddf06a7dfaf46a1759a5d9b41f4",
+      "status": "FAIL"
+    },
+    {
+      "case": "visibility-campaign-duplicates",
+      "result": "Tests  1 failed | 11 passed (12)",
+      "sha256": "9fc2442808d3b59637052732488229b52b823adcf0bb2d6bc08c9377d5b3f290",
+      "status": "FAIL"
+    },
+    {
+      "case": "visibility-campaign-final-tests",
+      "result": "Tests  118 passed (118)",
+      "sha256": "8ff0cdb6ae9346ebbe893da195aa6347a8a30e5022113f4f18409ca42fdab7af",
+      "status": "PASS"
+    },
+    {
+      "case": "visibility-career-before",
+      "result": "Tests  6 failed | 4 passed (10)",
+      "sha256": "eac23b65db850192d8eb1401edafbd826a09b77143a36925231fb0877d4b110a",
+      "status": "FAIL"
+    },
+    {
+      "case": "visibility-career-tests",
+      "result": "Tests  38 passed (38)",
+      "sha256": "30a48d85f5249085c232f4cb3367fc35ad1d2250b817b582e8dab6f74986f3c1",
+      "status": "PASS"
+    },
+    {
+      "case": "proflive-baseline",
+      "result": "Tests  5 failed | 1 passed (6)",
+      "sha256": "2186ed13f9ef818561d933dabad5ae64e6a3adcdd0b0f0edddaa2111c657e79e",
+      "status": "FAIL"
+    },
+    {
+      "case": "proflive-final",
+      "result": "Tests  77 passed (77)",
+      "sha256": "0dc40fd223de48a0462677c9f47894c34b809df542a9095ae4456982b629c365",
+      "status": "PASS"
+    },
+    {
+      "case": "release-before",
+      "result": "Tests  3 failed | 7 passed (10)",
+      "sha256": "e99db0ac2a8194df33e3058df0ff5f75062433125e7d30f749d026bba8bf6506",
+      "status": "FAIL"
+    },
+    {
+      "case": "release-after",
+      "result": "Tests  10 passed (10)",
+      "sha256": "c20bbe05652e4ed40103761ab0db28c4f553654e472f5376e385ab5267223850",
+      "status": "PASS"
+    },
+    {
+      "case": "joint27-test",
+      "result": "Tests  280 passed (280)",
+      "sha256": "aae040c124011f4a171c56373eebc51d7dad17f05f04e453d35f57f803579cdf",
+      "status": "PASS"
+    },
+    {
+      "case": "scope-bad",
+      "result": "6 failed, 21 deselected in 54.42s",
+      "sha256": "93a11b7ddb037b0444c7bb3c2e8eaa8b0f0605741ae4df8ec2fca1bedb272ef8",
+      "status": "FAIL"
+    },
+    {
+      "case": "scope-good",
+      "result": "1 failed, 26 passed in 120.78s (0:02:00)",
+      "sha256": "791713b0cd1957a90cd209c0737d425d0c355e94376aa849e66b942da25915a7",
+      "status": "FAIL"
+    },
+    {
+      "case": "scope-good2",
+      "result": "28 passed in 126.44s (0:02:06)",
+      "sha256": "d94700a3a320692f364ee34d0a21fbbcbbbcb06a30f57fbe2fde0accb0506490",
+      "status": "PASS"
+    },
+    {
+      "case": "pre-repro1",
+      "result": "1 failed, 1 error in 45.36s",
+      "sha256": "6a080bebe5aacdc80e353c16d9731f0b48d75c965db54b9d13a2268b02a19cc4",
+      "status": "FAIL"
+    },
+    {
+      "case": "pre-repro2",
+      "result": "1 failed in 0.35s",
+      "sha256": "7a44fdebfd555504765c02c01a7ac35e0a3a1d9a43e8d38e6a1cc904ff10b9f5",
+      "status": "FAIL"
+    },
+    {
+      "case": "pre-recheck1",
+      "result": "5 passed in 61.08s (0:01:01)",
+      "sha256": "a3d8aeed21fffd2788024882b336781327e1e9558325fd3169bc6b32d11bb2a3",
+      "status": "PASS"
+    },
+    {
+      "case": "facets-first",
+      "result": "Tests  1 failed (1)",
+      "sha256": "3627544b7fa6e4c5c580bbe178de1867c9b6e31c36589d23192da0a0aa997423",
+      "status": "FAIL"
+    },
+    {
+      "case": "facets-last",
+      "result": "Tests  1 passed (1)",
+      "sha256": "7f5ba39b16546b0dfa370a041fb2475f18bde4a133e5971f1c58084a2775e35c",
+      "status": "PASS"
+    },
+    {
+      "case": "unitlabels-first",
+      "result": "Tests  1 failed | 1 passed (2)",
+      "sha256": "f7c065ecdf294aea01384d71e26b05208cb6c0e6fc9e3fef4d80f2a9102ffd54",
+      "status": "FAIL"
+    },
+    {
+      "case": "unitlabels-last",
+      "result": "Tests  2 passed (2)",
+      "sha256": "4dc5ade4343776853761bf874640f9c40adf3a6896200ee80236370f7a98c622",
+      "status": "PASS"
+    },
+    {
+      "case": "joint27d-test",
+      "result": "Tests  287 passed (287)",
+      "sha256": "7e68e50f4001958fce921701e0fe64f4a0775e775a90a71bf364fec0525e9d15",
+      "status": "PASS"
+    },
+    {
+      "case": "unitbase",
+      "result": "11 failed, 12 deselected in 74.57s (0:01:14)",
+      "sha256": "8923441766c078a382b6d6f1aba33d208ead3b3ddff08fffa016d1186f3940db",
+      "status": "FAIL"
+    },
+    {
+      "case": "staleExamBase",
+      "result": "15 failed, 56 deselected in 71.21s (0:01:11)",
+      "sha256": "175a64d7d12c8a4ff33dfd0ce5573669c670b18266213928bcfe579bfff235f9",
+      "status": "FAIL"
+    },
+    {
+      "case": "unitfixed",
+      "result": "26 passed, 54 deselected in 122.31s (0:02:02)",
+      "sha256": "500e4322c7afb03357011fb8ab31a2e999f316818cb79524ad896399b99016b4",
+      "status": "PASS"
+    },
+    {
+      "case": "scopeown-before",
+      "result": "3 failed, 50 deselected in 26.52s",
+      "sha256": "b66d8dc10a13221a994c1e068d4601d58c101427e906d8070d21871cf5674793",
+      "status": "FAIL"
+    },
+    {
+      "case": "reviewscope-before",
+      "result": "1 failed, 53 deselected in 18.61s",
+      "sha256": "29280f66761192ba0f42e4acb2adf05f82fb6211cfcebcb8330ff17836c8c555",
+      "status": "FAIL"
+    },
+    {
+      "case": "scopeown-after",
+      "result": "4 passed, 50 deselected in 40.50s",
+      "sha256": "d172d916d74ded9964a435bacb923bb614dde135a3b731c36bbbacb0465839ab",
+      "status": "PASS"
+    },
+    {
+      "case": "pass27d",
+      "result": "103 passed in 473.59s (0:07:53)",
+      "sha256": "5f3d4c9ba58d43c7fc13f68e11b4272b061edf77a40d12c8352d4a06fec07569",
+      "status": "PASS"
+    },
+    {
+      "case": "profile-red",
+      "result": "Tests  3 failed (3)",
+      "sha256": "f637237d858613623850c33e280061e544fbd5237b57d818e34c646c22479b26",
+      "status": "FAIL"
+    },
+    {
+      "case": "profile-red-panel",
+      "result": "Tests  3 failed (3)",
+      "sha256": "bff50ddd09e9877c2aee39f3f79fdac8f1377a970d40fe19f8505039258668f7",
+      "status": "FAIL"
+    },
+    {
+      "case": "profile-green3",
+      "result": "Tests  111 passed (111)",
+      "sha256": "2074663f8c5968dee319a4d692cbfc96ccffd3f8b8cecb36c2ae2b684b36d2d7",
+      "status": "PASS"
+    },
+    {
+      "case": "oldjoint23",
+      "result": "280 passed",
+      "sha256": "da93c097da2af0eba0b01c84721d0699bc66c6bb45e6a1c915b7abae80bc51fe",
+      "status": "PASS"
+    },
+    {
+      "case": "joint27d-old",
+      "result": "287 passed",
+      "sha256": "c01588cffe22b60666c34c1420c9b993de34822330dbe6ced530f1f6c5e5c7e9",
+      "status": "PASS"
+    }
+  ],
+  "operations": {
+    "e10-full": {
+      "failures": {
+        "activation_lock": "SHARE ROW EXCLUSIVE",
+        "blocked_seconds": 3.0144621999934316,
+        "fresh_checks": {
+          "first_ms": 3.589,
+          "n": 120,
+          "p50_ms": 3.383,
+          "p95_ms": 4.228,
+          "p99_ms": 4.763
+        },
+        "recovery_seconds": 0.5103953999932855,
+        "reservation_read_verified": true,
+        "stale_replies": 0,
+        "stopped_get_503": 3,
+        "stopped_post_503": 1
+      },
+      "metric_adjustments": null,
+      "mode": "full",
+      "programs": 40,
+      "quantities": null,
+      "read_requests": 840,
+      "restore_s": 24.129,
+      "seconds": 375.158,
+      "sha256": "62d5e15e71e76876a0165ba9747fd5c8388fb97522e74887232e1e16587bf8ba",
+      "status": "PASS",
+      "subjects": 97,
+      "tables": 215
+    },
+    "e11-full": {
+      "failures": {
+        "activation_lock": "SHARE ROW EXCLUSIVE",
+        "blocked_seconds": 3.012122999993153,
+        "fresh_checks": {
+          "first_ms": 2.761,
+          "n": 120,
+          "p50_ms": 2.632,
+          "p95_ms": 3.164,
+          "p99_ms": 3.344
+        },
+        "recovery_seconds": 1.063940999971237,
+        "reservation_read_verified": true,
+        "stale_replies": 0,
+        "stopped_get_503": 3,
+        "stopped_post_503": 1
+      },
+      "metric_adjustments": [
+        "nn-chem-2025",
+        "nn-chem-2026",
+        "nn-is-2024",
+        "nn-is-2025",
+        "nn-is-2026",
+        "nn-pip-2025",
+        "nn-pip-2026",
+        "nn-rpis-2024",
+        "nn-rpis-2025",
+        "rudn-ai-2026",
+        "rudn-pi-2025",
+        "tusur-econ-2023",
+        "tusur-pe-2020",
+        "tusur-pe-2021",
+        "tusur-pe-2023"
+      ],
+      "mode": "full",
+      "programs": 40,
+      "quantities": {
+        "credit_aliases": 1241,
+        "hour_aliases": 800,
+        "observed_source_units": 329,
+        "source_units": 666,
+        "terms": 2436
+      },
+      "read_requests": 840,
+      "restore_s": 28.059,
+      "seconds": 446.252,
+      "sha256": "ccb3c7563a357135976abc8563c26acde0175c7518983557d073b1f2e5571f9b",
+      "status": "PASS",
+      "subjects": 97,
+      "tables": 215
+    },
+    "e9-demo": {
+      "failures": {
+        "activation_lock": "SHARE ROW EXCLUSIVE",
+        "blocked_seconds": 3.013726500037592,
+        "fresh_checks": {
+          "first_ms": 5.237,
+          "n": 120,
+          "p50_ms": 3.199,
+          "p95_ms": 3.919,
+          "p99_ms": 4.664
+        },
+        "recovery_seconds": 0.6214658999815583,
+        "reservation_read_verified": true,
+        "stale_replies": 0,
+        "stopped_get_503": 3,
+        "stopped_post_503": 1
+      },
+      "metric_adjustments": null,
+      "mode": "demo",
+      "programs": 8,
+      "quantities": null,
+      "read_requests": 840,
+      "restore_s": 21.975,
+      "seconds": 183.485,
+      "sha256": "541c8f119353f3c353a01dd09d0d85b40e249425eb2093e39959384a76b28187",
+      "status": "PASS",
+      "subjects": 36,
+      "tables": 215
+    }
+  },
+  "reference_checks": {
+    "initial": "unreviewed_change_ATT-083-04",
+    "revised": 28,
+    "scope6": true,
+    "unchanged": 155
+  },
+  "scope": "development only, different intermediate inputs, no release verdict"
+}
