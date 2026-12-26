@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+import multiprocessing
 import os
 import platform
 import statistics
@@ -14,7 +15,7 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 from importlib.metadata import version
 from pathlib import Path
@@ -122,6 +123,53 @@ def snapshot(conn):
         "requested": requested,
         "index_bytes": indexes,
     }
+
+
+def _sample_process(callback, home, api_pid, client_pid, stop, send):
+    # Read the private connection settings in this process only. Neither DSN nor
+    # credentials are pickled in the process arguments or written to the report.
+    with send:
+        db = Local(Path(home))
+        db.api_pid = api_pid
+        db.client_pid = client_pid
+        samples = []
+        send.send("ready")
+        callback(db, stop, samples)
+        send.send(samples)
+
+
+@contextmanager
+def sampler(db, callback):
+    """Keep psutil enumeration out of the measured client's interpreter."""
+    context = multiprocessing.get_context("spawn")
+    stop = context.Event()
+    receive, send = context.Pipe(duplex=False)
+    worker = context.Process(
+        target=_sample_process,
+        args=(callback, db.home, getattr(db, "api_pid", None), os.getpid(), stop, send),
+    )
+    samples = []
+    worker.start()
+    send.close()
+    with receive:
+        try:
+            if not receive.poll(60) or receive.recv() != "ready":
+                raise RuntimeError("Resource sampler did not start")
+            yield samples
+        finally:
+            stop.set()
+            try:
+                # The result can exceed the OS pipe buffer. Read before joining.
+                if not receive.poll(60):
+                    raise RuntimeError("Resource sampler did not finish")
+                samples.extend(receive.recv())
+            finally:
+                worker.join(10)
+                if worker.is_alive():
+                    worker.terminate()
+                    worker.join()
+            if worker.exitcode:
+                raise RuntimeError("Resource sampler failed")
 
 
 def observe(db, stop, samples):
@@ -263,17 +311,12 @@ def measure(db, profile, size, rate, folder):
         phases = [phase(pool, clients, size, rate, profile["warmup"], 0)]
         ctl.execute("CHECKPOINT")
         before = snapshot(ctl)
-        stop, samples = threading.Event(), []
-        observer = pool.submit(observe, db, stop, samples)
-        try:
+        with sampler(db, observe) as samples:
             phases.append(phase(pool, clients, size, rate, seconds, 1))
             middle = snapshot(ctl)
             if step:
                 phases.append(phase(pool, clients, size, 500, seconds, 2))
             after = snapshot(ctl) if step else middle
-        finally:
-            stop.set()
-            observer.result()
         if not samples:
             raise RuntimeError("Resource sampling unavailable")
         result = {

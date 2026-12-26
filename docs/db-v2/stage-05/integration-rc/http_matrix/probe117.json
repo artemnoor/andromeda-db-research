@@ -1,0 +1,32 @@
+{
+  "stack": [
+    "accept",
+    "_accept_connection",
+    "_run",
+    "_run_once",
+    "run_forever"
+  ],
+  "windows_worker_diagnostics": [
+    {
+      "samples": 100,
+      "with_accept": 16,
+      "sha256": "b6de58f161d61395635c61b3878f421248e3b20b5a6e718434537e91d39a1c93"
+    },
+    {
+      "samples": 100,
+      "with_accept": 17,
+      "sha256": "748160fba058cfbcff7a39c207c9acf57ca291cfe5e25739fceb2d126ce4c457"
+    },
+    {
+      "samples": 100,
+      "with_accept": 33,
+      "sha256": "4e25c86fe2fd6917f9d774fb8ea6e5ef31b2f44ea2e24c58bbb5662a7e022fc2"
+    },
+    {
+      "samples": 100,
+      "with_accept": 49,
+      "sha256": "ba91ab4007ce509b229ffc5e27cb2bb5c83efb57e1f0dd7b2f6774ec80a07676"
+    }
+  ],
+  "pg_waits_sha256": "709b645ed91433be684ba43dfee213155ceffb52748fd6174c81405aaab6e705"
+}

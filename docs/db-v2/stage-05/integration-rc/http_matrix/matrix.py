@@ -8,10 +8,8 @@ import math
 import statistics
 import sys
 import tempfile
-import threading
 import time
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from importlib.metadata import version
 from pathlib import Path
@@ -52,54 +50,11 @@ def local():
 
 @contextmanager
 def api(db, expected):
-    db.verify()
     port = reserve_port()
-    cmd = [
-        sys.executable,
-        "-m",
-        "uvicorn",
-        "andromeda_api.main:app",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        str(port),
-        "--workers",
-        str(db.workers),
-        "--no-proxy-headers",
-        "--no-access-log",
-        "--log-level",
-        "warning",
-    ]
-    with runtime.child(
-        cmd,
-        db.home,
-        {
-            **runtime.local_env(),
-            **db.api_environment(),
-            "ANDROMEDA_DB2_API_WORKERS": str(db.workers),
-        },
-        db.home / "api.log",
-    ) as proc:
-        try:
-            runtime.ready(proc, runtime.origin(port), expected)
-            db.api_pid = proc.pid
-            yield port
-        finally:
-            # On Windows the virtual environment may have a separate launcher.
-            # Only touch this owned child tree, including Uvicorn supervisors.
-            if proc.poll() is None:
-                children = psutil.Process(proc.pid).children(recursive=True)
-                proc.terminate()
-                proc.wait(timeout=10)
-                for child in children:
-                    try:
-                        child.terminate()
-                    except psutil.NoSuchProcess:
-                        continue
-                _, alive = psutil.wait_procs(children, timeout=5)
-                for child in alive:
-                    child.kill()
-                check(not psutil.wait_procs(alive, timeout=5)[1], "api_cleanup")
+    with runtime.serve_api(db, port, expected, workers=db.workers, quiet=True) as servers:
+        db.api_pid = [process.pid for process in servers]
+        yield port
+        check(all(p.poll() is None for p in servers), "api_exit")
 
 
 def template(path, size):
@@ -218,9 +173,13 @@ def observe(db, stop, samples):
     # Only the PID is ASCII. The data directory on line two can use a native code page.
     with (db.pg / "postmaster.pid").open("rb") as file:
         pg = psutil.Process(int(file.readline()))
-    api_process = psutil.Process(db.api_pid)
-    client = psutil.Process()
-    processes = [api_process, *api_process.children(recursive=True)]
+    api_processes = [psutil.Process(pid) for pid in db.api_pid]
+    client = psutil.Process(db.client_pid)
+    processes = list({
+        item.pid: item
+        for parent in api_processes
+        for item in [parent, *parent.children(recursive=True)]
+    }.values())
     for process in processes:
         process.cpu_percent()
     client.cpu_percent()
@@ -257,22 +216,16 @@ def observe(db, stop, samples):
 def windows(db, port, oracle, profile, folder, rate, step):
     period = profile["edit_period"]
     phases = {}
-    stop = threading.Event()
-    samples = []
-    with db.connect(autocommit=True) as conn, ThreadPoolExecutor(max_workers=1) as pool:
+    with db.connect(autocommit=True) as conn:
         phases["warmup"] = run_phase(port, oracle, db, rate, profile["warmup"], period)
         conn.execute("CHECKPOINT")
         before = snapshot(conn)
-        observer = pool.submit(observe, db, stop, samples)
-        try:
+        with controls.sampler(db, observe) as samples:
             phases["window"] = run_phase(port, oracle, db, rate, profile["seconds"], period)
             middle = snapshot(conn)
             if step:
                 phases["step"] = run_phase(port, oracle, db, 500, profile["seconds"], period)
             after = snapshot(conn) if step else middle
-        finally:
-            stop.set()
-            observer.result()
         check(samples, "no_samples")
         with gzip.open(folder / "resources.json.gz", "wt", encoding="utf-8") as file:
             json.dump(samples, file)
@@ -371,7 +324,7 @@ def fingerprint(package):
 
     digest = hashlib.sha256()
     for path in sorted(package.rglob("*")):
-        if path.suffix in (".py", ".sql") and path.is_file():
+        if path.suffix in (".py", ".sql", ".mjs") and path.is_file():
             digest.update(path.relative_to(package).as_posix().encode())
             digest.update(sha(path).encode())
     return digest.hexdigest()
@@ -383,6 +336,7 @@ def settings(full, workers=1, paired=False):
         mode="full" if full else "diagnostic",
         scope="synthetic HTTP V2",
         api_workers=workers,
+        api_listener="local_tcp" if workers > 1 else "single",
         warmup=600 if full else 3,
         seconds=300 if full else 6,
         sizes=[1, 10, 30, 100] if full else [1, 10] if paired else [1],
