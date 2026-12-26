@@ -1,0 +1,22 @@
+{
+  "base_product":"84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "uncommitted":true,
+  "sdk":"0.4.0rc2",
+  "postgresql":"16.12",
+  "head":"0028_offer_identity",
+  "sql_sha256":"62a6825b73e866b60f4291666821cc0d4ca71b5bc692beea2d0b9b3d9a17a1a7",
+  "sources":"sources.json",
+  "input":"Синтетика. Новый временный кластер с чистой установкой.",
+  "probe_exit":0,
+  "cluster_bytes_after_stop":120655548,
+  "cases":[
+    {"id":"BIND-2","status":"PASS","evidence":"probe.py:42-64","observed":"Карантин identity_conflict с повторяемой квитанцией, ноль регистраций, успешный выпуск исправленного пакета."},
+    {"id":"EXAM-3","status":"PASS","evidence":"probe.py:65-79","observed":"Для U+200B, U+FE0F, U+2007, U+E0100, U+00AD получен conflicting_exams."},
+    {"id":"CAMPUS-1","status":"PASS","evidence":"probe.py:80-96","observed":"Другая карточка отклонена до и после отзыва, история сохранена."},
+    {"id":"DISTINCT","status":"PASS","evidence":"probe.py:97-107","observed":"Другая площадка и следующий год опубликованы."},
+    {"id":"RACE","status":"PASS","evidence":"probe.py:108-132","observed":"Два состязания, по одной победе и одному 409. Проигравший с новым выпуском получил 422 до и после отзыва победителя."},
+    {"id":"CONTROLS","status":"PASS","evidence":"probe.py:217-222","observed":"Смена совладельца и отзыв результатов при старом снимке."},
+    {"id":"RESUPPLY","status":"FAIL","severity":"P2","evidence":"probe.py:134-168","expected":"Обновление того же ID с новым документом при равенстве ключей кампуса. У другого ID должен быть отказ.","observed":"Оба ID получили identity_conflict. Остался минимум 0. Возвращение конечного пробела в название дало 65."}
+  ],
+  "initial_probe_error":"В первом диагностическом сценарии неверно задано имя таблицы Alembic. После замены на db2_meta.alembic_version_db2 повтор выполнен с чистой установкой."
+}

@@ -1,0 +1,17 @@
+{
+  "product": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "research": "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e",
+  "criteria": {"C":"PARTIAL","G":"PARTIAL","production":"NO-GO"},
+  "scope": "Статическая сверка кода и контрактов, локальный разбор команд и синтетические испытания React. Без установки с нуля, серверов, браузерного прогона и рабочих БД.",
+  "checks": {
+    "openapi_operations":37, "mapped_operations":37, "unchanged_v1_operations":29, "changed_legacy_schemas":0,
+    "synthetic_regression_files":4, "synthetic_regressions_passed":23, "synthetic_counterexamples":2,
+    "test_limits":"Две первые попытки синтетического теста года не получили имитированный ответ. Обе проверки завершились после подмены GET клиента."
+  },
+  "findings": [
+    {"id":"C1","severity":"medium","type":"граница перехода","evidence":["backend/services/ingestion/README.md:9-21","backend/services/ingestion-cli/src/andromeda_ingestion_cli/cli.py:98-105","backend/services/api/src/andromeda_api/application/compat_import.py:183-190","backend/db_v2/andromeda_db2/sql/0026_compat.sql:141-162"],"observed":"В db2 list и ingest --help завершаются с кодом 2. db2-publish --help даёт 0. Прежняя цепочка оператора не перенесена целиком.","closure":"Указать переход для автономного разбора и согласования новых поставок, подтвердить его испытанием."},
+    {"id":"C2","severity":"low","type":"интерфейс","evidence":["frontend/src/features/cohorts/api.ts:59-67","frontend/app/routes/live-programs.tsx:65-70"],"observed":"Закладка year=02025 при наличии набора 2025 передаёт 2025, показывает карточку и сообщает, что набор недоступен.","closure":"Согласовать разбор года в фильтре и запросе."},
+    {"id":"C3","severity":"low","type":"интерфейс","evidence":["frontend/app/routes/editor.tsx:19-23","frontend/app/routes/editor.tsx:122-150"],"observed":"После перехода текущей карточки с A на B поле истории меняется на B при открытом историческом ответе A. Подпись ответа верна.","closure":"Удерживать выбранный выпуск в поле до явной смены."}
+  ],
+  "limitations":["Очный сценарий S19 и разрешения площадки не подтверждены.","Разработческие прогоны из Research не засчитаны за самостоятельную установку.","Сопоставление прежней БД с текущей не выполнялось."]
+}

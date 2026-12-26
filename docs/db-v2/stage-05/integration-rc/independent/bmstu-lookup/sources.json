@@ -1,0 +1,56 @@
+{
+  "as_of_msk": "2026-12-27",
+  "origin": "https://bmstu.ru/sveden/education",
+  "source": "Product tracked fixture",
+  "product_commits": [
+    "a7c11392fc5bf749ede102a0c50358064ba52855",
+    "84d457e0e57bba93f033cf54c1feb36d53854f98"
+  ],
+  "fixture": "backend/tests/fixtures/bmstu/ingestion/curriculum-090303-01.pdf",
+  "sha256": "16932f24d69dd81d7c522d7f3085ef0c16387263601e388a61f5724c3ae42f5f",
+  "git_blob": "29321c13711c122ea47f381f81bbb4ba2b6025e7",
+  "bytes": 327141,
+  "pages": 3,
+  "checked_on_each_page": [
+    "09.03.03/01",
+    "Информационная аналитика",
+    "2026"
+  ],
+  "test_module": "backend/tests/test_bmstu_plan_capture_and_scope.py",
+  "test_module_sha256_lf": "0dad22624192c78218a93056db60eec87bfa92b9a5328f6832b877a79d805d92",
+  "run_commit": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "new_copy_in_temporary_working_directory": "tests/fixtures/bmstu/ingestion/090303-01-current-official.pdf",
+  "independent_offline_test": [
+    {
+      "fixture": false,
+      "exit_code": 0,
+      "seconds": 9.063,
+      "outcomes": {
+        "test_capture_retains_the_exact_official_dam_pdf": "skipped",
+        "test_capture_parse_and_bundle_preserve_workload_scope": "skipped",
+        "test_materialized_scope_and_identity_are_preserved": "skipped",
+        "test_cabinet_mapping_receives_scope_and_no_invented_categories": "skipped",
+        "test_legacy_payload_without_scope_is_compatible_and_keeps_identity": "skipped"
+      }
+    },
+    {
+      "fixture": true,
+      "exit_code": 0,
+      "seconds": 68.016,
+      "outcomes": {
+        "test_capture_retains_the_exact_official_dam_pdf": "passed",
+        "test_capture_parse_and_bundle_preserve_workload_scope": "passed",
+        "test_materialized_scope_and_identity_are_preserved": "passed",
+        "test_cabinet_mapping_receives_scope_and_no_invented_categories": "passed",
+        "test_legacy_payload_without_scope_is_compatible_and_keeps_identity": "passed"
+      }
+    }
+  ],
+  "public_index_http": 403,
+  "live_capture": "not attempted",
+  "status": {
+    "fixture": "PASS",
+    "offline_replay": "PASS",
+    "live": "BLOCKED"
+  }
+}

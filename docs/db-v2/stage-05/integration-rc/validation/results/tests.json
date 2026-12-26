@@ -1,0 +1,68 @@
+{
+  "scope": "targeted development test",
+  "base": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "module": "backend/services/api/tests/test_db2_compat_postgres.py",
+  "case": "test_v1_real_release_and_profile_roundtrip",
+  "baseline_sha256_lf": "16824a6937d9e4286b7d91c3dc2a4660f195a613b7d4e36886c5cdb0d6726a30",
+  "corrected_sha256_lf": "dbff0226c3c57c552dccdb19332ea73440070d0aaeb209eb68d55da974b6e4bc",
+  "initial_error": "KeyError: 'status'",
+  "runs": [
+    {
+      "stage": "baseline",
+      "status": "FAIL",
+      "test_seconds": 33.237
+    },
+    {
+      "stage": "esbuild_missing_outfile",
+      "status": "FAIL",
+      "test_seconds": 28.078
+    },
+    {
+      "stage": "corrected",
+      "status": "PASS",
+      "test_seconds": 33.618
+    },
+    {
+      "stage": "corrected_filtered_env",
+      "status": "PASS",
+      "test_seconds": 37.09
+    }
+  ],
+  "corrected_environment": {
+    "wheel": "0.4.0rc1",
+    "migration": "0027_review",
+    "node": "22.13.0",
+    "postgres": "16.12"
+  },
+  "data": {
+    "source": "backend/data/bmstu-2026",
+    "rows": 17936,
+    "programs": 152,
+    "ranked": 127,
+    "answers": "synthetic"
+  },
+  "verified": {
+    "parallel": [
+      "created",
+      "existing"
+    ],
+    "conflict": 409,
+    "alternative": "created",
+    "invalid_score": [
+      422,
+      422
+    ],
+    "obsolete": 409,
+    "missing": 404,
+    "restarted_snapshot_equal": true,
+    "after_withdrawal": [
+      503,
+      503,
+      503
+    ],
+    "temporary_cluster_cleanup": true,
+    "ruff": "PASS",
+    "format": "PASS",
+    "diff_check": "PASS"
+  }
+}

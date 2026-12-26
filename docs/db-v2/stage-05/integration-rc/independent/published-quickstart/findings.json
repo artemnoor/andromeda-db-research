@@ -1,0 +1,255 @@
+{
+  "product": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "research": "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e",
+  "sdk": "0.4.0rc1",
+  "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+  "node": "v22.13.0",
+  "npm": "10.9.2",
+  "branch": "codex/db2-integration-rc",
+  "postgresql": "16.12",
+  "migration": "0027_review",
+  "python": "3.11.9",
+  "powershell": "7.7.0",
+  "wheel_sha256": "f09fc262c2746062594145d8c398d459c33ba68b6ea931ea22ae7de2d6a08709",
+  "wheel_builds": 2,
+  "commands": [
+    "git clone --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda.git product",
+    "git clone --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda-db-research.git research",
+    "python \"$p/backend/db_v2/install_lab.py\" --research $r --out \"$work/setup\"",
+    "& $py -B -m $db --home $lab init --product $p --research $r",
+    "& $py -B -m $db --home $lab verify",
+    "& $py -B -m $db --home $lab serve --product $p --build",
+    "& $py -B -m $db --home $lab verify",
+    "& $py -B -m $db --home $lab stop",
+    "& $py \"$rc/data/tver/run.py\" --corpus $tver --out \"$work/tver.json\"",
+    "& $py @run --step extensions --corpus $corpus --documents $documents --museum $museum --etu $etu --tver $tver --out \"$work/ext\""
+  ],
+  "seconds": {
+    "install_wall": 107.181,
+    "init_verify": 82.607,
+    "tver_standalone": 44.384,
+    "extensions": 419.848
+  },
+  "demo_browser": {
+    "status": "PASS",
+    "app": "Chromium, Playwright",
+    "checks": [
+      "09.03.04 ННГУ 2024 → 1, все годы → 4",
+      "Сравнение nn-rpis-2024 и nn-rpis-2025",
+      "Два выбора группы Б1.В.ДВ.01 → предупреждение о несовместимости, связь скрыта",
+      "Публикация План!A63:CY71 → 200, пояснение появилось при обновлении",
+      "История исходного выпуска с ролью аудитора → 200",
+      "Отзыв → 200, GET → 404, пояснения нет в открытой вкладке через 1 с, при перезагрузке карточка недоступна"
+    ],
+    "x-db-mode": "db2",
+    "original_release": "8454daa2-60b1-4f36-aefe-5e284f795c81",
+    "published_release": "f2deba90-3a90-41c7-b4be-166daa0827d5",
+    "verify": {
+      "tables": 215,
+      "programs": 8,
+      "projection_mismatches": {
+        "items": 0,
+        "facets": 0,
+        "plans": 0
+      }
+    },
+    "post": {
+      "tables": 215,
+      "programs": 7,
+      "projection_mismatches": {
+        "items": 0,
+        "facets": 0,
+        "plans": 0
+      }
+    }
+  },
+  "tver": {
+    "schema": "0027_review",
+    "final_cohorts": [
+      2025,
+      2026
+    ],
+    "history": true,
+    "restart": true,
+    "public_history": "permission_denied",
+    "future_in_past": "program_not_found",
+    "stale": "stale_release",
+    "status": "PASS",
+    "manifest_pin": "9a52066e8420deee5fc8079e80d6beed95405c9b4a6cc0d5aaa4ea13af1aa4cb",
+    "substitution": "plan2025.pdf вместо plan2026.pdf в тестовой копии → Hash mismatch plan2026.pdf",
+    "sources": {
+      "bachelor.html": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e",
+      "catalog.html": "11831ae4e09f091a9e0b910defa46c87205b8880e130f5628e3e39f50b107364",
+      "plan2025.pdf": "5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9",
+      "plan2026.pdf": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+      "profile.html": "9327f451ee479525a1784a2b8dadd736b63b441ff911bd1cdfa8eb4f08902f16"
+    },
+    "deliveries": [
+      {
+        "year": 2025,
+        "replayed": true,
+        "passed_rows": 60,
+        "installed_cards": 1,
+        "groups": {
+          "Б1.В.ДВ.01": 4,
+          "Б1.В.ДВ.02": 2,
+          "Б1.О.ДВ.01": 4
+        },
+        "item_sha256": "9c90e26151a83882e217f62465a6db445d07b8c56f9fb795af082ac374a16dc2"
+      },
+      {
+        "year": 2026,
+        "replayed": true,
+        "passed_rows": 60,
+        "installed_cards": 2,
+        "groups": {
+          "Б1.В.ДВ.01": 4,
+          "Б1.В.ДВ.02": 2,
+          "Б1.О.ДВ.01": 4
+        },
+        "item_sha256": "9c90e26151a83882e217f62465a6db445d07b8c56f9fb795af082ac374a16dc2"
+      }
+    ],
+    "pdf_page_2_both_years_credits_hours": {
+      "Б1.О.02.01": [
+        18,
+        648
+      ],
+      "Б1.О.02.03": [
+        8,
+        288
+      ],
+      "Б1.О.02.06": [
+        2,
+        72
+      ]
+    },
+    "app": {
+      "projected_cards": 2,
+      "http_matches_sdk": true,
+      "checked": [
+        "filters",
+        "comparison",
+        "entrance",
+        "held-choice",
+        "course-search",
+        "phone"
+      ],
+      "pageErrors": 0,
+      "wrongOrigin": 0,
+      "http_requests": 9
+    }
+  },
+  "etu": {
+    "status": "PASS",
+    "matches": 84,
+    "schema": "0027_review",
+    "releases": [
+      {
+        "history_equal": 4,
+        "input_sha256": "e592b278c11a07edc2659d75ee216484c6839d5668fb45590f091f4a8a2b116a",
+        "unchanged_tables": 218,
+        "replayed": true
+      },
+      {
+        "history_equal": 5,
+        "input_sha256": "c223b19cfdf224f45dd309fb7def91f2705fbb60df7dfa5f4025e98267d6ad30",
+        "unchanged_tables": 218,
+        "replayed": true
+      }
+    ],
+    "extensions": {
+      "ext_etu_plan": 4,
+      "ext_etu_places": 1,
+      "ext_etu_fees": 1
+    },
+    "documentation": "data/etu/README.md:16 описывает ранний эталон 0026_compat и 180 таблиц. Фактически 0027_review и 218. Оба входных хеша совпали."
+  },
+  "museum": {
+    "types": [
+      "ext_museum_series",
+      "ext_museum_quote"
+    ],
+    "quoted_year": [
+      null,
+      1949
+    ],
+    "unapproved_vocabulary_change": "rejected",
+    "denials_after_revocation": 6,
+    "snapshot_verified": true
+  },
+  "extensions": {
+    "status": "PASS",
+    "execution": "PASS",
+    "jobs": [
+      {
+        "exit": 0,
+        "name": "museum",
+        "seconds": 42.636,
+        "sha256": "9727bd6598ba22b565db43a4dec9b98bab5c0fe1d984a8e151c5c52a1f83b3d0",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "followup",
+        "seconds": 6.261,
+        "sha256": "1a234d0dd43719087bdce0c77d9bb504844e13a69bf5e976184c338c23f6d310",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "joint",
+        "seconds": 57.895,
+        "sha256": "5ac69d2f044cb96e6578520986f4b0afe1993b3722a324c8288e9f7b3f744f06",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "etu",
+        "seconds": 45.358,
+        "sha256": "901a7d21ff4716c591ad8b43f203653153e9561311b11a5664b46f7622cf4714",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "details",
+        "seconds": 40.336,
+        "sha256": "2c40474548939edc923577848a417747c60e2b10b07b4c2fb73e360e08207bd6",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "resolution",
+        "seconds": 36.142,
+        "sha256": "fa2a78a6a1dffae66f517c018488be4fbce0fe7620c2070d7c0015bdd87282fe",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "tver-reads",
+        "seconds": 7.15,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "tver",
+        "seconds": 43.168,
+        "sha256": "f9b845f1d13832a4adb8770968eabb4e115f6d0c790b88f0a7dc9deb9ef208e4",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "tver-ui",
+        "seconds": 133.049,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "PASS"
+      }
+    ]
+  },
+  "limitations": [
+    "Системные инструменты и кэши доступны. Заново созданы обе среды, зависимости frontend и кластеры.",
+    "Готовые адаптеры и закреплённые снимки. Сверка PDF выборочная.",
+    "Проверялся ручной сценарий демо и группа extensions. Не проверялись весь корпус, перенос, восстановление, production и участие редакторов."
+  ]
+}
