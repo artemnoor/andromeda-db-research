@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-26",
+  "method": "Read original table and its footnote before comparing with the adapter. No source parser used.",
+  "url": "https://www.spbstu.ru/abit/bachelor/entrance-test/the-list-of-entrance-examinations/",
+  "sha256": "6786e28a45bb593de36dbc92de1ad77b5f17f16185f2e842b63e44c8fa2f65a1",
+  "lines": [
+    [
+      158,
+      171
+    ],
+    [
+      358,
+      408
+    ]
+  ],
+  "mode_of_examination": [
+    "in-person",
+    "remote"
+  ],
+  "mode_of_study": null,
+  "year_in_table": null,
+  "minimum_per_exam": 47,
+  "rows": [
+    {
+      "code": "09.03.04",
+      "general": [
+        "mathematics",
+        [
+          "physics",
+          "informatics"
+        ],
+        "Russian"
+      ],
+      "professional": [
+        "higher mathematics elements",
+        "IT",
+        "Russian"
+      ]
+    },
+    {
+      "code": "09.03.04_03",
+      "scope": "prior higher education 2.5 years",
+      "general": null,
+      "professional": [
+        "IT",
+        "higher mathematics elements",
+        "continuing education fundamentals"
+      ]
+    },
+    {
+      "code": "09.03.04_03",
+      "scope": "prior vocational education 3 years",
+      "general": null,
+      "professional": [
+        "IT",
+        "higher mathematics elements",
+        "continuing education fundamentals"
+      ]
+    },
+    {
+      "code": "09.03.04_03",
+      "scope": "online accelerated without stated length",
+      "general": [
+        "informatics",
+        "physics",
+        "Russian"
+      ],
+      "professional": [
+        "IT",
+        "higher mathematics elements",
+        "Russian"
+      ]
+    }
+  ],
+  "limits": "The form of examination is not the mode of study. The empty general column does not mean zero. The same code occurs three times."
+}
