@@ -173,12 +173,58 @@ def sampler(db, callback):
 
 
 def observe(db, stop, samples):
-    # A short-lived autovacuum worker can exit between enumeration and memory_info.
-    while not stop.is_set():
-        try:
-            pilot.observe_window(db, stop, samples)
-        except psutil.NoSuchProcess:
-            continue
+    # Only the PID is ASCII. Other lines can use the native Windows code page.
+    with (db.pg / "postmaster.pid").open("rb") as file:
+        pg = psutil.Process(int(file.readline()))
+    client = psutil.Process(db.client_pid)
+    api_processes = [psutil.Process(pid) for pid in db.api_pid or ()]
+    processes = list({
+        item.pid: item
+        for parent in api_processes
+        for item in [parent, *parent.children(recursive=True)]
+    }.values())
+    for process in processes:
+        process.cpu_percent()
+    client.cpu_percent()
+    psutil.cpu_percent()
+    with db.connect(autocommit=True) as conn:
+        while not stop.wait(1):
+            io = psutil.disk_io_counters()
+            waits = conn.execute("""SELECT coalesce(wait_event_type,'CPU'),count(*)
+                FROM pg_stat_activity WHERE backend_type='client backend'
+                AND pid<>pg_backend_pid() AND state='active' GROUP BY 1""").fetchall()
+            rss = pg.memory_info().rss
+            count = 1
+            for child in pg.children():
+                try:
+                    rss += child.memory_info().rss
+                    count += 1
+                except psutil.NoSuchProcess:
+                    continue
+            sample = {
+                "utc": now(),
+                "host_cpu_percent": psutil.cpu_percent(),
+                "postgres_sum_rss_bytes": rss,
+                "active_waits": dict(waits),
+                "client_rss_bytes": client.memory_info().rss,
+                "client_cpu_percent": client.cpu_percent(),
+            }
+            if api_processes:
+                sample.update(
+                    host_available_bytes=psutil.virtual_memory().available,
+                    host_read_bytes=io.read_bytes if io else None,
+                    host_write_bytes=io.write_bytes if io else None,
+                    api_rss_bytes=sum(p.memory_info().rss for p in processes if p.is_running()),
+                    api_cpu_percent=sum(p.cpu_percent() for p in processes if p.is_running()),
+                )
+            else:
+                sample.update(
+                    postgres_process_count=count,
+                    host_available_memory=psutil.virtual_memory().available,
+                    host_io_read_bytes=io.read_bytes if io else None,
+                    host_io_write_bytes=io.write_bytes if io else None,
+                )
+            samples.append(sample)
 
 
 def phase(pool, clients, size, rate, seconds, number):
@@ -229,6 +275,8 @@ def phase(pool, clients, size, rate, seconds, number):
 
 def summarize(rows, elapsed, rate):
     stats = pilot.metrics([r[:7] for r in rows], elapsed)
+    # The original pilot counts attempts. Count only successful completions here.
+    stats["ops_per_second"] = sum(bool(r[5]) for r in rows) / elapsed
     failures = []
     for op, metrics in stats["by_operation"].items():
         group = [r for r in rows if r[1] == op]
@@ -411,8 +459,19 @@ def cell(out, profile, size, rate, repeat):
 
 
 def report(profile, results):
-    if profile["mode"] == "full" and len(results) != 36:
-        raise ValueError("Incomplete matrix")
+    if profile["mode"] == "full":
+        expected = {
+            (n, size, rate)
+            for n in range(1, 4)
+            for size in (1, 10, 30, 100)
+            for rate in (20, 100, 500)
+        }
+        if results.keys() != expected:
+            raise ValueError("Incomplete matrix")
+        for (_, size, rate), data in results.items():
+            step = size > 1 and rate == 100
+            if ("step" in data) != step or (step and not data.get("recovery")):
+                raise ValueError("Incomplete stress series")
     ratios, spread = {}, {}
     s15, s16 = [], []
 

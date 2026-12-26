@@ -16,7 +16,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import andromeda_api
-import psutil
 from andromeda_db2 import config
 from andromeda_db2.sandbox import reserve_port, runtime
 from traffic import BUDGET, Client, Oracle, Problem, check, head, run_phase
@@ -67,6 +66,53 @@ def template(path, size):
         metadata["archive"] = db.backup(path)
         metadata["schema"] = db.schema()
     return metadata
+
+
+def pinned_template(out, size, profile):
+    """Reuse the same private dump and oracle inputs across process restarts."""
+    folder = out / f"template-u{size}"
+    if not folder.exists():
+        check(
+            not any(out.glob(f"r*-u{size}-q*")) and not any(out.glob(f"pending-u{size}-*")),
+            "missing_template",
+        )
+        stage = out / ("building-" + uuid4().hex)
+        stage.mkdir(mode=0o700)
+        metadata = template(stage / "seed.dump", size)
+        # Only synthetic seed data, schema and backup statistics. No sandbox config.
+        (stage / "seed.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, allow_nan=False),
+            encoding="utf-8",
+        )
+        write(
+            stage / "manifest.json",
+            {
+                "size": size,
+                "profile": profile,
+                "metadata_sha256": sha(stage / "seed.json"),
+                "archive_sha256": metadata["archive"]["sha256"],
+            },
+        )
+        stage.rename(folder)
+        print(now(), size, "seeded", metadata["after_bytes"], flush=True)
+    manifest = read(folder / "manifest.json")
+    archive = folder / "seed.dump"
+    check(
+        manifest["size"] == size
+        and manifest["profile"] == profile
+        and manifest["metadata_sha256"] == sha(folder / "seed.json")
+        and manifest["archive_sha256"] == sha(archive)
+        and manifest["archive_sha256"] == (folder / "seed.dump.sha256").read_text().strip(),
+        "invalid_template",
+    )
+    metadata = read(folder / "seed.json")
+    check(
+        metadata["archive"]["sha256"] == manifest["archive_sha256"]
+        and len(metadata["owners"]) == len(metadata["releases"]) == size
+        and len(metadata["cards"]) == size * profile["programs_per_owner"],
+        "invalid_seed",
+    )
+    return archive, metadata, sha(folder / "manifest.json")
 
 
 def restore(db, path, metadata):
@@ -169,50 +215,6 @@ def summarize(rows, elapsed, edits, rate):
     }
 
 
-def observe(db, stop, samples):
-    # Only the PID is ASCII. The data directory on line two can use a native code page.
-    with (db.pg / "postmaster.pid").open("rb") as file:
-        pg = psutil.Process(int(file.readline()))
-    api_processes = [psutil.Process(pid) for pid in db.api_pid]
-    client = psutil.Process(db.client_pid)
-    processes = list({
-        item.pid: item
-        for parent in api_processes
-        for item in [parent, *parent.children(recursive=True)]
-    }.values())
-    for process in processes:
-        process.cpu_percent()
-    client.cpu_percent()
-    psutil.cpu_percent()
-    with db.connect(autocommit=True) as conn:
-        while not stop.wait(1):
-            io = psutil.disk_io_counters()
-            waits = conn.execute("""SELECT coalesce(wait_event_type,'CPU'),count(*)
-                FROM pg_stat_activity WHERE backend_type='client backend'
-                AND pid<>pg_backend_pid() AND state='active' GROUP BY 1""").fetchall()
-            rss = pg.memory_info().rss
-            for child in pg.children():
-                try:
-                    rss += child.memory_info().rss
-                except psutil.NoSuchProcess:
-                    continue
-            samples.append(
-                {
-                    "utc": now(),
-                    "host_cpu_percent": psutil.cpu_percent(),
-                    "postgres_sum_rss_bytes": rss,
-                    "active_waits": dict(waits),
-                    "host_available_bytes": psutil.virtual_memory().available,
-                    "host_read_bytes": io.read_bytes if io else None,
-                    "host_write_bytes": io.write_bytes if io else None,
-                    "api_rss_bytes": sum(p.memory_info().rss for p in processes if p.is_running()),
-                    "api_cpu_percent": sum(p.cpu_percent() for p in processes if p.is_running()),
-                    "client_rss_bytes": client.memory_info().rss,
-                    "client_cpu_percent": client.cpu_percent(),
-                }
-            )
-
-
 def windows(db, port, oracle, profile, folder, rate, step):
     period = profile["edit_period"]
     phases = {}
@@ -220,7 +222,7 @@ def windows(db, port, oracle, profile, folder, rate, step):
         phases["warmup"] = run_phase(port, oracle, db, rate, profile["warmup"], period)
         conn.execute("CHECKPOINT")
         before = snapshot(conn)
-        with controls.sampler(db, observe) as samples:
+        with controls.sampler(db, controls.observe) as samples:
             phases["window"] = run_phase(port, oracle, db, rate, profile["seconds"], period)
             middle = snapshot(conn)
             if step:
@@ -433,44 +435,52 @@ def main():
         parser.error("Different mode or inputs. Choose another directory.")
     results = {}
     for size in profile["sizes"]:
-        with tempfile.TemporaryDirectory() as tmp:
-            archive = Path(tmp) / "seed.dump"
-            metadata = None
-            for n in range(1, profile["repeats"] + 1):
-                for rate in profile["rates"]:
-                    name = f"r{n}-u{size}-q{rate}"
-                    folder = out / name
-                    params = {"profile": profile, "repeat": n, "rate": rate, "size": size}
-                    if not folder.exists():
-                        check(
-                            settings(options.full, options.workers, options.paired) == profile,
-                            "inputs_changed",
-                        )
-                        print(now(), name, "start", flush=True)
-                        if metadata is None:
-                            metadata = template(archive, size)
-                            print(now(), size, "seeded", metadata["after_bytes"], flush=True)
-                        stage = out / ("pending-" + uuid4().hex)
-                        stage.mkdir()
-                        write(stage / "plan.json", {"start": now(), "params": params})
-                        data = measure(profile, stage, archive, metadata, size, rate)
-                        write(stage / "result.json", data)
-                        check(
-                            settings(options.full, options.workers, options.paired) == profile,
-                            "inputs_changed",
-                        )
-                        write(stage / "checksums.json", {k: sha(stage / k) for k in FILES})
-                        stage.rename(folder)
-                        if options.full:
-                            time.sleep(10)
-                    result = checkpoint(folder, params)
-                    results[n, size, rate] = result
-                    print(now(), name, result["window"]["failures"], flush=True)
-                    write(
-                        out / "progress.json",
-                        {"status": "PARTIAL", "completed": list(results.values())},
+        check(settings(options.full, options.workers, options.paired) == profile, "inputs_changed")
+        archive, metadata, template_id = pinned_template(out, size, profile)
+        for n in range(1, profile["repeats"] + 1):
+            for rate in profile["rates"]:
+                name = f"r{n}-u{size}-q{rate}"
+                folder = out / name
+                params = {
+                    "profile": profile,
+                    "repeat": n,
+                    "rate": rate,
+                    "size": size,
+                    "template_sha256": template_id,
+                }
+                if not folder.exists():
+                    check(
+                        settings(options.full, options.workers, options.paired) == profile,
+                        "inputs_changed",
                     )
-                    write(out / "failures.json", failures(results.values()))
+                    print(now(), name, "start", flush=True)
+                    stage = out / (f"pending-u{size}-" + uuid4().hex)
+                    stage.mkdir()
+                    write(stage / "plan.json", {"start": now(), "params": params})
+                    data = measure(profile, stage, archive, metadata, size, rate)
+                    write(stage / "result.json", data)
+                    check(
+                        settings(options.full, options.workers, options.paired) == profile,
+                        "inputs_changed",
+                    )
+                    write(stage / "checksums.json", {k: sha(stage / k) for k in FILES})
+                    stage.rename(folder)
+                    if options.full:
+                        time.sleep(10)
+                result = checkpoint(folder, params)
+                check(
+                    result["template"] == metadata["archive"]
+                    and result["initial_release"] == metadata["releases"][-1]
+                    and result["schema"] == metadata["schema"],
+                    "template_mismatch",
+                )
+                results[n, size, rate] = result
+                print(now(), name, result["window"]["failures"], flush=True)
+                write(
+                    out / "progress.json",
+                    {"status": "PARTIAL", "completed": list(results.values())},
+                )
+                write(out / "failures.json", failures(results.values()))
     summary = report(profile, results)
     write(out / "summary.json", summary)
     write(

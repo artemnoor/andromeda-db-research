@@ -1,7 +1,9 @@
 """Offline checks. No external API or database."""
 
+import tempfile
 import unittest
-from unittest.mock import Mock
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 import matrix
 from traffic import OPS, Oracle, Problem
@@ -13,6 +15,49 @@ def phase(ms=1):
 
 
 class Tests(unittest.TestCase):
+    def test_pin(self):
+        def seed(path, size):
+            path.write_bytes(b"fixture")
+            digest = matrix.sha(path)
+            path.with_suffix(".dump.sha256").write_text(digest)
+            return {
+                "archive": {"sha256": digest},
+                "owners": ["u001"],
+                "cards": [{"name": "План"}],
+                "releases": ["release"],
+                "after_bytes": 7,
+            }
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(matrix, "template", side_effect=seed) as create,
+        ):
+            out = Path(tmp)
+            profile = {"programs_per_owner": 1}
+            original = matrix.pinned_template(out, 1, profile)
+            archive, metadata, digest = original
+            self.assertEqual(metadata["cards"][0]["name"], "План")
+            self.assertEqual(len(digest), 64)
+            self.assertEqual(matrix.pinned_template(out, 1, profile), original)
+            with self.assertRaisesRegex(Problem, "invalid_template"):
+                matrix.pinned_template(out, 1, dict(profile, workers=4))
+            for name in ("seed.json", "seed.dump", "seed.dump.sha256"):
+                path = archive.parent / name
+                content = path.read_bytes()
+                path.write_bytes(b"broken")
+                with self.assertRaisesRegex(Problem, "invalid_template"):
+                    matrix.pinned_template(out, 1, profile)
+                path.write_bytes(content)
+            archive.parent.rename(out / "unavailable")
+            pending = out / "pending-u1-test"
+            pending.mkdir()
+            with self.assertRaisesRegex(Problem, "missing_template"):
+                matrix.pinned_template(out, 1, profile)
+            pending.rename(out / "r1-u1-q20")
+            with self.assertRaisesRegex(Problem, "missing_template"):
+                matrix.pinned_template(out, 1, profile)
+            self.assertEqual(create.call_count, 1)
+
     def test_matrix(self):
         results = {}
         for repeat in range(1, 4):

@@ -3,6 +3,7 @@
 import tempfile
 from pathlib import Path
 from unittest import TestCase, main
+from unittest.mock import MagicMock, Mock, patch
 
 import run
 
@@ -14,6 +15,32 @@ def window(ms=1):
 
 
 class Control(TestCase):
+    def test_sampler(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(run, "psutil") as ps:
+            db = MagicMock(pg=Path(tmp), client_pid=42, api_pid=None)
+            (db.pg / "postmaster.pid").write_bytes(b"37\n\xc0\xc1\n")
+            pg, client, api = Mock(), Mock(), Mock()
+            pg.memory_info.return_value.rss = 10
+            pg.children.return_value = []
+            api.children.return_value = []
+            api.cpu_percent.return_value = 15
+            client.memory_info.return_value.rss = 123
+            api.memory_info.return_value.rss = 234
+            ps.Process.side_effect = {37: pg, 42: client, 51: api}.__getitem__
+            for pids in (None, [51]):
+                db.api_pid = pids
+                stop = Mock()
+                stop.wait.side_effect = [False, True]
+                rows = []
+                run.observe(db, stop, rows)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["client_rss_bytes"], 123)
+                self.assertEqual(rows[0]["postgres_sum_rss_bytes"], 10)
+                if pids:
+                    self.assertEqual(rows[0]["api_rss_bytes"], 234)
+                else:
+                    self.assertEqual(rows[0]["postgres_process_count"], 1)
+
     def test_matrix(self):
         results = {}
         for repeat in range(1, 4):
@@ -50,6 +77,10 @@ class Control(TestCase):
                 "(3, 100, 100)-step",
             },
         )
+        item["recovery"] = {}
+        with self.assertRaises(ValueError):
+            run.report(profile, results)
+        item["recovery"] = {"timeout": True}
         results.pop((2, 10, 20))
         with self.assertRaises(ValueError):
             run.report(profile, results)
@@ -61,10 +92,14 @@ class Control(TestCase):
             (2, "compare", 0, 1, 1, True, "", False),
         ]
         result = run.summarize(rows, 1, 3)
+        self.assertEqual(result["ops_per_second"], 1)
         self.assertEqual(result["errors"], 1)
         self.assertEqual(result["semantic_mismatches"], 1)
         self.assertEqual(result["by_operation"]["card"]["timeouts"], 1)
-        self.assertEqual(len(result["failures"]), 3)
+        self.assertCountEqual(
+            result["failures"],
+            ["card:flow_or_error", "fts:flow_or_error", "compare:flow_or_error", "throughput"],
+        )
 
     def test_checkpoint(self):
         with tempfile.TemporaryDirectory() as tmp:
