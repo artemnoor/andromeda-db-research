@@ -25,7 +25,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0028_offer_identity"
+HEAD = "0030_registry_gate"
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -164,6 +164,11 @@ class Trial:
                     package / "sql/0027_measures.sql",
                     package / "migrations/versions/0028_offer_identity.py",
                     package / "sql/0028_offer_identity.sql",
+                    package / "migrations/versions/0029_catalog_coherence.py",
+                    package / "sql/0029_catalog_coherence.sql",
+                    package / "migrations/versions/0030_registry_gate.py",
+                    package / "sql/0030_registry_gate.sql",
+                    package / "models/extension.py",
                     package / "resolution.py",
                     package / "extensions/registry.py",
                     package / "adm/details.py",

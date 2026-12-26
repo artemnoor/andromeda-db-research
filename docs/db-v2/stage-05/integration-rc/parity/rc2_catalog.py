@@ -1,4 +1,4 @@
-"""Exercise both preserved catalogue probes using the installed RC2 schema."""
+"""Exercise both preserved catalogue probes using the installed RC4 schema."""
 
 import hashlib
 import importlib.metadata
@@ -18,7 +18,7 @@ def main(name):
     assert (
         importlib.metadata.version("andromeda-db2")
         == andromeda_db2.__version__
-        == "0.4.0rc2"
+        == "0.4.0rc4"
     )
     for filename in (
         "sql/0025_portal.sql",
@@ -28,6 +28,10 @@ def main(name):
         "compat.py",
         "migrations/versions/0028_offer_identity.py",
         "sql/0028_offer_identity.sql",
+        "migrations/versions/0029_catalog_coherence.py",
+        "sql/0029_catalog_coherence.sql",
+        "migrations/versions/0030_registry_gate.py",
+        "sql/0030_registry_gate.sql",
     ):
         source = Path("backend/db_v2/andromeda_db2", filename).read_text("utf8")
         assert source == (pkg / filename).read_text("utf8")
@@ -44,7 +48,7 @@ def main(name):
             with db.admin() as root:
                 assert root.execute(
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
-                ).fetchone() == ("0028_offer_identity",)
+                ).fetchone() == ("0030_registry_gate",)
             original["probe"](db)
         finally:
             cluster.stop()

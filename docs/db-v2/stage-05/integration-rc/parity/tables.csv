@@ -123,6 +123,7 @@ ext.domain_type,sql/0012_domain.sql,3,
 ext.edge,sql/0012_domain.sql,3,ext.extension_relation
 ext.extension_definition,sql/0027_vocabulary.sql,11,ext.extension_definition
 ext.field_vocabulary,sql/0027_vocabulary.sql,3,
+ext.pre_registry_usage,sql/0030_registry_gate.sql,3,
 ext.revision,sql/0012_domain.sql,15,ext.extension_relation;ext.typed_extension_value
 ext.structural_field,sql/0012_domain.sql,2,
 ext.subject,sql/0012_domain.sql,3,

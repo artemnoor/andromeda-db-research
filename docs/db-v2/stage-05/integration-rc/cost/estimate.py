@@ -181,7 +181,7 @@ def main(path, files):
     require(data["inputs"]["measure.py"] == digest(HERE / "measure.py"))
 
     def valid(r):
-        require((r["sdk"], r["migration"]) == ("0.4.0rc2", "0028_offer_identity"))
+        require((r["sdk"], r["migration"]) == ("0.4.0rc4", "0030_registry_gate"))
 
     for run in data["runs"]:
         valid(run)

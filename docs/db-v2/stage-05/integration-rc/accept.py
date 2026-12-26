@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -151,6 +152,7 @@ class Acceptance:
             digest(archive) == info["wheel"]["sha256"] and info["wheel"]["builds"] == 2,
             "Wheel differs from the reproducible build",
         )
+        self.archive = archive
         self.env = {
             k: v
             for k, v in os.environ.items()
@@ -289,12 +291,17 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0028_offer_identity"
-                    and data["audit"]["installed_tables"] == 215
+                    data["head"] == "0030_registry_gate"
+                    and data["audit"]["installed_tables"] == 216
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
-                    and data["audit"] == read(RC / "parity/installed-0027.json")
-                    and len(data["added"]) == 2,
+                    and data["audit"]
+                    == {
+                        **read(RC / "parity/installed-0027.json"),
+                        "installed_tables": 216,
+                    }
+                    and data["registry_witness"] == "ext.pre_registry_usage"
+                    and len(data["added"]) == 6,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -368,10 +375,19 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0028_offer_identity"
+            and data["revision"] == "0030_registry_gate"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
-            and data["recovery"]["tables"] == data["resupply"]["tables"] == 215
+            and data["recovery"]["tables"] == data["resupply"]["tables"] == 216
+            and data["recovery"]["pdf"]["status"] == "PASS"
+            and data["recovery"]["pdf"]["downloaded_before"] == 1
+            and data["recovery"]["pdf"]["downloaded_after"] == 0
+            and data["recovery"]["pdf"]["release_check_after"] == 503
+            and data["recovery"]["pdf"]["seat_queries"] >= 8
+            and data["recovery"]["seats"]["answered"] == 6
+            and data["recovery"]["seats"]["rejected"] == 13
+            and len(data["recovery"]["seats"]["kinds"]) == 5
+            and data["recovery"]["seats"]["withdrawn"] == 503
             and data["warm_http"]["errors"] == 0
             and data["warm_http"]["unique_requests"] == 840,
             "Incomplete end-to-end report",
@@ -585,11 +601,21 @@ class Acceptance:
                 "Review counterexample failed " + script,
             )
         self.info["catalog_assertions"] = sum(map(len, required.values()))
+        preserved = (RC / "independent/offer-identity/probe.py").read_text(
+            encoding="utf-8"
+        )
+        current = RC / "parity/offer_identity.py"
+        need(
+            preserved.count("0028_offer_identity") == 1
+            and preserved.replace("0028_offer_identity", "0030_registry_gate")
+            == current.read_text(encoding="utf-8"),
+            "Independent checks may only update the version assertion",
+        )
         self.run(
             "offer-identity",
             self.py,
             "-BI",
-            RC / "independent/offer-identity/probe.py",
+            current,
             self.server / "db_v2/tests",
             cwd=self.tmp,
         )
@@ -610,7 +636,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0028_offer_identity", *controls]
+                for x in ["160012", "Head 0030_registry_gate", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -628,7 +654,9 @@ class Acceptance:
             operator["status"] == "PASS"
             and operator["prior"] != operator["current"]
             and operator["exam_rows"] == 7
-            and len(operator["steps"]) == 18
+            and len(operator["steps"]) == 23
+            and operator["curriculum_repair"]["supported_before"] > 0
+            and operator["curriculum_repair"]["supported_after"] == 0
             and sum(v["exit"] != 0 for v in operator["steps"].values()) == 10,
             "Incomplete operator workflow",
         )
@@ -658,7 +686,7 @@ class Acceptance:
         )
         report = read(self.out / key / "report.json")
         need(
-            report["tables"] == 215
+            report["tables"] == 216
             and report["sdk"] == self.info["sdk"]
             and report["modules"] >= 83
             and (("reversed" in report) == reverse),
@@ -781,9 +809,10 @@ class Acceptance:
             ).hexdigest()
             need(
                 len(entries) == len(set(entries))
-                and len(entries) >= 326
+                and len(entries) >= 364
+                and sum(c.endswith("test_db2_seats") for c, _, _ in entries) == 36
                 and sum(c.endswith("test_db2_catalog_cli") for c, _, _ in entries)
-                == 28,
+                == 30,
                 "Backend collection changed",
             )
             need(
@@ -809,6 +838,35 @@ class Acceptance:
             self.run(
                 label.replace(":", "-"), "npm", "run", label, cwd=self.web, env=webenv
             )
+        with (RC / "api/routes.csv").open(encoding="utf-8", newline="") as stream:
+            routes = list(csv.DictReader(stream))
+        expected_routes = {
+            (method.upper(), path, op["operationId"])
+            for path, methods in read(self.web / "openapi.db2.json")["paths"].items()
+            for method, op in methods.items()
+            if isinstance(op, dict) and "operationId" in op
+        }
+        need(
+            len(routes) == len(expected_routes) == 38
+            and expected_routes
+            == {(r["method"], r["path"], r["operation"]) for r in routes}
+            and all(
+                r["check"]
+                and r["db2_provider"]
+                and (
+                    r["consumer"] == "public v1"
+                    or (self.web / "src" / r["consumer"]).is_file()
+                )
+                for r in routes
+            ),
+            "OpenAPI route map no longer matches the application",
+        )
+        self.info["routes"] = {
+            version: sum(
+                path.startswith(f"/api/{version}/") for _, path, _ in expected_routes
+            )
+            for version in ("v1", "v2")
+        }
         ui_cases = {}
         for label, env, flags in [
             ("web-default", {"VITE_ANDROMEDA_DB2": "0"}, []),
@@ -845,7 +903,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 289,
+                and data["numTotalTests"] == data["numPassedTests"] >= 327,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -863,7 +921,9 @@ class Acceptance:
             ).hexdigest()
             ui_cases[label] = cases
         need(
-            sorted(ui_cases["web-db2"]) == sorted(ui_cases["web-db2-shuffled"])
+            sorted(ui_cases["web-default"])
+            == sorted(ui_cases["web-db2"])
+            == sorted(ui_cases["web-db2-shuffled"])
             and ui_cases["web-db2"] != ui_cases["web-db2-shuffled"],
             "Vitest shuffle or outcomes differ",
         )
@@ -996,6 +1056,33 @@ class Acceptance:
             self.out / "etu.json",
         )
 
+        museum = read(self.out / "museum.json")
+        estimates = read(self.out / "joint.json")["estimated_students"]
+        visits = read(self.out / "etu.json")
+        need(
+            museum["series_write_denied"] == ["unreviewed", "rejected", "archived"]
+            and museum["series_definition_history"]
+            == ["rejected", "approved", "archived"]
+            and museum["distinct_definition_bindings"] == 3
+            and museum["meaning_change_without_new_schema"] == "rejected"
+            and estimates["owner_definitions"] == 3
+            and estimates["definition_bindings"] == 12
+            and estimates["missing_partner_denials"] == 2
+            and estimates["returned_estimates"] == [15, 20, 20, 20]
+            and visits["schema"] == "0030_registry_gate"
+            and visits["definitions"] == 3
+            and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
+            and all(
+                r["unchanged_tables"] == 219 and r["replayed"]
+                for r in visits["releases"]
+            ),
+            "Incomplete extension registration or replay",
+        )
+        self.info["registered_types"] = {
+            "museum_bindings": 3,
+            "joint_bindings": 12,
+            "etu_bindings": 6,
+        }
         for name in ("details", "resolution"):
             self.run(
                 name,
@@ -1087,6 +1174,44 @@ class Acceptance:
         self.run("studio-pins", "uv", "pip", "check", "--python", studio)
         self.run(
             "site-text", studio, "-B", RC / "api/studio.py", "--backend", self.server
+        )
+        self.run(
+            "sqladmin-deps",
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            studio,
+            "--no-deps",
+            "--require-hashes",
+            "-r",
+            RC / "api/studio-db2.txt",
+        )
+        self.run(
+            "sqladmin-sdk",
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            studio,
+            "--no-deps",
+            self.archive,
+        )
+        self.run("sqladmin-pins", "uv", "pip", "check", "--python", studio)
+        self.run(
+            "sqladmin-live",
+            self.py,
+            "-B",
+            RC / "api/sqladmin_live.py",
+            "--product",
+            self.p,
+            "--studio-python",
+            studio,
+            as_json=True,
+        )
+        need(
+            read(self.out / "sqladmin-live.json")["status"] == "PASS",
+            "SQLAdmin failure",
         )
         home = self.out / "private-home"
         sandbox = [self.py, "-B", "-m", "andromeda_db2.sandbox", "--home", home]

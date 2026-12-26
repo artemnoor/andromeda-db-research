@@ -1,6 +1,88 @@
 {
   "baseline_cases": 67,
   "remapped": {
+    "ATT-018-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L4-L19",
+        "P/backend/db_v2/andromeda_db2/sql/0020_catalog.sql#L49-L51",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "8fa9af5b2dad09bea8637b6e1ab9d298c8956ff17149c68de726f82d11733203",
+      "sha256": "8fa9af5b2dad09bea8637b6e1ab9d298c8956ff17149c68de726f82d11733203"
+    },
+    "ATT-018-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L4-L19",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "fc1000ee06f0051be05f08861266ef6a4e4726f28b188c0999728aea00bf177c",
+      "sha256": "fc1000ee06f0051be05f08861266ef6a4e4726f28b188c0999728aea00bf177c"
+    },
+    "ATT-020-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L118-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L453-L466",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "1cd19e121874438d50da28f767e04eae10a73cea4877cc5908269ad2c25ce9a5",
+      "sha256": "1cd19e121874438d50da28f767e04eae10a73cea4877cc5908269ad2c25ce9a5"
+    },
+    "ATT-020-08": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L118-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L472-L485",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "0f95a5fa1dbd17ed31829029224af23e4ea794d2bc732f6acffbe56ec9ffdf39",
+      "sha256": "0f95a5fa1dbd17ed31829029224af23e4ea794d2bc732f6acffbe56ec9ffdf39"
+    },
+    "ATT-020-09": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L118-L129",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "0a2e88f5ebba55bed44628beba7caff6783a852ccfa67c06be6a27ada3813dbb",
+      "sha256": "0a2e88f5ebba55bed44628beba7caff6783a852ccfa67c06be6a27ada3813dbb"
+    },
+    "ATT-020-10": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L118-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L85-L98",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "02e0d078818a3911704fe8433e449e8302576400f5c1514d9c6d575486d5f182",
+      "sha256": "02e0d078818a3911704fe8433e449e8302576400f5c1514d9c6d575486d5f182"
+    },
+    "ATT-021-01": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/tests/test_adm.py#L79",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "10dd24086d8a8fb7122904725b96934e176b4aab2e214214c4a195d8cab75f98",
+      "sha256": "10dd24086d8a8fb7122904725b96934e176b4aab2e214214c4a195d8cab75f98"
+    },
+    "ATT-021-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/tests/test_adm.py#L79",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "585fe97bd08e27d1dc76f82968df4c98421beee06f31dbd2881b51039cc115e3",
+      "sha256": "585fe97bd08e27d1dc76f82968df4c98421beee06f31dbd2881b51039cc115e3"
+    },
+    "ATT-021-03": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/tests/test_adm.py#L79",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "33c4279c5099ae6eb6bac4f9f7a9115ae9107e7c015984c558ad8e161a707a0b",
+      "sha256": "33c4279c5099ae6eb6bac4f9f7a9115ae9107e7c015984c558ad8e161a707a0b"
+    },
     "ATT-023-01": {
       "current": [
         "R/db-v2/stage-03/extension-model.md#L8",
@@ -36,6 +118,132 @@
       ],
       "previous": "d4e1a170026f9b6741462f8f7f4889414fe970a63f0993386084e2ae0ed7ada1",
       "sha256": "d4e1a170026f9b6741462f8f7f4889414fe970a63f0993386084e2ae0ed7ada1"
+    },
+    "ATT-024-01": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L85-L89",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L102-L110",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "2903a4771e6a8e3a5b487fd4ce8f12203e9984c6a719fd930937594d0a59609b",
+      "sha256": "2903a4771e6a8e3a5b487fd4ce8f12203e9984c6a719fd930937594d0a59609b"
+    },
+    "ATT-024-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L85-L89",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L102-L110",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "62935a959d166534cfadfb5d2daeda158a392a9d1693a50989677f0ed6b537af",
+      "sha256": "62935a959d166534cfadfb5d2daeda158a392a9d1693a50989677f0ed6b537af"
+    },
+    "ATT-024-03": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L85-L89",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L102-L110",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "458455625227aba28d1f27513db79d312209c2a000cf8d1e79e796d9e72ccda6",
+      "sha256": "458455625227aba28d1f27513db79d312209c2a000cf8d1e79e796d9e72ccda6"
+    },
+    "ATT-024-04": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L85-L89",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L102-L110",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "fe94dc5898411242818d7fcf13b91f87b46a92dc13ce42ebd4a4e2a74fe89c58",
+      "sha256": "fe94dc5898411242818d7fcf13b91f87b46a92dc13ce42ebd4a4e2a74fe89c58"
+    },
+    "ATT-024-05": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L85-L89",
+        "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql#L102-L110",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "4d304d0f0cc3930b9f852b8521b47bfd5fdc5a7c2a7f823c8a3531cc2d420830",
+      "sha256": "4d304d0f0cc3930b9f852b8521b47bfd5fdc5a7c2a7f823c8a3531cc2d420830"
+    },
+    "ATT-025-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "f41dae9453e0703dba9218fadbde892352a2131b2b6a0527935e762718b5753d",
+      "sha256": "f41dae9453e0703dba9218fadbde892352a2131b2b6a0527935e762718b5753d"
+    },
+    "ATT-025-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L100-L107",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "0a1bde4310e89430e17888db1f9aaa523d7afdee3e0e95ee7fd13468b60c5032",
+      "sha256": "0a1bde4310e89430e17888db1f9aaa523d7afdee3e0e95ee7fd13468b60c5032"
+    },
+    "ATT-025-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "a2a0a55b74bdd4cbcf4043109603576abe6d5a130fc91252bc5d7f0a6a6c19f1",
+      "sha256": "a2a0a55b74bdd4cbcf4043109603576abe6d5a130fc91252bc5d7f0a6a6c19f1"
+    },
+    "ATT-025-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "a1a310255351f969c9cd25454ac9e8f5cdafd65f8b458e4f582949e5388155e6",
+      "sha256": "a1a310255351f969c9cd25454ac9e8f5cdafd65f8b458e4f582949e5388155e6"
+    },
+    "ATT-025-07": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "94eb99edae78d1490931262a422725356a7e8db47cececc6021d5f18d8840022",
+      "sha256": "94eb99edae78d1490931262a422725356a7e8db47cececc6021d5f18d8840022"
+    },
+    "ATT-029-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L67-L70",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L147",
+        "P/backend/db_v2/tests/test_adm.py#L96",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "f8269dd5c8a447658c8e62b8ab2b4341d9bd4ba72c12dea6c0e960016e0b19f5",
+      "sha256": "f8269dd5c8a447658c8e62b8ab2b4341d9bd4ba72c12dea6c0e960016e0b19f5"
+    },
+    "ATT-029-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L67-L70",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L147",
+        "P/backend/db_v2/tests/test_adm.py#L96",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "75ca7eaaa360169162e0b881b8b8dbd91ea93302eeb32091f9bb82fbfcfd5ae4",
+      "sha256": "75ca7eaaa360169162e0b881b8b8dbd91ea93302eeb32091f9bb82fbfcfd5ae4"
+    },
+    "ATT-029-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L67-L70",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L147",
+        "P/backend/db_v2/tests/test_adm.py#L96",
+        "P/backend/db_v2/tests/test_adm_engine.py#L135"
+      ],
+      "previous": "81484f43d31d89274772531a318b87450587ef76701224a1dc7e6846ad3a1633",
+      "sha256": "81484f43d31d89274772531a318b87450587ef76701224a1dc7e6846ad3a1633"
     },
     "ATT-034-01": {
       "current": [
@@ -107,6 +315,72 @@
       ],
       "previous": "bd31f8d44f01dc50a3b59e9df14e72e7e6b30c0638c0f5b98852c8bc84fb2f47",
       "sha256": "bd31f8d44f01dc50a3b59e9df14e72e7e6b30c0638c0f5b98852c8bc84fb2f47"
+    },
+    "ATT-037-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L96-L99",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L88",
+        "P/backend/db_v2/tests/test_adm.py#L127",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "670dc89ef6067ecf4a47e46c23bfb5e2b793f8bb48eb2a7048a3049ba677d198",
+      "sha256": "670dc89ef6067ecf4a47e46c23bfb5e2b793f8bb48eb2a7048a3049ba677d198"
+    },
+    "ATT-037-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L96-L99",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L88",
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L40-L44",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "13b3cafbe7d6ad28e8195f7f0fd7d8ca10ff7546eed3e358da469a2d04bc19cd",
+      "sha256": "13b3cafbe7d6ad28e8195f7f0fd7d8ca10ff7546eed3e358da469a2d04bc19cd"
+    },
+    "ATT-037-09": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L96-L99",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L88",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "22af5159d385b0b71c68b860036f3bb398e3f2172cc017145629d7614e26f9d8",
+      "sha256": "22af5159d385b0b71c68b860036f3bb398e3f2172cc017145629d7614e26f9d8"
+    },
+    "ATT-038-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L51-L54",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "7261a5850219e2ec4b0f2b7b5dda599b3a31b9641f12d102fde20637f8be6028",
+      "sha256": "7261a5850219e2ec4b0f2b7b5dda599b3a31b9641f12d102fde20637f8be6028"
+    },
+    "ATT-038-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L51-L54",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "8cabfdc4355300342a40284ad24653dc483f1c5a3dd5f603e14df653f992100d",
+      "sha256": "8cabfdc4355300342a40284ad24653dc483f1c5a3dd5f603e14df653f992100d"
+    },
+    "ATT-038-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L51-L54",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/andromeda_db2/sql/0020_catalog.sql#L1-L14",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "ca5ff20994df525ca9a7d5882669ab970bb1789f3291295ac8dcc0d0029e20b1",
+      "sha256": "ca5ff20994df525ca9a7d5882669ab970bb1789f3291295ac8dcc0d0029e20b1"
+    },
+    "ATT-038-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L51-L54",
+        "P/backend/db_v2/andromeda_db2/sql/0018_catalog.sql#L130-L133",
+        "P/backend/db_v2/tests/test_adm.py#L272"
+      ],
+      "previous": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76",
+      "sha256": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76"
     },
     "ATT-083-04": {
       "current": [
@@ -277,8 +551,74 @@
       ],
       "previous": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8",
       "sha256": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8"
+    },
+    "ATT-095-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L50-L58",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "70d50a7d1015ac724f851381b2f33ecbcbd8f5e3448f40951a6c6c6d9de0140f",
+      "sha256": "70d50a7d1015ac724f851381b2f33ecbcbd8f5e3448f40951a6c6c6d9de0140f"
+    },
+    "ATT-095-04": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/andromeda_db2/sql/0012_contract.sql#L1-L11",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L108-L112",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "5f180f37c192cce61f0c6e7ec41d7acf0392aa9f945a6f4d85e3c821c049ae31",
+      "sha256": "5f180f37c192cce61f0c6e7ec41d7acf0392aa9f945a6f4d85e3c821c049ae31"
+    },
+    "ATT-095-05": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "1697cb324b03e765bbedc5d30f79a0b32243a83a90b2ebff23ac98d5439e54d5",
+      "sha256": "1697cb324b03e765bbedc5d30f79a0b32243a83a90b2ebff23ac98d5439e54d5"
+    },
+    "ATT-095-07": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L87-L107",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "b0ea25f8d83b2178f1f4bed171ff00b247473488e255c17d7961df9db520f99d",
+      "sha256": "b0ea25f8d83b2178f1f4bed171ff00b247473488e255c17d7961df9db520f99d"
+    },
+    "ATT-095-08": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L59-L76",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "69a2c32654397e4d2d34ddda5709b15e6d624afd5903616e322077c8638b5ac2",
+      "sha256": "69a2c32654397e4d2d34ddda5709b15e6d624afd5903616e322077c8638b5ac2"
+    },
+    "ATT-095-09": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L48",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L31-L42",
+        "P/backend/db_v2/andromeda_db2/sql/0013_registry.sql#L63-L69",
+        "P/backend/db_v2/andromeda_db2/sql/0012_domain.sql#L59-L78",
+        "P/backend/db_v2/tests/test_0513_extensions.py#L150"
+      ],
+      "previous": "cc5eb12f5a5abe62e4b40d48f45be1cf2a8dd5737dfd7423496d308d406961a6",
+      "sha256": "cc5eb12f5a5abe62e4b40d48f45be1cf2a8dd5737dfd7423496d308d406961a6"
     }
   },
   "reviewed_fields": 183,
-  "unchanged": 155
+  "unchanged": 120
 }

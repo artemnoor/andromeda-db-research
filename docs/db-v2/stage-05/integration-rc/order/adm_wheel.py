@@ -37,7 +37,7 @@ def identities(path):
 
 
 def main(product):
-    require(__debug__ and andromeda_db2.__version__ == "0.4.0rc2", "SDK version")
+    require(__debug__ and andromeda_db2.__version__ == "0.4.0rc4", "SDK version")
     require(
         "site-packages" in Path(andromeda_db2.__file__).resolve().parts,
         "Install the wheel",

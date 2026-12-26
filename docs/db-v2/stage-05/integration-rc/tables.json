@@ -123,6 +123,7 @@
   "ext.edge",
   "ext.extension_definition",
   "ext.field_vocabulary",
+  "ext.pre_registry_usage",
   "ext.revision",
   "ext.structural_field",
   "ext.subject",

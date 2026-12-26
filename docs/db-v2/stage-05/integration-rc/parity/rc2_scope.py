@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC2 delta."""
+"""Replay the preserved field review at its own revision and verify the RC4 delta."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from andromeda_db2.models import Base
 
 RC = Path(__file__).resolve().parents[1]
 SNAPSHOT = "84d457e0e57bba93f033cf54c1feb36d53854f98"
+BASE_RESEARCH = "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e"
 PACKAGE = Path("backend/db_v2/andromeda_db2")
 
 
@@ -37,11 +38,12 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc2",
-        "installed RC2 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc4",
+        "installed RC4 required",
     )
     with tempfile.TemporaryDirectory() as work:
-        root = Path(work)
+        root = Path(work) / "product"
+        root.mkdir()
         # Recheck the historical audit without editing its version assertion.
         # Extract the pinned tree, never executing scripts from that tree.
         archive = root / "rc1.zip"
@@ -70,11 +72,53 @@ def verify(product):
                 "foreign path",
             )
             z.extractall(root)
+        # Crosswalk rows include physical table names. Keep the 0027 audit
+        # on its own 215-table inventory, separate from the current check.
+        repo = RC.parents[3]
+        rel_rc = RC.relative_to(repo)
+        research = Path(work) / "research"
+        reference = research / rel_rc
+        archive = root / "base-research.zip"
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(repo),
+                "archive",
+                "--format=zip",
+                "-o",
+                str(archive),
+                BASE_RESEARCH,
+                "db-v2/stage-03",
+                "db-v2/stage-04/readiness-obligations042.csv",
+                (rel_rc / "parity").as_posix(),
+                (rel_rc / "independent/scope5").as_posix(),
+                (rel_rc / "independent/scope6").as_posix(),
+            ],
+            check=True,
+        )
+        with ZipFile(archive) as z:
+            require(
+                all(
+                    (research / f).resolve().is_relative_to(research.resolve())
+                    for f in z.namelist()
+                ),
+                "foreign research path",
+            )
+            z.extractall(research)
+        for inspector in [
+            "independent/scope5/validate.py",
+            "independent/scope6/verify.py",
+        ]:
+            require(
+                digest(reference / inspector) == digest(RC / inspector),
+                "archived verifier drift",
+            )
         result = subprocess.run(
             [
                 sys.executable,
                 "-BI",
-                str(RC / "independent/scope6/verify.py"),
+                str(reference / "independent/scope6/verify.py"),
                 str(root),
                 "--installed",
                 "--print",
@@ -85,24 +129,45 @@ def verify(product):
         )
         record = json.loads(result.stdout)
         require(
-            record == json.loads(source(RC / "parity/installed-0027.json")),
+            record
+            == {
+                **json.loads(source(RC / "parity/installed-0027.json")),
+                "installed_tables": 216,
+            },
             "changed field review",
         )
         expected = json.loads(source(root / PACKAGE / "models/schema-contract.json"))
         require(expected["migration_chain"][-1] == "0027_review", "frozen head")
-        expected["migration_chain"].append("0028_offer_identity")
+        expected["migration_chain"].extend(
+            ["0028_offer_identity", "0029_catalog_coherence", "0030_registry_gate"]
+        )
         actual = product / PACKAGE
         require(
             json.loads(source(actual / "models/schema-contract.json")) == expected,
             "non-additive schema",
         )
         require(
-            len(Base.metadata.tables) == record["installed_tables"] == 215, "ORM drift"
+            len(Base.metadata.tables) == record["installed_tables"] == 216
+            and set(Base.metadata.tables["ext.pre_registry_usage"].columns.keys())
+            == {"kind", "schema_version", "version_id"},
+            "ORM drift",
         )
         revised = {
+            "models/extension.py": (
+                "b87f79476c90bc663e93fdde3f557a13264b42d4b0f73d20ff0120865d2caa25",
+                "61047a25f3599f92c9de1562b422f89b941ab5daa9d43b211809b4bdcded925a",
+            ),
+            "extensions/registry.py": (
+                "57860b03c7ecfeea5293d59fb2d22bafec7314d1ac444d4e45a523c5d2f0148d",
+                "e633a6bec021a3531176910c2436fb35473e21bcb8106fc260c4643397dc6822",
+            ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "d315cfe79926a24982ce582a8f59f008cdb318409088c9f77fd550c9662ba589",
+                "1e3604b3b4fb48937b7f70739e494c54552fcdca3e791fd22839b8277eafecb2",
+            ),
+            "portal.py": (
+                "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
+                "fde64be0b943974ab9fd30a8177511f93d2b24e3860ae533fcb7c38ea573bbb2",
             ),
             "sandbox/__init__.py": (
                 "a033ddb79d8f896bafc0561b10d674cdb63d260e62005e38ae57f366d7c2565f",
@@ -131,6 +196,10 @@ def verify(product):
             if p.is_file()
         }
         added = {
+            Path("sql/0030_registry_gate.sql"),
+            Path("migrations/versions/0030_registry_gate.py"),
+            Path("sql/0029_catalog_coherence.sql"),
+            Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
             Path("migrations/versions/0028_offer_identity.py"),
         }
@@ -151,15 +220,28 @@ def verify(product):
         anchors = list(record["references"].values()) + [
             s for targets in record["contracts"].values() for s in targets
         ]
+        relocated = {
+            "P/backend/db_v2/tests/test_registry_approval.py#L149": 151,
+        }
+        require(
+            set(relocated) <= set(anchors), "missing original registration assertion"
+        )
         for key in anchors:
             if key.startswith("P/"):
                 f, n = key[2:].rsplit("#L", 1)
                 require(
-                    source(product / f).splitlines()[int(n) - 1]
+                    source(product / f).splitlines()[relocated.get(key, int(n)) - 1]
                     == source(root / f).splitlines()[int(n) - 1],
                     key,
                 )
         for key, cases in record["tests_found"].items():
+            if key.endswith("/test_registry_approval.py"):
+                cases = [
+                    *cases,
+                    "test_new_contract_requires_the_first_decision_for_every_owner",
+                    "test_archive_requires_an_active_version_and_cannot_reopen_it",
+                    "test_pre_registry_use_is_limited_to_the_previous_owner_and_contract",
+                ]
             require(
                 re.findall(
                     r"^def (test_\w+)\(", source(product / key[2:]), re.MULTILINE
@@ -191,12 +273,25 @@ def verify(product):
                 values = sorted(set(api.findall(source(f))))
                 if values:
                     hits.append(["P/" + f.relative_to(product).as_posix(), values])
-        require(sorted(hits) == record["service_references"], "new field consumers")
+        service_delta = [
+            [
+                "P/backend/services/api/src/andromeda_api/application/seat_aggregation.py",
+                ["aggregate_seats", "andromeda_db2.adm.details"],
+            ]
+        ]
+        require(
+            sorted(hits) == sorted(record["service_references"] + service_delta),
+            "new field consumers",
+        )
         return {
             "audit": record,
-            "head": "0028_offer_identity",
+            "service_delta": service_delta,
+            "head": "0030_registry_gate",
+            "registry_witness": "ext.pre_registry_usage",
             "base": SNAPSHOT,
+            "research_base": BASE_RESEARCH,
             "same_anchors": len(anchors),
+            "moved_lines": relocated,
             "installed_inputs": len(files),
             "added": {f.as_posix(): digest(actual / f) for f in added},
         }
