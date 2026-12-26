@@ -57,6 +57,8 @@ def copy_dependencies(py, lock, work):
             [
                 str(py),
                 "-I",
+                "-X",
+                "utf8",
                 "-c",
                 "import sysconfig; print(sysconfig.get_path('purelib'))",
             ],

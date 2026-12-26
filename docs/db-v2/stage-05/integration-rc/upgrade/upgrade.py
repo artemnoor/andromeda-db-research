@@ -218,6 +218,8 @@ class Trial:
             [
                 str(self.old if historical else sys.executable),
                 "-I",
+                "-X",
+                "utf8",
                 "-B",
                 str(HERE / "client.py"),
             ],

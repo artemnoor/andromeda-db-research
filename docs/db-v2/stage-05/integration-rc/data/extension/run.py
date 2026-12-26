@@ -70,8 +70,10 @@ def verify_extract(payload, data):
     if (
         model["label"] != data["heading"]
         or len(parser.paragraphs) < 3
-        or f"с {model['first_year']} до {model['last_year']} года" not in parser.paragraphs[0]
-        or f"В {price['cited_year']} году аппарат стоил {price['amount']} руб." not in parser.paragraphs[2]
+        or f"с {model['first_year']} до {model['last_year']} года"
+        not in parser.paragraphs[0]
+        or f"В {price['cited_year']} году аппарат стоил {price['amount']} руб."
+        not in parser.paragraphs[2]
     ):
         raise ValueError("extract is inconsistent with museum evidence")
 
@@ -133,7 +135,12 @@ def provenance(importer, reviewer, oid, it, rt, data, payload, original):
         )
         decision = reviewer.execute(
             """select gov.create_decision(%s,%s,'accept',ARRAY['museum']::text[],%s,'{}'::text[],NULL,NULL,%s)""",
-            (rt, oid, f"Local test review {key} {data['origin']} {data['original_sha256']}", "museum-" + key),
+            (
+                rt,
+                oid,
+                f"Local test review {key} {data['origin']} {data['original_sha256']}",
+                "museum-" + key,
+            ),
         ).fetchone()[0]
         bindings[key] = (obs, decision)
     return bindings
@@ -178,9 +185,13 @@ def exercise(db, original):
         admin.commit()
 
     def issue(actor, role):
-        return db.issue_token_for(role, actor["roles"][role]["actor_id"], [role], actor["org_id"])
+        return db.issue_token_for(
+            role, actor["roles"][role]["actor_id"], [role], actor["org_id"]
+        )
 
-    et, it, rt, read = (issue(org, role) for role in ("editor", "importer", "reviewer", "reader"))
+    et, it, rt, read = (
+        issue(org, role) for role in ("editor", "importer", "reviewer", "reader")
+    )
     foreign = issue(other, "reader")
     with (
         db.connect("editor", autocommit=True) as e,
@@ -191,7 +202,9 @@ def exercise(db, original):
         bindings = provenance(i, r, oid, it, rt, data, payload, original)
 
         def item(schema, key, fields):
-            return Item(schema, key, fields, *bindings[key], valid_from=DAY, valid_to_open=True)
+            return Item(
+                schema, key, fields, *bindings[key], valid_from=DAY, valid_to_open=True
+            )
 
         def publish(label):
             release = pub.publish_release(
@@ -207,8 +220,15 @@ def exercise(db, original):
                 policy_version="1",
             )
             assert release["validation"]["status"] == "passed"
-            assert release["activation"]["manifest_digest"] == release["validation"]["manifest_digest"]
-            assert release["entry_counts"] == {"organization": 1, SERIES.kind: 1, PRICE.kind: 1}
+            assert (
+                release["activation"]["manifest_digest"]
+                == release["validation"]["manifest_digest"]
+            )
+            assert release["entry_counts"] == {
+                "organization": 1,
+                SERIES.kind: 1,
+                PRICE.kind: 1,
+            }
             return release["release_id"]
 
         writer = Writer(oid, e, et, i, it)
@@ -216,7 +236,11 @@ def exercise(db, original):
         quote = item(
             PRICE,
             "quote",
-            {"amount": data["quote"]["amount"], "unit": data["quote"]["unit"], "series": Ref("series")},
+            {
+                "amount": data["quote"]["amount"],
+                "unit": data["quote"]["unit"],
+                "series": Ref("series"),
+            },
         )
         with pytest.raises(ContractError):
             writer.write([quote])
@@ -234,7 +258,11 @@ def exercise(db, original):
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             rd.execute("select * from ext.ext_museum_quote_v1")
         amendment = replace(
-            item(PRICE, "dated", dict(data["quote"], series=receipts["series"]["entity_id"])),
+            item(
+                PRICE,
+                "dated",
+                dict(data["quote"], series=receipts["series"]["entity_id"]),
+            ),
             entity_id=prior["entity_id"],
             supersedes_version_id=prior["version_id"],
         )
@@ -264,7 +292,10 @@ def exercise(db, original):
             assert fields["series"] == receipts["series"]["entity_id"]
         with db.connect("service", autocommit=True) as svc:
             token = db.issue_token_for("service", service, ["service"], oid)
-            svc.execute("select gov.revoke_grant(%s,%s,%s,'end of museum test')", (token, oid, grant))
+            svc.execute(
+                "select gov.revoke_grant(%s,%s,%s,'end of museum test')",
+                (token, oid, grant),
+            )
         for actor in [read, issue(org, "reader")]:
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 pub.read_active_release(rd, actor, oid, PRICE.channel)
@@ -277,7 +308,9 @@ def exercise(db, original):
         "artifact_sha256": hashlib.sha256(payload).hexdigest(),
         "types": [SERIES.kind, PRICE.kind],
         "releases": 2,
-        "claims": len(prior["claims"]) + len(actual["claims"]) + len(receipts["series"]["claims"]),
+        "claims": len(prior["claims"])
+        + len(actual["claims"])
+        + len(receipts["series"]["claims"]),
         "quoted_year": [None, 1949],
         "denials_after_revocation": 6,
         "snapshot_verified": True,
@@ -306,14 +339,22 @@ def main():
 
     args.tmp.mkdir(parents=True, exist_ok=True)
     start = perf_counter()
-    with tempfile.TemporaryDirectory(dir=args.tmp.resolve(), prefix="spb-museum-") as home:
+    with tempfile.TemporaryDirectory(
+        dir=args.tmp.resolve(), prefix="spb-museum-"
+    ) as home:
         cluster = DisposableCluster(Path(home))
         try:
             cluster.start()
             with psycopg.connect(cluster.admin_dsn()) as connection:
                 host, port, dbroot = connection.execute(
-                    "select inet_server_addr()::text,inet_server_port(),current_setting('data_directory')"
+                    "select inet_server_addr()::text,inet_server_port(),textsend(current_setting('data_directory'))"
                 ).fetchone()
+                try:
+                    dbroot = dbroot.decode("utf-8")
+                except UnicodeDecodeError:
+                    if os.name != "nt":
+                        raise
+                    dbroot = dbroot.decode("mbcs")
                 if (
                     host != "127.0.0.1/32"
                     or port != cluster.port
@@ -332,7 +373,9 @@ def main():
             cluster.stop()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print("PASS", result["source"], round(perf_counter() - start, 3), "seconds")
 

@@ -404,8 +404,14 @@ def main():
             cluster.start()
             with psycopg.connect(cluster.admin_dsn()) as connection:
                 host, port, dbroot = connection.execute(
-                    "select inet_server_addr()::text,inet_server_port(),current_setting('data_directory')"
+                    "select inet_server_addr()::text,inet_server_port(),textsend(current_setting('data_directory'))"
                 ).fetchone()
+                try:
+                    dbroot = dbroot.decode("utf-8")
+                except UnicodeDecodeError:
+                    if os.name != "nt":
+                        raise
+                    dbroot = dbroot.decode("mbcs")
                 if (
                     host != "127.0.0.1/32"
                     or port != cluster.port

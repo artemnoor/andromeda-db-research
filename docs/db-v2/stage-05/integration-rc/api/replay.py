@@ -60,8 +60,14 @@ def cluster():
                 raise RuntimeError("reserved port")
             with psycopg.connect(pg.admin_dsn("postgres")) as conn:
                 directory, port, db = conn.execute(
-                    "SELECT current_setting('data_directory'),inet_server_port(),current_database()"
+                    "SELECT textsend(current_setting('data_directory')),inet_server_port(),current_database()"
                 ).fetchone()
+                try:
+                    directory=directory.decode("utf-8")
+                except UnicodeDecodeError:
+                    if os.name!="nt":
+                        raise
+                    directory=directory.decode("mbcs")
                 if (Path(directory).resolve() != pg.data.resolve()
                         or port != pg.port or db != "postgres"):
                     raise RuntimeError("unexpected PostgreSQL instance")

@@ -1,0 +1,73 @@
+{
+  "stage": "after",
+  "scope": "local_working_copies",
+  "runtime_sha256": "ccd789d7867ed7fc95d345913bd6c21583bc10e53d35884cf22409a6b51b5c0d",
+  "viewer_sha256": "03407f51553e2684abe4c5264d0a885f597b0bc475e88b307bf323adfd7d779b",
+  "sdk": "0.4.0rc1",
+  "directus": "12.4.1",
+  "postgresql": "16.12",
+  "result": {
+    "after_withdrawal": {
+      "programs": [
+        503,
+        503
+      ],
+      "study-plans": [
+        503,
+        503
+      ]
+    },
+    "withdrawal_code": "active_release_unavailable",
+    "no_role_grant": 403,
+    "role_grant_removed": 403,
+    "denied_api_requests": 0,
+    "role_grant_restored": 200,
+    "table_checks": {
+      "importer": {
+        "tables": 184,
+        "no_rls": 3
+      },
+      "editor": {
+        "tables": 184,
+        "no_rls": 3
+      },
+      "reviewer": {
+        "tables": 184,
+        "no_rls": 3
+      },
+      "reader": {
+        "tables": 184,
+        "no_rls": 3
+      },
+      "service": {
+        "tables": 184,
+        "no_rls": 3
+      }
+    },
+    "counts": {
+      "programs": 152,
+      "study-plans": 152
+    },
+    "withdrawn": 503,
+    "source": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "granular_permissions": {
+      "rows": {
+        "status": "BLOCKED",
+        "http": 403,
+        "feature": "custom_permission_rules_enabled"
+      },
+      "fields": {
+        "status": "BLOCKED",
+        "http": 403,
+        "feature": "custom_permission_rules_enabled"
+      }
+    },
+    "anonymous": 403,
+    "write": [
+      403,
+      403,
+      403
+    ],
+    "revoked": 403
+  }
+}
