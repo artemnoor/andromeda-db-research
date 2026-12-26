@@ -289,10 +289,12 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["installed_tables"] == 215
-                    and data["new_tables"] == 35
-                    and all(data["references"].values())
-                    and data == read(RC / "parity/installed-0027.json"),
+                    data["head"] == "0028_offer_identity"
+                    and data["audit"]["installed_tables"] == 215
+                    and data["audit"]["new_tables"] == 35
+                    and all(data["audit"]["references"].values())
+                    and data["audit"] == read(RC / "parity/installed-0027.json")
+                    and len(data["added"]) == 2,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -366,13 +368,29 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0027_review"
+            and data["revision"] == "0028_offer_identity"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
             and data["recovery"]["tables"] == data["resupply"]["tables"] == 215
             and data["warm_http"]["errors"] == 0
             and data["warm_http"]["unique_requests"] == 840,
             "Incomplete end-to-end report",
+        )
+        for role in ("applicant", "editor", "after"):
+            need(
+                {"year-bookmark", "admission-card", "choices", "trace"}
+                <= set(data["browser"][role]["checks"]),
+                "Missing year or selection check for " + role,
+            )
+        need(
+            {
+                "open-current-history",
+                "keep-requested-history",
+                "historical-choice",
+                "revocation",
+            }
+            <= set(data["browser"]["editor"]["checks"]),
+            "Missing cross-tab release check",
         )
         timings = data["warm_http"]["operations"]
         for operation, limit in (
@@ -442,11 +460,9 @@ class Acceptance:
         self.run(
             "scope-06",
             self.py,
-            "-B",
-            six / "verify.py",
+            "-BI",
+            RC / "parity/rc2_scope.py",
             self.p,
-            "--installed",
-            "--print",
             cwd=RESEARCH,
             as_json=True,
         )
@@ -557,7 +573,8 @@ class Acceptance:
                 "-X",
                 "utf8",
                 "-B",
-                RC / "independent/review4" / (script + ".py"),
+                RC / "parity/rc2_catalog.py",
+                script,
                 cwd=self.p,
             )
             lines = (
@@ -568,6 +585,54 @@ class Acceptance:
                 "Review counterexample failed " + script,
             )
         self.info["catalog_assertions"] = sum(map(len, required.values()))
+        self.run(
+            "offer-identity",
+            self.py,
+            "-BI",
+            RC / "independent/offer-identity/probe.py",
+            self.server / "db_v2/tests",
+            cwd=self.tmp,
+        )
+        lines = (
+            (self.out / "offer-identity.log").read_text(encoding="utf-8").splitlines()
+        )
+        controls = [
+            "Partner: PASS",
+            "Withdrawal: PASS",
+            "BIND-2 PASS",
+            "EXAM-3 PASS",
+            "CAMPUS-1 PASS",
+            "Distinct PASS",
+            "Race 0 PASS",
+            "Race 1 PASS",
+            "RESUPPLY PASS",
+        ]
+        need(
+            all(
+                lines.count(x) == 1
+                for x in ["160012", "Head 0028_offer_identity", *controls]
+            ),
+            "Offer identity and resupply checks failed",
+        )
+        self.info["offer_identity_checks"] = controls
+        self.run(
+            "operator-workflow",
+            self.py,
+            "-B",
+            RC / "operator_workflow.py",
+            cwd=RESEARCH,
+            as_json=True,
+        )
+        operator = read(self.out / "operator-workflow.json")
+        need(
+            operator["status"] == "PASS"
+            and operator["prior"] != operator["current"]
+            and operator["exam_rows"] == 7
+            and len(operator["steps"]) == 18
+            and sum(v["exit"] != 0 for v in operator["steps"].values()) == 10,
+            "Incomplete operator workflow",
+        )
+        self.info["operator_commands"] = len(operator["steps"])
 
     def demo(self):
         self.scenario(False)
@@ -674,32 +739,67 @@ class Acceptance:
             "--check",
             cwd=self.server,
         )
-        self.run(
-            "pytest",
-            self.py,
-            "-B",
-            "-m",
-            "pytest",
-            "-q",
-            "-p",
-            "no:cacheprovider",
-            "--tb=short",
-            "-m",
-            "not integration",
-            "--junitxml",
-            self.out / "backend.xml",
-            cwd=self.server,
+        by_name = {}
+        for label, flags in (("pytest", []), ("pytest-reverse", ["-p", "rc_order"])):
+            xml = self.out / ("backend-reverse.xml" if flags else "backend.xml")
+            self.run(
+                label,
+                self.py,
+                "-B",
+                "-m",
+                "pytest",
+                "-q",
+                "-p",
+                "no:cacheprovider",
+                *flags,
+                "--tb=short",
+                "-m",
+                "not integration",
+                "--junitxml",
+                xml,
+                cwd=self.server,
+                env={"PYTHONPATH": str(RC / "order")},
+            )
+            root = ET.parse(xml).getroot()
+            cases = list(root.iter("testcase"))
+            entries = [
+                (
+                    case.attrib["classname"],
+                    case.attrib["name"],
+                    case.find("skipped") is not None,
+                )
+                for case in cases
+            ]
+            by_name[label] = entries
+            self.info[label] = {
+                key: len(root.findall(".//" + key))
+                for key in ["testcase", "skipped", "failure", "error"]
+            }
+            self.info[label]["skips"] = sorted(n for _, n, skip in entries if skip)
+            self.info[label]["identity_sha256"] = hashlib.sha256(
+                json.dumps(sorted(entries), ensure_ascii=False).encode()
+            ).hexdigest()
+            need(
+                len(entries) == len(set(entries))
+                and len(entries) >= 326
+                and sum(c.endswith("test_db2_catalog_cli") for c, _, _ in entries)
+                == 28,
+                "Backend collection changed",
+            )
+            need(
+                set(self.info[label]["skips"])
+                <= {
+                    "test_profile_seeded_catalog_and_curriculum_reads",
+                    "test_live_capture_restores_the_exact_official_dam_pdf",
+                    "test_live_snapshot_candidate_has_no_within_plan_conflicts",
+                },
+                "Unexpected backend skip",
+            )
+        need(
+            by_name["pytest"] == by_name["pytest-reverse"][::-1],
+            "Different backend order or outcome",
         )
-        root = ET.parse(self.out / "backend.xml").getroot()
-        self.info["pytest"] = {
-            key: len(root.findall(".//" + key))
-            for key in ["testcase", "skipped", "failure", "error"]
-        }
-        self.info["pytest"]["skips"] = [
-            case.attrib["name"]
-            for case in root.iter("testcase")
-            if case.find("skipped") is not None
-        ]
+        self.info["backend_reversed"] = True
         webenv = {
             "VITE_ANDROMEDA_DB2": "1",
             "API_PROXY_TARGET": "http://127.0.0.1:8181",
@@ -709,9 +809,15 @@ class Acceptance:
             self.run(
                 label.replace(":", "-"), "npm", "run", label, cwd=self.web, env=webenv
             )
-        for label, env in [
-            ("web-default", {"VITE_ANDROMEDA_DB2": "0"}),
-            ("web-db2", webenv),
+        ui_cases = {}
+        for label, env, flags in [
+            ("web-default", {"VITE_ANDROMEDA_DB2": "0"}, []),
+            ("web-db2", webenv, []),
+            (
+                "web-db2-shuffled",
+                webenv,
+                ["--sequence.shuffle", "--sequence.seed=2800532"],
+            ),
         ]:
             self.run(
                 label,
@@ -719,6 +825,7 @@ class Acceptance:
                 "test",
                 "--",
                 "--maxWorkers=2",
+                *flags,
                 "--reporter=json",
                 "--outputFile",
                 self.out / (label + "-tests.json"),
@@ -736,7 +843,31 @@ class Acceptance:
                     "numTodoTests",
                 )
             }
-            need(data["success"] and data["numTotalTests"] > 0, "Vitest result missing")
+            need(
+                data["success"]
+                and data["numTotalTests"] == data["numPassedTests"] >= 289,
+                "Vitest failure, skipped test or changed inventory",
+            )
+            cases = [
+                (
+                    Path(group["name"]).resolve().relative_to(self.web).as_posix(),
+                    x["fullName"],
+                    x["status"],
+                )
+                for group in data["testResults"]
+                for x in group["assertionResults"]
+            ]
+            need(len(cases) == data["numTotalTests"], "Incomplete Vitest names")
+            self.info[label]["identity_sha256"] = hashlib.sha256(
+                json.dumps(sorted(cases), ensure_ascii=False).encode()
+            ).hexdigest()
+            ui_cases[label] = cases
+        need(
+            sorted(ui_cases["web-db2"]) == sorted(ui_cases["web-db2-shuffled"])
+            and ui_cases["web-db2"] != ui_cases["web-db2-shuffled"],
+            "Vitest shuffle or outcomes differ",
+        )
+        self.info["web_shuffled"] = True
         self.run(
             "viewer-unit",
             self.py,

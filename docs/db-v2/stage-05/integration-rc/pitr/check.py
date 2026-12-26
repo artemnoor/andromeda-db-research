@@ -80,7 +80,7 @@ def identity(box):
             SELECT system_identifier,pg_is_in_recovery(),version_num
             FROM pg_control_system(), db2_meta.alembic_version_db2
         """).fetchone()
-        need(not recovery and schema == "0027_review", "bad target")
+        need(not recovery and schema == "0028_offer_identity", "bad target")
         return ident
 
 
@@ -339,7 +339,7 @@ def main():
     try:
         need(
             os.name == "nt"
-            and report["sdk"] == "0.4.0rc1"
+            and report["sdk"] == "0.4.0rc2"
             and "site-packages" in Path(andromeda_db2.__file__).resolve().parts,
             "wheel required",
         )

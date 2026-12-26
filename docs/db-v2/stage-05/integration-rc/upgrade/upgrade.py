@@ -25,7 +25,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0027_review"
+HEAD = "0028_offer_identity"
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -161,6 +161,9 @@ class Trial:
                     package / "sql/0027_resolution.sql",
                     package / "sql/0027_vocabulary.sql",
                     package / "migrations/versions/0027_review.py",
+                    package / "sql/0027_measures.sql",
+                    package / "migrations/versions/0028_offer_identity.py",
+                    package / "sql/0028_offer_identity.sql",
                     package / "resolution.py",
                     package / "extensions/registry.py",
                     package / "adm/details.py",

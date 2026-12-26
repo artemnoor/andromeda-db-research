@@ -498,7 +498,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc1",
+        and version("andromeda-db2") == "0.4.0rc2",
         "runtime",
     )
     check(
