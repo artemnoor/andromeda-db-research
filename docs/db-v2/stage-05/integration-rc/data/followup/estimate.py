@@ -1,12 +1,14 @@
 """Replay a reviewed model candidate for CDE section 15. No external model call."""
 
 import json
+import sys
 from dataclasses import replace
 from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
 
-import fitz
+import psycopg
+import pymupdf as fitz
 import pytest
 from andromeda_db2 import operations_publication as pub
 from andromeda_db2.extensions import (
@@ -18,6 +20,9 @@ from andromeda_db2.extensions import (
     compare_schemas,
     value_at,
 )
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extension"))
+from registration import approve_first, verify_bindings
 
 ROOT = Path(__file__).parent
 ESTIMATE = Contract.load(ROOT / "estimate.toml")
@@ -104,8 +109,11 @@ def replay(
         roles[k]["token"] for k in ("editor", "importer", "reviewer", "reader")
     )
     with db.admin() as a:
+        assert a.execute(
+            "SELECT version_num FROM db2_meta.alembic_version_db2"
+        ).fetchone() == ("0030_registry_gate",)
         a.execute("SET ROLE andromeda_db2_owner")
-        ESTIMATE.install(a)
+        digest = ESTIMATE.install(a)
         a.commit()
     with (
         db.connect("importer", autocommit=True) as i,
@@ -189,8 +197,36 @@ def replay(
                 writer.write(
                     [replace(first, fields=dict(first.fields, **{field: value}))]
                 )
+        definitions = []
+        with db.connect("reader", autocommit=True) as rd:
+            for owner in [oid, *partners]:
+                if definitions:
+                    # Even a lead decision plus one partner cannot bind the third owner.
+                    with pytest.raises(psycopg.Error, match="definition_not_approved"):
+                        writer.write(rows)
+                    with db.admin() as a:
+                        assert not a.execute(
+                            "SELECT 1 FROM ext.ext_intake_estimate_v1"
+                        ).fetchone()
+                definitions.append(
+                    approve_first(
+                        ESTIMATE,
+                        digest,
+                        owner,
+                        (r, rt),
+                        (rd, reader),
+                        "relation_type",
+                        "Оценка плановой численности по соглашению и набору, не факт зачисления",
+                    )
+                )
+        assert len({d["decision_id"] for d in definitions}) == 3
         versions = writer.write(rows)
         assert len(versions) == 4 and writer.write(list(reversed(rows))) == versions
+        with db.admin() as a:
+            bound = verify_bindings(
+                a, ((row, definitions) for row in versions.values())
+            )
+            assert bound == 12
         release = pub.publish_release(
             e,
             et,
@@ -229,6 +265,9 @@ def replay(
         candidate_sha256=CHECKED,
         unverified_before_review=True,
         observations=4,
+        owner_definitions=len(definitions),
+        definition_bindings=bound,
+        missing_partner_denials=2,
         returned_estimates=returned,
         synthetic_invalid=8,
         verified_2021_10_01=release["entry_counts"],

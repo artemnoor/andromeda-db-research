@@ -36,3 +36,4 @@ POST,/api/v2/programs/{id}/history/{release_id}/evaluate,features/cohorts/api.ts
 POST,/api/v2/programs/{id}/publish,features/cohorts/api.ts,publish_api_v2_programs__id__publish_post,portal.activate,OpenAPI + portal E2E
 POST,/api/v2/programs/{id}/revoke,features/cohorts/api.ts,revoke_api_v2_programs__id__revoke_post,portal.activate,OpenAPI + portal E2E
 GET,/api/v2/prof-test/profiles,features/prof-test/api.ts,profiles_api_v2_prof_test_profiles_get,compat.read_records / profiles,test_db2_compat_postgres.py
+POST,/api/v2/admissions/seats,features/catalog/seat-review.ts,seats_api_v2_admissions_seats_post,compat.read_records / adm.details.aggregate_seats,test_db2_seats.py + api/seat_controls.py + browser

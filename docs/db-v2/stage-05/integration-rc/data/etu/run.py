@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import sys
 import tempfile
 from contextlib import ExitStack
 from datetime import date, datetime
@@ -19,6 +20,9 @@ from andromeda_db2.portal import Portal
 from andromeda_db2.sandbox import Sandbox
 from andromeda_db2.sandbox.integrity import snapshot
 from readings import DOC_DATE, HERE, SOURCES, check, extract
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extension"))
+from registration import approve_first, verify_bindings
 
 OWNER = str(uuid5(NAMESPACE_DNS, "rc.etu.andromeda.test"))
 DAY = date.fromisoformat(DOC_DATE[:10])
@@ -243,7 +247,7 @@ def validate_scope(rows, details):
             )
 
 
-def deliver(sandbox, rows, details, previous):
+def deliver(sandbox, rows, details, previous, digests, definitions):
     validate_scope(rows, details)
     tokens = sandbox.local["tokens"]
     roles = ("importer", "reviewer", "editor")
@@ -255,6 +259,24 @@ def deliver(sandbox, rows, details, previous):
         i, r, e = connections
         binder = AcademicBinder(OWNER, i, r, e, tokens)
         bound = binder.bind(rows)
+        # bind() has now created the organization. Register before issuing either release.
+        if not definitions:
+            meanings = {
+                "plan": "Карточка учебного плана указанного набора и профиля",
+                "places": "Сведения о местах направления без распределения между профилями",
+                "fees": "Стоимость обучения для категории поступающих по направлению",
+            }
+            with sandbox.connect("reader", autocommit=True) as reader:
+                for name, contract in CONTRACTS.items():
+                    definitions[contract.kind] = approve_first(
+                        contract,
+                        digests[contract.kind],
+                        OWNER,
+                        (r, tokens["reviewer"]),
+                        (reader, tokens["reader"]),
+                        "entity_type",
+                        meanings[name],
+                    )
         accept_academic(i, e, tokens, bound, previous is None)
         importer, reviewer, editor = [
             Portal(c, tokens[k]) for c, k in zip(connections, roles, strict=True)
@@ -315,6 +337,12 @@ def deliver(sandbox, rows, details, previous):
                 )
         writer = Writer(OWNER, e, tokens["editor"], i, tokens["importer"])
         receipts = writer.write(items)
+        with sandbox.connect() as control:
+            total = verify_bindings(
+                control,
+                ((receipts[x.key], [definitions[x.contract.kind]]) for x in items),
+            )
+            check(total == len(items) == len(receipts), "ETU binding count")
         return receipt, decision, batch, items, receipts, str(typed[0][1])
 
 
@@ -399,13 +427,13 @@ def exercise(sandbox, batches):
     start = perf_counter()
     sandbox.init_cluster()
     sandbox.prepare_roles()
-    sandbox.migrate()
+    check(sandbox.migrate() == "0030_registry_gate", "registration policy")
     sandbox.verify()
     sandbox.provision({OWNER})
     with sandbox.connect() as admin:
         admin.execute("SET ROLE andromeda_db2_owner")
-        for contract in CONTRACTS.values():
-            contract.install(admin)
+        digests = {c.kind: c.install(admin) for c in CONTRACTS.values()}
+    definitions = {}
     public = sandbox.portal()
     auditor = sandbox.portal("auditor")
     result = {
@@ -415,6 +443,7 @@ def exercise(sandbox, batches):
         "setup_seconds": perf_counter() - start,
         "releases": [],
         "extensions": {},
+        "definitions": len(digests),
     }
     previous = None
     history = {}
@@ -422,7 +451,7 @@ def exercise(sandbox, batches):
     for rows, details in batches:
         start = perf_counter()
         receipt, decision, batch, items, refs, parent = deliver(
-            sandbox, rows, details, previous
+            sandbox, rows, details, previous, digests, definitions
         )
         check(not receipt["replayed"] and parent not in programs, "separate parent")
         programs.add(parent)
@@ -433,7 +462,7 @@ def exercise(sandbox, batches):
         before = snapshot(sandbox)
         retry = perf_counter()
         replay, reviewed, duplicate, _, repeated, _ = deliver(
-            sandbox, rows, details, previous
+            sandbox, rows, details, previous, digests, definitions
         )
         replay_time = perf_counter() - retry
         check(
@@ -466,6 +495,7 @@ def exercise(sandbox, batches):
                 "input_sha256": digest([rows, details]),
                 "manifest": receipt["manifest_sha256"],
                 "added": len(rows),
+                "definition_bindings": len(refs),
                 "visible": len(history),
                 "answer_sha256": digest({key: public.program(key) for key in history}),
                 "history_equal": len(history),
@@ -488,6 +518,7 @@ def exercise(sandbox, batches):
                 )["valid"],
                 "snapshot",
             )
+    check(len(definitions) == len(CONTRACTS) == 3, "missing ETU definition")
     return result
 
 
@@ -498,7 +529,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc2",
+        and version("andromeda-db2") == "0.4.0rc4",
         "runtime",
     )
     check(

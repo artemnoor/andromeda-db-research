@@ -16,12 +16,14 @@ from uuid import UUID, uuid4
 import httpx
 from andromeda_db2.catalog_intake import AcademicBinder
 from andromeda_db2.sandbox import Sandbox, need, reserve_port, runtime
+
 from load import owner, prepare
 
 CARD = "spb-se-2026"
 SOURCE = "c8c47a03d0206fc5ca551ce8aadb4cd46cef4f24a8e421cb80de186cd71bbe02"
 ORG = owner("spb")
 ROLES = {
+    "head": ("reader",),
     "stage": ("importer",),
     "diff": ("reader",),
     "review": ("reader", "reviewer"),
@@ -29,10 +31,10 @@ ROLES = {
 }
 
 
-def packet(path, delivery, cards):
+def packet(path, delivery, cards, organization=ORG):
     path.write_text(
         json.dumps(
-            {"organization_id": ORG, "delivery_id": delivery, "cards": cards},
+            {"organization_id": organization, "delivery_id": delivery, "cards": cards},
             ensure_ascii=False,
             allow_nan=False,
         ),
@@ -142,6 +144,162 @@ def initial(s, real):
         return old, binder.bind([real])
 
 
+def repair(s, work, call, base):
+    """Withdraw an excerpt claim, then publish the dependent cards together."""
+    from andromeda_db2.curriculum import CurriculumClient
+
+    from load import read_excerpt
+    from operations import credentials, get, outcomes, selection
+
+    target = "nn-rpis-2025"
+    organization = owner("nn")
+    raw = next(c for c in prepare()["programs"] if c["id"] == target)
+    tokens = s.local["tokens"]
+    with ExitStack() as stack:
+        connections = {
+            k: stack.enter_context(s.connect(k, autocommit=True))
+            for k in ("importer", "reviewer", "editor", "reader")
+        }
+        importer, reviewer, editor, reader = (
+            CurriculumClient(conn, tokens[role], organization)
+            for role, conn in connections.items()
+        )
+        binder = AcademicBinder(
+            organization,
+            connections["importer"],
+            connections["reviewer"],
+            connections["editor"],
+            tokens,
+        )
+        cards = binder.bind([raw])
+        events = read_excerpt(importer, cards)
+        before = reader.answer(plan="bootstrap")["revision"]
+        decision = reviewer.edit_catalog(before, events)
+        plan = editor.publish(decision["revision"])
+        cards[0]["curriculum_release"] = plan["release"]
+        batch = uuid4()
+        receipt = s.portal("importer").stage(organization, batch, cards)
+        need(receipt["issue"] is None, "Plan binding failed")
+        s.portal("reviewer").review(
+            organization, batch, receipt["sha256"], "Inspect eight curriculum options"
+        )
+        old = s.portal("editor").install(organization, batch, base, uuid4())[
+            "release_id"
+        ]
+        port = reserve_port()
+        stack.enter_context(runtime.serve_api(s, port, old, quiet=True))
+        client = stack.enter_context(
+            httpx.Client(base_url=runtime.origin(port), trust_env=False, timeout=30)
+        )
+        index = "/api/v2/programs"
+        url = index + "/" + target
+        history = url + "/history/" + old
+        card = get(client, url)
+        proof = outcomes(client, card)
+        first = get(client, index + "?limit=1")
+        need(first["next_after"] == target, "Missing continuation")
+        cursor = index + "?limit=1&after=" + target + "&expected_release_id=" + old
+        need(get(client, cursor)["items"][0]["id"] == CARD, "Wrong second page")
+        claim = next(e for e in events if e["kind"] == "claim")
+        removal = {
+            "sequence": len(events) + 1,
+            "key": claim["key"],
+            "kind": "claim",
+            "action": "revoke",
+            "review": "Synthetic withdrawal of the excerpt claim",
+        }
+        decision = reviewer.edit_catalog(decision["revision"], [*events, removal])
+        need(decision["status"] == "accepted", "Unexpected revision")
+        get(client, url, 409)
+        get(client, index, 503)
+        get(client, cursor, 503)
+        need(
+            get(client, history, headers=credentials(s)) == card,
+            "Lost history at revocation",
+        )
+        need(
+            get(client, index + "/" + CARD)["release_id"] == old,
+            "Unrelated programme unavailable",
+        )
+        need(
+            call("repair_head", "head") == {"release_id": old}, "Wrong publication base"
+        )
+        next_plan = editor.publish(decision["revision"])
+        need(
+            next_plan["status"] == "published"
+            and next_plan["release"] != plan["release"],
+            "No replacement plan",
+        )
+        get(client, cursor, 503)
+        cards[0]["curriculum_release"] = next_plan["release"]
+        delivery = str(uuid4())
+        path = packet(work / "repair.json", delivery, cards, organization)
+        stage = call("repair_stage", "stage", packet=path)
+        proposal = {"packet": path, "expected": old, "sha256": stage["sha256"]}
+        diff = call("repair_diff", "diff", **proposal)
+        need(
+            diff["items"]
+            == [{"id": target, "status": "stale_curriculum", "changed_fields": None}],
+            "Stale plan reported as missing or unchanged",
+        )
+        call(
+            "repair_review",
+            "review",
+            rationale="Check old published ID and revoked evidence",
+            **proposal,
+        )
+        get(client, cursor, 503)
+        activated = call(
+            "repair_commit",
+            "commit",
+            organization=organization,
+            delivery=delivery,
+            expected=old,
+            command=uuid4(),
+        )["release_id"]
+        need(activated != old, "Publication missing after review")
+        get(client, cursor, 409)
+        index_after = get(client, index)
+        need(
+            index_after["release_id"] == activated
+            and [row["id"] for row in index_after["items"]] == [target, CARD],
+            "Incomplete catalogue after repair",
+        )
+        body = {"choices": selection(card, False), "release_id": activated}
+        r = client.post(url + "/evaluate", json=body)
+        need(
+            r.status_code == 200
+            and r.headers.get("x-release-id") == activated
+            and r.headers.get("x-source-id") == card["source"]["sha256"]
+            and r.headers.get("x-db-mode") == "db2"
+            and r.headers.get("x-request-id")
+            and "no-store" in r.headers.get("cache-control", "")
+            and not any(
+                g["state"] == "reasoned"
+                for item in r.json()["career"]
+                for g in item["grounds"]
+            ),
+            "Current answer retained a withdrawn claim",
+        )
+        need(
+            get(client, history, headers=credentials(s)) == card
+            and outcomes(client, card, credentials(s)) == proof,
+            "Historical explanation changed",
+        )
+        return {
+            "scope": "synthetic_revocation_on_real_excerpt",
+            "id": target,
+            "prior": old,
+            "current": activated,
+            "pages": 2,
+            "pending_status": 503,
+            "old_cursor_status": 409,
+            "supported_before": proof[0]["positive"],
+            "supported_after": 0,
+            "history_sha256": proof[0]["sha256"],
+        }
+
+
 def run(s, work):
     real = next(c for c in prepare()["programs"] if c["id"] == CARD)
     need(
@@ -159,7 +317,7 @@ def run(s, work):
     s.prepare_roles()
     s.migrate()
     s.verify()
-    s.provision([ORG])
+    s.provision([ORG, owner("nn")])
     old, bound = initial(s, real)
     journal = {}
 
@@ -268,6 +426,7 @@ def run(s, work):
             and read(old, history=True) == prior,
             "Restart lost an answer",
         )
+    revision = repair(s, work, call, new)
     expected_errors = {
         "conflict": "conflict",
         "quarantine": "unbound_evidence",
@@ -295,6 +454,7 @@ def run(s, work):
         "decision": decision["decision_id"],
         "diff": diff["items"],
         "steps": journal,
+        "curriculum_repair": revision,
     }
 
 

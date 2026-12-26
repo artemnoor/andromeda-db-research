@@ -11,7 +11,7 @@ $python = "backend/.venv/Scripts/python.exe"
 $studio = "$out/studio/Scripts/python.exe"
 uv venv "$out/studio" --python 3.11
 uv pip install --python $studio --require-hashes -r backend/services/sqladmin/requirements.txt
-uv pip install --python $studio httpx==0.28.1
+uv pip install --python $studio --require-hashes -r "$api/studio-httpx.txt"
 & $studio -B "$api/studio.py" --backend backend
 & $python -B "$api/studio_browser.py" --product . --studio-python $studio --home $homeDb2
 ```

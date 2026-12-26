@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sys
 import time
 from contextlib import contextmanager
 from datetime import date
@@ -14,6 +15,9 @@ from andromeda_db2 import __version__
 from andromeda_db2 import operations_publication as pub
 from andromeda_db2.extensions import Contract, Item, Ref, Writer, install_order
 from andromeda_db2.sandbox import Sandbox, need
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data/extension"))
+from registration import approve_first, verify_bindings
 
 
 def contract(kind, **fields):
@@ -85,11 +89,20 @@ def paths(reader, release):
     )
 
 
-def workspace(box, owner, real, editor, importer, reviewer, reader):
+def workspace(box, owner, real, editor, importer, reviewer, reader, *, versions=None):
     tokens = box.local["tokens"]
     et, it, rt, rd = (tokens[k] for k in ("editor", "importer", "reviewer", "reader"))
     writer = Writer(owner, editor, et, importer, it)
     bindings = {}
+    definitions = {}
+    if versions is None:
+        versions = set()
+    with box.connect() as control:
+        digests = dict(
+            control.execute(
+                "SELECT kind, schema_digest FROM ext.contract WHERE schema_version=1"
+            ).fetchall()
+        )
     source = importer.execute(
         """SELECT prv.register_source(%s,%s,%s,'Council extracts',
         'document_repository','unknown','unknown',NULL)""",
@@ -142,6 +155,32 @@ def workspace(box, owner, real, editor, importer, reviewer, reader):
                     "owner",
                 ),
             )
+            for contract_type, shape, meaning in (
+                (
+                    campus,
+                    "entity_type",
+                    "Университет, в котором действует студенческий совет",
+                ),
+                (event, "entity_type", "Событие, для которого указаны участники"),
+                (council, "entity_type", "Студенческий совет указанного университета"),
+                (visit, "relation_type", "Участие студенческого совета в событии"),
+                (pair, "relation_type", "Направленная связь двух студенческих советов"),
+                (
+                    graph,
+                    "entity_type",
+                    "Подборка связей участия и сотрудничества советов",
+                ),
+            ):
+                kind = contract_type.kind
+                definitions[kind] = approve_first(
+                    contract_type,
+                    digests[kind],
+                    owner,
+                    (reviewer, rt),
+                    (reader, rd),
+                    shape,
+                    meaning,
+                )
         items = [
             Item(
                 kinds[key],
@@ -160,6 +199,13 @@ def workspace(box, owner, real, editor, importer, reviewer, reader):
             changes == writer.revise(items, previous=prior, edition=label),
             "retry changed receipts",
         )
+        with box.connect() as control:
+            total = verify_bindings(
+                control,
+                ((changes[x.key], [definitions[x.contract.kind]]) for x in items),
+            )
+        need(total == len(items) == len(changes), "missing registration evidence")
+        versions.update(row["version_id"] for row in changes.values())
         bindings.update(changes)
 
     def uid(key):
@@ -207,8 +253,9 @@ def workspace(box, owner, real, editor, importer, reviewer, reader):
 
 
 def scenario(box, owner, real, editor, importer, reviewer, reader):
+    versions = set()
     change, uid, publish, current, bindings = workspace(
-        box, owner, real, editor, importer, reviewer, reader
+        box, owner, real, editor, importer, reviewer, reader, versions=versions
     )
     tokens = box.local["tokens"]
     rd = tokens["reader"]
@@ -229,7 +276,12 @@ def scenario(box, owner, real, editor, importer, reviewer, reader):
             and count == 1,
             "wrong real path",
         )
-        return {"source": SOURCE, "paths": observed}
+        need(len(versions) == 5, "unexpected public extract version count")
+        return {
+            "source": SOURCE,
+            "paths": observed,
+            "definition_bindings": len(versions),
+        }
 
     change(
         "create",
@@ -303,7 +355,9 @@ def scenario(box, owner, real, editor, importer, reviewer, reader):
         pass
     else:
         raise RuntimeError("portal-only session reached network")
+    need(len(versions) == 14, "unexpected synthetic version count")
     return {
+        "definition_bindings": len(versions),
         "S18": "PASS",
         "initial": expected,
         "cycle": routes,
@@ -345,12 +399,18 @@ def laboratory():
             box.init_cluster()
             box.prepare_roles()
             head = box.migrate()
+            need(head == "0030_registry_gate", "registration policy")
             owners = [str(uuid4()), str(uuid4())]
             box.provision(owners)
             with box.connect() as admin:
                 admin.execute("SET ROLE andromeda_db2_owner")
-                for spec in install_order([campus, council, event, visit, pair, graph]):
-                    spec.install(admin)
+                digests = {
+                    spec.kind: spec.install(admin)
+                    for spec in install_order(
+                        [campus, council, event, visit, pair, graph]
+                    )
+                }
+                need(len(digests) == 6, "incomplete network schema")
             with (
                 box.connect("editor", autocommit=True) as e,
                 box.connect("importer", autocommit=True) as i,
@@ -371,6 +431,17 @@ def main():
             "synthetic": scenario(box, owners[0], False, e, i, r, reader),
             "public_extract": scenario(box, owners[1], True, e, i, r, reader),
         }
+        with box.connect() as control:
+            counts = control.execute(
+                """SELECT organization_id::text, count(DISTINCT kind), count(*)
+                   FROM ext.extension_definition WHERE status='approved' GROUP BY organization_id"""
+            ).fetchall()
+        need(
+            sorted(counts) == sorted((str(owner), 6, 6) for owner in owners),
+            "Missing or duplicated registration",
+        )
+        result["owner_definitions"] = sum(row[1] for row in counts)
+
     print(json.dumps(result, indent=2, ensure_ascii=True))
 
 

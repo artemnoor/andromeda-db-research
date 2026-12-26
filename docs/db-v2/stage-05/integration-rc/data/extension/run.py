@@ -222,7 +222,7 @@ def exercise(db, original):
             dictionary.read("museum_currency")["vocabulary_id"]
             == units["vocabulary_id"]
         )
-        receipt = reviewer.review(
+        price_command = (
             PRICE.kind,
             PRICE.version,
             0,
@@ -233,6 +233,8 @@ def exercise(db, original):
             "Утверждение структуры и справочника",
             uuid4(),
         )
+        receipt = reviewer.review(*price_command)
+        assert receipt == reviewer.review(*price_command)
         assert receipt["status"] == "approved"
         first_definition = dictionary.history(PRICE.kind)
         assert set(first_definition[0]["applies_to"]) == {"organization", SERIES.kind}
@@ -285,6 +287,47 @@ def exercise(db, original):
             writer.write([replace(model, fields=dict(model.fields, last_year=1948))])
         with pytest.raises(ContractError):
             writer.write([model, replace(quote, fields=dict(quote.fields, amount=-1))])
+
+        def review_series(previous, status, reason):
+            command = (
+                SERIES.kind,
+                SERIES.version,
+                previous,
+                "entity_type",
+                "Серия музейной техники с указанным периодом выпуска",
+                status,
+                {},
+                reason,
+                uuid4(),
+            )
+            decision = reviewer.review(*command)
+            assert decision == reviewer.review(*command)
+            assert decision["event"] == previous + 1 and decision["status"] == status
+            return decision
+
+        assert dictionary.history(SERIES.kind) == []
+        with pytest.raises(psycopg.Error, match="definition_not_approved"):
+            writer.write([quote, model])
+        with db.admin() as admin:
+            assert admin.execute(
+                "SELECT count(*) FROM ext.revision WHERE organization_id=%s AND kind IN (%s,%s)",
+                (oid, SERIES.kind, PRICE.kind),
+            ).fetchone() == (0,)
+        assert dictionary.history(SERIES.kind) == []
+        rejected = review_series(0, "rejected", "Не согласована область применения")
+        first_event = dictionary.history(SERIES.kind)
+        with pytest.raises(psycopg.Error, match="definition_not_approved"):
+            writer.write([quote, model])
+        with db.admin() as admin:
+            assert admin.execute(
+                "SELECT count(*) FROM ext.revision WHERE organization_id=%s AND kind IN (%s,%s)",
+                (oid, SERIES.kind, PRICE.kind),
+            ).fetchone() == (0,)
+        approved = review_series(1, "approved", "Подтверждена связь с хранителем серии")
+        approved_history = dictionary.history(SERIES.kind)
+        assert approved_history[-1]["extension_kind"] == "entity_type"
+        assert approved_history[-1]["applies_to"] == ["organization"]
+        assert approved_history[-1]["vocabularies"] == {}
         receipts = writer.write([quote, model])
         assert writer.write([model, quote]) == receipts
         prior = receipts["quote"]
@@ -319,31 +362,74 @@ def exercise(db, original):
             dictionary.read("museum_currency", version=1)["values"][0]["label"]
             == "Советский рубль"
         )
-        updated = reviewer.review(
+        new_command = (
             PRICE.kind,
             PRICE.version,
             1,
             "relation_type",
-            "Цитата цены определённой серии",
+            price_command[4],
             "approved",
             {"unit": UUID(units_v2["vocabulary_id"])},
             "Проверка обновлённых подписей",
             uuid4(),
         )
+        # A vocabulary update cannot redefine the relationship.
+        with pytest.raises(psycopg.Error, match="invalid_definition_transition"):
+            reviewer.review(
+                *new_command[:4],
+                "Стоимость всей коллекции",
+                *new_command[5:-1],
+                uuid4(),
+            )
+        updated = reviewer.review(*new_command)
+        assert updated == reviewer.review(*new_command)
         assert dictionary.history(PRICE.kind, through_event=1) == first_definition
+        timeline = dictionary.history(PRICE.kind)
+        assert timeline == dictionary.history(PRICE.kind, through_event=2)
+        for event, verdict in zip(timeline, (receipt, updated), strict=True):
+            assert event["definition"] == price_command[4]
+            assert event["event_no"] == verdict["event"]
+            for field in ("status", "definition_id", "decision_id"):
+                assert event[field] == verdict[field]
+        assert timeline[1]["vocabularies"] == {"unit": units_v2["vocabulary_id"]}
         actual = writer.write([amendment])["dated"]
-        with db.admin() as admin:
-            for row, decision in ((prior, receipt), (actual, updated)):
-                assert admin.execute(
-                    "SELECT definition_id::text FROM ext.definition_binding WHERE version_id=%s",
-                    (row["version_id"],),
-                ).fetchall() == [(decision["definition_id"],)]
         assert writer.write([amendment])["dated"] == actual
         assert actual["version_id"] != prior["version_id"]
         with pytest.raises(psycopg.Error) as stale:
             writer.write([replace(amendment, key="stale")])
         assert stale.value.sqlstate in {"23514", "23P01"}, stale.value.sqlstate
         new = publish("dated")
+        published = pub.read_release(rd, read, new)["entries"]
+        archived = review_series(2, "archived", "Остановлен ввод новых музейных серий")
+        with pytest.raises(psycopg.Error, match="definition_not_approved"):
+            writer.write([replace(model, key="archived-series")])
+        assert writer.write([model, quote]) == receipts
+        assert dictionary.history(SERIES.kind, through_event=1) == first_event
+        assert dictionary.history(SERIES.kind, through_event=2) == approved_history
+        history = dictionary.history(SERIES.kind)
+        assert history == dictionary.history(SERIES.kind, through_event=3)
+        for event, decision in zip(
+            history, (rejected, approved, archived), strict=True
+        ):
+            assert event["event_no"] == decision["event"]
+            for key in ("status", "definition_id", "decision_id"):
+                assert event[key] == decision[key]
+        expected_bindings = (
+            (receipts["series"], SERIES, approved),
+            (prior, PRICE, receipt),
+            (actual, PRICE, updated),
+        )
+        assert len({d["definition_id"] for _, _, d in expected_bindings}) == 3
+        with db.admin() as admin:
+            for row, schema, decision in expected_bindings:
+                assert admin.execute(
+                    """SELECT definition_id::text,organization_id::text,kind,schema_version
+                       FROM ext.definition_binding WHERE version_id=%s""",
+                    (row["version_id"],),
+                ).fetchall() == [
+                    (decision["definition_id"], str(oid), schema.kind, schema.version)
+                ]
+        assert pub.read_release(rd, read, new)["entries"] == published
         assert pub.read_active_release(rd, read, oid, PRICE.channel)["id"] == new != old
         assert pub.verify_release(rd, read, new)["valid"]
         assert pub.verify_release(rd, read, old)["snapshot_verified"]
@@ -384,8 +470,11 @@ def exercise(db, original):
         + len(receipts["series"]["claims"]),
         "quoted_year": [None, 1949],
         "vocabulary_editions": 2,
-        "distinct_definition_bindings": 2,
+        "distinct_definition_bindings": len(expected_bindings),
+        "series_definition_history": [event["status"] for event in history],
+        "series_write_denied": ["unreviewed", "rejected", "archived"],
         "unapproved_vocabulary_change": "rejected",
+        "meaning_change_without_new_schema": "rejected",
         "denials_after_revocation": 6,
         "snapshot_verified": True,
         "contracts": {

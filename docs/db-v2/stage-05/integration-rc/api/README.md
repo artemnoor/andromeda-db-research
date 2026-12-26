@@ -1,6 +1,6 @@
 # Действующее приложение и DB 2.0
 
-В [карте HTTP](routes.csv) перечислены 37 операций из `frontend/openapi.db2.json`. Совпадение проверено по методу, пути и operationId. Сохранились все 27 GET и 2 POST v1. Из них 15 GET вызываются из `frontend/src/shared/api/client.ts`, ещё 12 доступны публичным клиентам v1. В v2 добавились четыре GET и четыре POST. Обозначение `public v1` в карте означает отсутствие прямого вызова из общего TypeScript-клиента. Интерактивная документация и JSON OpenAPI в эти числа не входят.
+В [карте HTTP](routes.csv) перечислены 38 операций из `frontend/openapi.db2.json`. Совпадение проверено по методу, пути и operationId. Сохранились все 27 GET и 2 POST v1. Из них 15 GET вызываются из `frontend/src/shared/api/client.ts`, ещё 12 доступны публичным клиентам v1. В v2 добавились четыре GET и пять POST. Обозначение `public v1` в карте означает отсутствие прямого вызова из общего TypeScript-клиента. Интерактивная документация и JSON OpenAPI в эти числа не входят.
 
 ## Границы и потребители
 
@@ -15,7 +15,9 @@
 | `backend/services/ingestion-cli/src/andromeda_ingestion_cli/cli.py`, API `cli.py` | Операторские команды прежнего сервиса и публикация в его хранилище | Команда `db2-publish` использует API `application/compat_import.py`. В режиме DB 2.0 оператор сохраняет `list`, `parse`, `ingest capture` на локальных фикстурах, `ingest parse`, `parse-admission-plan`, `validate` и `dry-run`. Сверяются 17 936 DTO без подключения к БД. После создания первого выпуска для обновления работает [штатный CLI](../operator_workflow.py) `db2-catalog stage → diff → review → commit` с раздельными ролями, сравнением с действующим выпуском и историей в API. Его вход — пакет карточек с привязкой к источникам и версии академических сущностей. Исторический журнал предложений из старой БД в новый контур не переносится. Прежние команды записи, сбор в сети и `probe` отключены. Публикация одобренного снимка МГТУ ограничена проверенной версией. Отдельная команда API `bundle validate` сохранена. |
 | `backend/domain/src/andromeda_ontology/ports.py`, `backend/packages/release-bundles/src/andromeda_release_bundles/bundle.py`, `backend/packages/contracts/src/andromeda_contracts/api/v1/models.py` | Порты и ошибки, чтение проверенного пакета, контракты | Сохранены. Чистый преобразователь `application/importer/mapping.py` и действующие конвертеры `application/queries.py` формируют публичные DTO в памяти. |
 | `backend/services/site-editor/editor.py`, `editor.html` | Локальные тексты в SQLite, дополнительно SQLAdmin для прежних таблиц | Только редактирование текстов в собственной временной SQLite с локальными адресами. Исходные тексты из `frontend/src/shared/site-content/defaults.json`. Академические представления не подключаются. |
-| `backend/services/sqladmin/app.py`, `backend/platform/directus/metadata/apply_metadata.py` | Консоль и метаданные прежней схемы | Явный отказ до открытия соединений. Поддержка старой административной схемы в DB 2.0 не заявлена. `backend/platform/dagster/README.md` описывает заготовку, действующего потребителя здесь нет. |
+| `backend/services/sqladmin/app.py` и `db2_console.py` | Консоль прежней схемы | Самостоятельная локальная консоль только для чтения 11 представлений. В режиме DB2 нужны активный выпуск, локальное подключение читателя и вход. После отзыва ответ 503. Проверка [sqladmin_live.py](sqladmin_live.py). |
+| `backend/platform/directus/metadata/apply_metadata.py` | Метаданные прежней схемы | Явный отказ старого загрузчика. Отдельная репетиция создания новых метаданных описана в [проверке Directus](../directus/README.md). В `backend/platform/dagster/README.md` описана заготовка без действующего потребителя. |
+| `features/catalog/seat-review.ts`, `API/application/seat_aggregation.py` | Сведения о вместимости пулов в ответе v1 | [Пять типов запросов](seat_controls.py) через `POST /api/v2/admissions/seats`. В пределах одной кампании явны вид запроса, дата, цели и ожидаемый выпуск. Компонент сравнения раздельно проверяет общий конкурс на бюджетной и платной основе. Повторный показ сохранённого ответа требует проверки действующего выпуска. |
 
 ## Выпуски, доступ, повтор команд
 
@@ -57,8 +59,16 @@ python "$api/mapper.py" --out "$out/mapper"
 uv venv "$out/studio" --python 3.11
 $studio = "$out/studio/Scripts/python.exe"
 uv pip install --python $studio --require-hashes -r services/sqladmin/requirements.txt
-uv pip install --python $studio httpx==0.28.1
+uv pip install --python $studio --require-hashes -r "$api/studio-httpx.txt"
 & $studio "$api/studio.py" --backend .
 ```
 
 Эти результаты относятся к разработческой сверке. Финальный прогон из опубликованных клонов следует учитывать отдельно.
+
+## Проверка мест и отзыва
+
+В выборке МГТУ отсутствует срок действия сведений для каждого из 940 пулов. Дата наблюдения служит параметром запроса, но не задаёт срок действия. Нулевая вместимость, пропуск и положительное число сохраняются в `raw_pools`. Распределение между программами не следует из участия. Без независимого подтверждения полноты `value` остаётся пустым. Несовместимые категории, дата за пределами года кампании и чужой выпуск отклоняются. На журнальном срезе внутренний читатель ограничен 100 целями и 1 000 пулами, превышение завершает запрос без вычисления итога.
+
+В `accept.py --step components` карта сверяется с методами и идентификаторами OpenAPI. В группах `demo` и `full` после восстановления проверяются [ответы сервера](seat_controls.py), [сравнение и печатная версия](pdf_live.py). Проверка перед сохранением файла относится к последнему ответу сервера. Уже скачанный файл при отзыве не исчезает.
+
+В `accept.py --step studio` отдельная среда получает [закреплённые пакеты](studio-db2.txt) и установленный wheel той же сборки. Запуск SQLAdmin с изолированной базой описан в `backend/services/sqladmin/README.md` Product. Редактор текстов по-прежнему работает со своей SQLite.

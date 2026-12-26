@@ -13,12 +13,14 @@ from uuid import uuid4
 
 import httpx
 import psutil
-from andromeda_db2 import __version__, compat
+from andromeda_db2 import __version__
 from andromeda_db2.portal import Portal, PortalError
 from andromeda_db2.sandbox import Sandbox, need
 from andromeda_db2.sandbox.integrity import diagnostics, snapshot
 from andromeda_db2.sandbox.runtime import application, browser
 
+from api.pdf_live import verify_and_withdraw
+from api.seat_controls import check_seats, check_withdrawn
 from equivalence import compare
 from load import load
 from timing import measure, stats
@@ -349,7 +351,7 @@ def check_recovery(
     finally:
         source.stop()
     with (
-        in_service(target, args) as (api, _, _),
+        in_service(target, args) as (api, site, _),
         httpx.Client(base_url=api, trust_env=False, timeout=30) as client,
     ):
         linked(target, client, prior, after, answers)
@@ -387,7 +389,9 @@ def check_recovery(
                 "SELECT release_key FROM compat.publication"
             ).fetchone()[0]
         get(client, V1)
-        compat.withdraw(target.dsn("editor"), release)
+        seats = check_seats(target, client, release)
+        pdf = verify_and_withdraw(target, args.product, site, release)
+        seats["withdrawn"] = check_withdrawn(client, release)
         for path in (V1, "/api/v1/release", "/api/v2/prof-test/profiles"):
             get(client, path, 503)
         need(get(client, CARD) == actual, "Unexpected cross-release withdrawal")
@@ -404,6 +408,8 @@ def check_recovery(
         "reissued": receipt,
         "rollback_seconds": duration,
         "v1_withdrawal_503": 3,
+        "pdf": pdf,
+        "seats": seats,
         "ui": ui,
         "status": diagnostics(target),
     }
@@ -415,7 +421,7 @@ def scenario(s, args, report, work):
     s.prepare_roles()
     report["revision"] = s.migrate()
     need(
-        report["revision"] == s.migrate() == "0028_offer_identity",
+        report["revision"] == s.migrate() == "0030_registry_gate",
         "Incorrect or non-repeatable head",
     )
     report["bootstrap_seconds"] = perf_counter() - start

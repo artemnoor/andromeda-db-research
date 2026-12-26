@@ -12,7 +12,7 @@
 
 ## Воспроизведение
 
-Из каталога рядом с клонами `product`, `research` и собранным wheel в `wheel`. Проверено на Windows, Python 3.11.9, SDK 0.4.0rc1, psycopg 3.3.6 и PostgreSQL 16.12. Переменная `ANDROMEDA_DB2_PG_BIN` должна указывать на bin локальной поставки PostgreSQL. [Испытание](joint.py) берёт тестовые помощники Product из `backend/db_v2/tests` и создаёт одноразовый кластер. Внешний DSN отсутствует. До работы проверяются адрес, порт и физический каталог данных. Временный каталог, локальные оригиналы и отчёты оставьте вне репозиториев.
+Из каталога рядом с клонами `product`, `research` и собранным wheel в `wheel`. Исходная проверка проведена на Windows, Python 3.11.9, SDK 0.4.0rc1, psycopg 3.3.6 и PostgreSQL 16.12. Переменная `ANDROMEDA_DB2_PG_BIN` должна указывать на bin локальной поставки PostgreSQL. [Испытание](joint.py) берёт тестовые помощники Product из `backend/db_v2/tests` и создаёт одноразовый кластер. Внешний DSN отсутствует. До работы проверяются адрес, порт и физический каталог данных. Временный каталог, локальные оригиналы и отчёты оставьте вне репозиториев.
 
 ```powershell
 $j = 'research/docs/db-v2/stage-05/integration-rc/data/followup'
@@ -21,7 +21,7 @@ New-Item -ItemType Directory $lab | Out-Null
 $raw = Join-Path $lab 'raw'
 python -m venv "$lab/env"
 $py = "$lab/env/Scripts/python.exe"
-$wheel = Get-Item 'wheel/andromeda_db2-0.4.0rc1-*.whl'
+$wheel = Get-Item 'wheel/andromeda_db2-0.4.0rc4-*.whl'
 & $py -m pip install $wheel.FullName pytest==8.4.2 PyMuPDF==1.25.1 beautifulsoup4==4.15.0 openpyxl==3.1.5
 & $py -B "$j/review.py" --corpus $raw --fetch
 & $py -B "$j/joint.py" --product product --original "$raw/cde.pdf" --estimates --tmp "$lab/tmp" --out "$lab/cde.json"
@@ -68,3 +68,9 @@ $wheel = Get-Item 'wheel/andromeda_db2-0.4.0rc1-*.whl'
 ## Фактические результаты выпускников
 
 [Публикация программы CDE](https://master-cde.eu/programme/students/programme-students-career-paths/) за ноябрь 2026 г. сообщает о 92 выпускниках, из них 26 получили зачисление на финансируемые позиции PhD либо продолжают докторантуру с частичной занятостью. [Иллюстрация](https://master-cde.eu/wp-content/uploads/2025/10/alumni-careers-scaled.png) даёт категории деятельности. Из её секторов не выводились численности по должностям. Сравнение этих 92 с плановыми 75 некорректно без привязки к тем же наборам. Агрегат не заменяет [построчный архив МГТУ](../../../05-03-01-curriculum-careers/remediation/results/historical.json) и не доказывает конкретный карьерный переход.
+
+## Совместное владение в 0030
+
+Для нового прогона нужен установленный SDK 0.4.0rc4. В [estimate.py](estimate.py) роль reviewer принимает решение для каждого из трёх владельцев. [Проверка](../extension/registration.py) сопоставляет каждое решение с событием в журнале соответствующей организации. После первого и второго решений тестовая попытка записи завершается `definition_not_approved`, таблица оценок остаётся пустой. После третьего решения четыре квитанции указывают на версии с 12 привязками к определениям. Повтор в обратном порядке возвращает те же квитанции.
+
+На отдельном локальном стенде пройден запуск с `--estimates --with-plans`. Возвращённые оценки 15, 20, 20, 20 совпали с первым чтением. Владельцам соответствуют три области прав одной тестовой роли. Это проверка программных ограничений, решения реальных вузов здесь не оцениваются. Результат в [joint.json](joint.json) относится к прежнему прогону.
