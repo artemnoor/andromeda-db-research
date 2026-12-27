@@ -1,0 +1,185 @@
+{
+  "scope": "development Windows, uncommitted changes, not final acceptance",
+  "sdk": "0.4.0rc12",
+  "schema": "0039_taxonomy_guard",
+  "probe_script_sha256": "b9664ca2df5e942aeaf8c20c97ad0cebc19732c0196640645a9d3c44726b231a",
+  "checks": {
+    "before": {
+      "runtime_raw_sha256": "ae31754b132c30d6ed11629c7ac37d6cf6aa9834249ad2aae4265d5b7344d808",
+      "sample_sha256": "87b01a8c8adbb144d55b9079b7ec6a6adffa0cfc4f364526c3eb6fa43df2750b",
+      "attempts": 80,
+      "immediate": 1,
+      "occupied": 79,
+      "max_ms": 16.0
+    },
+    "after": {
+      "runtime_raw_sha256": "d452dd6f2191abd9f4cff7b87ac46b8a56059b5a20169652838baa4011801983",
+      "sample_sha256": "3100aa461000164199160928571d9376fdfde63b19377509d8dd7ec439ebb561",
+      "attempts": 80,
+      "immediate": 80,
+      "occupied": 0,
+      "max_ms": 32.0
+    }
+  },
+  "tests": [
+    {
+      "count": 4,
+      "seconds": 37.561,
+      "names": [
+        "test_clean_deploy_reproducible_schema_and_repeat_migration",
+        "test_disposable_sandbox_waits_for_inherited_logs",
+        "test_shutdown_waits_for_the_local_listener",
+        "test_shutdown_reuses_the_same_port_after_interrupted_service"
+      ],
+      "sha256": "c0ba6ca0b5721332d72f378bf2517ee1be186bb80115507f3df8b75ab7c0e720"
+    },
+    {
+      "count": 2,
+      "seconds": 0.899,
+      "names": [
+        "test_shutdown_waits_for_the_local_listener",
+        "test_shutdown_reuses_the_same_port_after_interrupted_service"
+      ],
+      "sha256": "d36329d75a82cc2960246f4300dd3d3f3599051df5eca252d8778ca9d099facd"
+    }
+  ],
+  "failed": {
+    "a": {
+      "step": "browser-start",
+      "exception": "RuntimeError",
+      "report_sha256": "c961839db4caed0478974c12f82a6ed5473e20ee89beca82b0fd70ad62911e7a"
+    },
+    "b": {
+      "step": "cli-restore",
+      "exception": "AssertionError",
+      "report_sha256": "a5803320fc08e64b7ab731326d564987bcd6771f1b5c49f0a91af5a13196ea1f"
+    },
+    "c": {
+      "step": "api-start",
+      "exception": "AssertionError",
+      "report_sha256": "81da2692dd8a3afcec16337373cc225f09e83c286cd264cc46fe9d13a0581e52"
+    }
+  },
+  "rerun": {
+    "sha256": "e08e0b9fa02d29c9e0ed9a227ee696eb43198765d5eecb5367b2d47cf3a4c7d8",
+    "status": "PASS",
+    "mode": {
+      "start": {
+        "status": 200,
+        "browser_steps": [
+          "search-legacy-query",
+          "open-bmstu",
+          "conflict-one",
+          "conflict-two",
+          "replace-manual-copy",
+          "profile-opt-in",
+          "published-result"
+        ],
+        "requests": {
+          "v1.200": 63,
+          "v2.200": 16,
+          "v2.409": 2
+        },
+        "item_digest": "d6d0aefe5b6d453ab898ad11e7996703d7828910810de18371d817ca7aa97aaa",
+        "collection_digest": "e5d4bf051e6bcbe3dca5e652e7c64badca92e999349d3f01af569d29627a36bb"
+      },
+      "reference": {
+        "status": 404,
+        "browser_steps": [
+          "search-legacy-query",
+          "open-bmstu"
+        ],
+        "requests": {
+          "v1.200": 27
+        },
+        "item_digest": "d6d0aefe5b6d453ab898ad11e7996703d7828910810de18371d817ca7aa97aaa",
+        "collection_digest": "e5d4bf051e6bcbe3dca5e652e7c64badca92e999349d3f01af569d29627a36bb"
+      },
+      "recovered": {
+        "status": 200,
+        "browser_steps": [
+          "search-legacy-query",
+          "open-bmstu",
+          "published-result"
+        ],
+        "requests": {
+          "v1.200": 42,
+          "v2.200": 5
+        },
+        "item_digest": "d6d0aefe5b6d453ab898ad11e7996703d7828910810de18371d817ca7aa97aaa",
+        "collection_digest": "e5d4bf051e6bcbe3dca5e652e7c64badca92e999349d3f01af569d29627a36bb"
+      }
+    },
+    "detail": {
+      "pools": {
+        "visible": 940,
+        "cross_checked": 104,
+        "indeterminate": 50,
+        "explicit_zero": 8
+      },
+      "single_key": {
+        "campaigns": {
+          "count": 1,
+          "sha256": "4376485835848b61437e3e9c71f045df392a70bb0a6b593db70ce2f33f043472"
+        },
+        "departments": {
+          "count": 77,
+          "sha256": "72f41be3e64c2a0999110b1b56753e5347b44c7f9ca79743b30688ef8ed50bdb"
+        },
+        "directions": {
+          "count": 53,
+          "sha256": "5d8e4323797b44e34e64bf1743d2afb3d671179ad7001adab14e85f2985f8334"
+        },
+        "exams": {
+          "count": 11,
+          "sha256": "8da6a7bc02a57fcc2a3bb37812e5977475153b7baa93186cedf02b12a5ad8fea"
+        },
+        "programs": {
+          "count": 152,
+          "sha256": "033bf571f6a14af117bed9263dba824075d531ca1c20f3dd7837839db11907ba"
+        },
+        "requirements": {
+          "count": 81,
+          "sha256": "656f43001abb05c2cd825879ec4e655db99f700ca891e8001f9b5ff4d7acb86e"
+        },
+        "study-plans": {
+          "count": 152,
+          "sha256": "24091a9c719a0ef2ec4406bcec6af2fa32040d0422e3c98e2e16f6ee43342f48"
+        }
+      },
+      "embedded_slash": 59,
+      "associations": 152,
+      "associations_sha256": "e9b5a42c8e458cecc15f4c0dd465f4a9925ea86acb1514d1d03f705c911c279c",
+      "statuses": {
+        "200": 680,
+        "404": 7
+      },
+      "health_linked_to_release": true
+    },
+    "restore": {
+      "tables": 217,
+      "rotated": [
+        "gov.server_session"
+      ],
+      "reconciled": 1,
+      "origin_stopped": true,
+      "target_checked": true,
+      "sealed_until_reconciled": true,
+      "checksum_confirmed": true,
+      "post_rotation_sha256": "57da6c4bee85623de138c3b4cc7cffd6b13c9a012c8fa810f985c38ba86d2ea3"
+    },
+    "bundle": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "legacy_main_text_equal": false,
+    "ready": {
+      "start": 31.818,
+      "reference": 62.099,
+      "recovered": 29.273
+    },
+    "scripts": {
+      "switch.py": "e58caa8b1105e7cc0829a3afbb0e73d6fe25f43c0ede481df400797efb131999",
+      "switch-browser.mjs": "5e0fe7fa302b422d63c1b44cc059eade11eba3bda04f5c022ee6f8284d0eb749",
+      "loopback.cjs": "91467547e7774348d7c811c84e251db8ae8456b2c5e969a13f3d97954cf796be",
+      "replay.py": "692a61ef161d2f824766e234553211ede076f3ef8735c1089f0f090faec37393"
+    }
+  }
+}

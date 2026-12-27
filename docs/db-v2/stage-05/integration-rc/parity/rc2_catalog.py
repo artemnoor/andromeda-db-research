@@ -1,4 +1,4 @@
-"""Exercise both preserved catalogue probes using the installed RC11 schema."""
+"""Exercise both preserved catalogue probes using the installed RC12 schema."""
 
 import hashlib
 import importlib.metadata
@@ -18,7 +18,7 @@ def main(name):
     assert (
         importlib.metadata.version("andromeda-db2")
         == andromeda_db2.__version__
-        == "0.4.0rc11"
+        == "0.4.0rc12"
     )
     for filename in (
         "sql/0025_portal.sql",
@@ -38,6 +38,8 @@ def main(name):
         "migrations/versions/0035_taxonomy_order.py",
         "migrations/versions/0036_receipt_contract.py",
         "migrations/versions/0037_evidence_order.py",
+        "migrations/versions/0038_withdrawal_reason.py",
+        "migrations/versions/0039_taxonomy_guard.py",
         "sql/0030_registry_gate.sql",
         "sql/0031_catalog_interval.sql",
         "sql/0032_registry_order.sql",
@@ -47,6 +49,8 @@ def main(name):
         "sql/0036_receipts.sql",
         "sql/0036_validation.sql",
         "sql/0037_evidence_order.sql",
+        "sql/0038_withdrawal_reason.sql",
+        "sql/0039_taxonomy_guard.sql",
         "sql/0037_curriculum_inputs.sql",
         "receipts.py",
         "sql/0034_adm_catalog.sql",
@@ -66,7 +70,7 @@ def main(name):
             with db.admin() as root:
                 assert root.execute(
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
-                ).fetchone() == ("0037_evidence_order",)
+                ).fetchone() == ("0039_taxonomy_guard",)
             original["probe"](db)
         finally:
             cluster.stop()

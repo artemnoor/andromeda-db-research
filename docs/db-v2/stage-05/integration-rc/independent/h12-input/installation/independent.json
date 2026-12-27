@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "scope": "H12 independent clean installation and demo only",
+  "utc": "2026-12-27T06:28:48.742770+00:00",
+  "git": {
+    "branch": "codex/db2-integration-rc",
+    "before_after": "clean tracked, remote == HEAD, full fsck PASS, no shallow/alternates/promisor",
+    "product": "15a0b2434ea47199aa07965994cfd14b4fa2684a",
+    "research": "f7c7f90d1a39799e33519bbfe0fb3225d76cc271"
+  },
+  "setup": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "4bc41e6d11018f21f15193b40e683a3b96f97b016011c2195c07ba844854226b",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc11",
+    "seconds": 67.674,
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "2a988ab53c6f780863cbcb74876c48d70975d78fe837e30b79ae6c13a0bc166c",
+    "wheel": {
+      "builds": 2,
+      "bytes": 3052717,
+      "package_files": 224,
+      "sha256": "9a8168861ab7c86323743bcc976bec340385b2e387e5cb3a05cc4adcaa77cb57",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+    }
+  },
+  "python": "3.11.9",
+  "powershell": "7.7.0",
+  "commands": [
+    "git ls-remote <url> refs/heads/codex/db2-integration-rc",
+    "git clone -q -c core.autocrlf=false --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda.git product",
+    "git clone -q -c core.autocrlf=false --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda-db-research.git research",
+    "git -C <repo> fsck --full",
+    "git -C <repo> status --porcelain --untracked-files=no",
+    "git -C <repo> rev-parse HEAD",
+    "git -C <repo> rev-parse --is-shallow-repository",
+    "python product/backend/db_v2/install_lab.py --research research --out setup",
+    "product/backend/.venv/Scripts/python.exe -B research/docs/db-v2/stage-05/integration-rc/accept.py --product product --setup setup --step demo --out results/demo"
+  ],
+  "exit_codes": {
+    "installation": 0,
+    "demo": 0,
+    "clone": 0,
+    "ls_remote": 0,
+    "fsck": 0,
+    "status": 0
+  },
+  "sha256": {
+    "setup/installation.json": "ac8c70d954afcd7b1323f20fd1a0a985296b789df684cf1aff45b3b1404bb640",
+    "results/demo/run.json": "b772e73664bf5b0c01c21f467d9eb27941d853a392545a00859d4f829a43de89",
+    "results/demo/demo/after.json": "044699905a891419921d0330f5c9a405f8d1caebd37fe10234a697e8788718f0",
+    "results/demo/demo/applicant.json": "0b30bb98f8c49534937444c93b54eb04da1b270498f19e6c30cdbafa21616081",
+    "results/demo/demo/editor.json": "485a0228c90540ee3ca55f93854a9f835a179de9a133e984ba3405a15f326fc9",
+    "results/demo/demo/operations.json": "b34d2d6afa888187dd8283430338d23de078cdba691822fb1d0e2723bb5dd18f",
+    "results/demo/demo/restored.json": "e9b680a3c9931b1a7522db94b23f8a39dedcb3c11a711ee977be2085973d9762",
+    "results/demo/demo/sources.json": "91d47d0867139dd6f7f830843a567e5c4c35a5daf95f2f0dbd03107fc1558937",
+    "results/demo/demo/table-hashes.json": "408de8b8d880efcc21d7097c8eb43bff31d87454d5a96eeb5411e8651e592059"
+  },
+  "revision": "0037_evidence_order",
+  "demo_seconds": 226.057,
+  "browser": {
+    "applicant": {
+      "checks": 22,
+      "requests": 213,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "editor": {
+      "checks": 35,
+      "requests": 214,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "after": {
+      "checks": 8,
+      "requests": 24,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "restored": {
+      "checks": 8,
+      "requests": 24,
+      "pageErrors": 0,
+      "forbidden": 0
+    }
+  },
+  "browser_checks": 78,
+  "requests": 484,
+  "browser_statuses": {
+    "200": 476,
+    "403": 1,
+    "409": 3,
+    "404": 4
+  },
+  "http_errors": 0,
+  "http_unique_requests": 840,
+  "example": {
+    "id": "nn-rpis-2025",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A62:CY72"
+  },
+  "release_sequence": [
+    "ab203432-7da4-4fe6-9861-8c67585ab34f",
+    "8faa514f-ce4a-4b4c-9b26-a1eca7731e2f",
+    "6952e463-d31a-438e-ba6c-1ee96f387001"
+  ],
+  "document": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+  "recovery": {
+    "tables": 217,
+    "post_backup_absent": 1,
+    "original_session_rejected": true,
+    "verified_seconds_to_answers": 19.69777140003862
+  },
+  "cleanup": {
+    "listeners_4181_8181": 0,
+    "demo_postgres": 0
+  },
+  "resupply_tables": 217,
+  "cards": 8,
+  "failures": [],
+  "expected": {
+    "stale_replies": 0,
+    "stopped_get_503": 3,
+    "stopped_post_503": 1
+  },
+  "bundle": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+  "manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f",
+  "installed_package_files_equal": 224,
+  "started": "2026-12-27T06:22:20.418439+00:00",
+  "install_finished": "2026-12-27T06:23:56.260427+00:00",
+  "demo_started": "2026-12-27T06:24:05.014002+00:00",
+  "demo_finished": "2026-12-27T06:27:52.081128+00:00",
+  "backup_sha256": "b06238bd78b65e8d060ba7e243d13ec527d5f4d35c00455e6d6817b972dc968c"
+}

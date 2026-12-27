@@ -493,7 +493,7 @@ def main():
     from conftest import template_cluster
     from helpers import DisposableCluster
 
-    assert andromeda_db2.__version__ == "0.4.0rc11"
+    assert andromeda_db2.__version__ == "0.4.0rc12"
     assert "site-packages" in Path(andromeda_db2.__file__).parts
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     fixture_bytes = args.fixture.read_bytes().replace(b"\r\n", b"\n")

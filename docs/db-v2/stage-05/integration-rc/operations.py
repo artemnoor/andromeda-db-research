@@ -7,6 +7,7 @@ import hashlib
 import json
 import tempfile
 from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 from time import perf_counter, sleep
 from uuid import uuid4
@@ -30,6 +31,7 @@ KEY = "nn-rpis-2025"
 REMOVED = "nn-rpis-2024"
 CARD, OLD = (LIST + "/" + k for k in (KEY, REMOVED))
 V1 = "/api/v1/programs?limit=1"
+WITHDRAWAL_REASON = "Учебная проверка отзыва перед повторной сверкой набора 2024 года"
 NOTE = (
     "Для сверки трёх групп выбора Б1.В.ДВ.01–03 используйте лист «План», строки 62–72."
 )
@@ -167,8 +169,22 @@ def exercise_browser(s, args, evaluations):
                     "reset-history",
                     "other-editor-withdrawal",
                     "history-after-withdrawal",
+                    "withdrawal-history",
+                    "lost-revoke-receipt",
                 }
                 <= set(data["checks"])
+                and data["revokeReplay"]["identical"] is True
+                and data["revokeReplay"]["replayed"] is True
+                and data["revokeReplay"]["firstRequest"]
+                != data["revokeReplay"]["retryRequest"]
+                and data["revokeReplay"]["release_id"]
+                == data["withdrawal"]["release_id"]
+                and [
+                    (row["status"], row.get("dropped", False))
+                    for row in data["requests"]
+                    if row["path"] == OLD + "/revoke"
+                ]
+                == [(200, True), (200, False)]
                 and [
                     row["status"]
                     for row in data["requests"]
@@ -224,6 +240,8 @@ def exercise_browser(s, args, evaluations):
             "external": data["forbidden"],
             "seconds": perf_counter() - started,
         }
+        if label == "editor":
+            report[label]["revokeReplay"] = data["revokeReplay"]
         if label == "applicant":
             import pymupdf
 
@@ -250,6 +268,61 @@ def exercise_browser(s, args, evaluations):
 
 def in_service(s, args, *, build=False):
     return application(s, args.product, args.api_port, args.web_port, build=build)
+
+
+def check_withdrawal(s, client, release, args):
+    path = OLD + "/history/" + release + "/withdrawal"
+    denied = get(client, path, 401)
+    need(WITHDRAWAL_REASON not in str(denied), "Public reason disclosure")
+    event = get(client, path, headers=credentials(s))
+    archive = json.loads((args.out / "editor.json").read_bytes())["withdrawal"]
+    need(
+        {
+            key: event[key]
+            for key in ("release_id", "previous_release_id", "decision_id")
+        }
+        == archive
+        and event["release_id"] == release
+        and event["id"] == REMOVED
+        and event["reason_status"] == "recorded"
+        and event["reason"] == WITHDRAWAL_REASON,
+        "Browser and service disagree on withdrawal event",
+    )
+    old = get(
+        client, OLD + "/history/" + event["previous_release_id"], headers=credentials(s)
+    )
+    need(
+        old["source"]["sha256"] == event["source_sha256"], "Wrong source for withdrawal"
+    )
+    sdk = s.portal("auditor").withdrawal(REMOVED, release)
+    need(
+        sdk == dict(event, recorded_at=sdk["recorded_at"])
+        and datetime.fromisoformat(event["recorded_at"])
+        == datetime.fromisoformat(sdk["recorded_at"]),
+        "Historical event differs through SDK",
+    )
+    with s.connect() as control:
+        actual = control.execute(
+            """SELECT d.rationale,r.recorded_at,d.decision_kind,d.status
+               FROM portal.release r JOIN gov.editorial_decision d ON d.id=r.decision_id
+                 AND d.actor_id=r.actor_id AND d.organization_id=r.organization_id
+               JOIN portal.delta e ON e.revision=r.revision AND e.decision_id=d.id
+               WHERE r.id=%s AND d.id=%s AND r.previous_id=%s AND e.withdrawn AND e.card_key=%s""",
+            (release, event["decision_id"], event["previous_release_id"], REMOVED),
+        ).fetchall()
+    need(
+        actual
+        == [
+            (
+                WITHDRAWAL_REASON,
+                datetime.fromisoformat(event["recorded_at"]),
+                "retract",
+                "effective",
+            )
+        ],
+        "Withdrawal evidence missing in the active database",
+    )
+    return event
 
 
 def linked(s, client, prior, after, answers):
@@ -310,6 +383,24 @@ def failures(s, client, expected, repeats):
         start = perf_counter()
         get(client, OLD, 404)
         times.append(1000 * (perf_counter() - start))
+        page = get(client, LIST + "?organization=nn&year=2024&q=09.03.04")
+        need(
+            page["release_id"] == expected["release_id"]
+            and not any(item["id"] == REMOVED for item in page["items"]),
+            "Withdrawal did not reach filtered search",
+        )
+        attempt = client.post(
+            OLD + "/evaluate",
+            json={"release_id": expected["release_id"], "choices": {}},
+        )
+        need(
+            attempt.status_code == 404
+            and attempt.headers.get("x-db-mode") == "db2"
+            and "no-store" in attempt.headers.get("cache-control", "")
+            and attempt.headers.get("x-request-id"),
+            "Evaluation exposed an unavailable card",
+        )
+        get(client, OLD + "/history/" + expected["release_id"] + "/withdrawal", 401)
     return {
         "reservation_read_verified": True,
         "activation_lock": "SHARE ROW EXCLUSIVE",
@@ -317,6 +408,12 @@ def failures(s, client, expected, repeats):
         "stopped_get_503": 3,
         "stopped_post_503": 1,
         "stale_replies": 0,
+        "post_withdrawal": {
+            "detail_404": repeats,
+            "filtered_absent": repeats,
+            "evaluation_404": repeats,
+            "unauthenticated_reason_401": repeats,
+        },
         "fresh_checks": stats(times),
         "recovery_seconds": recovered,
     }
@@ -415,6 +512,7 @@ def check_recovery(
         httpx.Client(base_url=api, trust_env=False, timeout=30) as client,
     ):
         linked(target, client, prior, after, answers)
+        event = check_withdrawal(target, client, after["release_id"], args)
         ready = perf_counter() - clock
         ui = exercise_browser(target, args, [("restored", ("readonly", "after"))])
         with target.connect() as db:
@@ -464,6 +562,7 @@ def check_recovery(
         "rotated": differences,
         "original_session_rejected": True,
         "history": sha(after),
+        "withdrawal": event,
         "post_backup_absent": 1,
         "reissued": receipt,
         "rollback_seconds": duration,
@@ -481,7 +580,7 @@ def scenario(s, args, report, work):
     s.prepare_roles()
     report["revision"] = s.migrate()
     need(
-        report["revision"] == s.migrate() == "0037_evidence_order",
+        report["revision"] == s.migrate() == "0039_taxonomy_guard",
         "Incorrect or non-repeatable head",
     )
     report["bootstrap_seconds"] = perf_counter() - start
@@ -512,6 +611,11 @@ def scenario(s, args, report, work):
         prior = get(client, CARD)
         report["first_card_ms"] = 1000 * (perf_counter() - t)
         need(not prior["editorial"], "Unclean initial release")
+        initial_search = get(client, LIST + "?organization=nn&year=2024&q=09.03.04")
+        need(
+            REMOVED in [row["id"] for row in initial_search["items"]],
+            "Withdrawal control must be visible in the initial filtered search",
+        )
         report["origins"] = compare(s, client, full)
         need(
             report["origins"]["subjects"] == (97 if full else 36),
@@ -610,6 +714,7 @@ def scenario(s, args, report, work):
             "Missing release evidence",
         )
         report["release_log"] = operations
+        report["withdrawal"] = check_withdrawal(s, client, after["release_id"], args)
         report["failures"] = failures(s, client, after, max(100, args.samples))
         linked(s, client, prior, after, answers)
         with httpx.Client(base_url=site, trust_env=False, timeout=10) as proxy:
@@ -622,6 +727,13 @@ def scenario(s, args, report, work):
         httpx.Client(base_url=fresh_api, trust_env=False, timeout=30) as fresh,
     ):
         report["restart_history"] = linked(s, fresh, prior, after, answers)
+        report["restart_withdrawal"] = check_withdrawal(
+            s, fresh, after["release_id"], args
+        )
+        need(
+            report["restart_withdrawal"] == report["withdrawal"],
+            "Changed event after restart",
+        )
     state = diagnostics(s)
     need(
         state["profile_results"] >= 1 and state["programs"] == loaded["cards"] - 1,
@@ -661,6 +773,10 @@ def scenario(s, args, report, work):
         )
     finally:
         target.stop()
+    need(
+        report["recovery"]["withdrawal"] == report["withdrawal"],
+        "Lost withdrawal after restore",
+    )
 
 
 def main():

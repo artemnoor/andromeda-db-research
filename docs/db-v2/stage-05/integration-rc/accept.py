@@ -25,6 +25,7 @@ CORE = (
     "demo",
     "full",
     "replay",
+    "switch",
     "upgrade",
     "pitr",
     "regression",
@@ -296,7 +297,7 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0037_evidence_order"
+                    data["head"] == "0039_taxonomy_guard"
                     and data["audit"]["installed_tables"] == 217
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
@@ -348,6 +349,42 @@ class Acceptance:
                     "Expected scoped cost estimate",
                 )
                 conditions["total_cost"] = data["comparison"]["total_cost_status"]
+                timings = data["comparison"]["server_time"]
+                need(
+                    set(timings)
+                    == {
+                        "provision",
+                        "prepare",
+                        "bind",
+                        "plan",
+                        "stage",
+                        "review",
+                        "install",
+                        "repeat",
+                        "read",
+                        "edit",
+                        "backup",
+                    },
+                    "Incomplete S17 time comparison",
+                )
+                verdicts = {}
+                for name, row in timings.items():
+                    one, unit = row["elapsed_per_package_ms"]
+                    ratio = unit / one if one > 0 else None
+                    verdict = (
+                        "unmeasured"
+                        if ratio is None
+                        else "within"
+                        if ratio <= 1.2
+                        else "above"
+                    )
+                    need(
+                        row["server_time_ratio"] == ratio
+                        and row["server_time_120pct"] == verdict,
+                        f"S17 arithmetic differs for {name}",
+                    )
+                    verdicts[name] = {"ratio": ratio, "verdict": verdict}
+                self.info["server_time_120pct"] = verdicts
             if label == "ex09":
                 need(
                     data["participants"] == 0 and data["human_trial"] == "BLOCKED",
@@ -383,7 +420,7 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0037_evidence_order"
+            and data["revision"] == "0039_taxonomy_guard"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
             and data["recovery"]["tables"] == data["resupply"]["tables"] == 217
@@ -396,6 +433,20 @@ class Acceptance:
             and data["recovery"]["seats"]["rejected"] == 13
             and len(data["recovery"]["seats"]["kinds"]) == 5
             and data["recovery"]["seats"]["withdrawn"] == 503
+            and data["withdrawal"]
+            == data["restart_withdrawal"]
+            == data["recovery"]["withdrawal"]
+            and data["withdrawal"]["reason_status"] == "recorded"
+            and data["withdrawal"]["previous_release_id"]
+            == data["example"]["published"]
+            and min(data["failures"]["post_withdrawal"].values()) >= 100
+            and set(data["failures"]["post_withdrawal"])
+            == {
+                "detail_404",
+                "filtered_absent",
+                "evaluation_404",
+                "unauthenticated_reason_401",
+            }
             and data["warm_http"]["errors"] == 0
             and data["warm_http"]["unique_requests"] == 840,
             "Incomplete end-to-end report",
@@ -412,6 +463,8 @@ class Acceptance:
                 "keep-requested-history",
                 "historical-choice",
                 "revocation",
+                "withdrawal-history",
+                "lost-revoke-receipt",
             }
             <= set(data["browser"]["editor"]["checks"]),
             "Missing cross-tab release check",
@@ -625,9 +678,18 @@ class Acceptance:
         current = RC / "parity/offer_identity.py"
         need(
             preserved.count("0028_offer_identity") == 1
-            and preserved.replace("0028_offer_identity", "0037_evidence_order")
+            and preserved.count(', base, uuid4())["release_id"]') >= 2
+            and preserved.replace("0028_offer_identity", "0039_taxonomy_guard")
+            .replace(
+                'revoke(row["id"], base, uuid4())',
+                'revoke(row["id"], base, uuid4(), "Reconcile offer")',
+            )
+            .replace(
+                'revoke(pair[win]["id"], base, uuid4())',
+                'revoke(pair[win]["id"], base, uuid4(), "Reconcile offer")',
+            )
             == current.read_text(encoding="utf-8"),
-            "Independent checks may only update the version assertion",
+            "Independent checks may only update the head and supply a withdrawal reason",
         )
         self.run(
             "offer-identity",
@@ -654,7 +716,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0037_evidence_order", *controls]
+                for x in ["160012", "Head 0039_taxonomy_guard", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -706,7 +768,7 @@ class Acceptance:
         need(
             report["tables"] == 217
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 104
+            and report["modules"] == 105
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -755,6 +817,122 @@ class Acceptance:
             self.out / "mapper",
             cwd=self.server,
         )
+
+        self.run(
+            "bundle-checkouts",
+            self.py,
+            "-B",
+            RC / "validation/verify_bundle.py",
+            "--product",
+            self.p,
+            cwd=self.server,
+            as_json=True,
+        )
+        verified = read(self.out / "bundle-checkouts.json")
+        generated = read(self.out / "mapper/mapper.json")
+        shadow = read(self.out / "shadow/comparison.json")
+        need(
+            verified["status"] == generated["status"] == shadow["status"] == "PASS"
+            and verified["both"] == generated["data"]
+            and shadow["legacy"]["release"]["source_bundle_sha256"]
+            == verified["both"]["bundle_sha256"]
+            and shadow["projection_sha256"] == verified["both"]["dto_sha256"],
+            "Different current source bytes or projection across Git and shadow checks",
+        )
+
+    def switch(self):
+        self.run(
+            "switch",
+            self.py,
+            "-B",
+            RC / "switch.py",
+            "--product",
+            self.p,
+            "--out",
+            self.out / "switch",
+        )
+        self.switch_evidence()
+
+    def switch_evidence(self):
+        path = self.out / "switch/report.json"
+        data = read(path)
+        versions = ("product", "research", "sdk")
+        need(
+            data["status"] == "PASS"
+            and data["step"] == "end"
+            and all(data[k] == self.info[k] for k in versions)
+            and data["restore"]["tables"] == 217
+            and data["restore"]["schema"] == "0039_taxonomy_guard"
+            and data["restore"]["rotated"] == ["gov.server_session"]
+            and data["restore"]["sealed_until_reconciled"]
+            and data["restore"]["reconciled"] == 1
+            and data["restore"]["target_checked"]
+            and data["restore"]["origin_stopped"],
+            "Switch did not restore and verify the installed revision",
+        )
+        apps = data["apps"]
+        need(set(apps) == {"start", "reference", "recovered"}, "Switch stages")
+        for stage, record in apps.items():
+            current = stage != "reference"
+            checks = record["browser"]["checks"]
+            need(
+                record["browser"]["status"] == "PASS"
+                and record["db2_marker"] is current
+                and record["api_v2_status"] == (200 if current else 404)
+                and record["bundle_sha256"] == data["bundle_sha256"]
+                and record["detail"] == apps["start"]["detail"]
+                and record["browser"]["facts"] == apps["start"]["browser"]["facts"]
+                and len(record["browser"]["facts"]) == 7
+                and record["legacy_collection_sha256"]
+                == apps["start"]["legacy_collection_sha256"]
+                and {"search-legacy-query", "open-bmstu"} <= set(checks)
+                and ("published-result" in checks) == current,
+                f"Switch {stage} mismatched build, public DTO or browser result",
+            )
+        need(
+            {"conflict-one", "conflict-two", "replace-manual-copy", "profile-opt-in"}
+            <= set(apps["start"]["browser"]["checks"])
+            and apps["start"]["browser"]["api"]["v2.409"] == 2
+            and apps["start"]["browser"]["card_sha256"]
+            == apps["recovered"]["browser"]["card_sha256"],
+            "Conflicting drafts or restored card",
+        )
+        rows = data["comparison"]
+        detail = data["detail"]
+        need(
+            len(rows) == 18
+            and sum(v["count"] for v in rows.values()) == 17935
+            and len(detail["single_key"]) == 7
+            and detail["associations"] == rows["programs"]["count"] == 152
+            and detail["embedded_slash"] > 0
+            and detail["pools"]
+            == {
+                "visible": 940,
+                "cross_checked": 104,
+                "indeterminate": 50,
+                "explicit_zero": 8,
+            },
+            "Switch scope",
+        )
+        shadow = self.out / "shadow/comparison.json"
+        if "replay" in self.info["steps"]:
+            comparison = read(shadow)
+            need(
+                comparison["status"] == "PASS"
+                and comparison["legacy"]["release"]["source_bundle_sha256"]
+                == data["bundle_sha256"]
+                and set(rows) == set(comparison["collections"])
+                and all(
+                    rec["equal"]
+                    and rec["legacy_sha256"]
+                    == rec["current_sha256"]
+                    == rows[key]["sha256"]
+                    and rec["legacy_rows"] == rec["current_rows"] == rows[key]["count"]
+                    for key, rec in comparison["collections"].items()
+                ),
+                "Switch and separate shadow migration disagree",
+            )
+        self.info["switch_sha256"] = digest(path)
 
     def upgrade(self):
         self.run(
@@ -827,7 +1005,17 @@ class Acceptance:
             ).hexdigest()
             need(
                 len(entries) == len(set(entries))
-                and len(entries) >= 375
+                and len(entries) >= 380
+                and sum(c.endswith("test_db2_api") for c, _, _ in entries) == 20
+                and {
+                    "test_withdrawal_contract_and_privacy",
+                    "test_partial_pool_startup_releases_every_slot_and_keeps_db1_off",
+                }
+                <= {
+                    n
+                    for c, n, skipped in entries
+                    if c.endswith("test_db2_api") and not skipped
+                }
                 and sum(c.endswith("test_db2_parser_mode") for c, _, _ in entries) == 8
                 and sum(
                     n.startswith("test_profile_release_matches_v1_wire_format[")
@@ -871,7 +1059,7 @@ class Acceptance:
             if isinstance(op, dict) and "operationId" in op
         }
         need(
-            len(routes) == len(expected_routes) == 38
+            len(routes) == len(expected_routes) == 39
             and expected_routes
             == {(r["method"], r["path"], r["operation"]) for r in routes}
             and all(
@@ -927,7 +1115,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 347,
+                and data["numTotalTests"] == data["numPassedTests"] >= 357,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -975,8 +1163,8 @@ class Acceptance:
                 wheel.read("andromeda_db2/models/schema-contract.json")
             )
             need(
-                self.info["sdk"] == "0.4.0rc11"
-                and contract["migration_chain"][-1] == "0037_evidence_order",
+                self.info["sdk"] == "0.4.0rc12"
+                and contract["migration_chain"][-1] == "0039_taxonomy_guard",
                 "Unexpected external update SDK or migration",
             )
         self.run(
@@ -1029,11 +1217,25 @@ class Acceptance:
                 "--out",
                 self.out / (label + ".json"),
             )
+        second = RC / "parity/current_probe.py"
+        reference = (RC / "independent/current_probe.py").read_text(encoding="utf-8")
+        need(
+            reference.count('ed.revoke("q", head, uuid4())') == 1
+            and reference.replace(
+                'Path(__file__).parent / "proof-3"',
+                'Path(__file__).parents[1] / "independent/proof-3"',
+            ).replace(
+                'ed.revoke("q", head, uuid4())',
+                'ed.revoke("q", head, uuid4(), "Reconcile offer")',
+            )
+            == second.read_text(encoding="utf-8"),
+            "Second review must preserve the controls and only update path and reason",
+        )
         self.run(
             "second-review",
             self.py,
             "-B",
-            RC / "independent/current_probe.py",
+            second,
             d,
             campaigns,
         )
@@ -1153,7 +1355,7 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0037_evidence_order"
+            and visits["schema"] == "0039_taxonomy_guard"
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(

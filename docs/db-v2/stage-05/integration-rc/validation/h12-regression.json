@@ -1,0 +1,132 @@
+{
+  "product": "15a0b2434ea47199aa07965994cfd14b4fa2684a",
+  "research": "f7c7f90d1a39799e33519bbfe0fb3225d76cc271",
+  "sdk": "0.4.0rc11",
+  "head": "0037_evidence_order",
+  "status": "FAIL",
+  "passed": 1142,
+  "tests": 1145,
+  "run_sha256": "869d60fed0e97469d00fd74faae250b65eb509d7e5671f79dad5eae749832edd",
+  "expected_product_sha256": "5632a9e20970fdff010e72d27643a3ecb1787d1fa874cb28d83e97df6025c902",
+  "completed_groups": [
+    "components",
+    "parity",
+    "emission",
+    "integrity",
+    "demo",
+    "full",
+    "replay",
+    "upgrade",
+    "pitr"
+  ],
+  "order": "forward only, stop on nonzero regression",
+  "recorded": [
+    {
+      "label": "group-0",
+      "xml_sha256": "1e953bb820f85eaf9b636d948af78799d2a0f4e0c0711fb4ffeb12a5de495582",
+      "names_sha256": "09f154254bad25f3170059df750d9f4556317be73d78e3b250920bf99af307bd",
+      "cases": 608,
+      "failures": {
+        "tests.test_0513_split::test_all_split_domains_and_replay": "taxonomy_membership_closed",
+        "tests.test_m1_foundation::test_schema_models_and_security_posture": "taxonomy_build"
+      },
+      "passed": 606,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 2177.429
+    },
+    {
+      "label": "group-1",
+      "xml_sha256": "39ed23029c22e5abf043128f35ac1f202a07dead2b46bb821663c892525ee5d6",
+      "names_sha256": "313dd615b8dab886e311b86e4df0bd024ce9fbe3a70ed1485052d2fa890a832b",
+      "cases": 537,
+      "failures": {
+        "tests.test_taxonomy_order::test_existing_positions_preserved_on_upgrade_or_rejection[True]": "0036_receipt_contract"
+      },
+      "passed": 536,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 2403.54
+    }
+  ],
+  "development_not_final": {
+    "sdk": "0.4.0rc12",
+    "reproduced_on_0038": {
+      "label": "pre-recheck",
+      "xml_sha256": "e52ace50c737c57bc31e5be42a56df199896fc4bcb21cd1a39f5970c7e1555b8",
+      "names_sha256": "f23a8902a1f689c2e90883339e424d5ad9c7d14cbaa5fff70ef329f89e90f794",
+      "cases": 4,
+      "failures": {
+        "tests.test_0513_split::test_all_split_domains_and_replay": "taxonomy_membership_closed",
+        "tests.test_m1_foundation::test_schema_models_and_security_posture": "taxonomy_build",
+        "tests.test_taxonomy_order::test_existing_positions_preserved_on_upgrade_or_rejection[True]": "0036_receipt_contract"
+      },
+      "passed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 57.68
+    },
+    "fixed_on_0039": {
+      "label": "post-recheck",
+      "xml_sha256": "408d021cc74db94b4ea79495c8dd988906bbea4211bb8fab40e5402694bf80c1",
+      "names_sha256": "f23a8902a1f689c2e90883339e424d5ad9c7d14cbaa5fff70ef329f89e90f794",
+      "cases": 4,
+      "failures": {},
+      "passed": 4,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 67.396
+    },
+    "guards_0039": {
+      "label": "guard-wide",
+      "xml_sha256": "dc1d7706c9273a49bc77c801c083e8061fa51f9c82a429b79a846a914fd7da2d",
+      "names_sha256": "f5ad64ffc0c5d22b0dc9d3f3c50c5ff540a38605712e66e07f459f3fb4df65a1",
+      "cases": 49,
+      "failures": {},
+      "passed": 49,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 487.685
+    },
+    "split_0039": {
+      "label": "split-targets",
+      "xml_sha256": "010789fec4a8346d2065170b2c9f079d5b3065d7e88e2dcef88ecc9f9c5c6b37",
+      "names_sha256": "2782de561fa0e635b5e6fabe4caab411dd44526d75b92868472b6c7538cd957a",
+      "cases": 3,
+      "failures": {},
+      "passed": 3,
+      "skipped": 0,
+      "errors": 0,
+      "seconds": 73.571
+    },
+    "withdrawal_tests_0038": 17,
+    "full_0038": {
+      "steps": {
+        "after": {
+          "checks": 8,
+          "requests": 23
+        },
+        "applicant": {
+          "checks": 22,
+          "requests": 214
+        },
+        "editor": {
+          "checks": 39,
+          "requests": 221
+        },
+        "sources": {
+          "checks": 49,
+          "requests": 106
+        },
+        "restored": {
+          "checks": 8,
+          "requests": 24
+        }
+      },
+      "receipt_replayed": true,
+      "tables": 217,
+      "seconds_to_answers": 24.56323580001481,
+      "sha256": "ea97ebbef8d51d5dadd81d58ea930db8c877494346da2d06c9a7f11f91571a22"
+    }
+  }
+}

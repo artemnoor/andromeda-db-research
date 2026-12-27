@@ -37,7 +37,7 @@ def probe(db):
             "select version_num from db2_meta.alembic_version_db2"
         ).fetchone()[0]
         print("Head", head)
-        assert head == "0037_evidence_order"
+        assert head == "0039_taxonomy_guard"
     lab = Lab(db)
     base = lab.install()
     row = sample("first", "fresh")
@@ -88,7 +88,7 @@ def probe(db):
     )
     reject(lab, [twin], "identity_conflict")
     assert lab.reader.program(row["id"])["admission"][0]["exams"][0]["minimum"] == 60
-    withdrawn = lab.editor.revoke(row["id"], base, uuid4())["release_id"]
+    withdrawn = lab.editor.revoke(row["id"], base, uuid4(), "Reconcile offer")["release_id"]
     for campus in ("Северный", " Северный", "СЕВЕРНЫЙ", "Северныи\u0306"):
         reject(lab, [dict(row, id="north3", campus=campus)], "identity_conflict")
     error(404, lab.reader.program, row["id"])
@@ -125,7 +125,7 @@ def probe(db):
         base = result[win]["release_id"]
         for withdrawn in [False, True]:
             if withdrawn:
-                base = lab.editor.revoke(pair[win]["id"], base, uuid4())["release_id"]
+                base = lab.editor.revoke(pair[win]["id"], base, uuid4(), "Reconcile offer")["release_id"]
             error(422, lab.editor.install, lab.org, bids[lose], base, uuid4())
             error(404, lab.reader.program, pair[lose]["id"])
             assert lab.reader.catalog()["release_id"] == base

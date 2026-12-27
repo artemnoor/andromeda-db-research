@@ -219,7 +219,11 @@ def windows(db, port, oracle, profile, folder, rate, step):
     period = profile["edit_period"]
     phases = {}
     with db.connect(autocommit=True) as conn:
-        phases["warmup"] = run_phase(port, oracle, db, rate, profile["warmup"], period)
+        with controls.sampler(db, controls.observe) as beginning:
+            phases["warmup"] = run_phase(port, oracle, db, rate, profile["warmup"], period)
+        check(beginning, "no_startup_samples")
+        with gzip.open(folder / "warmup.json.gz", "wt", encoding="utf-8") as file:
+            json.dump(beginning, file)
         conn.execute("CHECKPOINT")
         before = snapshot(conn)
         with controls.sampler(db, controls.observe) as samples:
@@ -235,6 +239,7 @@ def windows(db, port, oracle, profile, folder, rate, step):
             "before": before,
             "middle": middle,
             "after": after,
+            "warmup_samples": len(beginning),
             "samples": len(samples),
             "max_rss": max(s["postgres_sum_rss_bytes"] for s in samples),
             "mean_host_cpu": statistics.mean(s["host_cpu_percent"] for s in samples),
@@ -293,8 +298,11 @@ def measure(profile, folder, path, metadata, size, rate):
     with local() as db:
         db.workers = profile["api_workers"]
         oracle, restored = restore(db, path, metadata)
+        began = time.perf_counter()
         with api(db, oracle.current) as port:
+            ready = time.perf_counter() - began
             result = windows(db, port, oracle, profile, folder, rate, step)
+            result["api_startup_seconds"] = ready
             if step:
                 try:
                     command, result["recovery"] = crash_probe(db, oracle, port)
@@ -358,7 +366,7 @@ def settings(full, workers=1, paired=False):
     return profile
 
 
-FILES = ("plan.json", "result.json", "resources.json.gz", "requests.csv.gz")
+FILES = ("plan.json", "result.json", "resources.json.gz", "warmup.json.gz", "requests.csv.gz")
 RECOVERY_KEYS = ("refuse_read", "refuse_publish", "retry_replay_history")
 
 

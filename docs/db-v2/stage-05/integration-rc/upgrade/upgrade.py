@@ -25,7 +25,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0037_evidence_order"
+HEAD = "0039_taxonomy_guard"
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -174,6 +174,8 @@ class Trial:
                     package / "migrations/versions/0035_taxonomy_order.py",
                     package / "migrations/versions/0036_receipt_contract.py",
                     package / "migrations/versions/0037_evidence_order.py",
+                    package / "migrations/versions/0038_withdrawal_reason.py",
+                    package / "migrations/versions/0039_taxonomy_guard.py",
                     package / "sql/0030_registry_gate.sql",
                     package / "sql/0031_catalog_interval.sql",
                     package / "sql/0032_registry_order.sql",
@@ -183,6 +185,8 @@ class Trial:
                     package / "sql/0036_receipts.sql",
                     package / "sql/0036_validation.sql",
                     package / "sql/0037_evidence_order.sql",
+                    package / "sql/0038_withdrawal_reason.sql",
+                    package / "sql/0039_taxonomy_guard.sql",
                     package / "sql/0037_curriculum_inputs.sql",
                     package / "receipts.py",
                     package / "sql/0034_adm_catalog.sql",

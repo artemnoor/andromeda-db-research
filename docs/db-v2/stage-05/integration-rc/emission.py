@@ -19,6 +19,7 @@ from uuid import uuid4
 
 from andromeda_db2 import compat
 from andromeda_db2.sandbox import Sandbox, need, reserve_port, runtime
+
 from scale.seed import seed
 
 
@@ -164,6 +165,7 @@ async def results(app, box, product):
         box.home,
         {**runtime.local_env(), **box.api_environment()},
         box.home / "peer.log",
+        listener=port,
     ) as peer:
         runtime.ready(peer, runtime.origin(port), box.portal().catalog()["release_id"])
         statuses = []
@@ -196,7 +198,9 @@ async def scenario(box, product):
                 path = "/api/v2/programs" + ("/" + key if name == "detail" else "")
 
                 def withdraw(card=key, expected=current):
-                    return box.portal("curator").revoke(card, expected, uuid4())
+                    return box.portal("curator").revoke(
+                        card, expected, uuid4(), "Rechecking publication basis"
+                    )
 
                 observation, after = await contend(app, box, path, withdraw, current)
                 result[name] = observation

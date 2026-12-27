@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC11 delta."""
+"""Replay the preserved field review at its own revision and verify the RC12 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc11",
-        "installed RC11 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc12",
+        "installed RC12 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -150,6 +150,8 @@ def verify(product):
                 "0035_taxonomy_order",
                 "0036_receipt_contract",
                 "0037_evidence_order",
+                "0038_withdrawal_reason",
+                "0039_taxonomy_guard",
             ]
         )
         actual = product / PACKAGE
@@ -211,11 +213,15 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "1cc218ba1c38027394f4776f4b180d13e4deae9293f3bc5b572c6b68b0d3610e",
+                "ca480e693df8c635d2e57e3dbe3b3c1449b531cf6a2575273f7a5d3137f33ea0",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
-                "fde64be0b943974ab9fd30a8177511f93d2b24e3860ae533fcb7c38ea573bbb2",
+                "41333f5c923f25818bb750af08fae51d73f8a59b22f780107137d51487dfdeee",
+            ),
+            "sandbox/runtime.py": (
+                "ae31754b132c30d6ed11629c7ac37d6cf6aa9834249ad2aae4265d5b7344d808",
+                "d452dd6f2191abd9f4cff7b87ac46b8a56059b5a20169652838baa4011801983",
             ),
             "sandbox/__init__.py": (
                 "a033ddb79d8f896bafc0561b10d674cdb63d260e62005e38ae57f366d7c2565f",
@@ -253,6 +259,8 @@ def verify(product):
             Path("sql/0036_receipts.sql"),
             Path("sql/0036_validation.sql"),
             Path("sql/0037_evidence_order.sql"),
+            Path("sql/0038_withdrawal_reason.sql"),
+            Path("sql/0039_taxonomy_guard.sql"),
             Path("sql/0037_curriculum_inputs.sql"),
             Path("receipts.py"),
             Path("sql/0034_adm_catalog.sql"),
@@ -264,6 +272,8 @@ def verify(product):
             Path("migrations/versions/0035_taxonomy_order.py"),
             Path("migrations/versions/0036_receipt_contract.py"),
             Path("migrations/versions/0037_evidence_order.py"),
+            Path("migrations/versions/0038_withdrawal_reason.py"),
+            Path("migrations/versions/0039_taxonomy_guard.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -352,7 +362,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0037_evidence_order",
+            "head": "0039_taxonomy_guard",
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
             "base": SNAPSHOT,

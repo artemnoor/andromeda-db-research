@@ -1,0 +1,121 @@
+{
+  "type": "development, one full cell before 0039, not final S15",
+  "schema": "0038_withdrawal_reason",
+  "sdk": "0.4.0rc12",
+  "conditions": "Synthetic 1 university at 500 operations per second, four HTTP processes. Other local tests ran concurrently.",
+  "api_startup_seconds": 3.981622499995865,
+  "files": {
+    "plan.json": "6548300c847d24fb30fc58e36c7f686638a755ed47e68ebeb3782b06a8510012",
+    "requests.csv.gz": "77b6dc60e233ddd271b9362661a490994b0f3f2272038c6a029e2eafb5bb9a95",
+    "resources.json.gz": "9a09d63e532134b5eb93090363fd1a83420b06425bedef8211cd4f9dc9bb0cff",
+    "result.json": "831e77d324b71916c2ce4b5846fb56bc621cbd764c4d7fa7b9a9e3098a48e0c5",
+    "warmup.json.gz": "52a8ba8d3495b3cebed353bcd5452777a12a2eb6e794cf1cbb8fc1ee267e0fe6"
+  },
+  "integrity": true,
+  "phases": {
+    "warmup": {
+      "scheduled": 300000,
+      "completed_in_window": 299991,
+      "errors": 0,
+      "validated_requests": 360034,
+      "by_operation": {
+        "card": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 90000,
+          "p50_ms": 6.001,
+          "p95_ms": 19.137,
+          "p99_ms": 250.495,
+          "retried_pairs": 0,
+          "served": 0.9999555555555556
+        },
+        "catalog": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 60000,
+          "p50_ms": 7.036,
+          "p95_ms": 17.542,
+          "p99_ms": 138.569,
+          "retried_pairs": 0,
+          "served": 0.9999833333333333
+        },
+        "compare": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 60000,
+          "p50_ms": 11.838,
+          "p95_ms": 35.706,
+          "p99_ms": 326.186,
+          "retried_pairs": 17,
+          "served": 0.9999666666666667
+        },
+        "search": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 90000,
+          "p50_ms": 6.389,
+          "p95_ms": 17.316,
+          "p99_ms": 194.087,
+          "retried_pairs": 0,
+          "served": 0.9999777777777777
+        }
+      },
+      "publications": 20,
+      "max_queue_ms": 650.367,
+      "sample_count": 570,
+      "mean_host_cpu_percent": 85.1921052631579
+    },
+    "window": {
+      "scheduled": 150000,
+      "completed_in_window": 149997,
+      "errors": 0,
+      "validated_requests": 180008,
+      "by_operation": {
+        "card": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 45000,
+          "p50_ms": 5.141,
+          "p95_ms": 10.52,
+          "p99_ms": 83.912,
+          "retried_pairs": 0,
+          "served": 1.0
+        },
+        "catalog": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 30000,
+          "p50_ms": 6.082,
+          "p95_ms": 11.346,
+          "p99_ms": 43.234,
+          "retried_pairs": 0,
+          "served": 0.9999666666666667
+        },
+        "compare": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 30000,
+          "p50_ms": 10.003,
+          "p95_ms": 19.109,
+          "p99_ms": 137.03,
+          "retried_pairs": 4,
+          "served": 0.9999666666666667
+        },
+        "search": {
+          "error_codes": {},
+          "error_rate": 0.0,
+          "n": 45000,
+          "p50_ms": 5.487,
+          "p95_ms": 10.425,
+          "p99_ms": 61.316,
+          "retried_pairs": 0,
+          "served": 0.9999777777777777
+        }
+      },
+      "publications": 10,
+      "max_queue_ms": 463.887,
+      "sample_count": 288,
+      "mean_host_cpu_percent": 72.58611111111111
+    }
+  }
+}

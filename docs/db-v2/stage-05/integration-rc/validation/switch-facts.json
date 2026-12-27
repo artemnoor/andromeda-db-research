@@ -1,0 +1,123 @@
+{
+  "kind": "pre-publication on 0039, local CRLF checkout",
+  "browser": {
+    "e": {
+      "status": "FAIL",
+      "report_sha256": "d1cae58ae2d6f487d41077e92096f905d8914d5bfb1d024e1166d83949b2acb2",
+      "scripts": {
+        "switch.py": "34c52b8d58afe793a01249a3b0d36a63da8549d91a425c41f458473b64a50fac",
+        "switch-browser.mjs": "46c3d9f53fff3c99f522ba7dd52cbe9ee4575949e7e6ecadeeaa482cec5a51ad",
+        "loopback.cjs": "91467547e7774348d7c811c84e251db8ae8456b2c5e969a13f3d97954cf796be",
+        "replay.py": "692a61ef161d2f824766e234553211ede076f3ef8735c1089f0f090faec37393"
+      },
+      "start": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#places": "aa125ca8258ab356b19a0869e4c4210a5d4aecd1b6842a5daf7f161ec371c618",
+          "#admission": "1e333298b8d49a37e17de7a976c4c0c9bbe082932d8bc71d6db8ad8192edbf3b",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "workload_note": "known-hours",
+        "detail_sha256": "844fa5b9c2d353c3dde58e9f8533a69651416614680c5f09ae49cebf192cd2a7"
+      },
+      "reference": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#places": "02533c07ac4a27a567f5512afe9722b67d3d41696a1dc8f8954009dde382d5d4",
+          "#admission": "ae1505d434e55e43f56f7c7b7c0650710241597bab6c413b184ff5cdf0ad0391",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "workload_note": "legacy-title-rules",
+        "detail_sha256": "266aee4d9635e9ec4d337a627e8a0d7352d979220a1df3ad6c718ce4d6e0ec26"
+      },
+      "recovered": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#places": "aa125ca8258ab356b19a0869e4c4210a5d4aecd1b6842a5daf7f161ec371c618",
+          "#admission": "1e333298b8d49a37e17de7a976c4c0c9bbe082932d8bc71d6db8ad8192edbf3b",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "workload_note": "known-hours",
+        "detail_sha256": "844fa5b9c2d353c3dde58e9f8533a69651416614680c5f09ae49cebf192cd2a7"
+      },
+      "different_fields": [
+        "#places",
+        "#admission"
+      ]
+    },
+    "f": {
+      "status": "PASS",
+      "report_sha256": "fc0cf488d90de77dd22b5b312e768631f214f59098fe532d09ad8ad926af2636",
+      "scripts": {
+        "switch.py": "55a7c1e301a6f2ff9a23ab6eb6117f91cd86fb9dbaa273282cd5247f3ffadbaf",
+        "switch-browser.mjs": "b840ffc1e0c4ca2552c19b4e89f9abbf44a8340a53b28a0f75c063887316c87f",
+        "loopback.cjs": "91467547e7774348d7c811c84e251db8ae8456b2c5e969a13f3d97954cf796be",
+        "replay.py": "692a61ef161d2f824766e234553211ede076f3ef8735c1089f0f090faec37393"
+      },
+      "start": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "#places": "88ada5d6fb06a29feec5a44d8315ec4af26ac526bec0fede3ca356f9579cfc4b",
+          "#admission": "a70939a5275fe3d9c78d8a43e319dbf7359f52fce9b25c9df07dff80707a7c10",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "display": {
+          "places": "aa125ca8258ab356b19a0869e4c4210a5d4aecd1b6842a5daf7f161ec371c618",
+          "admission": "1e333298b8d49a37e17de7a976c4c0c9bbe082932d8bc71d6db8ad8192edbf3b"
+        },
+        "scope": "pool-and-direction",
+        "workload_note": "known-hours",
+        "detail_sha256": "844fa5b9c2d353c3dde58e9f8533a69651416614680c5f09ae49cebf192cd2a7"
+      },
+      "reference": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "#places": "88ada5d6fb06a29feec5a44d8315ec4af26ac526bec0fede3ca356f9579cfc4b",
+          "#admission": "a70939a5275fe3d9c78d8a43e319dbf7359f52fce9b25c9df07dff80707a7c10",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "display": {
+          "places": "02533c07ac4a27a567f5512afe9722b67d3d41696a1dc8f8954009dde382d5d4",
+          "admission": "ae1505d434e55e43f56f7c7b7c0650710241597bab6c413b184ff5cdf0ad0391"
+        },
+        "scope": "legacy-plan",
+        "workload_note": "legacy-title-rules",
+        "detail_sha256": "266aee4d9635e9ec4d337a627e8a0d7352d979220a1df3ad6c718ce4d6e0ec26"
+      },
+      "recovered": {
+        "facts": {
+          "main > header h1": "e97ff98da0de8ec48f5e457523e0d384deae9243a039010a689d47f1351f5d6a",
+          "main > dl": "2b42e6023ea8d02a2937d45af5935b0fc7b5207e6bd7fed0b90c5f76f2157bb5",
+          "#subjects": "ae46ff13e5d962579f8129a7fab24351da6537011db48342897b96fd385dd796",
+          "#places": "88ada5d6fb06a29feec5a44d8315ec4af26ac526bec0fede3ca356f9579cfc4b",
+          "#admission": "a70939a5275fe3d9c78d8a43e319dbf7359f52fce9b25c9df07dff80707a7c10",
+          "plan": "58c13e73ba841517f7af00a47367e09168ad4f2778603e4a1ce26b9c8dd6962f",
+          "sources": "30e2d004eea90845c4efc227aa09745e5584ae37fc04a1ea7804fe8b63bf9e33"
+        },
+        "display": {
+          "places": "aa125ca8258ab356b19a0869e4c4210a5d4aecd1b6842a5daf7f161ec371c618",
+          "admission": "1e333298b8d49a37e17de7a976c4c0c9bbe082932d8bc71d6db8ad8192edbf3b"
+        },
+        "scope": "pool-and-direction",
+        "workload_note": "known-hours",
+        "detail_sha256": "844fa5b9c2d353c3dde58e9f8533a69651416614680c5f09ae49cebf192cd2a7"
+      },
+      "different_fields": []
+    }
+  }
+}

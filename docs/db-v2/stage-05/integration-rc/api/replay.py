@@ -23,35 +23,39 @@ import psycopg
 from fastapi.testclient import TestClient
 from psycopg import sql
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--backend", type=Path, required=True)
-parser.add_argument("--out", type=Path, required=True)
-args = parser.parse_args()
-backend = args.backend.resolve()
-out = args.out.resolve()
-out.mkdir(parents=True, exist_ok=True)
-sys.path.insert(0, str(backend / "db_v2" / "tests"))
+# Importing the reference from the switch rehearsal must not parse that
+# caller's flags, create directories or change its process environment.
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    backend = args.backend.resolve()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(backend / "db_v2" / "tests"))
 
-from helpers import (
-    GROUP_FOR_ROLE,
-    LOGIN_ROLES,
-    DisposableCluster,
-    run_migrations,
-)
+    from helpers import (
+        GROUP_FOR_ROLE,
+        LOGIN_ROLES,
+        run_migrations,
+    )
 
-for key in list(os.environ):
-    if (key.startswith(("PG", "ACADEMIC_DATA_", "ANDROMEDA_", "PROF_TEST_"))
-            and key != "ANDROMEDA_DB2_PG_BIN") or key == "DATABASE_URL":
-        del os.environ[key]
-os.environ.update(PYTHONUTF8="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
-                  PYTHONDONTWRITEBYTECODE="1", ANDROMEDA_DATA_MODE="db1")
-if not os.environ.get("ANDROMEDA_DB2_PG_BIN"):
-    raise SystemExit("Set ANDROMEDA_DB2_PG_BIN to a PostgreSQL 16.12 bin directory.")
-data = {"server_version": "16.12", "source": "backend/data/bmstu-2026", "legacy_tests": {}}
+    for key in list(os.environ):
+        if (key.startswith(("PG", "ACADEMIC_DATA_", "ANDROMEDA_", "PROF_TEST_"))
+                and key != "ANDROMEDA_DB2_PG_BIN") or key == "DATABASE_URL":
+            del os.environ[key]
+    os.environ.update(PYTHONUTF8="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+                      PYTHONDONTWRITEBYTECODE="1", ANDROMEDA_DATA_MODE="db1")
+    if not os.environ.get("ANDROMEDA_DB2_PG_BIN"):
+        raise SystemExit("Set ANDROMEDA_DB2_PG_BIN to a PostgreSQL 16.12 bin directory.")
+    data = {"server_version": "16.12", "source": "backend/data/bmstu-2026", "legacy_tests": {}}
 
 
 @contextmanager
 def cluster():
+    from helpers import DisposableCluster
+
     with tempfile.TemporaryDirectory(prefix="academic-compat-") as path:
         pg = DisposableCluster(Path(path) / "cluster")
         try:

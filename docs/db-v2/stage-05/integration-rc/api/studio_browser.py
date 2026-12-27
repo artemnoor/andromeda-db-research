@@ -127,7 +127,9 @@ def launch(stack, args, folder, password):
                     folder / "cert.pem",
                 ]
             )
-        proc = stack.enter_context(child(cmd, source, env, folder / "studio.log"))
+        proc = stack.enter_context(
+            child(cmd, source, env, folder / "studio.log", listener=port)
+        )
         ready(proc, port)
     with socket.create_connection(("127.0.0.1", args.admin_port), timeout=3) as sock:
         ctx = ssl.create_default_context(cafile=str(folder / "cert.pem"))

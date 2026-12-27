@@ -23,9 +23,9 @@ def verify(path, revision, version):
     report = json.loads(path.read_bytes())
     assert (
         report["source_revision"] == revision
-        and report["target_revision"] == "0037_evidence_order"
+        and report["target_revision"] == "0039_taxonomy_guard"
     )
-    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc11"
+    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc12"
     steps = report["observations"]
     assert len(steps) == 8 and all(
         s["expected"] and s["passed"] and s["seconds"] > 0 for s in steps
@@ -76,7 +76,7 @@ def verify(path, revision, version):
         "ext.ext_adm_outcome_v1",
     }
     assert fingerprint(union) == updated["sha256"]
-    assert updated["schema"] == shadow["schema"] == "0037_evidence_order"
+    assert updated["schema"] == shadow["schema"] == "0039_taxonomy_guard"
     assert updated["tables"] == shadow["tables"] == len(union)
     assert catalog["comparison"] == shadow and updated["sha256"] != shadow["sha256"]
     assert catalog["catalog"]["v1_records"] == 17936

@@ -33,6 +33,7 @@ GET,/api/v2/programs/{id},features/cohorts/api.ts,program_api_v2_programs__id__g
 POST,/api/v2/programs/{id}/evaluate,features/cohorts/api.ts,evaluate_api_v2_programs__id__evaluate_post,portal.card_at,OpenAPI + portal E2E
 GET,/api/v2/programs/{id}/history/{release_id},features/cohorts/api.ts,history_api_v2_programs__id__history__release_id__get,portal.card_at,OpenAPI + portal E2E
 POST,/api/v2/programs/{id}/history/{release_id}/evaluate,features/cohorts/api.ts,evaluate_history_api_v2_programs__id__history__release_id__evaluate_post,portal.card_at,OpenAPI + portal E2E
+GET,/api/v2/programs/{id}/history/{release_id}/withdrawal,features/cohorts/api.ts,withdrawal_api_v2_programs__id__history__release_id__withdrawal_get,portal.withdrawal_at,OpenAPI + portal E2E + restore
 POST,/api/v2/programs/{id}/publish,features/cohorts/api.ts,publish_api_v2_programs__id__publish_post,portal.activate,OpenAPI + portal E2E
 POST,/api/v2/programs/{id}/revoke,features/cohorts/api.ts,revoke_api_v2_programs__id__revoke_post,portal.activate,OpenAPI + portal E2E
 GET,/api/v2/prof-test/profiles,features/prof-test/api.ts,profiles_api_v2_prof_test_profiles_get,compat.read_records / profiles,test_db2_compat_postgres.py
