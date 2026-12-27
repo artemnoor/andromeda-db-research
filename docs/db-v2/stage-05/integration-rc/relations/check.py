@@ -7,6 +7,7 @@ import time
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
+from runpy import run_path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
@@ -18,6 +19,10 @@ from andromeda_db2.sandbox import Sandbox, need
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data/extension"))
 from registration import approve_first, verify_bindings
+
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 
 
 def contract(kind, **fields):
@@ -399,7 +404,7 @@ def laboratory():
             box.init_cluster()
             box.prepare_roles()
             head = box.migrate()
-            need(head == "0040_compat_decision", "registration policy")
+            need(head == RELEASE.head, "registration policy")
             owners = [str(uuid4()), str(uuid4())]
             box.provision(owners)
             with box.connect() as admin:

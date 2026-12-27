@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from runpy import run_path
 from time import perf_counter, sleep
 from uuid import uuid4
 
@@ -16,6 +17,10 @@ from andromeda_db2.sandbox.integrity import snapshot, verify_projections
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scale"))
 from seed import seed
+
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 
 
 def elapsed(start):
@@ -80,7 +85,7 @@ def identity(box):
             SELECT system_identifier,pg_is_in_recovery(),version_num
             FROM pg_control_system(), db2_meta.alembic_version_db2
         """).fetchone()
-        need(not recovery and schema == "0040_compat_decision", "bad target")
+        need(not recovery and schema == RELEASE.head, "bad target")
         return ident
 
 
@@ -339,7 +344,7 @@ def main():
     try:
         need(
             os.name == "nt"
-            and report["sdk"] == "0.4.0rc13"
+            and report["sdk"] == RELEASE.sdk
             and "site-packages" in Path(andromeda_db2.__file__).resolve().parts,
             "wheel required",
         )

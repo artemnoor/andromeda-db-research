@@ -12,7 +12,11 @@ import json
 import sys
 import sysconfig
 from pathlib import Path
+from runpy import run_path
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 PURELIB = Path(sysconfig.get_path("purelib")).resolve()
 SDK = PURELIB / "andromeda_db2"
 sys.path.insert(0, str(PURELIB))
@@ -21,7 +25,7 @@ try:
 finally:
     sys.path.remove(str(PURELIB))
 
-if Path(package.__file__).resolve().parent != SDK or package.__version__ != "0.4.0rc13":
+if Path(package.__file__).resolve().parent != SDK or package.__version__ != RELEASE.sdk:
     raise RuntimeError("The installed DB 2.0 wheel did not win import resolution")
 
 

@@ -9,6 +9,7 @@ import time
 from contextlib import ExitStack, redirect_stdout
 from copy import deepcopy
 from pathlib import Path
+from runpy import run_path
 from uuid import NAMESPACE_DNS, uuid5
 
 import psutil
@@ -26,10 +27,11 @@ from seed import make_card, size
 from load import digest, fixed, owner, prepare, read_excerpt
 from timing import stats
 
+RELEASE = run_path(str(ROOT / "release_contract.py"))["RELEASE"]
 KEY = "nn-rpis-2025"
 ORG = owner("nn")
 ORG_SIM = str(uuid5(NAMESPACE_DNS, "u001.example.test"))
-SCHEMA = "0040_compat_decision"
+SCHEMA = RELEASE.head
 MODES = ("cold", "warm")
 ACTIONS = (
     "batch_stage",

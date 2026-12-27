@@ -5,12 +5,16 @@ import json
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from runpy import run_path
 
 import estimate
 
 HERE = Path(__file__).parent
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 PILOT = HERE / "pilot.json"
-HEAD = {"sdk": "0.4.0rc13", "migration": "0040_compat_decision"}
+HEAD = {"sdk": RELEASE.sdk, "migration": RELEASE.head}
 
 
 class Input:

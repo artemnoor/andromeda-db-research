@@ -12,9 +12,11 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from runpy import run_path
 from zipfile import ZipFile
 
 RC = Path(__file__).resolve().parent
+RELEASE = run_path(str(RC / "release_contract.py"))["RELEASE"]
 RESEARCH = RC.parents[3]
 PYTHON = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 CORE = (
@@ -122,7 +124,7 @@ def check_storage(data, sdk):
         and data["s17"] == "PARTIAL"
         and data["profile"] == "synthetic"
         and data["sdk"] == sdk
-        and data["migration"] == "0040_compat_decision"
+        and data["migration"] == RELEASE.head
         and data["postgres"] == 160012
         and not data["failed_runs"]
         and set(data["summary"]) == set(map(str, grid))
@@ -175,7 +177,7 @@ def check_lifecycle(data, sdk):
         data["status"] == "PASS"
         and data["errors"] == 0
         and data["sdk"] == sdk
-        and data["schema"] == "0040_compat_decision"
+        and data["schema"] == RELEASE.head
         and data["pg"] == "16.12"
         and data["demo_cards"] == 5
         and data["synthetic_cards"] == 152
@@ -393,20 +395,20 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0040_compat_decision"
-                    and data["audit"]["installed_tables"] == 218
+                    data["head"] == RELEASE.head
+                    and data["audit"]["installed_tables"] == RELEASE.tables
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
                     and data["audit"]
                     == {
                         **read(RC / "parity/installed-0027.json"),
-                        "installed_tables": 218,
+                        "installed_tables": RELEASE.tables,
                     }
                     and data["registry_witness"] == "ext.pre_registry_usage"
                     and data["taxonomy_witness"] == "cls.taxonomy_build"
                     and data["decision_witness"] == "compat.decision_event"
-                    and data["installed_inputs"] == 230
-                    and len(data["added"]) == 30,
+                    and data["installed_inputs"] == RELEASE.installed_inputs
+                    and len(data["added"]) == RELEASE.added_inputs,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -533,17 +535,20 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0040_compat_decision"
+            and data["revision"] == RELEASE.head
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
-            and data["recovery"]["tables"] == data["resupply"]["tables"] == 218
+            and data["recovery"]["tables"]
+            == data["resupply"]["tables"]
+            == RELEASE.tables
             and data["compat_decision"] == data["recovery"]["compat_decision"]
             and data["compat_decision"]["action"] == "publish"
             and data["compat_decision"]["status"] == "recorded"
-            and data["recovery"]["withdrawn_restore"]["tables"] == 218
+            and data["recovery"]["withdrawn_restore"]["tables"] == RELEASE.tables
             and data["recovery"]["withdrawn_restore"]["replayed"] is True
             and data["recovery"]["withdrawn_restore"]["unavailable"] is True
-            and data["recovery"]["withdrawn_restore"]["decision"]["action"] == "withdraw"
+            and data["recovery"]["withdrawn_restore"]["decision"]["action"]
+            == "withdraw"
             and data["recovery"]["pdf"]["decision"]["status"] == "recorded"
             and data["recovery"]["pdf"]["decision"]["reason_sha256"]
             == hashlib.sha256(
@@ -553,8 +558,12 @@ class Acceptance:
                 data["recovery"]["pdf"]["decision"][k]
                 == data["recovery"]["withdrawn_restore"]["decision"][k]
                 for k in (
-                    "release_key", "decision_id", "occurred_at",
-                    "source_bundle_sha256", "status", "reason_sha256",
+                    "release_key",
+                    "decision_id",
+                    "occurred_at",
+                    "source_bundle_sha256",
+                    "status",
+                    "reason_sha256",
                 )
             )
             and all(
@@ -745,6 +754,41 @@ class Acceptance:
         )
 
     def emission(self):
+        self.run(
+            "expiry",
+            self.py,
+            "-B",
+            RC / "api/expiry.py",
+            "--product",
+            self.p,
+            as_json=True,
+        )
+        observed = read(self.out / "expiry.json")
+        need(
+            observed["sdk"] == RELEASE.sdk
+            and observed["schema"] == RELEASE.head
+            and set(observed["cases"])
+            == {
+                f"{route}_before_{phase}"
+                for route in ("program", "catalog", "history", "withdrawal", "profile")
+                for phase in ("start", "body")
+            },
+            "Natural expiry coverage changed",
+        )
+        for name, row in observed["cases"].items():
+            denied = 404 if name.startswith("profile_") else 401
+            after_start = name.endswith("_body")
+            need(
+                row["control"] == 200
+                and row["crossed_deadline"]
+                and row["passed"]
+                and not row["same_document"]
+                and row["subsequent"] == denied
+                and row["start"] == (200 if after_start else denied)
+                and row["delivery_closed"] == row["zero_body"] == after_start
+                and row["trace"] == after_start,
+                "Stale delivery after deadline on " + name,
+            )
         for label in ["emission", "privacy"]:
             self.run(
                 label,
@@ -817,7 +861,7 @@ class Acceptance:
         need(
             preserved.count("0028_offer_identity") == 1
             and preserved.count(', base, uuid4())["release_id"]') >= 2
-            and preserved.replace("0028_offer_identity", "0040_compat_decision")
+            and preserved.replace("0028_offer_identity", RELEASE.head)
             .replace(
                 'revoke(row["id"], base, uuid4())',
                 'revoke(row["id"], base, uuid4(), "Reconcile offer")',
@@ -854,7 +898,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0040_compat_decision", *controls]
+                for x in ["160012", f"Head {RELEASE.head}", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -903,10 +947,12 @@ class Acceptance:
             *(["--reverse"] if reverse else []),
         )
         report = read(self.out / key / "report.json")
+        tests, modules = RELEASE.product_inventory()
         need(
-            report["tables"] == 218
+            report["tables"] == RELEASE.tables
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 106
+            and report["modules"] == modules
+            and report["tests"]["product"]["total"] == tests
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -999,8 +1045,8 @@ class Acceptance:
             data["status"] == "PASS"
             and data["step"] == "end"
             and all(data[k] == self.info[k] for k in versions)
-            and data["restore"]["tables"] == 218
-            and data["restore"]["schema"] == "0040_compat_decision"
+            and data["restore"]["tables"] == RELEASE.tables
+            and data["restore"]["schema"] == RELEASE.head
             and data["restore"]["rotated"] == ["gov.server_session"]
             and data["restore"]["sealed_until_reconciled"]
             and data["restore"]["reconciled"] == 1
@@ -1143,7 +1189,17 @@ class Acceptance:
             ).hexdigest()
             need(
                 len(entries) == len(set(entries))
-                and len(entries) >= 380
+                and len(entries) >= 402
+                and sum(
+                    c.endswith("test_db2_delivery_frames") and not skipped
+                    for c, _, skipped in entries
+                )
+                == 10
+                and sum(
+                    c.endswith("test_db2_pool_pages") and not skipped
+                    for c, _, skipped in entries
+                )
+                == 12
                 and sum(c.endswith("test_db2_api") for c, _, _ in entries) == 20
                 and {
                     "test_withdrawal_contract_and_privacy",
@@ -1301,8 +1357,8 @@ class Acceptance:
                 wheel.read("andromeda_db2/models/schema-contract.json")
             )
             need(
-                self.info["sdk"] == "0.4.0rc13"
-                and contract["migration_chain"][-1] == "0040_compat_decision",
+                self.info["sdk"] == RELEASE.sdk
+                and contract["migration_chain"][-1] == RELEASE.head,
                 "Unexpected external update SDK or migration",
             )
         self.run(
@@ -1493,11 +1549,11 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0040_compat_decision"
+            and visits["schema"] == RELEASE.head
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(
-                r["unchanged_tables"] == 221
+                r["unchanged_tables"] == RELEASE.tables + len(r["extension_tables"])
                 and r["replayed"]
                 and r["extension_tables"]
                 == [

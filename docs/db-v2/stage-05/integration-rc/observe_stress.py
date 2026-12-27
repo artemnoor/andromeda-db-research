@@ -4,7 +4,11 @@ import json
 import sys
 from hashlib import sha256
 from pathlib import Path
+from runpy import run_path
 
+RELEASE = run_path(str(Path(__file__).resolve().parent / "release_contract.py"))[
+    "RELEASE"
+]
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parent / "05-03-01-curriculum-careers"
 HASH = "914b72b544c2ceedda70b119e5e57bf8acf9bca76a06724ab6dd3103d4909f13"
@@ -32,7 +36,7 @@ def main():
     target = out.with_name("table-comparisons.json")
     require(not out.exists() and not target.exists(), "Use a clean output directory")
     names = json.loads((HERE / "tables.json").read_bytes())
-    require(len(names) == len(set(names)) == 218, "Table list changed")
+    require(len(names) == len(set(names)) == RELEASE.tables, "Table list changed")
     observe = original.table_state
     snapshots = []
 

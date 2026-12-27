@@ -12,6 +12,7 @@ import tempfile
 import traceback
 from contextlib import ExitStack
 from pathlib import Path
+from runpy import run_path
 from time import perf_counter
 from types import SimpleNamespace
 from uuid import uuid4
@@ -25,7 +26,8 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0040_compat_decision"
+RELEASE = run_path(str(HERE.parent / "release_contract.py"))["RELEASE"]
+HEAD = RELEASE.head
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -177,6 +179,7 @@ class Trial:
                     package / "migrations/versions/0038_withdrawal_reason.py",
                     package / "migrations/versions/0039_taxonomy_guard.py",
                     package / "migrations/versions/0040_compat_decision.py",
+                    package / "migrations/versions/0041_delivery_deadline.py",
                     package / "sql/0030_registry_gate.sql",
                     package / "sql/0031_catalog_interval.sql",
                     package / "sql/0032_registry_order.sql",
@@ -189,8 +192,10 @@ class Trial:
                     package / "sql/0038_withdrawal_reason.sql",
                     package / "sql/0039_taxonomy_guard.sql",
                     package / "sql/0040_compat_decision.sql",
+                    package / "sql/0041_delivery_deadline.sql",
                     package / "sql/0037_curriculum_inputs.sql",
                     package / "receipts.py",
+                    package / "delivery.py",
                     package / "sql/0034_adm_catalog.sql",
                     package / "models/extension.py",
                     package / "resolution.py",

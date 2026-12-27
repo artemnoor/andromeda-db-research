@@ -5,8 +5,12 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from runpy import run_path
 from statistics import median
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 RATES = {
     "checked": "2026-12-26",
     "currency": "RUB",
@@ -190,9 +194,7 @@ def main(path, files, *, require_full=False):
     historical = batch_digest == PILOT_SHA256
     require(not historical or not (files or require_full))
     expected = (
-        ("0.4.0rc1", "0026_compat")
-        if historical
-        else ("0.4.0rc13", "0040_compat_decision")
+        ("0.4.0rc1", "0026_compat") if historical else (RELEASE.sdk, RELEASE.head)
     )
     data = json.loads(payload)
     require(len(data["runs"]) == 6)

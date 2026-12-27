@@ -11,6 +11,7 @@ from collections import defaultdict
 from contextlib import ExitStack
 from datetime import datetime
 from pathlib import Path
+from runpy import run_path
 from uuid import NAMESPACE_DNS, UUID, uuid5
 
 from andromeda_api.application.compat_import import publish_bundle
@@ -21,6 +22,7 @@ from andromeda_db2.portal import Portal
 from andromeda_db2.sandbox import Sandbox, need
 
 HERE = Path(__file__).resolve().parent
+RELEASE = run_path(str(HERE / "release_contract.py"))["RELEASE"]
 LAB = HERE.parent / "05-03-01-curriculum-careers"
 sys.path.insert(0, str(HERE / "data"))
 from prepare import prepare
@@ -444,7 +446,7 @@ def load(s, product, raw=None, holdout=None):
                 conns["editor"], tokens["editor"], o
             ).publish(decision["revision"])
             return result
-        need(s.schema() == "0040_compat_decision", "Unknown application schema")
+        need(s.schema() == RELEASE.head, "Unknown application schema")
         start = time.perf_counter()
         result["v1"] = publish_bundle(
             s.dsn("importer"), product / "backend/data/bmstu-2026"

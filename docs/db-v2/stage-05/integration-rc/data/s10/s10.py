@@ -9,6 +9,7 @@ import tempfile
 from datetime import date, datetime
 from itertools import product
 from pathlib import Path
+from runpy import run_path
 from time import perf_counter
 from uuid import UUID, uuid4
 
@@ -26,6 +27,9 @@ from andromeda_db2.extensions import (
 )
 from andromeda_db2.extensions.registry import Registry
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[2] / "release_contract.py"))[
+    "RELEASE"
+]
 DAY = date(2026, 12, 26)
 STAMP = "2026-12-26T00:00:00Z"
 PIN = "27477e26541961f467cfa6bb3c5927cf2e3d3425159fd5e4772b9a524944e2e7"
@@ -493,7 +497,7 @@ def main():
     from conftest import template_cluster
     from helpers import DisposableCluster
 
-    assert andromeda_db2.__version__ == "0.4.0rc13"
+    assert andromeda_db2.__version__ == RELEASE.sdk
     assert "site-packages" in Path(andromeda_db2.__file__).parts
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     fixture_bytes = args.fixture.read_bytes().replace(b"\r\n", b"\n")

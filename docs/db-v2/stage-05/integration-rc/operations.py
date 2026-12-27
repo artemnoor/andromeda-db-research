@@ -9,6 +9,7 @@ import tempfile
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
+from runpy import run_path
 from time import perf_counter, sleep
 from uuid import uuid4
 
@@ -26,6 +27,9 @@ from equivalence import compare
 from load import load, owner
 from timing import measure, stats
 
+RELEASE = run_path(str(Path(__file__).resolve().parent / "release_contract.py"))[
+    "RELEASE"
+]
 LIST = "/api/v2/programs"
 KEY = "nn-rpis-2025"
 REMOVED = "nn-rpis-2024"
@@ -673,7 +677,7 @@ def scenario(s, args, report, work):
     s.prepare_roles()
     report["revision"] = s.migrate()
     need(
-        report["revision"] == s.migrate() == "0040_compat_decision",
+        report["revision"] == s.migrate() == RELEASE.head,
         "Incorrect or non-repeatable head",
     )
     report["bootstrap_seconds"] = perf_counter() - start

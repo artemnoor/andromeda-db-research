@@ -6,6 +6,7 @@ from dataclasses import replace
 from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
+from runpy import run_path
 
 import psycopg
 import pymupdf as fitz
@@ -24,6 +25,9 @@ from andromeda_db2.extensions import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extension"))
 from registration import approve_first, verify_bindings
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[2] / "release_contract.py"))[
+    "RELEASE"
+]
 ROOT = Path(__file__).parent
 ESTIMATE = Contract.load(ROOT / "estimate.toml")
 CHECKED = "7374ba634ff54e6c1da49aece1f4288b11466c81f7a0aa124cfdb2188b57abac"
@@ -111,7 +115,7 @@ def replay(
     with db.admin() as a:
         assert a.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchone() == ("0040_compat_decision",)
+        ).fetchone() == (RELEASE.head,)
         a.execute("SET ROLE andromeda_db2_owner")
         digest = ESTIMATE.install(a)
         a.commit()

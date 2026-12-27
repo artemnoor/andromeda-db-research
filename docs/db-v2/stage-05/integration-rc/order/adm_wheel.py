@@ -10,9 +10,13 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from runpy import run_path
 
 import andromeda_db2
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[1] / "release_contract.py"))[
+    "RELEASE"
+]
 HERE = Path(__file__).resolve().parent
 S05 = HERE.parents[1]
 ADM = S05 / "05-02-final-adm"
@@ -37,7 +41,7 @@ def identities(path):
 
 
 def main(product):
-    require(__debug__ and andromeda_db2.__version__ == "0.4.0rc13", "SDK version")
+    require(__debug__ and andromeda_db2.__version__ == RELEASE.sdk, "SDK version")
     require(
         "site-packages" in Path(andromeda_db2.__file__).resolve().parts,
         "Install the wheel",

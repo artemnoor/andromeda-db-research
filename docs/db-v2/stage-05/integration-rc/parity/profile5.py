@@ -1,4 +1,4 @@
-"""Run the preserved profile probe with an audited RC13 withdrawal."""
+"""Run the preserved profile probe with an audited RC14 withdrawal."""
 
 import hashlib
 import sys

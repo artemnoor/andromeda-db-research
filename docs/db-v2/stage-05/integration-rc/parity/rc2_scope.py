@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC13 delta."""
+"""Replay the preserved field review at its own revision and verify the RC14 delta."""
 
 from __future__ import annotations
 
@@ -10,12 +10,14 @@ import sys
 import tempfile
 from importlib.metadata import version
 from pathlib import Path
+from runpy import run_path
 from zipfile import ZipFile
 
 import andromeda_db2
 from andromeda_db2.models import Base
 
 RC = Path(__file__).resolve().parents[1]
+RELEASE = run_path(str(RC / "release_contract.py"))["RELEASE"]
 SNAPSHOT = "84d457e0e57bba93f033cf54c1feb36d53854f98"
 BASE_RESEARCH = "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e"
 PACKAGE = Path("backend/db_v2/andromeda_db2")
@@ -38,8 +40,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc13",
-        "installed RC13 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == RELEASE.sdk,
+        "installed RC14 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -132,7 +134,7 @@ def verify(product):
             record
             == {
                 **json.loads(source(RC / "parity/installed-0027.json")),
-                "installed_tables": 218,
+                "installed_tables": RELEASE.tables,
             },
             "changed field review",
         )
@@ -153,6 +155,7 @@ def verify(product):
                 "0038_withdrawal_reason",
                 "0039_taxonomy_guard",
                 "0040_compat_decision",
+                RELEASE.head,
             ]
         )
         actual = product / PACKAGE
@@ -161,8 +164,9 @@ def verify(product):
             "non-additive schema",
         )
         require(
-            len(Base.metadata.tables) == record["installed_tables"] == 218
-            and list(Base.metadata.tables["cls.taxonomy_build"].columns.keys()) == ["version_id"]
+            len(Base.metadata.tables) == record["installed_tables"] == RELEASE.tables
+            and list(Base.metadata.tables["cls.taxonomy_build"].columns.keys())
+            == ["version_id"]
             and list(Base.metadata.tables["compat.decision_event"].columns.keys())
             == ["decision_id", "release_key", "action", "actor", "reason"]
             and set(Base.metadata.tables["ext.pre_registry_usage"].columns.keys())
@@ -176,7 +180,7 @@ def verify(product):
             ),
             "compat.py": (
                 "2e6270c9c9e48a65c73f2cb05a79bbdc8142c79867cf1faeb317d2e1b2a913b5",
-                "27332497c9df29f9e7312f61fd05f17b5b5131e9a7e8e84abc500beeafa7b7f3",
+                "674366a04ae5081513c47e7e052746770989bf797417087b1877defee017f605",
             ),
             "models/identity.py": (
                 "6d68634fc07a1cc3db90b8845e687e5d0ce9568c6d1b46a77dac97efb430f0c7",
@@ -224,11 +228,11 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "abd9e40afb53d843b9fbd23f456c4d1af1799498940b2eb5979c39bc1e305c68",
+                "3aac8a4dcd13246c65ddff1ee40a5a295b95ac3fe26fa0d0450ebf61204db8ec",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
-                "41333f5c923f25818bb750af08fae51d73f8a59b22f780107137d51487dfdeee",
+                "dc6251ffc823ee924aa7bec0a06ce4e13dcd974469fb01de1f6975808e05e9cc",
             ),
             "sandbox/runtime.py": (
                 "ae31754b132c30d6ed11629c7ac37d6cf6aa9834249ad2aae4265d5b7344d808",
@@ -273,6 +277,8 @@ def verify(product):
             Path("sql/0038_withdrawal_reason.sql"),
             Path("sql/0039_taxonomy_guard.sql"),
             Path("sql/0040_compat_decision.sql"),
+            Path("sql/0041_delivery_deadline.sql"),
+            Path("delivery.py"),
             Path("sql/0037_curriculum_inputs.sql"),
             Path("receipts.py"),
             Path("sql/0034_adm_catalog.sql"),
@@ -287,6 +293,7 @@ def verify(product):
             Path("migrations/versions/0038_withdrawal_reason.py"),
             Path("migrations/versions/0039_taxonomy_guard.py"),
             Path("migrations/versions/0040_compat_decision.py"),
+            Path("migrations/versions/0041_delivery_deadline.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -297,6 +304,11 @@ def verify(product):
             for f in actual.rglob("*")
             if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"
         }
+        require(
+            len(added) == RELEASE.added_inputs
+            and len(files) == RELEASE.installed_inputs,
+            "release contract and independent inventories disagree",
+        )
         require(files == required_files | added, "unexpected package content")
         for rel in files:
             require(
@@ -375,7 +387,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0040_compat_decision",
+            "head": RELEASE.head,
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
             "decision_witness": "compat.decision_event",

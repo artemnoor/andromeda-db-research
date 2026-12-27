@@ -10,6 +10,7 @@ from datetime import date, datetime
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
+from runpy import run_path
 from time import perf_counter
 from uuid import NAMESPACE_DNS, UUID, uuid5
 
@@ -24,6 +25,9 @@ from readings import DOC_DATE, HERE, SOURCES, check, extract
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extension"))
 from registration import approve_first, verify_bindings
 
+RELEASE = run_path(str(Path(__file__).resolve().parents[2] / "release_contract.py"))[
+    "RELEASE"
+]
 OWNER = str(uuid5(NAMESPACE_DNS, "rc.etu.andromeda.test"))
 DAY = date.fromisoformat(DOC_DATE[:10])
 CONTRACTS = {k: Contract.load(HERE / (k + ".toml")) for k in ("plan", "places", "fees")}
@@ -427,7 +431,7 @@ def exercise(sandbox, batches):
     start = perf_counter()
     sandbox.init_cluster()
     sandbox.prepare_roles()
-    check(sandbox.migrate() == "0040_compat_decision", "registration policy")
+    check(sandbox.migrate() == RELEASE.head, "registration policy")
     sandbox.verify()
     sandbox.provision({OWNER})
     with sandbox.connect() as admin:
@@ -478,7 +482,7 @@ def exercise(sandbox, batches):
         core = json.loads((HERE.parents[1] / "tables.json").read_bytes())
         typed = {f"ext.{item.kind}_v{item.version}" for item in CONTRACTS.values()}
         check(
-            len(core) == len(set(core)) == 218
+            len(core) == len(set(core)) == RELEASE.tables
             and len(typed) == 3
             and set(after["tables"]) == set(core) | typed,
             "unexpected core or extension table set",
@@ -538,7 +542,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc13",
+        and version("andromeda-db2") == RELEASE.sdk,
         "runtime",
     )
     check(
