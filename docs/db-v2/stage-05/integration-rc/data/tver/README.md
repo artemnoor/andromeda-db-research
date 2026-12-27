@@ -1,6 +1,6 @@
 # ТвГУ, 01.03.02 · две поставки на чистом кластере
 
-Запуск из integration-rc после установки окружения по Product backend/db_v2/INTEGRATION.ru.md. Нужны SDK 0.4.0rc6, PostgreSQL 16.12, ANDROMEDA_DB2_PG_BIN, PyMuPDF и beautifulsoup4. Версии испытанного окружения и SHA-256 установленного SQL указаны в [прогоне](sample.json) и [замерах](effort.json).
+Запуск из integration-rc после установки окружения по Product backend/db_v2/INTEGRATION.ru.md. Нужны SDK 0.4.0rc7, PostgreSQL 16.12, ANDROMEDA_DB2_PG_BIN, PyMuPDF и beautifulsoup4. Версии испытанного окружения и SHA-256 установленного SQL указаны в [прогоне](sample.json) и [замерах](effort.json).
 
 ~~~powershell
 python data/tver/run.py --corpus $corpus --out "$work/tver.json"

@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC6 delta."""
+"""Replay the preserved field review at its own revision and verify the RC7 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc6",
-        "installed RC6 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc7",
+        "installed RC7 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -145,6 +145,7 @@ def verify(product):
                 "0030_registry_gate",
                 "0031_catalog_interval",
                 "0032_registry_order",
+                "0033_vocabulary_order",
             ]
         )
         actual = product / PACKAGE
@@ -159,6 +160,10 @@ def verify(product):
             "ORM drift",
         )
         revised = {
+            "extensions/batch.py": (
+                "97cd4d62f098e9690632dd6c2369b0cf96cc767d1e2108fc306b7468d5099ac3",
+                "ca02c738613841df092ad10a5799b5a25b46bde24fe560cc59aa7989f0d4f8ab",
+            ),
             "models/extension.py": (
                 "b87f79476c90bc663e93fdde3f557a13264b42d4b0f73d20ff0120865d2caa25",
                 "61047a25f3599f92c9de1562b422f89b941ab5daa9d43b211809b4bdcded925a",
@@ -169,7 +174,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "ec0d5ebf86e0d6518deddd2e7a7a4fc6a9fcebdc682e9ca968dcd01af2890396",
+                "022672828603e0a8a3e65d5a2743db0119ffe8f9fc04fab003903c598bc730a4",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -205,9 +210,11 @@ def verify(product):
             Path("sql/0030_registry_gate.sql"),
             Path("sql/0031_catalog_interval.sql"),
             Path("sql/0032_registry_order.sql"),
+            Path("sql/0033_vocabulary_order.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
             Path("migrations/versions/0031_catalog_interval.py"),
             Path("migrations/versions/0032_registry_order.py"),
+            Path("migrations/versions/0033_vocabulary_order.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -296,7 +303,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0032_registry_order",
+            "head": "0033_vocabulary_order",
             "registry_witness": "ext.pre_registry_usage",
             "base": SNAPSHOT,
             "research_base": BASE_RESEARCH,

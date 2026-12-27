@@ -23,9 +23,9 @@ def verify(path, revision, version):
     report = json.loads(path.read_bytes())
     assert (
         report["source_revision"] == revision
-        and report["target_revision"] == "0032_registry_order"
+        and report["target_revision"] == "0033_vocabulary_order"
     )
-    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc6"
+    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc7"
     steps = report["observations"]
     assert len(steps) == 8 and all(
         s["expected"] and s["passed"] and s["seconds"] > 0 for s in steps
@@ -41,6 +41,9 @@ def verify(path, revision, version):
         assert report["files"][name] == hashlib.sha256(normalized).hexdigest()
     base = source["snapshot"]
     assert source["schema"] == revision
+    assert (
+        base["count"] == {"0023_adm_disclosure": 140, "0024_curriculum": 160}[revision]
+    )
     assert fingerprint(base["tables"]) == base["sha256"]
     assert len(base["tables"]) == base["count"] == upgrade["unchanged_tables"]
     assert source["answers"]["bmstu"]["entries"] == 1479
@@ -64,8 +67,16 @@ def verify(path, revision, version):
     assert not set(base["tables"]).intersection(upgrade["added"])
     assert upgrade["added"]["ext.pre_registry_usage"][0] > 0
     union = {**base["tables"], **upgrade["added"]}
+    expected = json.loads(
+        (Path(__file__).resolve().parents[1] / "tables.json").read_bytes()
+    )
+    assert len(set(expected)) == len(expected) == 216
+    assert set(union) == set(expected) | {
+        "ext.ext_adm_catalog_v1",
+        "ext.ext_adm_outcome_v1",
+    }
     assert fingerprint(union) == updated["sha256"]
-    assert updated["schema"] == shadow["schema"] == "0032_registry_order"
+    assert updated["schema"] == shadow["schema"] == "0033_vocabulary_order"
     assert updated["tables"] == shadow["tables"] == len(union)
     assert catalog["comparison"] == shadow and updated["sha256"] != shadow["sha256"]
     assert catalog["catalog"]["v1_records"] == 17936
