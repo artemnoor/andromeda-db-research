@@ -772,12 +772,13 @@ class Acceptance:
                 f"{route}_before_{phase}"
                 for route in ("program", "catalog", "history", "withdrawal", "profile")
                 for phase in ("start", "body")
-            },
+            }
+            | {"catalog_during_log", "profile_during_log"},
             "Natural expiry coverage changed",
         )
         for name, row in observed["cases"].items():
             denied = 404 if name.startswith("profile_") else 401
-            after_start = name.endswith("_body")
+            after_start = name.endswith(("_body", "_during_log"))
             need(
                 row["control"] == 200
                 and row["crossed_deadline"]
@@ -1189,12 +1190,12 @@ class Acceptance:
             ).hexdigest()
             need(
                 len(entries) == len(set(entries))
-                and len(entries) >= 402
+                and len(entries) >= 405
                 and sum(
                     c.endswith("test_db2_delivery_frames") and not skipped
                     for c, _, skipped in entries
                 )
-                == 10
+                == 13
                 and sum(
                     c.endswith("test_db2_pool_pages") and not skipped
                     for c, _, skipped in entries

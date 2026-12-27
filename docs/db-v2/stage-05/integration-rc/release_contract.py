@@ -26,8 +26,8 @@ class Release(NamedTuple):
 
 
 RELEASE = Release(
-    sdk="0.4.0rc14",
-    head="0041_delivery_deadline",
+    sdk="0.4.0rc15",
+    head="0042_result_seal",
     tables=218,
-    installed_inputs=233,
+    installed_inputs=235,
 )

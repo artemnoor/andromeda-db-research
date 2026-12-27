@@ -184,6 +184,30 @@ def observe(box):
         """).fetchall()
 
 
+def check_sealed(box, state, names):
+    sealed = exercise(box, "sealed", state)
+    check(
+        sealed["blocked_save"] == 503 and sealed["read"] == dict.fromkeys(names, 503),
+        "seal",
+    )
+    return sealed
+
+
+def result_access(box, *, opened):
+    names = ["resolve_result", "resolve_for_delivery", "save_result", "save_attempt"]
+    with box.connect() as conn:
+        rows = conn.execute(
+            """
+            SELECT proname, has_function_privilege('andromeda_db2_reader', p.oid, 'EXECUTE')
+            FROM pg_proc p WHERE pronamespace='compat'::regnamespace
+            AND proname::text = ANY(%s)
+            """,
+            (names,),
+        ).fetchall()
+    check(sorted(rows) == sorted((name, opened) for name in names), "result grants")
+    return dict(rows)
+
+
 def counters(box):
     with box.connect() as conn:
         return list(
@@ -217,6 +241,9 @@ def run(result):
         Path("sandbox/__init__.py"),
         Path("sql/0026_compat.sql"),
         Path("sql/0027_career.sql"),
+        Path("sql/0041_delivery_deadline.sql"),
+        Path("sql/0042_result_seal.sql"),
+        Path("sandbox/integrity.py"),
     ]
 
     def digest(path):
@@ -331,13 +358,9 @@ def run(result):
         copy = Sandbox(tmp / "restored", creating=True)
         boxes.append(copy)
         check(copy.restore(archive)["results_sealed"], "restore")
+        result["restored_access"] = result_access(copy, opened=False)
         check(observe(copy) == rows, "restored metadata")
-        sealed = result["sealed"] = exercise(copy, "sealed", state)
-        check(
-            sealed["blocked_save"] == 503
-            and sealed["read"] == dict.fromkeys(names, 503),
-            "seal",
-        )
+        result["sealed"] = check_sealed(copy, state, names)
         # Fault injection in the disposable, still sealed restore only.
         # Keep the exact synthetic tuple in memory so no missing fact is guessed.
         copy.verify()
@@ -354,16 +377,9 @@ def run(result):
             check("Profile attribution differed" in str(err), "wrong failure")
         else:
             raise RuntimeError("reopened damaged restore")
+        result["damaged_access"] = result_access(copy, opened=False)
+        result["damaged_sealed"] = check_sealed(copy, state, names)
         with copy.connect() as conn:
-            check(
-                conn.execute("""
-                SELECT NOT has_function_privilege('andromeda_db2_reader',p.oid,'EXECUTE')
-                FROM pg_proc p WHERE pronamespace='compat'::regnamespace
-                AND proname IN ('resolve_result','save_result','save_attempt')
-            """).fetchall()
-                == [(True,)] * 3,
-                "grants reopened",
-            )
             conn.execute(
                 "INSERT INTO compat.recommendation VALUES (%s,%s,%s,%s,%s,%s)",
                 removed[0],
@@ -375,6 +391,7 @@ def run(result):
             result["reconciled"]["changed"] == 2 and observe(copy) == observe(box),
             "reconcile",
         )
+        result["reconciled_access"] = result_access(copy, opened=True)
         result["surviving"] = counters(copy)
         check(result["surviving"] == [2, 2, 10, 2, 4, 12], "surviving")
         read = result["reopened"] = exercise(copy, "read", state)

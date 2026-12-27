@@ -37,7 +37,7 @@ def probe(db):
             "select version_num from db2_meta.alembic_version_db2"
         ).fetchone()[0]
         print("Head", head)
-        assert head == "0041_delivery_deadline"
+        assert head == "0042_result_seal"
     lab = Lab(db)
     base = lab.install()
     row = sample("first", "fresh")

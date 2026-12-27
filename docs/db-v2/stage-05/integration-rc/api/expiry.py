@@ -3,11 +3,14 @@
 import argparse
 import asyncio
 import json
+import logging
 import os
 import secrets
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -101,10 +104,46 @@ def arm_session(box, role):
         return rows[0][0]
 
 
-async def probe(app, box, path, release, method=None, auditor=None, share=None):
-    request = {"auditor": auditor, "payload": share and {"token": share[0]}}
+class SyntheticShare(NamedTuple):
+    token: str
+    expires_at: datetime
+
+
+async def wait_in_logger(app, path, pause, request):
+    """Observe the ASGI handoff, then expire access in a blocking handler."""
+    from andromeda_api.main import logger
+
+    order = []
+
+    class SlowLog(logging.Handler):
+        def emit(self, record):
+            if record.msg.startswith("db2_response "):
+                order.append("log")
+                pause()
+
+    previous = logger.level, logger.propagate
+    handler = SlowLog()
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+    try:
+        result = await exchange(
+            app, path, **request, after_start=lambda: order.append("start")
+        )
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(previous[0])
+        logger.propagate = previous[1]
+    need(order == ["start", "log"], "Logger interrupted final delivery check")
+    return result
+
+
+async def probe(
+    app, box, path, release, method=None, auditor=None, share=None, slow_log=False
+):
+    request = {"auditor": auditor, "payload": share and {"token": share.token}}
     deadline = (
-        share[1] if share else arm_session(box, "auditor" if auditor else "public")
+        share.expires_at if share else arm_session(box, "auditor" if auditor else "public")
     )
     status, headers, control, _ = await exchange(app, path, **request)
     need(
@@ -135,9 +174,12 @@ async def probe(app, box, path, release, method=None, auditor=None, share=None):
             == ("result_not_found" if share else "invalid_identity")
         )
     else:
-        code, trace, body, closed = await exchange(
-            app, path, **request, after_start=pause
-        )
+        if slow_log:
+            code, trace, body, closed = await wait_in_logger(app, path, pause, request)
+        else:
+            code, trace, body, closed = await exchange(
+                app, path, **request, after_start=pause
+            )
         rejected = code == 200 and closed and not body
     need(crossed == [True], "Expected exactly one crossing of the database deadline")
     subsequent, _, _, _ = await exchange(app, path, **request)
@@ -192,7 +234,8 @@ async def synthetic_share(app, box, product, phase):
         path + "/resolve",
         release,
         method="resolve" if phase == "before_start" else None,
-        share=(short, rows[0][0]),
+        share=SyntheticShare(short, rows[0][0]),
+        slow_log=phase == "during_log",
     )
 
 
@@ -230,7 +273,10 @@ async def scenario(box, product):
                         method if phase == "before_start" else None,
                         auditor,
                     )
-            for phase in ("before_start", "before_body"):
+            results["catalog_during_log"] = await probe(
+                app, box, base, current, slow_log=True
+            )
+            for phase in ("before_start", "before_body", "during_log"):
                 results["profile_" + phase] = await synthetic_share(
                     app, box, product, phase
                 )

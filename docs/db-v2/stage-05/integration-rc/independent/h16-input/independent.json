@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-27",
+  "reviewer": "independent AI developer",
+  "scope": "G/H clean install and automated demo only",
+  "branch": "codex/db2-integration-rc",
+  "status": "PASS",
+  "execution": "PASS",
+  "jobs": [
+    {
+      "exit": 0,
+      "name": "demo",
+      "seconds": 262.953,
+      "sha256": "7d2c77a8e3d8c2f978900332f890bcfbf6fd1e13504877e1dabbae57c40c523e",
+      "status": "PASS"
+    }
+  ],
+  "setup_exit": 0,
+  "demo_exit": 0,
+  "receipt_sha256": {
+    "setup/installation.json": "bbf9f63e1d1bdb679dd65c8a5bd704df8d4a3ffa3780e445a38d81ee326c5175",
+    "results/demo/run.json": "3d3e31366ec5fe24ae0cdf4292c5b1363dcb3b274eca388a15b39b3df98ea45b",
+    "results/demo/demo/operations.json": "0da1f3d20185b3c2042f57e20223111862476c7f1ba3d56b9b54838b8d10d6c6",
+    "probe.json": "2a83820a5958fcfe62f8b3de3ad542ba6bd3b969e27d187397ad35b55e45a951",
+    "post.json": "d7e43eafecc8fc4a5c0ca937132a42f2aee4f816883f75fd634f31d42ee46a51",
+    "results/demo/demo/sources.json": "4138d98a98ca8f1586dd9939f3938a42dcd973baf03b39792253c189237734f2",
+    "results/demo/demo/applicant.json": "bc4878f55e37734c698586912a32baa86e8755a6042a13475fc95c93af5899bd",
+    "results/demo/demo/editor.json": "b9ca856b4f4920254969d82178e87387858884f37243368b84d623270d1b4e55",
+    "results/demo/demo/after.json": "a17aface84d620a028a95848cbaba41ff8538508c5b282c6d3a345eb9a544089",
+    "results/demo/demo/restored.json": "8e978c8636c85099883fa090a9905b20838a94f58efb3120d57f97ce03131f92"
+  },
+  "setup_seconds": 70.539,
+  "package_files_compared": 233,
+  "versions": {
+    "git": "2.45.1.windows.1",
+    "python": "3.11.9",
+    "PowerShell": "7.7.0",
+    "andromeda-api": "0.1.0",
+    "andromeda-web": "1.0.1"
+  },
+  "year_probe": {
+    "path": "/api/v2/programs?organization=nn&q=09.03.04&year={year}",
+    "status_each": 200,
+    "ids": {
+      "2024": [
+        "nn-rpis-2024"
+      ],
+      "2025": [
+        "nn-pip-2025",
+        "nn-rpis-2025"
+      ],
+      "2099": []
+    }
+  },
+  "missing_at_tested_research": "docs/db-v2/stage-05/integration-rc/REPORT.md",
+  "node": "v22.13.0",
+  "npm": "10.9.2",
+  "postgres": "postgres (PostgreSQL) 16.12",
+  "sdk": "0.4.0rc14",
+  "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+  "wheel": {
+    "builds": 2,
+    "bytes": 3087206,
+    "package_files": 233,
+    "sha256": "af662f3ce24b2ad105795f8d1b6f220d856f9941fc504c3f17cea5db86ca26f4",
+    "tooling": {
+      "packaging": "26.3",
+      "setuptools": "80.9.0",
+      "wheel": "0.46.3"
+    },
+    "wheel": "andromeda_db2-0.4.0rc14-py3-none-any.whl"
+  },
+  "product": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+  "research": "f7589f5b8cb8c163571c8b4dc0ab78b6f928cfd0",
+  "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+  "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+  "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+  "git": {
+    "both_full_clones": true,
+    "fsck_full_exit_each": 0,
+    "remote_heads_equal": true,
+    "clean_before_and_after": true
+  },
+  "post_withdrawal_probe": {
+    "2024": [],
+    "2024_card": 404,
+    "2025": [
+      "nn-pip-2025",
+      "nn-rpis-2025"
+    ],
+    "2025_card": 200
+  },
+  "browser": {
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "result": "PASS",
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "applicant": {
+      "checks": 22,
+      "requests": 213,
+      "result": "PASS",
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "editor": {
+      "checks": 37,
+      "requests": 216,
+      "result": "PASS",
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "after": {
+      "checks": 8,
+      "requests": 24,
+      "result": "PASS",
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "restored": {
+      "checks": 8,
+      "requests": 24,
+      "result": "PASS",
+      "pageErrors": 0,
+      "forbidden": 0
+    }
+  },
+  "revision": "0041_delivery_deadline",
+  "demo_seconds": 258.382914900023,
+  "cards": 8,
+  "subject_evidence": 36,
+  "tables_resupply": 218,
+  "tables_restore": 218,
+  "tables_restore_withdrawn": 218,
+  "example": {
+    "id": "nn-rpis-2025",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A62:CY72",
+    "document": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "before": "036a965f-aec8-42e7-8568-6c77f4d22650",
+    "after": "fd786f40-5f06-4f56-8418-479fb54266b2"
+  },
+  "cleanup": {
+    "listeners_on_observed_ports_after": 0,
+    "temporary_scenario_dirs_after": 0,
+    "own_services_after": 0
+  },
+  "academic": {
+    "bundle": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+    "checked": 1096
+  },
+  "http": {
+    "unique_requests": 840,
+    "operation_samples": 720,
+    "errors": 0,
+    "compare_samples": 120,
+    "compare_http_requests": 240
+  },
+  "recovery": {
+    "status": {
+      "database_bytes": 76258327,
+      "organizations": 4,
+      "profile_links_sealed": false,
+      "profile_results": 2,
+      "programs": 7,
+      "projection_mismatches": {
+        "facets": 0,
+        "items": 0,
+        "plans": 0
+      },
+      "quarantine": 0,
+      "release_id": "66628939-1a96-42ad-94d3-aa339374dd1f",
+      "releases": 7,
+      "schema": "0041_delivery_deadline",
+      "v1_records": 17936,
+      "v1_withdrawn": true
+    },
+    "post_backup_absent": 1,
+    "verified_seconds_to_answers": 23.061866000003647,
+    "original_session_rejected": true
+  }
+}

@@ -1,4 +1,4 @@
-"""Exercise both preserved catalogue probes using the installed RC14 schema."""
+"""Exercise both preserved catalogue probes using the installed RC15 schema."""
 
 import hashlib
 import importlib.metadata
@@ -96,6 +96,7 @@ def main(name):
         "migrations/versions/0039_taxonomy_guard.py",
         "migrations/versions/0040_compat_decision.py",
         "migrations/versions/0041_delivery_deadline.py",
+        "migrations/versions/0042_result_seal.py",
         "sql/0030_registry_gate.sql",
         "sql/0031_catalog_interval.sql",
         "sql/0032_registry_order.sql",
@@ -109,6 +110,7 @@ def main(name):
         "sql/0039_taxonomy_guard.sql",
         "sql/0040_compat_decision.sql",
         "sql/0041_delivery_deadline.sql",
+        "sql/0042_result_seal.sql",
         "delivery.py",
         "sql/0037_curriculum_inputs.sql",
         "receipts.py",

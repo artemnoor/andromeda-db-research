@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC14 delta."""
+"""Replay the preserved field review at its own revision and verify the RC15 delta."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def verify(product):
     require(
         "site-packages" in installed.parts
         and version("andromeda-db2") == andromeda_db2.__version__ == RELEASE.sdk,
-        "installed RC14 required",
+        "installed RC15 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -155,6 +155,7 @@ def verify(product):
                 "0038_withdrawal_reason",
                 "0039_taxonomy_guard",
                 "0040_compat_decision",
+                "0041_delivery_deadline",
                 RELEASE.head,
             ]
         )
@@ -228,7 +229,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "3aac8a4dcd13246c65ddff1ee40a5a295b95ac3fe26fa0d0450ebf61204db8ec",
+                "25f137310bc21cda3088ff5f36b5d989c2567cf3659a7e348dc44a835d38d4a2",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -238,9 +239,13 @@ def verify(product):
                 "ae31754b132c30d6ed11629c7ac37d6cf6aa9834249ad2aae4265d5b7344d808",
                 "d452dd6f2191abd9f4cff7b87ac46b8a56059b5a20169652838baa4011801983",
             ),
+            "sandbox/integrity.py": (
+                "fe3917104fd694403f7a8a16cce17f8f2c9720e676fe53a56d78c89a082bd7d0",
+                "39325defd328ee23efccf3cb54a81f869591eb9f4863f23eb035bbab22fa19b3",
+            ),
             "sandbox/__init__.py": (
                 "a033ddb79d8f896bafc0561b10d674cdb63d260e62005e38ae57f366d7c2565f",
-                "f1498c7ed8cef55745b80557d018fd0349cb29d581fdbe47d090123c2098d026",
+                "a84eb8df3aa4870ac9f7f8eb011d45ce5838521f7cc9b18b59d7115df7f120c4",
             ),
         }
         for f, pins in revised.items():
@@ -278,6 +283,7 @@ def verify(product):
             Path("sql/0039_taxonomy_guard.sql"),
             Path("sql/0040_compat_decision.sql"),
             Path("sql/0041_delivery_deadline.sql"),
+            Path("sql/0042_result_seal.sql"),
             Path("delivery.py"),
             Path("sql/0037_curriculum_inputs.sql"),
             Path("receipts.py"),
@@ -294,6 +300,7 @@ def verify(product):
             Path("migrations/versions/0039_taxonomy_guard.py"),
             Path("migrations/versions/0040_compat_decision.py"),
             Path("migrations/versions/0041_delivery_deadline.py"),
+            Path("migrations/versions/0042_result_seal.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
