@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC12 delta."""
+"""Replay the preserved field review at its own revision and verify the RC13 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc12",
-        "installed RC12 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc13",
+        "installed RC13 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -132,7 +132,7 @@ def verify(product):
             record
             == {
                 **json.loads(source(RC / "parity/installed-0027.json")),
-                "installed_tables": 217,
+                "installed_tables": 218,
             },
             "changed field review",
         )
@@ -152,6 +152,7 @@ def verify(product):
                 "0037_evidence_order",
                 "0038_withdrawal_reason",
                 "0039_taxonomy_guard",
+                "0040_compat_decision",
             ]
         )
         actual = product / PACKAGE
@@ -160,13 +161,23 @@ def verify(product):
             "non-additive schema",
         )
         require(
-            len(Base.metadata.tables) == record["installed_tables"] == 217
+            len(Base.metadata.tables) == record["installed_tables"] == 218
             and list(Base.metadata.tables["cls.taxonomy_build"].columns.keys()) == ["version_id"]
+            and list(Base.metadata.tables["compat.decision_event"].columns.keys())
+            == ["decision_id", "release_key", "action", "actor", "reason"]
             and set(Base.metadata.tables["ext.pre_registry_usage"].columns.keys())
             == {"kind", "schema_version", "version_id"},
             "ORM drift",
         )
         revised = {
+            "models/portal.py": (
+                "d94d577fe0a8aa5e26ba0233cce9122b4ed5bb01c0c35d9f509439c8b67ae06b",
+                "d0bd7c996fb221025d32bdb446e2f36105a30c1f1e7007ef8d792a86113ae35d",
+            ),
+            "compat.py": (
+                "2e6270c9c9e48a65c73f2cb05a79bbdc8142c79867cf1faeb317d2e1b2a913b5",
+                "27332497c9df29f9e7312f61fd05f17b5b5131e9a7e8e84abc500beeafa7b7f3",
+            ),
             "models/identity.py": (
                 "6d68634fc07a1cc3db90b8845e687e5d0ce9568c6d1b46a77dac97efb430f0c7",
                 "bf53bdf4a64cf59037cb2e5acd077e347c6637fff76c90f1e2c46576b4897e0d",
@@ -213,7 +224,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "ca480e693df8c635d2e57e3dbe3b3c1449b531cf6a2575273f7a5d3137f33ea0",
+                "abd9e40afb53d843b9fbd23f456c4d1af1799498940b2eb5979c39bc1e305c68",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -225,7 +236,7 @@ def verify(product):
             ),
             "sandbox/__init__.py": (
                 "a033ddb79d8f896bafc0561b10d674cdb63d260e62005e38ae57f366d7c2565f",
-                "0ddd1dd2d78e1f63893e3f47b9e4d735d76471a42e43c00776d37d2c21cd511e",
+                "f1498c7ed8cef55745b80557d018fd0349cb29d581fdbe47d090123c2098d026",
             ),
         }
         for f, pins in revised.items():
@@ -261,6 +272,7 @@ def verify(product):
             Path("sql/0037_evidence_order.sql"),
             Path("sql/0038_withdrawal_reason.sql"),
             Path("sql/0039_taxonomy_guard.sql"),
+            Path("sql/0040_compat_decision.sql"),
             Path("sql/0037_curriculum_inputs.sql"),
             Path("receipts.py"),
             Path("sql/0034_adm_catalog.sql"),
@@ -274,6 +286,7 @@ def verify(product):
             Path("migrations/versions/0037_evidence_order.py"),
             Path("migrations/versions/0038_withdrawal_reason.py"),
             Path("migrations/versions/0039_taxonomy_guard.py"),
+            Path("migrations/versions/0040_compat_decision.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -362,9 +375,10 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0039_taxonomy_guard",
+            "head": "0040_compat_decision",
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
+            "decision_witness": "compat.decision_event",
             "base": SNAPSHOT,
             "research_base": BASE_RESEARCH,
             "same_anchors": len(anchors),

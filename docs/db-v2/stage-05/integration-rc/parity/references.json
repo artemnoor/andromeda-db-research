@@ -449,16 +449,168 @@
       "previous": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76",
       "sha256": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76"
     },
+    "ATT-039-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L50-L66",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L19-L23",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "72220ef731deb06baa0d7e749215cad25ada4c37040518e913b614130e02c4c8",
+      "sha256": "72220ef731deb06baa0d7e749215cad25ada4c37040518e913b614130e02c4c8"
+    },
+    "ATT-039-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L50-L66",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L19-L23",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L103-L109",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "43fbb3524fe120419129d3ffc0abf87c8a186b68389124c801cd6804fe089f1a",
+      "sha256": "43fbb3524fe120419129d3ffc0abf87c8a186b68389124c801cd6804fe089f1a"
+    },
+    "ATT-040-07": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L57-L78",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L82-L90",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "cb156b4ee26aec9e1ff85cfed2a8642921713132ac501c2c6d55352921bd9ec1",
+      "sha256": "cb156b4ee26aec9e1ff85cfed2a8642921713132ac501c2c6d55352921bd9ec1"
+    },
+    "ATT-041-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L57-L68",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "86c78b0b7bd51f16004b96b1840eee713683fae409fe9f9eb1692bbdf0253b6e",
+      "sha256": "86c78b0b7bd51f16004b96b1840eee713683fae409fe9f9eb1692bbdf0253b6e"
+    },
+    "ATT-041-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L57-L68",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "4f778dd47fa4f85d34a1f7fe04e832f7ec1d6d88d9bcf445c699f150e46350e6",
+      "sha256": "4f778dd47fa4f85d34a1f7fe04e832f7ec1d6d88d9bcf445c699f150e46350e6"
+    },
+    "ATT-044-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L139-L149",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "f1534c7399d80ce341749fc670fd394ea66e164c1fb05875b9d2a06dc05a3b6a",
+      "sha256": "f1534c7399d80ce341749fc670fd394ea66e164c1fb05875b9d2a06dc05a3b6a"
+    },
     "ATT-044-04": {
       "current": [
         "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L139-L149",
         "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L104",
         "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L196-L198",
         "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L367-L376",
-        "P/backend/db_v2/tests/test_curriculum_career.py#L90"
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
       ],
       "previous": "6be4767eebb025264c4f9df5d4bda6ba36a51c67b647a1d73cd408563998d17e",
       "sha256": "6be4767eebb025264c4f9df5d4bda6ba36a51c67b647a1d73cd408563998d17e"
+    },
+    "ATT-044-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L139-L149",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "7e3b7341603a7da62c82e0faad61c9a0e8b58435bf8bc9b0ec8d083cb4c1515a",
+      "sha256": "7e3b7341603a7da62c82e0faad61c9a0e8b58435bf8bc9b0ec8d083cb4c1515a"
+    },
+    "ATT-045-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L151-L162",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L36-L43",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "418518bda6f7272f38c75f4e6a7cc22fcf1c4f9549df4f039879c86175370735",
+      "sha256": "418518bda6f7272f38c75f4e6a7cc22fcf1c4f9549df4f039879c86175370735"
+    },
+    "ATT-045-07": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L151-L187",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L36-L43",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "bbb838cea459ea3feed45c936ca87d99d5f0e3457d30d7b63a2d61ba3064b4ca",
+      "sha256": "bbb838cea459ea3feed45c936ca87d99d5f0e3457d30d7b63a2d61ba3064b4ca"
+    },
+    "ATT-045-11": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L151-L187",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L36-L43",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "58ba9c1184f8a457e11ead2eff92e8b63d49a62f3ff292c1b1a70e630a10ea6b",
+      "sha256": "58ba9c1184f8a457e11ead2eff92e8b63d49a62f3ff292c1b1a70e630a10ea6b"
+    },
+    "ATT-045-13": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L151-L162",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L36-L43",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L62-L65",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "0dffa3a181a0ec7b9cafeeff4410302105902139283a84bf83140a1c442ce462",
+      "sha256": "0dffa3a181a0ec7b9cafeeff4410302105902139283a84bf83140a1c442ce462"
+    },
+    "ATT-045-14": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L151-L187",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L36-L43",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "a46d989fda8a7e382fb1fce3694687c4ebba9a0e2ce66e4ab00e2cd9ef68a4e8",
+      "sha256": "a46d989fda8a7e382fb1fce3694687c4ebba9a0e2ce66e4ab00e2cd9ef68a4e8"
+    },
+    "ATT-047-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L117-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L27-L29",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "a214404667089aa60c99f9309b5033de54b607aefbb8c999f6081ca09b5c530a",
+      "sha256": "a214404667089aa60c99f9309b5033de54b607aefbb8c999f6081ca09b5c530a"
+    },
+    "ATT-047-06": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L117-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L27-L29",
+        "P/backend/db_v2/andromeda_db2/curriculum/routes.py#L6-L21",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "f53e539daedcc881f5a81231c424d368b41974843d569ddaccac0ccf1368017d",
+      "sha256": "f53e539daedcc881f5a81231c424d368b41974843d569ddaccac0ccf1368017d"
+    },
+    "ATT-047-07": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L117-L129",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum_delivery.sql#L27-L29",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "bfa6185ec9f076d2ff8227a85c82c8f8dce8e1e3cb0d2e809b9e919a94d6c45a",
+      "sha256": "bfa6185ec9f076d2ff8227a85c82c8f8dce8e1e3cb0d2e809b9e919a94d6c45a"
+    },
+    "ATT-048-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/curriculum/routes.py#L39-L52",
+        "P/backend/db_v2/andromeda_db2/curriculum/routes.py#L76-L86",
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L57-L75",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "83436748842b9436cbb01dba521874f4196791ebf5e839d708e97dd47a3ff671",
+      "sha256": "83436748842b9436cbb01dba521874f4196791ebf5e839d708e97dd47a3ff671"
+    },
+    "ATT-048-05": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/curriculum/routes.py#L6-L26",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L91"
+      ],
+      "previous": "585771e61b33a3e4bea556591962f16d96db70606efbe28ba8631e389312e482",
+      "sha256": "585771e61b33a3e4bea556591962f16d96db70606efbe28ba8631e389312e482"
     },
     "ATT-053-01": {
       "current": [
@@ -963,5 +1115,5 @@
     }
   },
   "reviewed_fields": 183,
-  "unchanged": 86
+  "unchanged": 69
 }

@@ -14,7 +14,7 @@ from uuid import uuid4
 
 import httpx
 import psutil
-from andromeda_db2 import __version__
+from andromeda_db2 import __version__, compat
 from andromeda_db2.portal import Portal, PortalError
 from andromeda_db2.sandbox import Sandbox, need
 from andromeda_db2.sandbox.integrity import diagnostics, snapshot
@@ -419,6 +419,91 @@ def failures(s, client, expected, repeats):
     }
 
 
+def publication_decision(s, receipt):
+    release = receipt["release_key"]
+    (event,) = compat.publication_history(s.dsn("reviewer"), release)
+    with s.connect("importer") as db:
+        caller = db.execute("SELECT session_user").fetchone()[0]
+    need(
+        not receipt["replayed"]
+        and event["release_key"] == release
+        and event["source_bundle_sha256"] == receipt["source_bundle_sha256"]
+        and event["projection_sha256"] == receipt["projection_sha256"]
+        and event["action"] == "publish"
+        and event["status"] == "recorded"
+        and event["actor"] == caller
+        and event["reason"]
+        == "Registered BMSTU bundle and projection verified under the 0026 compatibility policy"
+        and event["decision_id"]
+        and datetime.fromisoformat(event["occurred_at"])
+        == datetime.fromisoformat(receipt["activated_at"]),
+        "Compatibility publication disagrees with importer receipt",
+    )
+    return event
+
+
+def decision_proof(event):
+    return {
+        **{k: v for k, v in event.items() if k not in {"actor", "reason"}},
+        "reason_sha256": hashlib.sha256(event["reason"].encode()).hexdigest(),
+    }
+
+
+def restore_withdrawn(s, work, publish, pdf):
+    release = publish["release_key"]
+    events = compat.publication_history(s.dsn("reviewer"), release)
+    activation, removal = events
+    with s.connect("editor") as db:
+        editor = db.execute("SELECT session_user").fetchone()[0]
+    need(
+        activation == publish
+        and removal["actor"] == editor
+        and removal["decision_id"] == pdf["decision"]["decision_id"]
+        and removal["decision_id"] != activation["decision_id"],
+        "Wrong decision or actor after restoration",
+    )
+    archive = work / "withdrawn.dump"
+    before = snapshot(s)
+    saved = s.backup(archive)
+    fresh = Sandbox(work / "withdrawn", creating=True)
+    try:
+        restored = fresh.restore(archive)
+        after = snapshot(fresh)
+        need(
+            before["tables"] == after["tables"]
+            and saved["sha256"] == restored["sha256"]
+            and compat.publication_history(fresh.dsn("reviewer"), release) == events,
+            "Backup after withdrawal did not preserve the release journal",
+        )
+        replayed = compat.withdraw(fresh.dsn("editor"), release, removal["reason"])
+        need(
+            replayed == {
+                "decision_id": removal["decision_id"],
+                "release_key": release,
+                "replayed": True,
+                "withdrawn_at": removal["occurred_at"],
+            }
+            and snapshot(fresh)["tables"] == after["tables"],
+            "A repeated withdrawal wrote new data",
+        )
+        try:
+            with compat.snapshot(fresh.dsn("reader")):
+                raise RuntimeError("Backup reopened a withdrawn snapshot")
+        except compat.CompatibilityUnavailable:
+            pass
+        fresh.verify()
+        return {
+            "tables": after["count"],
+            "columns_and_rows": after["sha256"],
+            "archive": restored,
+            "decision": decision_proof(removal),
+            "replayed": replayed["replayed"],
+            "unavailable": True,
+        }
+    finally:
+        fresh.stop()
+
+
 def replay(s, args, before):
     start = perf_counter()
     repeat = load(s, args.product, args.raw, args.holdout)
@@ -464,10 +549,16 @@ def check_recovery(
     missing_command,
     missing_result,
     source,
+    activation,
 ):
     clock = perf_counter()
     restore = target.restore(archive)
     verified = snapshot(target)
+    need(
+        compat.publication_history(target.dsn("reviewer"), activation["release_key"])
+        == [activation],
+        "Lost compatibility decision during recovery",
+    )
     need(saved["tables"] == verified["tables"], "Restore lost rows or receipts")
     now = diagnostics(target)
     for k in (
@@ -554,6 +645,8 @@ def check_recovery(
             get(client, path, 503)
         need(get(client, CARD) == actual, "Unexpected cross-release withdrawal")
     return {
+        "compat_decision": decision_proof(activation),
+        "withdrawn_restore": restore_withdrawn(target, archive.parent, activation, pdf),
         "archive": restore,
         "share_reconciliation": settled,
         "verified_seconds_to_answers": ready,
@@ -580,7 +673,7 @@ def scenario(s, args, report, work):
     s.prepare_roles()
     report["revision"] = s.migrate()
     need(
-        report["revision"] == s.migrate() == "0039_taxonomy_guard",
+        report["revision"] == s.migrate() == "0040_compat_decision",
         "Incorrect or non-repeatable head",
     )
     report["bootstrap_seconds"] = perf_counter() - start
@@ -599,6 +692,8 @@ def scenario(s, args, report, work):
         "parse_seconds": loaded["parse_seconds"],
         "deliveries": loaded["v2"],
     }
+    activation = publication_decision(s, loaded["v1"])
+    report["compat_decision"] = decision_proof(activation)
     report["initial"] = diagnostics(s)
     print("Loaded", report["load"]["cards"], flush=True)
     t = perf_counter()
@@ -722,6 +817,10 @@ def scenario(s, args, report, work):
     saved = snapshot(s)
     write(args.out / "table-hashes.json", saved)
     report["resupply"] = replay(s, args, saved)
+    need(
+        publication_decision(s, loaded["v1"]) == activation,
+        "Resupply or restart changed activation",
+    )
     with (
         in_service(s, args) as (fresh_api, _, _),
         httpx.Client(base_url=fresh_api, trust_env=False, timeout=30) as fresh,
@@ -770,6 +869,7 @@ def scenario(s, args, report, work):
             command,
             report["later_operation"],
             s,
+            activation,
         )
     finally:
         target.stop()

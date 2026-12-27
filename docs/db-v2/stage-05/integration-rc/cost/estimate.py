@@ -192,7 +192,7 @@ def main(path, files, *, require_full=False):
     expected = (
         ("0.4.0rc1", "0026_compat")
         if historical
-        else ("0.4.0rc12", "0039_taxonomy_guard")
+        else ("0.4.0rc13", "0040_compat_decision")
     )
     data = json.loads(payload)
     require(len(data["runs"]) == 6)

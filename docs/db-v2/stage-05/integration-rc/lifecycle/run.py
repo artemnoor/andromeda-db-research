@@ -29,7 +29,7 @@ from timing import stats
 KEY = "nn-rpis-2025"
 ORG = owner("nn")
 ORG_SIM = str(uuid5(NAMESPACE_DNS, "u001.example.test"))
-SCHEMA = "0039_taxonomy_guard"
+SCHEMA = "0040_compat_decision"
 MODES = ("cold", "warm")
 ACTIONS = (
     "batch_stage",

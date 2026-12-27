@@ -85,7 +85,7 @@ python "$data/replay_admission.py" --product product --adm7 archive/adm7 --adm10
 
 ### Независимый повтор двух выпусков
 
-Нужны установленный wheel `andromeda-db2` версии `0.4.0rc12`, PyMuPDF 1.25.1 и локальные двоичные файлы PostgreSQL 16.12. Используйте окружение поставки Research. Работайте из родительского каталога двух клонов, храните входы, временные файлы и отчёт вне Git. Укажите в `ANDROMEDA_DB2_PG_BIN` каталог PostgreSQL с `postgres`, `initdb` и `pg_ctl`. Достаточно двух файлов `adm-spb25.pdf` и `adm-spb.pdf` по [реестру](campaign-sources.json). Если байты на сайте сменились, потребуется разрешённая копия указанного выпуска.
+Нужны установленный wheel `andromeda-db2` версии `0.4.0rc13`, PyMuPDF 1.25.1 и локальные двоичные файлы PostgreSQL 16.12. Используйте окружение поставки Research. Работайте из родительского каталога двух клонов, храните входы, временные файлы и отчёт вне Git. Укажите в `ANDROMEDA_DB2_PG_BIN` каталог PostgreSQL с `postgres`, `initdb` и `pg_ctl`. Достаточно двух файлов `adm-spb25.pdf` и `adm-spb.pdf` по [реестру](campaign-sources.json). Если байты на сайте сменились, потребуется разрешённая копия указанного выпуска.
 
 ```powershell
 $data = "research/docs/db-v2/stage-05/integration-rc/data"

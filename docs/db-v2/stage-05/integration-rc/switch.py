@@ -104,7 +104,7 @@ class SwitchRehearsal:
 
     def preflight(self):
         verify_heads()
-        assert __version__ == "0.4.0rc12"
+        assert __version__ == "0.4.0rc13"
         assert Path(sys.executable).resolve().is_relative_to(backend / ".venv")
         for d in [backend, frontend, backend / "services/api", product]:
             assert not any(
@@ -578,7 +578,7 @@ class SwitchRehearsal:
                 new.verify()
                 after = snapshot(new)
                 assert (
-                    before["count"] == after["count"] == 217
+                    before["count"] == after["count"] == 218
                     and before["tables"].keys() == after["tables"].keys()
                 )
                 assert new.pg != source.pg
@@ -597,14 +597,14 @@ class SwitchRehearsal:
                 assert self.cli(home, "stop")["stopped"]
                 self.inactive(source.local["port"])
                 proof = self.cli(target, "verify")
-                assert proof["tables"] == 217
+                assert proof["tables"] == 218
                 assert proof["status"]["schema"] == restored["restored"]["schema"]
-                assert proof["status"]["schema"] == "0039_taxonomy_guard"
+                assert proof["status"]["schema"] == "0040_compat_decision"
                 assert proof["status"]["profile_results"] == 1
                 assert not proof["status"]["profile_links_sealed"]
                 self.info.update(
                     restore={
-                        "tables": 217,
+                        "tables": 218,
                         "schema": proof["status"]["schema"],
                         "rotated": changed,
                         "reconciled": sync["matched"],

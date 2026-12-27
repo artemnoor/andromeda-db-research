@@ -384,7 +384,22 @@ def run(result):
         )
         with compat.snapshot(copy.dsn("reader")) as current:
             release = current.metadata["release_key"]
-        compat.withdraw(copy.dsn("editor"), release)
+            source = current.metadata["source_bundle_sha256"]
+        reason = "Verify withdrawal erases saved profile results after restore"
+        decision = compat.withdraw(copy.dsn("editor"), release, reason)
+        _, event = compat.publication_history(copy.dsn("reviewer"), release)
+        check(
+            event["action"] == "withdraw"
+            and event["status"] == "recorded"
+            and event["reason"] == reason
+            and event["actor"]
+            and event["release_key"] == decision["release_key"] == release
+            and event["source_bundle_sha256"] == source
+            and event["decision_id"] == decision["decision_id"]
+            and event["occurred_at"] == decision["withdrawn_at"]
+            and decision["replayed"] is False,
+            "profile withdrawal audit",
+        )
         result["erased"] = counters(copy)
         result["withdrawn"] = exercise(copy, "withdrawn", state)
         check(

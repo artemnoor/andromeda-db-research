@@ -63,6 +63,7 @@ cls.taxonomy_category,sql/0003_academic.sql,15,cls.taxonomy_category
 cls.taxonomy_version,sql/0003_academic.sql,15,cls.taxonomy_version
 compat.career_test,sql/0027_career.sql,3,
 compat.career_version,sql/0027_career.sql,7,
+compat.decision_event,sql/0040_compat_decision.sql,5,
 compat.publication,sql/0026_compat.sql,6,
 compat.recommendation,sql/0027_career.sql,6,
 compat.record,sql/0026_compat.sql,4,

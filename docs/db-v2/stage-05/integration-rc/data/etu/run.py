@@ -427,7 +427,7 @@ def exercise(sandbox, batches):
     start = perf_counter()
     sandbox.init_cluster()
     sandbox.prepare_roles()
-    check(sandbox.migrate() == "0039_taxonomy_guard", "registration policy")
+    check(sandbox.migrate() == "0040_compat_decision", "registration policy")
     sandbox.verify()
     sandbox.provision({OWNER})
     with sandbox.connect() as admin:
@@ -478,7 +478,7 @@ def exercise(sandbox, batches):
         core = json.loads((HERE.parents[1] / "tables.json").read_bytes())
         typed = {f"ext.{item.kind}_v{item.version}" for item in CONTRACTS.values()}
         check(
-            len(core) == len(set(core)) == 217
+            len(core) == len(set(core)) == 218
             and len(typed) == 3
             and set(after["tables"]) == set(core) | typed,
             "unexpected core or extension table set",
@@ -538,7 +538,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc12",
+        and version("andromeda-db2") == "0.4.0rc13",
         "runtime",
     )
     check(

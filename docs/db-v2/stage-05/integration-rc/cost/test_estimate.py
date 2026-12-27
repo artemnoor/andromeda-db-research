@@ -10,7 +10,7 @@ import estimate
 
 HERE = Path(__file__).parent
 PILOT = HERE / "pilot.json"
-HEAD = {"sdk": "0.4.0rc12", "migration": "0039_taxonomy_guard"}
+HEAD = {"sdk": "0.4.0rc13", "migration": "0040_compat_decision"}
 
 
 class Input:

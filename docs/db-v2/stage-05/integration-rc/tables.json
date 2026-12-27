@@ -63,6 +63,7 @@
   "cls.taxonomy_version",
   "compat.career_test",
   "compat.career_version",
+  "compat.decision_event",
   "compat.publication",
   "compat.recommendation",
   "compat.record",

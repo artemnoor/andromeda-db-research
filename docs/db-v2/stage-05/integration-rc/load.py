@@ -444,7 +444,7 @@ def load(s, product, raw=None, holdout=None):
                 conns["editor"], tokens["editor"], o
             ).publish(decision["revision"])
             return result
-        need(s.schema() == "0039_taxonomy_guard", "Unknown application schema")
+        need(s.schema() == "0040_compat_decision", "Unknown application schema")
         start = time.perf_counter()
         result["v1"] = publish_bundle(
             s.dsn("importer"), product / "backend/data/bmstu-2026"

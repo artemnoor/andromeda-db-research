@@ -37,7 +37,7 @@ def probe(db):
             "select version_num from db2_meta.alembic_version_db2"
         ).fetchone()[0]
         print("Head", head)
-        assert head == "0039_taxonomy_guard"
+        assert head == "0040_compat_decision"
     lab = Lab(db)
     base = lab.install()
     row = sample("first", "fresh")

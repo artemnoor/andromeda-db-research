@@ -122,7 +122,7 @@ def check_storage(data, sdk):
         and data["s17"] == "PARTIAL"
         and data["profile"] == "synthetic"
         and data["sdk"] == sdk
-        and data["migration"] == "0039_taxonomy_guard"
+        and data["migration"] == "0040_compat_decision"
         and data["postgres"] == 160012
         and not data["failed_runs"]
         and set(data["summary"]) == set(map(str, grid))
@@ -175,7 +175,7 @@ def check_lifecycle(data, sdk):
         data["status"] == "PASS"
         and data["errors"] == 0
         and data["sdk"] == sdk
-        and data["schema"] == "0039_taxonomy_guard"
+        and data["schema"] == "0040_compat_decision"
         and data["pg"] == "16.12"
         and data["demo_cards"] == 5
         and data["synthetic_cards"] == 152
@@ -393,18 +393,20 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0039_taxonomy_guard"
-                    and data["audit"]["installed_tables"] == 217
+                    data["head"] == "0040_compat_decision"
+                    and data["audit"]["installed_tables"] == 218
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
                     and data["audit"]
                     == {
                         **read(RC / "parity/installed-0027.json"),
-                        "installed_tables": 217,
+                        "installed_tables": 218,
                     }
                     and data["registry_witness"] == "ext.pre_registry_usage"
                     and data["taxonomy_witness"] == "cls.taxonomy_build"
-                    and len(data["added"]) == 24,
+                    and data["decision_witness"] == "compat.decision_event"
+                    and data["installed_inputs"] == 230
+                    and len(data["added"]) == 30,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -531,10 +533,35 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0039_taxonomy_guard"
+            and data["revision"] == "0040_compat_decision"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
-            and data["recovery"]["tables"] == data["resupply"]["tables"] == 217
+            and data["recovery"]["tables"] == data["resupply"]["tables"] == 218
+            and data["compat_decision"] == data["recovery"]["compat_decision"]
+            and data["compat_decision"]["action"] == "publish"
+            and data["compat_decision"]["status"] == "recorded"
+            and data["recovery"]["withdrawn_restore"]["tables"] == 218
+            and data["recovery"]["withdrawn_restore"]["replayed"] is True
+            and data["recovery"]["withdrawn_restore"]["unavailable"] is True
+            and data["recovery"]["withdrawn_restore"]["decision"]["action"] == "withdraw"
+            and data["recovery"]["pdf"]["decision"]["status"] == "recorded"
+            and data["recovery"]["pdf"]["decision"]["reason_sha256"]
+            == hashlib.sha256(
+                b"Cancel comparison PDF delivery during the restored release drill"
+            ).hexdigest()
+            and all(
+                data["recovery"]["pdf"]["decision"][k]
+                == data["recovery"]["withdrawn_restore"]["decision"][k]
+                for k in (
+                    "release_key", "decision_id", "occurred_at",
+                    "source_bundle_sha256", "status", "reason_sha256",
+                )
+            )
+            and all(
+                data["recovery"]["withdrawn_restore"]["decision"][k]
+                == data["compat_decision"][k]
+                for k in ("release_key", "source_bundle_sha256", "projection_sha256")
+            )
             and data["recovery"]["pdf"]["status"] == "PASS"
             and data["recovery"]["pdf"]["downloaded_before"] == 1
             and data["recovery"]["pdf"]["downloaded_after"] == 0
@@ -696,7 +723,7 @@ class Acceptance:
             "profile-05",
             self.py,
             "-B",
-            RC / "independent/profile5/check.py",
+            RC / "parity/profile5.py",
             "--browser",
             cwd=self.p,
             as_json=True,
@@ -790,7 +817,7 @@ class Acceptance:
         need(
             preserved.count("0028_offer_identity") == 1
             and preserved.count(', base, uuid4())["release_id"]') >= 2
-            and preserved.replace("0028_offer_identity", "0039_taxonomy_guard")
+            and preserved.replace("0028_offer_identity", "0040_compat_decision")
             .replace(
                 'revoke(row["id"], base, uuid4())',
                 'revoke(row["id"], base, uuid4(), "Reconcile offer")',
@@ -827,7 +854,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0039_taxonomy_guard", *controls]
+                for x in ["160012", "Head 0040_compat_decision", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -877,9 +904,9 @@ class Acceptance:
         )
         report = read(self.out / key / "report.json")
         need(
-            report["tables"] == 217
+            report["tables"] == 218
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 105
+            and report["modules"] == 106
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -972,8 +999,8 @@ class Acceptance:
             data["status"] == "PASS"
             and data["step"] == "end"
             and all(data[k] == self.info[k] for k in versions)
-            and data["restore"]["tables"] == 217
-            and data["restore"]["schema"] == "0039_taxonomy_guard"
+            and data["restore"]["tables"] == 218
+            and data["restore"]["schema"] == "0040_compat_decision"
             and data["restore"]["rotated"] == ["gov.server_session"]
             and data["restore"]["sealed_until_reconciled"]
             and data["restore"]["reconciled"] == 1
@@ -1274,8 +1301,8 @@ class Acceptance:
                 wheel.read("andromeda_db2/models/schema-contract.json")
             )
             need(
-                self.info["sdk"] == "0.4.0rc12"
-                and contract["migration_chain"][-1] == "0039_taxonomy_guard",
+                self.info["sdk"] == "0.4.0rc13"
+                and contract["migration_chain"][-1] == "0040_compat_decision",
                 "Unexpected external update SDK or migration",
             )
         self.run(
@@ -1466,11 +1493,11 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0039_taxonomy_guard"
+            and visits["schema"] == "0040_compat_decision"
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(
-                r["unchanged_tables"] == 220
+                r["unchanged_tables"] == 221
                 and r["replayed"]
                 and r["extension_tables"]
                 == [

@@ -1,6 +1,7 @@
 """Exercise comparison PDF delivery and one real withdrawal on the restored sandbox."""
 
 import base64
+import hashlib
 import json
 import re
 import subprocess
@@ -55,7 +56,8 @@ def verify_and_withdraw(target, product, site, release):
             pages = verify_pdf(json.loads(first), release)
             need(process.stdout.readline() == b"withdraw\n", "No PDF font request")
             target.verify()
-            compat.withdraw(target.dsn("editor"), release)
+            reason = "Cancel comparison PDF delivery during the restored release drill"
+            receipt = compat.withdraw(target.dsn("editor"), release, reason)
             process.stdin.write(b"done\n")
             process.stdin.flush()
             evidence = process.stdout.readline()
@@ -64,4 +66,39 @@ def verify_and_withdraw(target, product, site, release):
             timer.cancel()
             if process.poll() is None:
                 process.kill()
-    return {**json.loads(evidence), "pages": pages, "status": "PASS"}
+    published, event = compat.publication_history(target.dsn("reviewer"), release)
+    need(
+        published["action"] == "publish"
+        and event["action"] == "withdraw"
+        and event["status"] == "recorded"
+        and event["actor"]
+        and event["reason"] == reason
+        and event["release_key"]
+        == published["release_key"]
+        == receipt["release_key"]
+        == release
+        and event["source_bundle_sha256"] == published["source_bundle_sha256"]
+        and event["projection_sha256"] == published["projection_sha256"]
+        and event["decision_id"] == receipt["decision_id"]
+        and event["decision_id"]
+        and event["occurred_at"] == receipt["withdrawn_at"]
+        and receipt["replayed"] is False,
+        "Restored release withdrawal audit mismatch",
+    )
+    decision = {
+        key: event[key]
+        for key in (
+            "release_key",
+            "decision_id",
+            "occurred_at",
+            "source_bundle_sha256",
+            "status",
+        )
+    }
+    decision["reason_sha256"] = hashlib.sha256(reason.encode()).hexdigest()
+    return {
+        **json.loads(evidence),
+        "pages": pages,
+        "status": "PASS",
+        "decision": decision,
+    }

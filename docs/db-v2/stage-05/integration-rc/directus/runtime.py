@@ -365,7 +365,7 @@ def verify(studio, token, pg, admin, denied, link, assignment):
     import psycopg
     from andromeda_api.application.compat_import import publish_bundle
     from andromeda_db2.bootstrap import create_test_login
-    from andromeda_db2.compat import withdraw
+    from andromeda_db2.compat import publication_history, withdraw
     from db2_viewer import page
     from helpers import GROUP_FOR_ROLE, LOGIN_ROLES, run_migrations
 
@@ -475,7 +475,17 @@ def verify(studio, token, pg, admin, denied, link, assignment):
             assert restored["page"]["release_key"] == receipt["release_key"]
             assert restored["source_sha256"] == receipt["source_bundle_sha256"]
         assert responses == [200] * len(counts)
-        withdraw(roles["editor"], receipt["release_key"])
+        release = receipt["release_key"]
+        reason = "Verify Directus stops serving withdrawn catalogue pages"
+        decision = withdraw(roles["editor"], release, reason)
+        _, event = publication_history(roles["reviewer"], release)
+        assert event["action"] == "withdraw" and event["status"] == "recorded"
+        assert event["reason"] == reason and event["actor"]
+        assert event["release_key"] == decision["release_key"] == release
+        assert event["source_bundle_sha256"] == receipt["source_bundle_sha256"]
+        assert event["decision_id"] == decision["decision_id"]
+        assert event["occurred_at"] == decision["withdrawn_at"]
+        assert decision["replayed"] is False
         statuses = {}
         for route in counts:
             statuses[route] = []

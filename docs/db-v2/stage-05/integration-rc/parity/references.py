@@ -18,6 +18,9 @@ ADM_TEST = "P/backend/db_v2/tests/test_adm.py#"
 SEATS = "P/backend/db_v2/andromeda_db2/adm/engine.py#"
 CLASSIFY = "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#"
 RELOCATED = {
+    # The migration head fixture adds one import before these controls.
+    "P/backend/db_v2/tests/test_curriculum_career.py#L90": "L91",
+    "P/backend/db_v2/tests/test_curriculum_career.py#L102-L108": "L103-L109",
     # Register the version and its categories in one transaction (0034).
     CLASSIFY + "L366-L375": "L367-L376",
     CLASSIFY + "L345-L375": "L345-L376",
@@ -98,7 +101,7 @@ def assess(product):
                 }
             visited.add(key)
     check(visited == expected.keys() and anchors.keys() == RELOCATED.keys(), "anchors")
-    check(len(delta) == 97, "unexpected_remap")
+    check(len(delta) == 114, "unexpected_remap")
     return {
         "baseline_cases": ncases,
         "reviewed_fields": len(visited),

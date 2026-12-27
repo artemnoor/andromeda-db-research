@@ -182,7 +182,7 @@ def exercise(root):
 
 def run(product, studio):
     from andromeda_api.application.compat_import import publish_bundle
-    from andromeda_db2.compat import withdraw
+    from andromeda_db2.compat import publication_history, withdraw
     from andromeda_db2.sandbox import Sandbox, need
 
     os.environ.setdefault("ANDROMEDA_DB2_PG_BIN", os.getenv("PG_BIN", ""))
@@ -248,7 +248,25 @@ def run(product, studio):
                     time.sleep(0.05)
                 if not child.done():
                     sandbox.verify()
-                    withdraw(sandbox.dsn("editor"), receipt["release_key"])
+                    release = receipt["release_key"]
+                    reason = "Verify SQLAdmin blocks access to a withdrawn publication"
+                    result_receipt = withdraw(sandbox.dsn("editor"), release, reason)
+                    _, event = publication_history(sandbox.dsn("reviewer"), release)
+                    need(
+                        event["action"] == "withdraw"
+                        and event["status"] == "recorded"
+                        and event["reason"] == reason
+                        and event["actor"]
+                        and event["release_key"]
+                        == result_receipt["release_key"]
+                        == release
+                        and event["source_bundle_sha256"]
+                        == receipt["source_bundle_sha256"]
+                        and event["decision_id"] == result_receipt["decision_id"]
+                        and event["occurred_at"] == result_receipt["withdrawn_at"]
+                        and result_receipt["replayed"] is False,
+                        "SQLAdmin withdrawal audit mismatch",
+                    )
                     (root / "withdrawn").touch()
                 result = json.loads(child.result().stdout)
                 need(result["sdk"] == version("andromeda-db2"), "SDK mismatch")
