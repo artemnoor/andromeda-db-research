@@ -1,0 +1,904 @@
+{
+  "mode": "demo",
+  "status": "PASS",
+  "seconds": 272.61906779999845,
+  "sdk": "0.4.0rc15",
+  "revision": "0042_result_seal",
+  "bootstrap_seconds": 10.878115299972706,
+  "services_seconds": 32.85130889998982,
+  "first_card_ms": 72.84189999336377,
+  "warm_http": {
+    "errors": 0,
+    "operations": {
+      "card": {
+        "first_ms": 20.034,
+        "n": 120,
+        "p50_ms": 5.501,
+        "p95_ms": 7.999,
+        "p99_ms": 10.606,
+        "sha256": "9735fcdeb6ff97833c076dfae8d8fe68e9e4eec8265f62a4e4ff588d3ddca1db"
+      },
+      "compare": {
+        "first_ms": 11.704,
+        "n": 120,
+        "p50_ms": 10.091,
+        "p95_ms": 14.436,
+        "p99_ms": 16.543,
+        "sha256": "b5085454526f3f49708dd41fcc58e4d4982c39bbbd5dcbc899a30a61566942a8"
+      },
+      "route": {
+        "first_ms": 7.207,
+        "n": 120,
+        "p50_ms": 5.602,
+        "p95_ms": 8.253,
+        "p99_ms": 10.839,
+        "sha256": "5693f23d993f954dc48a6c4962fb63afa82f278dc36a9c21ad7d13b7d3ac905f"
+      },
+      "search": {
+        "first_ms": 6.836,
+        "n": 120,
+        "p50_ms": 5.008,
+        "p95_ms": 6.941,
+        "p99_ms": 10.177,
+        "sha256": "3e25430056c260d628502932e2252248f32a5c7343b3f31e18a24ab0437a9750"
+      },
+      "v1_release": {
+        "first_ms": 3.203,
+        "n": 120,
+        "p50_ms": 2.493,
+        "p95_ms": 3.346,
+        "p99_ms": 7.064,
+        "sha256": "871ea037c341fb869456047439aca0d33fdb94c6d603449ab21c57b96abb6f05"
+      },
+      "v1_search": {
+        "first_ms": 10.275,
+        "n": 120,
+        "p50_ms": 7.677,
+        "p95_ms": 11.654,
+        "p99_ms": 13.643,
+        "sha256": "ed8a8b24496c0b2dc30176bec1bb7ca3b1d0989d52a0ea07bb12f89698d6a1a1"
+      }
+    },
+    "releases": {
+      "v1": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+      "v2": "5ef5b6af-1a28-495e-858e-cba566572ca5"
+    },
+    "samples_per_operation": 120,
+    "unique_requests": 840
+  },
+  "process_tree_rss_bytes": [
+    110977024,
+    144064512
+  ],
+  "initial": {
+    "database_bytes": 86621207,
+    "organizations": 4,
+    "profile_links_sealed": false,
+    "profile_results": 0,
+    "programs": 8,
+    "projection_mismatches": {
+      "facets": 0,
+      "items": 0,
+      "plans": 0
+    },
+    "quarantine": 0,
+    "release_id": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+    "releases": 4,
+    "schema": "0042_result_seal",
+    "v1_records": 17936,
+    "v1_withdrawn": false
+  },
+  "release_log": [
+    [
+      1,
+      "1f7931c9-7d41-431b-b219-1017352642c4",
+      "install",
+      "360d3d2a9431dc223171dd048fc5fc85c61cdbf6ac156a25332b4cd6828d2caf",
+      "effective"
+    ],
+    [
+      2,
+      "d090a479-d8db-4b2a-a51a-f12a1521145f",
+      "install",
+      "3b91572ecffd6c078f16d8c5aba84b4f5f4b990d2a918f9babb699858b7d9db7",
+      "effective"
+    ],
+    [
+      3,
+      "0183f9d3-7ace-4526-9f2b-3ea281955878",
+      "install",
+      "f30022db551aedcce801292993ba9a5cfd73836704c066384a9f572c91057363",
+      "effective"
+    ],
+    [
+      4,
+      "5ef5b6af-1a28-495e-858e-cba566572ca5",
+      "install",
+      "084d0a39999586a009ffefa611a3fe14ab43042799a881cd9c493b7d9aa5312b",
+      "effective"
+    ],
+    [
+      5,
+      "d570b945-05b9-4cf1-ac33-e1ff4a127a4f",
+      "publish",
+      "23da85f92124929ef457d692c55526f3a595da925d0af9fdf494310c2c5aeba8",
+      "effective"
+    ],
+    [
+      6,
+      "578ea50b-3364-4b92-a39a-cc88cd07664e",
+      "revoke",
+      "bb4ff98229eec9d20594b7c2fa7cb148ea17a6155fe01b3bb4e2af604717c6f0",
+      "effective"
+    ]
+  ],
+  "before_backup": {
+    "database_bytes": 87415831,
+    "organizations": 4,
+    "profile_links_sealed": false,
+    "profile_results": 2,
+    "programs": 7,
+    "projection_mismatches": {
+      "facets": 0,
+      "items": 0,
+      "plans": 0
+    },
+    "quarantine": 0,
+    "release_id": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+    "releases": 6,
+    "schema": "0042_result_seal",
+    "v1_records": 17936,
+    "v1_withdrawn": false
+  },
+  "backup": {
+    "bytes": 6653956,
+    "seconds": 1.550340200017672,
+    "sha256": "f0020906b23162c1f9abefaeeb847adf394e6f1ed8add63e3245900626207802"
+  },
+  "failures": {
+    "activation_lock": "SHARE ROW EXCLUSIVE",
+    "blocked_seconds": 3.0168161999899894,
+    "fresh_checks": {
+      "first_ms": 5.853,
+      "n": 120,
+      "p50_ms": 3.61,
+      "p95_ms": 4.37,
+      "p99_ms": 4.886
+    },
+    "post_withdrawal": {
+      "detail_404": 120,
+      "evaluation_404": 120,
+      "filtered_absent": 120,
+      "unauthenticated_reason_401": 120
+    },
+    "recovery_seconds": 0.5650276999804191,
+    "reservation_read_verified": true,
+    "stale_replies": 0,
+    "stopped_get_503": 3,
+    "stopped_post_503": 1
+  },
+  "resupply": {
+    "release": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+    "seconds": 10.802939600020181,
+    "sha256": "356461e138e9c8c96e89974b91a9c58e01dfbf52c5ea10bb93a09b9be6d1e228",
+    "tables": 218,
+    "visible": 7
+  },
+  "selections": [
+    {
+      "positive": 1,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A66:CY66"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "sha256": "4877a706e68de80d2e645b7361cdb529025e8904aeec45cfc9efb7e13a2cb25a"
+    },
+    {
+      "positive": 0,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "sha256": "f1229a7b400d1a083d69e9167ccd4d95ebd1a5f5c3a59eb4f90565f8e6c4c0a5"
+    }
+  ],
+  "withdrawal": {
+    "decision_id": "30895e3e-f02d-4b9a-921f-81f7fe0b6848",
+    "id": "nn-rpis-2024",
+    "previous_release_id": "d570b945-05b9-4cf1-ac33-e1ff4a127a4f",
+    "reason_status": "recorded",
+    "recorded_at": "2026-12-27T10:49:18.967525Z",
+    "release_id": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+    "source_sha256": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+    "reason_sha256": "51109a1ee97247f47513fa33f41f9ed399f66714f277f15dec883884a07ed884",
+    "same_after_restart": true,
+    "same_after_recovery": true,
+    "same_command": true,
+    "second_response_replayed": true
+  },
+  "recovery": {
+    "archive": {
+      "results_sealed": true,
+      "schema": "0042_result_seal",
+      "seconds": 13.38802230003057,
+      "sha256": "f0020906b23162c1f9abefaeeb847adf394e6f1ed8add63e3245900626207802"
+    },
+    "columns_and_rows": "356461e138e9c8c96e89974b91a9c58e01dfbf52c5ea10bb93a09b9be6d1e228",
+    "history": "bd4325b13be396e7238522eaee5cf075dcb46a98922d2a186951d2ada0885ec8",
+    "original_session_rejected": true,
+    "post_backup_absent": 1,
+    "rollback_seconds": 0.32945449999533594,
+    "rotated": [
+      "gov.server_session"
+    ],
+    "pdf": {
+      "checked_cells": 4,
+      "decision": {
+        "decision_id": "952424a4-c87e-4626-ba46-0d45973de120",
+        "occurred_at": "2026-12-27T10:50:58.223273+00:00",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+        "status": "recorded"
+      },
+      "downloaded_after": 0,
+      "downloaded_before": 1,
+      "forbidden": 0,
+      "hidden_after_refresh": true,
+      "page_errors": 0,
+      "pages": 6,
+      "release_check_after": 503,
+      "seat_queries": 8,
+      "status": "PASS"
+    },
+    "share_reconciliation": {
+      "changed": 0,
+      "matched": 2,
+      "reopened": true
+    },
+    "status": {
+      "database_bytes": 76274711,
+      "organizations": 4,
+      "profile_links_sealed": false,
+      "profile_results": 2,
+      "programs": 7,
+      "projection_mismatches": {
+        "facets": 0,
+        "items": 0,
+        "plans": 0
+      },
+      "quarantine": 0,
+      "release_id": "a06f08b2-21bf-4706-b6cc-6c8112d51ca8",
+      "releases": 7,
+      "schema": "0042_result_seal",
+      "v1_records": 17936,
+      "v1_withdrawn": true
+    },
+    "tables": 218,
+    "v1_withdrawal_503": 3,
+    "verified_seconds_to_answers": 26.772570299974177,
+    "seats": {
+      "answered": 6,
+      "kinds": [
+        "accessible_competition_capacity",
+        "aggregate_capacity",
+        "dedicated_allocation",
+        "pool_capacity",
+        "sum_dedicated_allocations"
+      ],
+      "rejected": 13,
+      "withdrawn": 503,
+      "shared_pools": 1,
+      "verified_totals": 0
+    },
+    "withdrawn_restore": {
+      "archive": {
+        "results_sealed": false,
+        "schema": "0042_result_seal",
+        "seconds": 11.277279500034638,
+        "sha256": "72dcefe82c2d36c29c7324b76f1bf1d8794362e31107e09fb4706f9d83c7d3fb"
+      },
+      "columns_and_rows": "19e4ca248129264e878e5c4ddf9c7fb59b67dd26c0b37fcb8d913547d0eadbd4",
+      "decision": {
+        "action": "withdraw",
+        "decision_id": "952424a4-c87e-4626-ba46-0d45973de120",
+        "occurred_at": "2026-12-27T10:50:58.223273+00:00",
+        "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+        "status": "recorded"
+      },
+      "replayed": true,
+      "tables": 218,
+      "unavailable": true
+    }
+  },
+  "compat_decision": {
+    "action": "publish",
+    "decision_id": "9c884a37-2f4c-482f-ba4d-7ebe116db9ae",
+    "occurred_at": "2026-12-27T10:47:57.774298+00:00",
+    "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+    "reason_sha256": "f8b3c717bbc5644b12f548605c127bd788b8aceb9ae1decc63f1e6d75cd61aca",
+    "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+    "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+    "status": "recorded"
+  },
+  "load": {
+    "academic": {
+      "bundle": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+      "checked": 1096,
+      "counts": {
+        "adapter_version": "bmstu-academic-core-05.1.1-v1",
+        "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+        "canonical_total": 389,
+        "external_identifiers": 390,
+        "families": {
+          "departments": {
+            "canonical": 77,
+            "observations": 77,
+            "quarantined": 0,
+            "source_rows": 77
+          },
+          "directions": {
+            "canonical": 53,
+            "observations": 53,
+            "quarantined": 0,
+            "source_rows": 53
+          },
+          "educational_programs": {
+            "canonical": 152,
+            "observations": 152,
+            "quarantined": 0,
+            "source_rows": 152
+          },
+          "program_offerings": {
+            "canonical": 106,
+            "observations": 127,
+            "quarantined": 21,
+            "source_rows": 127
+          },
+          "universities": {
+            "canonical": 1,
+            "observations": 1,
+            "quarantined": 0,
+            "source_rows": 1
+          }
+        },
+        "implementation_campus_links": 106,
+        "implementation_units": 108,
+        "observations_total": 410,
+        "provenance": {
+          "accepted_facts": 1459,
+          "claims": 1459,
+          "evidence_links": 1459
+        },
+        "quarantine_by_family": {
+          "program_offerings": 21
+        },
+        "quarantine_by_reason": {
+          "missing_program_reference": 21
+        },
+        "quarantined_total": 21,
+        "relations": 226,
+        "site_relations": 72,
+        "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+        "source_rows_total": 410,
+        "taxonomies": {
+          "bmstu-subject-domain-16": {
+            "category_count": 16,
+            "definition_digest": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+            "taxonomy_id": "48a3f133-3f31-430a-80d0-33f678b285a8",
+            "version": "v1",
+            "version_id": "bc4c410c-16a4-40c3-8b95-f531006d6dbc"
+          },
+          "taxonomy-22": {
+            "category_count": 22,
+            "definition_digest": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+            "taxonomy_id": "f221e77d-9383-4bf5-8018-7d57dccd98fb",
+            "version": "taxonomy-22.v1",
+            "version_id": "3d5c0017-914e-4941-8fe7-db54299d1150"
+          }
+        },
+        "unknown_admin_relations": 77,
+        "unknowns": {
+          "implementation_campus_unknown": 0,
+          "implementation_language_not_stated": 106,
+          "implementation_standard_unverified": 106,
+          "implementation_study_form_not_stated": 53,
+          "unit_campus_unknown": 5
+        }
+      },
+      "replayed": false,
+      "seconds": 18.255210100032855
+    },
+    "cards": 8,
+    "deliveries": {
+      "bm": {
+        "cards": 1,
+        "decision": "76067e92-984a-49fd-b01a-73987e69b7d1",
+        "delivery": "fb3a5770-6acf-50bf-937b-61c78c339108",
+        "editions": 0,
+        "events": 0,
+        "manifest": "360d3d2a9431dc223171dd048fc5fc85c61cdbf6ac156a25332b4cd6828d2caf",
+        "release_id": "1f7931c9-7d41-431b-b219-1017352642c4",
+        "replayed": false,
+        "seconds": 0.3520132999983616,
+        "sha256": "3636482dc0110a8d16289db3c93ff3da4d161a87b8f34b232b58284cd4f2f4fd"
+      },
+      "nn": {
+        "cards": 5,
+        "decision": "4dfdb619-196c-40e6-b260-807753bb8078",
+        "delivery": "2778e042-71ea-5da9-8c5f-e12ca41e0b3c",
+        "editions": 1,
+        "events": 2,
+        "manifest": "3b91572ecffd6c078f16d8c5aba84b4f5f4b990d2a918f9babb699858b7d9db7",
+        "release_id": "d090a479-d8db-4b2a-a51a-f12a1521145f",
+        "replayed": false,
+        "seconds": 0.5208265999681316,
+        "sha256": "2807a2f47a8179fdae4777bb4317b44c54711312e0f90419e948922a9aa4997d"
+      },
+      "rudn": {
+        "cards": 1,
+        "decision": "c8b665e1-9ed4-473e-8802-2c82f27d3131",
+        "delivery": "50c8de1c-cc58-5688-a821-d4c988cd3974",
+        "editions": 0,
+        "events": 0,
+        "manifest": "f30022db551aedcce801292993ba9a5cfd73836704c066384a9f572c91057363",
+        "release_id": "0183f9d3-7ace-4526-9f2b-3ea281955878",
+        "replayed": false,
+        "seconds": 0.09100260003469884,
+        "sha256": "180b357bc6f13c78f62b87092a912024ce3a9b59cd68571550ed072bd66272e0"
+      },
+      "spb": {
+        "cards": 1,
+        "decision": "6ed4eb55-5b6f-45ce-8f66-715149c79051",
+        "delivery": "a6e9be6e-9b67-5f5b-a4bd-ecc32b43a6f9",
+        "editions": 0,
+        "events": 0,
+        "manifest": "084d0a39999586a009ffefa611a3fe14ab43042799a881cd9c493b7d9aa5312b",
+        "release_id": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "replayed": false,
+        "seconds": 0.08550039998954162,
+        "sha256": "ac5107ca91a5e3163d5d6121dac642406c9bdcd651567557a7fe86cc4b630968"
+      }
+    },
+    "manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f",
+    "parse_seconds": 8.00006091594696e-07,
+    "seconds": 30.953770200023428,
+    "v1_seconds": 10.711335400003009
+  },
+  "origins": {
+    "added": [],
+    "before_unit_correction": {
+      "bm-pe-2026": "92c4d4a6c2015f7b461f0eef1ba060b3775b5761334599b117a94e5670e2dc3c",
+      "nn-chem-2026": "ee3d3b0d7406ad1d5fca7a3f4c2ea455383ecb7ad7ab25533e9db2efb9689334",
+      "nn-pip-2025": "7cdf129d82a6dd4c776d9f93a4b0c939152938c45acca1d9d3212f995a74b87e",
+      "nn-pip-2026": "02297a1b23d01d28c11b0f95536fa4beb9e5433d80448932837244de1285512a",
+      "nn-rpis-2024": "cf8b0007f7afc8e23d9a3e48119177f811035abd62efd3bae4a5e33da21568c7",
+      "nn-rpis-2025": "daf13a4f4f324e978294fcc6975fc5cd8f5b43acddf4d70ec4e86b6f83186392",
+      "rudn-ai-2026": "7762884922e0566ce9a4691d1dd43a20a8007829a4a93191e9e123cb43f3eb76",
+      "spb-se-2026": "386158dedadf3b7622d8e57fbe2b402b125c6ffd4321afa1120d2767ff6e8f7e"
+    },
+    "changed": [
+      "bm-pe-2026",
+      "nn-chem-2026",
+      "nn-pip-2025",
+      "nn-pip-2026",
+      "nn-rpis-2024",
+      "nn-rpis-2025",
+      "rudn-ai-2026",
+      "spb-se-2026"
+    ],
+    "manifest": "084d0a39999586a009ffefa611a3fe14ab43042799a881cd9c493b7d9aa5312b",
+    "matched": [],
+    "metric_adjustments": [],
+    "normalized": {
+      "bm-pe-2026": "92c4d4a6c2015f7b461f0eef1ba060b3775b5761334599b117a94e5670e2dc3c",
+      "nn-chem-2026": "ee3d3b0d7406ad1d5fca7a3f4c2ea455383ecb7ad7ab25533e9db2efb9689334",
+      "nn-pip-2025": "7cdf129d82a6dd4c776d9f93a4b0c939152938c45acca1d9d3212f995a74b87e",
+      "nn-pip-2026": "02297a1b23d01d28c11b0f95536fa4beb9e5433d80448932837244de1285512a",
+      "nn-rpis-2024": "cf8b0007f7afc8e23d9a3e48119177f811035abd62efd3bae4a5e33da21568c7",
+      "nn-rpis-2025": "daf13a4f4f324e978294fcc6975fc5cd8f5b43acddf4d70ec4e86b6f83186392",
+      "rudn-ai-2026": "7762884922e0566ce9a4691d1dd43a20a8007829a4a93191e9e123cb43f3eb76",
+      "spb-se-2026": "386158dedadf3b7622d8e57fbe2b402b125c6ffd4321afa1120d2767ff6e8f7e"
+    },
+    "quantity_delta": {
+      "credit_aliases": 0,
+      "hour_aliases": 0,
+      "observed_source_units": 0,
+      "source_units": 0,
+      "terms": 0
+    },
+    "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+    "subjects": 36,
+    "traced": 8,
+    "v1_release": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+    "v1_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41"
+  },
+  "later_operation": {
+    "after_dump_seconds": 0.5465110999648459,
+    "answer": "b6a68fb2b4131f48312e3c04ec8e5563bf1dde43acb3cd419b2500418f75f20a",
+    "receipt": {
+      "action": "rollback",
+      "id": "nn-rpis-2025",
+      "manifest_sha256": "e9e82975ed9b56f4ddd5e2e6b0b0f7aa3a9f24b72711d6372ca4951917461f8a",
+      "release_id": "0eae79ee-182b-4025-8dcd-bb95bc33a71a",
+      "replayed": false,
+      "source": {
+        "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+      }
+    }
+  },
+  "file_sha256": "a1abc11535567b117b8146a270066be7e9d15f6a64d774d77399693eea0c460c",
+  "table_hashes_file_sha256": "24610f5aea340afcfa943831e936f8ce10e2da87cf89c84328bc8c0c0f082bb0",
+  "example": {
+    "after": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+    "before": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+    "decision": "c35b414b-1342-42d4-866b-f658d26c1b62",
+    "displayed_headings": {},
+    "document": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "id": "nn-rpis-2025",
+    "locator": "План!A62:CY72",
+    "note": "Для сверки трёх групп выбора Б1.В.ДВ.01–03 используйте лист «План», строки 62–72.",
+    "old_locator": "Титул, D27:D30",
+    "published": "d570b945-05b9-4cf1-ac33-e1ff4a127a4f",
+    "verified_groups": {
+      "Б1.В.ДВ.01": [
+        "План!A62:CY62",
+        "План!A63:CY63",
+        "План!A64:CY64"
+      ],
+      "Б1.В.ДВ.02": [
+        "План!A65:CY65",
+        "План!A66:CY66",
+        "План!A67:CY67",
+        "План!A68:CY68",
+        "План!A69:CY69"
+      ],
+      "Б1.В.ДВ.03": [
+        "План!A70:CY70",
+        "План!A71:CY71",
+        "План!A72:CY72"
+      ]
+    },
+    "after_rollback": "a06f08b2-21bf-4706-b6cc-6c8112d51ca8",
+    "sha256_original_card": "7b742dbb8d37ee3e2a0585c2a7fea070b07762a03637d555ef1f06c557b0a6c5",
+    "sha256_edited_card": "bd4325b13be396e7238522eaee5cf075dcb46a98922d2a186951d2ada0885ec8"
+  },
+  "browser": {
+    "total_requests": 484,
+    "total_checks": 80,
+    "groups": {
+      "sources": {
+        "sha256": "a4b19d96a19d76a0e7db3d4bd71314d9aeb1f45e1f9c0a1092d2c88039698166",
+        "checks": [
+          "polytechnic-search",
+          "rapid-filters",
+          "polytechnic-admission",
+          "offline-recheck",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 1,
+            "field": "organization",
+            "stage": "complete",
+            "value": "spb"
+          },
+          {
+            "count": 1,
+            "field": "year",
+            "stage": "complete",
+            "value": "2026"
+          },
+          {
+            "count": 1,
+            "field": "pair",
+            "stage": "complete",
+            "value": "organization"
+          },
+          {
+            "count": 1,
+            "field": "pair",
+            "stage": "complete",
+            "value": "year"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 9,
+        "status_counts": {
+          "200": 9
+        },
+        "no_store": 9,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 2860
+      },
+      "applicant": {
+        "sha256": "cfa54585857b870d55256eb5857a0175721844b900aba43cf50c647fdb682cba",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "comparison",
+          "bmstu",
+          "bmstu-query-bookmark",
+          "bmstu-code-bookmark",
+          "bmstu-direction-bookmark",
+          "bmstu-program",
+          "profile-load",
+          "profile-answers",
+          "profile-pdf-local",
+          "profile-opt-in",
+          "profile-save",
+          "profile-resolve",
+          "profile-pdf",
+          "compare-recommendations",
+          "return-to-cohort",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 4,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 212,
+        "status_counts": {
+          "200": 212
+        },
+        "no_store": 212,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 16821
+      },
+      "editor": {
+        "sha256": "d0880587e52bbd1cf2b96b0733e300ea19c8dd31e3e0ae3b9f34a7184b2bbc67",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "comparison",
+          "bmstu",
+          "bmstu-query-bookmark",
+          "bmstu-code-bookmark",
+          "bmstu-direction-bookmark",
+          "bmstu-program",
+          "profile-load",
+          "profile-answers",
+          "profile-opt-in",
+          "profile-save",
+          "profile-resolve",
+          "compare-recommendations",
+          "return-to-cohort",
+          "reviewer-denied",
+          "open-current-history",
+          "other-reader",
+          "editor-publication",
+          "other-reader-conflict",
+          "competing-correction",
+          "restore-conflict",
+          "keep-requested-history",
+          "privileged-history",
+          "historical-choice",
+          "reset-history",
+          "clear-history",
+          "lost-revoke-receipt",
+          "revocation",
+          "other-editor-withdrawal",
+          "history-after-withdrawal",
+          "withdrawal-history",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 4,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 217,
+        "status_counts": {
+          "200": 210,
+          "403": 1,
+          "409": 3,
+          "404": 3
+        },
+        "no_store": 217,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 17578
+      },
+      "after": {
+        "sha256": "b8dc884fca87e362419fd57820e6161ec6db75b2d164bf43f369a722a09f4032",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "post-restore",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 3,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 23,
+        "status_counts": {
+          "200": 22,
+          "404": 1
+        },
+        "no_store": 23,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 4434
+      },
+      "restored": {
+        "sha256": "10c3460ce0f75b6b18b8d0b0cbce4265a603317a4fca72ea0d2b8baeb16abd50",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "post-restore",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 3,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 23,
+        "status_counts": {
+          "200": 22,
+          "404": 1
+        },
+        "no_store": 23,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 6238
+      }
+    },
+    "example_requests": [
+      {
+        "stage": "after",
+        "release": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "after",
+        "release": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "applicant",
+        "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "action": "card",
+        "count": 3
+      },
+      {
+        "stage": "applicant",
+        "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "action": "card",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "5ef5b6af-1a28-495e-858e-cba566572ca5",
+        "action": "history",
+        "count": 6
+      },
+      {
+        "stage": "editor",
+        "release": "d570b945-05b9-4cf1-ac33-e1ff4a127a4f",
+        "action": "card",
+        "count": 5
+      },
+      {
+        "stage": "editor",
+        "release": "d570b945-05b9-4cf1-ac33-e1ff4a127a4f",
+        "action": "publish",
+        "count": 1
+      },
+      {
+        "stage": "restored",
+        "release": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "restored",
+        "release": "578ea50b-3364-4b92-a39a-cc88cd07664e",
+        "action": "evaluate",
+        "count": 7
+      }
+    ]
+  }
+}

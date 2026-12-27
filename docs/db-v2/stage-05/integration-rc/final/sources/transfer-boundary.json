@@ -1,0 +1,829 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "scope": "Top-level JSON keys present in each of 28 authorized bundle files. Values are [rows with key, rows with explicit JSON null]. An equal field name does not assert business equivalence. Does not cover nested objects or prior external databases.",
+  "rows": 22024,
+  "keys_by_dataset_count": {
+    "campaign_year": 4,
+    "computed_at": 0,
+    "core_conflict": 0,
+    "definition": 0,
+    "effective_at": 0,
+    "external_key": 28,
+    "id": 0,
+    "metric_key": 0,
+    "name": 8,
+    "observed_at": 1,
+    "recorded_at": 0,
+    "source_artifact_key": 28,
+    "source_locator": 9,
+    "source_retrieved_at": 28,
+    "source_sha256": 28,
+    "status": 2,
+    "valid_from": 0,
+    "valid_from_open": 0,
+    "valid_to": 0,
+    "valid_to_open": 0,
+    "version": 0
+  },
+  "records": [
+    {
+      "dataset": "admission_campaigns.jsonl",
+      "rows": 1,
+      "sha256": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8",
+      "fields": 10,
+      "field_set_sha256": "6ff9bde8ba1e33f4a18eb550911a5455542794bf85f69f41e85ce419230b24b9",
+      "matches": {
+        "external_key": [
+          1,
+          0
+        ],
+        "source_artifact_key": [
+          1,
+          0
+        ],
+        "source_retrieved_at": [
+          1,
+          0
+        ],
+        "source_sha256": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_document_pages.jsonl",
+      "rows": 74,
+      "sha256": "fdecdb74b9452fff9ed500c345eaae44e20503be866c2585e85ba234e3ba10ab",
+      "fields": 9,
+      "field_set_sha256": "93317cf7fc8a93c850201f17f8a3d1fa9fc91a41bddf34c552721089fcb7dc16",
+      "matches": {
+        "external_key": [
+          74,
+          0
+        ],
+        "source_artifact_key": [
+          74,
+          0
+        ],
+        "source_retrieved_at": [
+          74,
+          0
+        ],
+        "source_sha256": [
+          74,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_documents.jsonl",
+      "rows": 17,
+      "sha256": "bce46d32ae6561771fceab84dd74ff7818325d2fa0b1889d49c87f10484c5ed0",
+      "fields": 12,
+      "field_set_sha256": "4a131b5d2fe45405707123f92bc64258ed54a3f51f31a3af122206fd992759ad",
+      "matches": {
+        "external_key": [
+          17,
+          0
+        ],
+        "source_artifact_key": [
+          17,
+          0
+        ],
+        "source_retrieved_at": [
+          17,
+          0
+        ],
+        "source_sha256": [
+          17,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_exam_requirements.jsonl",
+      "rows": 81,
+      "sha256": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d",
+      "fields": 15,
+      "field_set_sha256": "eab09a25fc05fa6e3dff1af37ddcf9e7e3d3e0a437b3ddc30eaea76599687a87",
+      "matches": {
+        "external_key": [
+          81,
+          0
+        ],
+        "source_artifact_key": [
+          81,
+          0
+        ],
+        "source_locator": [
+          81,
+          0
+        ],
+        "source_retrieved_at": [
+          81,
+          0
+        ],
+        "source_sha256": [
+          81,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_exam_source_rows.jsonl",
+      "rows": 118,
+      "sha256": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220",
+      "fields": 16,
+      "field_set_sha256": "d89a4fb7b3e560ba0d0afe1615e621b068577fcc8483467f33774575c9509ca7",
+      "matches": {
+        "external_key": [
+          118,
+          0
+        ],
+        "source_artifact_key": [
+          118,
+          0
+        ],
+        "source_locator": [
+          81,
+          0
+        ],
+        "source_retrieved_at": [
+          118,
+          0
+        ],
+        "source_sha256": [
+          118,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_information_page_facts.jsonl",
+      "rows": 1,
+      "sha256": "f8fde29e9c099098e9c3c0c4b113a924128a37dc53c10b9f4bd56870bbf2fe9a",
+      "fields": 8,
+      "field_set_sha256": "8cae23f4d3811a86cb380b74e4c80be7a1983e7055a6c01907e31ab48337e775",
+      "matches": {
+        "external_key": [
+          1,
+          0
+        ],
+        "source_artifact_key": [
+          1,
+          0
+        ],
+        "source_retrieved_at": [
+          1,
+          0
+        ],
+        "source_sha256": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_information_source_tables.jsonl",
+      "rows": 4,
+      "sha256": "07d2470e6c759eccc94de7915cb13ae3eea2f40d2232d73d5b07b3b004e727f1",
+      "fields": 7,
+      "field_set_sha256": "547f9909d3fe6c43a56a1d726de43cfff44ecbc762f6f0e8fdf662033e104706",
+      "matches": {
+        "external_key": [
+          4,
+          0
+        ],
+        "source_artifact_key": [
+          4,
+          0
+        ],
+        "source_retrieved_at": [
+          4,
+          0
+        ],
+        "source_sha256": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_plan_source_rows.jsonl",
+      "rows": 165,
+      "sha256": "23f8bcc7c37f576a66058fe1b456d1bb9aa80230ed5973d1378cdd9c5a5733f2",
+      "fields": 17,
+      "field_set_sha256": "79eda98476d7a436bd1343b99cf1dcd6bf55fe449e4688d733598e799b03e7c3",
+      "matches": {
+        "external_key": [
+          165,
+          0
+        ],
+        "source_artifact_key": [
+          165,
+          0
+        ],
+        "source_locator": [
+          165,
+          0
+        ],
+        "source_retrieved_at": [
+          165,
+          0
+        ],
+        "source_sha256": [
+          165,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_result_sources.jsonl",
+      "rows": 24,
+      "sha256": "83cedd30a39557979ad12a1649ed369d85521690c11d92b419a53bf56ef0f5a4",
+      "fields": 11,
+      "field_set_sha256": "50f2c6fbc72e219a545ffc74005499ebc59564477d64e9e791c6238a594f6a7e",
+      "matches": {
+        "external_key": [
+          24,
+          0
+        ],
+        "source_artifact_key": [
+          24,
+          0
+        ],
+        "source_retrieved_at": [
+          24,
+          0
+        ],
+        "source_sha256": [
+          24,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "admission_statistics.jsonl",
+      "rows": 318,
+      "sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4",
+      "fields": 16,
+      "field_set_sha256": "3edc18751db17821f168c3121e8736bc9969e619b5260c771d54b98d53eb02af",
+      "matches": {
+        "external_key": [
+          318,
+          0
+        ],
+        "source_artifact_key": [
+          318,
+          0
+        ],
+        "source_locator": [
+          318,
+          0
+        ],
+        "source_retrieved_at": [
+          318,
+          0
+        ],
+        "source_sha256": [
+          318,
+          0
+        ],
+        "status": [
+          318,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "campaign_dates.jsonl",
+      "rows": 37,
+      "sha256": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572",
+      "fields": 10,
+      "field_set_sha256": "b360a6ba23fe0adcff1441f6610b5b0e08eae6debeae18925b21b7ccf06a1404",
+      "matches": {
+        "campaign_year": [
+          37,
+          0
+        ],
+        "external_key": [
+          37,
+          0
+        ],
+        "source_artifact_key": [
+          37,
+          0
+        ],
+        "source_retrieved_at": [
+          37,
+          0
+        ],
+        "source_sha256": [
+          37,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "competition_pools.jsonl",
+      "rows": 940,
+      "sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f",
+      "fields": 25,
+      "field_set_sha256": "911527a22bbd65f29042392ebedbe05b6615f0de19594f0cf029ccc081c10a38",
+      "matches": {
+        "campaign_year": [
+          940,
+          0
+        ],
+        "external_key": [
+          940,
+          0
+        ],
+        "source_artifact_key": [
+          836,
+          0
+        ],
+        "source_locator": [
+          582,
+          0
+        ],
+        "source_retrieved_at": [
+          836,
+          0
+        ],
+        "source_sha256": [
+          836,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "courses.jsonl",
+      "rows": 750,
+      "sha256": "6ba872bb81e38600370f0fee25e394dfdbaa2069a80f2f08e43b2bbad194da4b",
+      "fields": 9,
+      "field_set_sha256": "21a6d7a2f7c012d5c1184e35296fb7b8eb251b04b840eb923305bf4ae11cc886",
+      "matches": {
+        "external_key": [
+          750,
+          0
+        ],
+        "name": [
+          750,
+          0
+        ],
+        "source_artifact_key": [
+          750,
+          0
+        ],
+        "source_retrieved_at": [
+          750,
+          0
+        ],
+        "source_sha256": [
+          750,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "curriculum_items.jsonl",
+      "rows": 14165,
+      "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004",
+      "fields": 48,
+      "field_set_sha256": "2afda356738cd5d9a724aecd29b74f7253e204411e3ad0dfcb9937bbca467c73",
+      "matches": {
+        "external_key": [
+          14165,
+          0
+        ],
+        "observed_at": [
+          14165,
+          0
+        ],
+        "source_artifact_key": [
+          8898,
+          0
+        ],
+        "source_retrieved_at": [
+          8898,
+          0
+        ],
+        "source_sha256": [
+          8898,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "departments.jsonl",
+      "rows": 77,
+      "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+      "fields": 13,
+      "field_set_sha256": "e2b1976b251c182288daf202a7906f239614ccab2346b660544a2b8e265e6834",
+      "matches": {
+        "external_key": [
+          77,
+          0
+        ],
+        "name": [
+          77,
+          0
+        ],
+        "source_artifact_key": [
+          77,
+          0
+        ],
+        "source_retrieved_at": [
+          77,
+          0
+        ],
+        "source_sha256": [
+          77,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "directions.jsonl",
+      "rows": 53,
+      "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+      "fields": 15,
+      "field_set_sha256": "ced65898753bb35554d79f6b3d73ddeb0fecdf8af5de6f2566215cdc803354f1",
+      "matches": {
+        "external_key": [
+          53,
+          0
+        ],
+        "name": [
+          53,
+          0
+        ],
+        "source_artifact_key": [
+          53,
+          0
+        ],
+        "source_retrieved_at": [
+          53,
+          0
+        ],
+        "source_sha256": [
+          53,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "educational_programs.jsonl",
+      "rows": 152,
+      "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+      "fields": 18,
+      "field_set_sha256": "ad73575e6ddbdb73e94abda5272270015e8f4f47143d293bfcfc71c4f99960f6",
+      "matches": {
+        "external_key": [
+          152,
+          0
+        ],
+        "name": [
+          152,
+          0
+        ],
+        "source_artifact_key": [
+          152,
+          0
+        ],
+        "source_retrieved_at": [
+          152,
+          0
+        ],
+        "source_sha256": [
+          152,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "exams.jsonl",
+      "rows": 11,
+      "sha256": "baac526da010b56f0bb83bfb505c0c879b685d7e188190f9b717ac29580a0840",
+      "fields": 7,
+      "field_set_sha256": "bda1fdc911184fd2969ccf7de33724c1013e36e020b00dba1690eebd034bce5d",
+      "matches": {
+        "external_key": [
+          11,
+          0
+        ],
+        "name": [
+          11,
+          0
+        ],
+        "source_artifact_key": [
+          11,
+          0
+        ],
+        "source_retrieved_at": [
+          11,
+          0
+        ],
+        "source_sha256": [
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "funding_types.jsonl",
+      "rows": 2,
+      "sha256": "9291be356facc2cb4a8ed36b96d3c538b7d34fc84a114e591320b89cc6a244f7",
+      "fields": 7,
+      "field_set_sha256": "bda1fdc911184fd2969ccf7de33724c1013e36e020b00dba1690eebd034bce5d",
+      "matches": {
+        "external_key": [
+          2,
+          0
+        ],
+        "name": [
+          2,
+          0
+        ],
+        "source_artifact_key": [
+          2,
+          0
+        ],
+        "source_retrieved_at": [
+          2,
+          0
+        ],
+        "source_sha256": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "historical_admission_statistics.jsonl",
+      "rows": 889,
+      "sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c",
+      "fields": 24,
+      "field_set_sha256": "4fcaced65551dbbdae394f06de8d5c1967ca39705f08638c3aca25739d472e12",
+      "matches": {
+        "external_key": [
+          889,
+          0
+        ],
+        "source_artifact_key": [
+          889,
+          0
+        ],
+        "source_locator": [
+          889,
+          0
+        ],
+        "source_retrieved_at": [
+          889,
+          0
+        ],
+        "source_sha256": [
+          889,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "individual_achievement_policies.jsonl",
+      "rows": 31,
+      "sha256": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561",
+      "fields": 12,
+      "field_set_sha256": "1a118a96e876721d26401ecda73e932cbd3148842ea4e7302f642443481e6e53",
+      "matches": {
+        "campaign_year": [
+          31,
+          0
+        ],
+        "external_key": [
+          31,
+          0
+        ],
+        "source_artifact_key": [
+          31,
+          0
+        ],
+        "source_locator": [
+          31,
+          0
+        ],
+        "source_retrieved_at": [
+          31,
+          0
+        ],
+        "source_sha256": [
+          31,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "program_offerings.jsonl",
+      "rows": 127,
+      "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+      "fields": 33,
+      "field_set_sha256": "efeb657961d6627dcec176c47570c54ca715a1f6551f87f38b7e1e7d73396f66",
+      "matches": {
+        "campaign_year": [
+          127,
+          0
+        ],
+        "external_key": [
+          127,
+          0
+        ],
+        "source_artifact_key": [
+          127,
+          0
+        ],
+        "source_locator": [
+          127,
+          0
+        ],
+        "source_retrieved_at": [
+          127,
+          0
+        ],
+        "source_sha256": [
+          127,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "quota_types.jsonl",
+      "rows": 5,
+      "sha256": "9f926cec6c2d82cdae29bda51f9621a720974fb2352cf1d7982feaaee552830a",
+      "fields": 7,
+      "field_set_sha256": "bda1fdc911184fd2969ccf7de33724c1013e36e020b00dba1690eebd034bce5d",
+      "matches": {
+        "external_key": [
+          5,
+          0
+        ],
+        "name": [
+          5,
+          0
+        ],
+        "source_artifact_key": [
+          5,
+          0
+        ],
+        "source_retrieved_at": [
+          5,
+          0
+        ],
+        "source_sha256": [
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "relationships.jsonl",
+      "rows": 3478,
+      "sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+      "fields": 9,
+      "field_set_sha256": "657130a354bc87a89ed9a87b25d71375d88a7d27fc0b92bb50302055f4ef2959",
+      "matches": {
+        "external_key": [
+          3478,
+          0
+        ],
+        "source_artifact_key": [
+          566,
+          0
+        ],
+        "source_retrieved_at": [
+          566,
+          0
+        ],
+        "source_sha256": [
+          566,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "study_plans.jsonl",
+      "rows": 152,
+      "sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1",
+      "fields": 30,
+      "field_set_sha256": "cdc47aa4d0584be7dcb57cf82a242f4c447014fa3b9884e5d528e738b763c027",
+      "matches": {
+        "external_key": [
+          152,
+          0
+        ],
+        "source_artifact_key": [
+          102,
+          0
+        ],
+        "source_retrieved_at": [
+          102,
+          0
+        ],
+        "source_sha256": [
+          102,
+          0
+        ],
+        "status": [
+          152,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "tuition.jsonl",
+      "rows": 340,
+      "sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a",
+      "fields": 16,
+      "field_set_sha256": "b3251e5a8e1ab72c1ca84feea8ab3a44825669d945fd4ac9b46c4854a9e53dd0",
+      "matches": {
+        "external_key": [
+          340,
+          0
+        ],
+        "source_artifact_key": [
+          340,
+          0
+        ],
+        "source_locator": [
+          340,
+          0
+        ],
+        "source_retrieved_at": [
+          340,
+          0
+        ],
+        "source_sha256": [
+          340,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "tuition_source_tables.jsonl",
+      "rows": 11,
+      "sha256": "bc2ef0591f0c008024002b5634b1559ae9506be48de3f3085eb20ef371fa45f6",
+      "fields": 9,
+      "field_set_sha256": "82ebd81071d9ed0cb84024529d3dc13bac7a828e04c350afa6ae937cc8e57da3",
+      "matches": {
+        "external_key": [
+          11,
+          0
+        ],
+        "source_artifact_key": [
+          11,
+          0
+        ],
+        "source_retrieved_at": [
+          11,
+          0
+        ],
+        "source_sha256": [
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "dataset": "universities.jsonl",
+      "rows": 1,
+      "sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+      "fields": 10,
+      "field_set_sha256": "54b958d2532fdd683849cbb5a3e7dec4e0a21e611a8f1ceaac43113f6af00f69",
+      "matches": {
+        "external_key": [
+          1,
+          0
+        ],
+        "name": [
+          1,
+          0
+        ],
+        "source_artifact_key": [
+          1,
+          0
+        ],
+        "source_retrieved_at": [
+          1,
+          0
+        ],
+        "source_sha256": [
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

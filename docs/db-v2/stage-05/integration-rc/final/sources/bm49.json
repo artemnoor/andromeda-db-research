@@ -1,0 +1,324 @@
+{
+  "source": {
+    "id": "bm-pe-pdf-49",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/rpd_2026/090304_41/49_Teoreticheskaja_informatika.pdf",
+    "pinned": false,
+    "checked_at": "2026-12-27T02:49:24.766552+00:00",
+    "status": 200,
+    "length": 292352,
+    "content_type": "application/pdf",
+    "is_pdf": false,
+    "sha256": "132d6b83d332d45d73275a18b9ffea8fd054b22f74001cc51119f80d9cb72867"
+  },
+  "signature": "D0CF11E0A1B11AE1",
+  "word_sha256": "075fb8221d4a8011994cba2a287e76373dc73016b5413c1fdcc5b2520c0ce306",
+  "word_piece_count": 15,
+  "body_characters": 39941,
+  "control_agreement_field_offsets": 26,
+  "coordinates": [
+    {
+      "field": "discipline",
+      "value": "Теоретическая информатика",
+      "stream_byte": 2854,
+      "cp": 403
+    },
+    {
+      "field": "semester",
+      "value": 1,
+      "stream_byte": 65588,
+      "cp": 21462
+    },
+    {
+      "field": "credits",
+      "value": 3,
+      "stream_byte": 65350,
+      "cp": 21343
+    },
+    {
+      "field": "clock_hours",
+      "value": 81,
+      "stream_byte": 65514,
+      "cp": 21425
+    },
+    {
+      "field": "academic_hours",
+      "value": 108,
+      "stream_byte": 65442,
+      "cp": 21389
+    },
+    {
+      "field": "assessment",
+      "value": "зачёт",
+      "stream_byte": 66736,
+      "cp": 22036
+    },
+    {
+      "field": "direction",
+      "value": "09.03.02",
+      "stream_byte": 3010,
+      "cp": 481
+    },
+    {
+      "field": "direction",
+      "value": "09.03.02",
+      "stream_byte": 65026,
+      "cp": 21181
+    },
+    {
+      "field": "direction",
+      "value": "09.03.03",
+      "stream_byte": 3106,
+      "cp": 529
+    },
+    {
+      "field": "direction",
+      "value": "09.03.03",
+      "stream_byte": 65118,
+      "cp": 21227
+    },
+    {
+      "field": "direction",
+      "value": "09.03.04",
+      "stream_byte": 3176,
+      "cp": 564
+    },
+    {
+      "field": "direction",
+      "value": "09.03.04",
+      "stream_byte": 65184,
+      "cp": 21260
+    },
+    {
+      "field": "table2_total_and_semester_offsets/total",
+      "value": 108,
+      "stream_byte": 66016,
+      "cp": 21676
+    },
+    {
+      "field": "table2_total_and_semester_offsets/total",
+      "value": 108,
+      "stream_byte": 66024,
+      "cp": 21680
+    },
+    {
+      "field": "table2_total_and_semester_offsets/classroom",
+      "value": 51,
+      "stream_byte": 66072,
+      "cp": 21704
+    },
+    {
+      "field": "table2_total_and_semester_offsets/classroom",
+      "value": 51,
+      "stream_byte": 66078,
+      "cp": 21707
+    },
+    {
+      "field": "table2_total_and_semester_offsets/lectures",
+      "value": 34,
+      "stream_byte": 66108,
+      "cp": 21722
+    },
+    {
+      "field": "table2_total_and_semester_offsets/lectures",
+      "value": 34,
+      "stream_byte": 66114,
+      "cp": 21725
+    },
+    {
+      "field": "table2_total_and_semester_offsets/labs",
+      "value": 17,
+      "stream_byte": 66172,
+      "cp": 21754
+    },
+    {
+      "field": "table2_total_and_semester_offsets/labs",
+      "value": 17,
+      "stream_byte": 66178,
+      "cp": 21757
+    },
+    {
+      "field": "table2_total_and_semester_offsets/independent",
+      "value": 57,
+      "stream_byte": 66242,
+      "cp": 21789
+    },
+    {
+      "field": "table2_total_and_semester_offsets/independent",
+      "value": 57,
+      "stream_byte": 66248,
+      "cp": 21792
+    },
+    {
+      "field": "table3_semester/L",
+      "value": 34,
+      "stream_byte": 68982,
+      "cp": 23159
+    },
+    {
+      "field": "table3_semester/S",
+      "value": 0,
+      "stream_byte": 68988,
+      "cp": 23162
+    },
+    {
+      "field": "table3_semester/LR",
+      "value": 17,
+      "stream_byte": 68992,
+      "cp": 23164
+    },
+    {
+      "field": "table3_semester/SR",
+      "value": 57,
+      "stream_byte": 68998,
+      "cp": 23167
+    }
+  ],
+  "plan_document": "bm-pe-plan-2026",
+  "plan_sha256": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+  "plan_columns": [
+    "number",
+    "title_1",
+    "title_2",
+    "department",
+    "credits",
+    "academic",
+    "classroom",
+    "lecture",
+    "seminar",
+    "laboratory",
+    "individual",
+    "semester_1_credits",
+    "semester_1_hours",
+    "semester_1_classroom",
+    "semester_1_individual",
+    "semester_1_control"
+  ],
+  "plan_rows": [
+    {
+      "page": 1,
+      "coords": [
+        85.32,
+        634.43,
+        145.8,
+        640.85
+      ],
+      "years": [
+        "2026"
+      ],
+      "cells": [
+        "7",
+        "Теоретическая",
+        "информатика",
+        "ИУК5",
+        "3",
+        "108",
+        "51",
+        "34",
+        "0",
+        "17",
+        "57",
+        "3",
+        "108",
+        "51",
+        "57",
+        "Зчт"
+      ]
+    },
+    {
+      "page": 4,
+      "coords": [
+        85.32,
+        634.43,
+        145.8,
+        640.85
+      ],
+      "years": [
+        "2025"
+      ],
+      "cells": [
+        "7",
+        "Теоретическая",
+        "информатика",
+        "ИУК2",
+        "3",
+        "108",
+        "51",
+        "34",
+        "0",
+        "17",
+        "57",
+        "3",
+        "108",
+        "51",
+        "57",
+        "Зчт"
+      ]
+    },
+    {
+      "page": 7,
+      "coords": [
+        85.32,
+        634.43,
+        145.8,
+        640.85
+      ],
+      "years": [
+        "2024"
+      ],
+      "cells": [
+        "7",
+        "Теоретическая",
+        "информатика",
+        "ИУК2",
+        "3",
+        "108",
+        "51",
+        "34",
+        "0",
+        "17",
+        "57",
+        "3",
+        "108",
+        "51",
+        "57",
+        "Зчт"
+      ]
+    },
+    {
+      "page": 10,
+      "coords": [
+        85.32,
+        634.43,
+        145.8,
+        640.85
+      ],
+      "years": [
+        "2023"
+      ],
+      "cells": [
+        "7",
+        "Теоретическая",
+        "информатика",
+        "ИУК2",
+        "3",
+        "108",
+        "51",
+        "34",
+        "0",
+        "17",
+        "57",
+        "3",
+        "108",
+        "51",
+        "57",
+        "Зчт"
+      ]
+    }
+  ],
+  "confirmed_identity": false,
+  "decision": "supplementary_document_only",
+  "cohort_in_document": null,
+  "study_mode_in_document": null,
+  "profile_in_document": null,
+  "authority_to_publish": false
+}

@@ -1,0 +1,14 @@
+group,file,date,url,sha256,bytes
+tver,bachelor.html,2026-12-26,https://tversu.ru/abitur/bachelor/,ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e,3639662
+tver,profile.html,2026-12-26,https://tversu.ru/sveden/education/programs/iskusstvennyy-intellekt-i-analiz-dannyh-01.03.02.html,9327f451ee479525a1784a2b8dadd736b63b441ff911bd1cdfa8eb4f08902f16,141577
+tver,catalog.html,2026-12-26,https://tversu.ru/programs/187,11831ae4e09f091a9e0b910defa46c87205b8880e130f5628e3e39f50b107364,72531
+tver,plan2025.pdf,2026-12-26,https://tversu.ru/sveden/files/vir/01.03.02_PMiI_IIiAD_2025.plx(1).pdf,5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9,747699
+tver,plan2026.pdf,2026-12-26,https://tversu.ru/sveden/files/ziq/01.03.02_PMiI_IIiAD_2026.plx.pdf,66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18,747527
+etu,rules.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/pravila_priema_v_bakalavriat_na_2026_27_uchebnyj_god_dob_id.pdf,deb16785c93b610417e4d8a725335e19b7f0c2f4f3bb406c0acc7a4cb8ce853e,891333
+etu,directions.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/perechen-specialnostej-i-ili-napravlenij-podgotovki-na-kotorye-provoditsya-priem-na-obuchenie-v-dannom-kalendarnom-godu.pdf,610bb3c28a868be43e6868aecb69f9406595048959a51eca741a5ab5f80b150b,204037
+etu,seats.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/kolichestvo-mest-dlya-priema-kvoty_bakalavriat-002.pdf,fd6743a60c4fa34268569993ca7581a136a03fedee3179dce68f9e9caf94108e,133993
+etu,minimum.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/minimalnoe-kolichestvo-ballov_byudzhet_kontrakt.pdf,dba2c6e2ead2757025ebd89db678c5c836c3530ced97d8afdb095c52f948fc50,209108
+etu,exams.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/perechen-vstupitelnyh-ispytanij.pdf,9581c85a11ddaa91d5da9bfc2bfed1562f35903dbf7f65e957f9d7608b96aab5,310132
+etu,spo.pdf,2026-12-26,https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/sootvetstvie-programm-bakalavriata-programmam-spo_izmeneniya_07_07-1.pdf,418fc72756d8a6f5decc82344220fb52a941ed53fde3b94aa9df2e81a7ed45f8,221151
+etu,primary.json,2026-12-26,https://digital.etu.ru/trajectories/api/integrations/data-access/programs/01-03-02-prikladnaya-matematika-i-informatika-matematicheskie-metody-v-informatsionnyh-tehnologiyah,ef00f1c2f2defc516ab386da98f5b33405902ea3e816214f6c17389ecfa5df9b,1826
+etu,tuition.pdf,2026-12-26,https://new.etu.ru/assets/files/studentam/platnoe-obuchenie/prikaz_nood_0361_ot_02.06.2026_ob_utverghdenii_stoimosti_okazaniya_pou_dlya_studentov_1go_kursa_v_2026-2027_uch._g.pdf,1ec97aaeabd7117daa6a0e9e47d922483af5a8a021f911b57ebdda8b9cb2b7be,1491603

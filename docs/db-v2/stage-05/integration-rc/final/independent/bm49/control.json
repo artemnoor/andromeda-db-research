@@ -1,0 +1,108 @@
+{
+  "source": "bm49.data",
+  "sha256": "132d6b83d332d45d73275a18b9ffea8fd054b22f74001cc51119f80d9cb72867",
+  "size": 292352,
+  "format": "OLE CFB / Word binary DOC",
+  "stream": "WordDocument",
+  "offsets": "zero-based bytes, UTF-16LE",
+  "piece_table": {
+    "stream": "1Table",
+    "offset": 50645,
+    "length": 189
+  },
+  "kind": "РПД",
+  "kind_offset": 2794,
+  "institution": "МГТУ им. Н. Э. Баумана",
+  "institution_offset": 2172,
+  "department": "ИУК5",
+  "department_offset": 2706,
+  "discipline": "Теоретическая информатика",
+  "discipline_offset": 2854,
+  "level": "бакалавриат",
+  "level_offset": 2908,
+  "direction_offsets": {
+    "09.03.02": [
+      3010,
+      65026
+    ],
+    "09.03.03": [
+      3106,
+      65118
+    ],
+    "09.03.04": [
+      3176,
+      65184
+    ]
+  },
+  "profile": null,
+  "cohort_year": null,
+  "approval_year": null,
+  "approval_placeholder_offset": 3762,
+  "study_mode": null,
+  "teaching_methods_offset": 22510,
+  "semester": [
+    1,
+    65588
+  ],
+  "credits": [
+    3,
+    65350
+  ],
+  "clock_hours": [
+    81,
+    65514
+  ],
+  "academic_hours": [
+    108,
+    65442
+  ],
+  "table2_total_and_semester_offsets": {
+    "total": [
+      108,
+      66016,
+      66024
+    ],
+    "classroom": [
+      51,
+      66072,
+      66078
+    ],
+    "lectures": [
+      34,
+      66108,
+      66114
+    ],
+    "labs": [
+      17,
+      66172,
+      66178
+    ],
+    "independent": [
+      57,
+      66242,
+      66248
+    ]
+  },
+  "assessment": [
+    "зачёт",
+    66736
+  ],
+  "table3_semester": {
+    "L": [
+      34,
+      68982
+    ],
+    "S": [
+      0,
+      68988
+    ],
+    "LR": [
+      17,
+      68992
+    ],
+    "SR": [
+      57,
+      68998
+    ]
+  }
+}

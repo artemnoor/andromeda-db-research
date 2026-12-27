@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bm-pe-pdf-49",
+    "url": "https://kf.bmstu.ru/uploads/userfiles/sveden/education/rpd_2026/090304_41/49_Teoreticheskaja_informatika.pdf",
+    "pinned": false,
+    "checked_at": "2026-12-27T02:49:24.766552+00:00",
+    "status": 200,
+    "length": 292352,
+    "content_type": "application/pdf",
+    "is_pdf": false,
+    "sha256": "132d6b83d332d45d73275a18b9ffea8fd054b22f74001cc51119f80d9cb72867"
+  },
+  {
+    "id": "ps-prog-primary",
+    "url": "https://mintrud.gov.ru/uploads/magic/ru-RU/Document-0-10074-src-1661509385.2605.docx",
+    "pinned": false,
+    "checked_at": "2026-12-27T02:49:26.870236+00:00",
+    "status": 403
+  },
+  {
+    "id": "ps-sys-primary",
+    "url": "https://mintrud.gov.ru/uploads/magic/ru-RU/Document-0-10487-src-1685706451.3106.docx",
+    "pinned": false,
+    "checked_at": "2026-12-27T02:49:31.313326+00:00",
+    "status": 403
+  }
+]

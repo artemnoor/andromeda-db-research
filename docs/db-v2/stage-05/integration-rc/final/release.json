@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "branch": "codex/db2-integration-rc",
+  "base_branch": "codex/stage-05-3-2-implementation",
+  "repositories": {
+    "andromeda": {
+      "sha": "63b74be465ee54713b29efa3b8408939df0889dd",
+      "origin": "https://github.com/artemnoor/andromeda.git",
+      "base": "a7c11392fc5bf749ede102a0c50358064ba52855",
+      "main": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+      "previous_heads": 11,
+      "previous_heads_changed": 0,
+      "source_heads_sha256": "3eda169538ba42c72edb7da3f603dd423b09b5af0bd8f43320846016dd1ff0d2",
+      "new_commits": 71,
+      "tree": "a33d8e97ce77b43b429159a87d8c1a88520562c5",
+      "tracked": {
+        "records": 1211,
+        "sha256": "d719309a7e0b1cb6ed1bd98d86d7dfb44994a915af2f2e6bc2ee72986f5615b2"
+      },
+      "shallow": false,
+      "alternates": false,
+      "clean": true
+    },
+    "andromeda-db-research": {
+      "sha": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+      "origin": "https://github.com/artemnoor/andromeda-db-research.git",
+      "base": "89aa2d6c0d955b144af1f7aa093f6ac66b819217",
+      "main": "7b8a6a3481c65674d7944c58c981c9bf53bad5ea",
+      "previous_heads": 21,
+      "previous_heads_changed": 0,
+      "source_heads_sha256": "8b0a4363357f7b61fba6bdb34d210e676cec47b71fbe1df2a1ab15ebae8c9d55",
+      "new_commits": 39,
+      "tree": "743f2c6195bbcff849eab97ad1bdbcad32e27a71",
+      "tracked": {
+        "records": 2860,
+        "sha256": "8cd2867a9b7784b54acf2d260ec29d71dbdc7fd6e2e34afad701f1fcc4218d3d"
+      },
+      "shallow": false,
+      "alternates": false,
+      "clean": true,
+      "excluded_from_report_proof": [
+        "docs/db-v2/PROJECT_STATE.md",
+        "docs/db-v2/DECISIONS.md",
+        "docs/db-v2/OPEN_QUESTIONS.md",
+        "docs/db-v2/stage-05/PROGRESS.md",
+        "docs/db-v2/stage-05/integration-rc/acceptance.csv",
+        "docs/db-v2/stage-05/integration-rc/REPORT.md",
+        "docs/db-v2/stage-05/integration-rc/final/"
+      ],
+      "frozen_inputs": {
+        "records": 2854,
+        "sha256": "72e4851a3618737a3bd42999bd4fb88e571ad81b077580f6fd5d96d73c3c00ed"
+      }
+    }
+  },
+  "installation": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+    "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc15",
+    "seconds": 70.335,
+    "steps": {
+      "check": 0.064,
+      "chromium": 0.871,
+      "contracts": 13.133,
+      "install": 0.564,
+      "installed": 0.088,
+      "lab": 0.063,
+      "node": 0.034,
+      "npm": 0.736,
+      "oracle": 0.78,
+      "oracle-check": 0.054,
+      "oracle-sdk": 0.308,
+      "postgres": 0.028,
+      "product": 0.041,
+      "research": 0.034,
+      "server": 5.992,
+      "uv": 0.032,
+      "web": 32.74,
+      "wheel": 14.071
+    },
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+    "wheel": {
+      "builds": 2,
+      "bytes": 3090990,
+      "package_files": 235,
+      "sha256": "ed5575ba12a61c9b6b1e7b79c50ed2bc45b568b6ff1d33a46926eff901b99889",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc15-py3-none-any.whl"
+    }
+  },
+  "installation_sha256": "57367542ed04a863ac7534ee695725c6b69c87c367099512ad7b36f27018a599",
+  "sdk_package": {
+    "head": "0042_result_seal",
+    "revisions": 42,
+    "sha256_by_path": "df61985805304bf547cd89552f03ca945a90008763cc79fedd003c4840e07188",
+    "source_files": 235,
+    "environments_verified": 2
+  },
+  "expected": {
+    "tests": 1185,
+    "modules": 108,
+    "original": 547,
+    "original_modules": 81,
+    "research": 37,
+    "ordered_list_sha256": "7f5bcb4b13327af6178aeb13eecb4bd94c371aa4a48bbb69b0366f910dc78a89"
+  },
+  "ci": {
+    "run": 52096753254,
+    "status": "PASS",
+    "web": {
+      "job": 161088077908,
+      "suites": 40,
+      "passed": 372
+    },
+    "server": {
+      "job": 161088077633,
+      "passed": 401,
+      "skipped": 4,
+      "deselected": 37,
+      "warning": 1
+    },
+    "research_runs_found": 0,
+    "evidence": {
+      "andromeda/pull_request": [
+        {
+          "id": 52096753254,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "andromeda/push": [],
+      "andromeda-db-research/pull_request": [],
+      "andromeda-db-research/push": [],
+      "details": {
+        "run": 52096753254,
+        "commit": "63b74be465ee54713b29efa3b8408939df0889dd",
+        "event": "pull_request",
+        "jobs": {
+          "server": {
+            "id": 161088077633,
+            "status": "completed",
+            "conclusion": "success",
+            "results": [
+              "2026-12-27T10:47:06.1701934Z 401 passed, 4 skipped, 37 deselected, 1 warning in 127.91s (0:02:07)"
+            ]
+          },
+          "web": {
+            "id": 161088077908,
+            "status": "completed",
+            "conclusion": "success",
+            "results": [
+              "2026-12-27T10:45:30.0843052Z  Test Files  40 passed (40)",
+              "2026-12-27T10:45:30.0844212Z       Tests  372 passed (372)"
+            ]
+          }
+        }
+      },
+      "skips": [
+        "SKIPPED [1] tests/integration/test_api_read_profile.py:299: requires the isolated PostgreSQL 16 academic-data fixture",
+        "SKIPPED [1] tests/test_bmstu_plan_capture_and_scope.py:172: set ANDROMEDA_LIVE_DAM=1 and ANDROMEDA_PUBLIC_DAM_ID to fetch the public official DAM card",
+        "SKIPPED [1] services/api/tests/test_classification_repair.py:883: the read-only public classification snapshot is not present",
+        "SKIPPED [1] services/api/tests/test_db2_compat_postgres.py:246: set ANDROMEDA_DB2_PG_BIN to PostgreSQL 16.12 to create an isolated cluster"
+      ]
+    }
+  }
+}

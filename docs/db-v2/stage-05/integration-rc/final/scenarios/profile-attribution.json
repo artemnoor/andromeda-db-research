@@ -1,0 +1,166 @@
+{
+  "after": [
+    4,
+    4,
+    20,
+    4,
+    4,
+    12
+  ],
+  "api": {
+    "count": 5,
+    "fresh": "created",
+    "headers": [
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": false,
+        "status": 200,
+        "version": false
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      }
+    ],
+    "invalid": "created",
+    "late": "created",
+    "legacy": "created",
+    "no_prior_saves": true,
+    "read": {
+      "fresh": 200,
+      "invalid": 200,
+      "late": 200,
+      "legacy": 200
+    },
+    "rejected": {
+      "malformed": 422,
+      "missing_version": 422,
+      "score": 422,
+      "stale": 409
+    },
+    "retry": "existing"
+  },
+  "application": {
+    "application/verified_result.py": "bac0bff85ecefc9b669a660402a98c91da4f5cb1e9f90999eacd20563970241a",
+    "dependencies/db2.py": "2890f63fe4dd4a75cccc8d3419780c144ed23c38eb6e87d2c3d73e003f6ab3bd"
+  },
+  "chronology": true,
+  "damaged_access": {
+    "resolve_for_delivery": false,
+    "resolve_result": false,
+    "save_attempt": false,
+    "save_result": false
+  },
+  "damaged_restore_rejected": true,
+  "damaged_sealed": {
+    "blocked_save": 503,
+    "count": 5,
+    "read": {
+      "fresh": 503,
+      "invalid": 503,
+      "late": 503,
+      "legacy": 503
+    }
+  },
+  "erased": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    12
+  ],
+  "initial": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    12
+  ],
+  "origin": "installed",
+  "package": {
+    "compat.py": "674366a04ae5081513c47e7e052746770989bf797417087b1877defee017f605",
+    "sandbox/__init__.py": "a84eb8df3aa4870ac9f7f8eb011d45ce5838521f7cc9b18b59d7115df7f120c4",
+    "sandbox/integrity.py": "39325defd328ee23efccf3cb54a81f869591eb9f4863f23eb035bbab22fa19b3",
+    "sql/0026_compat.sql": "1c18b2d842884a16471fb12f584643ac98fc295ed7c4f9cf6c79872afdaa65c5",
+    "sql/0027_career.sql": "62c64a782b8e19a962cc7388be7e9e9731e3b33f9e6fb243690944a3dabd0ebd",
+    "sql/0041_delivery_deadline.sql": "abbd395b4ca2c1e357f8d2cecd1a00dcdf98e73bf809d702cd499807ddf3a3a9",
+    "sql/0042_result_seal.sql": "310cca262f2fe8e20ecda9327527681341056304711ccb16bcf3cf400a04665c"
+  },
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "reconciled": {
+    "changed": 2,
+    "matched": 4,
+    "reopened": true
+  },
+  "reconciled_access": {
+    "resolve_for_delivery": true,
+    "resolve_result": true,
+    "save_attempt": true,
+    "save_result": true
+  },
+  "reopened": {
+    "count": 5,
+    "read": {
+      "fresh": 200,
+      "invalid": 200,
+      "late": 404,
+      "legacy": 404
+    }
+  },
+  "restored_access": {
+    "resolve_for_delivery": false,
+    "resolve_result": false,
+    "save_attempt": false,
+    "save_result": false
+  },
+  "sdk": "0.4.0rc15",
+  "sealed": {
+    "blocked_save": 503,
+    "count": 5,
+    "read": {
+      "fresh": 503,
+      "invalid": 503,
+      "late": 503,
+      "legacy": 503
+    }
+  },
+  "starts": [
+    "client_claim",
+    "invalid",
+    "late",
+    "unknown"
+  ],
+  "status": "PASS",
+  "stopped": true,
+  "surviving": [
+    2,
+    2,
+    10,
+    2,
+    4,
+    12
+  ],
+  "verifier": "b207639e1cdac9b97edc4416046c57e4dab26dfe38de8344d34efbf056d76525",
+  "withdrawn": {
+    "blocked": 503
+  },
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "file_sha256": "16268b58bd8e70e4178d627627b506033dc759e0821cdc99874aaccbecf78347"
+}
