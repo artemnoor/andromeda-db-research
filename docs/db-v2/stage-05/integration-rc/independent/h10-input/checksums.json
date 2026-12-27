@@ -1,0 +1,57 @@
+[
+  {
+    "file": "ownership/review.md",
+    "input_sha256": "2ea52c5ef08c6453017a01874f9d766087f0f8a14bec509a429815f3c21f36ca",
+    "final_lf_sha256": "e38dd8efe91d695325ba10a11e9e52840d92db00b5a2e8e2d301d0109f33c10d"
+  },
+  {
+    "file": "ownership/ownership.csv",
+    "input_sha256": "e287e6b3b2ae3836283d98ed7114ce75541bf5f3d7b71cd601af8beb925dde86",
+    "final_lf_sha256": "1f58d7a40d345dc40c671324808f2b112ea61209fc5e472fd70346c8f3805550"
+  },
+  {
+    "file": "invariants/review.md",
+    "input_sha256": "ecd401ef931abfee1cc90e8814f0e2cba6ca7f4c94fa10b05524b56edd928b7e",
+    "final_lf_sha256": "ae4f2cc1bc6d4706f327f958c73ea149b76798897b9685263e0110762710730a"
+  },
+  {
+    "file": "invariants/residual.csv",
+    "input_sha256": "20da65410d1ec86a6bd6695fd822e3e4cbea48c28a971a1928211e4936e7af1c",
+    "final_lf_sha256": "20da65410d1ec86a6bd6695fd822e3e4cbea48c28a971a1928211e4936e7af1c"
+  },
+  {
+    "file": "fields/review.md",
+    "input_sha256": "b921e953b624db4fa8f23dae4667c135fa512cc7238727c50a8a725ea3a6d340",
+    "final_lf_sha256": "d75b2a81aaa766065edbd3e81e5d60aa0edbcd7477c467bfe3faccc449d7f762"
+  },
+  {
+    "file": "fields/residual.csv",
+    "input_sha256": "f0e13b992dfb756e90fca8639c135155ebf4722bfd15c8bad891facc69f47cd9",
+    "final_lf_sha256": "853b1c48a5e7b9ab7917c2f33bcb14b28b58e17a50b6f2624321751d504cf3f1"
+  },
+  {
+    "file": "installation/independent.md",
+    "input_sha256": "ea75297939de7805d646d3c4b4763c53a7b18a687429c1d88c5c08afbd64aa33",
+    "final_lf_sha256": "3887dd308a71073e81c82c45a1e0da198d757e3adb0d384cfb33679d1318d2ae"
+  },
+  {
+    "file": "installation/independent.json",
+    "input_sha256": "df8f3e73680ed7dff20552dbbf360c6f14da515773a0c72bd93a7f2750042fdd",
+    "final_lf_sha256": "e7e0ef02826f07b1de7324fa0f1b5e878f06af8c5008d5f4aa6ec7555b7e3a05"
+  },
+  {
+    "file": "academic-cli.json",
+    "input_sha256": "5cb1d150c0ff770fc2d18ab957c7ed5d24c983d5e3bd7f0540e41798ce8d9f7e",
+    "final_lf_sha256": "5cb1d150c0ff770fc2d18ab957c7ed5d24c983d5e3bd7f0540e41798ce8d9f7e"
+  },
+  {
+    "file": "curriculum-cli.json",
+    "input_sha256": "264d7fdb68b7328f76fced0840424abefd333393106d9021e621f4675b7c3cf8",
+    "final_lf_sha256": "264d7fdb68b7328f76fced0840424abefd333393106d9021e621f4675b7c3cf8"
+  },
+  {
+    "file": "academic-bundle.json",
+    "input_sha256": "9eacc92c42a5a926d594425b089197a855d251994f49cb43e1bd299a5c0f7c25",
+    "final_lf_sha256": "9eacc92c42a5a926d594425b089197a855d251994f49cb43e1bd299a5c0f7c25"
+  }
+]

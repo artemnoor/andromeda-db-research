@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC10 delta."""
+"""Replay the preserved field review at its own revision and verify the RC11 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc10",
-        "installed RC10 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc11",
+        "installed RC11 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -149,6 +149,7 @@ def verify(product):
                 "0034_integrity",
                 "0035_taxonomy_order",
                 "0036_receipt_contract",
+                "0037_evidence_order",
             ]
         )
         actual = product / PACKAGE
@@ -210,7 +211,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "6aeecaa842693177a15f5a406d39a9c2d6c98a9c5dd99e374da3a1415c3ff0b5",
+                "1cc218ba1c38027394f4776f4b180d13e4deae9293f3bc5b572c6b68b0d3610e",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -251,6 +252,8 @@ def verify(product):
             Path("sql/0035_taxonomy_order.sql"),
             Path("sql/0036_receipts.sql"),
             Path("sql/0036_validation.sql"),
+            Path("sql/0037_evidence_order.sql"),
+            Path("sql/0037_curriculum_inputs.sql"),
             Path("receipts.py"),
             Path("sql/0034_adm_catalog.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
@@ -260,6 +263,7 @@ def verify(product):
             Path("migrations/versions/0034_integrity.py"),
             Path("migrations/versions/0035_taxonomy_order.py"),
             Path("migrations/versions/0036_receipt_contract.py"),
+            Path("migrations/versions/0037_evidence_order.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -348,7 +352,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0036_receipt_contract",
+            "head": "0037_evidence_order",
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
             "base": SNAPSHOT,

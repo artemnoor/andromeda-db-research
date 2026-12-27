@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "product": "5d173f1bad60d7243102d50a4112d3da2ef0fccb",
+  "research": "81094afedd13708ce04a378cd779f26f5dc62e8d",
+  "sdk": "0.4.0rc10",
+  "mode": "isolated demo",
+  "manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f",
+  "organization": "5bbb5f47-24a8-55a8-816d-ea1a518f5517",
+  "plan": "nn-rpis:plan",
+  "role": "system_analyst",
+  "tests": [
+    {
+      "name": "current-plan",
+      "read": "plan",
+      "pinned": false,
+      "selection": null,
+      "reviewed_status": "program_opportunities",
+      "evidence": [
+        [
+          "conditional",
+          "undetermined"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "99821b699716c777c984eb1e75649bcac75dba7090adee23de1165fbad6e40c0",
+      "seconds": 0.696
+    },
+    {
+      "name": "current-role",
+      "read": "role",
+      "pinned": false,
+      "selection": null,
+      "reviewed_status": "program_opportunities",
+      "evidence": [
+        [
+          "conditional",
+          "undetermined"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "99821b699716c777c984eb1e75649bcac75dba7090adee23de1165fbad6e40c0",
+      "seconds": 0.616
+    },
+    {
+      "name": "evidence-plan",
+      "read": "plan",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A66:CY66"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "locally_compatible",
+      "evidence": [
+        [
+          "reasoned",
+          "selected_local"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "58b659c62e726b017645191357109ab5225ff47aa6fa60546721643fd524d961",
+      "seconds": 0.641
+    },
+    {
+      "name": "evidence-role",
+      "read": "role",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A66:CY66"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "locally_compatible",
+      "evidence": [
+        [
+          "reasoned",
+          "selected_local"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "58b659c62e726b017645191357109ab5225ff47aa6fa60546721643fd524d961",
+      "seconds": 0.697
+    },
+    {
+      "name": "alternative-plan",
+      "read": "plan",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "locally_compatible",
+      "evidence": [],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "13f94d1a174a0a166451ee695d0efdfdd5a06dbc41213d0b0c6349f1036040c5",
+      "seconds": 0.603
+    },
+    {
+      "name": "alternative-role",
+      "read": "role",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "locally_compatible",
+      "evidence": [],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "13f94d1a174a0a166451ee695d0efdfdd5a06dbc41213d0b0c6349f1036040c5",
+      "seconds": 0.652
+    },
+    {
+      "name": "wrong-cohort",
+      "read": "plan",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "invalid_scope",
+      "evidence": [],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "902ff90ed25adb6464d46b9fec9bb172ecaf97b45b2adb6e59d4f4126b6cb1de",
+      "seconds": 0.743
+    },
+    {
+      "name": "wrong-organization",
+      "read": "plan",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "invalid_scope",
+      "evidence": [],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "902ff90ed25adb6464d46b9fec9bb172ecaf97b45b2adb6e59d4f4126b6cb1de",
+      "seconds": 0.6
+    },
+    {
+      "name": "wrong-source_sha256",
+      "read": "plan",
+      "pinned": true,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "reviewed_status": "invalid_scope",
+      "evidence": [],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "902ff90ed25adb6464d46b9fec9bb172ecaf97b45b2adb6e59d4f4126b6cb1de",
+      "seconds": 0.621
+    },
+    {
+      "name": "restart-role",
+      "read": "role",
+      "pinned": true,
+      "selection": null,
+      "reviewed_status": "program_opportunities",
+      "evidence": [
+        [
+          "conditional",
+          "undetermined"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "99821b699716c777c984eb1e75649bcac75dba7090adee23de1165fbad6e40c0",
+      "seconds": 0.658
+    },
+    {
+      "name": "restart-plan",
+      "read": "plan",
+      "pinned": true,
+      "selection": null,
+      "reviewed_status": "program_opportunities",
+      "evidence": [
+        [
+          "conditional",
+          "undetermined"
+        ]
+      ],
+      "revision": 4,
+      "release": "c3e1d792-dc25-4471-981d-50c6382690fe",
+      "cli_equals_sdk": true,
+      "reply_sha256": "99821b699716c777c984eb1e75649bcac75dba7090adee23de1165fbad6e40c0",
+      "seconds": 0.649
+    }
+  ]
+}

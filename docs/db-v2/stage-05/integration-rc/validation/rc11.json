@@ -1,0 +1,266 @@
+{
+  "schema": "0037_evidence_order",
+  "base": {
+    "product": "5d173f1bad60d7243102d50a4112d3da2ef0fccb",
+    "research": "81094afedd13708ce04a378cd779f26f5dc62e8d"
+  },
+  "sdk": "0.4.0rc11",
+  "parser": {
+    "commit": "b16142cb1eb14474b33558bb8abfedafa8cb1202",
+    "before": {
+      "failed": 3,
+      "passed": 5,
+      "sha256": "9e2ce93ee5c19aeb1d17afbe01faaf8c92b548dc7d494a4945c088cf70ea48fb"
+    },
+    "after": {
+      "passed": 35,
+      "sha256": "dac92c3a74911632b361923bc6f012dd998fbd9f7f0771ccdeeef90097354d41"
+    }
+  },
+  "development": {
+    "scope": "Local development only. Earlier experiments were superseded. No execution counted as a clean GitHub acceptance.",
+    "progressive_tests": {
+      "a1": {
+        "file": "rc11-a1.xml",
+        "tests": 38,
+        "passed": 38,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "6a671fb9694250e8256768b4563dfa3986cc5bd431188e8138ec8cd781955f29",
+        "file_sha256": "5ceb0f21d231ea94794ffd8d0c707903175aae398b445b3a4487656f57aae2ab",
+        "modules": {
+          "tests.test_evidence_order": 8,
+          "tests.test_ownership_boundaries": 8,
+          "tests.test_remediation_orm_contract": 1,
+          "tests.test_m6_deployment": 2,
+          "tests.test_receipt_serialization": 19
+        }
+      },
+      "a2": {
+        "file": "rc11-a2.xml",
+        "tests": 176,
+        "passed": 176,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "e4199862d30c56ee97a7e153cc7a1524b834698427bd9beb7b3b472f1a6f0930",
+        "file_sha256": "04567187e50901e582934fa28250056ddb8150f2edfbae1ed20562a6ea5e488a",
+        "modules": {
+          "tests.test_evidence_order": 11,
+          "tests.test_ownership_boundaries": 8,
+          "tests.test_curriculum_input_boundaries": 16,
+          "tests.test_portal": 61,
+          "tests.test_curriculum_details": 5,
+          "tests.test_curriculum_career": 2,
+          "tests.test_adm_catalog_revision": 51,
+          "tests.test_m6_deployment": 2,
+          "tests.test_remediation_orm_contract": 1,
+          "tests.test_receipt_serialization": 19
+        }
+      },
+      "a3": {
+        "file": "rc11-a3.xml",
+        "tests": 45,
+        "passed": 45,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "ba3e5b4f750a033adcdbda79ebbcf4b321ad514b7181eb88c553a0c502c8acd4",
+        "file_sha256": "a6d85493ab7d995415a079edf3212eb4de2c00b3470a62f2c0aa5afc6841a1d5",
+        "modules": {
+          "tests.test_evidence_order": 14,
+          "tests.test_curriculum_input_boundaries": 16,
+          "tests.test_ownership_boundaries": 8,
+          "tests.test_curriculum_career": 2,
+          "tests.test_curriculum_details": 5
+        }
+      },
+      "a4": {
+        "file": "rc11-a4.xml",
+        "tests": 15,
+        "passed": 15,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "800a742cdb6ce8a36d35b89b47e5346dcb7a4b6ea376c5865012b31347cf77a3",
+        "file_sha256": "c49a44872150a6cec7ae04551741c147cac44e4316c2b3f2c82b4a006efbe5c9",
+        "modules": {
+          "tests.test_evidence_order": 15
+        }
+      },
+      "a5": {
+        "file": "rc11-a5.xml",
+        "tests": 47,
+        "passed": 47,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "bae130d9238b8d55a02838fdac5297d7fe9533df6b76b46af80b307f5ab43da0",
+        "file_sha256": "d3a04c7dd0d138f3043661c63fcad47f1f58bbd6a98ef0ea76daa5c1f302b3fb",
+        "modules": {
+          "tests.test_curriculum_input_boundaries": 17,
+          "tests.test_evidence_order": 15,
+          "tests.test_ownership_boundaries": 8,
+          "tests.test_curriculum_career": 2,
+          "tests.test_curriculum_details": 5
+        }
+      },
+      "a6": {
+        "file": "rc11-a6.xml",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": [],
+        "identities_sha256": "89476011550f456df67825cbc68553fcafda597ce927db50079cefb470bec829",
+        "file_sha256": "36ef67025860de0e165613e4d89d015799a73fc2fdbab2703cc807f14b6d13e3"
+      }
+    },
+    "counterexamples": {
+      "pre-b": {
+        "failed": [
+          "tests.test_evidence_order::test_repeat_document_checks_clock_before_deduplicating",
+          "tests.test_evidence_order::test_direct_delivery_requires_zone[UTC]",
+          "tests.test_evidence_order::test_direct_delivery_requires_zone[Asia/Kathmandu]"
+        ],
+        "sha256": "de1b554630686668397b395cee7ccc738e09549c8e8482632a217ed156ce84c8"
+      },
+      "pre-c": {
+        "failed": [
+          "tests.test_evidence_order::test_upgrade_preserves_prior_postgres_clock_formats_on_exact_replay"
+        ],
+        "sha256": "1361c7f6c702149435eaa88ea7618426e82bfa3c29158c6c9daf4793087ab08d"
+      },
+      "pre-d": {
+        "failed": [
+          "tests.test_curriculum_input_boundaries::test_new_delivery_must_recheck_existing_legacy_edition"
+        ],
+        "sha256": "378a8fe367c80d66ccae6b9e0a173487850b8e4f0f8b194405e96ff0abfe4abb"
+      }
+    },
+    "final_tests": "a5",
+    "wheels": {
+      "a": {
+        "builds": 2,
+        "bytes": 3046833,
+        "package_files": 224,
+        "sha256": "076fe7be0210143dd911e8e7c656e915854dfb141bcb063e880c5b68d5fec3af",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+      },
+      "b": {
+        "builds": 2,
+        "bytes": 3052757,
+        "package_files": 224,
+        "sha256": "8152d94dba2ec1a72e560194e1718c9bb8430f8576bd4fade72d370f2c14b529",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+      },
+      "c": {
+        "builds": 2,
+        "bytes": 3052648,
+        "package_files": 224,
+        "sha256": "b98bcc8d75da7553a4e10b21720630fdd9a569c0199d0120db461a3bfefde1f1",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+      },
+      "d": {
+        "builds": 2,
+        "bytes": 3052717,
+        "package_files": 224,
+        "sha256": "9a8168861ab7c86323743bcc976bec340385b2e387e5cb3a05cc4adcaa77cb57",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+      }
+    },
+    "candidate": "d",
+    "upgrade": {
+      "0023_adm_disclosure": {
+        "product": "f97741b9005de65b7619ad95d8597e281f1d1d9c",
+        "sha256": "288efd2117c48ae954c4791451965b4a0e4de992bd56bf65f4d0d48157af534f",
+        "source_tables": 140,
+        "upgraded_with_extensions": 219,
+        "steps": 8,
+        "version": "0.3.0.dev10",
+        "status": "PASS"
+      },
+      "0024_curriculum": {
+        "product": "f97741b9005de65b7619ad95d8597e281f1d1d9c",
+        "sha256": "2a60854684ff298f79419ca85c81f229f8d9799e8efb9408f2d747aad16382de",
+        "source_tables": 160,
+        "upgraded_with_extensions": 219,
+        "steps": 8,
+        "version": "0.3.0.dev11",
+        "status": "PASS"
+      }
+    },
+    "scope_check": {
+      "rejected_before_review": "__init__.py 0.4.0rc10 → 0.4.0rc11",
+      "verified_after_review": "d0e4584a0e9b4ff8ea6acca191cae9856c73667f5a0e1efbe1cc863ac62f79a7"
+    }
+  },
+  "inventory": {
+    "product": 1141,
+    "modules": 103,
+    "additional": [
+      "tests.test_curriculum_input_boundaries::test_model_run_provenance[input_sha256]",
+      "tests.test_curriculum_input_boundaries::test_model_run_provenance[provider_and_model]",
+      "tests.test_curriculum_input_boundaries::test_new_delivery_must_recheck_existing_legacy_edition",
+      "tests.test_curriculum_input_boundaries::test_populated_curriculum_upgrade[None]",
+      "tests.test_curriculum_input_boundaries::test_populated_curriculum_upgrade[legacy_invalid_control_form]",
+      "tests.test_curriculum_input_boundaries::test_populated_curriculum_upgrade[legacy_missing_classification_model]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[array]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[boolean]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[empty-location]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[integer]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[label-location]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[missing]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[null]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[object]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[spaces]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[tab]",
+      "tests.test_curriculum_input_boundaries::test_second_control_is_atomic[unicode]",
+      "tests.test_evidence_order::test_clock_guard_registry_matches_deployed_evidence_pairs",
+      "tests.test_evidence_order::test_decision_cannot_approve_later_observation[designation]",
+      "tests.test_evidence_order::test_decision_cannot_approve_later_observation[receipt]",
+      "tests.test_evidence_order::test_direct_delivery_requires_zone[Asia/Kathmandu]",
+      "tests.test_evidence_order::test_direct_delivery_requires_zone[UTC]",
+      "tests.test_evidence_order::test_equal_instant_with_other_offset_is_valid[-1]",
+      "tests.test_evidence_order::test_equal_instant_with_other_offset_is_valid[0]",
+      "tests.test_evidence_order::test_every_claim_requires_its_own_chronology[False]",
+      "tests.test_evidence_order::test_every_claim_requires_its_own_chronology[True]",
+      "tests.test_evidence_order::test_future_plan_source_rolls_back_without_consuming_command",
+      "tests.test_evidence_order::test_portal_cannot_install_a_source_not_yet_observed",
+      "tests.test_evidence_order::test_repeat_document_checks_clock_before_deduplicating",
+      "tests.test_evidence_order::test_upgrade_preserves_inconsistent_0036_for_manual_review[designation]",
+      "tests.test_evidence_order::test_upgrade_preserves_inconsistent_0036_for_manual_review[receipt]",
+      "tests.test_evidence_order::test_upgrade_preserves_prior_postgres_clock_formats_on_exact_replay",
+      "tests.test_ownership_boundaries::test_joint_program_rejects_single_owner_and_replays_both_roles",
+      "tests.test_ownership_boundaries::test_match_needs_evidence_and_effective_decision",
+      "tests.test_ownership_boundaries::test_one_match_serializes_opposite_decisions[False-False]",
+      "tests.test_ownership_boundaries::test_one_match_serializes_opposite_decisions[False-True]",
+      "tests.test_ownership_boundaries::test_one_match_serializes_opposite_decisions[True-False]",
+      "tests.test_ownership_boundaries::test_one_match_serializes_opposite_decisions[True-True]",
+      "tests.test_ownership_boundaries::test_reciprocal_relation_after_rollback_and_touching_periods",
+      "tests.test_ownership_boundaries::test_relation_requires_kind_and_basis_and_preserves_unknown_period"
+    ]
+  },
+  "prior": "177633e31eb7b0675c60cbb699cd246611b3441233f87e2f1166d7ea2f5fa7d7"
+}

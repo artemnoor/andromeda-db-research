@@ -111,7 +111,7 @@ def replay(
     with db.admin() as a:
         assert a.execute(
             "SELECT version_num FROM db2_meta.alembic_version_db2"
-        ).fetchone() == ("0036_receipt_contract",)
+        ).fetchone() == ("0037_evidence_order",)
         a.execute("SET ROLE andromeda_db2_owner")
         digest = ESTIMATE.install(a)
         a.commit()
