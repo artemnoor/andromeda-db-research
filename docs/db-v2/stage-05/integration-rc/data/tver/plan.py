@@ -28,6 +28,51 @@ MEASURES = (
 )
 
 
+def aligned(center, start, step, width, family):
+    column = round((center - start) / step)
+    need(
+        0 <= column < width and abs(center - start - column * step) < 0.2,
+        f"Unaligned {family} column",
+    )
+    return column
+
+
+def field(x, right):
+    center = (x + right) / 2
+    if x < 84:
+        if x < 27:
+            return "heading"
+        if x < 33:
+            return "sign"
+        return "code" if x < 45 else "title"
+    if x < 754:
+        need(right - x < 6.1 and center < 754, "Ambiguous PLX numeric span")
+    if center < 114:
+        return CONTROLS[aligned(center, 86.93, 6.0965, len(CONTROLS), "control")]
+    if center < 162:
+        names = (
+            "credits",
+            "expert",
+            "hours",
+            "class",
+            "independent",
+            "control",
+            "training",
+        )
+        return names[aligned(center, 117.79, 6.86, len(names), "quantity")]
+    if center < 754:
+        col = aligned(center, 165.42, 6.0965, 97, "semester")
+        measure = (
+            "independent_training"
+            if col == 95
+            else "control"
+            if col == 96
+            else MEASURES[col % 12]
+        )
+        return 1 + min(7, col // 12), measure
+    return "unit" if x < 759 else "competences"
+
+
 def grid(page):
     # Horizontal lines crossing the first cell delimit rows, including wrapped titles.
     edges = sorted(
@@ -44,53 +89,25 @@ def grid(page):
     rows = [defaultdict(list) for _ in edges[1:]]
     for block in page.get_text("dict")["blocks"]:
         for line in block.get("lines", ()):
-            x, y, right, bottom = line["bbox"]
-            i = bisect_right(edges, (y + bottom) / 2) - 1
-            if not 0 <= i < len(rows):
-                continue
-            t = " ".join("".join(s["text"] for s in line["spans"]).split())
-            if not t:
-                continue
-            center = (x + right) / 2
-            if x < 84:
-                key = (
-                    "heading"
-                    if x < 27
-                    else "sign"
-                    if x < 33
-                    else "code"
-                    if x < 45
-                    else "title"
-                )
-            elif center < 114:
-                key = CONTROLS[round((center - 86.92) / 6.1)]
-            elif center < 162:
-                key = (
-                    "credits",
-                    "expert",
-                    "hours",
-                    "class",
-                    "independent",
-                    "control",
-                    "training",
-                )[round((center - 117.8) / 6.86)]
-            elif center < 754:
-                col = round((center - 165.42) / 6.0965)
-                need(
-                    0 <= col <= 96 and abs(center - 165.42 - col * 6.0965) < 0.2,
-                    "Unaligned semester",
-                )
-                key = (
-                    1 + min(7, col // 12),
-                    "independent_training"
-                    if col == 95
-                    else "control"
-                    if col == 96
-                    else MEASURES[col % 12],
-                )
-            else:
-                key = "unit" if x < 759 else "competences"
-            rows[i][key].append(t)
+            # PLX can combine adjacent cells in one text line, even with
+            # different baselines. Ignore synthetic spaces between cells.
+            groups = defaultdict(list)
+            for span in line["spans"]:
+                value = span["text"]
+                if not value.strip():
+                    continue
+                x, y, right, bottom = span["bbox"]
+                row = bisect_right(edges, (y + bottom) / 2) - 1
+                if not 0 <= row < len(rows):
+                    continue
+                if 84 <= x < 754:
+                    need(
+                        value.strip().isascii() and value.strip().isdigit(),
+                        "Invalid PLX numeric span",
+                    )
+                groups[row, field(x, right)].append(value)
+            for (row, key), parts in groups.items():
+                rows[row][key].append(" ".join("".join(parts).split()))
     return [{k: " ".join(v).replace("- ", "-") for k, v in row.items()} for row in rows]
 
 
@@ -162,7 +179,7 @@ def terms(row, locator):
 
 
 class Adapter:
-    version = "tver-plx-v1"
+    version = "tver-plx-v2"
 
     def __init__(self, year, implementation):
         self.year = year

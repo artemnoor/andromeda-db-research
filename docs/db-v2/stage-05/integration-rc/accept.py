@@ -416,6 +416,16 @@ class Acceptance:
             <= set(data["browser"]["editor"]["checks"]),
             "Missing cross-tab release check",
         )
+        for role in ("applicant", "editor"):
+            need(
+                {
+                    "bmstu-query-bookmark",
+                    "bmstu-code-bookmark",
+                    "bmstu-direction-bookmark",
+                }
+                <= set(data["browser"][role]["checks"]),
+                "Missing academic bookmark or keyboard check for " + role,
+            )
         timings = data["warm_http"]["operations"]
         for operation, limit in (
             ("card", 300),
@@ -912,7 +922,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 336,
+                and data["numTotalTests"] == data["numPassedTests"] >= 338,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -1167,6 +1177,40 @@ class Acceptance:
                 self.out / (name + ".json"),
                 cwd=RC,
             )
+        fixture = RESEARCH / "stage-07/input/fixture.json"
+        for label, script, arguments, reference in (
+            (
+                "extension-s10",
+                d / "s10/s10.py",
+                ("-I", ["--product", self.p, "--fixture", fixture, "--tmp", self.tmp]),
+                d / "s10/sample.json",
+            ),
+            (
+                "candidate-s13",
+                d / "s13/check.py",
+                ("-I", ["--fixture", fixture, "--corpus", a.tver]),
+                d / "s13/sample.json",
+            ),
+            (
+                "tver-grid",
+                d / "tver/check_grid.py",
+                (None, ["--corpus", a.tver]),
+                d / "tver/grid.json",
+            ),
+        ):
+            flag, options = arguments
+            report = self.out / (label + ".json")
+            self.run(
+                label,
+                self.py,
+                "-B",
+                *([flag] if flag else []),
+                script,
+                *options,
+                "--out",
+                report,
+            )
+            need(read(report) == read(reference), "Unexpected result for " + label)
         controls = d / "tver-control"
         self.run(
             "tver-reads",

@@ -1,0 +1,87 @@
+{
+  "product": "ff622afbde15aae7a487615293b9d7473b014064",
+  "research": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+  "normalization": "UTF-8 LF, trailing whitespace removed. For installation, trace and obligations digests are relative to the normalized intermediate copy.",
+  "files": [
+    {
+      "name": "plan/reading.csv",
+      "input_sha256": "620f576dc26849f8e3a514808f41d39083746adb2d1c4f61e943da21a289b0f9",
+      "lf_sha256": "9c5f7eb2aba7c23e22a9fd1cafdd88c726403d29b077c39c46a37c5127e5987c"
+    },
+    {
+      "name": "plan/review.md",
+      "input_sha256": "a0e145d842907c06430fc2a9dd90ebd980f1161675bbb2676ee545a9f3dc69d7",
+      "lf_sha256": "b3acc41c02d9fd3030cb94cf1f81f4b8eae932346acd1ba933396165e3317202"
+    },
+    {
+      "name": "grid/reading.csv",
+      "input_sha256": "b766ecf61a0a64a899f1d09c1e12d638a97bf0ff3751152836cfb7fdda9a27da",
+      "lf_sha256": "478aa3505556dbef5f02e812bc76e79de9cb604c0978a9a144c29621e9089142"
+    },
+    {
+      "name": "grid/review.md",
+      "input_sha256": "70e212f023268a0780a3fe3f90758b9daec269df25d9d785de79352baf2cb91a",
+      "lf_sha256": "859e1e7a17fcae6494f12db49a4d97986ee4265db541962638205af4a3743220"
+    },
+    {
+      "name": "candidates/reading.csv",
+      "input_sha256": "441438fa8f695e013d2589f072c6120f4999ffec6529218343b9497042142d70",
+      "lf_sha256": "c095f519eb82db4e3a13ebabfd4d84105c4bb7c64e53d86fab9f1adc87e76aa0"
+    },
+    {
+      "name": "candidates/review.md",
+      "input_sha256": "0e33c92701a44192bc8d5ec7b5ac3a690afc360e0084062da14d74910bdcf90e",
+      "lf_sha256": "a8c044a3ddbac3936a5c97cfa9dca2debc926c45ab6ba3fdf5f40465f40be58a"
+    },
+    {
+      "name": "seats/reading.csv",
+      "input_sha256": "4af31c19262839670d9138c59f9b8b396c3003c4e879e0a79945ce07e3e177fe",
+      "lf_sha256": "189db3621f3f2dea3c7734cc839606be92955b78f51009f06eac806fbcb090e8"
+    },
+    {
+      "name": "seats/review.md",
+      "input_sha256": "6c88619670defef437703c8ef8da53fd4e4dabeaaf0833efbb85a30ca99d58ea",
+      "lf_sha256": "48907469b0c1fbac6fcb2d2244abf27aa77f763f395d02b64cbb9453f1c044f5"
+    },
+    {
+      "name": "seats/manual.csv",
+      "input_sha256": "a2ecc0b321f5ee54b4513fa5fb2e67fd2297787e23f681bdc6f1489f314ad14a",
+      "lf_sha256": "69f4ae2ff84b148d381d6709b2c3e66a66d2dea07ba15c874815e0d73976dda9"
+    },
+    {
+      "name": "trace/consumers.csv",
+      "input_sha256": "46d5952ee4d12e8d51d644187c6cf3c85c5194bc17aabd48bd9abb6d03a6b258",
+      "lf_sha256": "46d5952ee4d12e8d51d644187c6cf3c85c5194bc17aabd48bd9abb6d03a6b258"
+    },
+    {
+      "name": "trace/line-hashes.json",
+      "input_sha256": "fee4d0668fcc73648e408dfd947748e767fe2246dba2f6c72f54a781834bdcba",
+      "lf_sha256": "fee4d0668fcc73648e408dfd947748e767fe2246dba2f6c72f54a781834bdcba"
+    },
+    {
+      "name": "trace/review.md",
+      "input_sha256": "882defd5d7d06eaa18093548188caa5c98e28dc804d55d71f8d6ec9ed6a78e6b",
+      "lf_sha256": "882defd5d7d06eaa18093548188caa5c98e28dc804d55d71f8d6ec9ed6a78e6b"
+    },
+    {
+      "name": "obligations/obligations.csv",
+      "input_sha256": "589413b75dbe86ec836346bc6b15afd8e07423822a16b89e16bf04869bd96492",
+      "lf_sha256": "589413b75dbe86ec836346bc6b15afd8e07423822a16b89e16bf04869bd96492"
+    },
+    {
+      "name": "obligations/review.md",
+      "input_sha256": "6c312617d30666660d84568b2abb4d3e16006eac566caa798b10a91722f18619",
+      "lf_sha256": "6c312617d30666660d84568b2abb4d3e16006eac566caa798b10a91722f18619"
+    },
+    {
+      "name": "installation/independent.json",
+      "input_sha256": "ecd1f321da5de6b2d52ddbd5f3d5bb79d5b967b3f8436e7b064b5f34e9685df2",
+      "lf_sha256": "ecd1f321da5de6b2d52ddbd5f3d5bb79d5b967b3f8436e7b064b5f34e9685df2"
+    },
+    {
+      "name": "installation/independent.md",
+      "input_sha256": "26ffb16c3992e2a75cb7a1054e781d75ce4d3427ab5c5bddb5aef249a0ea224b",
+      "lf_sha256": "26ffb16c3992e2a75cb7a1054e781d75ce4d3427ab5c5bddb5aef249a0ea224b"
+    }
+  ]
+}
