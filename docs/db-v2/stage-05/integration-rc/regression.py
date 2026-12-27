@@ -13,6 +13,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import andromeda_db2
+
 from reconcile import LAB, require, summary
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ def run(args):
         "Install the wheel before regression",
     )
     require(
-        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc8",
+        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc9",
         "Unexpected SDK",
     )
     out = args.out.resolve()
@@ -198,7 +199,7 @@ def run(args):
         and sum(x["collected"] for x in origins) == output["tests"]["product"]["total"]
         and research_sdk["collected"] == output["tests"]["research"]["total"]
         and all(
-            x["sdk"] == "0.4.0rc8"
+            x["sdk"] == "0.4.0rc9"
             and x["exitstatus"] == 0
             and x["origin"] == "site-packages"
             for x in [*origins, research_sdk]

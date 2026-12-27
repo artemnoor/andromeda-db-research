@@ -18,7 +18,7 @@ def main(name):
     assert (
         importlib.metadata.version("andromeda-db2")
         == andromeda_db2.__version__
-        == "0.4.0rc8"
+        == "0.4.0rc9"
     )
     for filename in (
         "sql/0025_portal.sql",
@@ -35,11 +35,13 @@ def main(name):
         "migrations/versions/0032_registry_order.py",
         "migrations/versions/0033_vocabulary_order.py",
         "migrations/versions/0034_integrity.py",
+        "migrations/versions/0035_taxonomy_order.py",
         "sql/0030_registry_gate.sql",
         "sql/0031_catalog_interval.sql",
         "sql/0032_registry_order.sql",
         "sql/0033_vocabulary_order.sql",
         "sql/0034_integrity.sql",
+        "sql/0035_taxonomy_order.sql",
         "sql/0034_adm_catalog.sql",
     ):
         source = Path("backend/db_v2/andromeda_db2", filename).read_text("utf8")
@@ -57,7 +59,7 @@ def main(name):
             with db.admin() as root:
                 assert root.execute(
                     "SELECT version_num FROM db2_meta.alembic_version_db2"
-                ).fetchone() == ("0034_integrity",)
+                ).fetchone() == ("0035_taxonomy_order",)
             original["probe"](db)
         finally:
             cluster.stop()

@@ -1,0 +1,206 @@
+{
+  "scope": "G/H independent reviewer agent, fresh GitHub clones on shared Windows host, demo only",
+  "commands": [
+    "$branch = 'codex/db2-integration-rc'",
+    "git clone -q --branch $branch https://github.com/artemnoor/andromeda.git product",
+    "git clone -q --branch $branch https://github.com/artemnoor/andromeda-db-research.git research",
+    "$work = (Get-Location).Path",
+    "$env:TEMP=$env:TMP=\"$work/tmp-install\"",
+    "$p=(Resolve-Path product).Path",
+    "$r=(Resolve-Path research).Path",
+    "$rc=\"$r/docs/db-v2/stage-05/integration-rc\"",
+    "$env:ANDROMEDA_DB2_PG_BIN=Split-Path (Get-Command postgres.exe).Source",
+    "$env:PYTHONUTF8='1'",
+    "$env:PYTHONDONTWRITEBYTECODE='1'",
+    "python \"$p/backend/db_v2/install_lab.py\" --research $r --out \"$work/setup\"",
+    "$py=\"$p/backend/.venv/Scripts/python.exe\"",
+    "$run=@('-B',\"$rc/accept.py\",'--product',$p,'--setup',\"$work/setup\")",
+    "& $py @run --step demo --out \"$work/results/demo\""
+  ],
+  "git_checks": [
+    "remote get-url origin",
+    "ls-remote --heads origin refs/heads/codex/db2-integration-rc",
+    "rev-parse HEAD",
+    "branch --show-current",
+    "status --porcelain --untracked-files=all",
+    "rev-parse --is-shallow-repository",
+    "fsck --full --strict --no-progress",
+    "absence of .git/objects/info/alternates and GIT_ALTERNATE_OBJECT_DIRECTORIES"
+  ],
+  "before": [
+    {
+      "clean": true,
+      "shallow": false,
+      "origin_verified": true,
+      "alternates": false,
+      "clone": "product",
+      "timestamp": "2026-12-27T05:45:56.2845677+03:00",
+      "branch": "codex/db2-integration-rc",
+      "fsck_strict": 0,
+      "head": "8545499edd51b33a2c0a8ee8d2ef965503191d97",
+      "remote": "8545499edd51b33a2c0a8ee8d2ef965503191d97"
+    },
+    {
+      "clean": true,
+      "shallow": false,
+      "origin_verified": true,
+      "alternates": false,
+      "clone": "research",
+      "timestamp": "2026-12-27T05:45:58.1567511+03:00",
+      "branch": "codex/db2-integration-rc",
+      "fsck_strict": 0,
+      "head": "0dd6f243e13f9b66bb4f2c7fbd9431ad8012468a",
+      "remote": "0dd6f243e13f9b66bb4f2c7fbd9431ad8012468a"
+    }
+  ],
+  "after": [
+    {
+      "clone": "product",
+      "timestamp": "2026-12-27T05:51:14.2723298+03:00",
+      "clean": true,
+      "head": "8545499edd51b33a2c0a8ee8d2ef965503191d97",
+      "remote": "8545499edd51b33a2c0a8ee8d2ef965503191d97",
+      "shallow": false,
+      "branch": "codex/db2-integration-rc",
+      "origin_verified": true,
+      "fsck_strict": 0,
+      "alternates": false
+    },
+    {
+      "clone": "research",
+      "timestamp": "2026-12-27T05:51:18.8150032+03:00",
+      "clean": true,
+      "head": "0dd6f243e13f9b66bb4f2c7fbd9431ad8012468a",
+      "remote": "0dd6f243e13f9b66bb4f2c7fbd9431ad8012468a",
+      "shallow": false,
+      "branch": "codex/db2-integration-rc",
+      "origin_verified": true,
+      "fsck_strict": 0,
+      "alternates": false
+    }
+  ],
+  "install": {
+    "sdk": "0.4.0rc8",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "seconds": 74.111,
+    "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+    "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510"
+  },
+  "wheel": "andromeda_db2-0.4.0rc8-py3-none-any.whl",
+  "sha256": {
+    "setup/distribution/andromeda_db2-0.4.0rc8-py3-none-any.whl": "41d6b9cbba8077a41acd33e98a231df945d0d43c99e6fe1488c2bd831e35674f",
+    "setup/installation.json": "2e3ad1d4bce73feef2e981576aaafeef4fd81911edecc20620363e892e96e5a1",
+    "results/demo/run.json": "c6532d95c98761ed2e59d823fec2a6f4a2c933deffb72beaa2358237d4031307",
+    "results/demo/demo/after.json": "24d34dfbe13d9dbc11c4c4dfd7196c8d21ead37c9f91509a1fd92bf4245e1c39",
+    "results/demo/demo/applicant.json": "0a1bbafabfc315f65f45f5e1f537fd41faaced0296ddca37e9b3a49ff574fd68",
+    "results/demo/demo/editor.json": "f01ad0e6ee407672ced0963356399cd54f4d8a734c16c90450db69ab791ae485",
+    "results/demo/demo/operations.json": "45c4576a1305d96eaacbcdf84d12a61bf5f87159ff4479db3be33df37e52b13e",
+    "results/demo/demo/restored.json": "9b0b86f378735c0251f1990fb13cdd5f10170dc24ac25bf9a51b40882b6d9190",
+    "results/demo/demo/sources.json": "a5c5aac3bc8c6150c040b7b2d46d4f8400c96a99e9d57ba69db137ea16217df6",
+    "results/demo/demo/table-hashes.json": "953dfd488f22f84b6fa3cd2527db2ac824ba75c86f569de6d2a2cdc7bf2f71ce"
+  },
+  "timings": {
+    "install": {
+      "start": "2026-12-27T05:45:58.1769080+03:00",
+      "end": "2026-12-27T05:47:12.4316859+03:00",
+      "exit": "0"
+    },
+    "demo": {
+      "start": "2026-12-27T05:47:24.1642550+03:00",
+      "end": "2026-12-27T05:51:09.1234997+03:00",
+      "exit": "0"
+    }
+  },
+  "status": "PASS",
+  "execution": "PASS",
+  "operations": "PASS",
+  "revision": "0034_integrity",
+  "cards": 8,
+  "demo_manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f",
+  "browser": {
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "result": "PASS",
+      "forbidden": 0,
+      "pageErrors": 0
+    },
+    "applicant": {
+      "checks": 21,
+      "requests": 202,
+      "result": "PASS",
+      "forbidden": 0,
+      "pageErrors": 0
+    },
+    "editor": {
+      "checks": 27,
+      "requests": 193,
+      "result": "PASS",
+      "forbidden": 0,
+      "pageErrors": 0
+    },
+    "after": {
+      "checks": 8,
+      "requests": 22,
+      "result": "PASS",
+      "forbidden": 0,
+      "pageErrors": 0
+    },
+    "restored": {
+      "checks": 8,
+      "requests": 22,
+      "result": "PASS",
+      "forbidden": 0,
+      "pageErrors": 0
+    }
+  },
+  "checks": 69,
+  "example": {
+    "id": "nn-rpis-2025",
+    "before": "a47b9266-59b1-4e5c-a466-cd160f88ccea",
+    "after": "e17b7b03-cef1-4397-9ca4-b202a37a2556",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A63:CY71",
+    "document": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+  },
+  "recovery": {
+    "tables": 217,
+    "columns_and_rows": "94a778cbaf8261866a1834278110d679cc808aef6d5e45f8b0a718a828ff264e",
+    "verified_seconds_to_answers": 20.924897699966095,
+    "post_backup_absent": 1,
+    "rollback_seconds": 0.25021460000425577,
+    "original_session_rejected": true,
+    "rotated": [
+      "gov.server_session"
+    ],
+    "v1_withdrawal_503": 3
+  },
+  "outage": {
+    "activation_lock": "SHARE ROW EXCLUSIVE",
+    "blocked_seconds": 3.018118800013326,
+    "fresh_checks": {
+      "first_ms": 3.58,
+      "n": 120,
+      "p50_ms": 2.371,
+      "p95_ms": 3.312,
+      "p99_ms": 3.733
+    },
+    "recovery_seconds": 0.49557210004422814,
+    "reservation_read_verified": true,
+    "stale_replies": 0,
+    "stopped_get_503": 3,
+    "stopped_post_503": 1
+  },
+  "resupply": {
+    "release": "e17b7b03-cef1-4397-9ca4-b202a37a2556",
+    "seconds": 8.049732800049242,
+    "sha256": "94a778cbaf8261866a1834278110d679cc808aef6d5e45f8b0a718a828ff264e",
+    "tables": 217,
+    "visible": 7
+  },
+  "http_requests": 840
+}

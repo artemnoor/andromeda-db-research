@@ -427,7 +427,7 @@ def exercise(sandbox, batches):
     start = perf_counter()
     sandbox.init_cluster()
     sandbox.prepare_roles()
-    check(sandbox.migrate() == "0034_integrity", "registration policy")
+    check(sandbox.migrate() == "0035_taxonomy_order", "registration policy")
     sandbox.verify()
     sandbox.provision({OWNER})
     with sandbox.connect() as admin:
@@ -529,7 +529,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc8",
+        and version("andromeda-db2") == "0.4.0rc9",
         "runtime",
     )
     check(

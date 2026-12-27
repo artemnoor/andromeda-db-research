@@ -38,7 +38,7 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc8",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc9",
         "installed RC8 required",
     )
     with tempfile.TemporaryDirectory() as work:
@@ -147,6 +147,7 @@ def verify(product):
                 "0032_registry_order",
                 "0033_vocabulary_order",
                 "0034_integrity",
+                "0035_taxonomy_order",
             ]
         )
         actual = product / PACKAGE
@@ -176,7 +177,7 @@ def verify(product):
             ),
             "models/constraints.py": (
                 "bb683e36703e472d55d28c5f7bbc7b6d079853456cd424bdbf3c5fc9a1c5e535",
-                "625b31950502b0da4b7cd097b09a02ada423ec24f38cb6dfc938ae840836753d",
+                "13e3af98da83763f92fa222138c837df78bc95b9766ce0426084db08d1beaca8",
             ),
             "models/academic.py": (
                 "4f06c80a4ef31311ddba32d46fc7fc60ca39ff7ca71b9dd31f4e985ec8b98ce3",
@@ -196,7 +197,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "0a0648c6b3e4a6a2d90c6286536c7528cbb7e3be95c1850e0e83d1499e480197",
+                "52c9bcb496d26418e182ad5dc31bf1f5ed03700c4e88eedb6ff7404e898edac6",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -234,12 +235,14 @@ def verify(product):
             Path("sql/0032_registry_order.sql"),
             Path("sql/0033_vocabulary_order.sql"),
             Path("sql/0034_integrity.sql"),
+            Path("sql/0035_taxonomy_order.sql"),
             Path("sql/0034_adm_catalog.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
             Path("migrations/versions/0031_catalog_interval.py"),
             Path("migrations/versions/0032_registry_order.py"),
             Path("migrations/versions/0033_vocabulary_order.py"),
             Path("migrations/versions/0034_integrity.py"),
+            Path("migrations/versions/0035_taxonomy_order.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -328,7 +331,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0034_integrity",
+            "head": "0035_taxonomy_order",
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
             "base": SNAPSHOT,
