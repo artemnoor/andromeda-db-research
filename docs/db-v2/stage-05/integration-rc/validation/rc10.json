@@ -1,0 +1,129 @@
+{
+  "product": "ff622afbde15aae7a487615293b9d7473b014064",
+  "development": "Post-fix preflight only. The final acceptance is run independently on published commits.",
+  "migration": "0036_receipt_contract",
+  "wheel": {
+    "builds": 2,
+    "bytes": 3026694,
+    "package_files": 221,
+    "sha256": "986ef00dccb9519d55034c597c31343d83bec2585f28b5b87ebc494871bb00bf",
+    "tooling": {
+      "packaging": "26.3",
+      "setuptools": "80.9.0",
+      "wheel": "0.46.3"
+    },
+    "wheel": "andromeda_db2-0.4.0rc10-py3-none-any.whl"
+  },
+  "expected": {
+    "identities": 1101,
+    "modules": 100,
+    "pinned_sha256": "5db3a1b84688cdc4badef9496637f63525e518d31c4b8db277404d2dd72d7727"
+  },
+  "junit": {
+    "pre36-api": {
+      "file": "pre36-api.xml",
+      "tests": 301,
+      "passed": 301,
+      "failures": 0,
+      "errors": 0,
+      "skips": [],
+      "identities_sha256": "022e8c79961b0cb59e60c04aa8896d321177c11bdc1f21dd715965453c94b72c",
+      "file_sha256": "945ff3a0f28c0974c7f1c8cb1e12668b59b6db4fea40d8e5ba06d4de3bd19890"
+    },
+    "receipt36-after3": {
+      "file": "receipt36-after3.xml",
+      "tests": 88,
+      "passed": 88,
+      "failures": 0,
+      "errors": 0,
+      "skips": [],
+      "identities_sha256": "886f6b7dee2d04d16d9540d89c2c69913499fe9cd4b615b435588a525cdd4776",
+      "file_sha256": "e3fb702119359bf1121818ccf66883f8581bf1a5fc0c8c71db23e753c4589f43"
+    },
+    "pre36-wheel-reverse": {
+      "file": "pre36-wheel-reverse.xml",
+      "tests": 322,
+      "passed": 322,
+      "failures": 0,
+      "errors": 0,
+      "skips": [],
+      "identities_sha256": "c39bebb49c08516d794ab9959e5fb30e425d4f3afdf601419e3b4c87aaac8f28",
+      "file_sha256": "15c23ca9a6f52dfc01efaf7cc8b9b638884600a8bb758eca0a7651bbff7eba70"
+    }
+  },
+  "modules_in_reverse_wheel": 67,
+  "wheel_report_sha256": "ad274a362547c67a60d6bac6867f33b56adefe4331ecf8881c5cff02c2981678",
+  "reconciliation": {
+    "tables": 217,
+    "columns": 1764,
+    "components": 101,
+    "sdk_cases": 43,
+    "anchors": 103,
+    "sessions": 4,
+    "ob08": "partial",
+    "ob23": "partial",
+    "pg_cases": 7,
+    "unchanged": 86,
+    "remapped": 97
+  },
+  "etu": {
+    "old_gate": 219,
+    "observed": [
+      220,
+      220
+    ],
+    "verified_core": 217,
+    "extensions": [
+      "ext.ext_etu_fees_v1",
+      "ext.ext_etu_places_v1",
+      "ext.ext_etu_plan_v1"
+    ],
+    "source_sha256": [
+      "e592b278c11a07edc2659d75ee216484c6839d5668fb45590f091f4a8a2b116a",
+      "c223b19cfdf224f45dd309fb7def91f2705fbb60df7dfa5f4025e98267d6ad30"
+    ]
+  },
+  "sha256": {
+    "pre36c-etu": "82895a5914b7d72dee0f577d02e9e85899afca37a20dae55a920855365dc1f97",
+    "pre36b-etu": "d7b62abf25045119c3257ebd6d09ab6b5898fa757d8690b0fc82b963656ec596",
+    "pre36-check": "2a8d7ed52eae943756d4254137cd70c3f0f509b918554c1fe3ec0c914c0b6bbf",
+    "pre36-references": "64363518dddb84856d9078b08fbac40c5e25d5356b099d06b32633c2f609f261",
+    "pre36b-rc2_scope": "62a6e100a3f88c2e312c5c6063fedcb99d961615b51cf7a99c9ba83802b9d2d7",
+    "pre36-postgres": "a1751cd4fd9a73ae8dda3e8e114358fbfc3efbc4787a58674181a5fa6e224ebe",
+    "pre36-implementation": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46"
+  },
+  "upgrades": {
+    "0023_adm_disclosure": {
+      "sha256": "b945c5b9b04566463a394c78b603c54c3c1908fe3a0bc69c294ee98aacf230d1",
+      "source_sdk": "0.3.0.dev10",
+      "commit": "2ce3966f9b9c5c44b888082d667a570022b84d96",
+      "seconds": [
+        29.455,
+        37.303,
+        19.545,
+        12.963,
+        12.569,
+        24.646,
+        11.575,
+        11.211
+      ],
+      "passed": 8
+    },
+    "0024_curriculum": {
+      "sha256": "fe4eb2cd97244a57134163c8ca2f9f0cf012c411cc03c7b8dfcd3d4c5e94ddd4",
+      "source_sdk": "0.3.0.dev11",
+      "commit": "a7c11392fc5bf749ede102a0c50358064ba52855",
+      "seconds": [
+        23.054,
+        35.968,
+        19.213,
+        12.492,
+        12.086,
+        23.275,
+        10.899,
+        10.753
+      ],
+      "passed": 8
+    }
+  }
+}

@@ -427,7 +427,7 @@ def exercise(sandbox, batches):
     start = perf_counter()
     sandbox.init_cluster()
     sandbox.prepare_roles()
-    check(sandbox.migrate() == "0035_taxonomy_order", "registration policy")
+    check(sandbox.migrate() == "0036_receipt_contract", "registration policy")
     sandbox.verify()
     sandbox.provision({OWNER})
     with sandbox.connect() as admin:
@@ -475,6 +475,14 @@ def exercise(sandbox, batches):
         )
         after = snapshot(sandbox)
         check(before["tables"] == after["tables"], "changed tables")
+        core = json.loads((HERE.parents[1] / "tables.json").read_bytes())
+        typed = {f"ext.{item.kind}_v{item.version}" for item in CONTRACTS.values()}
+        check(
+            len(core) == len(set(core)) == 217
+            and len(typed) == 3
+            and set(after["tables"]) == set(core) | typed,
+            "unexpected core or extension table set",
+        )
         for row in rows:
             key = row["id"]
             answer = public.program(key)
@@ -500,6 +508,7 @@ def exercise(sandbox, batches):
                 "answer_sha256": digest({key: public.program(key) for key in history}),
                 "history_equal": len(history),
                 "unchanged_tables": after["count"],
+                "extension_tables": sorted(typed),
                 "tables_sha256": after["sha256"],
                 "replayed": True,
                 "delivery_seconds": installed - start,
@@ -529,7 +538,7 @@ def main():
     args = parser.parse_args()
     check(
         os.environ.get("ANDROMEDA_DB2_PG_BIN")
-        and version("andromeda-db2") == "0.4.0rc9",
+        and version("andromeda-db2") == "0.4.0rc10",
         "runtime",
     )
     check(

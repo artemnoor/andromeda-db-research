@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC8 delta."""
+"""Replay the preserved field review at its own revision and verify the RC10 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc9",
-        "installed RC8 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc10",
+        "installed RC10 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -148,6 +148,7 @@ def verify(product):
                 "0033_vocabulary_order",
                 "0034_integrity",
                 "0035_taxonomy_order",
+                "0036_receipt_contract",
             ]
         )
         actual = product / PACKAGE
@@ -163,6 +164,18 @@ def verify(product):
             "ORM drift",
         )
         revised = {
+            "models/identity.py": (
+                "6d68634fc07a1cc3db90b8845e687e5d0ce9568c6d1b46a77dac97efb430f0c7",
+                "bf53bdf4a64cf59037cb2e5acd077e347c6637fff76c90f1e2c46576b4897e0d",
+            ),
+            "adm/reference/place_aggregation.py": (
+                "65fc5759dd51c733eb839b9cebbd2296528fec32bbe711c1b85c449a6affac58",
+                "eaa6047e10a472e8530f238f9f4201d5578ceb38f84669c7c6a25564fb6e91d0",
+            ),
+            "adm/reference/proof.py": (
+                "c40e170ac77f8a657431b23560237a25085d5ad001a9b6c16afec52ddf87047f",
+                "c791d16f636839f20df6c3e8988595c71836be790c2febc40c5538241c5d2045",
+            ),
             "adapters/bmstu.py": (
                 "df7261912be801de2ad90425b0ab92285c2ed2d8c36247c74530af1ccc224b47",
                 "eb3147bd866da2a165873fc3b46f5ed86fcb76b150c163c80a1a4beea72028b1",
@@ -173,7 +186,7 @@ def verify(product):
             ),
             "adm/engine.py": (
                 "a2b17643dda917075d9e247d544d90a6a5090faeddacc9fe02a4dce85712a58e",
-                "162c394f054b14a98643306f7435327df7b11352e9d37b6647b16b36812df326",
+                "3d3c967c5e5b59258d4aa873a23afcc9ed48c181d4be31e9b258dd30a2649e68",
             ),
             "models/constraints.py": (
                 "bb683e36703e472d55d28c5f7bbc7b6d079853456cd424bdbf3c5fc9a1c5e535",
@@ -197,7 +210,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "52c9bcb496d26418e182ad5dc31bf1f5ed03700c4e88eedb6ff7404e898edac6",
+                "6aeecaa842693177a15f5a406d39a9c2d6c98a9c5dd99e374da3a1415c3ff0b5",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -236,6 +249,9 @@ def verify(product):
             Path("sql/0033_vocabulary_order.sql"),
             Path("sql/0034_integrity.sql"),
             Path("sql/0035_taxonomy_order.sql"),
+            Path("sql/0036_receipts.sql"),
+            Path("sql/0036_validation.sql"),
+            Path("receipts.py"),
             Path("sql/0034_adm_catalog.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
             Path("migrations/versions/0031_catalog_interval.py"),
@@ -243,6 +259,7 @@ def verify(product):
             Path("migrations/versions/0033_vocabulary_order.py"),
             Path("migrations/versions/0034_integrity.py"),
             Path("migrations/versions/0035_taxonomy_order.py"),
+            Path("migrations/versions/0036_receipt_contract.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -331,7 +348,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0035_taxonomy_order",
+            "head": "0036_receipt_contract",
             "registry_witness": "ext.pre_registry_usage",
             "taxonomy_witness": "cls.taxonomy_build",
             "base": SNAPSHOT,

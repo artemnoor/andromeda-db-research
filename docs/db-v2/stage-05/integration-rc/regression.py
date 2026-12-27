@@ -26,7 +26,7 @@ def run(args):
         "Install the wheel before regression",
     )
     require(
-        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc9",
+        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc10",
         "Unexpected SDK",
     )
     out = args.out.resolve()
@@ -199,7 +199,7 @@ def run(args):
         and sum(x["collected"] for x in origins) == output["tests"]["product"]["total"]
         and research_sdk["collected"] == output["tests"]["research"]["total"]
         and all(
-            x["sdk"] == "0.4.0rc9"
+            x["sdk"] == "0.4.0rc10"
             and x["exitstatus"] == 0
             and x["origin"] == "site-packages"
             for x in [*origins, research_sdk]

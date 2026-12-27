@@ -296,7 +296,7 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0035_taxonomy_order"
+                    data["head"] == "0036_receipt_contract"
                     and data["audit"]["installed_tables"] == 217
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
@@ -307,7 +307,7 @@ class Acceptance:
                     }
                     and data["registry_witness"] == "ext.pre_registry_usage"
                     and data["taxonomy_witness"] == "cls.taxonomy_build"
-                    and len(data["added"]) == 17,
+                    and len(data["added"]) == 21,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -327,6 +327,8 @@ class Acceptance:
             if label == "adm-controls":
                 need(
                     data["with_and_without_proof"] == 114
+                    and data["ap29_negative"]
+                    == {"omitted": "indeterminate", "wrong": "indeterminate"}
                     and data["schema_matches"]
                     and data["synthetic_scores"] == 4995,
                     "ADM control sample changed",
@@ -381,7 +383,7 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0035_taxonomy_order"
+            and data["revision"] == "0036_receipt_contract"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
             and data["recovery"]["tables"] == data["resupply"]["tables"] == 217
@@ -613,7 +615,7 @@ class Acceptance:
         current = RC / "parity/offer_identity.py"
         need(
             preserved.count("0028_offer_identity") == 1
-            and preserved.replace("0028_offer_identity", "0035_taxonomy_order")
+            and preserved.replace("0028_offer_identity", "0036_receipt_contract")
             == current.read_text(encoding="utf-8"),
             "Independent checks may only update the version assertion",
         )
@@ -642,7 +644,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0035_taxonomy_order", *controls]
+                for x in ["160012", "Head 0036_receipt_contract", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -694,7 +696,7 @@ class Acceptance:
         need(
             report["tables"] == 217
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 97
+            and report["modules"] == 100
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -958,8 +960,8 @@ class Acceptance:
                 wheel.read("andromeda_db2/models/schema-contract.json")
             )
             need(
-                self.info["sdk"] == "0.4.0rc9"
-                and contract["migration_chain"][-1] == "0035_taxonomy_order",
+                self.info["sdk"] == "0.4.0rc10"
+                and contract["migration_chain"][-1] == "0036_receipt_contract",
                 "Unexpected external update SDK or migration",
             )
         self.run(
@@ -1136,11 +1138,14 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0035_taxonomy_order"
+            and visits["schema"] == "0036_receipt_contract"
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(
-                r["unchanged_tables"] == 219 and r["replayed"]
+                r["unchanged_tables"] == 220
+                and r["replayed"]
+                and r["extension_tables"]
+                == ["ext.ext_etu_fees_v1", "ext.ext_etu_places_v1", "ext.ext_etu_plan_v1"]
                 for r in visits["releases"]
             ),
             "Incomplete extension registration or replay",

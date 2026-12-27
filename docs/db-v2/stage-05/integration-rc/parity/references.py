@@ -23,10 +23,14 @@ RELOCATED = {
     CLASSIFY + "L345-L375": "L345-L376",
     # The identifier of the classifier check moved by one import line.
     "P/backend/db_v2/tests/test_m3_academic.py#L134": "L135",
-    # Preserve query aliases when context validation fails (0034).
-    SEATS + "L81-L85": "L81-L89",
-    SEATS + "L99-L108": "L103-L112",
-    SEATS + "L105-L135": "L109-L139",
+    # RC10 applies proof and query scoping to both implicit and explicit filters.
+    "P/backend/db_v2/andromeda_db2/adm/reference/place_aggregation.py#L61-L67": "L60-L72",
+    "P/backend/db_v2/andromeda_db2/adm/reference/proof.py#L124-L151": "L131-L196",
+    "P/backend/db_v2/andromeda_db2/adm/reference/proof.py#L168-L177": "L199-L209",
+    # Preserve query aliases (0034), validate completeness and coverage (RC10).
+    SEATS + "L81-L85": "L75-L105",
+    SEATS + "L99-L108": "L107-L121",
+    SEATS + "L105-L135": "L113-L155",
     "P/backend/db_v2/tests/test_0513_extensions.py#L149": "L150",
     ADM_TEST + "L78": "L79",
     ADM_TEST + "L95": "L96",
@@ -94,7 +98,7 @@ def assess(product):
                 }
             visited.add(key)
     check(visited == expected.keys() and anchors.keys() == RELOCATED.keys(), "anchors")
-    check(len(delta) == 93, "unexpected_remap")
+    check(len(delta) == 97, "unexpected_remap")
     return {
         "baseline_cases": ncases,
         "reviewed_fields": len(visited),

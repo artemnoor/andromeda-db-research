@@ -1,0 +1,386 @@
+{
+  "organization_ref.legacy": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "organization_ref.match": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "organization_ref.conflict": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "organization_ref.allocation_only": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "organization_ref.unknown": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "organization_ref.alloc_conflict": {
+    "before": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ]
+    },
+    "after": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "stage_ref.legacy": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "stage_ref.match": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "stage_ref.conflict": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "stage_ref.allocation_only": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "stage_ref.unknown": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "stage_ref.alloc_conflict": {
+    "before": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ]
+    },
+    "after": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "study_form.legacy": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "study_form.match": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "study_form.conflict": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "study_form.allocation_only": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "study_form.unknown": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "study_form.alloc_conflict": {
+    "before": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ]
+    },
+    "after": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "level_ref.legacy": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "level_ref.match": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": [],
+      "missing": []
+    }
+  },
+  "level_ref.conflict": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "level_ref.allocation_only": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "level_ref.unknown": {
+    "before": {
+      "outcome": "exact",
+      "value": 11,
+      "reasons": []
+    },
+    "after": {
+      "outcome": "indeterminate",
+      "value": null,
+      "reasons": [
+        "completeness_proof_scope_mismatch"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  },
+  "level_ref.alloc_conflict": {
+    "before": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ]
+    },
+    "after": {
+      "outcome": "not_applicable",
+      "value": null,
+      "reasons": [
+        "no_matching_allocation"
+      ],
+      "missing": [
+        "p"
+      ]
+    }
+  }
+}
