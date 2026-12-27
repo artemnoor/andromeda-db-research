@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC5 delta."""
+"""Replay the preserved field review at its own revision and verify the RC6 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc5",
-        "installed RC5 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc6",
+        "installed RC6 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -144,6 +144,7 @@ def verify(product):
                 "0029_catalog_coherence",
                 "0030_registry_gate",
                 "0031_catalog_interval",
+                "0032_registry_order",
             ]
         )
         actual = product / PACKAGE
@@ -168,7 +169,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "05d5346328ccebc5c34db23ff690e9effdd807ff16aaa590cb54db80ba471ec7",
+                "ec0d5ebf86e0d6518deddd2e7a7a4fc6a9fcebdc682e9ca968dcd01af2890396",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -203,8 +204,10 @@ def verify(product):
         added = {
             Path("sql/0030_registry_gate.sql"),
             Path("sql/0031_catalog_interval.sql"),
+            Path("sql/0032_registry_order.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
             Path("migrations/versions/0031_catalog_interval.py"),
+            Path("migrations/versions/0032_registry_order.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -293,7 +296,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0031_catalog_interval",
+            "head": "0032_registry_order",
             "registry_witness": "ext.pre_registry_usage",
             "base": SNAPSHOT,
             "research_base": BASE_RESEARCH,

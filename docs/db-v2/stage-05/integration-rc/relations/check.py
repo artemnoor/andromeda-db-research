@@ -399,7 +399,7 @@ def laboratory():
             box.init_cluster()
             box.prepare_roles()
             head = box.migrate()
-            need(head == "0031_catalog_interval", "registration policy")
+            need(head == "0032_registry_order", "registration policy")
             owners = [str(uuid4()), str(uuid4())]
             box.provision(owners)
             with box.connect() as admin:

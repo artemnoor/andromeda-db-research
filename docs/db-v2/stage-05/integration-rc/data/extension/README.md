@@ -10,7 +10,7 @@
 $ext = "research/docs/db-v2/stage-05/integration-rc/data/extension"
 python -m venv museum-env
 $py = 'museum-env/Scripts/python.exe'
-$wheel = Get-Item 'wheel/andromeda_db2-0.4.0rc5-*.whl'
+$wheel = Get-Item 'wheel/andromeda_db2-0.4.0rc6-*.whl'
 & $py -m pip install $wheel.FullName "pytest==9.2.0"
 & $py -m andromeda_db2.extensions check --complete "$ext/contracts"
 & $py -m andromeda_db2.extensions compile --complete --transaction "$ext/contracts" -o museum.sql

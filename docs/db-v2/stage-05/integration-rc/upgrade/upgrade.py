@@ -25,7 +25,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 HERE = Path(__file__).resolve().parent
-HEAD = "0031_catalog_interval"
+HEAD = "0032_registry_order"
 ROLES = ("reader", "editor", "importer", "reviewer")
 sys.path.insert(0, str(HERE.parent))
 from load import load, owner, prepare
@@ -168,8 +168,10 @@ class Trial:
                     package / "sql/0029_catalog_coherence.sql",
                     package / "migrations/versions/0030_registry_gate.py",
                     package / "migrations/versions/0031_catalog_interval.py",
+                    package / "migrations/versions/0032_registry_order.py",
                     package / "sql/0030_registry_gate.sql",
                     package / "sql/0031_catalog_interval.sql",
+                    package / "sql/0032_registry_order.sql",
                     package / "models/extension.py",
                     package / "resolution.py",
                     package / "extensions/registry.py",

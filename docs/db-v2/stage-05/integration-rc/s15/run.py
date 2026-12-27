@@ -37,6 +37,7 @@ import pilot
 OPS = ["card"] * 3 + ["compare"] * 2 + ["fts"] * 2 + ["substring", "aggregate", "transaction"]
 LIMITS = {"card": 300, "compare": 800, "fts": 500, "substring": 500}
 CLIENTS = 32
+RECOVERY_KEYS = ("timeout", "disconnect", "fast_restart")
 
 
 def now():
@@ -342,7 +343,7 @@ def recovery(db, size, phases):
         with db.connect(autocommit=True) as check:
             results = [pilot.perform(check, i, size, 20) for i in range(9)]
             outcomes.append(ok and integrity(check, phases) and all(v for _, v in results))
-    return dict(zip(["timeout", "disconnect", "fast_restart"], outcomes))
+    return dict(zip(RECOVERY_KEYS, outcomes, strict=True))
 
 
 def measure(db, profile, size, rate, folder):
@@ -458,7 +459,16 @@ def cell(out, profile, size, rate, repeat):
     return dict(name=name, started=plan["start"], sha256=sums, **read(folder / "result.json"))
 
 
-def report(profile, results):
+def recovery_ok(data, expected):
+    probes = data.get("recovery")
+    return (
+        isinstance(probes, dict)
+        and probes.keys() == set(expected)
+        and all(value is True for value in probes.values())
+    )
+
+
+def report(profile, results, *, recovery_keys=RECOVERY_KEYS):
     if profile["mode"] == "full":
         expected = {
             (n, size, rate)
@@ -499,7 +509,7 @@ def report(profile, results):
             s15.append(name)
             s16.append(name + "-baseline")
         if "step" in data:
-            if data["step"]["failures"] or not all(data["recovery"].values()):
+            if data["step"]["failures"] or not recovery_ok(data, recovery_keys):
                 s16.append(name)
             compare(name + "-step", window, data["step"])
         if size in (10, 100):

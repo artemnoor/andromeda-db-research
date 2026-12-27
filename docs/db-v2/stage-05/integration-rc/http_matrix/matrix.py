@@ -359,6 +359,7 @@ def settings(full, workers=1, paired=False):
 
 
 FILES = ("plan.json", "result.json", "resources.json.gz", "requests.csv.gz")
+RECOVERY_KEYS = ("refuse_read", "refuse_publish", "retry_replay_history")
 
 
 def checkpoint(folder, params):
@@ -387,8 +388,8 @@ def failures(cells):
                 }
         if not data["integrity"]:
             cell["integrity"] = False
-        if not all(data.get("recovery", {}).values()):
-            cell["recovery"] = data["recovery"]
+        if "step" in data and not controls.recovery_ok(data, RECOVERY_KEYS):
+            cell["recovery"] = data.get("recovery")
         if cell:
             issues[data["name"]] = cell
     return issues
@@ -405,7 +406,7 @@ def report(profile, results):
     for key, data in results.items():
         warm = dict(data["warmup"], semantic_mismatches=int(bool(data["warmup"]["failures"])))
         prepared[key] = dict(data, warmup=warm)
-    result = controls.report(profile, prepared)
+    result = controls.report(profile, prepared, recovery_keys=RECOVERY_KEYS)
     result["source"] = "Synthetic seed, real HTTP v2 application and PostgreSQL"
     result["cells"] = list(results.values())
     return result

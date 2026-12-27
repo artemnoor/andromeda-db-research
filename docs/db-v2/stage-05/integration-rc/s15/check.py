@@ -8,6 +8,9 @@ from unittest.mock import MagicMock, Mock, patch
 import run
 
 
+RECOVERY = dict.fromkeys(("timeout", "disconnect", "fast_restart"), True)
+
+
 def window(ms=1):
     return run.summarize(
         [(i, op, 0, ms, ms, True, "", True) for i, op in enumerate(run.OPS)], 1, 10
@@ -54,12 +57,25 @@ class Control(TestCase):
                         "integrity": True,
                     }
                     if size > 1 and rate == 100:
-                        item.update(step=window(2), recovery={"timeout": True})
+                        item.update(step=window(2), recovery=RECOVERY.copy())
                     results[key] = item
         profile = {"mode": "full"}
         valid = run.report(profile, results)
         self.assertEqual(len(valid["p95_ratios"]), 51)
         self.assertEqual(valid["status"], "PASS")
+        probe = results[1, 10, 100]
+        for key in RECOVERY:
+            for value in (None, 1, "false"):
+                with self.subTest(key=key, value=value):
+                    probe["recovery"] = RECOVERY.copy()
+                    if value is None:
+                        del probe["recovery"][key]
+                    else:
+                        probe["recovery"][key] = value
+                    incomplete = run.report(profile, results)
+                    self.assertEqual(incomplete["status"], "FAIL")
+                    self.assertEqual(incomplete["s16_failures"], ["(1, 10, 100)"])
+        probe["recovery"] = RECOVERY.copy()
         item = results[3, 100, 100]
         item["step"] = window(2.001)
         item["recovery"]["timeout"] = False
@@ -80,7 +96,7 @@ class Control(TestCase):
         item["recovery"] = {}
         with self.assertRaises(ValueError):
             run.report(profile, results)
-        item["recovery"] = {"timeout": True}
+        item["recovery"] = RECOVERY.copy()
         results.pop((2, 10, 20))
         with self.assertRaises(ValueError):
             run.report(profile, results)

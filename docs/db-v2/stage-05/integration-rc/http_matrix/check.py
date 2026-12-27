@@ -9,6 +9,9 @@ import matrix
 from traffic import OPS, Oracle, Problem
 
 
+RECOVERY = dict.fromkeys(("refuse_read", "refuse_publish", "retry_replay_history"), True)
+
+
 def phase(ms=1):
     rows = [(i, op, 0, ms * 1000, "", 0, 1, True) for i, op in enumerate(OPS)]
     return matrix.summarize(rows, 1, [{"error": ""}], 10)
@@ -71,14 +74,28 @@ class Tests(unittest.TestCase):
                         "warmup": phase(),
                     }
                     if rate == 100 and size > 1:
-                        item.update(step=phase(2), recovery={"retry": True})
+                        item.update(step=phase(2), recovery=RECOVERY.copy())
                     results[key] = item
         profile = {"mode": "full"}
         valid = matrix.report(profile, results)
         self.assertEqual(valid["status"], "PASS")
+        probe = results[1, 10, 100]
+        for key in RECOVERY:
+            for value in (None, 1, "false"):
+                with self.subTest(key=key, value=value):
+                    probe["recovery"] = RECOVERY.copy()
+                    if value is None:
+                        del probe["recovery"][key]
+                    else:
+                        probe["recovery"][key] = value
+                    incomplete = matrix.report(profile, results)
+                    self.assertEqual(incomplete["status"], "FAIL")
+                    self.assertEqual(incomplete["s16_failures"], ["(1, 10, 100)"])
+                    self.assertIn(probe["name"], matrix.failures(results.values()))
+        probe["recovery"] = RECOVERY.copy()
         self.assertEqual(len(valid["p95_ratios"]), 51)
         results[1, 10, 100]["step"] = phase(2.001)
-        results[1, 10, 100]["recovery"]["retry"] = False
+        results[1, 10, 100]["recovery"]["retry_replay_history"] = False
         results[2, 1, 500]["warmup"]["failures"] = ["publication"]
         results[3, 100, 500]["window"] = phase(301)
         failed = matrix.report(profile, results)
@@ -99,7 +116,7 @@ class Tests(unittest.TestCase):
                 "window": phase(),
                 "warmup": phase(),
                 "integrity": True,
-                "recovery": {"retry": True},
+                "recovery": RECOVERY.copy(),
                 "step": phase(),
             }
             for size in (1, 10)

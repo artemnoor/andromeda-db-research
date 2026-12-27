@@ -23,9 +23,9 @@ def verify(path, revision, version):
     report = json.loads(path.read_bytes())
     assert (
         report["source_revision"] == revision
-        and report["target_revision"] == "0031_catalog_interval"
+        and report["target_revision"] == "0032_registry_order"
     )
-    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc5"
+    assert report["status"] == "PASS" and report["sdk"] == "0.4.0rc6"
     steps = report["observations"]
     assert len(steps) == 8 and all(
         s["expected"] and s["passed"] and s["seconds"] > 0 for s in steps
@@ -65,7 +65,7 @@ def verify(path, revision, version):
     assert upgrade["added"]["ext.pre_registry_usage"][0] > 0
     union = {**base["tables"], **upgrade["added"]}
     assert fingerprint(union) == updated["sha256"]
-    assert updated["schema"] == shadow["schema"] == "0031_catalog_interval"
+    assert updated["schema"] == shadow["schema"] == "0032_registry_order"
     assert updated["tables"] == shadow["tables"] == len(union)
     assert catalog["comparison"] == shadow and updated["sha256"] != shadow["sha256"]
     assert catalog["catalog"]["v1_records"] == 17936

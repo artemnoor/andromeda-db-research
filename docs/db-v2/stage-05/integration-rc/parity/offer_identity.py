@@ -37,7 +37,7 @@ def probe(db):
             "select version_num from db2_meta.alembic_version_db2"
         ).fetchone()[0]
         print("Head", head)
-        assert head == "0031_catalog_interval"
+        assert head == "0032_registry_order"
     lab = Lab(db)
     base = lab.install()
     row = sample("first", "fresh")
