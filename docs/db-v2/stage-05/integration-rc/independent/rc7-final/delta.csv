@@ -1,0 +1,43 @@
+attribute,field,scope6,rc7,product_path,line,limit
+ATT-018-03,adm.campaign.campaign_kind,partial,partial,backend/db_v2/andromeda_db2/sql/0018_schema.sql,9,main и additional. Целевой приём как отдельный вид кампании не представлен.
+ATT-039-04,cur.curriculum_plan.title,partial,partial,backend/db_v2/andromeda_db2/sql/0027_academic.sql,14,Название и локатор необязательны в наблюдении редакции.
+ATT-039-05,cur.curriculum_plan.status,partial,partial,backend/db_v2/andromeda_db2/sql/0024_curriculum.sql,64,Полнота разбора не определяет архивирование и действие редакции.
+ATT-040-07,cur.curriculum_revision.status,partial,partial,backend/db_v2/andromeda_db2/sql/0024_curriculum.sql,64,Полнота разбора не определяет архивирование и действие редакции.
+ATT-047-03,cur.choice_group.name,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_academic.sql,53,Название и координата для наблюдаемой группы. При отсутствии используется ключ.
+ATT-054-06,cls.classification_result.run_ref,partial,partial,backend/db_v2/andromeda_db2/sql/0027_academic.sql,117,У классификации может не быть строки связи с запуском.
+ATT-054-09,cls.classification_result.created_at,partial,partial,backend/db_v2/andromeda_db2/sql/0027_academic.sql,105,Метки времени запуска не устанавливают время отдельного результата.
+ATT-057-01,prv.document.issuer_ref,partial,partial,backend/db_v2/andromeda_db2/sql/0001_foundation.sql,862,Издатель может быть неизвестен.
+ATT-063-05,prv.contradiction.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,73,Признак противоречия и история процедуры без отдельного устаревания.
+ATT-063-08,prv.contradiction.detected_at,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,76,Время регистрации ревизии без исходного момента обнаружения.
+ATT-065-07,prv.source_priority_policy.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,204,Применимость по дате и версии без отдельного черновика и архива.
+ATT-066-01,prv.resolution_task.issue_code,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,71,Итог и пояснение относятся к предложению. Отдельного кода и описания задачи нет.
+ATT-066-04,prv.resolution_task.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,98,Применение завершает процедуру. Возврат допускает доработку.
+ATT-066-05,prv.resolution_task.priority,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,56,Приоритет обработки P1–P4 отдельно от приоритета источника.
+ATT-066-06,prv.resolution_task.summary,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,70,Итог и пояснение относятся к предложению. Отдельного кода и описания задачи нет.
+ATT-069-01,car.career_test.test_key,partial,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,4,Семейство discover с названием и назначением.
+ATT-069-02,car.career_test.name,partial,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,5,Семейство discover с названием и назначением.
+ATT-069-03,car.career_test.purpose,partial,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,6,Семейство discover с названием и назначением.
+ATT-070-01,car.career_test_version.test_ref,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,10,"Версия теста и ссылка на семейство. Есть активная и архивная версии по схеме, без черновика."
+ATT-070-02,car.career_test_version.version_label,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,9,"Версия теста и ссылка на семейство. Есть активная и архивная версии по схеме, без черновика."
+ATT-070-07,car.career_test_version.status,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,15,"Версия теста и ссылка на семейство. Есть активная и архивная версии по схеме, без черновика."
+ATT-071-01,car.test_question.test_version_ref,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,18,Вопрос адресован версии.
+ATT-073-01,car.test_attempt.test_version_ref,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,68,Указана версия пересчёта. replay_only не подтверждает исходную анкету.
+ATT-073-03,car.test_attempt.started_at,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,71,Метка браузера или явно неизвестное время с причиной.
+ATT-073-06,car.test_attempt.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_career.sql,66,Сохраняются только добровольные успешные снимки. start_status оценивает часы.
+ATT-074-01,car.test_result.run_ref,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,76,Одна анонимная попытка на сохранение.
+ATT-074-04,car.test_result.computed_at,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,77,Отдельные времена серверного пересчёта и подготовки позиций.
+ATT-074-05,car.test_result.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_career.sql,75,Сохраняются только добровольные успешные снимки. start_status оценивает часы.
+ATT-075-01,car.recommendation_algorithm.algorithm_key,partial,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,13,Ключ и описание алгоритма у версии анкеты.
+ATT-075-03,car.recommendation_algorithm.description,partial,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,14,Ключ и описание алгоритма у версии анкеты.
+ATT-076-01,car.recommendation.test_result_ref,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,84,Ранг в результате с внешним ключом.
+ATT-076-09,car.recommendation.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_career.sql,89,Теперь явно preliminary. Жизненного цикла активной рекомендации реализации нет.
+ATT-076-10,car.recommendation.created_at,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_career.sql,78,Отдельные времена серверного пересчёта и подготовки позиций.
+ATT-083-01,gov.editorial_proposal.proposal_type,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,65,Два вида изменения в процедуре сверки.
+ATT-083-04,gov.editorial_proposal.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,98,Возврат и одобрение. Нет отдельного отклонения и воздержания.
+ATT-084-03,gov.proposal_revision.diff_payload,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,74,Выбранный дайджест и основание. Нет произвольной замены значения.
+ATT-084-06,gov.proposal_revision.status,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,98,Возврат и одобрение. Нет отдельного отклонения и воздержания.
+ATT-085-03,gov.editorial_review.review_kind,gap,scoped,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,105,Проверка фактов или редакторская проверка.
+ATT-085-04,gov.editorial_review.verdict,partial,partial,backend/db_v2/andromeda_db2/sql/0027_resolution.sql,98,Возврат и одобрение. Нет отдельного отклонения и воздержания.
+ATT-086-02,gov.editorial_decision.target_refs,partial,partial,backend/db_v2/andromeda_db2/sql/0012_decision.sql,79,Общий вызов допускает пустой набор целей. Отдельная проверка применения в 0027_decisions.sql.
+ATT-089-01,gov.retention_policy.policy_key,partial,partial,backend/db_v2/andromeda_db2/sql/0026_compat.sql,60,Ключ версии без отдельного ключа семейства политик.
+ATT-092-01,pub.publication_event.target_ref,partial,partial,backend/db_v2/andromeda_db2/sql/0005_publication.sql,286,Ссылки на выпуск и активацию допускают NULL. Условие записи проверять для конкретного пути.

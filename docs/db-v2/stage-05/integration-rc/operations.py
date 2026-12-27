@@ -156,8 +156,35 @@ def exercise_browser(s, args, evaluations):
             data["result"] == "PASS" and data["forbidden"] == data["pageErrors"] == 0,
             "UI " + label,
         )
+        org, year = ("spb", "2026") if label == "sources" else ("nn", "2025")
+        filters = data.get("filters", [])
+        expected = [("organization", org), ("year", year)]
+        if label == "sources":
+            expected.extend([("pair", "organization"), ("pair", "year")])
+        need(
+            [(row["field"], row["value"]) for row in filters] == expected
+            and all(
+                row["stage"] == "complete"
+                and type(row["count"]) is int
+                and row["count"] > 0
+                for row in filters
+            )
+            and filters[1]["count"] <= filters[0]["count"]
+            and (
+                label != "sources"
+                or (
+                    "rapid-filters" in data["checks"]
+                    and all(
+                        row["count"] == (5 if "full" in flags else 1)
+                        for row in filters[1:]
+                    )
+                )
+            ),
+            "Missing or inconsistent displayed filter result for " + label,
+        )
         report[label] = {
             "checks": data["checks"],
+            "filters": filters,
             "requests": len(data["requests"]),
             "exam_rows": data.get("examRows"),
             "page_errors": data["pageErrors"],

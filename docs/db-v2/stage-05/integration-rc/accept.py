@@ -904,7 +904,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 332,
+                and data["numTotalTests"] == data["numPassedTests"] >= 336,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
