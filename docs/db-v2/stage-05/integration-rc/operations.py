@@ -22,7 +22,7 @@ from andromeda_db2.sandbox.runtime import application, browser
 from api.pdf_live import verify_and_withdraw
 from api.seat_controls import check_seats, check_withdrawn
 from equivalence import compare
-from load import load
+from load import load, owner
 from timing import measure, stats
 
 LIST = "/api/v2/programs"
@@ -30,7 +30,9 @@ KEY = "nn-rpis-2025"
 REMOVED = "nn-rpis-2024"
 CARD, OLD = (LIST + "/" + k for k in (KEY, REMOVED))
 V1 = "/api/v1/programs?limit=1"
-NOTE = "Для сверки учебного плана используйте лист «План», строки 63–71."
+NOTE = (
+    "Для сверки трёх групп выбора Б1.В.ДВ.01–03 используйте лист «План», строки 62–72."
+)
 
 
 def sha(item):
@@ -156,6 +158,37 @@ def exercise_browser(s, args, evaluations):
             data["result"] == "PASS" and data["forbidden"] == data["pageErrors"] == 0,
             "UI " + label,
         )
+        if label == "editor":
+            need(
+                {
+                    "other-reader-conflict",
+                    "competing-correction",
+                    "restore-conflict",
+                    "reset-history",
+                    "other-editor-withdrawal",
+                    "history-after-withdrawal",
+                }
+                <= set(data["checks"])
+                and [
+                    row["status"]
+                    for row in data["requests"]
+                    if row["path"] == OLD + "/publish"
+                ]
+                == [409]
+                and [
+                    row["status"]
+                    for row in data["requests"]
+                    if row["path"] == CARD + "/publish"
+                ]
+                == [403, 200, 409]
+                and [
+                    row["status"]
+                    for row in data["requests"]
+                    if row["path"] == CARD + "/evaluate" and row["status"] >= 400
+                ]
+                == [409],
+                "Independent browser must reject a stale choice and reload",
+            )
         org, year = ("spb", "2026") if label == "sources" else ("nn", "2025")
         filters = data.get("filters", [])
         expected = [("organization", org), ("year", year)]
@@ -506,14 +539,56 @@ def scenario(s, args, report, work):
         )
         after = get(client, CARD)
         need(
-            after["source"] == dict(prior["source"], locator="План!A63:CY71")
+            after["source"] == dict(prior["source"], locator="План!A62:CY72")
             and after["editorial"]["note"] == NOTE
             and after["plan"] == prior["plan"],
             "Unexpected editorial change",
         )
         get(client, CARD + "/history/" + prior["release_id"], 401)
         linked(s, client, prior, after, answers)
+        # The corrected reference names three specific groups, not the whole plan.
+        # Check each heading and option independently of the visible sample answers.
+        expected_rows = {
+            "Б1.В.ДВ.01": (62, 63, 64),
+            "Б1.В.ДВ.02": (65, 66, 67, 68, 69),
+            "Б1.В.ДВ.03": (70, 71, 72),
+        }
+        with s.connect() as control:
+            headings = dict(
+                control.execute(
+                    """SELECT group_key,locator FROM cur.choice_group
+                       WHERE organization_id=%s AND edition_id=%s""",
+                    (owner("nn"), after["plan"]["id"]),
+                ).fetchall()
+            )
+        # The excerpt has structural locators without the optional observation
+        # of a display name. Check all public options and any displayed label
+        # against the same edition. Never fill in missing API fields.
+        groups = {}
+        displayed = {}
+        for row in after["plan"]["choice_groups"]:
+            key = row["key"]
+            if key not in expected_rows:
+                continue
+            need(key not in groups, "Duplicated group")
+            groups[key] = (headings[key], *row["options"])
+            if "source_locator" in row:
+                need(row["source_locator"] == headings[key], "Group source mismatch")
+                displayed[key] = row["source_locator"]
+        need(
+            groups
+            == {
+                key: tuple(f"План!A{n}:CY{n}" for n in numbers)
+                for key, numbers in expected_rows.items()
+            },
+            "Correction does not cover the expected group members",
+        )
         report["example"] = {
+            "verified_groups": groups,
+            "displayed_headings": displayed,
+            "published": json.loads((args.out / "editor.json").read_bytes())[
+                "published"
+            ],
             "id": KEY,
             "before": prior["release_id"],
             "after": after["release_id"],
@@ -529,6 +604,8 @@ def scenario(s, args, report, work):
                 ORDER BY r.revision""").fetchall()
         need(
             [row[2] for row in operations[-2:]] == ["publish", "revoke"]
+            and str(operations[-2][1]) == report["example"]["published"]
+            and str(operations[-1][1]) == after["release_id"]
             and all(row[-1] == "effective" for row in operations),
             "Missing release evidence",
         )

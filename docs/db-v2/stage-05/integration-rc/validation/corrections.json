@@ -1,0 +1,319 @@
+{
+  "predecessor": "3448aa79975c2b5f2314e1bd9e4cf84ef21c9742bfa4374dc1dab78917dadf83",
+  "schema": "0037_evidence_order",
+  "sdk": "0.4.0rc11",
+  "scope": "Development only. Historical H11 and release testing are separate.",
+  "receipt": {
+    "file": "checks.xml",
+    "tests": 9,
+    "passed": 9,
+    "failures": 0,
+    "errors": 0,
+    "skips": [],
+    "identities_sha256": "c3c6a5312ad0b35ed108b62d7bc53dfad1a434db08e99d89b349536a495c85de",
+    "file_sha256": "120e25a25d5d7a91548dcef3539399af42d2e60d12a170c084cbdc50f3da6cb5"
+  },
+  "new_checks": [
+    "tests.test_receipt_concurrency::test_one_key_acceptance[False-False]",
+    "tests.test_receipt_concurrency::test_one_key_acceptance[False-True]",
+    "tests.test_receipt_concurrency::test_one_key_acceptance[True-False]",
+    "tests.test_receipt_concurrency::test_one_key_acceptance[True-True]"
+  ],
+  "product": {
+    "cases": 1145,
+    "modules": 104
+  },
+  "ui": {
+    "live-before": {
+      "observed": "5 failed | 9 passed",
+      "log_sha256": "e15fd386c2f810453652dabba37a39ac68f2ec0c9f798eebd4c7911c0acfb6cf"
+    },
+    "live-after": {
+      "observed": "36 passed",
+      "log_sha256": "0edf0f5d6300841ce123de00a329c83c6fc4b5d4b6777a7c192d45e185e53587"
+    },
+    "live-types": {
+      "observed": "TS2375",
+      "log_sha256": "878ff4f433bcd1dfbf64924178b2d9ab5daa46cd22b963046f9598191f6f15c9"
+    },
+    "live-draft-before": {
+      "observed": "2 failed | 5 passed",
+      "log_sha256": "f90d2001078b8f6a4469533383c997df2687636ebb801e771bd2626f09187afc"
+    },
+    "live-draft-after": {
+      "observed": "38 passed",
+      "log_sha256": "90cf9e386c2ac759a5e6391e129a8fae78a59652d01aec461379674866ba5072"
+    },
+    "live-draft-withdrawn": {
+      "observed": "1 failed | 6 passed",
+      "log_sha256": "6596d3e821b986b4a70cadde20cc2c61c1ea0183ae59247026803a3d3fa8ccee"
+    },
+    "ui-12a-typecheck": {
+      "observed": "DB2 needs an explicit loopback API_PROXY_TARGET",
+      "log_sha256": "bb212aae478ca96cd757762d0be26393274a284ded055d4226f4857e1c806ba5"
+    },
+    "ui-12b-test": {
+      "observed": "147 passed",
+      "log_sha256": "98063fc101177ca16f1beb01879192a66769fb15a724abb056617d38176477dc"
+    },
+    "ui-12c-test": {
+      "observed": "147 passed",
+      "log_sha256": "bedd796de004c5145aaf53f91cafbfe04713f4691e8125370f97f12149f4061c"
+    },
+    "12b-typecheck": {
+      "log_sha256": "2e20c8ad965c5b113e573eb2564bf55955925265a0f5cce6e3b7f1e3fcb56df8",
+      "exit": 0
+    },
+    "12b-lint": {
+      "log_sha256": "ddffe58922ec4728490909a9727db4327c148fdbdd0fc01e33d6aee7e10bf439",
+      "exit": 0
+    },
+    "12c-typecheck": {
+      "log_sha256": "2e20c8ad965c5b113e573eb2564bf55955925265a0f5cce6e3b7f1e3fcb56df8",
+      "exit": 0
+    },
+    "12c-lint": {
+      "log_sha256": "ddffe58922ec4728490909a9727db4327c148fdbdd0fc01e33d6aee7e10bf439",
+      "exit": 0
+    }
+  },
+  "operations": {
+    "a": {
+      "status": "FAIL",
+      "mode": "demo",
+      "sha256": "21d239f7cd608a4d256314ef38c8c0fe7e4ee412b0227570574116b7d0aceeee",
+      "editor_sha256": "615487b48457af212c8f4b6cec4f2ae04fc7508e9ec32d2888fbe0731e2d56b1",
+      "browser_steps": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-query-bookmark",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-current-history",
+        "other-reader",
+        "editor-publication",
+        "other-reader-conflict",
+        "keep-requested-history",
+        "privileged-history",
+        "historical-choice",
+        "clear-history",
+        "revocation",
+        "trace"
+      ],
+      "cause": "Probe required an optional display field in the excerpt. Rechecked headings in the actual edition, all eight API option locators, and any displayed headings."
+    },
+    "b": {
+      "status": "PASS",
+      "mode": "demo",
+      "sha256": "05283ef17edad4bddbdd1669c2618982717bd6aac63ed90e0eae86dd3bd90da4",
+      "editor_sha256": "55169ff0d15ec4854bdb5245e2c9d4f906ac1431f9c1f188adf91ef4caf88f0a",
+      "browser_steps": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-query-bookmark",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-current-history",
+        "other-reader",
+        "editor-publication",
+        "other-reader-conflict",
+        "keep-requested-history",
+        "privileged-history",
+        "historical-choice",
+        "clear-history",
+        "revocation",
+        "trace"
+      ],
+      "browser_checks": 73,
+      "browser_replies": 475,
+      "http": 840,
+      "tables": 217,
+      "seconds": 181.9526378000155,
+      "headings": {},
+      "rows": {
+        "Б1.В.ДВ.01": [
+          "План!A62:CY62",
+          "План!A63:CY63",
+          "План!A64:CY64"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A65:CY65",
+          "План!A66:CY66",
+          "План!A67:CY67",
+          "План!A68:CY68",
+          "План!A69:CY69"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A70:CY70",
+          "План!A71:CY71",
+          "План!A72:CY72"
+        ]
+      }
+    },
+    "c": {
+      "status": "PASS",
+      "mode": "demo",
+      "sha256": "d6f8bec9aefbe5db784ac88b0476e74ba3a055d60132947522b2dc1961b30a3f",
+      "editor_sha256": "4e4abc3b5444bc321584bf30d58d5008d402ea45fd7dd2ba7d3b65a80da4b81d",
+      "browser_steps": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-query-bookmark",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-current-history",
+        "other-reader",
+        "editor-publication",
+        "other-reader-conflict",
+        "competing-correction",
+        "restore-conflict",
+        "keep-requested-history",
+        "privileged-history",
+        "historical-choice",
+        "clear-history",
+        "revocation",
+        "trace"
+      ],
+      "browser_checks": 75,
+      "browser_replies": 478,
+      "http": 840,
+      "tables": 217,
+      "seconds": 221.1932995999814,
+      "headings": {},
+      "rows": {
+        "Б1.В.ДВ.01": [
+          "План!A62:CY62",
+          "План!A63:CY63",
+          "План!A64:CY64"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A65:CY65",
+          "План!A66:CY66",
+          "План!A67:CY67",
+          "План!A68:CY68",
+          "План!A69:CY69"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A70:CY70",
+          "План!A71:CY71",
+          "План!A72:CY72"
+        ]
+      }
+    },
+    "d": {
+      "status": "PASS",
+      "mode": "full",
+      "sha256": "64a294c79fe838386b60f0ecb1226aaf0d135f751236bd2951ee093dac5ca304",
+      "editor_sha256": "ffaccd7fd4ffd225e5bca823b8ecf385c025675a8762492b36e3180137583ee4",
+      "browser_steps": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-query-bookmark",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-continuation",
+        "open-current-history",
+        "other-reader",
+        "editor-publication",
+        "other-reader-conflict",
+        "competing-correction",
+        "restore-conflict",
+        "keep-requested-history",
+        "stale-continuation",
+        "privileged-history",
+        "historical-choice",
+        "reset-history",
+        "clear-history",
+        "revocation",
+        "other-editor-withdrawal",
+        "history-after-withdrawal",
+        "trace"
+      ],
+      "browser_checks": 124,
+      "browser_replies": 585,
+      "http": 840,
+      "tables": 217,
+      "seconds": 435.3048931999947,
+      "headings": {},
+      "rows": {
+        "Б1.В.ДВ.01": [
+          "План!A62:CY62",
+          "План!A63:CY63",
+          "План!A64:CY64"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A65:CY65",
+          "План!A66:CY66",
+          "План!A67:CY67",
+          "План!A68:CY68",
+          "План!A69:CY69"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A70:CY70",
+          "План!A71:CY71",
+          "План!A72:CY72"
+        ]
+      }
+    }
+  }
+}

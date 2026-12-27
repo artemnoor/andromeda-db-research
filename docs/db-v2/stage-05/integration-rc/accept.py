@@ -706,7 +706,7 @@ class Acceptance:
         need(
             report["tables"] == 217
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 103
+            and report["modules"] == 104
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -829,7 +829,11 @@ class Acceptance:
                 len(entries) == len(set(entries))
                 and len(entries) >= 375
                 and sum(c.endswith("test_db2_parser_mode") for c, _, _ in entries) == 8
-                and sum(n.startswith("test_profile_release_matches_v1_wire_format[") for _, n, _ in entries) == 3
+                and sum(
+                    n.startswith("test_profile_release_matches_v1_wire_format[")
+                    for _, n, _ in entries
+                )
+                == 3
                 and sum(c.endswith("test_db2_seats") for c, _, _ in entries) == 36
                 and sum(c.endswith("test_db2_catalog_cli") for c, _, _ in entries)
                 == 30,
@@ -923,7 +927,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 338,
+                and data["numTotalTests"] == data["numPassedTests"] >= 347,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -1156,7 +1160,11 @@ class Acceptance:
                 r["unchanged_tables"] == 220
                 and r["replayed"]
                 and r["extension_tables"]
-                == ["ext.ext_etu_fees_v1", "ext.ext_etu_places_v1", "ext.ext_etu_plan_v1"]
+                == [
+                    "ext.ext_etu_fees_v1",
+                    "ext.ext_etu_places_v1",
+                    "ext.ext_etu_plan_v1",
+                ]
                 for r in visits["releases"]
             ),
             "Incomplete extension registration or replay",
