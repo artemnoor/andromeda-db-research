@@ -1,4 +1,4 @@
-"""Replay the preserved field review at its own revision and verify the RC4 delta."""
+"""Replay the preserved field review at its own revision and verify the RC5 delta."""
 
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ def verify(product):
     installed = Path(andromeda_db2.__file__).resolve().parent
     require(
         "site-packages" in installed.parts
-        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc4",
-        "installed RC4 required",
+        and version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc5",
+        "installed RC5 required",
     )
     with tempfile.TemporaryDirectory() as work:
         root = Path(work) / "product"
@@ -139,7 +139,12 @@ def verify(product):
         expected = json.loads(source(root / PACKAGE / "models/schema-contract.json"))
         require(expected["migration_chain"][-1] == "0027_review", "frozen head")
         expected["migration_chain"].extend(
-            ["0028_offer_identity", "0029_catalog_coherence", "0030_registry_gate"]
+            [
+                "0028_offer_identity",
+                "0029_catalog_coherence",
+                "0030_registry_gate",
+                "0031_catalog_interval",
+            ]
         )
         actual = product / PACKAGE
         require(
@@ -163,7 +168,7 @@ def verify(product):
             ),
             "__init__.py": (
                 "977b52d71237f2ec1e8520c652eda812826ca348227bad932de0038ee52adfc7",
-                "1e3604b3b4fb48937b7f70739e494c54552fcdca3e791fd22839b8277eafecb2",
+                "05d5346328ccebc5c34db23ff690e9effdd807ff16aaa590cb54db80ba471ec7",
             ),
             "portal.py": (
                 "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
@@ -197,7 +202,9 @@ def verify(product):
         }
         added = {
             Path("sql/0030_registry_gate.sql"),
+            Path("sql/0031_catalog_interval.sql"),
             Path("migrations/versions/0030_registry_gate.py"),
+            Path("migrations/versions/0031_catalog_interval.py"),
             Path("sql/0029_catalog_coherence.sql"),
             Path("migrations/versions/0029_catalog_coherence.py"),
             Path("sql/0028_offer_identity.sql"),
@@ -286,7 +293,7 @@ def verify(product):
         return {
             "audit": record,
             "service_delta": service_delta,
-            "head": "0030_registry_gate",
+            "head": "0031_catalog_interval",
             "registry_witness": "ext.pre_registry_usage",
             "base": SNAPSHOT,
             "research_base": BASE_RESEARCH,

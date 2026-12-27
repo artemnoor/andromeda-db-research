@@ -32,6 +32,7 @@ CORE = (
 )
 EXTRA = (
     "sources",
+    "external",
     "legacy",
     "extensions",
     "relations",
@@ -291,7 +292,7 @@ class Acceptance:
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0030_registry_gate"
+                    data["head"] == "0031_catalog_interval"
                     and data["audit"]["installed_tables"] == 216
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
@@ -301,7 +302,7 @@ class Acceptance:
                         "installed_tables": 216,
                     }
                     and data["registry_witness"] == "ext.pre_registry_usage"
-                    and len(data["added"]) == 6,
+                    and len(data["added"]) == 8,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -375,7 +376,7 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0030_registry_gate"
+            and data["revision"] == "0031_catalog_interval"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
             and data["recovery"]["tables"] == data["resupply"]["tables"] == 216
@@ -607,7 +608,7 @@ class Acceptance:
         current = RC / "parity/offer_identity.py"
         need(
             preserved.count("0028_offer_identity") == 1
-            and preserved.replace("0028_offer_identity", "0030_registry_gate")
+            and preserved.replace("0028_offer_identity", "0031_catalog_interval")
             == current.read_text(encoding="utf-8"),
             "Independent checks may only update the version assertion",
         )
@@ -636,7 +637,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0030_registry_gate", *controls]
+                for x in ["160012", "Head 0031_catalog_interval", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -903,7 +904,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 327,
+                and data["numTotalTests"] == data["numPassedTests"] >= 332,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -942,6 +943,35 @@ class Acceptance:
         )
         self.run("sources-unit", self.lab, "-B", RC / "data/test_sources.py")
 
+    def external(self):
+        need(self.args.corpus, "Specify --corpus")
+        self.run(
+            "external-update",
+            self.py,
+            "-B",
+            "-X",
+            "utf8",
+            RC / "external_update/run.py",
+            "--product",
+            self.p,
+            "--campaigns",
+            self.args.corpus / "campaigns",
+            as_json=True,
+        )
+        result = read(self.out / "external-update.json")
+        browser = result["browser"]
+        need(
+            result["status"] == "PASS"
+            and result["prior"] != result["current"]
+            and len(result["steps"]) == 4
+            and browser["mixedReadRefused"]
+            and browser["trustedFocus"]
+            and browser["identicalHistory"]
+            and browser["minima47"] == 7
+            and len(browser["trace"]) >= 7,
+            "Incomplete comparison after CLI publication",
+        )
+
     def sources(self):
         raw = self.raw()
         need(self.args.adm7 and self.args.adm10, "Use both admission snapshots")
@@ -979,6 +1009,25 @@ class Acceptance:
             RC / "independent/proof-3/sources.py",
             d,
             self.args.corpus,
+        )
+        blind = RC / "independent/rc4-final/data"
+        self.run(
+            "nngu-blind",
+            self.lab,
+            "-B",
+            "-X",
+            "utf8",
+            blind / "check.py",
+            RC,
+            self.args.corpus,
+            as_json=True,
+        )
+        cases = read(self.out / "nngu-blind.json")
+        need(
+            cases == read(blind / "results.json")
+            and len(cases) == 45
+            and set(cases.values()) == {"PASS"},
+            "Different values in the independent NNGU reading",
         )
         self.run(
             "source-pack",
@@ -1069,7 +1118,7 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0030_registry_gate"
+            and visits["schema"] == "0031_catalog_interval"
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(

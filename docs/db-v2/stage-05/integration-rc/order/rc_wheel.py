@@ -21,7 +21,7 @@ try:
 finally:
     sys.path.remove(str(PURELIB))
 
-if Path(package.__file__).resolve().parent != SDK or package.__version__ != "0.4.0rc4":
+if Path(package.__file__).resolve().parent != SDK or package.__version__ != "0.4.0rc5":
     raise RuntimeError("The installed DB 2.0 wheel did not win import resolution")
 
 
