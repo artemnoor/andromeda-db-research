@@ -40,6 +40,7 @@ EXTRA = (
     "studio",
     "directus",
     "capacity",
+    "lifecycle",
     "diagnostics",
 )
 
@@ -112,6 +113,101 @@ def check_package(python, archive, env, source):
             ),
             "Installed package differs from the built wheel",
         )
+
+
+def check_storage(data, sdk):
+    grid = (1, 10, 30, 100)
+    need(
+        data["status"] == "PASS"
+        and data["s17"] == "PARTIAL"
+        and data["profile"] == "synthetic"
+        and data["sdk"] == sdk
+        and data["migration"] == "0039_taxonomy_guard"
+        and data["postgres"] == 160012
+        and not data["failed_runs"]
+        and set(data["summary"]) == set(map(str, grid))
+        and [(r["n"], r["repeat"]) for r in data["runs"]]
+        == [(n, attempt) for attempt in (1, 2, 3) for n in grid],
+        "Missing S17 storage observations",
+    )
+    for n in grid:
+        item = data["summary"][str(n)]
+        rows = [r for r in data["runs"] if r["n"] == n]
+        need(
+            item["packages"] == n
+            and len(item["sensitivity"]) == 10
+            and item["indexes_bytes"] > 0
+            and all(
+                r["sdk"] == sdk
+                and r["migration"] == data["migration"]
+                and r["postgres"] == data["postgres"]
+                and r["projection"]["full"]["returned"] == n
+                and r["projection"]["incremental"]["returned"] == 1
+                and r["final"]["tables"]["portal.release"]["rows"] == n * 2
+                and r["document_bytes"] == r["plan_bytes"] > 0
+                and r["vector_candidates"] == r["generated_vector_bytes"] == 0
+                for r in rows
+            ),
+            "Invalid S17 storage observations",
+        )
+
+
+def check_lifecycle(data, sdk):
+    actions = {
+        "batch_stage",
+        "deliver_excerpt",
+        "edit_catalog",
+        "build",
+        "revision",
+        "full",
+        "targeted",
+        "publish_revision",
+        "stage",
+        "review",
+        "install",
+        "search",
+        "program",
+        "edit",
+        "revoke",
+    }
+    samples = data["samples"]
+    need(
+        data["status"] == "PASS"
+        and data["errors"] == 0
+        and data["sdk"] == sdk
+        and data["schema"] == "0039_taxonomy_guard"
+        and data["pg"] == "16.12"
+        and data["demo_cards"] == 5
+        and data["synthetic_cards"] == 152
+        and data["repeats"] == 3
+        and len(samples) == 6
+        and len(data["corpus_sha256"]) == 64
+        and len({s["semantic_sha256"] for s in samples}) == 1
+        and set(data["operations"]) == actions
+        and all(
+            set(s["events"]) == actions
+            and s["batch_rows"] == [152, 456]
+            and s["history_versions"] == 2
+            and s["projection_claims"] == [2, 3]
+            for s in samples
+        ),
+        "Incomplete lifecycle observations",
+    )
+    for mode in ("cold", "warm"):
+        rows = [s for s in samples if s["mode"] == mode]
+        need([s["repeat"] for s in rows] == [1, 2, 3], "Missing lifecycle pair")
+        for action in actions:
+            times = [s["events"][action]["ms"] for s in rows]
+            need(
+                all(0 < elapsed < float("inf") for elapsed in times)
+                and data["operations"][action][mode]
+                == {
+                    "n": 3,
+                    "first_ms": round(times[0], 3),
+                    "p50_ms": round(sorted(times)[1], 3),
+                },
+                f"Invalid lifecycle timing for {action} ({mode})",
+            )
 
 
 class Acceptance:
@@ -343,9 +439,24 @@ class Acceptance:
                         "Directus policy check failed",
                     )
                     conditions["directus_" + kind] = rule["status"]
+            if label == "lifecycle":
+                check_lifecycle(data, self.info["sdk"])
+            if label == "storage":
+                check_storage(data, self.info["sdk"])
+                conditions["S17"] = data["s17"]
             if label == "estimate":
                 need(
-                    data["comparison"]["total_cost_status"] == "PARTIAL",
+                    data["comparison"]["total_cost_status"] == "PARTIAL"
+                    and data["scale_status"] == "PASS"
+                    and not data["scale_missing"]
+                    and set(data["scale"]) == {"2", "5", "10", "30"}
+                    and data["batches_sha256"] == digest(self.out / "batches.json")
+                    and all(
+                        row["operations_each"] == 100
+                        and row["input_sha256"]
+                        == digest(self.out / f"scale-{size}.json")
+                        for size, row in data["scale"].items()
+                    ),
                     "Expected scoped cost estimate",
                 )
                 conditions["total_cost"] = data["comparison"]["total_cost_status"]
@@ -1115,7 +1226,7 @@ class Acceptance:
             }
             need(
                 data["success"]
-                and data["numTotalTests"] == data["numPassedTests"] >= 357,
+                and data["numTotalTests"] == data["numPassedTests"] >= 372,
                 "Vitest failure, skipped test or changed inventory",
             )
             cases = [
@@ -1602,7 +1713,13 @@ class Acceptance:
                 folder + "-check", self.py, "-B", RC / folder / "check.py", cwd=RESEARCH
             )
 
+    def lifecycle(self):
+        self.run("lifecycle-check", self.py, "-B", RC / "lifecycle/check.py")
+        self.run("lifecycle", self.py, "-B", RC / "lifecycle/run.py", as_json=True)
+
     def capacity(self):
+        self.run("cost-check", self.py, "-B", RC / "cost/test_estimate.py")
+        self.run("storage-check", self.py, "-B", RC / "cost/storage/test_matrix.py")
         sizes = (2, 5, 10, 30)
         for size in sizes:
             self.run(
@@ -1622,10 +1739,12 @@ class Acceptance:
             self.py,
             "-B",
             RC / "cost/estimate.py",
+            "--require-full",
             self.out / "batches.json",
             *[self.out / ("scale-" + str(n) + ".json") for n in sizes],
             as_json=True,
         )
+        self.run("storage", self.py, "-B", RC / "cost/storage/matrix.py", as_json=True)
 
 
 def main():

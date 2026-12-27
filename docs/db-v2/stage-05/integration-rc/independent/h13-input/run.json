@@ -1,0 +1,83 @@
+{
+  "product": "8b1977070054315c45a3931a9950b8a53b2d00ea",
+  "research": "3513c683749e8f6efeb1306d5d437b98d17bf2d9",
+  "sdk": "0.4.0rc12",
+  "wheel_sha256": "6c78edbb145e28eb8cf844d0a6034be03e6f6a3e7412fb5683ad80eb8d56f178",
+  "head": "0039_taxonomy_guard",
+  "ci": {
+    "run": 52083193789,
+    "commit": "8b1977070054315c45a3931a9950b8a53b2d00ea",
+    "event": "pull_request",
+    "jobs": {
+      "server": {
+        "id": 161044525290,
+        "status": "completed",
+        "conclusion": "failure",
+        "results": [
+          "2026-12-27T08:47:37.2251949Z 1 failed, 375 passed, 4 skipped, 37 deselected, 1 warning in 182.74s (0:03:02)"
+        ]
+      },
+      "web": {
+        "id": 161044525592,
+        "status": "completed",
+        "conclusion": "success",
+        "results": [
+          "2026-12-27T08:45:10.1526825Z  Test Files  40 passed (40)",
+          "2026-12-27T08:45:10.1529063Z       Tests  357 passed (357)"
+        ]
+      }
+    },
+    "server_failure": "services/api/tests/test_db2_api.py::test_partial_pool_startup_releases_every_slot_and_keeps_db1_off"
+  },
+  "job": {
+    "exit": 1,
+    "name": "pytest",
+    "seconds": 306.722,
+    "sha256": "fcaca7d71cc0c0688572139041478f4f44dc8ee7f77f95f91a243e56cef1f69c",
+    "status": "FAIL"
+  },
+  "pytest": {
+    "tests": 380,
+    "skipped": 3,
+    "failed": 1,
+    "passed": 376,
+    "deselected": 37,
+    "warning": 1,
+    "xml_sha256": "66311f5e76840ba30e08db4429c500a612a8ee2ba38832e78688e629162c7b2f",
+    "observed": "assert 'prepared=False' in ''"
+  },
+  "independent": {
+    "installation.md": {
+      "input_sha256": "4f8cb1e63cb263b6cd44ab9662b78477607e042fc840c57af2fe5a89bf32c57a",
+      "lf_sha256": "68da8c4e5ec7f3b4e1c82ca0b9335d4d838c5d39857f9595f7f7e7a7f1f53a53"
+    },
+    "installation.json": {
+      "input_sha256": "5aec44a621eb326568d844751ccd1dcbdfd71c8011df60347895cb7ea853f12a",
+      "lf_sha256": "3ad1cb47776b6b977cc9be3752358ff13710181b8b5ce8293837c875d97fe2a1"
+    },
+    "contracts.md": {
+      "input_sha256": "7b34d5011705a9fcedd91332f974988c449fe91f6125435cf628262d5c582fb7",
+      "lf_sha256": "0ecfc3ff5281937fdd98317927d69e1852fee43c63a72a10bb9656a46a6b2826"
+    },
+    "performance.md": {
+      "input_sha256": "9a90f818882b882642144bb3eea76c042a36b6e68fdb8da56eaae7a7c989c3c7",
+      "lf_sha256": "acb874fe9f083255ab903c829f23e3941709306b8a6edef87d2e9727a0f12f1f"
+    }
+  },
+  "repositories": {
+    "product": {
+      "head": "8b1977070054315c45a3931a9950b8a53b2d00ea",
+      "tree": {
+        "records": 1196,
+        "sha256": "7b89bc97f354d92cd7088ab22ecb01aa11ff7c2c0aabd895b867765fb71de96e"
+      }
+    },
+    "research": {
+      "head": "3513c683749e8f6efeb1306d5d437b98d17bf2d9",
+      "tree": {
+        "records": 2820,
+        "sha256": "dff8b08961cf46f0ce57f12b17b6295d679ccc21b37ccd43ac37b3bdf7e508d1"
+      }
+    }
+  }
+}

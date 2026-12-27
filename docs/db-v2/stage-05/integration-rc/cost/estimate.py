@@ -1,8 +1,9 @@
 """Price observed S17 runs. No network, no provisioned services."""
 
+import argparse
 import hashlib
 import json
-import sys
+import math
 from pathlib import Path
 from statistics import median
 
@@ -18,6 +19,8 @@ RATES = {
 }
 GB = 10**9
 HERE = Path(__file__).parent
+PILOT_SHA256 = "3578264aed96a05a79170543ac237ac3f45214581fd857fc49bcf732c4c1393b"
+GRID = {2, 5, 10, 30}
 
 
 def require(test):
@@ -103,6 +106,14 @@ def batches(data, n):
         }
     for r in runs:
         require(
+            len(r["events"]) == 2 + 9 * n
+            and all(
+                type(e[k]) in (int, float) and math.isfinite(e[k]) and e[k] >= 0
+                for e in r["events"]
+                for k in ("ms", "client_cpu_ms", "client_rss", "wal")
+            )
+        )
+        require(
             r["final"]["tables"]["portal.release"]["rows"] == n * 2
             and r["final"]["tables"]["cur.element"]["rows"] == 94 * n
         )
@@ -173,27 +184,38 @@ def compare_cost(one, ten):
     }
 
 
-def main(path, files):
-    data = json.loads(path.read_bytes())
+def main(path, files, *, require_full=False):
+    payload = path.read_bytes()
+    batch_digest = hashlib.sha256(payload).hexdigest()
+    historical = batch_digest == PILOT_SHA256
+    require(not historical or not (files or require_full))
+    expected = (
+        ("0.4.0rc1", "0026_compat")
+        if historical
+        else ("0.4.0rc12", "0039_taxonomy_guard")
+    )
+    data = json.loads(payload)
     require(len(data["runs"]) == 6)
     for name in ("seed.py", "bench.py"):
         require(data["inputs"][name] == digest(HERE.parent / "scale" / name))
     require(data["inputs"]["measure.py"] == digest(HERE / "measure.py"))
 
     def valid(r):
-        require((r["sdk"], r["migration"]) == ("0.4.0rc12", "0039_taxonomy_guard"))
+        require((r["sdk"], r["migration"]) == expected)
 
     for run in data["runs"]:
         valid(run)
     scale = {}
     repeats = set()
     for file in files:
-        r = json.loads(file.read_bytes())
+        raw_scale = file.read_bytes()
+        r = json.loads(raw_scale)
         valid(r)
         p = r["parallel"]
         n = r["universities"]
         require(
-            n in (2, 5, 10, 30)
+            type(n) is int
+            and n in GRID
             and n not in scale
             and r["status"] == "PASS"
             and r["postgres"] == "16.12"
@@ -211,11 +233,11 @@ def main(path, files):
         for action in ("publish", "card", "search"):
             repeats.add(p["operations"][action]["n"])
         count = p["operations"]["publish"]["n"]
-        require(len(repeats) == 1 and count > 0)
+        require(len(repeats) == 1 and type(count) is int and count > 0)
         db = r["database_bytes"]["final"]
         mixed = r["wal_bytes"]["mixed_and_audit"]
         scale[n] = {
-            "input_sha256": digest(file),
+            "input_sha256": hashlib.sha256(raw_scale).hexdigest(),
             "operations_each": count,
             "import_wal": r["wal_bytes"]["import"],
             "mixed_wal": mixed,
@@ -230,20 +252,41 @@ def main(path, files):
                 152 * n,
             ),
         }
+    complete = set(scale) == GRID and repeats == {100}
+    if require_full:
+        require(complete)
     series = [batches(data, n) for n in (1, 10)]
+    # Retain exact JSON compatibility only for the immutable pilot.
+    scope = (
+        {}
+        if historical
+        else {
+            "scale_status": "PASS" if complete else "PARTIAL",
+            "scale_missing": sorted(GRID - set(scale)),
+        }
+    )
     print(
         json.dumps(
             {
                 "rates": RATES,
-                "batches_sha256": digest(path),
+                "batches_sha256": batch_digest,
+                **scope,
                 "batches": series,
                 "comparison": compare_cost(*series),
                 "scale": scale,
             },
             indent=2,
+            allow_nan=False,
         )
     )
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), [Path(f) for f in sys.argv[2:]])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--require-full", action="store_true", help="Require the RC grid at 100 repeats"
+    )
+    parser.add_argument("batches", type=Path)
+    parser.add_argument("scale", type=Path, nargs="*")
+    args = parser.parse_args()
+    main(args.batches, args.scale, require_full=args.require_full)

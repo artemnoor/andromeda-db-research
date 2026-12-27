@@ -1,0 +1,90 @@
+{
+  "product_before": "8b1977070054315c45a3931a9950b8a53b2d00ea",
+  "research_before": "3513c683749e8f6efeb1306d5d437b98d17bf2d9",
+  "sdk": "0.4.0rc12",
+  "before_input": "H13",
+  "scope": "working tree before H14, excludes acceptance",
+  "logging_order": [
+    "tests/test_bmstu_ingestion.py::test_local_admission_pdf_report_keeps_hash_and_strips_local_path",
+    "services/api/tests/test_db2_api.py::test_partial_pool_startup_releases_every_slot_and_keeps_db1_off"
+  ],
+  "checks": {
+    "order-before": {
+      "observed": "1 failed, 1 passed",
+      "private_sha256": "4e2c5d1d5db36a27ebad0eb5abb40c4041f23dc3699740654d367aeddd82ff8d"
+    },
+    "reverse-before": {
+      "observed": "2 passed",
+      "private_sha256": "9fac7c1ef3d25ce88b17660df83087ae5994e36c9914d6cfa91aa3b1b927ce4e"
+    },
+    "order-after": {
+      "observed": "2 passed",
+      "private_sha256": "d17d938e6819ec9ba37ded57efbb9fb48eae705fa6ff276f9184eb703a4c969a"
+    },
+    "reverse-after": {
+      "observed": "2 passed",
+      "private_sha256": "f4b4145116b4766facbaca076e2ac0c4a1bfee36f34e0ff48f681f06f5beb945"
+    },
+    "cli-after": {
+      "observed": "44 passed",
+      "private_sha256": "6e09000731f3404adec65136d162dc48742b733bc2762df174fd6aea158c3788"
+    },
+    "server-before": {
+      "observed": "1 failed, 293 passed, 3 skipped, 37 deselected",
+      "private_sha256": "bce1abef6a993effe86c86bcd1558e6e7470870d1b9a154ff7853f996059bda5"
+    },
+    "server-after": {
+      "observed": "377 passed, 3 skipped, 37 deselected, 1 warning",
+      "private_sha256": "c687b4b2f3c2e06261da617da986491e1ff9ac409658166fc5be73c4226946ad"
+    },
+    "uuid-before": {
+      "observed": "5 failed | 24 passed (29)",
+      "private_sha256": "e4b40b19588014f98847f15fc7c1a10bfa1267ef7535721795c65f87a409fad7"
+    },
+    "uuid-after": {
+      "observed": "32 passed (32)",
+      "private_sha256": "6f04a3b7b2cc7747fbe2af8a284593a5ab50a25b1d9c510d47aaa997a50d4269"
+    },
+    "uuid-shuffle": {
+      "observed": "32 passed (32)",
+      "private_sha256": "a9e5029ef4810f6ce33ddde8fec5d015fd0736e8a8d86846b284cfef3caad63e"
+    },
+    "pilot-before": {
+      "observed": "ValueError: Incompatible or incomplete observations",
+      "private_sha256": "64acc103b44e334831c15fcad4535907df8c97032f1fcbfcef22e9bf90ada12b"
+    },
+    "tsc-uuid": {
+      "observed": "Error: DB2 needs an explicit loopback API_PROXY_TARGET",
+      "private_sha256": "944e1347bd7b283a068a59cc016fdb69bbe720f8590a92efe30f0dbc6e98a95a"
+    },
+    "tsc-loopback": {
+      "observed": "tsc --noEmit",
+      "private_sha256": "2e20c8ad965c5b113e573eb2564bf55955925265a0f5cce6e3b7f1e3fcb56df8"
+    },
+    "logging-probe": {
+      "effective_level_at_setup": 40,
+      "private_sha256": "6ce951d52863e65303d58a64c7b7237f0c3723015a3cda4fd295c50e6b18dc89"
+    },
+    "logging-fixed": {
+      "effective_level_at_setup": 30,
+      "private_sha256": "eb77e9b7f712b6b95a676711b2b5eba4c79710d98cb8fbeb68a7d3e0f819be5b"
+    },
+    "pilot-after": {
+      "matches_historical_result": true,
+      "pilot_sha256": "3578264aed96a05a79170543ac237ac3f45214581fd857fc49bcf732c4c1393b",
+      "archive_sha256": "7aa42da0dc4648abb677a70c8c2d47bc51bfc6af279989c29389e2936344088e"
+    },
+    "storage": {
+      "status": "PASS",
+      "count": 12,
+      "private_sha256": "80576707dfc611449303fc499bdc2c41deee1f50f8088f05326a108ce32866b5",
+      "rejections": 3
+    },
+    "lifecycle": {
+      "status": "PASS",
+      "count": 6,
+      "private_sha256": "cdad38cd8db7c9c2bca98f60c25c4fcdfa7e52a125fe9a22cbefeed7d9c1165e",
+      "rejections": 3
+    }
+  }
+}
