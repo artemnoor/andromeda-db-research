@@ -58,6 +58,7 @@
   "adm.tuition_statement",
   "adm.withdrawal",
   "cls.taxonomy",
+  "cls.taxonomy_build",
   "cls.taxonomy_category",
   "cls.taxonomy_version",
   "compat.career_test",

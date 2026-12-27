@@ -357,8 +357,9 @@ def classification(db, args, delivery):
             (proof["artifact_id"],),
         ).fetchone()
     tax = create_taxonomy(db, *args)
-    version = str(create_taxonomy_version(db, *args, taxonomy_id=tax, digest=digest))
-    category = str(create_category(db, *args, version_id=version, code="one"))
+    with db.connect("editor", autocommit=False) as conn:
+        version = str(create_taxonomy_version(db, *args, connection=conn, taxonomy_id=tax, digest=digest))
+        category = str(create_category(db, *args, connection=conn, version_id=version, code="one"))
     event = {
         "sequence": 1,
         "key": f"{edition}:63:{version}:{category}",

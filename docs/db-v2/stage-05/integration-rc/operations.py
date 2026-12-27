@@ -448,7 +448,7 @@ def scenario(s, args, report, work):
     s.prepare_roles()
     report["revision"] = s.migrate()
     need(
-        report["revision"] == s.migrate() == "0033_vocabulary_order",
+        report["revision"] == s.migrate() == "0034_integrity",
         "Incorrect or non-repeatable head",
     )
     report["bootstrap_seconds"] = perf_counter() - start

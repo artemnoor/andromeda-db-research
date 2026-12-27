@@ -142,16 +142,17 @@ def register_rule(binder, card, block):
         p_observation_id=>%s,p_decision_id=>%s,p_idempotency_key=>'detail-taxonomy')""",
         (*base, *proof),
     ).fetchone()[0]
-    version = binder.editor.execute(
-        """SELECT cls.create_taxonomy_version(%s,%s,%s,'2025',%s,p_status=>'published',
-        p_observation_id=>%s,p_decision_id=>%s,p_idempotency_key=>'detail-version')""",
-        (*base, taxonomy, version_digest, *proof),
-    ).fetchone()[0]
-    category = binder.editor.execute(
-        """SELECT cls.create_taxonomy_category(%s,%s,%s,'B2',%s,'Строки внутри блока практики',1,
-        p_observation_id=>%s,p_decision_id=>%s,p_idempotency_key=>'detail-category')""",
-        (*base, version, block["name"], *proof),
-    ).fetchone()[0]
+    with binder.editor.transaction():
+        version = binder.editor.execute(
+            """SELECT cls.create_taxonomy_version(%s,%s,%s,'2025',%s,p_status=>'published',
+            p_observation_id=>%s,p_decision_id=>%s,p_idempotency_key=>'detail-version')""",
+            (*base, taxonomy, version_digest, *proof),
+        ).fetchone()[0]
+        category = binder.editor.execute(
+            """SELECT cls.create_taxonomy_category(%s,%s,%s,'B2',%s,'Строки внутри блока практики',1,
+            p_observation_id=>%s,p_decision_id=>%s,p_idempotency_key=>'detail-category')""",
+            (*base, version, block["name"], *proof),
+        ).fetchone()[0]
     return str(version), str(category)
 
 

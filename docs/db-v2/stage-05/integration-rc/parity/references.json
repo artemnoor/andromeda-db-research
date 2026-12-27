@@ -1,6 +1,14 @@
 {
   "baseline_cases": 67,
   "remapped": {
+    "ATT-010-03": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L23",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "1bd8cd9afc559671791d2e7699e609020bffd170727e93f71f308a4f474bc352",
+      "sha256": "1bd8cd9afc559671791d2e7699e609020bffd170727e93f71f308a4f474bc352"
+    },
     "ATT-018-03": {
       "current": [
         "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L4-L19",
@@ -215,6 +223,25 @@
       "previous": "94eb99edae78d1490931262a422725356a7e8db47cececc6021d5f18d8840022",
       "sha256": "94eb99edae78d1490931262a422725356a7e8db47cececc6021d5f18d8840022"
     },
+    "ATT-028-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/engine.py#L81-L89",
+        "P/backend/db_v2/andromeda_db2/adm/engine.py#L103-L112",
+        "P/backend/db_v2/andromeda_db2/adm/reference/proof.py#L124-L151",
+        "P/backend/db_v2/tests/test_adm_engine.py#L24"
+      ],
+      "previous": "53a212c5330f66b7e4ad775a8d4e73369278bcffca62dda1a644bb17b362c42f",
+      "sha256": "693fbe6ea499498741ca691607b59f8db0ab590d106292b5970926032c67a8ab"
+    },
+    "ATT-028-13": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/adm/reference/proof.py#L168-L177",
+        "P/backend/db_v2/andromeda_db2/adm/engine.py#L109-L139",
+        "P/backend/db_v2/tests/test_adm_engine.py#L24"
+      ],
+      "previous": "4724f70c5ad2549d55fccc003c21ab054d4d697c78b323633565e5075b82c2b8",
+      "sha256": "4724f70c5ad2549d55fccc003c21ab054d4d697c78b323633565e5075b82c2b8"
+    },
     "ATT-029-01": {
       "current": [
         "P/backend/db_v2/andromeda_db2/sql/0018_schema.sql#L67-L70",
@@ -381,6 +408,152 @@
       ],
       "previous": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76",
       "sha256": "0c122c938d08881a712f089a224e381d22ce18aa69e9f96bcaa6092ba867cb76"
+    },
+    "ATT-044-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_curriculum.sql#L139-L149",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L104",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L196-L198",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L367-L376",
+        "P/backend/db_v2/tests/test_curriculum_career.py#L90"
+      ],
+      "previous": "6be4767eebb025264c4f9df5d4bda6ba36a51c67b647a1d73cd408563998d17e",
+      "sha256": "6be4767eebb025264c4f9df5d4bda6ba36a51c67b647a1d73cd408563998d17e"
+    },
+    "ATT-053-01": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L190-L198",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "e7e8e166752eb37c5da164d1117e30e52d319d37f27a7b34d0fb889692fb26cc",
+      "sha256": "7d5d067787a7d2a7c2b229e779f749f8fe18ee6016d1d68429cba9c4f2f5cd1c"
+    },
+    "ATT-053-02": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "d3e3532a98bfe5b660ecb255a3cee50a258906486c0e36af442899cfa5cdf228",
+      "sha256": "96388b1bb5e422066a14269b94fba121373f92c4c6abe137cf32a133c4f8f44d"
+    },
+    "ATT-053-03": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "fceb716c63e3bc7a9569ef67f988060c75d1f24978e8945d2daa29aadb668122",
+      "sha256": "871d71797d9282838d0209f9951ab1178b4c2344560a01d930917f1109c9af46"
+    },
+    "ATT-053-04": {
+      "current": [
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "1ab2a17d90c8e2b6af81f10368b9bf98d807ac73163fd372862b45d25646046a",
+      "sha256": "47ecef9992403c2386a409df61e9ec67a8453410cc8b945f94c58909e569030c"
+    },
+    "ATT-053-05": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "6b94603e61c04b6bfd791b0cf903a0cb2463c19582911a2b560d1a02f7b74687",
+      "sha256": "550edc86797b1bef13e2c6b259a52257ee578f13bbc1816ec70ea6df52fe5719"
+    },
+    "ATT-053-06": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L1-L12",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "086570e1c70c6e9abd90b8ebc99149ba0d1267d84e486e94661cc3fd7ca5e390",
+      "sha256": "0399b4d59b2b019c78c5cd7e1f808413741d08ddb5903e7ec3c306d759f9d860"
+    },
+    "ATT-053-07": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "239bd3f14e982f967d5172e99187bb7da05ac5812376193ba03dd240782417f7",
+      "sha256": "3faf63a05b587505b7f5d467032c6053fc3deaf8f74f1847e096813c0206c605"
+    },
+    "ATT-053-08": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "2f67831807b6e7a0e9d6b00be6fbe61361a32b2724b9e5424583561d9403ac58",
+      "sha256": "5a22afeba2b2320395bc8d2f3d4b0d54b70c4ef095ec40ff091b3d5e674f1103"
+    },
+    "ATT-053-09": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L20",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L94-L110",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "4256b6b1853923ad2dfd636d55703408a6b5dbb8706e94a05a33e77cb36577f0",
+      "sha256": "34a4cdb5f0c814af992a83c97578aa95d54aba2d255d11e5c750e44bec2dd14e"
+    },
+    "ATT-054-04": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L21",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L190-L198",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L168-L181",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "e960726321aba885edfc07f8d2633c6b230d519898d024a50d4e22a7aed6408b",
+      "sha256": "6b0ce1477b1d0893ba6938dc528fa096b544208ca85a5efe5ec10ad57c56a60f"
+    },
+    "ATT-054-06": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L21",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L190-L198",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L168-L181",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "8f94018c8aeea4fc86df345239c8fd4ca02cc4e232f049ae28f380671342e215",
+      "sha256": "078891f3ff49756d68e95439f44495ff2678652a18074c34acb66b015129c9e0"
+    },
+    "ATT-054-08": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L21",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L190-L198",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L168-L181",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L1-L12",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "375e2a74ba27e5a732ad8ff9512ad7822cd8008ba054e55b383d91968bf7ed97",
+      "sha256": "75a5b730a673580956440de162c52adb4d92e57f3c1957ffc690424b1e14a706"
+    },
+    "ATT-054-09": {
+      "current": [
+        "R/db-v2/stage-03/classification-architecture.md#L21",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L88-L105",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L190-L198",
+        "P/backend/packages/db/src/andromeda_db/models/subject_classification_models.py#L168-L181",
+        "P/backend/db_v2/andromeda_db2/sql/0024_career.sql#L1-L12",
+        "R/docs/db-v2/stage-05/integration-rc/parity/postgres.py#L345-L376"
+      ],
+      "previous": "fc8b3188f75ec7c1b846c7092084c4b7b30a447e77bfda3f7ac5fd6bf7ed9640",
+      "sha256": "fdb1d72367dd1594c5c2d8049e1e45780416d70270c6bf406be161ce670115f6"
     },
     "ATT-083-04": {
       "current": [
@@ -552,6 +725,136 @@
       "previous": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8",
       "sha256": "14ebcdb73df29202a1b2357070297cc9371aa6f2104c013a0eb8053ef5d3abe8"
     },
+    "ATT-093-01": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "c55c3e7cb81f534d9bd06ce261c57f7c2b4a9454f0c7d4785d2c8d08fc4ee107",
+      "sha256": "c55c3e7cb81f534d9bd06ce261c57f7c2b4a9454f0c7d4785d2c8d08fc4ee107"
+    },
+    "ATT-093-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "e827a1b874e11c5863973601414b13273fa7cd01f36b72212f8c194f7c031aac",
+      "sha256": "e827a1b874e11c5863973601414b13273fa7cd01f36b72212f8c194f7c031aac"
+    },
+    "ATT-093-03": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "2585e1aa50f763412e996d45c63ebe3c1ace7a7af0d2e7951e5dad7ee63cc3c5",
+      "sha256": "2585e1aa50f763412e996d45c63ebe3c1ace7a7af0d2e7951e5dad7ee63cc3c5"
+    },
+    "ATT-093-04": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "edeed4cffc4d1008ab3437ce1d29795985a48969c15bb800b53d397737065825",
+      "sha256": "edeed4cffc4d1008ab3437ce1d29795985a48969c15bb800b53d397737065825"
+    },
+    "ATT-093-05": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "6d8c9377a76c42516d770eedb982887775156f05b07656113009f46361f597b4",
+      "sha256": "6d8c9377a76c42516d770eedb982887775156f05b07656113009f46361f597b4"
+    },
+    "ATT-093-06": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "9c4993e3746106a88373b3bfd2709983da7ea6f0907e76b336c1bd8042c0e66e",
+      "sha256": "9c4993e3746106a88373b3bfd2709983da7ea6f0907e76b336c1bd8042c0e66e"
+    },
+    "ATT-094-01": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "c097d13c09bdc64227a3531c8bed3560fdad757d37a0934cd5bf289a7847da7d",
+      "sha256": "c097d13c09bdc64227a3531c8bed3560fdad757d37a0934cd5bf289a7847da7d"
+    },
+    "ATT-094-02": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "f6785f745cf0cc57b5feeac8af40890a3f90ba7f1682954c6a82539794db4c1e",
+      "sha256": "f6785f745cf0cc57b5feeac8af40890a3f90ba7f1682954c6a82539794db4c1e"
+    },
+    "ATT-094-03": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "ef4b3b1cf6783acd6fb0685b56e2b849a7692a38ab31595b8a6c12448ea2f9ed",
+      "sha256": "ef4b3b1cf6783acd6fb0685b56e2b849a7692a38ab31595b8a6c12448ea2f9ed"
+    },
+    "ATT-094-04": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "433f3a377d7f8948ba11b155a9acd49fe798f8075380c287e0388df670038aaa",
+      "sha256": "433f3a377d7f8948ba11b155a9acd49fe798f8075380c287e0388df670038aaa"
+    },
+    "ATT-094-05": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "327124edaddaca5b1f5171639bf3053783423fb6d9d3241e7c77d2ff62e37b67",
+      "sha256": "327124edaddaca5b1f5171639bf3053783423fb6d9d3241e7c77d2ff62e37b67"
+    },
+    "ATT-094-06": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "348400065c4d8b945d020566542789aa11da0c87a06cbfd19b431b9c3a0caec9",
+      "sha256": "348400065c4d8b945d020566542789aa11da0c87a06cbfd19b431b9c3a0caec9"
+    },
+    "ATT-094-07": {
+      "current": [
+        "R/db-v2/stage-03/extension-model.md#L8",
+        "P/backend/db_v2/andromeda_db2/sql/0002_org_core.sql#L74-L80",
+        "P/backend/db_v2/andromeda_db2/sql/0003_academic.sql#L9-L14",
+        "P/backend/db_v2/tests/test_m3_academic.py#L135"
+      ],
+      "previous": "74c0e144a78d9311f305abd8a1594ad743a597821744be933c60e7b434ad68c3",
+      "sha256": "74c0e144a78d9311f305abd8a1594ad743a597821744be933c60e7b434ad68c3"
+    },
     "ATT-095-02": {
       "current": [
         "R/db-v2/stage-03/extension-model.md#L48",
@@ -620,5 +923,5 @@
     }
   },
   "reviewed_fields": 183,
-  "unchanged": 120
+  "unchanged": 90
 }

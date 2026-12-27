@@ -58,6 +58,7 @@ adm.stage_detail,sql/0027_adm_details.sql,5,
 adm.tuition_statement,sql/0018_schema.sql,6,adm.tuition_statement
 adm.withdrawal,sql/0018_schema.sql,3,
 cls.taxonomy,sql/0003_academic.sql,14,cls.taxonomy
+cls.taxonomy_build,sql/0034_integrity.sql,1,
 cls.taxonomy_category,sql/0003_academic.sql,15,cls.taxonomy_category
 cls.taxonomy_version,sql/0003_academic.sql,15,cls.taxonomy_version
 compat.career_test,sql/0027_career.sql,3,

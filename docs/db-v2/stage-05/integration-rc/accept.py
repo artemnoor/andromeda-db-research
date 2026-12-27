@@ -285,24 +285,29 @@ class Acceptance:
                     "Incomplete PITR",
                 )
             if label == "review-27":
+                prior = read(RC / "independent/review27/verified.json")["synthetic"]
+                observed = data["synthetic"]
                 need(
-                    len(data["synthetic"]) >= 25
-                    and all(v["status"] == "PASS" for v in data["synthetic"].values()),
+                    len(prior) == 25
+                    and len(observed) == 32
+                    and all(observed.get(k) == v for k, v in prior.items())
+                    and all(v["status"] == "PASS" for v in observed.values()),
                     "Decision scoping failed",
                 )
             if label == "scope-06":
                 need(
-                    data["head"] == "0033_vocabulary_order"
-                    and data["audit"]["installed_tables"] == 216
+                    data["head"] == "0034_integrity"
+                    and data["audit"]["installed_tables"] == 217
                     and data["audit"]["new_tables"] == 35
                     and all(data["audit"]["references"].values())
                     and data["audit"]
                     == {
                         **read(RC / "parity/installed-0027.json"),
-                        "installed_tables": 216,
+                        "installed_tables": 217,
                     }
                     and data["registry_witness"] == "ext.pre_registry_usage"
-                    and len(data["added"]) == 12,
+                    and data["taxonomy_witness"] == "cls.taxonomy_build"
+                    and len(data["added"]) == 15,
                     "Schema or reviewed source references changed",
                 )
             if label == "parity-implementation":
@@ -376,10 +381,10 @@ class Acceptance:
         data = read(self.out / key / "operations.json")
         need(
             data["status"] == "PASS"
-            and data["revision"] == "0033_vocabulary_order"
+            and data["revision"] == "0034_integrity"
             and data["sdk"] == self.info["sdk"]
             and data["initial"]["programs"] == (40 if full else 8)
-            and data["recovery"]["tables"] == data["resupply"]["tables"] == 216
+            and data["recovery"]["tables"] == data["resupply"]["tables"] == 217
             and data["recovery"]["pdf"]["status"] == "PASS"
             and data["recovery"]["pdf"]["downloaded_before"] == 1
             and data["recovery"]["pdf"]["downloaded_after"] == 0
@@ -497,7 +502,7 @@ class Acceptance:
             "review-27",
             self.py,
             "-B",
-            RC / "independent/review27/audit.py",
+            RC / "validation/registry.py",
             self.p,
             self.tmp,
             cwd=RESEARCH,
@@ -608,7 +613,7 @@ class Acceptance:
         current = RC / "parity/offer_identity.py"
         need(
             preserved.count("0028_offer_identity") == 1
-            and preserved.replace("0028_offer_identity", "0033_vocabulary_order")
+            and preserved.replace("0028_offer_identity", "0034_integrity")
             == current.read_text(encoding="utf-8"),
             "Independent checks may only update the version assertion",
         )
@@ -637,7 +642,7 @@ class Acceptance:
         need(
             all(
                 lines.count(x) == 1
-                for x in ["160012", "Head 0033_vocabulary_order", *controls]
+                for x in ["160012", "Head 0034_integrity", *controls]
             ),
             "Offer identity and resupply checks failed",
         )
@@ -687,9 +692,9 @@ class Acceptance:
         )
         report = read(self.out / key / "report.json")
         need(
-            report["tables"] == 216
+            report["tables"] == 217
             and report["sdk"] == self.info["sdk"]
-            and report["modules"] == 94
+            and report["modules"] == 96
             and (("reversed" in report) == reverse),
             "Partial group",
         )
@@ -952,8 +957,8 @@ class Acceptance:
                 wheel.read("andromeda_db2/models/schema-contract.json")
             )
             need(
-                self.info["sdk"] == "0.4.0rc7"
-                and contract["migration_chain"][-1] == "0033_vocabulary_order",
+                self.info["sdk"] == "0.4.0rc8"
+                and contract["migration_chain"][-1] == "0034_integrity",
                 "Unexpected external update SDK or migration",
             )
         self.run(
@@ -1130,7 +1135,7 @@ class Acceptance:
             and estimates["definition_bindings"] == 12
             and estimates["missing_partner_denials"] == 2
             and estimates["returned_estimates"] == [15, 20, 20, 20]
-            and visits["schema"] == "0033_vocabulary_order"
+            and visits["schema"] == "0034_integrity"
             and visits["definitions"] == 3
             and [r["definition_bindings"] for r in visits["releases"]] == [4, 2]
             and all(

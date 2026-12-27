@@ -25,7 +25,7 @@ def run(args):
         "Install the wheel before regression",
     )
     require(
-        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc7",
+        version("andromeda-db2") == andromeda_db2.__version__ == "0.4.0rc8",
         "Unexpected SDK",
     )
     out = args.out.resolve()
@@ -183,7 +183,7 @@ def run(args):
     output = summary(out)
     tables = json.loads((out / "table-comparisons.json").read_bytes())
     require(
-        output["tables"] == len(tables["tables"]) == 216
+        output["tables"] == len(tables["tables"]) == 217
         and len(tables["comparisons"]) == 27,
         "Missing application tables",
     )
@@ -198,7 +198,7 @@ def run(args):
         and sum(x["collected"] for x in origins) == output["tests"]["product"]["total"]
         and research_sdk["collected"] == output["tests"]["research"]["total"]
         and all(
-            x["sdk"] == "0.4.0rc7"
+            x["sdk"] == "0.4.0rc8"
             and x["exitstatus"] == 0
             and x["origin"] == "site-packages"
             for x in [*origins, research_sdk]

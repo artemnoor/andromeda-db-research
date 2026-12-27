@@ -264,7 +264,7 @@ def load(s,product,raw=None,holdout=None):
             decision=CurriculumClient(conns["reviewer"],tokens["reviewer"],o).edit_catalog(current["revision"],journal)
             result["curriculum"]=CurriculumClient(conns["editor"],tokens["editor"],o).publish(decision["revision"])
             return result
-        need(s.schema()=="0033_vocabulary_order","Unknown application schema")
+        need(s.schema()=="0034_integrity","Unknown application schema")
         start=time.perf_counter()
         result["v1"]=publish_bundle(s.dsn("importer"),product/"backend/data/bmstu-2026")
         result["compat_seconds"]=time.perf_counter()-start

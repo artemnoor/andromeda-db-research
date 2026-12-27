@@ -1,0 +1,537 @@
+{
+  "H6": {
+    "git": {
+      "product": {
+        "origin": "https://github.com/artemnoor/andromeda.git",
+        "before": "661f51e53ec67d3d775019b8430a934140ae31e1",
+        "after": "661f51e53ec67d3d775019b8430a934140ae31e1",
+        "remote_before": "661f51e53ec67d3d775019b8430a934140ae31e1",
+        "remote_after": "661f51e53ec67d3d775019b8430a934140ae31e1",
+        "clean_before": true,
+        "clean_after": true,
+        "fsck_before": 0,
+        "fsck_after": 0,
+        "shallow": false,
+        "alternates": false
+      },
+      "research": {
+        "origin": "https://github.com/artemnoor/andromeda-db-research.git",
+        "before": "4710d4545b5763d777ce12e6e5818d9f7d5a1a4c",
+        "after": "4710d4545b5763d777ce12e6e5818d9f7d5a1a4c",
+        "remote_before": "4710d4545b5763d777ce12e6e5818d9f7d5a1a4c",
+        "remote_after": "4710d4545b5763d777ce12e6e5818d9f7d5a1a4c",
+        "clean_before": true,
+        "clean_after": true,
+        "fsck_before": 0,
+        "fsck_after": 0,
+        "shallow": false,
+        "alternates": false
+      }
+    },
+    "setup": {
+      "node": "v22.13.0",
+      "npm": "10.9.2",
+      "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+      "postgres": "postgres (PostgreSQL) 16.12",
+      "product": "661f51e53ec67d3d775019b8430a934140ae31e1",
+      "research": "4710d4545b5763d777ce12e6e5818d9f7d5a1a4c",
+      "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+      "sdk": "0.4.0rc7",
+      "seconds": 74.221,
+      "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+      "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+      "wheel": {
+        "builds": 2,
+        "bytes": 2944548,
+        "package_files": 212,
+        "sha256": "789409096d963521018f1920f6e4b7a45f99a78f5d0953bf4dc3da4f1ee28e91",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc7-py3-none-any.whl"
+      }
+    },
+    "demo": {
+      "seconds": 236.687929000007,
+      "status": "PASS",
+      "browser": {
+        "sources": {
+          "checks": 5,
+          "requests": 9,
+          "errors": 0,
+          "status": "PASS"
+        },
+        "applicant": {
+          "checks": 21,
+          "requests": 202,
+          "errors": 0,
+          "status": "PASS"
+        },
+        "editor": {
+          "checks": 27,
+          "requests": 193,
+          "errors": 0,
+          "status": "PASS"
+        },
+        "after": {
+          "checks": 8,
+          "requests": 21,
+          "errors": 0,
+          "status": "PASS"
+        },
+        "restored": {
+          "checks": 8,
+          "requests": 22,
+          "errors": 0,
+          "status": "PASS"
+        }
+      },
+      "requests": 840,
+      "cards": 8,
+      "restore": {
+        "status": {
+          "database_bytes": 75824151,
+          "organizations": 4,
+          "profile_links_sealed": false,
+          "profile_results": 2,
+          "programs": 7,
+          "projection_mismatches": {
+            "facets": 0,
+            "items": 0,
+            "plans": 0
+          },
+          "quarantine": 0,
+          "release_id": "bf1f7006-12f9-4ef3-9dc4-9e19c44dfc11",
+          "releases": 7,
+          "schema": "0033_vocabulary_order",
+          "v1_records": 17936,
+          "v1_withdrawn": true
+        },
+        "tables": 216,
+        "verified_seconds_to_answers": 21.704424199997447,
+        "post_backup_absent": 1,
+        "original_session_rejected": true
+      },
+      "sha256": {
+        "setup/installation.json": "46d4175a8fb0c2562696d9399eedcaf1e155c0ed698ea8865cad72d6132144cc",
+        "results/demo/run.json": "b307b76d4bb9de4197a9a0e8c6063df184368490d7e6c65d635e0c162eda1409",
+        "results/demo/demo/after.json": "e81363a0b9f9be23492b8b0be4e3fc2093a4d5aed34eb085fee30fef21f4394d",
+        "results/demo/demo/applicant.json": "c72cfd5088323c3c9364ca93df962b51e70a80825b6141f31cd75047412eddb2",
+        "results/demo/demo/editor.json": "4e21c2ade5126d27d2b87415d99fa680c665e97ed015a283dd843031a14234c2",
+        "results/demo/demo/operations.json": "6527a6fa987a599315d20e88ed37e357ff5f70fc244816963ef239356cffe7bf",
+        "results/demo/demo/restored.json": "a0baec6ad66e87b56412036694c5eb4bc111b2f476268b85b856098016f24ab6",
+        "results/demo/demo/sources.json": "d693745434c88c021b9b064b28216c76212e7f0cbed48cdc4aa924fb88dbb17f",
+        "results/demo/demo/table-hashes.json": "afdcea0fd7050d924448ea8011ab6a75ae0529ba40cf7417436d888b518f6865"
+      }
+    },
+    "all": {
+      "jobs": [
+        {
+          "exit": 0,
+          "name": "lint-python",
+          "seconds": 1.23,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "openapi-v1",
+          "seconds": 2.433,
+          "sha256": "09990c71712a198354554f5ddaf3c8fc3a1fa7a5b54749465defd3fc15a34414",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "pytest",
+          "seconds": 229.651,
+          "sha256": "46b1f6c714e8f833e12120595da142eaaef45785974bf4e87f363008627ff12c",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "pytest-reverse",
+          "seconds": 232.75,
+          "sha256": "8ccd3c1d615af39fcfaf4cd5b00117528e5b3153ee13eabb0ca24ab4ed5bebae",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "api-db2-check",
+          "seconds": 10.803,
+          "sha256": "0b40ac412132471841123af26a9cbc44f05f049213baf3bf55245f261e1c7b33",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "lint",
+          "seconds": 16.699,
+          "sha256": "522e6ac27c81c3182841310b792cb450e95a7ad75221e4fcf41dadfd0bb30d2f",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "typecheck",
+          "seconds": 13.768,
+          "sha256": "8112acbfaebe21af348a3e8c81b01a18f44d07f5dabfb0715326523e5774eb63",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "web-default",
+          "seconds": 66.545,
+          "sha256": "8360ea161f0f0be24334a577c9264d013a904d9e154727233835e76686149646",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "web-db2",
+          "seconds": 61.112,
+          "sha256": "cd683dcde283c9a7f5ee50c788342e47db15ff6ddaee8342991a1889b404667d",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "web-db2-shuffled",
+          "seconds": 62.54,
+          "sha256": "e8d46d63d059ff837bac76023d226308e3d16383c4e8b816acf416a3f5181eed",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "viewer-unit",
+          "seconds": 1.175,
+          "sha256": "dbc0e49ee014b5faff7be775064d76a17b791572a4e838f818d25661866b228b",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "sources-unit",
+          "seconds": 0.526,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "adm-wheel",
+          "seconds": 81.419,
+          "sha256": "a9d2d839f6209599ec36d18deeadae0eea78129562da3912ae99d9e402a09aa1",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "adm-controls",
+          "seconds": 2.007,
+          "sha256": "fe48427a056eb3bd87c0becc925a617e7f1ae4c59c7f60763439cff8534b1c5c",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "parity-check",
+          "seconds": 2.867,
+          "sha256": "491a1e2004cfe6ca68e8eea39be56f963d51f3a35961f45642af2f4353435f0e",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "parity-postgres",
+          "seconds": 28.437,
+          "sha256": "b02aedd01c862ea6656ff8bc84bd797accff56738fc4966d575c434cb66f6861",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "parity-implementation",
+          "seconds": 0.49,
+          "sha256": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "parity-ranking",
+          "seconds": 0.13,
+          "sha256": "605e7f6c25d64551955fd841e06f4d31658dcd74fb1cf71478a7475a99dc5b45",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "scope-05",
+          "seconds": 0.638,
+          "sha256": "d60f6c4a9d31595b1d43f8afdb2e7af4ebdbebc6f73a711a4076c987b61f7f3e",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "scope-06",
+          "seconds": 9.113,
+          "sha256": "f694885afe939aac90d7ed3f21fcfa1a27b8796dab52817eb7e3a061a2cb46a7",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "typed-facts",
+          "seconds": 1.444,
+          "sha256": "22d74264c7c68d855bdf07e8c9d955b840cb558a867164cb4a4f8eda80df8c89",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "typed-tree",
+          "seconds": 1.286,
+          "sha256": "53c330e870416707a04a66fce89dfe454c095ebd35d8a0627f294a3e689217f7",
+          "status": "PASS"
+        },
+        {
+          "exit": 1,
+          "name": "review-27",
+          "seconds": 27.614,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "FAIL"
+        }
+      ],
+      "status": "FAIL",
+      "sha256": "72cb8a9a17d06b5b413f4c5a74b90420b49e55f9d972f342323e4394a6f05915",
+      "failure_stderr_sha256": "06e28136bd17ed3a03e34512496508be923a9d96307429f4187ec8d2032202e4",
+      "reviewer_failure_sha256": "4f402b476c7a0c8112fe7cc2f67665bb256e3a2d999a78d86900395473b545bc"
+    },
+    "CI": 52039121030
+  },
+  "RC8": {
+    "product": "8545499edd51b33a2c0a8ee8d2ef965503191d97",
+    "sdk": "0.4.0rc8",
+    "head": "0034_integrity",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2975300,
+      "package_files": 215,
+      "sha256": "41d6b9cbba8077a41acd33e98a231df945d0d43c99e6fe1488c2bd831e35674f",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc8-py3-none-any.whl"
+    },
+    "migration_files_preserved": 33,
+    "sql_files_preserved": 89,
+    "product_identities": 945,
+    "retained": 865,
+    "added": 80,
+    "CI": {
+      "id": 52044258814,
+      "server": {
+        "id": 160920008095,
+        "passed": 360,
+        "skipped": 4,
+        "deselected": 37,
+        "warnings": 1
+      },
+      "web": {
+        "id": 160920008397,
+        "files": 40,
+        "passed": 336
+      }
+    },
+    "development_runs_not_final": {
+      "prior_adm": {
+        "after.log": {
+          "sha256": "4267b138a9af109ff4cda01559ecca1010e4f5ebb8277f265de714a31bdaa68c",
+          "summary": "37 passed in 214.04s (0:03:34)"
+        },
+        "before.log": {
+          "sha256": "f983cee5ace4c596b5da708f0bf9d4b9cc28b63ee8967c11f557dd8481720fd9",
+          "summary": "24 failed, 1 passed in 140.19s (0:02:20)"
+        },
+        "combined.log": {
+          "sha256": "16a990ea6c70e8ee9065a9673c2181574846d9d83515ea4037b9a7573c2437c1",
+          "summary": "10 passed in 70.25s (0:01:10)"
+        }
+      },
+      "xunit": {
+        "r8-academic-after1": {
+          "tests": 17,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 17,
+          "seconds": 63.44,
+          "sha256": "c117cc80e7b2ad94862e6487d08f58878e8168954a55b4381a05945c44db9ac7"
+        },
+        "r8-academic-before": {
+          "tests": 16,
+          "errors": 0,
+          "failures": 16,
+          "skipped": 0,
+          "passed": 0,
+          "seconds": 55.074,
+          "sha256": "f139b6ddb16fa2b3ba981be93249296255f6d35b8dc7ae8ab3a0f4922a1e0a5a"
+        },
+        "r8-db1": {
+          "tests": 24,
+          "errors": 8,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 16,
+          "seconds": 82.079,
+          "sha256": "320a6b1a7079dd1761a557c336da0863230b822b47aa7f700bd5d934065eeb8b"
+        },
+        "r8-db2": {
+          "tests": 40,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 40,
+          "seconds": 190.226,
+          "sha256": "391d66f08b9d9acd2613cca4e4c44e97ba3a5af098ef6a83824fc81064fc121e"
+        },
+        "r8-default-after": {
+          "tests": 31,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 31,
+          "seconds": 150.618,
+          "sha256": "4b5fee803d8cd0bcc27741dd263efd7522d17aa4166c684c13d9df3701814fb9"
+        },
+        "r8-default-before": {
+          "tests": 27,
+          "errors": 0,
+          "failures": 16,
+          "skipped": 0,
+          "passed": 11,
+          "seconds": 112.31,
+          "sha256": "1ff17f2ed273d6424806d1b78d32ca024a8988b9916d08723f341a03278379ef"
+        },
+        "r8-legacy-adm-after": {
+          "tests": 4,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 4,
+          "seconds": 48.191,
+          "sha256": "2612cf4cbf52e81b9dd6640eb75ed31892844a17cde35cb67e8dc07e71ee0ab1"
+        },
+        "r8-legacy-adm-before": {
+          "tests": 2,
+          "errors": 0,
+          "failures": 1,
+          "skipped": 0,
+          "passed": 1,
+          "seconds": 37.301,
+          "sha256": "4050442a35d766cdd788b44185d6018a24680f67d67b4df3f98dc734d0c5b4fc"
+        },
+        "r8-migration1": {
+          "tests": 8,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 8,
+          "seconds": 50.744,
+          "sha256": "31e8f2e7edb5fa5dda25d8439ddd03d04a62fe9ff7dbdeff41e9b85045a1915d"
+        },
+        "r8-price-after": {
+          "tests": 68,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 68,
+          "seconds": 268.219,
+          "sha256": "3f1e75b918d105cdb73a201fb9e11e8f229a4786271e68af4a3dc805138fb1f7"
+        },
+        "r8-price-before": {
+          "tests": 16,
+          "errors": 0,
+          "failures": 16,
+          "skipped": 0,
+          "passed": 0,
+          "seconds": 65.229,
+          "sha256": "76982b682df0c203b1b7fe532036818526570aba419ab07180bf5c0b58f92272"
+        },
+        "r8b-wheel-reverse": {
+          "tests": 118,
+          "errors": 8,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 110,
+          "seconds": 512.28,
+          "sha256": "42bf7ac4562978d6262ab6987d5a0ec2c1bd4866cabc8159997902e055ebaca6"
+        },
+        "r8c-wheel-reverse": {
+          "tests": 118,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 118,
+          "seconds": 580.162,
+          "sha256": "c55630f69fe6813f186fccfbf74ebe95eb7eba075bd4b77cc212e72782b850b4"
+        }
+      },
+      "wheel_reverse": {
+        "count": 118,
+        "forward": "4e1563cb0e8b8dc81279b18dc0bbc939c4b4963d4280b0c8555bdcdc581549c6",
+        "reverse": "909af4d56170e2abe357a1e0bb61e28548099d5f2970e1abfb1a527fd5677740"
+      },
+      "registry": {
+        "synthetic": true,
+        "retained": 25,
+        "additional": [
+          "archive_committed",
+          "archive_waits_for_write",
+          "failed_write_leaves_no_receipt_or_binding",
+          "historical_vocabulary",
+          "original_binding_after_archive",
+          "write_and_archive_replay",
+          "write_waits_for_archive"
+        ],
+        "pass": 32,
+        "sha256": "cd3da88c558edb5c83d5284b9bf864541d1657e29636633b89d77012c4a98e0d"
+      },
+      "parity": {
+        "head": "0034_integrity",
+        "tables": 217,
+        "columns": 1764,
+        "sessions": 4,
+        "synthetic": true,
+        "postgres": "160012",
+        "cases": [
+          "issuers",
+          "manifest",
+          "curriculum",
+          "classification",
+          "excerpt",
+          "competing",
+          "partner"
+        ],
+        "size_mib": 77
+      },
+      "references": {
+        "unchanged": 90,
+        "remapped": 93
+      },
+      "evidence_sha256": {
+        "r8b-details": "bc077c7a62f02bb4b5ef8f169d944268dad08cb8cb14d3f188df7f82592be99b",
+        "r8b-parity": "4774357fbb82ad3499d5df03c8135f4b1e38a586c49ad6f8c905d7e28a0ca279",
+        "lab34-classification": "0915c692d6c22ce4608ab84f37b23a4a9a71eab2777e264273959529bfb0e446",
+        "pre34c-check": "5ee430a4fada8bef7783ac7e1bc550631a66f701e1d7462ea10be3f20d7ea2c6",
+        "pre34c-implementation": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46",
+        "pre34c-rc2_scope": "96f0226d8ac1aa1e5f550d8e6f1d8d122929af229a0e32f78ec09999fc6c95cb",
+        "pre34c-references": "d9cb80298d41199ac1f48f23b8821fb4dfba213c85fd30e54dea17d59ff99f0c"
+      },
+      "upgrade": {
+        "0023_adm_disclosure": {
+          "sha256": "e43639229d36b97360eed259cc1e57bd9439e000f162d1baada8477ba43eb2fa",
+          "observations": 8,
+          "status": "PASS",
+          "target": "0034_integrity"
+        },
+        "0024_curriculum": {
+          "sha256": "d7ce6a0d12285e7565a5feff9413946bf200815254b19feb7f7ea524f7df3ee3",
+          "observations": 8,
+          "status": "PASS",
+          "target": "0034_integrity"
+        }
+      }
+    }
+  }
+}
