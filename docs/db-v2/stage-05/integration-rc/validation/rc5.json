@@ -1,0 +1,119 @@
+{
+  "scope": "intermediate checks only, excluded from final published acceptance",
+  "h2": {
+    "product": "dbe2783c990086224517d961bb4bdd2cc7682440",
+    "research": "df0b230fa989d3afe97d25f50d5e4e1c70a1be55",
+    "ci_run": 52028460687,
+    "server": {
+      "passed": 359,
+      "failed": 1,
+      "skipped": 4,
+      "deselected": 37,
+      "cause": "pinned only the CRLF identity of the input bundle"
+    },
+    "installer": "BLOCKED on the first attempt at npm ci due to lack of disk space"
+  },
+  "h3": {
+    "product": "aff895ca4a80d1f86ceda7af2f6695627d1d721d",
+    "research": "df0b230fa989d3afe97d25f50d5e4e1c70a1be55",
+    "sdk": "0.4.0rc4",
+    "wheel": "fded7a7132b0ff1932966aa550a9fff04676cf20ee5059930b656f48a7fb2195",
+    "ci": {
+      "run": 52029570704,
+      "web": {
+        "passed": 327,
+        "job": 160872511054
+      },
+      "server": {
+        "passed": 360,
+        "skipped": 4,
+        "deselected": 37,
+        "job": 160872511300
+      }
+    },
+    "inputs": {
+      "files": 35,
+      "differing_eol_only": 6,
+      "crlf": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+      "lf": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+      "dto_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+      "dto_rows": 17936
+    },
+    "installation": "c739d5171e4e93fc630db307dff712278e766b340d401729b15244d48cea0bfe",
+    "demo": {
+      "sha256": "4eef28e683e8c701b7414be344e7a9ac4d849a2885b8bde0f2a5965d183e05c0",
+      "status": "PASS",
+      "tables": 216,
+      "seconds_to_restored_answers": 38.779363800014835,
+      "omitted_after_backup": 1,
+      "http": 840
+    },
+    "nngu": {
+      "blind": "daac63c1541cee76dc062f84487eb01e5dce95151659bdd5de94b1e91bc9c351",
+      "results": "760a76c073a5d14ec641245efbfd16b228dca8b9798a80ef9a0e1da534b68d2f",
+      "matches": 45
+    },
+    "S15_HTTP": {
+      "complete": false,
+      "retained_cell": "r1-u1-q20",
+      "measurement_errors": 0,
+      "sha256": "00486954199d7cb200531c498c440d7a38950102ea4d71d1a87246d9b42e811d",
+      "use": "excluded, changed SDK"
+    },
+    "stop_reason": "disjoint academic periods reproduced on 0030 and a stale link in the creator panel"
+  },
+  "rc5_worktree": {
+    "product": "f2a653dcb69020f4c9f4a33ab5c1ffb948722c0b",
+    "sdk": "0.4.0rc5",
+    "head": "0031_catalog_interval",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2918722,
+      "package_files": 208,
+      "sha256": "ff759b2b03f84bcb02cece2d12a5dcca14f51d4f207082f1f4fbe4aa7b15679a",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc5-py3-none-any.whl"
+    },
+    "temporal": {
+      "before": "FAIL",
+      "initial_and_portal_and_orm": 63,
+      "expanded": 8,
+      "all_interval_cases": 9
+    },
+    "links": {
+      "new_failed_before": 5,
+      "targeted_after": 24,
+      "typecheck": "PASS",
+      "lint": "PASS"
+    },
+    "updated_comparison": {
+      "status": "PASS",
+      "previous": "648999ae-59f0-44c8-98a3-4195aef91ac9",
+      "current": "ffb3c5d5-ed33-43c1-8aa9-7cc620ecbae9",
+      "calls": 7,
+      "blockedLocalInjection": 3,
+      "identicalHistory": true,
+      "minima47": 7,
+      "mixedReadRefused": true,
+      "trustedFocus": true
+    },
+    "integrity_hashes": {
+      "temporal31-before.log": "99af0c234c0c6b611febff9f41b2f873f3790a53bce54ad2675aa5e3e3b89ea0",
+      "temporal31-first.log": "49a900b566d45218fb08538e306670a168302b5c40dd35e2fcb0920d62ae67c8",
+      "temporal31-more.log": "fd613debd382f7660719e7c15afe1e64b405a326c68e1745dfab740c84936ef0",
+      "temporal31-complete.log": "44d53e40d97f417055322ada4f09318462a0aed016c5daff681de9284aa5b740",
+      "cli31.log": "f0db98e547f7031c7ff988669fbcf35141dfb240a330f3ec82d84856be04f42b",
+      "pre31focus.json": "b0369c861c01e3fc38e743e0ed5a8afd6bc458eaef94365d841b4064e0157509",
+      "pre31-check.json": "abf198943f4341418d38b95ed283de472e1076eda557252cb069d061f59b718b",
+      "pre31-rc2_scope.json": "80ad4533a81f892447fba8fc19bf081385b14ce71da0c76adf729f80b6fb2dcf",
+      "pre31-references.json": "d60f6c4a9d31595b1d43f8afdb2e7af4ebdbebc6f73a711a4076c987b61f7f3e",
+      "pre31-implementation.json": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46",
+      "ui31-typecheck.log": "2e20c8ad965c5b113e573eb2564bf55955925265a0f5cce6e3b7f1e3fcb56df8",
+      "ui31-lint.log": "ddffe58922ec4728490909a9727db4327c148fdbdd0fc01e33d6aee7e10bf439"
+    }
+  }
+}

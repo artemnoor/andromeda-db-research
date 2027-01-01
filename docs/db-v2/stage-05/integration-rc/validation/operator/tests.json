@@ -1,0 +1,152 @@
+{
+  "kind": "development",
+  "product_base": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "files_utf8_lf_sha256": {
+    "backend/services/ingestion/src/andromeda_parser/cli.py": "2166cf032504d235acc85f4affc085ea355addd77afdb3a52a1d1ab4b6440347",
+    "backend/services/ingestion/src/andromeda_parser/bundle.py": "bae11100886bb14dac42fe7780ebde85814ac48922ab4cba23583fa89faeb921",
+    "backend/services/ingestion-cli/src/andromeda_ingestion_cli/cli.py": "9ebc30e77069c72938633cf42dfa6a60928fa1ea0e933556ac2ea9a96520dc4d",
+    "backend/services/ingestion/README.md": "98bd9efc305aad8d02459b9f45ec9a44b9b0ce3c975a37b6c9119f4a37de68f4",
+    "backend/tests/test_ingestion_cli_db2.py": "3f23b20b584a257cedba5b7349842520a1f64321afa8481af2d53393df20515b"
+  },
+  "pytest": {
+    "before": {
+      "total": 30,
+      "passed": 23,
+      "failed": [
+        "tests.test_ingestion_cli_db2::test_installed_parser_inventory",
+        "tests.test_ingestion_cli_db2::test_operator_help[arguments1-parse-admission-plan]",
+        "tests.test_ingestion_cli_db2::test_catalog_and_frozen_capture",
+        "tests.test_ingestion_cli_db2::test_admission_plan_reaches_local_pdf_validation",
+        "tests.test_ingestion_cli_db2::test_reviewed_bundle_and_compatibility_projection",
+        "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[validate]",
+        "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[dry-run]"
+      ],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.107
+    },
+    "after": {
+      "total": 30,
+      "passed": 30,
+      "failed": [],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 33.554
+    },
+    "pdf-before": {
+      "total": 2,
+      "passed": 1,
+      "failed": [
+        "tests.test_ingestion_cli_db2::test_invalid_bundle_preserves_negative_report"
+      ],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.562
+    },
+    "validate-before": {
+      "total": 1,
+      "passed": 0,
+      "failed": [
+        "tests.test_ingestion_cli_db2::test_invalid_bundle_preserves_negative_report"
+      ],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.922
+    },
+    "zip-before": {
+      "total": 2,
+      "passed": 0,
+      "failed": [
+        "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[validate]",
+        "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[dry-run]"
+      ],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.003
+    },
+    "final": {
+      "total": 36,
+      "passed": 36,
+      "failed": [],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 30.55
+    },
+    "final-reverse": {
+      "total": 36,
+      "passed": 36,
+      "failed": [],
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 31.529
+    }
+  },
+  "final_nodeids": [
+    "tests.test_ingestion_cli_db2::test_installed_parser_inventory",
+    "tests.test_ingestion_cli_db2::test_operator_help[arguments0-db2-publish]",
+    "tests.test_ingestion_cli_db2::test_operator_help[arguments1-parse-admission-plan]",
+    "tests.test_ingestion_cli_db2::test_operator_help[arguments2---input]",
+    "tests.test_ingestion_cli_db2::test_catalog_and_frozen_capture",
+    "tests.test_ingestion_cli_db2::test_admission_plan_reaches_local_pdf_validation",
+    "tests.test_ingestion_cli_db2::test_local_admission_plan",
+    "tests.test_ingestion_cli_db2::test_invalid_bundle_preserves_negative_report",
+    "tests.test_ingestion_cli_db2::test_reviewed_bundle_and_compatibility_projection",
+    "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[validate]",
+    "tests.test_ingestion_cli_db2::test_candidate_is_not_a_reviewed_bundle[dry-run]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[stage]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[diff]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[review]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[commit]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[probe]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[review-template]",
+    "tests.test_ingestion_cli_db2::test_legacy_or_live_actions_are_not_registered[remoderate]",
+    "tests.test_ingestion_cli_db2::test_capture_does_not_accept_live_mode",
+    "tests.test_ingestion_cli_db2::test_default_and_explicit_legacy_mode_keep_their_adapter[None]",
+    "tests.test_ingestion_cli_db2::test_default_and_explicit_legacy_mode_keep_their_adapter[db1]",
+    "tests.test_ingestion_cli_db2::test_unknown_mode_is_not_a_legacy_request",
+    "tests.test_ingestion_cli_db2::test_publish_routes_only_to_compat_import",
+    "tests.test_ingestion_cli_composition::test_review_adapter_delegates_exact_bundle_arguments",
+    "tests.test_ingestion_cli_composition::test_publish_adapter_composes_reviewed_bundle_once",
+    "tests.test_import_boundaries::test_domain_has_no_framework_database_service_or_parser_imports",
+    "tests.test_import_boundaries::test_contracts_have_no_router_ui_database_or_platform_imports",
+    "tests.test_import_boundaries::test_query_usecase_and_http_routers_do_not_import_database_adapters",
+    "tests.test_import_boundaries::test_ingestion_does_not_import_database_adapters_or_sql",
+    "tests.test_import_boundaries::test_ingestion_does_not_depend_on_database_packages_directly",
+    "tests.test_import_boundaries::test_ingestion_package_does_not_depend_on_api_or_own_the_operator_entrypoint",
+    "tests.test_import_boundaries::test_release_bundle_package_is_framework_and_database_independent",
+    "tests.test_import_boundaries::test_ingestion_composition_root_does_not_implement_database_writes",
+    "tests.test_import_boundaries::test_api_service_does_not_import_ingestion_implementation",
+    "tests.test_bmstu_ingestion::test_fixture_capture_and_parse_are_offline_and_reproducible",
+    "tests.test_bmstu_ingestion::test_parser_rejects_fixture_bytes_that_do_not_match_manifest"
+  ],
+  "reversed_exactly": true,
+  "operator_exit_codes": {
+    "ingest dry-run --input data/bmstu-2026": 0,
+    "ingest --help": 0,
+    "ingest validate --input data/bmstu-2026": 0,
+    "parse catalog-html --input tests/fixtures/bmstu/ingestion/catalog.html": 0,
+    "list": 0,
+    "ingest capture --mode=live --help": 2,
+    "ingest stage --help": 2,
+    "db2-publish --help": 0
+  },
+  "validation": {
+    "valid": true,
+    "digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "normalized_records": 22024,
+    "source_artifacts": 551,
+    "errors": 0,
+    "warnings": 1
+  },
+  "compatibility_preview": {
+    "input_digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "dto_rows": 17936,
+    "dto_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+    "database_connection_opened": false,
+    "active_release_compared": false,
+    "network_requests": 0
+  },
+  "writes_exercised": false,
+  "publication_adapter": "mocked in unit test",
+  "legacy_proposal_workflow": "unavailable in db2"
+}

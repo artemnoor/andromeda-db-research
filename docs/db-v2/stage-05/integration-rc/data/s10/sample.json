@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "sdk": "0.4.0rc10",
+  "postgres": 160012,
+  "databases": 2,
+  "fixture_sha256": "27477e26541961f467cfa6bb3c5927cf2e3d3425159fd5e4772b9a524944e2e7",
+  "export_sha256": "2fc2e35d4aaf19196ff984ac8a0ac7c0169b1ca885b31ebd499b68c06d415ac2",
+  "contracts_per_database": 25,
+  "verified_fields_per_database": 270,
+  "rows_per_database": 31,
+  "public_release": "verified",
+  "foreign_reader": "denied",
+  "S10a": {
+    "cases": [
+      {
+        "slots": 0,
+        "paid": false
+      },
+      {
+        "slots": null,
+        "paid": null
+      },
+      {
+        "slots": 1,
+        "paid": true
+      }
+    ],
+    "rejected": [
+      {
+        "slots": -1,
+        "paid": true
+      },
+      {
+        "slots": false,
+        "paid": null
+      },
+      {
+        "slots": 2,
+        "paid": 0
+      },
+      {}
+    ],
+    "endpoints": [
+      [
+        "council",
+        "council",
+        "42501"
+      ],
+      [
+        "council",
+        "division",
+        "42501"
+      ],
+      [
+        "council",
+        "exchange",
+        "accepted"
+      ],
+      [
+        "division",
+        "council",
+        "42501"
+      ],
+      [
+        "division",
+        "division",
+        "42501"
+      ],
+      [
+        "division",
+        "exchange",
+        "42501"
+      ],
+      [
+        "exchange",
+        "council",
+        "42501"
+      ],
+      [
+        "exchange",
+        "division",
+        "42501"
+      ],
+      [
+        "exchange",
+        "exchange",
+        "42501"
+      ]
+    ],
+    "filters": {
+      "zero": [
+        "point0"
+      ],
+      "free": [
+        "point0"
+      ],
+      "unknown_slots": [
+        "point1"
+      ],
+      "unknown_paid": [
+        "point1"
+      ]
+    },
+    "accepted": [
+      {
+        "key": "link",
+        "kind": "supervises",
+        "supervisor": "council",
+        "point": "point0"
+      }
+    ],
+    "rejected_edges": 8
+  },
+  "S10b": {
+    "scope": "historical fixture only",
+    "evidence": "artifact/fragment/observation/revision",
+    "rows": [
+      {
+        "key": "U01",
+        "kind": "exam",
+        "restriction": "no_cutoff",
+        "snapshot": true
+      },
+      {
+        "key": "U02",
+        "kind": "development",
+        "restriction": "no_admission_or_dual_award",
+        "snapshot": false
+      },
+      {
+        "key": "U03",
+        "kind": "choice",
+        "restriction": "optional_not_required",
+        "snapshot": false
+      },
+      {
+        "key": "U04",
+        "kind": "scope",
+        "restriction": "no_split_or_price_rollover",
+        "snapshot": false
+      },
+      {
+        "key": "U05",
+        "kind": "languages",
+        "restriction": "no_competition_count",
+        "snapshot": false
+      },
+      {
+        "key": "U06",
+        "kind": "range",
+        "restriction": "no_mean_duration",
+        "snapshot": false
+      },
+      {
+        "key": "U07",
+        "kind": "network",
+        "restriction": "no_subdivision_or_generalization",
+        "snapshot": true
+      },
+      {
+        "key": "U08",
+        "kind": "research",
+        "restriction": "no_administrative_parent",
+        "snapshot": true
+      },
+      {
+        "key": "U09",
+        "kind": "credential",
+        "restriction": "no_second_degree",
+        "snapshot": true
+      },
+      {
+        "key": "U10",
+        "kind": "branch",
+        "restriction": "branch_only",
+        "snapshot": true
+      },
+      {
+        "key": "U11",
+        "kind": "subject_choice",
+        "restriction": "alternatives_in_year",
+        "snapshot": false
+      },
+      {
+        "key": "U12",
+        "kind": "hierarchy",
+        "restriction": "no_hierarchy_sum",
+        "snapshot": false
+      },
+      {
+        "key": "U13",
+        "kind": "customer_scope",
+        "restriction": "no_department_or_capacity",
+        "snapshot": true
+      },
+      {
+        "key": "U14",
+        "kind": "event",
+        "restriction": "consultation_not_appeal",
+        "snapshot": true
+      },
+      {
+        "key": "U15",
+        "kind": "schedule",
+        "restriction": "no_permanent_program_key",
+        "snapshot": false
+      },
+      {
+        "key": "U16",
+        "kind": "profile",
+        "restriction": "no_title_split",
+        "snapshot": false
+      },
+      {
+        "key": "U17",
+        "kind": "service",
+        "restriction": "no_tuition_addition",
+        "snapshot": false
+      },
+      {
+        "key": "U18",
+        "kind": "benefit",
+        "restriction": "no_discount_or_admission_benefit",
+        "snapshot": true
+      },
+      {
+        "key": "U19",
+        "kind": "performance",
+        "restriction": "require_exam_parts",
+        "snapshot": true
+      },
+      {
+        "key": "U20",
+        "kind": "practice",
+        "restriction": "no_institution_calendar",
+        "snapshot": false
+      },
+      {
+        "key": "U21",
+        "kind": "range",
+        "restriction": "variant_only",
+        "snapshot": false
+      },
+      {
+        "key": "U22",
+        "kind": "languages",
+        "restriction": "edition_only",
+        "snapshot": false
+      },
+      {
+        "key": "U23",
+        "kind": "conditional_exam",
+        "restriction": "require_language_audience_and_rules",
+        "snapshot": false
+      }
+    ]
+  }
+}

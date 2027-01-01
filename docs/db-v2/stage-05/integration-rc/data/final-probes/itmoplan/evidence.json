@@ -1,0 +1,258 @@
+{
+  "observed_msk": "2026-12-27",
+  "question": "Q-077",
+  "institution": "Университет ИТМО",
+  "eduCode": "01.03.02",
+  "eduProf": "AI360: ML Native",
+  "eduLevel": "бакалавриат",
+  "eduForm": "очная",
+  "years_of_study": 4,
+  "full_plan_confirmed": false,
+  "sources": {
+    "index": {
+      "url": "https://itmo.ru/sveden/education/",
+      "http_status": 200,
+      "bytes": 14053637,
+      "sha256": "a115a4c36d6e90cc1b8affceb9ea392c23453edb94dd40c60ef6470dc5ad753e",
+      "locator": "tr[itemprop=eduOp] → eduCode, второе td (год приема), eduProf, eduLevel, eduForm"
+    },
+    "directory": {
+      "url": "https://edu.itmo.ru/ru/napravleniya/4738",
+      "http_status": 200,
+      "bytes": 140528,
+      "sha256": "ebe830a698d52efcb9931ac9327e28aa9b8414e736bd458f3e742de1920e45b5",
+      "locator": "01.03.02 → AI360: ML Native × 3"
+    },
+    "card_200139": {
+      "url": "https://edu.itmo.ru/ru/specialty/sub/200139/",
+      "http_status": 200,
+      "bytes": 135888,
+      "sha256": "970d276b6092475a42d28100f50c2fd8f243296e9b890a6e82aa2afb55e2a05d",
+      "locator": "h1 и блок формы и срока обучения. Год приема не подтвержден"
+    },
+    "card_200373": {
+      "url": "https://edu.itmo.ru/ru/specialty/sub/200373/",
+      "http_status": 200,
+      "bytes": 135888,
+      "sha256": "36ec19cb2271aee3d61f242ee1b26fec6bda80e85c509590b4e56881af477afb",
+      "locator": "h1 и блок формы и срока обучения. Год приема не подтвержден"
+    },
+    "card_70137": {
+      "url": "https://edu.itmo.ru/ru/specialty/sub/70137/",
+      "http_status": 200,
+      "bytes": 135886,
+      "sha256": "5958b64eb054c1f58cf132f164a91ad1e7a7e6840e2808dcdd749324038b29f8",
+      "locator": "h1 и блок формы и срока обучения. Год приема не подтвержден"
+    },
+    "admission": {
+      "url": "https://abit.itmo.ru/program/bachelor/ai",
+      "http_status": 200,
+      "bytes": 1586607,
+      "sha256": "b54f4b9fd426c6b63d14ff912cb6a9d8a57457cc2493c0d8d075fe1be4ab8026",
+      "locator": "стр. HTML 251, ссылка «Учебный план»",
+      "link": "https://docs.google.com/spreadsheets/d/1vsfRuPlrWfDuyjuQBHLVgibJBYDKVzkuR7HL0F2FZFw/edit?usp=sharing"
+    },
+    "top": {
+      "url": "https://top.ai.itmo.ru/ai360",
+      "http_status": 200,
+      "bytes": 259730,
+      "sha256": "523c1b4ac0a05b74d6b4043c8f9a78bf6af8a1fd2661e1bdb7fdee61358ffb3b",
+      "locator": "стр. HTML 23 и 25, две кнопки «Скачать»"
+    },
+    "outline": {
+      "url": "https://docs.yandex.ru/docs/view?url=ya-disk-public%3A%2F%2FX9k8TlVoxfLEVMXI6rvpaX2PdiLOwTV%2FVkhTSUc0mmq%2BmNWrvFsWgNVbkzn70Nc1q%2FJ6bpmRyOJonT3VoXnDag%3D%3D%3A%2FИИ%2FУП_pdf%2FМодуль%20обучения%20МО%20ПИ_AI360_AK.pdf&name=Модуль%20обучения%20МО%20ПИ_AI360_AK.pdf",
+      "http_status": 200,
+      "bytes": 79675,
+      "sha256": "5a1fc3b90cc9be3d1345df6d3b2acf801a228022782c56cf739eee1970ed85bf",
+      "locator": "PDF, с. 1, сетка 1–8 семестров без года приема, часов и форм контроля",
+      "public_download_api": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=X9k8TlVoxfLEVMXI6rvpaX2PdiLOwTV%2FVkhTSUc0mmq%2BmNWrvFsWgNVbkzn70Nc1q%2FJ6bpmRyOJonT3VoXnDag%3D%3D&path=%2F%D0%98%D0%98%2F%D0%A3%D0%9F_pdf%2F%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C+%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%9C%D0%9E+%D0%9F%D0%98_AI360_AK.pdf"
+    },
+    "passport": {
+      "url": "https://docs.yandex.ru/docs/view?url=ya-disk-public%3A%2F%2FX9k8TlVoxfLEVMXI6rvpaX2PdiLOwTV%2FVkhTSUc0mmq%2BmNWrvFsWgNVbkzn70Nc1q%2FJ6bpmRyOJonT3VoXnDag%3D%3D%3A%2FИИ%2FПаспорта%20программ%2FAI360%20ML_Native.docx&name=AI360%20ML_Native.docx",
+      "http_status": 200,
+      "bytes": 51430,
+      "sha256": "7f5bd5fe6c4fc156c0b358cce3307ace29011a834ca0633c694235b335dd001d",
+      "locator": "DOCX, титульный лист, AI360: ML Native, 01.03.02, 2025 г. Дата документа не устанавливает год приема",
+      "public_download_api": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=X9k8TlVoxfLEVMXI6rvpaX2PdiLOwTV%2FVkhTSUc0mmq%2BmNWrvFsWgNVbkzn70Nc1q%2FJ6bpmRyOJonT3VoXnDag%3D%3D&path=%2F%D0%98%D0%98%2F%D0%9F%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B0+%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%2FAI360+ML_Native.docx"
+    },
+    "2025_opMain": {
+      "url": "https://itmo.ru/module/sveden/redirectToIsu.php?f?p=2143:0::DWNLD_F:NO::FILE:D8FF7F174A172B352C0E768E22314822",
+      "http_status": 200,
+      "bytes": 502585,
+      "sha256": "97d8a1994fe9ab355ec5cc749c593e8780ed2057c1843e0bf8013784f2883684",
+      "locator": "index L13659, opMain, PDF с. 1",
+      "cohort": 2025
+    },
+    "2025_educationPlan": {
+      "url": "https://api.itmo.su/constructor-ep/api/v1/programs/10115/signed",
+      "http_status": 404,
+      "bytes": 0,
+      "sha256": null,
+      "locator": "index L13661, educationPlan",
+      "cohort": 2025
+    },
+    "2025_educationAnnotation": {
+      "url": "https://isu.ifmo.ru/pls/apex/f?p=2143:0::DWNLD_F:NO::FILE:1E355DC67568C00A947B34211EBEEA52",
+      "http_status": 200,
+      "bytes": 285185,
+      "sha256": "251c3155d83c306ccbe995c843d5e2a2c915be4a13e55877fdac8bffc33b1df3",
+      "locator": "index L13662, educationAnnotation, PDF с. 1",
+      "cohort": 2025
+    },
+    "2025_educationShedule": {
+      "url": "https://api.itmo.su/constructor-ep/api/v1/kug/297/signed",
+      "http_status": 200,
+      "bytes": 152667,
+      "sha256": "a193e3a82afcfc1c6fa634a6e1d62840c4ba8372750571198f92a64040a76671",
+      "locator": "index L13666, educationShedule, PDF с. 1",
+      "cohort": 2025
+    },
+    "53965": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/53965/signed?sc_version=3",
+      "http_status": 200,
+      "bytes": 150697,
+      "sha256": "6ac18cd7317aecf8d1f7fcfb74fc93e966955cbd79710a882fcd86032d8ddd5a",
+      "locator": "index L13664, educationRpd, HTML-комментарий, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2025,
+      "title": "Машинное обучение",
+      "semester_in_document": 1,
+      "credits": 4.0,
+      "hours": 144.0,
+      "control": "Экзамен",
+      "contact_hours": 70.4
+    },
+    "53964": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/53964/signed?sc_version=3",
+      "http_status": 200,
+      "bytes": 182048,
+      "sha256": "22ab7e15bfe790656dbc67a9f256cc059b4476ba6af4962d1a325d40d4884478",
+      "locator": "index L13664, educationRpd, HTML-комментарий, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2025,
+      "title": "Машинное обучение",
+      "semester_in_document": 1,
+      "credits": 4.0,
+      "hours": 144.0,
+      "control": "Экзамен",
+      "contact_hours": 70.4
+    },
+    "50054": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/50054/signed?sc_version=1",
+      "http_status": 200,
+      "bytes": 129014,
+      "sha256": "29a429a94b395a7462a3dc20e24d9273ac46919fe74068881927797218dc05b2",
+      "locator": "index L13667, eduPr, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2025,
+      "title": "Учебная практика",
+      "semester_in_document": 1,
+      "credits": 3.0,
+      "hours": 108.0,
+      "control": "Дифференцированный зачет",
+      "contact_hours": 3.0
+    },
+    "50053": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/50053/signed?sc_version=1",
+      "http_status": 200,
+      "bytes": 123041,
+      "sha256": "f2249e5557aa81f5fc02d9fbc3e7c66ae100b6f9faba32e6cfe09939cee1e473",
+      "locator": "index L13667, eduPr, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2025,
+      "title": "Учебная практика",
+      "semester_in_document": 1,
+      "credits": 3.0,
+      "hours": 108.0,
+      "control": "Дифференцированный зачет",
+      "contact_hours": 3.0
+    },
+    "2026_opMain": {
+      "url": "https://itmo.ru/module/sveden/redirectToIsu.php?f?p=2143:0::DWNLD_F:NO::FILE:A84BC0009A02AC260F6FDDCFC88A71CC",
+      "http_status": 200,
+      "bytes": 507336,
+      "sha256": "ed5e7aa267145f47a3183ce4cbcfff242658dd16b88e35bb111ba9ea1d342682",
+      "locator": "index L13619, opMain, PDF с. 1",
+      "cohort": 2026
+    },
+    "2026_educationPlan": {
+      "url": "https://api.itmo.su/constructor-ep/api/v1/programs/10325/signed",
+      "http_status": 404,
+      "bytes": 0,
+      "sha256": null,
+      "locator": "index L13621, educationPlan",
+      "cohort": 2026
+    },
+    "2026_educationAnnotation": {
+      "url": "https://isu.ifmo.ru/pls/apex/f?p=2143:0::DWNLD_F:NO::FILE:1AD202A4342761AD7EE07AE981C9BBA0",
+      "http_status": 200,
+      "bytes": 328377,
+      "sha256": "abed4ad31836dd00065d7e0e1ad677c38b6e7e858808dc531b3f0e2ee400d03a",
+      "locator": "index L13622, educationAnnotation, PDF с. 1",
+      "cohort": 2026
+    },
+    "2026_educationShedule": {
+      "url": "https://api.itmo.su/constructor-ep/api/v1/kug/393/signed",
+      "http_status": 200,
+      "bytes": 130298,
+      "sha256": "60174c26ef7b22077f1fca159b84945d2f75c8f7deca35c97090a229fbe250d3",
+      "locator": "index L13626, educationShedule, PDF с. 1",
+      "cohort": 2026
+    },
+    "58510": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/58510/signed?sc_version=1",
+      "http_status": 200,
+      "bytes": 1282298,
+      "sha256": "02cdfb3d428a9ba637996f79b7454b939228ff5346cb11b9da66b67d6cef5c52",
+      "locator": "index L13624, educationRpd, HTML-комментарий, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2026,
+      "title": "Алгоритмы и структуры данных",
+      "semester_in_document": 1,
+      "credits": 4.0,
+      "hours": 144.0,
+      "control": "Экзамен",
+      "contact_hours": 70.4
+    },
+    "58499": {
+      "url": "https://api.itmo.su/constructor/api/v1/programs/58499/signed?sc_version=1",
+      "http_status": 200,
+      "bytes": 1540447,
+      "sha256": "23d07e896a2629d18d792f89bc905d85e93409839abe7ef9ed0dd1b81e6fb44f",
+      "locator": "index L13624, educationRpd, HTML-комментарий, PDF с. 1, таблица трудоемкости",
+      "cohort_index_only": 2026,
+      "title": "Алгоритмы и структуры данных",
+      "semester_in_document": 1,
+      "credits": 4.0,
+      "hours": 144.0,
+      "control": "Экзамен",
+      "contact_hours": 70.4
+    }
+  },
+  "cohorts": {
+    "2025": {
+      "index_lines": [
+        13651,
+        13670
+      ],
+      "rpd_html_comment_links": 130,
+      "rpd_distinct_labels": 114,
+      "practice_links": 2
+    },
+    "2026": {
+      "index_lines": [
+        13611,
+        13630
+      ],
+      "rpd_html_comment_links": 46,
+      "rpd_distinct_labels": 37,
+      "practice_links": 0
+    }
+  },
+  "steps": [
+    "PowerShell Invoke-WebRequest без авторизации, GET index. Сверить SHA-256 байтов тела с помощью Get-FileHash. При смене редакции искать строку по полному составному ключу.",
+    "GET ссылок соответствующей строки, для educationPlan также повторить с Referer из index. HTTP 404 без тела записан с null вместо хеша документа.",
+    "Сверить текст первых страниц PDF и таблицы трудоемкости через PyMuPDF get_text и find_tables. Парные названия не суммировать.",
+    "На top открыть публичные ссылки. Для скачивания запросить public_download_api, получить файл по возвращенному href без сохранения временной ссылки. Проверить титул паспорта и сетку PDF."
+  ],
+  "limits": [
+    "Год набора подтверждают только строка и календарь. На титуле обеих ОХ стоит 2025 г.",
+    "Ссылки из комментария HTML и совпадение названий не доказывают обязательность, состав вариантов и расположение дисциплины в плане. Семестр РПД учитывается только в контексте самой РПД.",
+    "Нет подтверждения полной сетки, условий выбора и связи схемы с конкретной когортой. HTTP 404 не означает отсутствия обучения."
+  ]
+}

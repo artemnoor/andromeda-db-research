@@ -1,0 +1,83 @@
+{
+  "attribute": "ATT-076-04",
+  "invariant": "INV-CAR-001",
+  "real": {
+    "curriculum_rows": 14165,
+    "evidence": {
+      "item_digest_matches_plan": 8898,
+      "no_item_digest": 5267
+    },
+    "offers": 127,
+    "offers_per_program": {
+      "0": 46,
+      "1": 106
+    },
+    "offers_without_program": 21,
+    "outcomes": {
+      "candidate_only": 52,
+      "different_duration": 2,
+      "different_year": 2,
+      "incomplete_scope": 45,
+      "no_program_offer": 26,
+      "unavailable_plan": 25
+    },
+    "overlapping_flags": {
+      "same_year": 99,
+      "unknown_form": 46,
+      "unknown_language": 99,
+      "unverified_campus": 3
+    },
+    "plan_offer_edges": 0,
+    "plan_status": {
+      "linked_public_resource_has_no_file": 22,
+      "parsed_and_profile_identity_verified": 77,
+      "parsed_via_user_confirmed_catalog_link": 50,
+      "public_plan_metadata_unavailable": 3
+    },
+    "plans": 152,
+    "profiles_with_curriculum": 127,
+    "programs": 152,
+    "source_lines": {
+      "different_duration": [
+        {
+          "program_offerings_line": 12,
+          "study_plans_line": 14
+        },
+        {
+          "program_offerings_line": 78,
+          "study_plans_line": 93
+        }
+      ],
+      "different_year": [
+        {
+          "program_offerings_line": 38,
+          "study_plans_line": 45
+        },
+        {
+          "program_offerings_line": 110,
+          "study_plans_line": 128
+        }
+      ]
+    },
+    "unique_plan_urls": 133,
+    "unique_program_codes": 140
+  },
+  "sha256_lf": {
+    "admission_campaigns": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8",
+    "curriculum_items": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004",
+    "departments": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+    "directions": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+    "educational_programs": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+    "program_offerings": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+    "relationships": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828",
+    "study_plans": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1",
+    "universities": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053"
+  },
+  "source_check": "PASS",
+  "status": "PARTIAL",
+  "synthetic": {
+    "reordered": "ambiguous",
+    "same_direction_and_department_only": "no_program_offer",
+    "second_implementation": "ambiguous"
+  }
+}

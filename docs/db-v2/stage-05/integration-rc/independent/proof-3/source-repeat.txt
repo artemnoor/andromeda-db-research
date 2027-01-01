@@ -1,0 +1,37 @@
+0.4.0rc1 c58bcdf25bb85e6acc0bb520a26d9c55c4fd0e9ad1fb1e367800f76fa53f0a39
+0026_compat
+baseline published
+M1 academic_scope
+M4 owner_conflict
+M2 update published
+M2 direct 422
+M2 mixed mixed_editions
+M2 gap published
+M2 late 422
+M5 invalid invalid_exam
+M5 corrected published
+empty True
+M3 academic_scope
+alias 422
+cross-purpose published
+two editions ambiguous_source
+a 41 [('edition', '3'), ('edition', '0')]
+trailing subject conflicting_exams
+direction mismatch invalid_route
+historic collision ambiguous_source
+same instant two purposes ambiguous_source
+draft url corrected source_origin_conflict
+draft hash corrected published
+0026_compat
+SPbPU published
+spb-se-2025 очная None None 09.03.04
+spb-evening-spo-2025 очно-заочная None None 09.03.04
+spb-evening-vo-2025 очно-заочная None None 09.03.04
+spb-foreign-2025 очная None None 09.03.04
+spb-se-2026 очная None None 09.03.04
+spb-online-2026 очно-заочная None online 09.03.04_03
+spb-spo-2026 очно-заочная 36 online 09.03.04_03
+spb-vo-2026 очно-заочная 30 online 09.03.04_03
+spb-foreign-2026 очная None None 09.03.04
+programs 2
+PDF checks passed

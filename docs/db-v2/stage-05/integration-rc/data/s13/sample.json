@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "synthetic": {
+    "sha256": "27477e26541961f467cfa6bb3c5927cf2e3d3425159fd5e4772b9a524944e2e7",
+    "rounds": [
+      [
+        "review",
+        "amount",
+        "type",
+        "scope",
+        "scope",
+        "source",
+        "scope"
+      ],
+      [
+        "review",
+        "amount",
+        "type",
+        "scope",
+        "scope",
+        "source",
+        "scope"
+      ],
+      [
+        "review",
+        "amount",
+        "type",
+        "scope",
+        "scope",
+        "source",
+        "scope"
+      ],
+      [
+        "review",
+        "amount",
+        "type",
+        "scope",
+        "scope",
+        "source",
+        "scope"
+      ],
+      [
+        "review",
+        "amount",
+        "type",
+        "scope",
+        "scope",
+        "source",
+        "scope"
+      ]
+    ],
+    "injected_valid": 100,
+    "injected_rejected": {
+      "amount": 10,
+      "scope": 30,
+      "source": 20,
+      "header": 10,
+      "status": 10,
+      "type": 20
+    },
+    "abstained": 1,
+    "split_overlap_detected": true,
+    "automatic_publications": 0
+  },
+  "real": {
+    "source_sha256": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e",
+    "extraction": "one model reading, plus a second model reading on the first 10 bachelor and all 4 specialist rows",
+    "levels": {
+      "bachelor": 46,
+      "specialist": 4
+    },
+    "reviewed_candidates": 50,
+    "second_read": 14,
+    "parsed_control": 50,
+    "complete_groups": 41,
+    "ignored_hidden_numbers": [
+      312,
+      528,
+      582,
+      636,
+      717,
+      771,
+      879,
+      1365,
+      1419
+    ],
+    "totals_once_per_group": {
+      "bachelor": 1701,
+      "specialist": 150
+    },
+    "naive_surplus": 778,
+    "published_budget_zeros": 4,
+    "preserved_dashes": 68,
+    "synthetic_changes_rejected": {
+      "group_no": 50,
+      "form": 50,
+      "level": 50,
+      "year": 50,
+      "source_line": 50,
+      "code": 50,
+      "amount": 150,
+      "evidence": 50,
+      "metric": 50,
+      "status": 50,
+      "context_hash": 50,
+      "fragment": 50
+    },
+    "abstained": 50,
+    "automatic_publications": 0,
+    "destination": "review only"
+  }
+}

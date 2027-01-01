@@ -1,0 +1,69 @@
+{
+  "cde.pdf": {
+    "url": "https://smlouvy.gov.cz/smlouva/soubor/13945940/PRF_2019_0236_Redig.pdf",
+    "sha256": "fcdb46f884ea932b389d280816c41a5e2be2a5ed88606974df05bc1cfb9ee58b",
+    "observed_at": "2026-12-26T16:18:18+00:00"
+  },
+  "cde-careers.html": {
+    "url": "https://master-cde.eu/programme/students/programme-students-career-paths/",
+    "sha256": "32ffa2cc179583402c7066b09acfe4345cdcce5e0519f3259e8526693dd8601d",
+    "observed_at": "2026-12-26T16:26:46+00:00"
+  },
+  "cde-careers.png": {
+    "url": "https://master-cde.eu/wp-content/uploads/2025/10/alumni-careers-scaled.png",
+    "sha256": "cc41e61b4cd47a0524dc12d48c90a4be8622bd30b9ac4cf2be3dbc4101949c30",
+    "observed_at": "2026-12-26T16:26:55+00:00"
+  },
+  "urfu.pdf": {
+    "url": "https://programms.edu.urfu.ru/media/documents/00113713.pdf",
+    "sha256": "e105426f8c9591c6c099937186b904714fc6477d1792cd4e7329bbacb206ffe7",
+    "observed_at": "2026-12-26T16:16:46+00:00"
+  },
+  "urfu-catalog.html": {
+    "url": "https://programms.edu.urfu.ru/ru/10818/documents",
+    "sha256": "4e20dddc6abbc5b58c2ad459359434fbca3de6a0f3d17416c3df4d680f9bec75",
+    "observed_at": "2026-12-26T16:25:43+00:00"
+  },
+  "urfu-new.pdf": {
+    "url": "https://programms.edu.urfu.ru/media/documents/00114550.pdf",
+    "sha256": "81f47ef834c14579cfde6398e371f1707e5d19ac0ae695de7f602a07ddc348db",
+    "observed_at": "2026-12-26T16:27:09+00:00"
+  },
+  "itmo.xlsx": {
+    "url": "https://docs.google.com/spreadsheets/d/1vsfRuPlrWfDuyjuQBHLVgibJBYDKVzkuR7HL0F2FZFw/export?format=xlsx",
+    "sha256": "9a4d765862c2dac2a78f4547fb5b562675b6b9b32b68df4b2e4f408d860a2c55",
+    "observed_at": "2026-12-26T16:16:48+00:00",
+    "equivalent_packages": [
+      "c2da2d6f32e171ef3f517d72f5d682f84ce055420578101a9a4213655a49f2a5",
+      "97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339",
+      "ba9e36752967a5a0c2f890e23a3ea4ae55dff4844f19ed4756aef1d337b6f4ec"
+    ],
+    "parts_sha256": "92386926c61e6304fd9c61ad29d8984ad3416d2515f29103781a9db1f5f73453",
+    "ev028_missing": "1fd89e716670c319ddbf9473c2236588dbba7d0b03bedf4113b67d9befc52bad"
+  },
+  "itmo-ai.html": {
+    "url": "https://abit.itmo.ru/program/bachelor/ai",
+    "sha256": "b54f4b9fd426c6b63d14ff912cb6a9d8a57457cc2493c0d8d075fe1be4ab8026",
+    "observed_at": "2026-12-26T16:25:43+00:00"
+  },
+  "itmo73.html": {
+    "url": "https://abit.itmo.ru/page/73",
+    "sha256": "91701a4afe7b6f98aae3b3d2af6c5c308787f1b1594001b197151000f4a86480",
+    "observed_at": "2026-12-26T16:16:45+00:00"
+  },
+  "itmo74.html": {
+    "url": "https://abit.itmo.ru/page/74",
+    "sha256": "3db0498d81eff2f5ab381976287b5ae718761ba303ca1cdcb1cf61b78f8252ec",
+    "observed_at": "2026-12-26T16:16:45+00:00"
+  },
+  "itmo80.html": {
+    "url": "https://abit.itmo.ru/page/80",
+    "sha256": "9673ebb623f988b8cafa45a488641de7595788aeb2512e96d0ede1153e23d072",
+    "observed_at": "2026-12-26T16:16:46+00:00"
+  },
+  "itmo-signed.pdf": {
+    "url": "https://abit.itmo.ru/file_storage/file/pages/80/pravila_bac1.pdf",
+    "sha256": "ceb605a3d7ffb9768a2e47e90c2456846780a6e4797b12864d5d5a851feea3a4",
+    "observed_at": "2026-12-26T16:29:06+00:00"
+  }
+}

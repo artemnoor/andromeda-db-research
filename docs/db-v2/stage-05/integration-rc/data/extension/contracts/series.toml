@@ -1,0 +1,23 @@
+kind = "ext_museum_series"
+version = 1
+channel = "museum_inventory"
+
+[fields.custodian]
+type = "reference"
+target = "organization"
+evidence = "row"
+
+[fields.label]
+type = "text"
+max_length = 96
+
+[fields.first_year]
+type = "integer"
+min = 1800
+max = 2100
+
+[fields.last_year]
+type = "integer"
+min = 1800
+max = 2100
+after = "first_year"

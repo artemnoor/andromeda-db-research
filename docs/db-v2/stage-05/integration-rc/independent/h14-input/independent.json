@@ -1,0 +1,173 @@
+{
+  "scope": "independent AI installation and demo only",
+  "status": "PASS",
+  "branch": "codex/db2-integration-rc",
+  "times_utc": {
+    "setup.start": "2026-12-27T09:12:50.9137226Z",
+    "setup.end": "2026-12-27T09:14:13.5797844Z",
+    "demo.start": "2026-12-27T09:14:13.9033018Z",
+    "demo.end": "2026-12-27T09:18:33.0374364Z"
+  },
+  "sha256": {
+    "setup/installation.json": "03949c1ede104585ea40ba7a351a651e0b678a4930dd89d1867ed44dc4ce0592",
+    "results/demo/run.json": "d82d19614c3c2fa8e60c0d72579622d463c9376f6ddb371c17dc6a273e52dd90",
+    "results/demo/demo/operations.json": "a2ed39fdb8fb7be095dcb83bacf0f4116a2ad732cc0988937bf8078c69590dcb"
+  },
+  "wheel": {
+    "files_byte_equal": 228,
+    "sdk": "0.4.0rc12",
+    "wheel": "6c78edbb145e28eb8cf844d0a6034be03e6f6a3e7412fb5683ad80eb8d56f178"
+  },
+  "versions": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "sdk": "0.4.0rc12",
+    "python": "3.11.9",
+    "migration": "0039_taxonomy_guard"
+  },
+  "setup_seconds": 82.508,
+  "demo_seconds": 249.015017000027,
+  "git": {
+    "product": {
+      "head": "0c9f46dd5c3b1d38aa3100db58b9b0701a32720e",
+      "remote": "0c9f46dd5c3b1d38aa3100db58b9b0701a32720e",
+      "fsck_exit": 0,
+      "clean": true,
+      "shallow": false
+    },
+    "research": {
+      "head": "a47cd4fab5246862066968e25e2f0fc6d69a6b8b",
+      "remote": "a47cd4fab5246862066968e25e2f0fc6d69a6b8b",
+      "fsck_exit": 0,
+      "clean": true,
+      "shallow": false
+    }
+  },
+  "steps": [
+    "demo"
+  ],
+  "api_probes": [
+    {
+      "org": "spb",
+      "year": 2026,
+      "status": 200,
+      "ids": [
+        "spb-se-2026"
+      ],
+      "db2": true,
+      "release": true
+    },
+    {
+      "org": "spb",
+      "year": 2025,
+      "status": 200,
+      "ids": [],
+      "db2": true,
+      "release": true
+    },
+    {
+      "org": "rudn",
+      "year": 2026,
+      "status": 200,
+      "ids": [
+        "rudn-ai-2026"
+      ],
+      "db2": true,
+      "release": true
+    },
+    {
+      "org": "nn",
+      "year": 2025,
+      "status": 200,
+      "ids": [
+        "nn-pip-2025",
+        "nn-rpis-2025"
+      ],
+      "db2": true,
+      "release": true
+    },
+    {
+      "org": "nn",
+      "year": 2026,
+      "status": 200,
+      "ids": [
+        "nn-chem-2026",
+        "nn-pip-2026"
+      ],
+      "db2": true,
+      "release": true
+    },
+    {
+      "org": "bm",
+      "year": 2026,
+      "status": 200,
+      "ids": [
+        "bm-pe-2026"
+      ],
+      "db2": true,
+      "release": true
+    }
+  ],
+  "cleanup": {
+    "listening_ports": [],
+    "clusters_remaining": 0,
+    "server_processes": 0
+  },
+  "outcomes": {
+    "initial": 8,
+    "before_backup": 7,
+    "subjects": 36,
+    "browser": {
+      "applicant": 22,
+      "editor": 37,
+      "after": 8
+    },
+    "requests": 840,
+    "errors": 0,
+    "latency_ms": {
+      "card": [
+        6.198,
+        7.109
+      ],
+      "compare": [
+        10.907,
+        12.38
+      ],
+      "search": [
+        5.555,
+        6.231
+      ],
+      "v1_search": [
+        10.095,
+        11.185
+      ]
+    },
+    "withdrawal": {
+      "detail_404": 120,
+      "evaluation_404": 120,
+      "filtered_absent": 120,
+      "unauthenticated_reason_401": 120
+    },
+    "resupply_tables": 217,
+    "restore_tables": 217,
+    "pdf": {
+      "downloaded_before": 1,
+      "downloaded_after": 0,
+      "release_check_after": 503
+    },
+    "seats": {
+      "answered": 6,
+      "rejected": 13,
+      "withdrawn": 503
+    },
+    "manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A62:CY72"
+  },
+  "exit": {
+    "setup": 0,
+    "demo": 0
+  }
+}

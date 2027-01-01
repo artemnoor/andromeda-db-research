@@ -1,0 +1,14 @@
+contract|source|operation|test_module|test|limit
+access-revocation|0025_portal|portal.visible_organizations|portal|withdrawal_serializes_readers_and_invalidates_current|Блокировки чтения и отзыва портала. Передачу последнего фрагмента HTTP проверяют отдельно.
+editorial-change|0027_resolution|gov.propose_resolution|resolution|changes_between_steps_require_new_revision|Смена кандидатов или политики требует новой ревизии. Нет общей процедуры переноса произвольного предложения в выпуск.
+extension-registration|0027_vocabulary|ext._bind_definition|registry_approval|definition_pins_actual_revision_and_stays_immutable|Проверка при добавлении ревизии после включения владельца. Старый тип без объявления использует прежний путь. Утверждение и автоматическая публикация в поиске различны.
+fact-acceptance|0027_resolution|gov._advance_resolution|resolution|receipt_is_order_independent_and_pinned_to_reviewed_day|Квитанция подтверждает действующее каноническое значение на один день. Автоматического исправления значения и выпуска в этой функции нет.
+identity-resolution|0012_identity|idn.split_identity|0513_identity|split_typed_program_lineage_scope_and_atomicity|Прослежена ветка разделения. Все виды обратимых преобразований этот случай не проверяет.
+ingestion|0012_ingest|ing.quarantine_row|0513_ingest|terminal_replay|Прослежены карантин и повтор. Автоматическое создание resolution_task для каждой ошибки не подтверждено.
+projection-rebuild|0025_portal|portal.refresh_listing|portal|scoped_discovery_matches_single_object_and_expiry|Пересборка списка по дельте выпуска и фасетов по вузу. Проверка не сопоставляет с полным оракулом все производные данные.
+publication|0025_portal|portal.activate|portal|abort_late_command_rollback_history_and_stale_retries|Активация портала и история при сбое. Требуется отдельная сверка событий общего выпуска и доставки.
+recovery|0012_ingest|ing.attach_run|0513_recovery|pinned_resume_after_committed_quarantine|Продолжение импорта после карантина. Восстановление кластера из копии не проверялось.
+requirement-evaluation|adm|evaluate_requirements|adm_details|explicit_node_subject_version_and_indeterminate_answer|Ссылки на явные факты в ограниченном дереве экзаменов. Нет единого вызова с ними, достижениями, исключениями и доказательствами.
+seat-aggregation|adm|aggregate_seats|adm_details|seat_question_and_clock_are_preserved_without_evidence|Передаёт время и описание вопроса. Факт включения описания в ответ не доказывает совпадение описания и фактического охвата.
+semantic-search|0025_portal|portal.catalog|portal|zones_local_search_absence_and_provenance|Фильтр по подстроке и сортировка по card_key. В этой выдаче нет ранжирования по смысловой близости.
+temporal-query|0017_selection|pub._limited_versions|0513_temporal_basis|competing_replacements_are_visible_but_not_publishable|Две временные оси для выбора версий. Согласование на выбранную дату оценивает кандидатов по текущим знаниям.

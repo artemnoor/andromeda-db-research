@@ -1,0 +1,245 @@
+{
+  "status": "FAIL",
+  "scope": "Установка и демо G/H",
+  "commands": [
+    "New-Item -ItemType Directory tmp-install",
+    "$env:TEMP = $env:TMP = \"$PWD/tmp-install\"",
+    "$env:ANDROMEDA_DB2_PG_BIN = Split-Path (Get-Command postgres.exe).Source",
+    "$env:PYTHONDONTWRITEBYTECODE = '1'",
+    "$env:PYTHONUTF8 = '1'",
+    "$env:UV_LINK_MODE = 'copy'",
+    "git clone --quiet --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda.git product",
+    "git clone --quiet --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda-db-research.git research",
+    "python -B product/backend/db_v2/install_lab.py --research (Resolve-Path research).Path --out \"$PWD/setup\"",
+    "& ./product/backend/.venv/Scripts/python.exe -B research/docs/db-v2/stage-05/integration-rc/accept.py --product (Resolve-Path product).Path --setup \"$PWD/setup\" --step demo --out \"$PWD/results/demo\"",
+    "& ./product/backend/.venv/Scripts/python.exe -B research/docs/db-v2/stage-05/integration-rc/accept.py --product (Resolve-Path product).Path --setup \"$PWD/setup\" --step demo --out \"$PWD/results/demo2\""
+  ],
+  "limitations": "Новые полные клоны GitHub и новые локальные окружения в Windows, PowerShell 7.7.0 и Python 3.11.9. Системные инструменты и кеши пакетов могли использоваться повторно. Нагрузка в других каталогах возможна. Демо проверяет опубликованные выдержки и bundle МГТУ. Полный корпус, новый вуз и допуск на площадке владельца вне этой проверки.",
+  "before": {
+    "product": {
+      "head": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "remote": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    },
+    "research": {
+      "head": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "remote": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    }
+  },
+  "after": {
+    "product": {
+      "head": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "remote": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    },
+    "research": {
+      "head": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "remote": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    }
+  },
+  "installation": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+    "research": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc7",
+    "seconds": 100.529,
+    "steps": {
+      "check": 0.691,
+      "chromium": 0.833,
+      "contracts": 14.911,
+      "install": 0.847,
+      "installed": 0.106,
+      "lab": 0.102,
+      "node": 0.027,
+      "npm": 0.421,
+      "oracle": 8.822,
+      "oracle-check": 0.549,
+      "oracle-sdk": 0.568,
+      "postgres": 0.025,
+      "product": 0.04,
+      "research": 0.052,
+      "server": 21.156,
+      "uv": 0.027,
+      "web": 35.637,
+      "wheel": 14.979
+    },
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2944548,
+      "package_files": 212,
+      "sha256": "789409096d963521018f1920f6e4b7a45f99a78f5d0953bf4dc3da4f1ee28e91",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc7-py3-none-any.whl"
+    }
+  },
+  "run": {
+    "execution": "FAIL",
+    "external_conditions": {},
+    "jobs": [
+      {
+        "exit": 1,
+        "name": "demo",
+        "seconds": 95.386,
+        "sha256": "b68a68edbacc10d3503c0a2acebc85d5de3879e74658e96e0e912df70a6db693",
+        "status": "FAIL"
+      }
+    ],
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+    "research": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+    "sdk": "0.4.0rc7",
+    "seconds": 95.393,
+    "status": "FAIL",
+    "steps": [],
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2944548,
+      "package_files": 212,
+      "sha256": "789409096d963521018f1920f6e4b7a45f99a78f5d0953bf4dc3da4f1ee28e91",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc7-py3-none-any.whl"
+    }
+  },
+  "sha256": {
+    "setup/installation.json": "96ccbf37ba272880e9e164ba88e1076b901a23a6082ee0299aa9cfd05b462600",
+    "results/demo/run.json": "996df1983ae1fd544ef41fbdea55c11cc6c47c27694323eb5d56b91441a5c994",
+    "results/demo/demo/operations.json": "91a0a5d5a5d504fe862eaea4ffc14a8cfa4b2e7ae64e7cf26b79d4cbbc927d5a",
+    "results/demo/demo.log": "b68a68edbacc10d3503c0a2acebc85d5de3879e74658e96e0e912df70a6db693",
+    "results/demo2/run.json": "126334b04ac4032c7888ef6b186d93f5b495c3bbcfec09fe4512ecc8da2ce36e",
+    "results/demo2/demo/operations.json": "78208d2aef157662e2748821c856086ff0930a7b0754f0577d58a35b20fc7702",
+    "results/demo2/demo.log": "3ee9c1d2e6fb98c01aee4490da9cf5c1b4f656787d6908a574a75e7012f43181"
+  },
+  "revision": "0033_vocabulary_order",
+  "initial": {
+    "programs": 8,
+    "organizations": 4,
+    "quarantine": 0,
+    "projection_mismatches": {
+      "facets": 0,
+      "items": 0,
+      "plans": 0
+    },
+    "releases": 4
+  },
+  "http": {
+    "errors": 0,
+    "unique_requests": 840
+  },
+  "browser": {
+    "checks": [],
+    "failed": "polytechnic-search",
+    "result": "FAIL",
+    "forbidden": 0,
+    "pageErrors": 0,
+    "elapsedMs": 1338,
+    "statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "observations": "Установка PASS, 100,529 с. Две сборки совпали. Проверены контракты frontend и независимая среда Research. Демо FAIL, код 1 за 95,393 с. На миграции 0033_vocabulary_order загружены 8 программ четырёх организаций и 4 выпуска. Карантин пуст, расхождений проекций нет. Все 840 уникальных прогретых HTTP-запросов прошли без ошибок.\n\nВ Chromium на этапе polytechnic-search проверка прервалась через 1338 мс. Все три запроса /api/v2/programs вернули 200, ошибок страницы и запрещённых запросов нет. Ни одна браузерная проверка не завершена. Точное исключение скрывает обработчик в product/frontend/scripts/accept-db2.mjs, строки 610–614. Причина не установлена. Дальнейшие сценарии редактора и восстановления в этом прогоне не подтверждены.",
+  "after_repeat": {
+    "product": {
+      "head": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "remote": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    },
+    "research": {
+      "head": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "remote": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "clean": true,
+      "full": true,
+      "alternates": false,
+      "fsck": 0
+    }
+  },
+  "repeat": {
+    "run": {
+      "execution": "PASS",
+      "external_conditions": {},
+      "jobs": [
+        {
+          "exit": 0,
+          "name": "demo",
+          "seconds": 259.02,
+          "sha256": "3ee9c1d2e6fb98c01aee4490da9cf5c1b4f656787d6908a574a75e7012f43181",
+          "status": "PASS"
+        }
+      ],
+      "node": "v22.13.0",
+      "npm": "10.9.2",
+      "postgres": "postgres (PostgreSQL) 16.12",
+      "product": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+      "research": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+      "sdk": "0.4.0rc7",
+      "seconds": 259.254,
+      "status": "PASS",
+      "steps": [
+        "demo"
+      ],
+      "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+      "wheel": {
+        "builds": 2,
+        "bytes": 2944548,
+        "package_files": 212,
+        "sha256": "789409096d963521018f1920f6e4b7a45f99a78f5d0953bf4dc3da4f1ee28e91",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc7-py3-none-any.whl"
+      }
+    },
+    "revision": "0033_vocabulary_order",
+    "programs": 8,
+    "http": {
+      "unique_requests": 840,
+      "errors": 0
+    },
+    "browser_checks": {
+      "after": 8,
+      "applicant": 21,
+      "editor": 27,
+      "sources": 4
+    },
+    "recovery_tables": 216,
+    "resupply_tables": 216,
+    "observations": "Повтор PASS за 259.254 с. SHA, чистота клонов, версии, порты и окружения сохранены. Загружено программ — 8. Выполнено уникальных запросов — 840, ошибок — 0. Браузерные проверки по ролям — after 8, applicant 21, editor 27, sources 4. При повторной поставке и восстановлении сверены 216 таблиц. Первый отказ сохраняется. Повторный запуск показывает нестабильность сценария, причина требует диагностики."
+  }
+}

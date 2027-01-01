@@ -1,0 +1,206 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "mode": "offline academic-data bundle validate",
+  "upstream_in_git": "backend/data/bmstu-2026",
+  "source_artifacts": 551,
+  "distinct_source_sha256": 549,
+  "source_registry_sha256": "4af88735fdece26f50a54fed7af8a468770ad0ba8d7105abac64b83f62eecf76",
+  "canonical_keys": 22024,
+  "datasets": [
+    {
+      "name": "admission_campaigns.jsonl",
+      "count": 1,
+      "sha256": "3be2d1e191d5ca2bee0a72f45e9bc066d4dbdd4d00a7a3aba8c3c62626c028b8"
+    },
+    {
+      "name": "admission_document_pages.jsonl",
+      "count": 74,
+      "sha256": "fdecdb74b9452fff9ed500c345eaae44e20503be866c2585e85ba234e3ba10ab"
+    },
+    {
+      "name": "admission_documents.jsonl",
+      "count": 17,
+      "sha256": "bce46d32ae6561771fceab84dd74ff7818325d2fa0b1889d49c87f10484c5ed0"
+    },
+    {
+      "name": "admission_exam_requirements.jsonl",
+      "count": 81,
+      "sha256": "322039a36ca9a8284b3c75e59ef7c9354d24be0c55a8a5c4e100162fac278c3d"
+    },
+    {
+      "name": "admission_exam_source_rows.jsonl",
+      "count": 118,
+      "sha256": "96a95db28a769eb2141925b7ff24acd0748b2dbdea997e205d0df17a51d44220"
+    },
+    {
+      "name": "admission_information_page_facts.jsonl",
+      "count": 1,
+      "sha256": "f8fde29e9c099098e9c3c0c4b113a924128a37dc53c10b9f4bd56870bbf2fe9a"
+    },
+    {
+      "name": "admission_information_source_tables.jsonl",
+      "count": 4,
+      "sha256": "07d2470e6c759eccc94de7915cb13ae3eea2f40d2232d73d5b07b3b004e727f1"
+    },
+    {
+      "name": "admission_plan_source_rows.jsonl",
+      "count": 165,
+      "sha256": "23f8bcc7c37f576a66058fe1b456d1bb9aa80230ed5973d1378cdd9c5a5733f2"
+    },
+    {
+      "name": "admission_result_sources.jsonl",
+      "count": 24,
+      "sha256": "83cedd30a39557979ad12a1649ed369d85521690c11d92b419a53bf56ef0f5a4"
+    },
+    {
+      "name": "admission_statistics.jsonl",
+      "count": 318,
+      "sha256": "1f7d2cdc092254d658d85d1bb3ca6dc1e41a5b360b0fc2c701c9e480261227c4"
+    },
+    {
+      "name": "campaign_dates.jsonl",
+      "count": 37,
+      "sha256": "f75aae0e49034a63d37404af1570dcf8a7e443c09fb4cfd83ba120c9a0858572"
+    },
+    {
+      "name": "competition_pools.jsonl",
+      "count": 940,
+      "sha256": "74f081625914438c53257c0520e71074faddb9971243e4241809a23691c3266f"
+    },
+    {
+      "name": "courses.jsonl",
+      "count": 750,
+      "sha256": "6ba872bb81e38600370f0fee25e394dfdbaa2069a80f2f08e43b2bbad194da4b"
+    },
+    {
+      "name": "curriculum_items.jsonl",
+      "count": 14165,
+      "sha256": "888e1484a0f08ba0fda707f02106ab55d344a884a6502d11a0fb52bf178dd004"
+    },
+    {
+      "name": "departments.jsonl",
+      "count": 77,
+      "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922"
+    },
+    {
+      "name": "directions.jsonl",
+      "count": 53,
+      "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af"
+    },
+    {
+      "name": "educational_programs.jsonl",
+      "count": 152,
+      "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71"
+    },
+    {
+      "name": "exams.jsonl",
+      "count": 11,
+      "sha256": "baac526da010b56f0bb83bfb505c0c879b685d7e188190f9b717ac29580a0840"
+    },
+    {
+      "name": "funding_types.jsonl",
+      "count": 2,
+      "sha256": "9291be356facc2cb4a8ed36b96d3c538b7d34fc84a114e591320b89cc6a244f7"
+    },
+    {
+      "name": "historical_admission_statistics.jsonl",
+      "count": 889,
+      "sha256": "8a563f73e100280ed26c38aff248b38471a78efc6abd6b5f8ba64f363568787c"
+    },
+    {
+      "name": "individual_achievement_policies.jsonl",
+      "count": 31,
+      "sha256": "1c4fe944b777ae1f6064313a519bd901ddea973e7827a1b323fcbe048bd17561"
+    },
+    {
+      "name": "program_offerings.jsonl",
+      "count": 127,
+      "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a"
+    },
+    {
+      "name": "quota_types.jsonl",
+      "count": 5,
+      "sha256": "9f926cec6c2d82cdae29bda51f9621a720974fb2352cf1d7982feaaee552830a"
+    },
+    {
+      "name": "relationships.jsonl",
+      "count": 3478,
+      "sha256": "aa6cf1699531dcd2c43de3c0d768801fe55031b3bdcc23b7a2d29904f84e5828"
+    },
+    {
+      "name": "study_plans.jsonl",
+      "count": 152,
+      "sha256": "136e74bd5e75c4a60ee844705fcca5869843b1e072f418c571189a32023e87c1"
+    },
+    {
+      "name": "tuition.jsonl",
+      "count": 340,
+      "sha256": "329e3186dcff73b28d7a4c988057b71301bc0ca5c2563cb440d2e7e307c4094a"
+    },
+    {
+      "name": "tuition_source_tables.jsonl",
+      "count": 11,
+      "sha256": "bc2ef0591f0c008024002b5634b1559ae9506be48de3f3085eb20ef371fa45f6"
+    },
+    {
+      "name": "universities.jsonl",
+      "count": 1,
+      "sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053"
+    }
+  ],
+  "manual_review_sha256": "568cfd9e4b78f42fd3464a7ae6e1e1951779b947ff233697bfe1cd4df72e509a",
+  "manual_review": {
+    "issue_type_counts": {
+      "authoritative_direction_quota_conflict": 80,
+      "authoritative_offering_department_codes_composite": 3,
+      "authoritative_offering_department_group_requires_relational_load": 1,
+      "authoritative_offering_has_combined_department_codes": 1,
+      "catalog_page_link_not_found_in_catalog_html": 53,
+      "catalog_profile_code_reused_on_direction_card": 3,
+      "department_campus_unverified": 5,
+      "exam_requirement_direction_unresolved": 6,
+      "final_order_parse_warning": 2,
+      "historical_statistic_campus_scope_not_explicit": 1,
+      "historical_statistic_department_unresolved": 24,
+      "historical_statistic_direction_unresolved": 37,
+      "offering_to_catalog_profile_unresolved": 21,
+      "official_course_descriptions_not_found": 1,
+      "official_source_fetch_failed": 18,
+      "orm_schema_gap_achievement_policy": 1,
+      "orm_schema_gap_admission_campaign": 1,
+      "orm_schema_gap_curriculum_detail": 1,
+      "orm_schema_gap_department": 1,
+      "orm_schema_gap_requirement_tree": 1,
+      "profile_campus_unverified": 9,
+      "profile_plan_has_no_downloadable_file": 22,
+      "record_reference_unresolved": 167,
+      "tuition_campus_scope_not_explicit": 1,
+      "tuition_direction_unresolved": 100
+    },
+    "row_count": 560,
+    "unresolved_record_key_count": 22,
+    "unresolved_reference_rows": 167
+  },
+  "outside_rows": 22,
+  "outside_types": {
+    "official_source_fetch_failed": 14,
+    "tuition_campus_scope_not_explicit": 1,
+    "historical_statistic_campus_scope_not_explicit": 1,
+    "orm_schema_gap_department": 1,
+    "orm_schema_gap_requirement_tree": 1,
+    "orm_schema_gap_achievement_policy": 1,
+    "orm_schema_gap_curriculum_detail": 1,
+    "orm_schema_gap_admission_campaign": 1,
+    "official_course_descriptions_not_found": 1
+  },
+  "warnings": [
+    {
+      "code": "MANUAL_REVIEW_KEYS_NOT_CANONICAL_RECORDS",
+      "count": 22,
+      "message": "some manual-review rows refer to absent source or schema identifiers"
+    }
+  ],
+  "errors": [],
+  "cross_check": "Independent union of normalized external_key and source_key from the manifest, exact unique record_key comparison."
+}

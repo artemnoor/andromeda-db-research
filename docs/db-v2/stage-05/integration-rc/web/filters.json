@@ -1,0 +1,977 @@
+{
+  "scope": "Development. Diagnostic series on eight demo cards, real API and Chromium. Outcomes not pooled with clean acceptance. Setting is Chromium CPU slowdown for slow, nnslow, slower2-pass and nn2-pass. Other settings are GET year delay in ms.",
+  "h5": {
+    "branch": "codex/db2-integration-rc",
+    "product": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+    "research": "422a030b48172056adbd0e4fe791f4bb0868fe26",
+    "ci": {
+      "run": 52036978065,
+      "web": [
+        160896614684,
+        332
+      ],
+      "server": [
+        160896615058,
+        360,
+        4,
+        37
+      ]
+    },
+    "archive": {
+      "delta.csv": "ac9765ffd54b36f41f086af7e1941d586b13f48b429f435668a043b122fd9751",
+      "install.json": "8b8b71cba3e0d1df629e627c10f8c124bb351a0330a1b3e8c23d69b696f35ee0",
+      "review.md": "7e6f3e088c8143fdbdfcd6fd330a07bab7a94fcbcd84c9277df3af4a03c34796"
+    }
+  },
+  "original": {
+    "before": {
+      "sha256": "73efee35cf5d1188335c26c195098152aaad03fe47e70359d547a4b5cc82d51e",
+      "series": [
+        {
+          "catalog": "poly",
+          "setting": 0,
+          "runs": 10,
+          "failures": 0
+        },
+        {
+          "catalog": "poly",
+          "setting": 320,
+          "runs": 10,
+          "failures": 0
+        },
+        {
+          "catalog": "nn",
+          "setting": 0,
+          "runs": 10,
+          "failures": 0
+        },
+        {
+          "catalog": "nn",
+          "setting": 320,
+          "runs": 10,
+          "failures": 0
+        }
+      ]
+    },
+    "slow": {
+      "sha256": "7f460e54c665e649127193a9c9f4b6d414c3ed965bcbe5b692d0d64fb96543bf",
+      "series": [
+        {
+          "catalog": "poly",
+          "setting": 2,
+          "runs": 12,
+          "failures": 9
+        },
+        {
+          "catalog": "poly",
+          "setting": 3,
+          "runs": 12,
+          "failures": 11
+        },
+        {
+          "catalog": "poly",
+          "setting": 4,
+          "runs": 12,
+          "failures": 12
+        },
+        {
+          "catalog": "poly",
+          "setting": 6,
+          "runs": 12,
+          "failures": 12
+        }
+      ]
+    },
+    "nnslow": {
+      "sha256": "675011521272d8e385dc25268705c693bf5e1c01075d0a1e96b92037de3061d2",
+      "series": [
+        {
+          "catalog": "nn",
+          "setting": 2,
+          "runs": 8,
+          "failures": 0
+        },
+        {
+          "catalog": "nn",
+          "setting": 4,
+          "runs": 8,
+          "failures": 6
+        }
+      ]
+    }
+  },
+  "intermediate_locator": {
+    "after": {
+      "sha256": "31dab3d52558d2ac09b94640811d4e88b7035c9ee5c6f848d45db911711e228c",
+      "series": [
+        {
+          "catalog": "poly",
+          "setting": 0,
+          "runs": 10,
+          "failures": 10
+        },
+        {
+          "catalog": "poly",
+          "setting": 320,
+          "runs": 10,
+          "failures": 10
+        },
+        {
+          "catalog": "nn",
+          "setting": 0,
+          "runs": 10,
+          "failures": 10
+        },
+        {
+          "catalog": "nn",
+          "setting": 320,
+          "runs": 10,
+          "failures": 10
+        }
+      ]
+    }
+  },
+  "browser_probe_only": {
+    "product": "8f6cb1bb8e369b0bd26f05afded6ada86c779d5e",
+    "retests": {
+      "slower2-pass": {
+        "sha256": "f1789f3dd5c770a1bf3d59fd3c3c882095e4aa7619fa9384f0723a38edda2a1a",
+        "series": [
+          {
+            "catalog": "poly",
+            "setting": 2,
+            "runs": 12,
+            "failures": 0
+          },
+          {
+            "catalog": "poly",
+            "setting": 3,
+            "runs": 12,
+            "failures": 0
+          },
+          {
+            "catalog": "poly",
+            "setting": 4,
+            "runs": 12,
+            "failures": 0
+          },
+          {
+            "catalog": "poly",
+            "setting": 6,
+            "runs": 12,
+            "failures": 0
+          }
+        ]
+      },
+      "nn2-pass": {
+        "sha256": "0232644441fc4820956ab875320895db6ef25c60c746c71857ce707447b2efe7",
+        "series": [
+          {
+            "catalog": "nn",
+            "setting": 2,
+            "runs": 8,
+            "failures": 0
+          },
+          {
+            "catalog": "nn",
+            "setting": 4,
+            "runs": 8,
+            "failures": 0
+          }
+        ]
+      },
+      "fast2-pass": {
+        "sha256": "73efee35cf5d1188335c26c195098152aaad03fe47e70359d547a4b5cc82d51e",
+        "series": [
+          {
+            "catalog": "poly",
+            "setting": 0,
+            "runs": 10,
+            "failures": 0
+          },
+          {
+            "catalog": "poly",
+            "setting": 320,
+            "runs": 10,
+            "failures": 0
+          },
+          {
+            "catalog": "nn",
+            "setting": 0,
+            "runs": 10,
+            "failures": 0
+          },
+          {
+            "catalog": "nn",
+            "setting": 320,
+            "runs": 10,
+            "failures": 0
+          }
+        ]
+      }
+    }
+  },
+  "actual_ui": {
+    "before": {
+      "runs": 12,
+      "failed": 12,
+      "results": [
+        {
+          "rate": 1,
+          "kind": "spb",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?year=2026",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2026",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              null,
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "spb",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?organization=spb",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "nn",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              null,
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "nn",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?organization=nn",
+          "ids": [
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "clear",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?organization=nn",
+          "ids": [
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              "nn",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "clear",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "spb",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?year=2026",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2026",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              null,
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "spb",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?organization=spb",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "nn",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              null,
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "nn",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?organization=nn",
+          "ids": [
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "clear",
+          "order": [
+            0,
+            1
+          ],
+          "ok": false,
+          "url": "?organization=nn",
+          "ids": [
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              "nn",
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "clear",
+          "order": [
+            1,
+            0
+          ],
+          "ok": false,
+          "url": "?year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              "2025",
+              200
+            ]
+          ]
+        }
+      ]
+    },
+    "component_failures_before": 4,
+    "component_tests_after": 7,
+    "product": "661f51e53ec67d3d775019b8430a934140ae31e1",
+    "after": {
+      "runs": 12,
+      "failed": 0,
+      "results": [
+        {
+          "rate": 1,
+          "kind": "spb",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "?organization=spb&year=2026",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "spb",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "?organization=spb&year=2026",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "nn",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "?organization=nn&year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "nn",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "?organization=nn&year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "clear",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 1,
+          "kind": "clear",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "spb",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "?organization=spb&year=2026",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "spb",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "?organization=spb&year=2026",
+          "ids": [
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "spb",
+              "2026",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "nn",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "?organization=nn&year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "nn",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "?organization=nn&year=2025",
+          "ids": [
+            "nn-pip-2025",
+            "nn-rpis-2025"
+          ],
+          "requests": [
+            [
+              null,
+              null,
+              200
+            ],
+            [
+              "nn",
+              "2025",
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "clear",
+          "order": [
+            0,
+            1
+          ],
+          "ok": true,
+          "url": "",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              null,
+              200
+            ]
+          ]
+        },
+        {
+          "rate": 6,
+          "kind": "clear",
+          "order": [
+            1,
+            0
+          ],
+          "ok": true,
+          "url": "",
+          "ids": [
+            "bm-pe-2026",
+            "nn-chem-2026",
+            "nn-pip-2025",
+            "nn-pip-2026",
+            "nn-rpis-2024",
+            "nn-rpis-2025",
+            "rudn-ai-2026",
+            "spb-se-2026"
+          ],
+          "requests": [
+            [
+              "nn",
+              "2025",
+              200
+            ],
+            [
+              null,
+              null,
+              200
+            ]
+          ]
+        }
+      ]
+    },
+    "hashes": {
+      "ui-before": "1a47740a4dd145410e3fd0ed9d996a3a925608017e69afcbbe5674a8aa4d9167",
+      "ui-after": "25bddeacd5d25d63364e01298d17e1be7dea4f401bf8ed14511d817cbaa7eb61",
+      "quick-before": "c28ab46fb29677f1f9e919ae1fd2a666b93c1db9d1dd8547d4c7a909716dcab6",
+      "nn": "3aa77c3043394f01a361222c9d1706206e0e7679380223839c178a6e86203509",
+      "spb": "375584a398d19deb72ef0ea505d40dc5e3de79f4bd351640d72a82aa50d84d2e",
+      "quick-after": "a894ca602a43919ba9e0409035f0c6b7c7869a00a6920e30320d8365c4429242"
+    },
+    "nn": {
+      "checks": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "trace"
+      ],
+      "filters": [
+        {
+          "field": "organization",
+          "value": "nn",
+          "stage": "complete",
+          "count": 4
+        },
+        {
+          "field": "year",
+          "value": "2025",
+          "stage": "complete",
+          "count": 2
+        }
+      ],
+      "pageErrors": 0,
+      "forbidden": 0,
+      "elapsedMs": 13881
+    },
+    "spb": {
+      "checks": [
+        "polytechnic-search",
+        "rapid-filters",
+        "polytechnic-admission",
+        "offline-recheck",
+        "trace"
+      ],
+      "filters": [
+        {
+          "field": "organization",
+          "value": "spb",
+          "stage": "complete",
+          "count": 1
+        },
+        {
+          "field": "year",
+          "value": "2026",
+          "stage": "complete",
+          "count": 1
+        },
+        {
+          "field": "pair",
+          "value": "organization",
+          "stage": "complete",
+          "count": 1
+        },
+        {
+          "field": "pair",
+          "value": "year",
+          "stage": "complete",
+          "count": 1
+        }
+      ],
+      "pageErrors": 0,
+      "forbidden": 0,
+      "elapsedMs": 1417
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "versions": {
+    "product": "5d173f1bad60d7243102d50a4112d3da2ef0fccb",
+    "research": "81094afedd13708ce04a378cd779f26f5dc62e8d"
+  },
+  "scope": "Historical ownership map checked against the H17 source lines. Named runtime controls recorded separately. No assignments of rights on a host.",
+  "source_file_sha256": "1f58d7a40d345dc40c671324808f2b112ea61209fc5e472fd70346c8f3805550",
+  "references": 119,
+  "updated": {
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:234": [
+      "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:258"
+    ],
+    "P/frontend/src/features/cohorts/api.ts:32": [
+      "P/frontend/src/features/cohorts/api.ts:33"
+    ],
+    "I/operations.py:386": [
+      "I/operations.py:612"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:129": [
+      "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:149"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:100": [
+      "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:120"
+    ],
+    "P/backend/services/api/src/andromeda_api/main.py:168": [
+      "P/backend/services/api/src/andromeda_api/main.py:240"
+    ],
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:98": [
+      "P/backend/services/api/src/andromeda_api/dependencies/db2.py:101"
+    ],
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:317": [
+      "P/backend/services/api/src/andromeda_api/routers/v2.py:349"
+    ],
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:404": [
+      "P/backend/services/api/src/andromeda_api/routers/v2.py:442"
+    ],
+    "P/backend/services/api/tests/test_db2_api.py:22": [
+      "P/backend/services/api/tests/test_db2_api.py:24"
+    ],
+    "I/api/replay.py:168": [
+      "I/api/replay.py:172"
+    ],
+    "P/frontend/app/routes/editor.tsx:50": [
+      "P/frontend/app/routes/editor.tsx:67"
+    ],
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:354": [
+      "P/backend/services/api/src/andromeda_api/routers/v2.py:386"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:609": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:664"
+    ],
+    "P/backend/services/api/tests/test_db2_api.py:97": [
+      "P/backend/services/api/tests/test_db2_api.py:99"
+    ],
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:173": [
+      "P/backend/services/api/src/andromeda_api/dependencies/db2.py:202"
+    ],
+    "P/backend/services/api/tests/test_db2_compat_postgres.py:244": [
+      "P/backend/services/api/tests/test_db2_compat_postgres.py:246"
+    ],
+    "P/backend/services/api/src/andromeda_api/main.py:87": [
+      "P/backend/services/api/src/andromeda_api/main.py:143"
+    ],
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:23": [
+      "P/backend/services/api/src/andromeda_api/dependencies/db2.py:24"
+    ],
+    "I/emission.py:139": [
+      "I/emission.py:140"
+    ],
+    "I/emission.py:181": [
+      "I/emission.py:183"
+    ],
+    "I/operations.py:420": [
+      "I/operations.py:646"
+    ],
+    "P/backend/services/api/src/andromeda_api/main.py:104": [
+      "P/backend/services/api/src/andromeda_api/main.py:164"
+    ],
+    "P/backend/services/api/src/andromeda_api/main.py:129": [
+      "P/backend/services/api/src/andromeda_api/main.py:189"
+    ],
+    "P/backend/db_v2/andromeda_db2/compat.py:263": [
+      "P/backend/db_v2/andromeda_db2/compat.py:291"
+    ],
+    "I/directus/runtime.py:497": [
+      "I/directus/runtime.py:507"
+    ],
+    "P/backend/tests/test_ingestion_cli_db2.py:224": [
+      "P/backend/tests/test_ingestion_cli_db2.py:215"
+    ],
+    "P/backend/tests/test_ingestion_cli_db2.py:259": [
+      "P/backend/tests/test_ingestion_cli_db2.py:250"
+    ],
+    "P/backend/db_v2/tests/test_curriculum_career.py:90": [
+      "P/backend/db_v2/tests/test_curriculum_career.py:91"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:166": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:233"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:235": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:302"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:601": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:656"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:322": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:389"
+    ],
+    "I/operations.py:555": [
+      "I/operations.py:847"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:367": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:434"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:399": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:466"
+    ],
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:492": [
+      "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:552"
+    ],
+    "I/operations.py:368": [
+      "I/operations.py:593"
+    ],
+    "I/operations.py:373": [
+      "I/operations.py:598"
+    ],
+    "I/operations.py:424": [
+      "I/operations.py:650"
+    ],
+    "P/backend/services/api/tests/test_db2_api.py:16": [
+      "P/backend/services/api/tests/test_db2_api.py:18"
+    ],
+    "P/backend/services/ingestion/src/andromeda_parser/__main__.py:4": [
+      "P/backend/services/ingestion/src/andromeda_parser/__main__.py:7",
+      "P/backend/services/ingestion/src/andromeda_parser/__main__.py:15"
+    ],
+    "P/backend/tests/test_ingestion_cli_db2.py:230": [
+      "P/backend/tests/test_ingestion_cli_db2.py:221"
+    ]
+  },
+  "format": "P/ and I/ refer to Product and the integration-rc directory. SHA-256 per referenced UTF-8 line, without line terminator.",
+  "line_sha256": {
+    "P/frontend/vite.config.ts:8": "3eadddec8b5cfedae01bc9fbe0a0f7b71e0a2d998370cc7aef4409e77be0a15f",
+    "P/frontend/vite.config.ts:47": "89e94b5d6f8133a7e0ab0a0a029f60d0e32e5ae52b9d07bc176e67d028198168",
+    "P/frontend/scripts/generate-program-sitemap.mjs:4": "f9d39bdd9dd39774c79d55ccf36ada01c68e4de8ada94211a1d25d8bfe54b2a4",
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:258": "c7b6afae790fa3846bafb2fde01a2c251e977d5fba08d6c16a0c7f43c89dccb8",
+    "P/frontend/src/shared/api/mode.ts:30": "f2102b707367d04f4e23431e78f12072389b9d44c7bfd02bc8ab43e27e188a07",
+    "P/frontend/src/features/home/home-page.tsx:12": "423fa192e5014ae617bab61f425a418734d8c11bc5984125cdbc15bf1d124966",
+    "P/frontend/src/features/cohorts/api.ts:33": "c7824c70a82343f7a1d20e1f0c3142138546a68f8d844cc413598b8d496ac24a",
+    "I/operations.py:612": "ab38662cf95b97e0ea8d06d71de3aebe4585e658d282e4e07749569aa94f9ba1",
+    "P/backend/db_v2/andromeda_db2/sandbox/relay.mjs:5": "8546e9f45bcda83c45344039e5ac83ccfe3f66e880e13b39a190c423c06e9c48",
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:149": "afad494a90c2ce9b82bc0e3a262c2cb64c67a07c6ed7637c57773094683be0a5",
+    "P/backend/db_v2/andromeda_db2/sandbox/runtime.py:120": "2128e5e84bbd5f525239366351e73c637e4032a2726e6ad2cc02379ef5dc8bc7",
+    "P/backend/services/api/src/andromeda_api/main.py:240": "a9fa0c92e9ad546d99cb37e4b92db92c2285cfc94e6c8ac8176e75eab771722b",
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:101": "096f54dbb4ce2f33896635c928be8d2abc9718a12c3ba8dfb4ed1b8420dffd93",
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:349": "29e4066b9d5a85ee5b44584d3af39d0c80fc6c51a3d6e7d6d947c87204f3ae24",
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:442": "bbdb3b15af917d5da26b492e01b3bedec8e09b8e2f8d06379ccb6bafccca647c",
+    "P/backend/services/api/tests/test_db2_api.py:24": "0579b95c467ebd8bf713452edc1734f0032488bf2eed7502a2739af0aaa83540",
+    "I/api/seat_controls.py:24": "09b8fffc67d5081ccd51e562d2a6e13db705fc576d137a1b24edeb615b681ef4",
+    "P/backend/services/api/src/andromeda_api/application/compat_import.py:119": "8d41f74e9a3bf69b2a982026ce2f698d49171c4081544b71c07e9bf5ca9ae6f9",
+    "P/backend/domain/src/andromeda_ontology/ports.py:1": "5144b3cfb9b1de29b5df7aec87b175eef02d0d751af082406485c9762163842b",
+    "P/backend/packages/contracts/src/andromeda_contracts/api/v1/models.py:1": "aaf929f68d361158ab00c44f47bca4a2f78a2aea5b414f0b3e9396319f29f103",
+    "I/api/replay.py:172": "0ea6d770bb1db25461cffd40453cc171c3910d3c6f923a37786af22d19c073d5",
+    "P/frontend/app/routes/editor.tsx:67": "9dfed7956f11e26731686b713be137231ccdf505aa79ad7d790eeba5eb3f49af",
+    "P/backend/services/api/src/andromeda_api/routers/v2.py:386": "24e281cf8b181dbb5d92512e18e65ff151f3ad50a412cde2b3f653d2f28a7418",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:664": "b295955ff9c3cd82c665523dee23cd3a661d8c886c93e22468707385aa306cc7",
+    "P/backend/db_v2/andromeda_db2/sql/0028_offer_identity.sql:184": "f3e86954c1cfa461f65b5393cd73b564ebb899e5fb3e62bfb97606323a9e2a18",
+    "P/frontend/src/features/cohorts/conflict.ts:27": "3513b2b3c768789dc400f0f6ac2081701a025f10ab1d41e070ecb5bb5b240b53",
+    "P/frontend/src/features/cohorts/api.ts:49": "c61a5229fcab4aef1ef04b9911cd20bafd2d5f293dc1cff24f31f03bbc5f441c",
+    "P/backend/services/api/tests/test_db2_api.py:99": "2d8e2a7db2bb438eb04406e88905fced799933bdc4f5590b84607e11950b8759",
+    "P/backend/db_v2/tests/test_portal.py:356": "511fc3d8b5a1a556c13a9e2a60a11e0157362e1b3cce3f684afda8a715642861",
+    "P/frontend/scripts/accept-db2.mjs:216": "18edc361ba22c4db110636410ff8acc8f2045f89c604c6cce7ba74775b0df5d9",
+    "P/frontend/scripts/accept-db2.mjs:284": "2827ad12ab489970f5765ff2eeacfd01dd00b556c6a0e2da3ee82e4724f32cae",
+    "P/frontend/scripts/accept-db2.mjs:374": "bf4875f44e5e4b2a5d39c1d76874c04676adf9ebb95e5999c148fca9fe6182fb",
+    "P/frontend/src/features/prof-test/api.ts:74": "52be1f7b430ac03f4ff20ef3b8a0cdfbcb51797124cadcdbe5ece15dd649cbf3",
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:202": "69264ad35cee2de5eb743a8fd21789b441585adb2ebb20c88bb3b91a2ba7b5a0",
+    "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql:381": "b7d2933103ee40e8500e0b4a92f57f7498353d0438e1e6752d2cd1d7b22781bd",
+    "P/backend/services/api/tests/test_db2_compat_postgres.py:246": "3470b514baa9c5a8ddd224ac18d867c34ad5de1840af59967059354fb59e89c8",
+    "P/backend/services/api/src/andromeda_api/main.py:143": "755745f39bad289c15c6b0845fa88f23f72f5593b16e61eea6c60e01e470fba1",
+    "P/backend/services/api/src/andromeda_api/dependencies/db2.py:24": "8c6854dc7a66fdac1df37d24cd8182532acba1c11b3b74e8b2ffe513d076d75f",
+    "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql:43": "3adf28845f254609c11888a56179fb21fa69f70819daf0461af102e569aa57c9",
+    "I/emission.py:140": "ced81847eda996778e4a5a7ec66e4b7dd51903852e599800504986c542ee8eee",
+    "I/emission.py:183": "3d5b642bc8704be4dc71011eb3c1f5ad82f671450991e844d0eed99c645d5e22",
+    "P/backend/db_v2/tests/test_compat.py:324": "caccabbd730285ec658f3b3a2bd973254db948b206c079485d9917cb5125d76a",
+    "P/backend/services/api/src/andromeda_api/application/verified_result.py:33": "3d93970398f92a4a5a8291198f500f787a1e3a8da66abc997da2a9dc2c9084d6",
+    "P/frontend/scripts/verify-db2-result.mjs:1": "8d64a30d9de151b649006a1d9871037ac5649ab6162ea5d7fd77c54fed07b155",
+    "P/frontend/src/features/prof-test/result-share.ts:1": "78cc3c03eef4c90de85e65a628ae08033cb7df5c8009507008f62265c3afb4ef",
+    "I/operations.py:646": "c05545f4f31314cb125637d8b5ff5b219b1336f4eb4d5045b10b24fd64d2e8ff",
+    "P/backend/services/api/src/andromeda_api/main.py:164": "5d7f5ac4afdabdcc6609aec8c9e69db58eceec68ef202a1c0b03a20d580c9f65",
+    "P/backend/services/api/src/andromeda_api/main.py:189": "0bb0c505a59c5ea6fd3ee2d45e0df9d19f0b91e35a7238eea21cb198ca0c0ebe",
+    "P/backend/db_v2/andromeda_db2/compat.py:291": "c93a46be4f4b09e4ed57604a1b702ebd10590bde6e4440c5523c0e90698decf2",
+    "I/privacy.py:58": "829725703e47fd0d5dd25f162839e3126c4cd70d679aa51aa8a7a3d78a8c4d96",
+    "P/backend/services/sqladmin/app.py:154": "a9fa0c92e9ad546d99cb37e4b92db92c2285cfc94e6c8ac8176e75eab771722b",
+    "P/backend/services/sqladmin/db2_console.py:206": "eb2fba7f40fc645c6e000a8d13fff19e760dfef77a4f3290ad069f8d2dbe0deb",
+    "I/api/sqladmin_live.py:112": "32278594c68687dd7ecfeaa582b8377da6ef04296cfbe2cdb1a79544776de12b",
+    "P/backend/services/site-editor/editor.py:36": "1c1ba389127df65d7cdc31b594192d8607bcfbf6acc40b3947bd8edb94917bc6",
+    "P/backend/services/site-editor/editor.py:76": "3c06196feeed8d664a9aed5625adc241808fee4ed4d6c17fd0044191d0245002",
+    "P/backend/services/site-editor/editor.py:227": "e1fbda8d4b4d0cb770ed27e8d9abc94c85a681db826b43661955f5b45fa33026",
+    "P/frontend/src/shared/site-content/db2-defaults.ts:4": "8634f1b2ca98e34706234fceb94c14b921f78ed37719a7cfb118f185ff76d758",
+    "I/api/studio_browser.mjs:37": "f96f9daa33d22677b97712acb32caa04be9e101ed549d427cae1abec4adc2749",
+    "I/api/studio_browser.mjs:46": "090ade9d5d153f080e404b1eca41e9c9ddeebea89401b4dc729d81970c4fe983",
+    "I/directus/runtime.py:268": "960bf258311edebb9e9fa20bb5516578e3af9c6ddb7080fe2d338d6955ac9a4a",
+    "I/directus/runtime.py:308": "283bd7751da35850d95c47e5b752222a07efddf960f887bae98c8e27f7026e94",
+    "I/directus/runtime.py:507": "8f31939d0029df8bcdb937a4f08649d61b33e6f726dbf0f02eb96ff80f53a8e2",
+    "P/backend/platform/directus/db2_viewer.py:25": "9381e6f0b95568d0873312536f9eef8bece37e373329e1bb3b466916072e77e0",
+    "P/backend/platform/directus/db2_viewer.py:43": "e18a1903d530eb2aa52af57d7aa855380ed23dbc84cba2f9f62d28bd9f7ec21e",
+    "I/directus/runtime.py:475": "f0cce60cf00977e18b72e638aa3352f108515420a3dec945a1dd5f59ac8d9a60",
+    "P/backend/services/ingestion-cli/src/andromeda_ingestion_cli/cli.py:157": "61d583af2cd2a76544a59f5d39bf67d0589081e33f1f2def526e19831daa95f7",
+    "P/backend/services/ingestion/src/andromeda_parser/cli.py:95": "0b96f9061f83269313206f83c3f927cb34eb2c9456d9c63afe04d67eaaf7f9e7",
+    "P/backend/tests/test_ingestion_cli_db2.py:215": "92eb2a40f380c449e42578358add2a1e9b0a21755ecf9fac2afc5415849aa3e6",
+    "P/backend/services/api/src/andromeda_api/cli.py:175": "e74bc448a23f0df07c49236e53f6f9e75f243de39cfb1d37eca8afe303f9cc22",
+    "P/backend/services/api/src/andromeda_api/cli.py:179": "004d069156998579b2fce732ebed3ea576c5cbb08745e9b9d070816055e06a5d",
+    "P/backend/services/api/src/andromeda_api/application/compat_import.py:192": "3de6a4aa4f5c7135ebf4c14bd39e56a901ada07bce97a93c83aad607763dd617",
+    "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql:377": "fc5e66bfcfa9ac45c6b5a9778f1e5415279885a5ad3ce0ce8d3124c3fe3e920a",
+    "P/backend/tests/test_ingestion_cli_db2.py:250": "f9aaee08699485259f58f9937bc374a33ab9c76e895281e2a7d9865ff9130577",
+    "I/directus/runtime.py:423": "d34c401b5f72b902948c557e217ddfa3e956b9ce06d1f14be50d85dccba380a4",
+    "P/backend/services/ingestion-cli/src/andromeda_ingestion_cli/catalog_workflow.py:192": "62aa17e49b1f3a3a584d351cc34c72b7dfa3c19786921f844b88917b12560fc1",
+    "P/backend/tests/test_db2_catalog_cli.py:139": "3543c62701f29183f56a08b3d0414aee64a1d5edf636435a500bdab3a78e9d4d",
+    "P/backend/services/ingestion-cli/src/andromeda_ingestion_cli/catalog_workflow.py:203": "df0b833815660000e149b286a8e7a8a047b4597af0deef4d532ec69e7fc748d3",
+    "P/backend/services/ingestion-cli/src/andromeda_ingestion_cli/catalog_workflow.py:204": "90fdfae631f18d65ba76fbf3e2eeefcfa55273919dfe3eb98209dd48d73289b4",
+    "P/backend/tests/test_db2_catalog_cli.py:203": "d59ef6c4db12663986a63f3af2ea7bbe6b16050c06f86b15d3a3f6271da58827",
+    "P/backend/services/ingestion-cli/src/andromeda_ingestion_cli/catalog_workflow.py:184": "de7cffaf2a21b4a2400921a774539823fe9c2518c2f9234466a57fc43ee4f2c8",
+    "P/backend/db_v2/andromeda_db2/sql/0025_portal.sql:1374": "96f08581e6445328fb64275095cf0a53eeb3b10ad9fdcd94116d70fa9fede12c",
+    "P/backend/tests/test_db2_catalog_cli.py:155": "0f897b5144631aa1c54d75c62a799363b6756852981622b1f3af034cb90e65be",
+    "P/backend/db_v2/andromeda_db2/curriculum/__main__.py:22": "618de70d889d9f9dd9ebadd79eadd9fa6dcf116c23eb768ca68c86a4495a3e5f",
+    "P/backend/db_v2/andromeda_db2/curriculum/__init__.py:147": "76718715673f8062453ad3480d32e10f5df3a3898c4bed0acee78ae148a52523",
+    "P/backend/db_v2/andromeda_db2/sql/0024_career.sql:433": "aa7a1bfe5d7d0aaa0dd323d5a5fd78da7e135b2c46539405b4ec75393123be0f",
+    "P/backend/db_v2/tests/test_curriculum_career.py:91": "d2d52a7335f52673161391ec5b4a178afa71ab5cfe96711254757e04f17c7a39",
+    "P/backend/db_v2/andromeda_db2/extensions/__main__.py:462": "a10aef77c804e5af069002e162bfa028893666a2b0ee71bd9c36c2ed88e6dec3",
+    "P/backend/db_v2/tests/test_0513_extension_tools.py:31": "702b1ce293c9d87e12c6b14541db5b922d59bcc5e354a13de1f9688e66c7a4ef",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:233": "bd45a03fa0646b2cef461f19227e744b84e6104ab32b2e904afffeee391b8588",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:302": "da53f64382592b75a552137f99aac0d9abc5fdb90dc31bc157c9f38657a2c30f",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:656": "8e838c1d47fc75aadb19b5396bd9427ab02d60021187eba354dd816d66b9752f",
+    "P/backend/db_v2/tests/test_m6_security.py:193": "e89e2358c5ac30a30ca6ea9b58d732c1fc81867039d589899288decdfacd9e43",
+    "I/directus/runtime.py:396": "8c0c603670a41b06f2311e122db2619f3caeeed96b655cdf87e526e27232811c",
+    "P/backend/db_v2/andromeda_db2/config.py:106": "b16a75cccb4d5f5cf811f9a4ccf6176f8ed74070d72edc0679c4652897f61476",
+    "P/backend/db_v2/andromeda_db2/config.py:129": "d01125df516b7244d19390c58fef937f4acf4c2ad3b7303997b8c65c6bff1420",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:389": "f01de22027f236408f0ae07c497c3a42453bd42e30869ab70b0a4a06e805c8d8",
+    "P/backend/db_v2/tests/test_m6_deployment.py:73": "113e6977c2c2e3b6f48b668b1de20165d939f3e866d64186802f13f5ac6e9e06",
+    "P/backend/db_v2/andromeda_db2/sandbox/__main__.py:76": "79b679086b883d7204f005103fb5333314c5bfb064b400ee0b9069a45da409ce",
+    "P/backend/db_v2/andromeda_db2/sandbox/integrity.py:14": "e58cdbfb5614a0a64377f0d98015924300513e24eabef0574716fe3e926ab0d0",
+    "I/operations.py:847": "6092f65fb9e2bc8deef3485a659c78d1b0c07a8b43c225a11a2fcf6543b105d1",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:434": "f4877494d118ed36e879461b41531ff231e10138d25de6970045a4dc0543c605",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:466": "74556717a44d2364c6b3a46803ef84aa63c23cad416771623d54f6bb566fd4ec",
+    "P/backend/db_v2/andromeda_db2/sandbox/__init__.py:552": "fedc7be6faf41724192a2f45202deb2e740c9e20301f12b96d6c8285d307d37e",
+    "I/operations.py:593": "a82a37102b6083830392aed74932bebf54878ad09c37327c3e6b13de7f8ae5f8",
+    "I/operations.py:598": "d0b2f89d2007c9fcda979bc304b717e499f1b5093cbed4a46627e037b0530e94",
+    "P/backend/db_v2/andromeda_db2/sandbox/__main__.py:136": "93ec436b9b2b7a5af02a89022739540a17bd7d87777e699dde696113b43419d2",
+    "P/backend/db_v2/andromeda_db2/sql/0026_compat.sql:378": "f4c1c3fc2f7017ff0d2b2fb62878dd9f2e3042d4ff553f4f8d10f90a9e7293e1",
+    "I/operations.py:650": "334d1a3d635dd552cb6d5594c7f1e89a15252fde07d7cfb04297a25426da10b5",
+    "P/backend/docker-compose.yml:2": "c895f93524e678a37830667e98cc6dcae6da54f762023b182e8763ab22613396",
+    "P/backend/docker-compose.yml:18": "8ec2a88f8321ce8dcbdf5e4efadd332b5444a929a181f735f357152088bd66cf",
+    "P/backend/Makefile:16": "7d72da3f26796a917cc8c26985a7f8ea5a09a0fd2d56b78b26f39bad2e205447",
+    "P/backend/platform/directus/metadata/apply_metadata.py:820": "f1a71327bf5897406cba0999b27c36e7e8a2424602cc02195bda8c0e69b9fe7e",
+    "P/frontend/react-router.config.ts:13": "39a9461f7f9b28413201c08b89a090d33e90a31dd2abc4ba579b3c4529586d2d",
+    "P/frontend/src/shared/api/client.ts:13": "2d12932ecfaec518d51a6b110aaf8ee479927122ab3eef5fb6b356e0e19783af",
+    "P/backend/services/api/tests/test_db2_api.py:18": "fe8773d63989052e594781b6d9e4144e11fe1cd5d52834cec38989c7d01a74a6",
+    "P/backend/services/ingestion/src/andromeda_parser/__main__.py:7": "dae6bca8dce9345e8050fd1c52e1b2f24d145120b1717e6d092e0dc6f51c201b",
+    "P/backend/services/ingestion/src/andromeda_parser/__main__.py:15": "eddff9d933a0d77b80108f10bee2fc1722967fc059ce160275b91788d44404c9",
+    "P/backend/services/ingestion/src/andromeda_parser/cli.py:191": "e3d4b7127e076ed9ee68590493f7516af6a0bc11443b19815b829e52e3856d6b",
+    "P/backend/services/ingestion/src/andromeda_parser/cli.py:71": "6b8cb28f82462dac0423716abd350b368d67055c06e1e86299dda9aad9c658d0",
+    "P/backend/tests/test_db2_parser_mode.py:19": "5dda456d65905b17fd4ad3a0cecdbd8e09deeed08e723d39d466fc94da3325fa",
+    "P/backend/tests/test_db2_parser_mode.py:31": "7e07c13cdb23daff4f608d8a76bfa53beeb72b71d0892fb4dec0d49773698606",
+    "P/frontend/package.json:29": "ce89c48f8a40ba354c0f45bd7cf2318c9b189098b9a42cdebe0e005cba481178",
+    "P/frontend/src/shared/analytics/analytics.ts:8": "ef56f76db9673edfa3ed5c1552339e5f1f87f3aeb5c84234795a56d2cbf61213",
+    "P/backend/platform/dagster/README.md:3": "231f8352c0386c09c47862cffd9d443dab35efd810c60ecd5ae8209183be4e1e"
+  }
+}

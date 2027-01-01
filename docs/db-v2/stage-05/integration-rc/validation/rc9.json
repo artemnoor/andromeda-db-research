@@ -1,0 +1,252 @@
+{
+  "H7": {
+    "P": "8545499edd51b33a2c0a8ee8d2ef965503191d97",
+    "R": "0dd6f243e13f9b66bb4f2c7fbd9431ad8012468a",
+    "S": "41d6b9cbba8077a41acd33e98a231df945d0d43c99e6fe1488c2bd831e35674f",
+    "demo": {
+      "status": "PASS",
+      "seconds": 224.117,
+      "checks": 69,
+      "tables": 217
+    },
+    "all": {
+      "jobs": [
+        {
+          "exit": 0,
+          "name": "lint-python",
+          "seconds": 1.259,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "openapi-v1",
+          "seconds": 2.589,
+          "sha256": "ac9946f3d7b1a14cc1367dbf894eadfee058496adb1c3b8b0d1b9576fdfde7ac",
+          "status": "PASS"
+        },
+        {
+          "exit": 0,
+          "name": "pytest",
+          "seconds": 235.97,
+          "sha256": "373d7f28de7488a81f14a65de2ba1a9d49d376055c043afc19e91fd221ea65f3",
+          "status": "PASS"
+        },
+        {
+          "exit": 1,
+          "name": "pytest-reverse",
+          "seconds": 229.874,
+          "sha256": "5bb0e92f66addd0e021b3248c5b41195ade7cbffb71b3a5973fc0b8eb074546a",
+          "status": "FAIL"
+        }
+      ],
+      "status": "FAIL",
+      "sha256": "eae40823cb257808ea2d256704e48d62ec4a05d8572aff7c00dcea76ea7386bf",
+      "default_order": {
+        "tests": 364,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 3,
+        "passed": 361,
+        "seconds": 233.214,
+        "sha256": "91befb2eb995c4721e48dc4fec127d44d7f2dfb1ab80d7993417112981de998c"
+      },
+      "reverse_order": {
+        "tests": 364,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 3,
+        "passed": 360,
+        "seconds": 227.847,
+        "sha256": "da0068654d5cad3f11bbb54be7b9961153c59c6d65d040633c7926f82b68f626"
+      },
+      "example": {
+        "name": "test_v1_real_release_and_profile_roundtrip",
+        "key": "activated_at",
+        "v2": "2026-12-27T05:55:54.15466+03:00",
+        "v1": "2026-12-27T05:55:54.154660+03:00"
+      }
+    },
+    "CI": 52044258814,
+    "stopped_measurements": {
+      "HTTP": {
+        "cell": "r1-u1-q20",
+        "inputs": "65bd86f257dde251cf7130a3a9352bde529a6efde05ddc169b8ac8e53e5490fc",
+        "hashes": {
+          "plan.json": "a6993bb77230841942380a2be0d96fcdafdef99abb6b237ce7d5bf930872121a",
+          "requests.csv.gz": "0508ddbe66c50f3a6afb136afd221f18f5a7d746b5cc584d1c007173aae3f643",
+          "resources.json.gz": "9cad45dcf2c5d7b4ced68d7e07b725cfdbf3e9d2609cb54a999a436712e18508",
+          "result.json": "331c08b85d3f7f81366d45260a86d44a976363f65d57857286039f0975b8ab28"
+        },
+        "window_failures": []
+      },
+      "SQL": "not_started"
+    }
+  },
+  "RC9": {
+    "product": "1b4275be1fd823471767a46f5cd928d724f50edd",
+    "sdk": "0.4.0rc9",
+    "head": "0035_taxonomy_order",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2976742,
+      "package_files": 217,
+      "sha256": "e017e8d815a0c5368ab9f5ae30cde57ea0c23c2e8a6929d8003e315a5fcd8be6",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc9-py3-none-any.whl"
+    },
+    "migration_files_preserved": 34,
+    "sql_files_preserved": 91,
+    "product_identities": 954,
+    "retained": 945,
+    "added": 9,
+    "CI": 52048854337,
+    "development_runs_not_final": {
+      "xunit": {
+        "r9-api-reverse": {
+          "tests": 52,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 52,
+          "seconds": 46.091,
+          "sha256": "a84fb63f9c652a588373d2a55b3330a7cfc0b820f3bf41bf377de17629e59c87"
+        },
+        "r9-order-after": {
+          "tests": 10,
+          "errors": 0,
+          "failures": 1,
+          "skipped": 0,
+          "passed": 9,
+          "seconds": 67.085,
+          "sha256": "873ab897a3cfe4cb116490fc42768091d6f89f445379231159a5707c58ee4268"
+        },
+        "r9-order-after2": {
+          "tests": 18,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 18,
+          "seconds": 136.796,
+          "sha256": "5122b4683c3c8b46c095d8c8ad8279425c60047b97904f00f9ff481c2bd2d22b"
+        },
+        "r9-order-after3": {
+          "tests": 20,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 20,
+          "seconds": 141.58,
+          "sha256": "c57c2a57547fb3f34ed7550ece40080d9b700f48f238497d85db37cef5832f2a"
+        },
+        "r9-order-before": {
+          "tests": 7,
+          "errors": 0,
+          "failures": 7,
+          "skipped": 0,
+          "passed": 0,
+          "seconds": 44.547,
+          "sha256": "701c4884f1a5de591d8109301eed9ed45ccd30112f9040b291b5868b87feecd8"
+        },
+        "r9-overlap": {
+          "tests": 9,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 9,
+          "seconds": 50.351,
+          "sha256": "5da3bed83b4e74d0ab7bceb58c1de476c54e88f38ec2601d18223c65ce55e1b8"
+        },
+        "ordinal-before": {
+          "tests": 2,
+          "errors": 0,
+          "failures": 2,
+          "skipped": 0,
+          "passed": 0,
+          "seconds": 19.897,
+          "sha256": "40bf4ecf8feb41ec0cbc1dd4e1d5f5e693be170bfaf40d500afc6a82777166fe"
+        },
+        "agent-api-after": {
+          "tests": 52,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "passed": 52,
+          "seconds": 43.254,
+          "sha256": "58ec93d6030db04effa9f49c14d4f9192ea3dddb50e7441fa8026f2bf785a1b8"
+        },
+        "agent-api-before": {
+          "tests": 3,
+          "errors": 0,
+          "failures": 3,
+          "skipped": 0,
+          "passed": 0,
+          "seconds": 4.048,
+          "sha256": "f45ac05982eb0a82c0f6e867577582907294ff2153102014a0e98b0cf1d2c050"
+        }
+      },
+      "parity": {
+        "head": "0035_taxonomy_order",
+        "tables": 217,
+        "columns": 1764,
+        "sessions": 4,
+        "synthetic": true,
+        "postgres": "160012",
+        "cases": [
+          "issuers",
+          "manifest",
+          "curriculum",
+          "classification",
+          "excerpt",
+          "competing",
+          "partner"
+        ],
+        "size_mib": 77
+      },
+      "references": {
+        "unchanged": 90,
+        "remapped": 93
+      },
+      "evidence_sha256": {
+        "r9-collect2": "6a079e61c99dab9f740d2c2657dcdfd61fb5e2645c98a337fb097c278d615056",
+        "pre35-postgres": "9d4a956848d77423a6cc82140dda5581b5b5d88f7c891203e6c20568a21f79a3",
+        "pre35c-check": "d45a4f8bcbccb37f4c60b7fba17563c321237fd8f99c70450c6bd5ffe430274d",
+        "pre35c-implementation": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46",
+        "pre35c-rc2_scope": "ea2b6bf381db5e72aa7b9e9d68b8c55cab671e2c099a0df43771f5c51e6aa278",
+        "pre35c-references": "d9cb80298d41199ac1f48f23b8821fb4dfba213c85fd30e54dea17d59ff99f0c"
+      },
+      "upgrade": {
+        "0023_adm_disclosure": {
+          "sha256": "c57a8f3d53c4cf71fac5d5ddc4470bb8da52073c114780e6204b80749ba2a0ed",
+          "observations": 8,
+          "status": "PASS",
+          "target": "0035_taxonomy_order"
+        },
+        "0024_curriculum": {
+          "sha256": "9302f3dff9b140710a6576183dfbd07eef5c54846712ab10c41302228feb7014",
+          "observations": 8,
+          "status": "PASS",
+          "target": "0035_taxonomy_order"
+        }
+      },
+      "postgres_timestamp_examples": [
+        "Europe/Moscow 154660 2026-12-27T05:55:54.15466+03:00 2026-12-27T05:55:54.154660+03:00",
+        "Europe/Moscow 100000 2026-12-27T05:55:54.1+03:00 2026-12-27T05:55:54.100000+03:00",
+        "Europe/Moscow 000000 2026-12-27T05:55:54+03:00 2026-12-27T05:55:54+03:00",
+        "Europe/Moscow 000001 2026-12-27T05:55:54.000001+03:00 2026-12-27T05:55:54.000001+03:00",
+        "UTC 154660 2026-12-27T02:55:54.15466+00:00 2026-12-27T02:55:54.154660Z",
+        "UTC 100000 2026-12-27T02:55:54.1+00:00 2026-12-27T02:55:54.100000Z",
+        "UTC 000000 2026-12-27T02:55:54+00:00 2026-12-27T02:55:54Z",
+        "UTC 000001 2026-12-27T02:55:54.000001+00:00 2026-12-27T02:55:54.000001Z"
+      ],
+      "ddl_checks": {
+        "frozen_objects_before": 942,
+        "new_unique_index": "taxonomy_position"
+      }
+    }
+  }
+}

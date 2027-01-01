@@ -1,0 +1,392 @@
+{
+  "product": "1b4275be1fd823471767a46f5cd928d724f50edd",
+  "research": "2b6a5099c5564ccc1a1b791bd04c09691bba153b",
+  "sdk": "0.4.0rc9",
+  "wheel": "e017e8d815a0c5368ab9f5ae30cde57ea0c23c2e8a6929d8003e315a5fcd8be6",
+  "head": "0035_taxonomy_order",
+  "files": [
+    {
+      "relative": "installation/independent.json",
+      "input_sha256": "fdd3cea202771c29c4e6faff68b6ef1581d660433a9b1d33c84291fd33a567eb",
+      "sha256_lf": "9969b5663d2a524bce411a6ba3107f6fe548546da96cae8cf3827f93cec9a4c3"
+    },
+    {
+      "relative": "installation/independent.md",
+      "input_sha256": "b7f9b1d871bd540685860711393d0b688764b612e2ad8a69f1964d909c55ef45",
+      "sha256_lf": "9be5e35110a5cacf0e5eb6911765fc9c97a90fdd414bb229761217e446b57e97"
+    },
+    {
+      "relative": "contract/review.md",
+      "input_sha256": "d6a74fcdf1c772c6e830d6d0f43d47b572c80095e77b671102f4d57cb797d7e9",
+      "sha256_lf": "9dd0fbc88019b4eeb37a309cc045ea2a3e70a04dc041dca38f946856713b5ceb"
+    },
+    {
+      "relative": "fields/review.md",
+      "input_sha256": "8f6ace92216920ac70a1d3e3317a33bf467f2611073b6c67e4916c2dd5546b06",
+      "sha256_lf": "94c9ac680730cfd9bc828208560067f9e0e90aa1d1bdf8efb1c61821b444e07b"
+    },
+    {
+      "relative": "fields/fields.csv",
+      "input_sha256": "1aaf03edf7f5f15f102b3e15078e93d51d18ae3a8023bb9c983b1e2d3fad4f49",
+      "sha256_lf": "ab4083265dab9867ef34c1b47aedf513e5a9d6ebbfdd83e2f8f610488ebeb4d6"
+    },
+    {
+      "relative": "seats/review.md",
+      "input_sha256": "8280b385a45e3db554b8a9d418e20c13ee3cfc5d71b342af58fa4b1f97701386",
+      "sha256_lf": "88efc776aa62429c7e8c44526974a10a4ee798b0e588709e37f09c1b2b95230e"
+    },
+    {
+      "relative": "correction/REPORT.md",
+      "input_sha256": "2c5081dfc878b25331d3ce4e2867f7a8902b315f4144a727f4469de847ee5f1c",
+      "sha256_lf": "42d617d57a4088e259b40ee034c18f6c1992133546262807b8b7aa740b03a882"
+    },
+    {
+      "relative": "correction/matrix.json",
+      "input_sha256": "1f88d8ae0d9ea7b72f20041552fd56cf4d9565204a6f93aa1349b6b77f3ab7df",
+      "sha256_lf": "aa91e74bac69fa11eb7282d2b88095f11d7e1a51a4be4987c42eaf54c2577f44"
+    },
+    {
+      "relative": "validation/review.md",
+      "input_sha256": "1279ee577e4e1978a26b6659f9e803b1d0baf3450d13b366f42fb52b81bcd97f",
+      "sha256_lf": "b014dfa718901a0ae5972696f8d1cc4ee40a51ac1b7c391201ca90ec169a2fdb"
+    },
+    {
+      "relative": "receipts/review.md",
+      "input_sha256": "ad7b0e6d5184866b8f01c4ca6ba79ef8b31069dfea76e7de2479134b4ae5fcbe",
+      "sha256_lf": "4065d24ba133b69e0f3b50502f5cb0924e31ad09e6a9be2f19beaf2aa83552f2"
+    }
+  ],
+  "fixture": {
+    "allocations": [
+      {
+        "id": "pool",
+        "campaign_ref": "spring",
+        "quantity": 11,
+        "quantity_semantics": "official_asserted",
+        "seat_semantics": "pool_capacity",
+        "distribution_kind": "shared_pool",
+        "target_scope_type": "pool",
+        "target_refs": [
+          "p"
+        ],
+        "beneficiary_refs": [
+          "one",
+          "two"
+        ],
+        "status": "accepted",
+        "valid_from": "2026-01-01",
+        "valid_to": "2027-01-01"
+      }
+    ],
+    "query": {
+      "query_kind": "pool_capacity",
+      "target_ids": [
+        "p"
+      ],
+      "context": {
+        "campaign_ref": "spring",
+        "as_of": "2026-06-02"
+      }
+    },
+    "relations": [],
+    "proof": {
+      "id": "assertion",
+      "proof_status": "complete",
+      "scope": {
+        "campaign_ref": "spring",
+        "as_of": "2026-06-02",
+        "target_refs": [
+          "p"
+        ]
+      },
+      "source_ref": "fragment",
+      "document_edition_ref": "edition",
+      "corpus_ref": "test",
+      "corpus_checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+      "method": "manual",
+      "method_version": "1",
+      "exclusions": [],
+      "review_ref": "review",
+      "reviewed_at": "2026-06-01T10:00:00Z",
+      "confirmed_at": "2026-06-01T12:00:00Z",
+      "decision_ref": "decision",
+      "invalidation_policy": "on change",
+      "valid_until": "2026-12-01T00:00:00Z"
+    },
+    "corpus_checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+    "now": "2026-06-02T00:00:00Z"
+  },
+  "reviewed_counterexamples": 12,
+  "demo": {
+    "browser_requests": 449,
+    "checks": 69,
+    "traces": [
+      {
+        "stage": "after",
+        "release": "3d6271a0-bad5-467d-bd1c-dcd054c41039",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "after",
+        "release": "3d6271a0-bad5-467d-bd1c-dcd054c41039",
+        "action": "evaluate",
+        "count": 5
+      },
+      {
+        "stage": "applicant",
+        "release": "a1f4cd49-9b0c-46b6-99ab-b04bb2d8a159",
+        "action": "card",
+        "count": 3
+      },
+      {
+        "stage": "applicant",
+        "release": "a1f4cd49-9b0c-46b6-99ab-b04bb2d8a159",
+        "action": "evaluate",
+        "count": 5
+      },
+      {
+        "stage": "editor",
+        "release": "5b85dba3-bdbb-4842-9dec-d14a05f16b0f",
+        "action": "card",
+        "count": 2
+      },
+      {
+        "stage": "editor",
+        "release": "5b85dba3-bdbb-4842-9dec-d14a05f16b0f",
+        "action": "publish",
+        "count": 1
+      },
+      {
+        "stage": "editor",
+        "release": "a1f4cd49-9b0c-46b6-99ab-b04bb2d8a159",
+        "action": "card",
+        "count": 5
+      },
+      {
+        "stage": "editor",
+        "release": "a1f4cd49-9b0c-46b6-99ab-b04bb2d8a159",
+        "action": "evaluate",
+        "count": 5
+      },
+      {
+        "stage": "editor",
+        "release": "a1f4cd49-9b0c-46b6-99ab-b04bb2d8a159",
+        "action": "history",
+        "count": 5
+      },
+      {
+        "stage": "restored",
+        "release": "3d6271a0-bad5-467d-bd1c-dcd054c41039",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "restored",
+        "release": "3d6271a0-bad5-467d-bd1c-dcd054c41039",
+        "action": "evaluate",
+        "count": 5
+      }
+    ]
+  },
+  "interrupted": {
+    "accepted": [
+      "lint-python.log",
+      "openapi-v1.log",
+      "pytest.log",
+      "pytest-reverse.log",
+      "api-db2-check.log",
+      "lint.log",
+      "typecheck.log"
+    ],
+    "stopped": "web-default",
+    "reason": "Confirmed scope mismatch in the SDK. No final result for H8.",
+    "backend": [
+      {
+        "file": "backend.xml",
+        "tests": 367,
+        "passed": 364,
+        "failures": 0,
+        "errors": 0,
+        "skips": [
+          "services.api.tests.test_classification_repair::test_live_snapshot_candidate_has_no_within_plan_conflicts",
+          "tests.integration.test_api_read_profile::test_profile_seeded_catalog_and_curriculum_reads",
+          "tests.test_bmstu_plan_capture_and_scope::test_live_capture_restores_the_exact_official_dam_pdf"
+        ],
+        "identities_sha256": "ec1a9b3cbe6e533a7e95c58516bc6b5969865f9337a107629cf90803c0accde7",
+        "file_sha256": "3c9d6a0de892bd9cdee5f05325df2948f05a884eb74a4b2d183374255e9735c0"
+      },
+      {
+        "file": "backend-reverse.xml",
+        "tests": 367,
+        "passed": 364,
+        "failures": 0,
+        "errors": 0,
+        "skips": [
+          "services.api.tests.test_classification_repair::test_live_snapshot_candidate_has_no_within_plan_conflicts",
+          "tests.integration.test_api_read_profile::test_profile_seeded_catalog_and_curriculum_reads",
+          "tests.test_bmstu_plan_capture_and_scope::test_live_capture_restores_the_exact_official_dam_pdf"
+        ],
+        "identities_sha256": "ec1a9b3cbe6e533a7e95c58516bc6b5969865f9337a107629cf90803c0accde7",
+        "file_sha256": "6293f89ab6ab885c6c6758efb50d184fa92ee1ab70c28daf106122a72f10ab3f"
+      }
+    ],
+    "reversed": true,
+    "http": {
+      "completed_cells": 1,
+      "cell": "r1-u1-q20",
+      "digests": {
+        "plan.json": "4224766ccd8912e3938bea5d9d8cc3b62b694dc20d7f4c12d06b9f9e365f16ec",
+        "requests.csv.gz": "f17957db3598106f908f0a99cb14b0c1d6ea747ff4a5791812465bd460c14bff",
+        "resources.json.gz": "a7b2e8efb91595074434139e734b5627ce29f705cc17aba160fc4ec72c75f03e",
+        "result.json": "941aef634d4e1c493a0b14a0a0480fb631ed72b13f8dfeb4f693de2472757980"
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 4.892,
+            "p95_ms": 6.425,
+            "p99_ms": 7.789,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 5.593,
+            "p95_ms": 7.315,
+            "p99_ms": 8.904,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 8.684,
+            "p95_ms": 11.732,
+            "p99_ms": 14.173,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 5.158,
+            "p95_ms": 6.703,
+            "p99_ms": 7.945,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 6000,
+        "elapsed": 300.0002373000025,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "max_queue_ms": 8.449,
+        "ops_per_second": 19.999984180012348,
+        "rate": 20,
+        "scheduled": 6000,
+        "served_fraction": 1.0,
+        "wal_bytes": 207328
+      },
+      "schema": "0035_taxonomy_order"
+    },
+    "sql": "not started"
+  },
+  "development_pg": {
+    "receipt36-pinned": {
+      "cases": 2,
+      "failed": [
+        "test_canonical_snapshot_digest_matches_compact_utf8",
+        "test_canonical_snapshot_is_not_caller_timezone_dependent"
+      ],
+      "sha256": "cbb2b16236e530ffdb8721f98dcd84973cb94344dbeb068b15c23fb95ef56e1f"
+    },
+    "receipt36-after1": {
+      "cases": 4,
+      "failed": [
+        "test_orm_schema_contract_authority_and_alembic_guard"
+      ],
+      "sha256": "26478d39532bf6c176e67c1b45777e80e1a047707fa0696aa59449ee7a8cddbc"
+    },
+    "receipt36-after2": {
+      "cases": 46,
+      "failed": [],
+      "sha256": "10c3d4e1fd48d530cdec427b1764c3ebd7e851c61156a34ec9cd23c3e1ddd435"
+    }
+  },
+  "development_seats": {
+    "updated_original": {
+      "sha256": "c8cfe0883f6ec922fd6733c3510a346eb928f18540ad707a327236f9133346c6",
+      "counts": [
+        [
+          "109",
+          "failed"
+        ],
+        [
+          "47",
+          "passed"
+        ]
+      ]
+    },
+    "review_tests_before2": {
+      "sha256": "62ebcb94de4e66c90a340ed45293e6ed5293e91bf1543135b20cc1ef9f0bb964",
+      "counts": [
+        [
+          "29",
+          "failed"
+        ],
+        [
+          "127",
+          "passed"
+        ]
+      ]
+    },
+    "review_tests_after": {
+      "sha256": "415e76bcca86668cda4f6d14a991c689f09eec3a0ffa7f07291fab9e4f7631f8",
+      "counts": [
+        [
+          "156",
+          "passed"
+        ]
+      ]
+    },
+    "research": {
+      "sha256": "8ce3efec4be40bacc754c4761eb5271dbd8538f84f78c6007a3a446a16e615d0",
+      "counts": [
+        [
+          "25",
+          "passed"
+        ]
+      ]
+    },
+    "research02": {
+      "sha256": "0efdd83b276b2aaf558598912c5f1e87bd64ec23eba849f1ae17ce089d8519f8",
+      "counts": [
+        [
+          "32",
+          "passed"
+        ]
+      ]
+    },
+    "fixtures": {
+      "sha256": "500fefd1c3a43a0f3d2360bf6f16ea688c450062d1272111642f8a79c7c45bbc",
+      "counts": []
+    },
+    "review_after": {
+      "sha256": "3b4e596ed9df9439afd579e866bdb08ce9db3a60476e91164953f10f79b9fbdd",
+      "counts": []
+    },
+    "extra_after": {
+      "sha256": "8712f42599f1614d88c250fb1c7c220dcb75be648ac5699e9d2669e1bd12ac1d",
+      "counts": []
+    }
+  }
+}

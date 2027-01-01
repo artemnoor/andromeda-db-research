@@ -1,0 +1,45 @@
+{
+  "sha256": "fcdb46f884ea932b389d280816c41a5e2be2a5ed88606974df05bc1cfb9ee58b",
+  "method": "Codex GPT-6 visual extraction, 2026-12-26",
+  "page": 26,
+  "section": 15,
+  "unit": "students",
+  "meaning": "planned_estimate",
+  "ceiling_per_intake": 30,
+  "intakes": [
+    "2019-10-01",
+    "2020-10-01",
+    "2021-10-01",
+    "2022-10-01"
+  ],
+  "programme_self": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "programme_emjmd": [
+    3,
+    4,
+    4,
+    3
+  ],
+  "partner_self": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "partner_emjmd": [
+    10,
+    12,
+    12,
+    10
+  ],
+  "totals": [
+    15,
+    20,
+    20,
+    20
+  ]
+}

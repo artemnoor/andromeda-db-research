@@ -1,0 +1,4472 @@
+{
+  "sdk_tree": "a6bcb956d0c24ceb4123fe823eb01bf7ef5c609c230054c720bfc2043160de4d",
+  "date": "2026-12-26T17:20:55.373423+00:00",
+  "inputs": {
+    "measure.py": "8b5f4b4dc8c3305523ea9ef91979fcb90a26a1f49caaeafdad116d1f196073a5",
+    "seed.py": "a3b84ebdb03d5eaca76fa8e435811439d7c175bce914f28b552a8ab8a1f08959",
+    "bench.py": "81996a1849bb53eec7f90ad680ee5f6813b36127a7f4c9ebe9f400d0de2c7fc9"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 120.2574,
+          "client_cpu_ms": 15.625,
+          "client_rss": 85704704,
+          "wal": 13328
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7574,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86179840,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 157.3307,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86200320,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 80.3413,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86343680,
+          "wal": 112008
+        },
+        {
+          "action": "stage",
+          "ms": 59.3217,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86343680,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 42.5032,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86343680,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 99.8122,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86343680,
+          "wal": 11360
+        },
+        {
+          "action": "repeat",
+          "ms": 7.1949,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86343680,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 115.519,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86552576,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 19.2659,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86556672,
+          "wal": 4840
+        },
+        {
+          "action": "backup",
+          "ms": 632.588,
+          "client_cpu_ms": 0.0,
+          "client_rss": 86736896,
+          "wal": 13064
+        }
+      ],
+      "plan_bytes": 19688,
+      "card_bytes": 1271,
+      "reply_bytes": 23642,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 1,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 98304.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "final": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 2,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 24576.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 2,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 16384.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 2,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 49152.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "archive_bytes": 1943567,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    },
+    {
+      "n": 10,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 223.3502,
+          "client_cpu_ms": 93.75,
+          "client_rss": 87977984,
+          "wal": 75152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7044,
+          "client_cpu_ms": 0.0,
+          "client_rss": 87977984,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 178.8469,
+          "client_cpu_ms": 15.625,
+          "client_rss": 87982080,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 75.4317,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88047616,
+          "wal": 111984
+        },
+        {
+          "action": "stage",
+          "ms": 59.6353,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88047616,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 46.4591,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88047616,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 121.6289,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88047616,
+          "wal": 11384
+        },
+        {
+          "action": "repeat",
+          "ms": 7.629,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88047616,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 129.616,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88223744,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.6921,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 25.3776,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 22144
+        },
+        {
+          "action": "plan",
+          "ms": 27.414,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 128992
+        },
+        {
+          "action": "stage",
+          "ms": 12.6221,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 7.5715,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 32.5753,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 5.3948,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88227840,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 163.9739,
+          "client_cpu_ms": 31.25,
+          "client_rss": 88240128,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.69,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88240128,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 26.588,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88240128,
+          "wal": 23040
+        },
+        {
+          "action": "plan",
+          "ms": 24.6232,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88240128,
+          "wal": 124752
+        },
+        {
+          "action": "stage",
+          "ms": 12.1786,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88240128,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 7.911,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88240128,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 34.7466,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88240128,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 4.7064,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88240128,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 138.5582,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88276992,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.6297,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 25.6393,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88276992,
+          "wal": 22240
+        },
+        {
+          "action": "plan",
+          "ms": 19.6388,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 108896
+        },
+        {
+          "action": "stage",
+          "ms": 9.2277,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 5.8536,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 32.2412,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 5.4355,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88276992,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 167.2115,
+          "client_cpu_ms": 31.25,
+          "client_rss": 88330240,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7615,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 28.3806,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 22912
+        },
+        {
+          "action": "plan",
+          "ms": 25.3707,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 113016
+        },
+        {
+          "action": "stage",
+          "ms": 11.0985,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 5240
+        },
+        {
+          "action": "review",
+          "ms": 6.0305,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 31.1424,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 9504
+        },
+        {
+          "action": "repeat",
+          "ms": 3.9481,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88330240,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 120.1075,
+          "client_cpu_ms": 31.25,
+          "client_rss": 88367104,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.8298,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88371200,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 39.8364,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88371200,
+          "wal": 22280
+        },
+        {
+          "action": "plan",
+          "ms": 25.595,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88375296,
+          "wal": 140472
+        },
+        {
+          "action": "stage",
+          "ms": 12.5753,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88375296,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 5.6495,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88375296,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 31.6211,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88375296,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.1116,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88375296,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 138.2975,
+          "client_cpu_ms": 31.25,
+          "client_rss": 88420352,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7437,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88420352,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 21.307,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88420352,
+          "wal": 22920
+        },
+        {
+          "action": "plan",
+          "ms": 19.6741,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88432640,
+          "wal": 128976
+        },
+        {
+          "action": "stage",
+          "ms": 6.3492,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88432640,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 3.839,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88432640,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 20.2432,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88432640,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 4.1405,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88432640,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 120.1595,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88510464,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7455,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88514560,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 18.2873,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88514560,
+          "wal": 22304
+        },
+        {
+          "action": "plan",
+          "ms": 21.2133,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88522752,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 6.4546,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88522752,
+          "wal": 5240
+        },
+        {
+          "action": "review",
+          "ms": 4.0311,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88522752,
+          "wal": 944
+        },
+        {
+          "action": "install",
+          "ms": 19.912,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88522752,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 4.3523,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88522752,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 120.5789,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7928,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 21.3308,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 24056
+        },
+        {
+          "action": "plan",
+          "ms": 20.5923,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 6.7326,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 3.8778,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 21.105,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.4367,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88530944,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 128.6372,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7646,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 20.9561,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88551424,
+          "wal": 22384
+        },
+        {
+          "action": "plan",
+          "ms": 21.0575,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 112728
+        },
+        {
+          "action": "stage",
+          "ms": 6.4374,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 4.2079,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 19.5938,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 4.2496,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 119.4833,
+          "client_cpu_ms": 31.25,
+          "client_rss": 88551424,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 13.121,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.4626,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.6997,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88551424,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 12.249,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.6662,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88551424,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 12.246,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.6576,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.4882,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88551424,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 10.7623,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.109,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88551424,
+          "wal": 4824
+        },
+        {
+          "action": "backup",
+          "ms": 773.0583,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88576000,
+          "wal": 13152
+        }
+      ],
+      "plan_bytes": 196880,
+      "card_bytes": 12710,
+      "reply_bytes": 236420,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 21814295,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 98304,
+            "index": 49152,
+            "bytes_per_row": 9830.4
+          },
+          "portal.outbox": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 10,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 9830.4
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "final": {
+        "database": 21830679,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 20,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 2457.6
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 114688,
+            "index": 49152,
+            "bytes_per_row": 11468.8
+          },
+          "portal.outbox": {
+            "rows": 20,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 1638.4
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 20,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 4915.2
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "archive_bytes": 2041995,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    },
+    {
+      "n": 1,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 187.8993,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88797184,
+          "wal": 13328
+        },
+        {
+          "action": "prepare",
+          "ms": 0.8501,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88797184,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 161.0734,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88797184,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 86.2681,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88801280,
+          "wal": 112008
+        },
+        {
+          "action": "stage",
+          "ms": 58.4317,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88801280,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 43.3859,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88801280,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 105.7166,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88801280,
+          "wal": 11360
+        },
+        {
+          "action": "repeat",
+          "ms": 6.9087,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88801280,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 116.3628,
+          "client_cpu_ms": 15.625,
+          "client_rss": 88920064,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 19.2131,
+          "client_cpu_ms": 0.0,
+          "client_rss": 88920064,
+          "wal": 4848
+        },
+        {
+          "action": "backup",
+          "ms": 745.2201,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89190400,
+          "wal": 13064
+        }
+      ],
+      "plan_bytes": 19688,
+      "card_bytes": 1271,
+      "reply_bytes": 23642,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 1,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 98304.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "final": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 2,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 24576.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 2,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 16384.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 2,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 49152.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "archive_bytes": 1943591,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    },
+    {
+      "n": 10,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 267.3952,
+          "client_cpu_ms": 62.5,
+          "client_rss": 89645056,
+          "wal": 75152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7317,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89653248,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 176.0291,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89653248,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 84.0114,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89694208,
+          "wal": 111984
+        },
+        {
+          "action": "stage",
+          "ms": 61.8465,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89694208,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 54.6415,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89694208,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 122.4413,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89694208,
+          "wal": 11384
+        },
+        {
+          "action": "repeat",
+          "ms": 6.9342,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89694208,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 164.648,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89702400,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.8482,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 31.0247,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89702400,
+          "wal": 22144
+        },
+        {
+          "action": "plan",
+          "ms": 28.1554,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 128992
+        },
+        {
+          "action": "stage",
+          "ms": 15.4793,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 7.7494,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 37.3076,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 5.5843,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89702400,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 135.3948,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.8257,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 29.5224,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 23040
+        },
+        {
+          "action": "plan",
+          "ms": 23.4183,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 124752
+        },
+        {
+          "action": "stage",
+          "ms": 13.3102,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 8.3901,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 36.1728,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 6.245,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 217.5709,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89718784,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7841,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 29.3756,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89718784,
+          "wal": 22240
+        },
+        {
+          "action": "plan",
+          "ms": 24.5503,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 108896
+        },
+        {
+          "action": "stage",
+          "ms": 11.1325,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 6.7968,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 35.5581,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 4.8015,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89718784,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 171.3163,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89722880,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7329,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 26.5036,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 22912
+        },
+        {
+          "action": "plan",
+          "ms": 26.914,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 113016
+        },
+        {
+          "action": "stage",
+          "ms": 11.7519,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 5248
+        },
+        {
+          "action": "review",
+          "ms": 6.7391,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 34.79,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 9512
+        },
+        {
+          "action": "repeat",
+          "ms": 5.6555,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 342.0727,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7898,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 48.6248,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 22280
+        },
+        {
+          "action": "plan",
+          "ms": 25.7946,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 140472
+        },
+        {
+          "action": "stage",
+          "ms": 13.5065,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 6.3444,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 35.5306,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89722880,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 5.3202,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89722880,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 171.5211,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 208
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7083,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 23.11,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 22920
+        },
+        {
+          "action": "plan",
+          "ms": 23.0723,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 128976
+        },
+        {
+          "action": "stage",
+          "ms": 7.6439,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 4.5304,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 22.8797,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 5.2367,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 166.9203,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.9046,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 25.5031,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 22304
+        },
+        {
+          "action": "plan",
+          "ms": 22.6514,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 7.7399,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 5240
+        },
+        {
+          "action": "review",
+          "ms": 4.6965,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 944
+        },
+        {
+          "action": "install",
+          "ms": 22.2779,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 4.4662,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 153.1996,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.8109,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 21.7113,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 24056
+        },
+        {
+          "action": "plan",
+          "ms": 22.429,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 6.8261,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 3.8909,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 21.706,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 7.1424,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 135.7104,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7539,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 28.7864,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 22384
+        },
+        {
+          "action": "plan",
+          "ms": 21.8216,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 112672
+        },
+        {
+          "action": "stage",
+          "ms": 6.7837,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 5.0511,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 24.1304,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 5.5133,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 131.9689,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 13.9607,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4840
+        },
+        {
+          "action": "edit",
+          "ms": 12.3395,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.077,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 10.9942,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 12.0067,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 12.059,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.8681,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.3147,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89735168,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 12.9959,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 11.9394,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89735168,
+          "wal": 4824
+        },
+        {
+          "action": "backup",
+          "ms": 866.3329,
+          "client_cpu_ms": 31.25,
+          "client_rss": 89833472,
+          "wal": 13152
+        }
+      ],
+      "plan_bytes": 196880,
+      "card_bytes": 12710,
+      "reply_bytes": 236420,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 21814295,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 98304,
+            "index": 49152,
+            "bytes_per_row": 9830.4
+          },
+          "portal.outbox": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 10,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 9830.4
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "final": {
+        "database": 21830679,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 20,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 2457.6
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 114688,
+            "index": 49152,
+            "bytes_per_row": 11468.8
+          },
+          "portal.outbox": {
+            "rows": 20,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 1638.4
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 20,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 4915.2
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "archive_bytes": 2042067,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    },
+    {
+      "n": 1,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 140.4843,
+          "client_cpu_ms": 31.25,
+          "client_rss": 89026560,
+          "wal": 13328
+        },
+        {
+          "action": "prepare",
+          "ms": 2.1395,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89083904,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 193.3606,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89083904,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 80.2005,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89174016,
+          "wal": 112008
+        },
+        {
+          "action": "stage",
+          "ms": 60.7186,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89174016,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 42.9891,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89174016,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 125.5209,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89174016,
+          "wal": 11352
+        },
+        {
+          "action": "repeat",
+          "ms": 7.934,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89174016,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 128.5474,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89382912,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 19.3535,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89382912,
+          "wal": 4848
+        },
+        {
+          "action": "backup",
+          "ms": 777.8139,
+          "client_cpu_ms": 15.625,
+          "client_rss": 89624576,
+          "wal": 13064
+        }
+      ],
+      "plan_bytes": 19688,
+      "card_bytes": 1271,
+      "reply_bytes": 23642,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 1,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 98304.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "final": {
+        "database": 20577303,
+        "indexes": 3260416,
+        "tables": {
+          "cur.block": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.choice_group": {
+            "rows": 4,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 8192.0
+          },
+          "cur.content_version": {
+            "rows": 94,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 697.19
+          },
+          "cur.control": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.delivery": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.discipline": {
+            "rows": 94,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 348.6
+          },
+          "cur.document": {
+            "rows": 1,
+            "total": 81920,
+            "index": 49152,
+            "bytes_per_row": 81920.0
+          },
+          "cur.edition": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "cur.element": {
+            "rows": 94,
+            "total": 90112,
+            "index": 32768,
+            "bytes_per_row": 958.64
+          },
+          "cur.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "cur.occurrence": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.plan": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "cur.quantity": {
+            "rows": 8,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 4096.0
+          },
+          "cur.release": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.admission": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.card": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.current_card": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.delivery": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.delta": {
+            "rows": 2,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 24576.0
+          },
+          "portal.exam": {
+            "rows": 3,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 16384.0
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 1,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 49152.0
+          },
+          "portal.list_facet": {
+            "rows": 1,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 32768.0
+          },
+          "portal.list_item": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          },
+          "portal.outbox": {
+            "rows": 2,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 16384.0
+          },
+          "portal.plan_projection": {
+            "rows": 1,
+            "total": 49152,
+            "index": 16384,
+            "bytes_per_row": 49152.0
+          },
+          "portal.release": {
+            "rows": 2,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 49152.0
+          },
+          "portal.review": {
+            "rows": 1,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 40960.0
+          },
+          "portal.source": {
+            "rows": 1,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 65536.0
+          }
+        }
+      },
+      "archive_bytes": 1943577,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    },
+    {
+      "n": 10,
+      "events": [
+        {
+          "action": "provision",
+          "ms": 221.9655,
+          "client_cpu_ms": 31.25,
+          "client_rss": 89980928,
+          "wal": 75152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.775,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89989120,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 168.9928,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89989120,
+          "wal": 31568
+        },
+        {
+          "action": "plan",
+          "ms": 71.4214,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89997312,
+          "wal": 111984
+        },
+        {
+          "action": "stage",
+          "ms": 56.71,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89997312,
+          "wal": 6632
+        },
+        {
+          "action": "review",
+          "ms": 69.5718,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89997312,
+          "wal": 1112
+        },
+        {
+          "action": "install",
+          "ms": 131.3515,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89997312,
+          "wal": 11384
+        },
+        {
+          "action": "repeat",
+          "ms": 7.82,
+          "client_cpu_ms": 0.0,
+          "client_rss": 89997312,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 127.6171,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7668,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 24.1688,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 22144
+        },
+        {
+          "action": "plan",
+          "ms": 21.6367,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 128992
+        },
+        {
+          "action": "stage",
+          "ms": 27.4017,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 7.1299,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 32.9515,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 5.2557,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 125.6572,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.4619,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 25.2603,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 23040
+        },
+        {
+          "action": "plan",
+          "ms": 20.903,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 124752
+        },
+        {
+          "action": "stage",
+          "ms": 12.647,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 7.1329,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 32.6269,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 3.9401,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 119.5118,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90034176,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7443,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 20.8788,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 22240
+        },
+        {
+          "action": "plan",
+          "ms": 19.5919,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 108896
+        },
+        {
+          "action": "stage",
+          "ms": 10.2335,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 4.3652,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 27.4619,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.0575,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90034176,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 118.688,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7319,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 20.6212,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 22912
+        },
+        {
+          "action": "plan",
+          "ms": 22.3224,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 113016
+        },
+        {
+          "action": "stage",
+          "ms": 11.3486,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 5248
+        },
+        {
+          "action": "review",
+          "ms": 5.4627,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 26.5973,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 9512
+        },
+        {
+          "action": "repeat",
+          "ms": 3.522,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 107.736,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7862,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 31.1678,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 22280
+        },
+        {
+          "action": "plan",
+          "ms": 22.2455,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 140472
+        },
+        {
+          "action": "stage",
+          "ms": 10.3553,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 5264
+        },
+        {
+          "action": "review",
+          "ms": 5.1035,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 29.8524,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.2591,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 121.1711,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.5211,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 17.2663,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 22920
+        },
+        {
+          "action": "plan",
+          "ms": 14.7844,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 128976
+        },
+        {
+          "action": "stage",
+          "ms": 6.5223,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 3.9304,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 20.3759,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90075136,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.3685,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90075136,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 143.9293,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90079232,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7167,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90079232,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 19.7138,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90079232,
+          "wal": 22304
+        },
+        {
+          "action": "plan",
+          "ms": 19.5154,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90087424,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 6.1212,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90087424,
+          "wal": 5240
+        },
+        {
+          "action": "review",
+          "ms": 4.0633,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90087424,
+          "wal": 944
+        },
+        {
+          "action": "install",
+          "ms": 18.7538,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90087424,
+          "wal": 9472
+        },
+        {
+          "action": "repeat",
+          "ms": 4.1718,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90087424,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 122.6241,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7394,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 16.9607,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 24056
+        },
+        {
+          "action": "plan",
+          "ms": 19.5743,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 124696
+        },
+        {
+          "action": "stage",
+          "ms": 6.1296,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 3.5638,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 19.3668,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 9488
+        },
+        {
+          "action": "repeat",
+          "ms": 4.213,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 118.0002,
+          "client_cpu_ms": 15.625,
+          "client_rss": 90091520,
+          "wal": 152
+        },
+        {
+          "action": "prepare",
+          "ms": 0.7423,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 0
+        },
+        {
+          "action": "bind",
+          "ms": 20.4397,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 22384
+        },
+        {
+          "action": "plan",
+          "ms": 19.2423,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 112672
+        },
+        {
+          "action": "stage",
+          "ms": 6.1185,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 5272
+        },
+        {
+          "action": "review",
+          "ms": 4.3424,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 920
+        },
+        {
+          "action": "install",
+          "ms": 18.4717,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 9480
+        },
+        {
+          "action": "repeat",
+          "ms": 5.0204,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 96
+        },
+        {
+          "action": "read",
+          "ms": 119.3244,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 152
+        },
+        {
+          "action": "edit",
+          "ms": 11.5374,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4904
+        },
+        {
+          "action": "edit",
+          "ms": 9.8077,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 8.8486,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4816
+        },
+        {
+          "action": "edit",
+          "ms": 9.6682,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 10.3898,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4824
+        },
+        {
+          "action": "edit",
+          "ms": 11.5003,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 9.4634,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 9.3322,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4816
+        },
+        {
+          "action": "edit",
+          "ms": 10.4772,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4848
+        },
+        {
+          "action": "edit",
+          "ms": 9.5791,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 4824
+        },
+        {
+          "action": "backup",
+          "ms": 726.1011,
+          "client_cpu_ms": 0.0,
+          "client_rss": 90091520,
+          "wal": 13152
+        }
+      ],
+      "plan_bytes": 196880,
+      "card_bytes": 12710,
+      "reply_bytes": 236420,
+      "before": {
+        "database": 19307543,
+        "indexes": 2539520,
+        "tables": {
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          }
+        }
+      },
+      "loaded": {
+        "database": 21814295,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 98304,
+            "index": 49152,
+            "bytes_per_row": 9830.4
+          },
+          "portal.outbox": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 10,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 9830.4
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "final": {
+        "database": 21830679,
+        "indexes": 3645440,
+        "tables": {
+          "cur.block": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.choice_group": {
+            "rows": 40,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.content_version": {
+            "rows": 940,
+            "total": 303104,
+            "index": 106496,
+            "bytes_per_row": 322.45
+          },
+          "cur.control": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.delivery": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.discipline": {
+            "rows": 940,
+            "total": 212992,
+            "index": 106496,
+            "bytes_per_row": 226.59
+          },
+          "cur.document": {
+            "rows": 10,
+            "total": 122880,
+            "index": 49152,
+            "bytes_per_row": 12288.0
+          },
+          "cur.edition": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          },
+          "cur.element": {
+            "rows": 940,
+            "total": 434176,
+            "index": 221184,
+            "bytes_per_row": 461.89
+          },
+          "cur.head": {
+            "rows": 10,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 2457.6
+          },
+          "cur.occurrence": {
+            "rows": 80,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 409.6
+          },
+          "cur.plan": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "cur.quantity": {
+            "rows": 80,
+            "total": 65536,
+            "index": 16384,
+            "bytes_per_row": 819.2
+          },
+          "cur.release": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.admission": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.card": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.current_card": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.delivery": {
+            "rows": 10,
+            "total": 81920,
+            "index": 32768,
+            "bytes_per_row": 8192.0
+          },
+          "portal.delta": {
+            "rows": 20,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 2457.6
+          },
+          "portal.exam": {
+            "rows": 30,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 1638.4
+          },
+          "portal.head": {
+            "rows": 1,
+            "total": 24576,
+            "index": 16384,
+            "bytes_per_row": 24576.0
+          },
+          "portal.institution": {
+            "rows": 10,
+            "total": 49152,
+            "index": 32768,
+            "bytes_per_row": 4915.2
+          },
+          "portal.list_facet": {
+            "rows": 10,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 3276.8
+          },
+          "portal.list_item": {
+            "rows": 10,
+            "total": 114688,
+            "index": 49152,
+            "bytes_per_row": 11468.8
+          },
+          "portal.outbox": {
+            "rows": 20,
+            "total": 32768,
+            "index": 16384,
+            "bytes_per_row": 1638.4
+          },
+          "portal.plan_projection": {
+            "rows": 10,
+            "total": 139264,
+            "index": 16384,
+            "bytes_per_row": 13926.4
+          },
+          "portal.release": {
+            "rows": 20,
+            "total": 98304,
+            "index": 81920,
+            "bytes_per_row": 4915.2
+          },
+          "portal.review": {
+            "rows": 10,
+            "total": 40960,
+            "index": 32768,
+            "bytes_per_row": 4096.0
+          },
+          "portal.source": {
+            "rows": 10,
+            "total": 65536,
+            "index": 49152,
+            "bytes_per_row": 6553.6
+          }
+        }
+      },
+      "archive_bytes": 2042049,
+      "migration": "0026_compat",
+      "sdk": "0.4.0rc1"
+    }
+  ]
+}

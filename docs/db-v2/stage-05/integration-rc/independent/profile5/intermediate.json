@@ -1,0 +1,89 @@
+{
+  "product": "531ae0dcba6403e913237ca96caea681d3bd93e8",
+  "working_tree_delta": [
+    "frontend/src/features/prof-test/api.ts",
+    "frontend/src/features/prof-test/prof-test-page.tsx",
+    "frontend/src/features/prof-test/prof-test-report.ts"
+  ],
+  "initial": {
+    "neutralSaved": 0,
+    "neutralPdf": "blocked",
+    "ranked": 127,
+    "firstScore": 95,
+    "normal": 200,
+    "score": 200,
+    "reason": 200,
+    "rank": 200,
+    "label": 200,
+    "missing": 200,
+    "answers": 200,
+    "neutral": 200,
+    "adaptive": 200,
+    "adaptiveNeutral": 200
+  },
+  "replay": {
+    "normal": {
+      "exact": true,
+      "score": 95,
+      "expected": 95
+    },
+    "score": {
+      "exact": false,
+      "score": 96,
+      "expected": 95
+    },
+    "reason": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "rank": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "label": {
+      "exact": false,
+      "score": 95,
+      "expected": 95
+    },
+    "missing": {
+      "exact": false,
+      "expected": 95
+    },
+    "answers": {
+      "exact": false,
+      "score": 95,
+      "expected": 96
+    },
+    "neutral": {
+      "exact": true
+    },
+    "adaptive": {
+      "exact": true,
+      "score": 46,
+      "expected": 46
+    },
+    "adaptiveNeutral": {
+      "exact": true
+    }
+  },
+  "registry": {
+    "algorithm": "title-rules-v1+rankPrograms-v1",
+    "active": 10,
+    "model_matches": true
+  },
+  "removed": {
+    "adaptive": 404,
+    "adaptiveNeutral": 404
+  },
+  "events": {
+    "access_denied": 2,
+    "revoked": 1,
+    "created": 10,
+    "deleted": 1,
+    "resolved": 10
+  },
+  "erased_payloads": 2,
+  "stopped": true
+}

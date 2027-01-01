@@ -1,0 +1,205 @@
+{
+  "scope": "G/H. Независимая установка и штатное демо RC5",
+  "status": "PASS",
+  "branch": "codex/db2-integration-rc",
+  "repositories": {
+    "product": {
+      "sha": "f2a653dcb69020f4c9f4a33ab5c1ffb948722c0b",
+      "clone_seconds": 7.092,
+      "status": "PASS",
+      "before": {
+        "seconds": 1.218,
+        "remote_matches": true,
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck": "PASS"
+      },
+      "after": {
+        "seconds": 1.574,
+        "remote_matches": true,
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck": "PASS"
+      }
+    },
+    "research": {
+      "sha": "8be05374840a8fd862194cffc6e71a78bde19fd3",
+      "clone_seconds": 6.869,
+      "status": "PASS",
+      "before": {
+        "seconds": 1.587,
+        "remote_matches": true,
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck": "PASS"
+      },
+      "after": {
+        "seconds": 1.11,
+        "remote_matches": true,
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck": "PASS"
+      }
+    }
+  },
+  "checks": [
+    "git clone --branch codex/db2-integration-rc <GitHub URL> <repo>",
+    "git rev-parse HEAD",
+    "git ls-remote origin refs/heads/codex/db2-integration-rc",
+    "git rev-parse --is-shallow-repository",
+    "git status --porcelain",
+    "git fsck --connectivity-only"
+  ],
+  "checksums": {
+    "setup/installation.json": "12ac6768cb643568d0180c2772c5ae6e54679148240c2f933ef87d785662b625",
+    "results/demo/run.json": "69ec2731189d708e43ccae7b274dcfbf3a1040e51ff93703a295e84781693be9",
+    "results/demo/demo/operations.json": "b04373b304110a0d1546f69011d2e21aed87fbe60e998cb4aa494284a9b6bf17"
+  },
+  "installation": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "f2a653dcb69020f4c9f4a33ab5c1ffb948722c0b",
+    "research": "8be05374840a8fd862194cffc6e71a78bde19fd3",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc5",
+    "seconds": 98.212,
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2918722,
+      "package_files": 208,
+      "sha256": "ff759b2b03f84bcb02cece2d12a5dcca14f51d4f207082f1f4fbe4aa7b15679a",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc5-py3-none-any.whl"
+    }
+  },
+  "limits": [
+    "Новые локальные среды, общий кэш пакетов разрешён, UV_LINK_MODE=copy.",
+    "Только демо, без полного корпуса, DB 1.0, production и подтверждения от владельца.",
+    "Независимый агент, без участия внешнего разработчика."
+  ],
+  "install": {
+    "status": "PASS",
+    "command": "python \"$p/backend/db_v2/install_lab.py\" --research $r --out \"$work/setup\"",
+    "exit": 0,
+    "wall_seconds": 98.459
+  },
+  "demo": {
+    "status": "PASS",
+    "command": "& $py -B \"$rc/accept.py\" --product $p --setup \"$work/setup\" --step demo --out \"$work/results/demo\"",
+    "exit": 0,
+    "wall_seconds": 266.204,
+    "revision": "0031_catalog_interval",
+    "jobs": [
+      {
+        "exit": 0,
+        "name": "demo",
+        "seconds": 262.668,
+        "sha256": "e2e83e4a92f177e6722eb5ecec9b74d518081ed8162e86df39680cb7dc532e1d",
+        "status": "PASS"
+      }
+    ],
+    "programs": 8,
+    "requests": 840,
+    "errors": 0,
+    "stderr_bytes": 0,
+    "checks": {
+      "after": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "post-restore",
+        "trace"
+      ],
+      "applicant": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-pdf-local",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "profile-pdf",
+        "compare-recommendations",
+        "return-to-cohort",
+        "trace"
+      ],
+      "editor": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-current-history",
+        "editor-publication",
+        "keep-requested-history",
+        "privileged-history",
+        "historical-choice",
+        "clear-history",
+        "revocation",
+        "trace"
+      ],
+      "sources": [
+        "polytechnic-search",
+        "polytechnic-admission",
+        "offline-recheck",
+        "trace"
+      ]
+    },
+    "example": {
+      "id": "nn-rpis-2025",
+      "old_locator": "Титул, D27:D30",
+      "locator": "План!A63:CY71"
+    },
+    "resupply_tables": 216,
+    "recovery": {
+      "tables": 216,
+      "post_backup_absent": 1,
+      "verified_seconds_to_answers": 29.959978799975943,
+      "original_session_rejected": true,
+      "v1_withdrawal_503": 3
+    }
+  }
+}

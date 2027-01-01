@@ -1,0 +1,40 @@
+{
+  "diagnostic_only": true,
+  "fresh_comparisons": {
+    "cde-careers.html": {
+      "observed_at": "2026-12-26T16:33:35+00:00",
+      "sha256": "bf7ea652c9a18fc13e640bcf8f886e1ebc303f93441ec2f49378f79f476dfdcd",
+      "same_bytes": false
+    },
+    "urfu-catalog.html": {
+      "observed_at": "2026-12-26T16:33:36+00:00",
+      "sha256": "4e20dddc6abbc5b58c2ad459359434fbca3de6a0f3d17416c3df4d680f9bec75",
+      "same_bytes": true
+    },
+    "itmo.xlsx": {
+      "observed_at": "2026-12-26T16:33:37+00:00",
+      "sha256": "7e5fc1b8e1fdc10d651ab4bf35323794774af298e5017b9e9e86504a5a557fd4",
+      "same_bytes": false
+    },
+    "itmo-ai.html": {
+      "observed_at": "2026-12-26T16:33:37+00:00",
+      "sha256": "b54f4b9fd426c6b63d14ff912cb6a9d8a57457cc2493c0d8d075fe1be4ab8026",
+      "same_bytes": true
+    },
+    "itmo73.html": {
+      "observed_at": "2026-12-26T16:33:37+00:00",
+      "sha256": "db8f8808d7159be3b937c1fb33d90856919b73908fded221ebdec15e5a801edd",
+      "same_bytes": false
+    },
+    "itmo74.html": {
+      "observed_at": "2026-12-26T16:33:38+00:00",
+      "sha256": "a3c46dd66ee4f46d1822a6bb1cd3e03aa9b7e19f06ed73bcc73cc33237e0f993",
+      "same_bytes": false
+    },
+    "itmo80.html": {
+      "observed_at": "2026-12-26T16:33:38+00:00",
+      "sha256": "cc632506094dc7c4560fc1918d8da4b980ced0d9dde73bc5137bf4067d3767d9",
+      "same_bytes": false
+    }
+  }
+}

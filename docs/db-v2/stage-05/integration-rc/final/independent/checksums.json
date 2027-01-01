@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "relative": "independent/installation/independent.md",
+      "input_sha256": "671ad95a27dfe5a0c495c6bc2c8dc5130c082f34105478912f2a6a9fffaa0335",
+      "sha256_lf": "4a1ae8b551483704522e54ad8ac28bbc1da21b4c27ab6b133bac60aec2b361f0"
+    },
+    {
+      "relative": "independent/installation/independent.json",
+      "input_sha256": "0781e7e709700f50afc707e984bf681aad09c7a37b97ad2023c78e5e8026c86a",
+      "sha256_lf": "36e81a9526742c8247e74b0c1d6803351e3179bd95e7192bd5ee476d6fd786a5"
+    },
+    {
+      "relative": "independent/bm49/control.json",
+      "input_sha256": "8d2eda502374b17d0eae0cc6e8a6d7d55926cbf6562d234f8a9047e64a368d36",
+      "sha256_lf": "6d88460661bb09a27972b0f44bb1c917054411d1c69944494697c19056c49d51"
+    },
+    {
+      "relative": "independent/bm49/review.md",
+      "input_sha256": "2ca3d9311a65df98864bbabcd193fea1ab3fdf1678765d864721f0e76535205c",
+      "sha256_lf": "026f16e0994537c5f773f59a61f0c144a296958b2da5040f6a15fd8365529e75"
+    }
+  ],
+  "handling": "UTF-8 LF. Original checksums recorded. Independent reading of #49 preceded the RC9 GitHub installation. The installation and demo used the exact published RC15 pair."
+}

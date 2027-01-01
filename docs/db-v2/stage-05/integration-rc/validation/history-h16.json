@@ -1,0 +1,289 @@
+{
+  "scope": "development after H16, before clean installation",
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "sdk": "0.4.0rc15",
+  "revision": "0042_result_seal",
+  "wheel": {
+    "builds": 2,
+    "bytes": 3090990,
+    "package_files": 235,
+    "sha256": "ed5575ba12a61c9b6b1e7b79c50ed2bc45b568b6ff1d33a46926eff901b99889",
+    "tooling": {
+      "packaging": "26.3",
+      "setuptools": "80.9.0",
+      "wheel": "0.46.3"
+    },
+    "wheel": "andromeda_db2-0.4.0rc15-py3-none-any.whl"
+  },
+  "suites": {
+    "frames-before-1": {
+      "tests": 13,
+      "passed": 10,
+      "failed": 3,
+      "failures": [
+        "test_logging_cannot_delay_the_checked_start",
+        "test_unrecognized_delivery_status_is_unavailable_without_trace[200]",
+        "test_unrecognized_delivery_status_is_unavailable_without_trace[418]"
+      ],
+      "xml_sha256": "08ab8f1d32224fc1e0b90a649d2c8af4abcc48f6cb63615e9597b484238222ae"
+    },
+    "frames-after-1": {
+      "tests": 82,
+      "passed": 82,
+      "failed": 0,
+      "failures": [],
+      "xml_sha256": "2297b6e18fa037ddaf15dfaf6be1df4e32d908a0d2f8e6c430b249e3bb94046e"
+    },
+    "seal-targeted": {
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "failures": [],
+      "xml_sha256": "810c05c56756047ac4c639a12790033d9d37c3c3631bb7225097e9a456d66f1e"
+    }
+  },
+  "inventory": {
+    "collect_only": 1185,
+    "modules": 108,
+    "files": 235,
+    "additional": 35,
+    "sha256": "7f5bcb4b13327af6178aeb13eecb4bd94c371aa4a48bbb69b0366f910dc78a89"
+  },
+  "expiry": {
+    "cases": {
+      "catalog_before_body": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 401,
+        "trace": true,
+        "zero_body": true
+      },
+      "catalog_before_start": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": false,
+        "passed": true,
+        "same_document": false,
+        "start": 401,
+        "subsequent": 401,
+        "trace": false,
+        "zero_body": false
+      },
+      "catalog_during_log": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 401,
+        "trace": true,
+        "zero_body": true
+      },
+      "history_before_body": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 401,
+        "trace": true,
+        "zero_body": true
+      },
+      "history_before_start": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": false,
+        "passed": true,
+        "same_document": false,
+        "start": 401,
+        "subsequent": 401,
+        "trace": false,
+        "zero_body": false
+      },
+      "profile_before_body": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 404,
+        "trace": true,
+        "zero_body": true
+      },
+      "profile_before_start": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": false,
+        "passed": true,
+        "same_document": false,
+        "start": 404,
+        "subsequent": 404,
+        "trace": false,
+        "zero_body": false
+      },
+      "profile_during_log": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 404,
+        "trace": true,
+        "zero_body": true
+      },
+      "program_before_body": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 401,
+        "trace": true,
+        "zero_body": true
+      },
+      "program_before_start": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": false,
+        "passed": true,
+        "same_document": false,
+        "start": 401,
+        "subsequent": 401,
+        "trace": false,
+        "zero_body": false
+      },
+      "withdrawal_before_body": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": true,
+        "passed": true,
+        "same_document": false,
+        "start": 200,
+        "subsequent": 401,
+        "trace": true,
+        "zero_body": true
+      },
+      "withdrawal_before_start": {
+        "control": 200,
+        "crossed_deadline": true,
+        "delivery_closed": false,
+        "passed": true,
+        "same_document": false,
+        "start": 401,
+        "subsequent": 401,
+        "trace": false,
+        "zero_body": false
+      }
+    },
+    "schema": "0042_result_seal",
+    "sdk": "0.4.0rc15"
+  },
+  "privacy": {
+    "gated": 4,
+    "matches_before_rotation": 218,
+    "reconciled": {
+      "changed": 3,
+      "matched": 4,
+      "reopened": true
+    },
+    "resurrected": 0
+  },
+  "emission": {
+    "catalog": {
+      "after": 200,
+      "during": "waiting_until_send",
+      "release_confirmed": true
+    },
+    "detail": {
+      "after": 404,
+      "during": "waiting_until_send",
+      "release_confirmed": true
+    },
+    "grant": {
+      "after": 403,
+      "during": "waiting_until_send",
+      "release_confirmed": true
+    },
+    "shared_profile": {
+      "after": 404,
+      "during": "waiting_until_send",
+      "new_process": [
+        429,
+        429
+      ],
+      "per_database_quotas": [
+        60,
+        180
+      ],
+      "release_confirmed": true
+    }
+  },
+  "profile": {
+    "status": "PASS",
+    "origin": "installed",
+    "chronology": true,
+    "restored_access": {
+      "resolve_for_delivery": false,
+      "resolve_result": false,
+      "save_attempt": false,
+      "save_result": false
+    },
+    "sealed": {
+      "blocked_save": 503,
+      "count": 5,
+      "read": {
+        "fresh": 503,
+        "invalid": 503,
+        "late": 503,
+        "legacy": 503
+      }
+    },
+    "damaged_access": {
+      "resolve_for_delivery": false,
+      "resolve_result": false,
+      "save_attempt": false,
+      "save_result": false
+    },
+    "damaged_sealed": {
+      "blocked_save": 503,
+      "count": 5,
+      "read": {
+        "fresh": 503,
+        "invalid": 503,
+        "late": 503,
+        "legacy": 503
+      }
+    },
+    "damaged_restore_rejected": true,
+    "reconciled": {
+      "changed": 2,
+      "matched": 4,
+      "reopened": true
+    },
+    "reconciled_access": {
+      "resolve_for_delivery": true,
+      "resolve_result": true,
+      "save_attempt": true,
+      "save_result": true
+    },
+    "reopened": {
+      "count": 5,
+      "read": {
+        "fresh": 200,
+        "invalid": 200,
+        "late": 404,
+        "legacy": 404
+      }
+    },
+    "stopped": true
+  }
+}

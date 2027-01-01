@@ -1,0 +1,168 @@
+{
+  "documents": {
+    "nn-rpis-plan-2025": {
+      "id": "nn-rpis-plan-2025",
+      "publisher": "ННГУ им. Н. И. Лобачевского",
+      "url": "https://opop2.unn.ru/files/file.php?hash=28c6d0db2dbd08a4",
+      "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+      "edition": "2025",
+      "retrieved_at": "2026-12-22T17:45:06+00:00"
+    },
+    "nn-rpis-rpd-54": {
+      "id": "nn-rpis-rpd-54",
+      "publisher": "ННГУ им. Н. И. Лобачевского",
+      "url": "https://opop2.unn.ru/files/file.php?hash=5653654711c8f22f",
+      "sha256": "a596ed3d9efbcd017694b978440b8d55b330e613a5c87d86f52b007a69f247cf",
+      "edition": "2025",
+      "retrieved_at": "2026-12-22T17:45:07+00:00"
+    },
+    "ps-sys": {
+      "id": "ps-sys",
+      "publisher": "Минтруд России",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/453834-prikaz-mintruda-rf-ot-27-04-2023-n-367n",
+      "sha256": "573a6ee0b3c893a5aec0a80b60949af6bb78194a2774dbff5cfa0451f4056d39",
+      "edition": "367н от 27.04.2023",
+      "retrieved_at": "2026-12-22T17:42:23+00:00"
+    }
+  },
+  "plan": {
+    "plan": "nn-rpis:plan",
+    "cohort": 2025,
+    "coverage": "outline",
+    "groups": [
+      {
+        "key": "Б1.В.ДВ.01",
+        "locator": "План!A62:CY62",
+        "minimum": 1,
+        "maximum": 1
+      },
+      {
+        "key": "Б1.В.ДВ.02",
+        "locator": "План!A65:CY65",
+        "minimum": 1,
+        "maximum": 1
+      },
+      {
+        "key": "Б1.В.ДВ.03",
+        "locator": "План!A70:CY70",
+        "minimum": 1,
+        "maximum": 1
+      }
+    ],
+    "elements": [
+      {
+        "locator": "План!A63:CY63",
+        "block": "1",
+        "code": "Б1.В.ДВ.01.01",
+        "title": "Наглядный вероятностно-статистический анализ данных",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.01",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A64:CY64",
+        "block": "1",
+        "code": "Б1.В.ДВ.01.02",
+        "title": "Теория выбора и принятия решений",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.01",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A66:CY66",
+        "block": "1",
+        "code": "Б1.В.ДВ.02.01",
+        "title": "Программирование мобильных систем",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.02",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A67:CY67",
+        "block": "1",
+        "code": "Б1.В.ДВ.02.02",
+        "title": "Разработка сетевых приложений на Java",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.02",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A68:CY68",
+        "block": "1",
+        "code": "Б1.В.ДВ.02.03",
+        "title": "Проектирование операционных систем",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.02",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A69:CY69",
+        "block": "1",
+        "code": "Б1.В.ДВ.02.04",
+        "title": "Программирование для гетерогенных вычислительных систем",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.02",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A71:CY71",
+        "block": "1",
+        "code": "Б1.В.ДВ.03.01",
+        "title": "Основы компьютерного зрения",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.03",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      },
+      {
+        "locator": "План!A72:CY72",
+        "block": "1",
+        "code": "Б1.В.ДВ.03.02",
+        "title": "Программирование на новых архитектурах",
+        "kind": "item",
+        "scope": "choice",
+        "choice": "Б1.В.ДВ.03",
+        "parent": null,
+        "selectable": true,
+        "terms": []
+      }
+    ]
+  },
+  "requirement": {
+    "document": "ps-sys",
+    "function": "B/01.5",
+    "interpretation": "выделять и формулировать требования из собранных исходных данных",
+    "kind": "normative",
+    "locator": "III §3.2.1, таблица трудовых действий, выделение и систематизация требований",
+    "name": "Системный аналитик",
+    "role": "system_analyst",
+    "skill": "requirements_structure"
+  },
+  "claim": {
+    "identity": "339769c422fc76480bf029ad1560b830a810f54b55371fd01197ca5498393add",
+    "locator": "План!A66:CY66",
+    "content_locator": "PDF pp1–2, Б1.В.ДВ.02.01, раздел 2, умения и владение ПК-11",
+    "outcome": "РПД включает выявление требований потребителей и составление их согласованного перечня.",
+    "review": "independent_document_sample"
+  }
+}

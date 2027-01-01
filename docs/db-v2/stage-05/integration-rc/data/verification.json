@@ -1,0 +1,55 @@
+{
+  "academic": {
+    "revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+    "files": {
+      "backend/data/bmstu-2026/data/universities.jsonl": {
+        "sha256": "3566b20c41116409fd66a8b16a35e6241fdafc58ac4c097cc57fbd52747ca053",
+        "records": 1
+      },
+      "backend/data/bmstu-2026/data/departments.jsonl": {
+        "sha256": "10abbd29a41bf4f6e67f8010563eee03937b707b0b5bbe7c606ae6fa4f4e6922",
+        "records": 77
+      },
+      "backend/data/bmstu-2026/data/directions.jsonl": {
+        "sha256": "72288c051e0b662903d6fd823385d8c92dc056b75efcb8f5b7b2f937940974af",
+        "records": 53
+      },
+      "backend/data/bmstu-2026/data/educational_programs.jsonl": {
+        "sha256": "bb80c9335e33a5f0072692836eb574d91a002286ab298451bbc39530cab0bf71",
+        "records": 152
+      },
+      "backend/data/bmstu-2026/data/program_offerings.jsonl": {
+        "sha256": "fbd7315407cf7fe80b4bc66f3ceccc6543339777a0448c6c41bab44cc964fc2a",
+        "records": 127
+      },
+      "backend/services/api/src/andromeda_api/application/classification/taxonomy.py": {
+        "sha256": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+        "records": null
+      },
+      "backend/domain/src/andromeda_ontology/ontology/discipline.py": {
+        "sha256": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+        "records": null
+      }
+    }
+  },
+  "curriculum": {
+    "original": 386,
+    "holdout": 5,
+    "without_digest": [
+      "bm-pe-pdf-49",
+      "ps-prog-primary",
+      "ps-sys-primary",
+      "rudn-ai-rpd-31",
+      "rudn-ai-rpd-43",
+      "rudn-pi-rpd-104",
+      "rudn-pi-rpd-140",
+      "rudn-pi-rpd-148",
+      "rudn-pi-rpd-152"
+    ],
+    "dstu_separate": 1
+  },
+  "admission_registry_records": {
+    "05.2.7": 16,
+    "05.2.10": 9
+  }
+}

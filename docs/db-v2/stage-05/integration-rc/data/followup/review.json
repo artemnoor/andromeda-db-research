@@ -1,0 +1,176 @@
+{
+  "urfu": {
+    "urfu.pdf": {
+      "numeric_rows_including_total": 148,
+      "base_leaves": 72,
+      "appendix_leaves": 20,
+      "sum_blocks_1_to_3": 11104,
+      "sum_appendix_leaves": 2772,
+      "choice_budget": 1908,
+      "negative_independent_hours": {},
+      "columns": [
+        "total",
+        "contact",
+        "classroom",
+        "lecture",
+        "practice",
+        "lab",
+        "independent"
+      ],
+      "observations": {
+        "1.2.1": [
+          "304",
+          null,
+          "304",
+          null,
+          "304",
+          null,
+          null
+        ],
+        "1.6.1": [
+          "216",
+          null,
+          "128",
+          "64",
+          "64",
+          null,
+          "88"
+        ],
+        "Б1.В.ВВ": [
+          "1692",
+          null,
+          "768",
+          "32",
+          "736",
+          null,
+          "924"
+        ],
+        "appendix/Б1.В.ВВ": [
+          "1692",
+          null,
+          "768",
+          "32",
+          "736",
+          null,
+          "924"
+        ],
+        "TOTAL": [
+          "11104",
+          null,
+          "4179",
+          "1578",
+          "1776",
+          "826",
+          "6925"
+        ]
+      },
+      "numeric_sha256": "567135f8166a03abeeaf8672f492337847686f8b89663dcad48801ee09c29941"
+    },
+    "urfu-new.pdf": {
+      "numeric_rows_including_total": 147,
+      "base_leaves": 72,
+      "appendix_leaves": 20,
+      "sum_blocks_1_to_3": 11104,
+      "sum_appendix_leaves": 2772,
+      "choice_budget": 1908,
+      "negative_independent_hours": {
+        "М.1.2": "-7.45",
+        "1.2.1": "-24"
+      },
+      "columns": [
+        "total",
+        "contact",
+        "classroom",
+        "lecture",
+        "practice",
+        "lab",
+        "independent"
+      ],
+      "observations": {
+        "1.2.1": [
+          "304",
+          "328",
+          "308",
+          null,
+          "308",
+          null,
+          "-24"
+        ],
+        "1.6.1": [
+          "216",
+          "149.78",
+          "132",
+          "66",
+          "66",
+          null,
+          "66.22"
+        ],
+        "Б1.В.ВВ": [
+          "1692",
+          null,
+          "768",
+          "32",
+          "736",
+          null,
+          "1692"
+        ],
+        "appendix/Б1.В.ВВ": [
+          "1692",
+          "887.9",
+          "768",
+          "32",
+          "736",
+          null,
+          "804.1"
+        ],
+        "TOTAL": [
+          "10800",
+          "4167.6",
+          "4218",
+          "1594",
+          "1790",
+          "834",
+          "6632"
+        ]
+      },
+      "numeric_sha256": "f8de8a814bf4d9fc5bcfbb11155b225efdbc5f8c427ae4ac9c61c4e009010ad5"
+    }
+  },
+  "itmo": {
+    "semesters": [
+      8,
+      10,
+      10,
+      11,
+      14,
+      12,
+      8,
+      7
+    ],
+    "verified_additional_snapshots": [
+      "97e8448c427aea76d86679751add8baf4141952993f0a835ccd46510934ba339",
+      "ba9e36752967a5a0c2f890e23a3ea4ae55dff4844f19ed4756aef1d337b6f4ec",
+      "c2da2d6f32e171ef3f517d72f5d682f84ce055420578101a9a4213655a49f2a5"
+    ],
+    "ev028_recovered": false,
+    "parts": 11
+  },
+  "campaign": {
+    "verified_slots": 87,
+    "matched_rows": 26,
+    "conflicts": [
+      "12.03.01",
+      "13.03.02"
+    ],
+    "absent_on_web": "15.03.04",
+    "unknown_professional_minima": 57,
+    "eligible_for_auto_acceptance": 0
+  },
+  "alumni": {
+    "as_of": "2026-11",
+    "graduates": 92,
+    "funded_phd_acceptance_or_part_time_phd": 26,
+    "cohort": null,
+    "transition_counts": null
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "scope": "development, not the clean RC2 acceptance",
+  "product_including_fixes": "d9ba36fbc7878dc1e507c58019299e293adf2f62",
+  "sdk": "0.4.0rc2",
+  "wheel_sha256": "94f24387b9e78d5d644b7cbe0a2779f9aa6fc32e7c5bf6076503202abbb0b14b",
+  "revision": "0028_offer_identity",
+  "published_rc1": {
+    "both_orders_match": true,
+    "execution": "PASS",
+    "external_conditions": {},
+    "jobs": [
+      {
+        "exit": 0,
+        "name": "regression",
+        "seconds": 1535.725,
+        "sha256": "5094b6e2636324f11bbadd379af403d9b59163db1b2139b538118c0d6b28aa60",
+        "status": "PASS"
+      },
+      {
+        "exit": 0,
+        "name": "reverse",
+        "seconds": 1558.049,
+        "sha256": "adf727c63d7edf3911a2234139b615b7092b6be6fbc4c2485b727f553f7a94e5",
+        "status": "PASS"
+      }
+    ],
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+    "research": "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e",
+    "sdk": "0.4.0rc1",
+    "seconds": 3096.618,
+    "status": "PASS",
+    "steps": [
+      "regression",
+      "reverse"
+    ],
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2863511,
+      "package_files": 200,
+      "sha256": "f09fc262c2746062594145d8c398d459c33ba68b6ea931ea22ae7de2d6a08709",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc1-py3-none-any.whl"
+    }
+  },
+  "logs": {
+    "pre28gap": {
+      "status": "FAIL",
+      "observed": "3 failed, 54 deselected in 28.54s",
+      "sha256": "518b62d5593309e8ab593d8982b2957ca8740e4a185ffcdec0a1b7164c9496b8"
+    },
+    "after28a": {
+      "status": "FAIL",
+      "observed": "3 failed, 1 passed, 53 deselected in 31.76s",
+      "sha256": "09a4e13b47eeac745c8b4d312676d581fca84d7a4825f0c62c142fe40b4a1c83"
+    },
+    "after28b": {
+      "status": "PASS",
+      "observed": "4 passed, 53 deselected in 39.19s",
+      "sha256": "ba8bf38c690894dabd9ee4611d7390e20d80b7bf83d7c8b6f988a383ee649522"
+    },
+    "after28u": {
+      "status": "FAIL",
+      "observed": "1 failed, 57 deselected in 28.40s",
+      "sha256": "eb1e4948358e56ae56f57e97a469bf219f801d10e18bf553db61bc39668fdbce"
+    },
+    "after28u2": {
+      "status": "PASS",
+      "observed": "1 passed, 57 deselected in 31.03s",
+      "sha256": "76a2bf9c83a9b2e60951c14148824559641b173aef450a05f0caa98aae01a6cb"
+    },
+    "after28p2-fail": {
+      "status": "FAIL",
+      "observed": "1 failed, 58 deselected in 19.53s",
+      "sha256": "6703aa87bf144cf40f64680b615e371b1c92b5290aa18f5cc85f0c866a9e89b1"
+    },
+    "after28p2-check": {
+      "status": "PASS",
+      "observed": "6 passed, 53 deselected in 75.91s (0:01:15)",
+      "sha256": "9eadd8b2a9fbe9d06dd8d544d3f40c1f76899a63ac5392303ff501a38754cfba"
+    },
+    "broad-28b": {
+      "status": "PASS",
+      "observed": "99 passed in 528.93s (0:08:48)",
+      "sha256": "8048152192c7aca7f9e5600e579fa050ddda18bc2c1e3d1e979eda821f6f8201"
+    },
+    "ci-server-before": {
+      "status": "FAIL",
+      "observed": "1 failed, 11 deselected, 1 warning in 2.76s",
+      "sha256": "55c7a8d35d04eeb961ad161d3d8a38a16c1931d908b84f5ce1f198a523a90a89"
+    },
+    "ci-server-after": {
+      "status": "PASS",
+      "observed": "12 passed, 1 warning in 7.44s",
+      "sha256": "4fc11298f0fb969657ffeb5f60f998d5807270aa323aeaa0f30a9d8bb37c2eb6"
+    },
+    "ci-server-whole": {
+      "status": "FAIL",
+      "observed": "1 failed, 266 passed, 8 skipped, 37 deselected, 1 warning in 304.30s (0:05:04)",
+      "sha256": "f0e8cb33aa34513825dfd7a5558b9441c160e1cbb5529ca2cde9a9ccf070b82f"
+    },
+    "ci-server-28b": {
+      "status": "FAIL",
+      "observed": "290 passed, 8 skipped, 37 deselected, 1 warning, 1 error in 324.63s (0:05:24)",
+      "sha256": "7244bfd95a9f31240a074d744a524e2e5ebef63bb8b769cc9a92c845625bb416"
+    },
+    "after28log": {
+      "status": "FAIL",
+      "observed": "1 failed, 1 deselected in 22.97s",
+      "sha256": "5cf9224aac367582a5cf59c51c103360458debf0e78aa1b612a1811edc4db225"
+    },
+    "after28logb": {
+      "status": "PASS",
+      "observed": "1 passed, 1 deselected in 12.43s",
+      "sha256": "61214fd586c838b65692461c0cc35ed17d78ba0723de080033b7844c3d58cb07"
+    },
+    "ci-pdf-28": {
+      "status": "PASS",
+      "observed": "26 passed, 1 skipped in 61.14s (0:01:01)",
+      "sha256": "140091d52e450d3d39bcd9f702675782d6e1b65c5e434bd6e24a38fff67e2019"
+    },
+    "ci-server-28-reverse": {
+      "status": "PASS",
+      "observed": "295 passed, 3 skipped, 37 deselected, 1 warning in 440.45s (0:07:20)",
+      "sha256": "cef955cc25d4510ea16211d949830e7bbda1ddcc1ad00a1cd3df183030a56c38"
+    },
+    "ci-server-28-forward": {
+      "status": "PASS",
+      "observed": "295 passed, 3 skipped, 37 deselected, 1 warning in 409.90s (0:06:49)",
+      "sha256": "36c87313eec1b4c71803060dc65e08b2c2bf0c11dd19e35623fcd87fe6d4adf0"
+    }
+  },
+  "backend_before_catalog_cli": {
+    "tests": 298,
+    "skips": [
+      "test_profile_seeded_catalog_and_curriculum_reads",
+      "test_live_capture_restores_the_exact_official_dam_pdf",
+      "test_live_snapshot_candidate_has_no_within_plan_conflicts"
+    ],
+    "inverse": true,
+    "identities_sha256": "d349552c438ffef3fc5e6df981c97217d8389096609298ecabc5891dfb6415af"
+  },
+  "frontend": {
+    "front-28-0": {
+      "tests": 289,
+      "files": 37,
+      "identities_sha256": "af506850cf0575de4d5fa83af09c3dc66a9fea102ae438580d10d455be7e607d",
+      "log_sha256": "bcc3a3ba3c2deaa9ee2751368816e277350cca58b6e05b9cd3f17d9763b8a533"
+    },
+    "front-28-1": {
+      "tests": 289,
+      "files": 37,
+      "identities_sha256": "af506850cf0575de4d5fa83af09c3dc66a9fea102ae438580d10d455be7e607d",
+      "log_sha256": "99d89592e856ac247715a04b19dbd21e130b4b831577c05ae9659f082d72ddd6"
+    },
+    "web-28-s": {
+      "tests": 289,
+      "files": 37,
+      "identities_sha256": "af506850cf0575de4d5fa83af09c3dc66a9fea102ae438580d10d455be7e607d",
+      "log_sha256": "2c619d39a6e4b672985992bae2d837bd3906a52828b53960a93e390cefd6db15"
+    }
+  },
+  "e13_full": {
+    "seconds": 564.8911306000082,
+    "status": "PASS",
+    "revision": "0028_offer_identity",
+    "sdk": "0.4.0rc2",
+    "log_sha256": "911b7fa6bc343307b8b37039312707c1a48d1608d4496f8f1f59ba863a8e8d52",
+    "manifest": "91b70a378a5cf341282443275c6c9d38deab437dd71a38a800bb1a0f30ea0564",
+    "cards": 40,
+    "requests": 840,
+    "errors": 0,
+    "browser": {
+      "editor": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "reviewer-denied",
+        "open-continuation",
+        "open-current-history",
+        "editor-publication",
+        "keep-requested-history",
+        "stale-continuation",
+        "privileged-history",
+        "historical-choice",
+        "clear-history",
+        "revocation",
+        "trace"
+      ],
+      "after": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "post-restore",
+        "trace"
+      ],
+      "applicant": [
+        "home",
+        "search",
+        "year-bookmark",
+        "admission-card",
+        "exam-alternatives",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-code-bookmark",
+        "bmstu-direction-bookmark",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-pdf-local",
+        "profile-opt-in",
+        "profile-save",
+        "profile-resolve",
+        "profile-pdf",
+        "compare-recommendations",
+        "return-to-cohort",
+        "trace"
+      ]
+    },
+    "recovery": {
+      "columns_and_rows": "75a00a260f8c6961943a1c88d4960e1055c4f5f23c73ea8c4e03c1ba576afe5f",
+      "tables": 215,
+      "verified_seconds_to_answers": 29.06921380001586,
+      "post_backup_absent": 1,
+      "rollback_seconds": 0.274618899973575
+    }
+  },
+  "operator": {
+    "card": "spb-se-2026",
+    "current": "3b11ba09-230b-420b-a95a-c48a693da41c",
+    "decision": "58f75667-6973-4a39-aee7-03162dc60bc6",
+    "diff": [
+      {
+        "changed_fields": [
+          "admission"
+        ],
+        "id": "spb-se-2026",
+        "status": "changed"
+      }
+    ],
+    "exam_rows": 7,
+    "initial": "synthetic_omission",
+    "prior": "efafd7be-790c-498f-b393-e5aa60115118",
+    "source": "c8c47a03d0206fc5ca551ce8aadb4cd46cef4f24a8e421cb80de186cd71bbe02",
+    "status": "PASS",
+    "steps": {
+      "commit": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.5987
+      },
+      "conflict": {
+        "exit": 1,
+        "issue": "conflict",
+        "seconds": 1.5875
+      },
+      "diff": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.5592
+      },
+      "fresh_diff": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.5333
+      },
+      "quarantine": {
+        "exit": 1,
+        "issue": "unbound_evidence",
+        "seconds": 1.5987
+      },
+      "repeat_commit": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.6074
+      },
+      "repeat_quarantine": {
+        "exit": 1,
+        "issue": "unbound_evidence",
+        "seconds": 1.5461
+      },
+      "repeat_review": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.6849
+      },
+      "repeat_stage": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.4967
+      },
+      "review": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.7269
+      },
+      "stage": {
+        "exit": 0,
+        "issue": null,
+        "seconds": 1.6202
+      },
+      "stale_commit": {
+        "exit": 1,
+        "issue": "stale_release",
+        "seconds": 1.6022
+      },
+      "stale_diff": {
+        "exit": 1,
+        "issue": "stale_release",
+        "seconds": 1.4973
+      },
+      "superseded": {
+        "exit": 1,
+        "issue": "stale_release",
+        "seconds": 1.6107
+      },
+      "unapproved": {
+        "exit": 1,
+        "issue": "invalid_publication",
+        "seconds": 1.5241
+      },
+      "wrong_expected": {
+        "exit": 1,
+        "issue": "stale_release",
+        "seconds": 1.5569
+      },
+      "wrong_packet": {
+        "exit": 2,
+        "issue": "digest_mismatch",
+        "seconds": 1.5442
+      },
+      "wrong_sha256": {
+        "exit": 2,
+        "issue": "digest_mismatch",
+        "seconds": 1.569
+      }
+    }
+  },
+  "scope_check": "fee0f7522af9bc53fa19c123cbe8816cba2ff5ed7e6204e91b65174c20ca3a90"
+}

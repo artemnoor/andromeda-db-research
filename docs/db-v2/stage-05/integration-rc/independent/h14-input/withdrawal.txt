@@ -1,0 +1,28 @@
+H14 / 0039_taxonomy_guard / synthetic profile_db / disposable PostgreSQL
+Reproduction in backend/db_v2 using the test Python environment. Override
+pytest_pyfunc_call for this invocation only. The original test is not run.
+@'
+import pytest
+class Probe:
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(self, pyfuncitem):
+        db=pyfuncitem.funcargs['profile_db']
+        with db.connect('editor') as c:
+            c.execute("SELECT compat.withdraw('release')")
+        with db.admin() as c:
+            result=c.execute("SELECT count(*), to_regprocedure('compat.publication_history(text)') is not null FROM compat.withdrawal").fetchone()
+            print('withdrawals,history',result)
+            assert result==(0,True)
+        return True
+raise SystemExit(pytest.main(['-p','no:cacheprovider','-q','--tb=short','tests/test_compat.py::test_exact_item_lookup'],plugins=[Probe()]))
+'@ | ../.venv/Scripts/python.exe -
+
+Observed before changes (selected output from captured pytest call):
+withdrawals,history (1, False)
+E   AssertionError
+1 failed in 15.97s
+
+Expected (0, True) or rejection of the old withdrawal call. The editor
+committed a reasonless withdrawal, and the history function was absent.
+A preliminary probe queried withdrawn_at on publication instead of withdrawal
+and failed with UndefinedColumn. It is excluded from the result above.

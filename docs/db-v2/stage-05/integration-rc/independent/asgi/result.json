@@ -1,0 +1,258 @@
+{
+  "admission": false,
+  "synthetic_asgi": {
+    "openapi_equal": true,
+    "baseline": "64f4163531a4b83b285228332b54d7ed6b0915c6",
+    "router_sha256_lf": {
+      "before": "90997462479c079e997d7ee396d2a62397497a899704a976647fb13a3a50e5f4",
+      "after": "a41eb343c69575db1491e5cdad367a774da5b19e0cde7f3022bfe753fff3732f"
+    },
+    "python": "3.11.9",
+    "dependencies": {
+      "fastapi": "0.142.2",
+      "pydantic": "2.13.5",
+      "anyio": "4.15.1",
+      "starlette": "1.7.0"
+    },
+    "batch_size": 60,
+    "operations": {
+      "card": {
+        "asgi_equal": true,
+        "response_bytes": 751,
+        "runs": {
+          "1": {
+            "batch_us_per_response": {
+              "before": [
+                1005.7,
+                781.02,
+                801.17,
+                826.3,
+                828.07,
+                778.91
+              ],
+              "after": [
+                769.87,
+                614.04,
+                619.95,
+                614.22,
+                631.32,
+                633.56
+              ]
+            },
+            "median_us": {
+              "before": 813.73,
+              "after": 625.63
+            }
+          },
+          "4": {
+            "batch_us_per_response": {
+              "before": [
+                665.49,
+                608.08,
+                902.37,
+                800.78,
+                554.58,
+                742.63
+              ],
+              "after": [
+                834.43,
+                489.21,
+                807.57,
+                832.48,
+                486.42,
+                677.54
+              ]
+            },
+            "median_us": {
+              "before": 704.06,
+              "after": 742.56
+            }
+          }
+        }
+      },
+      "search": {
+        "asgi_equal": true,
+        "response_bytes": 7442,
+        "runs": {
+          "1": {
+            "batch_us_per_response": {
+              "before": [
+                1091.22,
+                1026.66,
+                997.45,
+                1083.5,
+                1080.26,
+                1008.72
+              ],
+              "after": [
+                872.32,
+                844.37,
+                834.25,
+                840.82,
+                891.34,
+                821.81
+              ]
+            },
+            "median_us": {
+              "before": 1053.46,
+              "after": 842.6
+            }
+          },
+          "4": {
+            "batch_us_per_response": {
+              "before": [
+                928.79,
+                973.78,
+                982.98,
+                1091.27,
+                1722.8,
+                990.0
+              ],
+              "after": [
+                670.81,
+                624.29,
+                675.89,
+                684.62,
+                787.05,
+                727.1
+              ]
+            },
+            "median_us": {
+              "before": 986.49,
+              "after": 680.25
+            }
+          }
+        }
+      },
+      "catalog": {
+        "asgi_equal": true,
+        "response_bytes": 10409,
+        "runs": {
+          "1": {
+            "batch_us_per_response": {
+              "before": [
+                1061.98,
+                1135.44,
+                1128.28,
+                1025.56,
+                1086.47,
+                1024.54
+              ],
+              "after": [
+                967.87,
+                1000.63,
+                860.33,
+                833.52,
+                848.76,
+                869.02
+              ]
+            },
+            "median_us": {
+              "before": 1074.22,
+              "after": 864.67
+            }
+          },
+          "4": {
+            "batch_us_per_response": {
+              "before": [
+                848.93,
+                845.75,
+                1002.43,
+                973.75,
+                919.25,
+                1058.77
+              ],
+              "after": [
+                704.99,
+                865.72,
+                1085.06,
+                743.18,
+                722.66,
+                801.77
+              ]
+            },
+            "median_us": {
+              "before": 946.5,
+              "after": 772.47
+            }
+          }
+        }
+      }
+    }
+  },
+  "private_pilot114": {
+    "sha256": {
+      "summary.json": "cf5aac1e1bf9c7114975b472e76d517c8cc602f99a366a94ce79a8440ed9206e",
+      "requests.csv.gz": "9b10ef0bcfc6a335cabee76f1da6caf37cd696380282a763c6497165e25a2149",
+      "resources.json.gz": "4a580fd8e2db2a2fd71fc39a13761a46deb474fe3dfa03fdd0b0e5ffc762b094"
+    },
+    "window": {
+      "card": {
+        "n": 2700,
+        "p95_ms": 9.273,
+        "after_start_p95_ms": 8.104
+      },
+      "search": {
+        "n": 2700,
+        "p95_ms": 10.376,
+        "after_start_p95_ms": 9.51
+      },
+      "catalog": {
+        "n": 1800,
+        "p95_ms": 10.638,
+        "after_start_p95_ms": 9.771
+      },
+      "compare": {
+        "n": 1800,
+        "p95_ms": 17.646,
+        "after_start_p95_ms": 16.046
+      }
+    },
+    "step": {
+      "card": {
+        "n": 13500,
+        "p95_ms": 18.93,
+        "after_start_p95_ms": 15.073
+      },
+      "search": {
+        "n": 13500,
+        "p95_ms": 20.97,
+        "after_start_p95_ms": 17.045
+      },
+      "catalog": {
+        "n": 9000,
+        "p95_ms": 20.852,
+        "after_start_p95_ms": 17.681
+      },
+      "compare": {
+        "n": 9000,
+        "p95_ms": 32.957,
+        "after_start_p95_ms": 29.516
+      }
+    },
+    "step_alignment": {
+      "phase": {
+        "n": 45000,
+        "queue_above_2ms": 1702,
+        "queue_p95_ms": 1.187
+      },
+      "samples": 88,
+      "complete_samples": 87,
+      "-100": {
+        "n": 1740,
+        "queue_above_2ms": 28,
+        "queue_p95_ms": 0.866
+      },
+      "-40": {
+        "n": 1740,
+        "queue_above_2ms": 878,
+        "queue_p95_ms": 18.924
+      },
+      "40": {
+        "n": 1740,
+        "queue_above_2ms": 49,
+        "queue_p95_ms": 1.035
+      }
+    }
+  }
+}

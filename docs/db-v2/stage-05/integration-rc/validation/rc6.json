@@ -1,0 +1,147 @@
+{
+  "scope": "Development evidence. Runs overlap, no aggregation. Tests with generated data on local PostgreSQL 16.12. Excluded from H5 acceptance.",
+  "h3": {
+    "product": "aff895ca4a80d1f86ceda7af2f6695627d1d721d",
+    "research": "df0b230fa989d3afe97d25f50d5e4e1c70a1be55",
+    "sdk": "0.4.0rc4",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2910904,
+      "package_files": 206,
+      "sha256": "fded7a7132b0ff1932966aa550a9fff04676cf20ee5059930b656f48a7fb2195",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc4-py3-none-any.whl"
+    },
+    "suite": {
+      "status": "FAIL",
+      "not_run": [
+        "research",
+        "reverse"
+      ],
+      "groups": [
+        {
+          "id": 0,
+          "passed": 434,
+          "failed": 1,
+          "log_sha256": "2daf7b313903e301ebd4a9657c50483ee170372e26d539c734ec076f7750ad7c",
+          "xml_sha256": "26700fcd5e9b9ce93db486729958a78700d9425791fad2386e704fe1f005d602"
+        },
+        {
+          "id": 1,
+          "passed": 407,
+          "failed": 0,
+          "log_sha256": "03d20505fae98727ca79e4ee8ef3e5cadbbf83875dd1da9894da652654b37a00",
+          "xml_sha256": "dafed5f8da2e3f2aea44925f7ebd80f09d0a2ab4c31f3ffaee492583f650a813"
+        }
+      ],
+      "failure": "tests/test_0513_add_table.py::test_shared_library[10]",
+      "error": "psycopg.errors.DeadlockDetected",
+      "sqlstate": "40P01"
+    }
+  },
+  "h4": {
+    "product": "f2a653dcb69020f4c9f4a33ab5c1ffb948722c0b",
+    "research": "8be05374840a8fd862194cffc6e71a78bde19fd3",
+    "sdk": "0.4.0rc5",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2918722,
+      "package_files": 208,
+      "sha256": "ff759b2b03f84bcb02cece2d12a5dcca14f51d4f207082f1f4fbe4aa7b15679a",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc5-py3-none-any.whl"
+    },
+    "demo": {
+      "evidence": "../independent/rc5-final/install.json",
+      "sha256": "ab8b1e9d0f4a8284496d5031276599ba7e2739ffb438c412b7b17156121fe4a7",
+      "status": "PASS",
+      "original_crlf": "95b3a0bb92cdf3fffb46ea7b3b35efac003407420e8fd16eedf21ad7dd79647b"
+    },
+    "ci": {
+      "run": 52033725362,
+      "status": "PASS",
+      "web": {
+        "job": 160886041675,
+        "passed": 332
+      },
+      "server": {
+        "job": 160886041921,
+        "passed": 360,
+        "skipped": 4,
+        "deselected": 37
+      }
+    },
+    "s15_http": {
+      "status": "PARTIAL",
+      "reason": "Suspended after first window due to confirmed extension lock defect. Excluded from final run."
+    },
+    "barrier": {
+      "version": "0031_catalog_interval",
+      "status": "FAIL",
+      "error": "psycopg.errors.DeadlockDetected",
+      "sqlstate": "40P01",
+      "log_sha256": "9c19b02a3110e6d94e88bcdb4b79bd154589ef8675f28d46c46c9d18ad806215"
+    }
+  },
+  "rc6": {
+    "product": "beca12649d75403afd9dc7bff7387c813008c260",
+    "head": "0032_registry_order",
+    "sdk": "0.4.0rc6",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2929391,
+      "package_files": 210,
+      "sha256": "1a64c5fcfdad8e3936bed19ad4eb5ef15192ef7138155f98ea62f1a0409d4d74",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc6-py3-none-any.whl"
+    },
+    "worktree_tests": [
+      {
+        "name": "first",
+        "status": "PASS",
+        "passed": 16,
+        "log_sha256": "401e1eefc4d56e13152c239d7a814f94f8db8c6b6fc9703a25f02dfa8568667f",
+        "seconds": 106.85
+      },
+      {
+        "name": "more",
+        "status": "PASS",
+        "passed": 29,
+        "log_sha256": "5f833208580cd35a9fedbfd6399c1ce059ffc9ed9f269f5403d030cefc539ca4",
+        "seconds": 221.99
+      },
+      {
+        "name": "repeat-1",
+        "status": "PASS",
+        "passed": 5,
+        "log_sha256": "3cd4227f176e5b11064894985e0dd8c89e97d568cdbf5e332c3c6e59db0b4f00",
+        "seconds": 52.25
+      },
+      {
+        "name": "repeat-2",
+        "status": "PASS",
+        "passed": 5,
+        "log_sha256": "cf69d51955012502dc8d3039f7a8d4c51ceabf23b95f8140c95105de8575c2c3",
+        "seconds": 50.42
+      }
+    ],
+    "parity": {
+      "check": "690890090b7fae0c43e2e8dd06a850b1cfcabec48482ce98a8670eede23254c1",
+      "references": "d60f6c4a9d31595b1d43f8afdb2e7af4ebdbebc6f73a711a4076c987b61f7f3e",
+      "rc2_scope": "1286131342aec9371542a9942c6d9fa03eb1ed3ea14e615863bb611202ecf024",
+      "implementation": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46"
+    }
+  }
+}

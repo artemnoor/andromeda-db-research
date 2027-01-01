@@ -1,0 +1,216 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "scope": "Separate new database. Read-only browser observations except evaluation of the current selection. No editor changes.",
+  "init": {
+    "mode": "full",
+    "manifest": "91b70a378a5cf341282443275c6c9d38deab437dd71a38a800bb1a0f30ea0564",
+    "imported": 40,
+    "visible": 40,
+    "replay": false,
+    "release": "961d832c-c6e0-49fd-b40d-a99afb636451"
+  },
+  "verify": {
+    "content_sha256": "ee2f0fe9580ba8ebdb573318ce6fc5009db6f38d27b265ebbe1619336c6a72c7",
+    "tables": 218,
+    "status": {
+      "projection_mismatches": {
+        "items": 0,
+        "facets": 0,
+        "plans": 0
+      },
+      "schema": "0042_result_seal",
+      "releases": 7,
+      "release_id": "961d832c-c6e0-49fd-b40d-a99afb636451",
+      "programs": 40,
+      "organizations": 7,
+      "quarantine": 0,
+      "v1_records": 17936,
+      "v1_withdrawn": false,
+      "profile_results": 0,
+      "profile_links_sealed": false,
+      "database_bytes": 115186711
+    }
+  },
+  "browser": {
+    "time": "2026-12-27T11:00:40.635Z",
+    "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+    "requests": [
+      {
+        "path": "/api/v2/programs",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "8e5ae16423f8541c08237d73bf04d34a4ef24a116f03c375d6e83151a7e5fcee",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2024",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "8e5ae16423f8541c08237d73bf04d34a4ef24a116f03c375d6e83151a7e5fcee",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "noStore": true
+      },
+      {
+        "path": "/api/v2/programs/nn-rpis-2024",
+        "status": 200,
+        "mode": "db2",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "source": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+        "noStore": true
+      }
+    ],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 940,
+        "yearFilter": true,
+        "admission": true,
+        "plan": true,
+        "contextualMatchFor66": true,
+        "removedFor67": true,
+        "year2024": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "yearFilter": true,
+        "admission": true,
+        "plan": true,
+        "contextualMatchFor66": true,
+        "removedFor67": true,
+        "year2024": true
+      }
+    ],
+    "direct": [
+      {
+        "port": 8181,
+        "status": 200,
+        "mode": "db2",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "noStore": true,
+        "digest": "f47f7c0a8ac9b935af838394b5fa8b887a737a8d130e96e168e655365c4a181f"
+      },
+      {
+        "port": 4181,
+        "status": 200,
+        "mode": "db2",
+        "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+        "release": "961d832c-c6e0-49fd-b40d-a99afb636451",
+        "noStore": true,
+        "digest": "f47f7c0a8ac9b935af838394b5fa8b887a737a8d130e96e168e655365c4a181f"
+      }
+    ],
+    "exceptions": 0,
+    "forbidden": 0,
+    "status": "PASS"
+  }
+}

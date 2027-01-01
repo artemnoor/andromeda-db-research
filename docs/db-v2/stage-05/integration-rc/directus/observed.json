@@ -1,0 +1,37 @@
+{
+  "table_checks": {
+    "importer": {
+      "tables": 180,
+      "no_rls": 3
+    },
+    "editor": {
+      "tables": 180,
+      "no_rls": 3
+    },
+    "reviewer": {
+      "tables": 180,
+      "no_rls": 3
+    },
+    "reader": {
+      "tables": 180,
+      "no_rls": 3
+    },
+    "service": {
+      "tables": 180,
+      "no_rls": 3
+    }
+  },
+  "counts": {
+    "programs": 152,
+    "study-plans": 152
+  },
+  "withdrawn": 503,
+  "source": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+  "anonymous": 403,
+  "write": [
+    403,
+    403,
+    403
+  ],
+  "revoked": 403
+}

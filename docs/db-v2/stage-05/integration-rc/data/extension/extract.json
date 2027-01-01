@@ -1,0 +1,9 @@
+{
+  "origin": "https://museum.spbstu.ru/exhibits/",
+  "retrieved_at": "2026-12-26T15:59:13+00:00",
+  "original_sha256": "041892f800921ea955192cdb3bd91855de6302643cb166e097df735946172713",
+  "heading": "Телевизор КВН-49",
+  "series": {"label": "Телевизор КВН-49", "first_year": 1949, "last_year": 1960},
+  "quote": {"amount": 1200, "unit": "soviet_ruble", "cited_year": 1949},
+  "coordinates": {"series": "h2[Телевизор КВН-49] + paragraph 1", "quote": "h2[Телевизор КВН-49] + paragraph 3"}
+}

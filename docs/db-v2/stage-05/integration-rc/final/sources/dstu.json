@@ -1,0 +1,56 @@
+{
+  "url": "https://back.dstu.ru/sveden/files/eio/UP_09.03.04_Programmnaya_ingheneriya%2C_RPIS_%28OFO%2C_2024%29.pdf",
+  "retrieved_at": "2026-12-27T02:48:03.464744+00:00",
+  "status": 200,
+  "length": 1301829,
+  "sha256": "f0bde15c83ce65cc72074aa09812ad1cb8d5f541ca11cece989e146825ef6b9a",
+  "pinned": "f0bde15c83ce65cc72074aa09812ad1cb8d5f541ca11cece989e146825ef6b9a",
+  "identical": true,
+  "source_pages": 7,
+  "pymupdf": "1.28.2",
+  "zoom": 6,
+  "review": [
+    {
+      "page": 3,
+      "x0": 10,
+      "top": 520.745,
+      "x1": 168,
+      "bottom": 554.745,
+      "course": "Менеджмент",
+      "recorded_reading": "Б1.8.ДВ.02.01",
+      "sha256_of_private_render": "29aecd873a02ba93e71fd5537d39db2b4f2492c124b96757fae20b2e84c0a837"
+    },
+    {
+      "page": 5,
+      "x0": 10,
+      "top": 527.946,
+      "x1": 168,
+      "bottom": 561.946,
+      "course": "Менеджмент",
+      "recorded_reading": "Б1.В.ДВ.02.01",
+      "sha256_of_private_render": "4d1007a5cb621b047576877b67c2b990a2bdaa94d31563f305745db9882f92a6"
+    },
+    {
+      "page": 4,
+      "x0": 10,
+      "top": 64.996,
+      "x1": 168,
+      "bottom": 98.996,
+      "course": "Машинное обучение",
+      "recorded_reading": "Б1.В.ДВ.04.С1",
+      "sha256_of_private_render": "246f6e15ff53fb1fbf391df0ea73a4d0e8c66f3e3ce2d33e941e0cf72767673a"
+    },
+    {
+      "page": 6,
+      "x0": 10,
+      "top": 70.745,
+      "x1": 168,
+      "bottom": 104.745,
+      "course": "Машинное обучение",
+      "recorded_reading": "Б1.В.ДВ.04.01",
+      "sha256_of_private_render": "c546484ab6e0fe657eefb9bf8bd351385d25e96f316366534ffdb420ef671993"
+    }
+  ],
+  "decision": "KEEP_QUARANTINE",
+  "observation": "Два снимка одной строки в каждом из двух разделов различаются по читаемости кода. На стр. 3 спорный знак похож на 8 или В, на стр. 4 в окончании видна разомкнутая дуга. На стр. 5 и 6 отчётливее В и 01. Наименование и соседство строк сами по себе не подтверждают один код. До независимого разрешения две позиции остаются на проверке, принятых копий 0."
+}

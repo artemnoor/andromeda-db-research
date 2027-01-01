@@ -1,0 +1,505 @@
+{
+  "cells": [
+    {
+      "after": {
+        "db_bytes": 21462039,
+        "index_bytes": 458752,
+        "lsn": "0/29CCBE0",
+        "requested": 1,
+        "timed": 0,
+        "utc": "2026-12-26T17:10:07.744438+00:00"
+      },
+      "before": {
+        "db_bytes": 21462039,
+        "index_bytes": 458752,
+        "lsn": "0/2976248",
+        "requested": 1,
+        "timed": 0,
+        "utc": "2026-12-26T17:09:53.333465+00:00"
+      },
+      "initial_release": "7f80ba0b-8a70-4d06-b891-393a5214aeaf",
+      "integrity": true,
+      "ledger": [
+        {
+          "manifest": "d0704acebd054fb908ac00864c218b170087a5002c46e137ddf6766fffeb0f1e",
+          "release": "7f80ba0b-8a70-4d06-b891-393a5214aeaf"
+        },
+        {
+          "manifest": "1b1acb465aecec6a35ce92c191d8309b07c8fe7ac35e109127097509a05ad933",
+          "release": "7c5febc6-3abd-4814-b690-efb65f2758ed"
+        },
+        {
+          "manifest": "1a7c46e50bf60f00d2b895bfd9303e28a2e57f3c8e8fa02186d91eafaf86b5be",
+          "release": "a26cf2a3-fe3f-4d5f-a324-453fd473c53d"
+        },
+        {
+          "manifest": "9fa5813732539bdbfaef659732963ee0abd5ab13a25866232e7c8821a44d880c",
+          "release": "00ce8b63-ca99-49e0-9cea-a37e1f17ce38"
+        },
+        {
+          "manifest": "c4d0d21b3640c4603ec28934d723da065deb05b9ee57fbb810e124195c3f8b30",
+          "release": "6f200164-c13c-4919-a539-83ec5386944e"
+        }
+      ],
+      "max_rss": 991739904,
+      "mean_host_cpu": 95.43076923076923,
+      "middle": {
+        "db_bytes": 21462039,
+        "index_bytes": 458752,
+        "lsn": "0/2996708",
+        "requested": 1,
+        "timed": 0,
+        "utc": "2026-12-26T17:10:00.095274+00:00"
+      },
+      "name": "r1-u1-q100",
+      "recovery": {
+        "refuse_publish": true,
+        "refuse_read": true,
+        "retry_replay_history": true
+      },
+      "restore_seconds": 15.762257299968041,
+      "samples": 13,
+      "schema": "0026_compat",
+      "seed_seconds": 3.468080800026655,
+      "sha256": {
+        "plan.json": "812740974a16d74d6e14cfa68f5a787d43003f3c0b2e560179e81a656ceea441",
+        "requests.csv.gz": "b12179141412d19d5ee90c60978421d63cfece0ca6421611455aab68210ec9bd",
+        "resources.json.gz": "e055013b760b639a4817273a81d6e3d49d44d387440c84e9930fa1bf238650d8",
+        "result.json": "66956f150170ac980810747d6bf4062f262f5b8d84f002c77a4e7596f60dcc53"
+      },
+      "started": "2026-12-26T17:09:27.113611+00:00",
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "queue_timeout": 558
+            },
+            "error_rate": 0.62,
+            "n": 900,
+            "p50_ms": 1087.69,
+            "p95_ms": 1234.943,
+            "p99_ms": 1330.792,
+            "retried_pairs": 0,
+            "served": 0.31777777777777777
+          },
+          "catalog": {
+            "error_codes": {
+              "queue_timeout": 314
+            },
+            "error_rate": 0.5233333333333333,
+            "n": 600,
+            "p50_ms": 1066.475,
+            "p95_ms": 1178.861,
+            "p99_ms": 1238.197,
+            "retried_pairs": 0,
+            "served": 0.39
+          },
+          "compare": {
+            "error_codes": {
+              "queue_timeout": 386
+            },
+            "error_rate": 0.6433333333333333,
+            "n": 600,
+            "p50_ms": 1101.662,
+            "p95_ms": 1341.761,
+            "p99_ms": 1413.967,
+            "retried_pairs": 2,
+            "served": 0.2866666666666667
+          },
+          "search": {
+            "error_codes": {
+              "queue_timeout": 531
+            },
+            "error_rate": 0.59,
+            "n": 900,
+            "p50_ms": 1082.986,
+            "p95_ms": 1219.619,
+            "p99_ms": 1297.36,
+            "retried_pairs": 0,
+            "served": 0.34555555555555556
+          }
+        },
+        "edits": [
+          {
+            "error": "",
+            "ms": 775.9924000129104,
+            "release": "00ce8b63-ca99-49e0-9cea-a37e1f17ce38",
+            "tick": 2
+          }
+        ],
+        "elapsed": 7.059916700003669,
+        "error_codes": {
+          "queue_timeout": 1789
+        },
+        "errors": 1789,
+        "failures": [
+          "card:flow_or_error",
+          "card:p95_ms",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p95_ms",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p95_ms",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p95_ms",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "max_queue_ms": 1617.348,
+        "ops_per_second": 424.9341922119904,
+        "rate": 500,
+        "served_fraction": 0.3343333333333333,
+        "wal_bytes": 222424
+      },
+      "template": {
+        "bytes": 2129875,
+        "seconds": 0.8152696000179276,
+        "sha256": "7b2cda8e2a87ebda6bd3132a1141714599b93f25c27c2267a4b9473c1e5598f9"
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 90,
+            "p50_ms": 28.468,
+            "p95_ms": 605.968,
+            "p99_ms": 708.622,
+            "retried_pairs": 0,
+            "served": 0.8777777777777778
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 60,
+            "p50_ms": 38.373,
+            "p95_ms": 557.994,
+            "p99_ms": 658.967,
+            "retried_pairs": 0,
+            "served": 0.85
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 60,
+            "p50_ms": 63.287,
+            "p95_ms": 639.557,
+            "p99_ms": 845.639,
+            "retried_pairs": 0,
+            "served": 0.8
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 90,
+            "p50_ms": 49.268,
+            "p95_ms": 594.621,
+            "p99_ms": 698.254,
+            "retried_pairs": 0,
+            "served": 0.8444444444444444
+          }
+        },
+        "edits": [
+          {
+            "error": "",
+            "ms": 1188.2814999553375,
+            "release": "7c5febc6-3abd-4814-b690-efb65f2758ed",
+            "tick": 2
+          }
+        ],
+        "elapsed": 3.2086395000224,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [
+          "card:flow_or_error",
+          "card:p95_ms",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p95_ms",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p95_ms",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "max_queue_ms": 525.643,
+        "ops_per_second": 93.49757116619229,
+        "rate": 100,
+        "served_fraction": 0.8466666666666667
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 180,
+            "p50_ms": 13.291,
+            "p95_ms": 36.613,
+            "p99_ms": 70.805,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 120,
+            "p50_ms": 16.066,
+            "p95_ms": 39.014,
+            "p99_ms": 80.115,
+            "retried_pairs": 0,
+            "served": 0.9916666666666667
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 120,
+            "p50_ms": 24.64,
+            "p95_ms": 58.429,
+            "p99_ms": 83.801,
+            "retried_pairs": 1,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 180,
+            "p50_ms": 14.294,
+            "p95_ms": 40.41,
+            "p99_ms": 69.004,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "edits": [
+          {
+            "error": "",
+            "ms": 141.99959998950362,
+            "release": "a26cf2a3-fe3f-4d5f-a324-453fd473c53d",
+            "tick": 2
+          }
+        ],
+        "elapsed": 6.006476999958977,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "max_queue_ms": 52.768,
+        "ops_per_second": 99.89216640704657,
+        "rate": 100,
+        "served_fraction": 0.9983333333333333,
+        "wal_bytes": 132288
+      }
+    }
+  ],
+  "min_median_max": {
+    "u1-q100-step": {
+      "card_p50_ms": [
+        1087.69,
+        1087.69,
+        1087.69
+      ],
+      "card_p95_ms": [
+        1234.943,
+        1234.943,
+        1234.943
+      ],
+      "card_p99_ms": [
+        1330.792,
+        1330.792,
+        1330.792
+      ],
+      "catalog_p50_ms": [
+        1066.475,
+        1066.475,
+        1066.475
+      ],
+      "catalog_p95_ms": [
+        1178.861,
+        1178.861,
+        1178.861
+      ],
+      "catalog_p99_ms": [
+        1238.197,
+        1238.197,
+        1238.197
+      ],
+      "compare_p50_ms": [
+        1101.662,
+        1101.662,
+        1101.662
+      ],
+      "compare_p95_ms": [
+        1341.761,
+        1341.761,
+        1341.761
+      ],
+      "compare_p99_ms": [
+        1413.967,
+        1413.967,
+        1413.967
+      ],
+      "ops_per_second": [
+        424.9341922119904,
+        424.9341922119904,
+        424.9341922119904
+      ],
+      "search_p50_ms": [
+        1082.986,
+        1082.986,
+        1082.986
+      ],
+      "search_p95_ms": [
+        1219.619,
+        1219.619,
+        1219.619
+      ],
+      "search_p99_ms": [
+        1297.36,
+        1297.36,
+        1297.36
+      ]
+    },
+    "u1-q100-window": {
+      "card_p50_ms": [
+        13.291,
+        13.291,
+        13.291
+      ],
+      "card_p95_ms": [
+        36.613,
+        36.613,
+        36.613
+      ],
+      "card_p99_ms": [
+        70.805,
+        70.805,
+        70.805
+      ],
+      "catalog_p50_ms": [
+        16.066,
+        16.066,
+        16.066
+      ],
+      "catalog_p95_ms": [
+        39.014,
+        39.014,
+        39.014
+      ],
+      "catalog_p99_ms": [
+        80.115,
+        80.115,
+        80.115
+      ],
+      "compare_p50_ms": [
+        24.64,
+        24.64,
+        24.64
+      ],
+      "compare_p95_ms": [
+        58.429,
+        58.429,
+        58.429
+      ],
+      "compare_p99_ms": [
+        83.801,
+        83.801,
+        83.801
+      ],
+      "ops_per_second": [
+        99.89216640704657,
+        99.89216640704657,
+        99.89216640704657
+      ],
+      "search_p50_ms": [
+        14.294,
+        14.294,
+        14.294
+      ],
+      "search_p95_ms": [
+        40.41,
+        40.41,
+        40.41
+      ],
+      "search_p99_ms": [
+        69.004,
+        69.004,
+        69.004
+      ]
+    }
+  },
+  "p95_ratios": {
+    "r1-u1-q100-step": {
+      "card": 33.729632,
+      "catalog": 30.216358,
+      "compare": 22.963956,
+      "search": 30.181119
+    }
+  },
+  "profile": {
+    "api": "f80e43b3f40a4b4ab1032d35d2b69e8323514d4cd05ef0dc58ef955dd0dd8c95",
+    "budgets_ms": {
+      "card": 300,
+      "catalog": 500,
+      "compare": 800,
+      "search": 500
+    },
+    "edit_period": 4,
+    "fastapi": "0.142.2",
+    "files": {
+      "db-v2/stage-03/prototypes/pg_smoke_schema.sql": "88b6c35242bd12ca798bdeebe24f78fb3a33454cd9223c3bef18eb453d2e0724",
+      "db-v2/stage-03/stage04-test-plan.md": "99834468cf9c2ac224540d36180406bc5d035e66034c68b9f1e9c09d4d247109",
+      "db-v2/stage-04/benchmarks/pilot.py": "37f123ea68f2d75518978da8f66d880585cdf35eba8b8e12d374988cbcc4ff4e",
+      "db-v2/stage-04/experimental-protocol.md": "4574f94f03043b865e967aa4a62db788fa25d798439b264da036dfb2058adecd",
+      "db-v2/stage-04/experimental-schema/lab.sql": "dd8c714578e870855be5da6bca976de40e8ef3c01f5db42aa42666250f8d9deb",
+      "db-v2/stage-04/validation/cluster.py": "49f16d46a95b2c96ac32594af17e1bf4470b4c987d9e16ce657cefaea9e83b27",
+      "db-v2/stage-04/validation/lab.py": "b140d211caa2fb24e3e2b6edd24d40478bf9f3bf25e8b7ebbea2264e6290acac",
+      "docs/db-v2/stage-05/integration-rc/http_matrix/matrix.py": "5db1c03fe672e3f9e3a71bc2bb18ac9c97099d68505436c8c189bfb6aeba8514",
+      "docs/db-v2/stage-05/integration-rc/http_matrix/traffic.py": "8444bd7cb79b8f179905eb2da7c4490a61949843d0df32e30d0cd7eb4aa00695",
+      "docs/db-v2/stage-05/integration-rc/s15/run.py": "a18e56420acb2ed73a8de54c2a84868b4e5e99d630042c36c4e26353e93a389f",
+      "docs/db-v2/stage-05/integration-rc/scale/seed.py": "a3b84ebdb03d5eaca76fa8e435811439d7c175bce914f28b552a8ab8a1f08959"
+    },
+    "http_timeout_seconds": 5,
+    "logical_cpu": 12,
+    "maximum_errors": 0,
+    "maximum_ratio": 2,
+    "minimum_fraction": 0.99,
+    "mode": "diagnostic",
+    "os": "Windows",
+    "postgres_sha256": "5d187b6531bf9d5db7e769d75655bc917de4a4a5a9c979dc3f2ad7c1c7060dd2",
+    "programs_per_owner": 100,
+    "psutil": "7.2.2",
+    "psycopg": "3.3.6",
+    "python": "3.11.9",
+    "queue_timeout_ms": 1000,
+    "ram": 17090596864,
+    "rates": [
+      100
+    ],
+    "repeats": 1,
+    "research_head": "024a5749fb9d9dbf1274b57b4e65fea4583300fd",
+    "sandbox_sha256": "0e121d3cf8685cee2b31c2dd249c62fceb5432a1ff505256dbefb0c0ab9bea25",
+    "scope": "synthetic HTTP V2",
+    "sdk": "0.4.0rc1",
+    "sdk_files": "88297504e050bda66970df0990b8df9b9740c4149604943288e3154c4dc65700",
+    "seconds": 6,
+    "sizes": [
+      1
+    ],
+    "uvicorn": "0.54.0",
+    "warmup": 3,
+    "workers": 32
+  },
+  "s15_failures": [
+    "r1-u1-q100"
+  ],
+  "s16_failures": [
+    "r1-u1-q100-baseline",
+    "r1-u1-q100",
+    "r1-u1-q100-step"
+  ],
+  "source": "Synthetic seed, real HTTP v2 application and PostgreSQL",
+  "status": "DIAGNOSTIC"
+}

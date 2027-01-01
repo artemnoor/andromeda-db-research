@@ -1,0 +1,137 @@
+{
+  "sdk": "0.4.0rc1",
+  "schema": "0027_review",
+  "institution": "Тверской государственный университет",
+  "package_sha256": {
+    "resolution.py": "d3cf7e4a83b86277ff8d3f2da4b843b63519c7550bdf277da40387b9ad38c84a",
+    "sql/0027_resolution.sql": "90de15abf0de07ce9f3e3c46192d279bae66210f478605c6a350204fb7fd48e7"
+  },
+  "code": "01.03.02",
+  "programme": "Искусственный интеллект и анализ данных",
+  "comparison": "distinct_text_same_casefold",
+  "sources": [
+    {
+      "file": "bachelor.html",
+      "sha256": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e",
+      "media": "text/html",
+      "locator_type": "row",
+      "locator": "HTML line 960, tr 29, td 2, after 01.03.02",
+      "value": "Прикладная математика и информатика",
+      "source_id": "f6cb3f9f-6a32-420f-901e-a3b8379ba52f",
+      "edition_id": "460267b0-768a-4e5a-994b-25dc2486c06b",
+      "observation_id": "b3e04388-d7d0-4b9c-95dd-ed020344da9a",
+      "claim_id": "613a290b-d766-4b10-8c24-76e549aaeeca"
+    },
+    {
+      "file": "plan2026.pdf",
+      "sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+      "media": "application/pdf",
+      "locator_type": "page",
+      "locator": "PDF page 1, line 17, bbox pt [285.44, 301.12, 505.63, 311.84]",
+      "value": "ПРИКЛАДНАЯ МАТЕМАТИКА И ИНФОРМАТИКА",
+      "source_id": "8c71fc9c-939c-4d59-a2cc-7945f808940b",
+      "edition_id": "eab12668-6037-4290-878e-815b69106343",
+      "observation_id": "8f7f45d6-9efe-48e1-b2d8-2b9e57636a91",
+      "claim_id": "513bebd4-b617-4159-8b6c-eeffec320d3f"
+    }
+  ],
+  "review": {
+    "subject": "42411927-4721-4220-8e75-7c731a03938c",
+    "base_version": "9f556142-9c7b-4cf2-81ef-72ea41eb0d3c",
+    "task": "af0c90a9-b65f-4a08-9463-0e3a07f6edd1",
+    "lab_day": "2026-09-02",
+    "next_day": "unknown",
+    "previous_day": "unknown",
+    "policy_scope": "laboratory_only",
+    "timeline": [
+      {
+        "event": 1,
+        "policy_version": 1,
+        "ranks_html_pdf": [
+          1,
+          null
+        ],
+        "outcome": "unranked",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 2,
+        "policy_version": 2,
+        "ranks_html_pdf": [
+          1,
+          1
+        ],
+        "outcome": "indeterminate",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 4,
+        "policy_version": 3,
+        "ranks_html_pdf": [
+          2,
+          1
+        ],
+        "outcome": "not_canonical",
+        "alternatives": 2,
+        "winning_digest": null
+      },
+      {
+        "event": 5,
+        "policy_version": 4,
+        "ranks_html_pdf": [
+          1,
+          2
+        ],
+        "outcome": "ready",
+        "alternatives": 2,
+        "winning_digest": "2f4e1b9b40b06e970b68f9553c34dc05d53107cb60d1f1607a556a3c3ca09970"
+      },
+      {
+        "event": 7,
+        "policy_version": 6,
+        "ranks_html_pdf": [
+          1,
+          2
+        ],
+        "outcome": "ready",
+        "alternatives": 2,
+        "winning_digest": "2f4e1b9b40b06e970b68f9553c34dc05d53107cb60d1f1607a556a3c3ca09970"
+      }
+    ],
+    "refusals": [
+      "missing_priority_policy",
+      "unresolved_evidence",
+      "unresolved_evidence",
+      "unresolved_evidence",
+      "stale_proposal",
+      "stale_evidence",
+      "unknown_proposal_event"
+    ],
+    "prefixes_verified": 8,
+    "events": [
+      "proposed",
+      "revised",
+      "returned",
+      "revised",
+      "revised",
+      "approved",
+      "revised",
+      "approved",
+      "applied"
+    ],
+    "decision_id": "2fe06410-a626-45f0-ae4d-d27348fab6e7",
+    "receipt_id": "0678a445-ac97-4fea-a151-a106ac10fed3",
+    "value": "Прикладная математика и информатика",
+    "mapping_factory_supported": false,
+    "mapping_history": false,
+    "mapping_apply": false,
+    "committed_before_retry": true,
+    "known_before_apply": "unknown",
+    "claim_interval": [
+      "2026-09-01",
+      "2026-09-04"
+    ]
+  }
+}

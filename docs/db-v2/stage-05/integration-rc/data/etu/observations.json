@@ -1,0 +1,1489 @@
+{
+  "case": "T45 • СПбГЭТУ «ЛЭТИ» • 01.03.02",
+  "sources": {
+    "metadata.json": {
+      "sha256": "fff2f00b870f43d73684195a346b647819c7c109d9d0a16aa23713f2e6eec6fa",
+      "url": null,
+      "url_path": null
+    },
+    "primary.json": {
+      "sha256": "ef00f1c2f2defc516ab386da98f5b33405902ea3e816214f6c17389ecfa5df9b",
+      "url": null,
+      "url_path": null
+    },
+    "directions.pdf": {
+      "sha256": "610bb3c28a868be43e6868aecb69f9406595048959a51eca741a5ab5f80b150b",
+      "url": "https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/perechen-specialnostej-i-ili-napravlenij-podgotovki-na-kotorye-provoditsya-priem-na-obuchenie-v-dannom-kalendarnom-godu.pdf",
+      "url_path": "metadata.json $[1].url",
+      "sha256_path": "metadata.json $[1].sha256"
+    },
+    "exams.pdf": {
+      "sha256": "9581c85a11ddaa91d5da9bfc2bfed1562f35903dbf7f65e957f9d7608b96aab5",
+      "url": "https://abit.etu.ru/assets/files/docs/bachelor/perechen-vstupitelnyh-ispytanij.pdf",
+      "url_path": "metadata.json $[4].url",
+      "sha256_path": "metadata.json $[4].sha256"
+    },
+    "rules.pdf": {
+      "sha256": "deb16785c93b610417e4d8a725335e19b7f0c2f4f3bb406c0acc7a4cb8ce853e",
+      "url": "https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/pravila_priema_v_bakalavriat_na_2026_27_uchebnyj_god_dob_id.pdf",
+      "url_path": "metadata.json $[0].url",
+      "sha256_path": "metadata.json $[0].sha256"
+    },
+    "minimum.pdf": {
+      "sha256": "dba2c6e2ead2757025ebd89db678c5c836c3530ced97d8afdb095c52f948fc50",
+      "url": "https://abit.etu.ru/assets/files/docs/bachelor/minimalnoe-kolichestvo-ballov_byudzhet_kontrakt.pdf",
+      "url_path": "metadata.json $[3].url",
+      "sha256_path": "metadata.json $[3].sha256"
+    },
+    "seats.pdf": {
+      "sha256": "fd6743a60c4fa34268569993ca7581a136a03fedee3179dce68f9e9caf94108e",
+      "url": "https://abit.etu.ru/assets/files/docs/bachelor/normativniye/26-27/kolichestvo-mest-dlya-priema-kvoty_bakalavriat-002.pdf",
+      "url_path": "metadata.json $[2].url",
+      "sha256_path": "metadata.json $[2].sha256"
+    },
+    "tuition.pdf": {
+      "sha256": "1ec97aaeabd7117daa6a0e9e47d922483af5a8a021f911b57ebdda8b9cb2b7be",
+      "url": null,
+      "url_path": null
+    }
+  },
+  "locator": "Физические страницы с 1. bbox и regions в пунктах PDF [левая, верхняя, правая, нижняя] от верхнего левого угла. Границы округлены. Ключи refs указывают на evidence. Для primary.json используются JSONPath с индексами от 0.",
+  "evidence": {
+    "year": {
+      "file": "rules.pdf",
+      "page": 1,
+      "bbox": [
+        63,
+        46,
+        568,
+        147
+      ]
+    },
+    "direction": {
+      "file": "directions.pdf",
+      "page": 1,
+      "bbox": [
+        97,
+        173,
+        550,
+        189
+      ],
+      "regions": {
+        "header": [
+          45,
+          19,
+          558,
+          173
+        ]
+      }
+    },
+    "competition": {
+      "file": "rules.pdf",
+      "page": 35,
+      "bbox": [
+        70,
+        294,
+        811,
+        326
+      ],
+      "regions": {
+        "header": [
+          70,
+          77,
+          811,
+          294
+        ],
+        "mode": [
+          326,
+          294,
+          496,
+          326
+        ],
+        "program_blank": [
+          496,
+          294,
+          665,
+          326
+        ],
+        "form_funding": [
+          665,
+          294,
+          811,
+          326
+        ]
+      }
+    },
+    "groups": {
+      "file": "rules.pdf",
+      "page": 4,
+      "bbox": [
+        63,
+        131,
+        568,
+        528
+      ]
+    },
+    "different_minima": {
+      "file": "rules.pdf",
+      "page": 5,
+      "bbox": [
+        63,
+        47,
+        568,
+        98
+      ]
+    },
+    "exams": {
+      "file": "rules.pdf",
+      "page": 38,
+      "bbox": [
+        63,
+        194,
+        809,
+        246
+      ],
+      "regions": {
+        "header": [
+          63,
+          63,
+          809,
+          194
+        ],
+        "general": [
+          347,
+          194,
+          538,
+          246
+        ],
+        "professional": [
+          538,
+          194,
+          809,
+          246
+        ]
+      }
+    },
+    "HE_note": {
+      "file": "rules.pdf",
+      "page": 40,
+      "bbox": [
+        67,
+        448,
+        775,
+        477
+      ]
+    },
+    "min_header": {
+      "file": "rules.pdf",
+      "page": 42,
+      "bbox": [
+        61,
+        33,
+        800,
+        291
+      ]
+    },
+    "budget": {
+      "file": "rules.pdf",
+      "page": 43,
+      "bbox": [
+        24,
+        149,
+        797,
+        164
+      ],
+      "regions": {
+        "header": [
+          24,
+          34,
+          797,
+          149
+        ]
+      },
+      "cells": {
+        "RU": {
+          "bbox": [
+            314,
+            149,
+            335,
+            164
+          ],
+          "text_no_spaces": "70"
+        },
+        "PH": {
+          "bbox": [
+            335,
+            149,
+            357,
+            164
+          ],
+          "text_no_spaces": "70"
+        },
+        "MA": {
+          "bbox": [
+            357,
+            149,
+            378,
+            164
+          ],
+          "text_no_spaces": "70"
+        },
+        "CS": {
+          "bbox": [
+            378,
+            149,
+            399,
+            164
+          ],
+          "text_no_spaces": "70"
+        },
+        "MM": {
+          "bbox": [
+            505,
+            149,
+            555,
+            164
+          ],
+          "text_no_spaces": "70"
+        },
+        "CT": {
+          "bbox": [
+            591,
+            149,
+            647,
+            164
+          ],
+          "text_no_spaces": "70"
+        }
+      }
+    },
+    "paid": {
+      "file": "rules.pdf",
+      "page": 44,
+      "bbox": [
+        18,
+        149,
+        803,
+        164
+      ],
+      "regions": {
+        "header": [
+          18,
+          34,
+          803,
+          149
+        ]
+      },
+      "cells": {
+        "RU": {
+          "bbox": [
+            308,
+            149,
+            330,
+            164
+          ],
+          "text_no_spaces": "50"
+        },
+        "PH": {
+          "bbox": [
+            330,
+            149,
+            356,
+            164
+          ],
+          "text_no_spaces": "45"
+        },
+        "MA": {
+          "bbox": [
+            356,
+            149,
+            377,
+            164
+          ],
+          "text_no_spaces": "55"
+        },
+        "CS": {
+          "bbox": [
+            377,
+            149,
+            398,
+            164
+          ],
+          "text_no_spaces": "55"
+        },
+        "MM": {
+          "bbox": [
+            504,
+            149,
+            554,
+            164
+          ],
+          "text_no_spaces": "55"
+        },
+        "CT": {
+          "bbox": [
+            590,
+            149,
+            646,
+            164
+          ],
+          "text_no_spaces": "55"
+        }
+      }
+    },
+    "seats": {
+      "file": "seats.pdf",
+      "page": 1,
+      "bbox": [
+        46,
+        177,
+        564,
+        200
+      ],
+      "regions": {
+        "header": [
+          46,
+          26,
+          564,
+          177
+        ]
+      },
+      "cells": {
+        "budget": {
+          "bbox": [
+            333,
+            177,
+            376,
+            200
+          ],
+          "text_no_spaces": "100"
+        },
+        "special": {
+          "bbox": [
+            376,
+            177,
+            420,
+            200
+          ],
+          "text_no_spaces": "10"
+        },
+        "separate": {
+          "bbox": [
+            420,
+            177,
+            463,
+            200
+          ],
+          "text_no_spaces": "10"
+        },
+        "target": {
+          "bbox": [
+            463,
+            177,
+            506,
+            200
+          ],
+          "text_no_spaces": "6"
+        },
+        "paid": {
+          "bbox": [
+            506,
+            177,
+            564,
+            200
+          ],
+          "text_no_spaces": "80"
+        }
+      }
+    },
+    "quota": {
+      "file": "rules.pdf",
+      "page": 3,
+      "bbox": [
+        63,
+        164,
+        568,
+        363
+      ]
+    },
+    "order": {
+      "file": "tuition.pdf",
+      "page": 1,
+      "bbox": [
+        68,
+        526,
+        576,
+        639
+      ]
+    },
+    "domestic": {
+      "file": "tuition.pdf",
+      "page": 3,
+      "bbox": [
+        144,
+        280,
+        768,
+        297
+      ],
+      "regions": {
+        "title": [
+          72,
+          10,
+          769,
+          82
+        ],
+        "header": [
+          74,
+          91,
+          768,
+          172
+        ],
+        "faculty": [
+          74,
+          280,
+          144,
+          387
+        ]
+      },
+      "cells": {
+        "full": {
+          "bbox": [
+            461,
+            280,
+            606,
+            297
+          ],
+          "text_no_spaces": "180000,0"
+        },
+        "correspondence": {
+          "bbox": [
+            606,
+            280,
+            768,
+            297
+          ],
+          "text_no_spaces": "-"
+        }
+      }
+    },
+    "foreign": {
+      "file": "tuition.pdf",
+      "page": 4,
+      "bbox": [
+        85,
+        319,
+        821,
+        336
+      ],
+      "regions": {
+        "title": [
+          100,
+          14,
+          821,
+          85
+        ],
+        "header": [
+          14,
+          94,
+          821,
+          230
+        ],
+        "faculty": [
+          14,
+          319,
+          85,
+          420
+        ]
+      },
+      "cells": {
+        "no_extra": {
+          "bbox": [
+            368,
+            319,
+            515,
+            336
+          ],
+          "text_no_spaces": "210000,0"
+        },
+        "extra": {
+          "bbox": [
+            515,
+            319,
+            669,
+            336
+          ],
+          "text_no_spaces": "220000,0"
+        },
+        "correspondence": {
+          "bbox": [
+            669,
+            319,
+            821,
+            336
+          ],
+          "text_no_spaces": "-"
+        }
+      }
+    },
+    "admission": {
+      "file": "rules.pdf",
+      "page": 1,
+      "bbox": [
+        63,
+        571,
+        568,
+        606
+      ]
+    },
+    "modes": {
+      "file": "rules.pdf",
+      "page": 5,
+      "bbox": [
+        63,
+        577,
+        568,
+        793
+      ]
+    },
+    "bases": {
+      "file": "rules.pdf",
+      "page": 6,
+      "bbox": [
+        63,
+        47,
+        568,
+        247
+      ]
+    },
+    "choice": {
+      "file": "rules.pdf",
+      "page": 6,
+      "bbox": [
+        63,
+        346,
+        568,
+        661
+      ]
+    },
+    "vocational": {
+      "file": "rules.pdf",
+      "page": 7,
+      "bbox": [
+        63,
+        98,
+        568,
+        478
+      ]
+    },
+    "internal1": {
+      "file": "rules.pdf",
+      "page": 7,
+      "bbox": [
+        63,
+        478,
+        568,
+        778
+      ]
+    },
+    "internal2": {
+      "file": "rules.pdf",
+      "page": 8,
+      "bbox": [
+        63,
+        49,
+        568,
+        98
+      ]
+    },
+    "belarus": {
+      "file": "rules.pdf",
+      "page": 8,
+      "bbox": [
+        63,
+        98,
+        568,
+        445
+      ]
+    },
+    "best": {
+      "file": "rules.pdf",
+      "page": 8,
+      "bbox": [
+        63,
+        445,
+        568,
+        559
+      ]
+    },
+    "scale": {
+      "file": "rules.pdf",
+      "page": 8,
+      "bbox": [
+        63,
+        558,
+        568,
+        642
+      ]
+    },
+    "format": {
+      "file": "rules.pdf",
+      "page": 8,
+      "bbox": [
+        63,
+        641,
+        568,
+        807
+      ]
+    },
+    "format2": {
+      "file": "rules.pdf",
+      "page": 9,
+      "bbox": [
+        63,
+        49,
+        568,
+        99
+      ]
+    },
+    "sum": {
+      "file": "rules.pdf",
+      "page": 4,
+      "bbox": [
+        63,
+        98,
+        568,
+        131
+      ]
+    },
+    "ranking1": {
+      "file": "rules.pdf",
+      "page": 19,
+      "bbox": [
+        63,
+        462,
+        568,
+        761
+      ]
+    },
+    "ranking2": {
+      "file": "rules.pdf",
+      "page": 20,
+      "bbox": [
+        63,
+        49,
+        568,
+        611
+      ]
+    },
+    "general_bonus": {
+      "file": "rules.pdf",
+      "page": 9,
+      "bbox": [
+        63,
+        728,
+        568,
+        777
+      ]
+    },
+    "target_bonus": {
+      "file": "rules.pdf",
+      "page": 10,
+      "bbox": [
+        63,
+        49,
+        568,
+        148
+      ]
+    },
+    "target_condition": {
+      "file": "rules.pdf",
+      "page": 31,
+      "bbox": [
+        63,
+        380,
+        568,
+        480
+      ]
+    },
+    "ties": {
+      "file": "rules.pdf",
+      "page": 10,
+      "bbox": [
+        63,
+        280,
+        568,
+        611
+      ]
+    },
+    "waiver1": {
+      "file": "rules.pdf",
+      "page": 46,
+      "bbox": [
+        70,
+        340,
+        425,
+        366
+      ],
+      "regions": {
+        "merged": [
+          425,
+          340,
+          539,
+          781
+        ],
+        "header": [
+          70,
+          115,
+          539,
+          340
+        ]
+      }
+    },
+    "waiver2": {
+      "file": "rules.pdf",
+      "page": 48,
+      "bbox": [
+        71,
+        525,
+        241,
+        567
+      ],
+      "regions": {
+        "condition": [
+          70,
+          167,
+          539,
+          413
+        ],
+        "header": [
+          71,
+          414,
+          539,
+          526
+        ]
+      }
+    },
+    "foreign_rules": {
+      "file": "rules.pdf",
+      "page": 33,
+      "bbox": [
+        63,
+        48,
+        568,
+        280
+      ]
+    },
+    "old_exams": {
+      "file": "exams.pdf",
+      "page": 1,
+      "bbox": [
+        154,
+        398,
+        800,
+        424
+      ],
+      "regions": {
+        "header": [
+          82,
+          40,
+          800,
+          236
+        ],
+        "merged": [
+          481,
+          234,
+          630,
+          542
+        ]
+      }
+    },
+    "old_budget": {
+      "file": "minimum.pdf",
+      "page": 1,
+      "bbox": [
+        52,
+        265,
+        818,
+        281
+      ],
+      "regions": {
+        "header": [
+          52,
+          5,
+          818,
+          163
+        ]
+      }
+    },
+    "old_paid": {
+      "file": "minimum.pdf",
+      "page": 2,
+      "bbox": [
+        52,
+        247,
+        818,
+        263
+      ],
+      "regions": {
+        "header": [
+          52,
+          22,
+          818,
+          145
+        ]
+      }
+    }
+  },
+  "academic": {
+    "file": "primary.json",
+    "program": {
+      "id": {
+        "path": "$.id",
+        "value": "01-03-02-prikladnaya-matematika-i-informatika-matematicheskie-metody-v-informatsionnyh-tehnologiyah"
+      },
+      "cipher": {
+        "path": "$.cipher",
+        "value": "01.03.02"
+      },
+      "specialty": {
+        "path": "$.specialty",
+        "value": "Прикладная математика и информатика"
+      },
+      "profile": {
+        "path": "$.profile",
+        "value": "Математические методы в информационных технологиях"
+      },
+      "studyForm.id": {
+        "path": "$.studyForm.id",
+        "value": 1
+      },
+      "studyForm.title": {
+        "path": "$.studyForm.title",
+        "value": "Очная форма"
+      },
+      "studyLevel.id": {
+        "path": "$.studyLevel.id",
+        "value": 2
+      },
+      "studyLevel.title": {
+        "path": "$.studyLevel.title",
+        "value": "Бакалавриат"
+      },
+      "studyPeriod": {
+        "path": "$.studyPeriod",
+        "value": "4 года"
+      },
+      "department.id": {
+        "path": "$.department.id",
+        "value": 5
+      },
+      "department.lkDepartmentId": {
+        "path": "$.department.lkDepartmentId",
+        "value": 294
+      },
+      "department.title": {
+        "path": "$.department.title",
+        "value": "\"Алгоритмическая математика\""
+      },
+      "department.shortTitle": {
+        "path": "$.department.shortTitle",
+        "value": "каф.АМ"
+      },
+      "department.faculty.id": {
+        "path": "$.department.faculty.id",
+        "value": 26
+      },
+      "department.faculty.lkDepartmentId": {
+        "path": "$.department.faculty.lkDepartmentId",
+        "value": 562
+      },
+      "department.faculty.title": {
+        "path": "$.department.faculty.title",
+        "value": "Факультет компьютерных технологий и информатики"
+      },
+      "department.faculty.shortTitle": {
+        "path": "$.department.faculty.shortTitle",
+        "value": "ФКТИ"
+      },
+      "planIds": {
+        "path": "$.planIds",
+        "value": [
+          8512,
+          8513,
+          8895,
+          8903
+        ]
+      }
+    },
+    "cohorts": [
+      {
+        "enrollYear": {
+          "path": "$.years[0].enrollYear",
+          "value": "2026-2027"
+        },
+        "studyYear": {
+          "path": "$.years[0].studyYear",
+          "value": "2026-2027"
+        },
+        "course": {
+          "path": "$.years[0].course",
+          "value": 1
+        },
+        "planIds": {
+          "path": "$.years[0].planIds",
+          "value": [
+            8513
+          ]
+        },
+        "studentCount": {
+          "path": "$.years[0].studentCount",
+          "value": 28
+        },
+        "plans": [
+          {
+            "id": {
+              "path": "$.years[0].plans[0].id",
+              "value": 8513
+            },
+            "fileName": {
+              "path": "$.years[0].plans[0].fileName",
+              "value": "01.03.02_26_305.plx"
+            },
+            "opopFileName": {
+              "path": "$.years[0].plans[0].opopFileName",
+              "value": "01.03.02_26_305.2026-2027.pdf"
+            },
+            "groups": {
+              "path": "$.years[0].plans[0].groups",
+              "value": [
+                "6385"
+              ]
+            },
+            "opopId": {
+              "missing_path": "$.years[0].plans[0].opopId",
+              "status": "ключ отсутствует"
+            },
+            "root_link": {
+              "path": "$.planIds[1]",
+              "value": 8513
+            },
+            "group_paths": [
+              {
+                "path": "$.years[0].plans[0].groups[0]",
+                "value": "6385"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "enrollYear": {
+          "path": "$.years[1].enrollYear",
+          "value": "2025-2026"
+        },
+        "studyYear": {
+          "path": "$.years[1].studyYear",
+          "value": "2026-2027"
+        },
+        "course": {
+          "path": "$.years[1].course",
+          "value": 2
+        },
+        "planIds": {
+          "path": "$.years[1].planIds",
+          "value": [
+            8512
+          ]
+        },
+        "studentCount": {
+          "path": "$.years[1].studentCount",
+          "value": 21
+        },
+        "plans": [
+          {
+            "id": {
+              "path": "$.years[1].plans[0].id",
+              "value": 8512
+            },
+            "fileName": {
+              "path": "$.years[1].plans[0].fileName",
+              "value": "01.03.02_25_305.plx"
+            },
+            "opopFileName": {
+              "path": "$.years[1].plans[0].opopFileName",
+              "value": "01.03.02_25_305.2026-2027.pdf"
+            },
+            "groups": {
+              "path": "$.years[1].plans[0].groups",
+              "value": [
+                "5385"
+              ]
+            },
+            "opopId": {
+              "path": "$.years[1].plans[0].opopId",
+              "value": 1632
+            },
+            "root_link": {
+              "path": "$.planIds[0]",
+              "value": 8512
+            },
+            "group_paths": [
+              {
+                "path": "$.years[1].plans[0].groups[0]",
+                "value": "5385"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "enrollYear": {
+          "path": "$.years[2].enrollYear",
+          "value": "2024-2025"
+        },
+        "studyYear": {
+          "path": "$.years[2].studyYear",
+          "value": "2026-2027"
+        },
+        "course": {
+          "path": "$.years[2].course",
+          "value": 3
+        },
+        "planIds": {
+          "path": "$.years[2].planIds",
+          "value": [
+            8895
+          ]
+        },
+        "studentCount": {
+          "path": "$.years[2].studentCount",
+          "value": 11
+        },
+        "plans": [
+          {
+            "id": {
+              "path": "$.years[2].plans[0].id",
+              "value": 8895
+            },
+            "fileName": {
+              "path": "$.years[2].plans[0].fileName",
+              "value": "01.03.02_24_305.plx"
+            },
+            "opopFileName": {
+              "path": "$.years[2].plans[0].opopFileName",
+              "value": "01.03.02_24_305.2026-2027.pdf"
+            },
+            "groups": {
+              "path": "$.years[2].plans[0].groups",
+              "value": [
+                "4385"
+              ]
+            },
+            "opopId": {
+              "path": "$.years[2].plans[0].opopId",
+              "value": 1800
+            },
+            "root_link": {
+              "path": "$.planIds[2]",
+              "value": 8895
+            },
+            "group_paths": [
+              {
+                "path": "$.years[2].plans[0].groups[0]",
+                "value": "4385"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "enrollYear": {
+          "path": "$.years[3].enrollYear",
+          "value": "2023-2024"
+        },
+        "studyYear": {
+          "path": "$.years[3].studyYear",
+          "value": "2026-2027"
+        },
+        "course": {
+          "path": "$.years[3].course",
+          "value": 4
+        },
+        "planIds": {
+          "path": "$.years[3].planIds",
+          "value": [
+            8903
+          ]
+        },
+        "studentCount": {
+          "path": "$.years[3].studentCount",
+          "value": 12
+        },
+        "plans": [
+          {
+            "id": {
+              "path": "$.years[3].plans[0].id",
+              "value": 8903
+            },
+            "fileName": {
+              "path": "$.years[3].plans[0].fileName",
+              "value": "01.03.02_23_305.plx"
+            },
+            "opopFileName": {
+              "path": "$.years[3].plans[0].opopFileName",
+              "value": "01.03.02_23_305.2026-2027.pdf"
+            },
+            "groups": {
+              "path": "$.years[3].plans[0].groups",
+              "value": [
+                "3385"
+              ]
+            },
+            "opopId": {
+              "path": "$.years[3].plans[0].opopId",
+              "value": 972
+            },
+            "root_link": {
+              "path": "$.planIds[3]",
+              "value": 8903
+            },
+            "group_paths": [
+              {
+                "path": "$.years[3].plans[0].groups[0]",
+                "value": "3385"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "duration_years": 4,
+    "interpretation": "По $.studyPeriod срок 4 года. В $.years четыре набора в одном учебном году 2026-2027. Связь с $.planIds по id, порядок различается. studentCount относится к записи набора. Имена файлов не подтверждают их доступность или содержание. Отсутствие opopId у нового набора не отрицает указанное имя PDF."
+  },
+  "competition": {
+    "year": "2026/27",
+    "code": "01.03.02",
+    "name": "Прикладная математика и информатика",
+    "form": "Очная",
+    "funding": [
+      "бюджет",
+      "контракт"
+    ],
+    "scope": "по направлению подготовки в целом",
+    "specific_program": null,
+    "note": "В приложении 1 графа образовательной программы пуста. Профиль из primary.json связан по направлению и форме. Отдельный конкурс, цена или места именно для профиля или плана 8513 не установлены. По финансированию и видам бюджетных мест конкурсы раздельные.",
+    "refs": [
+      "year",
+      "direction",
+      "competition",
+      "groups",
+      "different_minima"
+    ]
+  },
+  "seats": {
+    "unit": "место приёма",
+    "budget": 100,
+    "included_in_budget": {
+      "особая": 10,
+      "отдельная": 10,
+      "целевая": 6
+    },
+    "paid": 80,
+    "derived_initial_main_budget": {
+      "value": 74,
+      "formula": "100 − 10 − 10 − 6",
+      "status": "Расчёт по пп. 1.6–1.7 до возможного перераспределения. Отдельного числа в таблице нет."
+    },
+    "refs": [
+      "seats",
+      "quota",
+      "competition"
+    ]
+  },
+  "tuition": {
+    "order": "02.06.2026 № ОД/0361",
+    "currency": "RUB",
+    "per": "семестр",
+    "semesters": [
+      "осень 2026",
+      "весна 2027"
+    ],
+    "course": 1,
+    "entry_year": 2026,
+    "form": "очная",
+    "funding": "контракт",
+    "rates": [
+      {
+        "category": "Граждане РФ и приравненные к ним граждане других государств",
+        "amount": 180000,
+        "refs": [
+          "domestic"
+        ]
+      },
+      {
+        "category": "Иностранные граждане и лица без гражданства",
+        "extra_russian_required": false,
+        "amount": 210000,
+        "refs": [
+          "foreign"
+        ]
+      },
+      {
+        "category": "Иностранные граждане и лица без гражданства",
+        "extra_russian_required": true,
+        "amount": 220000,
+        "refs": [
+          "foreign"
+        ]
+      }
+    ],
+    "correspondence": null,
+    "note": "В заочной графе прочерк. Пункты 1 и 2 приказа повторяют обе группы, разделение взято из заголовков приложений 1 и 2. Критерии приравнивания и отнесения к нуждающимся в дополнительном русском не установлены по таблице. Для приравненных указание приложения 1 явно, пересечение с общим названием приложения 2 требует проверки для конкретного лица. Стоимость за год, последующие курсы и полный срок отдельно не указана в строках.",
+    "refs": [
+      "order",
+      "domestic",
+      "foreign"
+    ]
+  },
+  "exams": {
+    "subjects": {
+      "MA": "математика",
+      "PH": "физика",
+      "CS": "информатика",
+      "RU": "русский язык",
+      "MM": "основы математических методов в технических науках",
+      "CT": "математические, аппаратные и программные основы компьютерных технологий"
+    },
+    "minimum_per_exam_points": {
+      "budget": {
+        "MA": 70,
+        "PH": 70,
+        "CS": 70,
+        "RU": 70,
+        "MM": 70,
+        "CT": 70
+      },
+      "paid": {
+        "MA": 55,
+        "PH": 45,
+        "CS": 55,
+        "RU": 50,
+        "MM": 55,
+        "CT": 55
+      }
+    },
+    "max_per_exam_points": 100,
+    "refs": [
+      "exams",
+      "scale",
+      "min_header",
+      "budget",
+      "paid",
+      "different_minima"
+    ],
+    "routes": [
+      {
+        "basis": "СОО",
+        "priority_slots": [
+          [
+            "MA"
+          ],
+          [
+            "PH",
+            "CS"
+          ],
+          [
+            "RU"
+          ]
+        ],
+        "counted_combinations_in_rank_order": [
+          [
+            "MA",
+            "PH",
+            "RU"
+          ],
+          [
+            "MA",
+            "CS",
+            "RU"
+          ]
+        ],
+        "interpretation": "Три результата. Для второго по приоритету испытания можно предъявлять результаты по одному или нескольким предметам, засчитывается наиболее высокий допустимый результат, достигший минимума по своему предмету. Физика и информатика равноприоритетны. При равенстве результатов правило выбора названия предмета не установлено. Нумерация в пп. 3.5–3.7 служит для формирования перечня. Приоритет ранжирования задан приложением 2. В строке математика указана без уточнения уровня.",
+        "refs": [
+          "modes",
+          "bases",
+          "choice",
+          "exams",
+          "best",
+          "format",
+          "format2"
+        ]
+      },
+      {
+        "basis": "СПО соответствующего профиля",
+        "internal_priority_slots": [
+          [
+            "MM"
+          ],
+          [
+            "CT"
+          ],
+          [
+            "RU"
+          ]
+        ],
+        "internal_combinations_in_rank_order": [
+          [
+            "MM",
+            "CT",
+            "RU"
+          ]
+        ],
+        "interpretation": "Русский язык общеобразовательный. Соответствие СПО определяет отдельный приказ ректора, которого среди материалов нет. Если доступны варианты внутреннего испытания по содержанию, выбирается один. Пункт 3.13 допускает ЕГЭ и/или внутренние результаты при наличии права. Из совпадения позиций двух колонок не вывожу попарную заменяемость профессиональных испытаний и предметов ЕГЭ.",
+        "refs": [
+          "bases",
+          "vocational",
+          "exams",
+          "best"
+        ]
+      },
+      {
+        "basis": "ВО",
+        "internal_priority_slots": [
+          [
+            "MA"
+          ],
+          [
+            "PH",
+            "CS"
+          ],
+          [
+            "RU"
+          ]
+        ],
+        "internal_combinations_in_rank_order": [
+          [
+            "MA",
+            "PH",
+            "RU"
+          ],
+          [
+            "MA",
+            "CS",
+            "RU"
+          ]
+        ],
+        "interpretation": "Пункт 3.9 и сноска * уточняют общую колонку профессионального образования. Для ВО перечень и содержание как для СОО. Приоритет прочитан по общеобразовательным предметам приложения 2. Отдельной нумерации ВО нет. Допуск к конкретному виду финансирования из перечня предметов не следует.",
+        "refs": [
+          "bases",
+          "vocational",
+          "exams",
+          "HE_note",
+          "best"
+        ]
+      },
+      {
+        "basis": "СПО без подтверждённого соответствия профиля",
+        "internal_priority_slots": null,
+        "interpretation": "СПО допускается как документ об образовании. Основание для профильных внутренних испытаний не подтверждено. Индивидуальное право на общеобразовательные внутренние испытания проверяется отдельно.",
+        "refs": [
+          "admission",
+          "bases",
+          "vocational",
+          "internal1",
+          "internal2"
+        ]
+      }
+    ],
+    "other_conditions": [
+      {
+        "text": "По п. 3.11 право на внутренние общеобразовательные испытания зависит от категории и конкурса. В отдельной квоте действует условие ч. 5.2 ст. 71. Для остальных перечисленных мест указаны лица с инвалидностью, лица по ч. 5.1 ст. 71, иностранные граждане по предметам без результатов ЕГЭ года приёма и четырёх предыдущих лет с оговоркой о базовой математике, граждане РФ с иностранным документом СОО по предметам без сдачи ЕГЭ в текущем году. Условия финансирования иностранцев регулируются отдельно.",
+        "refs": [
+          "internal1",
+          "internal2",
+          "foreign_rules"
+        ]
+      },
+      {
+        "text": "Граждане РФ и Беларуси могут использовать белорусские ЦТ/ЦЭ текущего или предыдущего года, если в год теста не сдавали ЕГЭ по предмету. Из нужных предметов соответствие есть для русского, математики и физики. У информатики прочерк.",
+        "refs": [
+          "belarus",
+          "best"
+        ]
+      },
+      {
+        "text": "Внутренние испытания проходят на русском языке, очно или дистанционно с идентификацией, однократно по каждому выбранному предмету. Результат действует для данного учебного года.",
+        "refs": [
+          "format",
+          "format2"
+        ]
+      }
+    ]
+  },
+  "ranking": {
+    "list": "конкурсный список, п. 7.7",
+    "by_exam": [
+      "сумма конкурсных баллов по убыванию (испытания плюс индивидуальные достижения)",
+      "сумма баллов испытаний по убыванию",
+      "баллы отдельных испытаний по убыванию в порядке приоритетов 1, 2, 3",
+      "баллы индивидуальных достижений по убыванию",
+      "наличие преимущественного права по ч. 9 ст. 71",
+      "наличие преимущественного права по ч. 10 ст. 71",
+      "достижения для разрешения равенства по п. 4.3"
+    ],
+    "bonus": "Общие достижения до 10 баллов. В целевой квоте дополнительно 5 за предусмотренную профориентацию при выполнении условий п. 13.7.",
+    "ties": [
+      "документ с отличием из образовательной организации РФ",
+      "средний балл документа об образовании при подтверждении оценок",
+      "количество учтённых достижений",
+      "наличие наиболее соответствующих направлению предметов в дополнительных сведениях аттестата СОО"
+    ],
+    "limits": "Перечень п. 4.3 может дополняться при равенстве. Уникальный код при равенстве сумм относится к списку подавших заявление (п. 7.6). Проходной балл из минимумов не следует.",
+    "without_exams": {
+      "general": [
+        "статус в порядке сборные международных олимпиад, победители и затем призёры финала ВсОШ, победители и затем призёры олимпиад школьников",
+        "баллы достижений по убыванию, с целевыми в целевой квоте",
+        "права ч. 9, затем ч. 10 ст. 71",
+        "п. 4.3"
+      ],
+      "separate_quota": [
+        "общие достижения по убыванию баллов",
+        "право ч. 10 ст. 71",
+        "п. 4.3"
+      ],
+      "scope": "Особые права требуют отдельной проверки. В приложении 4 напротив блока 01.03.02 указаны математика, физика и информатика. Приложение 5 для перечневых олимпиад предусматривает подтверждение от 75 баллов по одному соответствующему предмету. Это отдельное условие. Полный каталог олимпиад и индивидуальные права не размечены."
+    },
+    "refs": [
+      "sum",
+      "ranking1",
+      "ranking2",
+      "general_bonus",
+      "target_bonus",
+      "target_condition",
+      "ties",
+      "modes",
+      "waiver1",
+      "waiver2"
+    ]
+  },
+  "excluded_from_2026": [
+    {
+      "file": "exams.pdf",
+      "year": "2022/23",
+      "reason": "Год в заголовке. Для СПО и ВО в строке прочерк.",
+      "refs": [
+        "old_exams"
+      ]
+    },
+    {
+      "file": "minimum.pdf",
+      "year": "2022/23",
+      "reason": "Год в шапке первой страницы. Вторая продолжает тот же документ. Старый контракт RU 55, PH 50, MA 60, CS 55 отличается от правил 2026/27.",
+      "refs": [
+        "old_budget",
+        "old_paid"
+      ]
+    }
+  ],
+  "limits": "Фиксация только по полученным файлам, без сетевой актуализации. В metadata.json отсутствуют адреса primary.json и tuition.pdf. SHA-256 по байтам локальных файлов. Подлинность электронной подписи не проверялась."
+}

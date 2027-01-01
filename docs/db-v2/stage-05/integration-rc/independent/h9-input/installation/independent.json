@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "scope": "Independent agent. Fresh clones and environments on shared host with existing tool caches. Quickstart and automated demo only.",
+  "utc": "2026-12-27T04:16:04.054579+00:00",
+  "git": {
+    "before": {
+      "product": {
+        "head": "ff622afbde15aae7a487615293b9d7473b014064",
+        "remote": "ff622afbde15aae7a487615293b9d7473b014064",
+        "branch": "codex/db2-integration-rc",
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck_full": 0
+      },
+      "research": {
+        "head": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+        "remote": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+        "branch": "codex/db2-integration-rc",
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck_full": 0
+      }
+    },
+    "after": {
+      "product": {
+        "head": "ff622afbde15aae7a487615293b9d7473b014064",
+        "remote": "ff622afbde15aae7a487615293b9d7473b014064",
+        "branch": "codex/db2-integration-rc",
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck_full": 0
+      },
+      "research": {
+        "head": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+        "remote": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+        "branch": "codex/db2-integration-rc",
+        "clean": true,
+        "shallow": false,
+        "alternates": false,
+        "promisor": false,
+        "fsck_full": 0
+      }
+    }
+  },
+  "setup": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "4bc41e6d11018f21f15193b40e683a3b96f97b016011c2195c07ba844854226b",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "ff622afbde15aae7a487615293b9d7473b014064",
+    "research": "61d4d83d740809c808930e74c3b9b6f66f6898ba",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc10",
+    "seconds": 71.447,
+    "steps": {
+      "check": 0.441,
+      "chromium": 0.869,
+      "contracts": 12.654,
+      "install": 0.773,
+      "installed": 0.086,
+      "lab": 0.139,
+      "node": 0.024,
+      "npm": 0.374,
+      "oracle": 2.53,
+      "oracle-check": 0.292,
+      "oracle-sdk": 0.512,
+      "postgres": 0.026,
+      "product": 0.044,
+      "research": 0.041,
+      "server": 8.908,
+      "uv": 0.022,
+      "web": 29.273,
+      "wheel": 13.757
+    },
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "2a988ab53c6f780863cbcb74876c48d70975d78fe837e30b79ae6c13a0bc166c",
+    "wheel": {
+      "builds": 2,
+      "bytes": 3026694,
+      "package_files": 221,
+      "sha256": "986ef00dccb9519d55034c597c31343d83bec2585f28b5b87ebc494871bb00bf",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc10-py3-none-any.whl"
+    }
+  },
+  "python": "3.11.9",
+  "powershell": "7.7.0",
+  "commands": [
+    "$branch = 'codex/db2-integration-rc'",
+    "git -c core.autocrlf=false clone --branch $branch https://github.com/artemnoor/andromeda.git product",
+    "git -c core.autocrlf=false clone --branch $branch https://github.com/artemnoor/andromeda-db-research.git research",
+    "$p = (Resolve-Path product).Path",
+    "$r = (Resolve-Path research).Path",
+    "$rc = \"$r/docs/db-v2/stage-05/integration-rc\"",
+    "$work = $PWD.Path",
+    "$env:ANDROMEDA_DB2_PG_BIN = Split-Path (Get-Command postgres.exe).Source",
+    "$env:PYTHONUTF8 = '1'",
+    "$env:PYTHONDONTWRITEBYTECODE = '1'",
+    "python \"$p/backend/db_v2/install_lab.py\" --research $r --out \"$work/setup\"",
+    "$py = \"$p/backend/.venv/Scripts/python.exe\"",
+    "$run = @('-B', \"$rc/accept.py\", '--product', $p, '--setup', \"$work/setup\")",
+    "& $py @run --step demo --out \"$work/results/demo\""
+  ],
+  "exit_codes": {
+    "install": 0,
+    "demo": 0
+  },
+  "sha256": {
+    "setup/installation.json": "e11936939801729b30a32504d2ca7b6ab03596d3e50d270a5bae0ac5481c22ce",
+    "results/demo/run.json": "effcc742cf9f93136ed63a14d2b87cefa56d647891e6d0d8c4b60e32b904f3e6",
+    "results/demo/demo/operations.json": "b78309292ff08e79046fe4512b622026e691a665c983db46f482b4e1f3760097",
+    "results/demo/demo/applicant.json": "9b742591f8c1074d714315f2ab84f29625e9444da588837ea111507a34d492ec",
+    "results/demo/demo/editor.json": "48d51ff75e8704cf0f0dad13ff49c793483e3acff8012f5b4dee546dadb59bbe",
+    "results/demo/demo/sources.json": "c1288e6a1b4ecddfff17c98ec589e20eb0d5539104a7ef04a70993e107c52a8f",
+    "results/demo/demo/after.json": "988af13f9f201c7061dc79f0a94de5eb9644421f61c895b82a4bb149758d5be5",
+    "results/demo/demo/restored.json": "0a29bc179aeeab58bc7e2e2afe1300d010eeca41d98ee13e18f834afeea76122"
+  },
+  "revision": "0036_receipt_contract",
+  "demo_seconds": 232.01,
+  "browser": {
+    "applicant": {
+      "result": "PASS",
+      "checks": 21,
+      "requests": 203,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "editor": {
+      "result": "PASS",
+      "checks": 27,
+      "requests": 191,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "sources": {
+      "result": "PASS",
+      "checks": 5,
+      "requests": 9,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "after": {
+      "result": "PASS",
+      "checks": 8,
+      "requests": 22,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "restored": {
+      "result": "PASS",
+      "checks": 8,
+      "requests": 22,
+      "pageErrors": 0,
+      "forbidden": 0
+    }
+  },
+  "browser_checks": 69,
+  "requests": 840,
+  "http_errors": 0,
+  "example": {
+    "id": "nn-rpis-2025",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A63:CY71",
+    "note": "Для сверки учебного плана используйте лист «План», строки 63–71."
+  },
+  "recovery": {
+    "tables": 217,
+    "columns_and_rows": "c171db8bac543396e9b263eb11ae50b40144b769737259f0519577ecbd98006b",
+    "post_backup_absent": 1,
+    "verified_seconds_to_answers": 21.77168200002052,
+    "rollback_seconds": 0.26678530004573986,
+    "original_session_rejected": true,
+    "v1_withdrawal_503": 3
+  },
+  "cleanup": {
+    "listeners_8181_4181": 0,
+    "observed_postmasters_alive": 0,
+    "temp_directory_removed": true
+  },
+  "resupply_tables": 217,
+  "cards": 8,
+  "failures": []
+}

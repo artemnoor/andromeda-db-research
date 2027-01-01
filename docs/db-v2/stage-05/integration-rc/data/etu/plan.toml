@@ -1,0 +1,34 @@
+kind = "ext_etu_plan"
+version = 1
+channel = "etu_plan_observations"
+
+[fields.intake]
+type = "reference"
+target = "implementation"
+evidence = "row"
+
+[fields.external_plan_id]
+type = "integer"
+min = 1
+
+[fields.external_opop_id]
+type = "integer"
+min = 1
+required = false
+
+[fields.study_year]
+type = "integer"
+min = 1900
+max = 2300
+
+[fields.course]
+type = "integer"
+min = 1
+
+[fields.plan_filename]
+type = "text"
+max_length = 160
+
+[fields.opop_filename]
+type = "text"
+max_length = 160

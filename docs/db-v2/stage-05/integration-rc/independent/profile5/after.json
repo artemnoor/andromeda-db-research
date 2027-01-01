@@ -1,0 +1,92 @@
+{
+  "product": "531ae0dcba6403e913237ca96caea681d3bd93e8",
+  "working_tree_delta": [
+    "backend/db_v2/andromeda_db2/compat.py",
+    "backend/db_v2/andromeda_db2/sql/0026_compat.sql",
+    "backend/services/api/src/andromeda_api/dependencies/db2.py",
+    "frontend/src/features/prof-test/api.ts",
+    "frontend/src/features/prof-test/prof-test-page.tsx",
+    "frontend/src/features/prof-test/prof-test-report.ts"
+  ],
+  "files": {
+    "backend/db_v2/andromeda_db2/sql/0026_compat.sql": "f703e84bbb0b0349c23aabdbdfed7c512d1565fa",
+    "backend/services/api/src/andromeda_api/dependencies/db2.py": "163613323fae41be1a3ff68795a4982e58c3c26d",
+    "backend/services/api/src/andromeda_api/application/verified_result.py": "0f5988a714a60d7f1c3afec6e1dddd1d3f005196",
+    "backend/db_v2/andromeda_db2/compat.py": "360206ad46496113b6817200f8964384024321a7",
+    "frontend/scripts/verify-db2-result.mjs": "5ffe87f3c551e751ce7cd74d08d9b6dc46ff3de9",
+    "frontend/src/features/prof-test/prof-test-report.ts": "cde4df4d7384582325c6d7ed2c2b3dbafed806e7",
+    "frontend/src/features/prof-test/model.ts": "8dfc5c4fd4a5114b09d759ec4df411eff64ab5c7"
+  },
+  "initial": {
+    "neutralSaved": 0,
+    "neutralPdf": "blocked",
+    "ranked": 127,
+    "firstScore": 95,
+    "normal": 200,
+    "score": 422,
+    "scoreError": "invalid_result_snapshot",
+    "reason": 422,
+    "reasonError": "invalid_result_snapshot",
+    "rank": 422,
+    "rankError": "invalid_result_snapshot",
+    "label": 422,
+    "labelError": "invalid_result_snapshot",
+    "missing": 422,
+    "missingError": "invalid_result_snapshot",
+    "answers": 422,
+    "answersError": "invalid_result_snapshot",
+    "neutral": 200,
+    "adaptive": 200,
+    "adaptiveNeutral": 200
+  },
+  "replay": {
+    "normal": {
+      "exact": true,
+      "score": 95,
+      "expected": 95
+    },
+    "neutral": {
+      "exact": true
+    },
+    "adaptive": {
+      "exact": true,
+      "score": 46,
+      "expected": 46
+    },
+    "adaptiveNeutral": {
+      "exact": true
+    }
+  },
+  "registry": {
+    "algorithm": "title-rules-v1+rankPrograms-v1",
+    "active": 4,
+    "model_matches": true
+  },
+  "removed": {
+    "adaptive": 404,
+    "adaptiveNeutral": 404
+  },
+  "events": {
+    "access_denied": 2,
+    "revoked": 1,
+    "created": 4,
+    "deleted": 1,
+    "resolved": 4
+  },
+  "erased_payloads": 2,
+  "prior_mismatch": 422,
+  "prior_events": [
+    "created",
+    "resolved"
+  ],
+  "stopped": true,
+  "checks": {
+    "normal": true,
+    "invalid": true,
+    "no_signal": true,
+    "version": true,
+    "erasure": true,
+    "audit": true,
+    "prior_mismatch": true
+  }
+}

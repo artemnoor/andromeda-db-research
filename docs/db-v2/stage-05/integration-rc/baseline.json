@@ -1,0 +1,140 @@
+{
+  "modules": 81,
+  "postgres": 160012,
+  "processes": {
+    "classification": [
+      "0",
+      "20.3"
+    ],
+    "dstu": [
+      "0",
+      "1.3"
+    ],
+    "impact": [
+      "0",
+      "180.1"
+    ],
+    "product-corpus": [
+      "0",
+      "472.5"
+    ],
+    "product-tests": [
+      "0",
+      "764.5"
+    ],
+    "projection": [
+      "0",
+      "24.7"
+    ],
+    "research": [
+      "0",
+      "34.3"
+    ],
+    "verify": [
+      "0",
+      "169.1"
+    ]
+  },
+  "sdk": "0.3.0.dev11",
+  "semantic": {
+    "cases": {
+      "138": {
+        "add_unobserved_teaching_claim": "a5a84ab7270e560528f2e57971738130eeb8eca75f344db42c0a211cd43d1c9b",
+        "decision_revocation": "808145f02f15f74c65e01453229fb9380363fe9690a349ecdb285af5c5603f80",
+        "labor_revision": "5ed2c0191184eac362d2b8c817608adeefcfbd81c1bc0dc31645a4aa3a8e9e39",
+        "one_annotation": "0850b864fd0852ebef1458eb5c4468f48123a8b2477b491d89fc46f13505018f",
+        "real_classification_hierarchy": "9fb9fbd94a9f691953ae4ddb2b990a9eb28ba918014939e9bdc7b76220dfa903",
+        "remove_edition": "4d48d4f6c502798cceceb2407d66cd0c9350b83dcb17299cc5d960f0b66b5492",
+        "remove_plan_item": "0299a42241e4d6fc650de66947f309594a04ba284430c61d9809097c3bcc24ed",
+        "remove_teaching_claim": "8f9a71e09f6a5e3d531de3079e5c2933256bb15a5d0e07e1f7eaaea1065ba910",
+        "replace_labor_document_identity": "c8f4c4c9e6acee5636fcec311b8dbad8075adb8d126301b488d1377bce3b6751",
+        "restore_observed_approved_claim": "d09f06dcef1a5bfcdbce07c477ce23c3973053d835495ca6c728b55cb2098659",
+        "route_option": "76f83ea9988ed381139a4d7d2b5fc2412f3d80024b7dfd7a7beb0d9fed6a379c",
+        "rpd_revision": "0ec1dd56b0645374bf59ac7be21832504a75bcbfba02c91756912a4795e29702"
+      },
+      "162": {
+        "add_unobserved_teaching_claim": "602d90345e6058dc29fc664e6b86744872d578673f2cd1045ce3d3fed5ec64ef",
+        "decision_revocation": "7bf29200972c16a6b00e091b8c6f2b04b5d2a7214c9d3e75434ac5d874f1fa6f",
+        "labor_revision": "477fda8fcffc307b56a90bbdf84c9e3c5d5cf3d3b67b546ee9d1c337bece2781",
+        "one_annotation": "cfb3949abbb08067a43b4563cce34f80d1e8c29e653f43abcbfa4cc73c0df7ef",
+        "real_classification_hierarchy": "2660c99645b0b1957c31de110c99e30a28471e4aba9f89c155bf813ba0eacf6f",
+        "remove_edition": "4a2b72f81f4f7a702ad03360247975ba3b2062de4b43519089e05eb1c6f298df",
+        "remove_plan_item": "18d84a5cea25b45ca6c7afd138e039812551c49f8721977e6eaeb5cf4d789af5",
+        "remove_teaching_claim": "55dd64ecbbe7263f914e675668f935a2fdbe7723428d617f2614e82c74ef2853",
+        "replace_labor_document_identity": "6404ee5999d534657d51b26bad3df9e66ad3ad241ebef2d9cc8fc527e942892f",
+        "restore_observed_approved_claim": "e2b962c92c365ae731f8f9f9d3bae1e3e33c8cd1da2425ffc2f3e05b91b7b596",
+        "route_option": "a3b75efcc2a1f5f5f792665a336adbb10b71160e681f6847b6e577ace684bfcb",
+        "rpd_revision": "56253180dcc97dd8bdde23d3e62b2c393ba27d9e226a6dedd2324da849d32dc6"
+      },
+      "product": {
+        "add_unobserved_teaching_claim": "3f5c1f457825ab284d22e374571905efdfdf5e403faf08ee34577f54cf4bb935",
+        "baseline": "3c9bccc1a86fde6fe9e90a4b04652360cdba049ccd93c5184ed51ab054da6c98",
+        "decision_revocation": "ab6d23dce7079e8023fb76d7c57530ddcf7a69db5ac98dfb8719d0abf87d0312",
+        "labor_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "one_annotation": "9ec94937f0d3965f20e83b6f5fa1719940667c078b7f7519b3a53de6b245a02b",
+        "rebind_revised_sources": "303427a901aa93551cc5e58b7dcf658c6c9e427601c6b68fbfa0c16dc8fc4a28",
+        "remove_edition": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "remove_plan_item": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "remove_teaching_claim": "5648c33e374bf01214ffc4eed903ede3824aeff27b776486df04c280953b9cb9",
+        "replace_labor_document_identity": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restore_before_rpd_revision": "a8e4879080b877366ccf522a23e8e5c5e63ddd8b762e0851640c9d31bb8ecfb4",
+        "restore_observed_approved_claim": "3f5c1f457825ab284d22e374571905efdfdf5e403faf08ee34577f54cf4bb935",
+        "route_option": "303427a901aa93551cc5e58b7dcf658c6c9e427601c6b68fbfa0c16dc8fc4a28",
+        "rpd_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "deliveries": {
+      "bm-ai-plan-2026": "0870fdd7124c5071278cbeab892976bcd464c98ff6f1e6af29f67af301dc7152",
+      "bm-ivt-plan-2026": "f9fcb8760405f7f15d83e76418ba6048b6e20c87ec61bf87e3686d619713ddde",
+      "bm-pe-plan-2026": "066dc54b1bef2b9edb7179f981a9a2ef816d2dec3a97b1f37e8222ca0b9bb06d",
+      "bm-top-plan": "fa6bd64c20865ef223dd3afd7d271692a3112bd66f0ae1fa622b16efb932a05b",
+      "it-ai360-plan": "c2da2d6f32e171ef3f517d72f5d682f84ce055420578101a9a4213655a49f2a5",
+      "nn-chem-plan-2025": "e2ce44bd1c7ca852e28792d671c50e6efc160f0b1c365304d9e75c28f91901f9",
+      "nn-chem-plan-2026": "8e3be674727749cae0a50457a0f81c85867cecc93df9b30cfc56bfe60faf64b5",
+      "nn-is-plan-2024": "4e43edd5fdf0947475b20282cb97eba34523ead0a0642564da706bd9975ba763",
+      "nn-is-plan-2025": "68dd1d546f16db7ca5004577a3a1d1993bbd75099b53e7a8742b3d0d3585dbde",
+      "nn-is-plan-2026": "6cb5c59d1c7e74097a7d629717a38fd4d866eec4110982fe556d042c459fa4c3",
+      "nn-pip-plan-2025": "4658d0d619283a966e9d2df72d2b5a31741730293d0847f4fa056ad62b4e5b50",
+      "nn-pip-plan-2026": "957dc3b0372134d8f476d5ef99cbb213536f80adb0b94c34c858b434c2406870",
+      "nn-rpis-plan-2024": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+      "nn-rpis-plan-2025": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+      "rudn-ai-plan-2026": "b55c7c15c491d2a45fa8f95393680e7dcfa61d343fb96cc486897fe8dea3d048",
+      "rudn-pi-plan-2025": "844009b3b9e6d49b0f33c5e2981baec69f7c81d7c1e555b87f22c2b692d894cb",
+      "tsu-pe-2025": "bd16d9128dea717d34432401be6c71c19f40eb8f7f6ff7bf88ddb7fc2c363698",
+      "tusur-econ-2023": "e84b9877e321d6cb7c5ac10c0cb22fc883b71fe79bb71c0c894e26d8b48ac10d",
+      "tusur-pe-2020": "b55839a81c4dba02b45672b6d68654a2b0d640914aadf1e6d2aff725e45be8c9",
+      "tusur-pe-2021": "551902bb74b0eb4b0c83ac4983639353272f419c916c7bc1a6f296bd5d738303",
+      "tusur-pe-2023": "ae7c71be6e9f34d8731333d2c63cf3e6674d0ef5c8d7afe74e8ae4d0a8270993"
+    },
+    "metrics": {
+      "equal": 302,
+      "incomplete": 94
+    },
+    "path_digest": "487ba4731fd85c56e35efe892c877fc04b1f04f29a278a6609e288fb06d03ca5",
+    "semantic_corpus": "2cb87a415e38ee408b505f872384b6e09237ed6df942022c571b18ad8c531d02"
+  },
+  "tables": 158,
+  "tests": {
+    "product": {
+      "digest": "2565f6e0b84a9742ea8a135da091e7d2275001d62307493b28a58b12a52fb13c",
+      "earlier": 338,
+      "new": [],
+      "retained": 547,
+      "statuses": {
+        "passed": 547
+      },
+      "total": 547
+    },
+    "research": {
+      "digest": "13234a737688d3d8c2565121a308722b4ab1a9ec8c32ff6323fcc8e3a10f0f5c",
+      "earlier": 19,
+      "new": [],
+      "operations": 23,
+      "retained": 37,
+      "statuses": {
+        "passed": 37
+      },
+      "total": 37
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "receipts_sha256": {
+    "setup/installation.json": "c2b11911b93198290780b59fb10fabaf01810d2e88bb6888facb790c0c9dedb2",
+    "results/demo/run.json": "87d653bf84e3c0a6e8623f457f9855e9fc7b59879b40c8ff56f7290742fdd4ed",
+    "results/demo/demo/operations.json": "ae49f4347f51dc382e09809d236bf8f0cf0bdb55e0f14d119c8283c845a13821"
+  },
+  "timestamp_utc": "2026-12-27T11:52:07.16221+03:00",
+  "setup_seconds": 134.35,
+  "demo": {
+    "end": "2026-12-27T08:52:02.3685719Z",
+    "start": "2026-12-27T08:47:37.6636684Z",
+    "exit": 0
+  },
+  "status": "PASS",
+  "operations_seconds": 259.56320209999103,
+  "sdk": "0.4.0rc12",
+  "migration": "0039_taxonomy_guard",
+  "probe": {
+    "pinned": 7,
+    "lf": 7,
+    "digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+    "missing": "rejected",
+    "trailing_space": "rejected",
+    "lone_cr": "rejected"
+  },
+  "product": {
+    "sha": "8b1977070054315c45a3931a9950b8a53b2d00ea",
+    "remote_matches": true,
+    "shallow": false,
+    "fsck_full_exit": 0,
+    "clean": true
+  },
+  "research": {
+    "sha": "3513c683749e8f6efeb1306d5d437b98d17bf2d9",
+    "remote_matches": true,
+    "shallow": false,
+    "fsck_full_exit": 0,
+    "clean": true
+  },
+  "lf_bmstu": 35,
+  "wheel_sha256": "6c78edbb145e28eb8cf844d0a6034be03e6f6a3e7412fb5683ad80eb8d56f178",
+  "browser": {
+    "after": {
+      "checks": 8,
+      "requests": 24,
+      "page_errors": 0,
+      "external": 0
+    },
+    "applicant": {
+      "checks": 22,
+      "requests": 212,
+      "page_errors": 0,
+      "external": 0
+    },
+    "editor": {
+      "checks": 37,
+      "requests": 217,
+      "page_errors": 0,
+      "external": 0
+    },
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "page_errors": 0,
+      "external": 0
+    },
+    "restored": {
+      "external": 0,
+      "requests": 24,
+      "checks": 8,
+      "page_errors": 0
+    }
+  },
+  "programs": 8,
+  "tables": {
+    "resupply": 217,
+    "recovery": 217
+  },
+  "withdrawal_preserved": true,
+  "post_withdrawal": {
+    "detail_404": 120,
+    "evaluation_404": 120,
+    "filtered_absent": 120,
+    "unauthenticated_reason_401": 120
+  },
+  "warm_http": {
+    "errors": 0,
+    "unique_requests": 840
+  },
+  "postgres_starts_observed": 3,
+  "postgres_pids_alive": 0,
+  "temporary_clusters_removed": true,
+  "active_ports": [],
+  "total_browser_checks": 80,
+  "browser_trace": {
+    "total": 486,
+    "statuses": {
+      "200": 477,
+      "403": 1,
+      "409": 3,
+      "404": 5
+    },
+    "all_db2_no_store": true,
+    "all_200_linked": true
+  }
+}

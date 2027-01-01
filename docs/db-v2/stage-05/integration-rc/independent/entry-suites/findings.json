@@ -1,0 +1,109 @@
+{
+  "scope": "A, D. Historical evidence and candidate collection only",
+  "input_product": "a7c11392fc5bf749ede102a0c50358064ba52855",
+  "input_research": "89aa2d6c0d955b144af1f7aa093f6ac66b819217",
+  "candidate_worktree_head": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "input_tests": {
+    "product": {
+      "count": 547,
+      "sha256": "2565f6e0b84a9742ea8a135da091e7d2275001d62307493b28a58b12a52fb13c"
+    },
+    "research": {
+      "count": 37,
+      "sha256": "13234a737688d3d8c2565121a308722b4ab1a9ec8c32ff6323fcc8e3a10f0f5c"
+    }
+  },
+  "earlier": {
+    "product": 338,
+    "research": [
+      19,
+      23
+    ],
+    "adm_final_product": 545,
+    "adm_only": 142
+  },
+  "candidate_collect_only": {
+    "wheel_sha256": "f09fc262c2746062594145d8c398d459c33ba68b6ea931ea22ae7de2d6a08709",
+    "pytest": [
+      "8.4.2",
+      "9.2.0"
+    ],
+    "modules": 90,
+    "functions": 502,
+    "tests": 831,
+    "sha256": "8798ff08c793f6bf3075442133ef93564cb0a9313f30ba52b6f0fdcceb2107d3",
+    "executed": false
+  },
+  "evidence": [
+    {
+      "run": "b0",
+      "product": {
+        "passed": 547
+      },
+      "research": {
+        "passed": 37
+      },
+      "tables": 158
+    },
+    {
+      "run": "pre-reg21",
+      "product": {
+        "passed": 776,
+        "failure": 2,
+        "error": 16
+      },
+      "research": {
+        "error": 1
+      },
+      "tables": 215
+    },
+    {
+      "run": "pre-reg22",
+      "product": {
+        "passed": 795
+      },
+      "research": {
+        "passed": 37
+      },
+      "tables": 215
+    }
+  ],
+  "observations_at_review": [
+    {
+      "id": "A1",
+      "risk": "Same new test can disappear in both orders",
+      "evidence": "reconcile.py summary, identities.json",
+      "recommendation": "Require exact candidate set in both orders"
+    },
+    {
+      "id": "A2",
+      "risk": "Historical wheel-only PostgreSQL checks outside both suite roots",
+      "evidence": "05-02-final-adm/evidence/wheel-package.xml",
+      "missing": [
+        "tests.test_postgres_projection::test_bad_proposed_identity_is_rejected_by_postgresql[0-True]",
+        "tests.test_postgres_projection::test_bad_proposed_identity_is_rejected_by_postgresql[2-None]"
+      ]
+    },
+    {
+      "id": "D1",
+      "risk": "Product projection baseline digests not required",
+      "evidence": "reconcile.py summary, product_projection_acceptance.py lines 82–98",
+      "matches": 14
+    },
+    {
+      "id": "B1",
+      "risk": "No minimum blind sample required by summary",
+      "evidence": "reconcile.py summary, audit.py check_blind",
+      "actual_sample": 142
+    }
+  ],
+  "stress": {
+    "deliveries": 21,
+    "rollback": 21,
+    "org_restart": 6,
+    "parallel_replays_per_delivery": 2,
+    "comparisons_per_candidate_run": 27,
+    "table_names_agree": true
+  },
+  "final_acceptance": false
+}

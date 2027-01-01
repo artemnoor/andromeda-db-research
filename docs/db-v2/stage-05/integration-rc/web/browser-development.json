@@ -1,0 +1,254 @@
+{
+  "scope": "Local development runs, not clean-clone acceptance. Demo preceded the release proof and history revalidation update. The two full data runs have no editorial actions.",
+  "runs": [
+    {
+      "checks": [
+        "polytechnic-search",
+        "polytechnic-admission",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "demo",
+      "mode": "spb",
+      "status": {
+        "200": 4
+      },
+      "releases": [
+        "7ca885e4-9e52-4845-b2ab-1e0b59ca93bc"
+      ]
+    },
+    {
+      "checks": [
+        "home",
+        "search",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "demo",
+      "mode": "readonly",
+      "status": {
+        "200": 119
+      },
+      "releases": [
+        "7ca885e4-9e52-4845-b2ab-1e0b59ca93bc",
+        "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1"
+      ]
+    },
+    {
+      "checks": [
+        "home",
+        "search",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "reviewer-denied",
+        "editor-publication",
+        "privileged-history",
+        "historical-choice",
+        "revocation",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "demo",
+      "mode": "editor",
+      "status": {
+        "200": 126,
+        "403": 1,
+        "404": 1
+      },
+      "releases": [
+        "50cdc1db-9078-4e93-9d78-66239ade8594",
+        "7ca885e4-9e52-4845-b2ab-1e0b59ca93bc",
+        "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+        "c9849d96-83a2-4598-be32-0ed0030a6613"
+      ]
+    },
+    {
+      "checks": [
+        "home",
+        "search",
+        "choices",
+        "post-restore",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "demo",
+      "mode": "readonly after",
+      "status": {
+        "200": 17,
+        "404": 1
+      },
+      "releases": [
+        "50cdc1db-9078-4e93-9d78-66239ade8594"
+      ]
+    },
+    {
+      "checks": [
+        "home",
+        "search",
+        "choices",
+        "comparison",
+        "bmstu",
+        "bmstu-program",
+        "profile-load",
+        "profile-answers",
+        "profile-save",
+        "profile-resolve",
+        "compare-recommendations",
+        "return-to-cohort",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "full",
+      "mode": "readonly full",
+      "status": {
+        "200": 118
+      },
+      "releases": [
+        "4d99129c-9581-462e-9f71-7192d3f841aa",
+        "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1"
+      ],
+      "elapsedMs": 13684,
+      "timingsMs": {
+        "home": 776,
+        "search": 2981,
+        "choices": 762,
+        "comparison": 858,
+        "bmstu": 947,
+        "bmstu-program": 3013,
+        "profile-load": 1031,
+        "profile-answers": 474,
+        "profile-save": 134,
+        "profile-resolve": 528,
+        "compare-recommendations": 1426,
+        "return-to-cohort": 450,
+        "trace": 1
+      }
+    },
+    {
+      "checks": [
+        "polytechnic-search",
+        "polytechnic-admission",
+        "polytechnic-distinct-variants",
+        "all-organizations",
+        "mobile-bm-ai-2025",
+        "mobile-bm-ai-2026",
+        "mobile-bm-ivt-2023",
+        "mobile-bm-ivt-2024",
+        "mobile-bm-ivt-2025",
+        "mobile-bm-pe-2023",
+        "mobile-bm-pe-2024",
+        "mobile-bm-pe-2025",
+        "mobile-bm-pe-2026",
+        "mobile-bm-top-2025",
+        "mobile-it-ai360-2026",
+        "mobile-it-ai360-unknown",
+        "mobile-nn-chem-2025",
+        "mobile-nn-chem-2026",
+        "mobile-nn-is-2024",
+        "mobile-nn-is-2025",
+        "mobile-nn-is-2026",
+        "mobile-nn-pip-2025",
+        "mobile-nn-pip-2026",
+        "mobile-nn-rpis-2024",
+        "mobile-nn-rpis-2025",
+        "mobile-rudn-ai-2026",
+        "mobile-rudn-pi-2025",
+        "mobile-rudn-pi-2026",
+        "mobile-spb-online-2026",
+        "mobile-spb-se-2025",
+        "mobile-spb-se-2026",
+        "mobile-spb-spo-2026",
+        "mobile-spb-vo-2026",
+        "mobile-tsu-pe-2025",
+        "mobile-tsu-se-ru-2026",
+        "mobile-tusur-econ-2023",
+        "mobile-tusur-pe-2020",
+        "mobile-tusur-pe-2021",
+        "mobile-tusur-pe-2023",
+        "mobile-tusur-se-2026",
+        "trace"
+      ],
+      "forbidden": 0,
+      "pageErrors": 0,
+      "result": "PASS",
+      "dataset": "full",
+      "mode": "spb full",
+      "status": {
+        "200": 82
+      },
+      "releases": [
+        "4d99129c-9581-462e-9f71-7192d3f841aa"
+      ],
+      "elapsedMs": 34129,
+      "timingsMs": {
+        "polytechnic-search": 846,
+        "polytechnic-admission": 266,
+        "polytechnic-distinct-variants": 961,
+        "all-organizations": 278,
+        "mobile-bm-ai-2025": 647,
+        "mobile-bm-ai-2026": 614,
+        "mobile-bm-ivt-2023": 693,
+        "mobile-bm-ivt-2024": 641,
+        "mobile-bm-ivt-2025": 634,
+        "mobile-bm-pe-2023": 636,
+        "mobile-bm-pe-2024": 616,
+        "mobile-bm-pe-2025": 632,
+        "mobile-bm-pe-2026": 642,
+        "mobile-bm-top-2025": 665,
+        "mobile-it-ai360-2026": 633,
+        "mobile-it-ai360-unknown": 584,
+        "mobile-nn-chem-2025": 637,
+        "mobile-nn-chem-2026": 660,
+        "mobile-nn-is-2024": 637,
+        "mobile-nn-is-2025": 1237,
+        "mobile-nn-is-2026": 1165,
+        "mobile-nn-pip-2025": 1080,
+        "mobile-nn-pip-2026": 1049,
+        "mobile-nn-rpis-2024": 1631,
+        "mobile-nn-rpis-2025": 1668,
+        "mobile-rudn-ai-2026": 1805,
+        "mobile-rudn-pi-2025": 1577,
+        "mobile-rudn-pi-2026": 889,
+        "mobile-spb-online-2026": 1082,
+        "mobile-spb-se-2025": 760,
+        "mobile-spb-se-2026": 777,
+        "mobile-spb-spo-2026": 841,
+        "mobile-spb-vo-2026": 1084,
+        "mobile-tsu-pe-2025": 981,
+        "mobile-tsu-se-ru-2026": 803,
+        "mobile-tusur-econ-2023": 812,
+        "mobile-tusur-pe-2020": 792,
+        "mobile-tusur-pe-2021": 707,
+        "mobile-tusur-pe-2023": 640,
+        "mobile-tusur-se-2026": 637,
+        "trace": 0
+      }
+    }
+  ]
+}

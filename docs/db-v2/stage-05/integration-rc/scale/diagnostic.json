@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "profile": "synthetic",
+  "universities": 2,
+  "sdk": "0.4.0rc1",
+  "migration": "0026_compat",
+  "postgres": "16.12",
+  "counts": {
+    "portal.card": 304,
+    "portal.exam": 912,
+    "cur.document": 1102,
+    "cur.edition": 304,
+    "cur.element": 28330,
+    "cur.choice_group": 1216,
+    "cur.occurrence": 2432,
+    "portal.plan_projection": 304
+  },
+  "audit_seconds": 0.081,
+  "seed_sha256": "a3b84ebdb03d5eaca76fa8e435811439d7c175bce914f28b552a8ab8a1f08959",
+  "database_bytes": {
+    "empty": 19192855,
+    "loaded": 53943319,
+    "final": 54058007,
+    "increment_per_program": 114311
+  },
+  "wal_bytes": {
+    "import": 47125288,
+    "mixed_and_audit": 301064
+  },
+  "import_seconds": 17.376,
+  "import_ms_per_program": 57.159,
+  "import_stages": {
+    "bind": {
+      "n": 2,
+      "total_ms": 4443.303,
+      "max_ms": 2253.752,
+      "p50_ms": 2189.551
+    },
+    "plans": {
+      "n": 2,
+      "total_ms": 8182.755,
+      "max_ms": 4132.655,
+      "p50_ms": 4050.1
+    },
+    "stage": {
+      "n": 2,
+      "total_ms": 1040.676,
+      "max_ms": 558.195,
+      "p50_ms": 482.481
+    },
+    "review": {
+      "n": 2,
+      "total_ms": 231.063,
+      "max_ms": 149.044,
+      "p50_ms": 82.019
+    },
+    "install": {
+      "n": 2,
+      "total_ms": 2434.468,
+      "max_ms": 1370.189,
+      "p50_ms": 1064.279
+    }
+  },
+  "curriculum_projection": {
+    "n": 2,
+    "total_ms": 26.438,
+    "max_ms": 20.855,
+    "p50_ms": 5.583
+  },
+  "recomputed_pairs": 2,
+  "parallel": {
+    "operations": {
+      "search": {
+        "n": 100,
+        "total_ms": 2620.735,
+        "max_ms": 121.769,
+        "p50_ms": 25.849,
+        "p95_ms": 31.905,
+        "p99_ms": 36.684
+      },
+      "card": {
+        "n": 100,
+        "total_ms": 1264.743,
+        "max_ms": 80.695,
+        "p50_ms": 12.02,
+        "p95_ms": 20.851,
+        "p99_ms": 44.482
+      },
+      "publish": {
+        "n": 100,
+        "total_ms": 2411.708,
+        "max_ms": 175.734,
+        "p50_ms": 21.17,
+        "p95_ms": 36.209,
+        "p99_ms": 58.138
+      }
+    },
+    "wall_seconds": 3.968,
+    "reads_overlapping_write": 196,
+    "errors": 0,
+    "seen_releases": 100,
+    "old_locator": "row 1",
+    "new_locator": "Sheet 100",
+    "history": "PASS"
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "installation": {
+    "schema": 1,
+    "branch": "codex/db2-integration-rc",
+    "base_branch": "codex/stage-05-3-2-implementation",
+    "repositories": {
+      "andromeda": {
+        "sha": "f97741b9005de65b7619ad95d8597e281f1d1d9c",
+        "origin": "https://github.com/artemnoor/andromeda.git",
+        "base": "a7c11392fc5bf749ede102a0c50358064ba52855",
+        "main": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+        "previous_heads": 11,
+        "previous_heads_changed": 0,
+        "source_heads_sha256": "3eda169538ba42c72edb7da3f603dd423b09b5af0bd8f43320846016dd1ff0d2",
+        "new_commits": 64,
+        "tree": "b6de5826724f257a49291856a533dfff5de7e7d4",
+        "tracked": {
+          "records": 1189,
+          "sha256": "56ec4126a6a7387dbcf994487ec8146468fc4fdcba59c8f24974593c46d193f2"
+        },
+        "shallow": false,
+        "alternates": false,
+        "clean": true
+      },
+      "andromeda-db-research": {
+        "sha": "217f91eac0d9d49d146785510f77647cf978863c",
+        "origin": "https://github.com/artemnoor/andromeda-db-research.git",
+        "base": "89aa2d6c0d955b144af1f7aa093f6ac66b819217",
+        "main": "7b8a6a3481c65674d7944c58c981c9bf53bad5ea",
+        "previous_heads": 21,
+        "previous_heads_changed": 0,
+        "source_heads_sha256": "8b0a4363357f7b61fba6bdb34d210e676cec47b71fbe1df2a1ab15ebae8c9d55",
+        "new_commits": 33,
+        "tree": "db5c66c2e970e3471368fee4d90bb7e37bc7401d",
+        "tracked": {
+          "records": 2790,
+          "sha256": "32cccbdda2d7336c7fd052dc1477945f446580abc460701aaf3c28221e27fea8"
+        },
+        "shallow": false,
+        "alternates": false,
+        "clean": true,
+        "excluded_from_report_proof": [
+          "docs/db-v2/PROJECT_STATE.md",
+          "docs/db-v2/DECISIONS.md",
+          "docs/db-v2/OPEN_QUESTIONS.md",
+          "docs/db-v2/stage-05/PROGRESS.md",
+          "docs/db-v2/stage-05/integration-rc/acceptance.csv",
+          "docs/db-v2/stage-05/integration-rc/REPORT.md",
+          "docs/db-v2/stage-05/integration-rc/final/"
+        ],
+        "frozen_inputs": {
+          "records": 2785,
+          "sha256": "f90be5b729d5f36f08b2a92293f1fed4e900f7e373fd0df4e1cccbe6501396f5"
+        }
+      }
+    },
+    "installation": {
+      "node": "v22.13.0",
+      "npm": "10.9.2",
+      "npm_lock_sha256": "4bc41e6d11018f21f15193b40e683a3b96f97b016011c2195c07ba844854226b",
+      "postgres": "postgres (PostgreSQL) 16.12",
+      "product": "f97741b9005de65b7619ad95d8597e281f1d1d9c",
+      "research": "217f91eac0d9d49d146785510f77647cf978863c",
+      "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+      "sdk": "0.4.0rc11",
+      "seconds": 71.533,
+      "steps": {
+        "check": 0.43,
+        "chromium": 0.789,
+        "contracts": 13.17,
+        "install": 0.775,
+        "installed": 0.095,
+        "lab": 0.074,
+        "node": 0.028,
+        "npm": 0.375,
+        "oracle": 2.572,
+        "oracle-check": 0.324,
+        "oracle-sdk": 0.513,
+        "postgres": 0.024,
+        "product": 0.038,
+        "research": 0.063,
+        "server": 8.849,
+        "uv": 0.024,
+        "web": 29.301,
+        "wheel": 13.045
+      },
+      "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+      "uv_lock_sha256": "2a988ab53c6f780863cbcb74876c48d70975d78fe837e30b79ae6c13a0bc166c",
+      "wheel": {
+        "builds": 2,
+        "bytes": 3052717,
+        "package_files": 224,
+        "sha256": "9a8168861ab7c86323743bcc976bec340385b2e387e5cb3a05cc4adcaa77cb57",
+        "tooling": {
+          "packaging": "26.3",
+          "setuptools": "80.9.0",
+          "wheel": "0.46.3"
+        },
+        "wheel": "andromeda_db2-0.4.0rc11-py3-none-any.whl"
+      }
+    },
+    "installation_sha256": "e0992e687790cc1bef39e5c1839b6c42ca02397c6a7f4cab7a28d64ffc013b46",
+    "sdk_package": {
+      "head": "0037_evidence_order",
+      "revisions": 37,
+      "sha256_by_path": "ca82450d8e7dd1049664ca9fc8f6540e0b4e270fbeb76236efa89bfab6c1c1ec",
+      "source_files": 224,
+      "environments_verified": 2
+    },
+    "expected": {
+      "tests": 1141,
+      "modules": 103,
+      "original": 547,
+      "original_modules": 81,
+      "research": 37,
+      "ordered_list_sha256": "2669f30c0af6046c33db2acda04d8ca51b92665fcdfe6762afa85b0c5ca7827b"
+    },
+    "ci": {
+      "run": 52064451039,
+      "status": "PASS",
+      "web": {
+        "job": 160984740707,
+        "suites": 40,
+        "passed": 338
+      },
+      "server": {
+        "job": 160984740380,
+        "passed": 371,
+        "skipped": 4,
+        "deselected": 37,
+        "warning": 1
+      },
+      "research_runs_found": 0
+    }
+  },
+  "run_sha256": "b543fe1bb3fe896b8305212bcc693a5662a69d4de30cdf0b4a632e3c869b3791",
+  "demo": {
+    "operation_sha256": "8aa61456dcf600b72578a8239fc2703033d71142693dbf580cb9442ea20fc4cc",
+    "seconds": 223.79053769999882,
+    "browser": {
+      "checks": 71,
+      "requests": 465
+    },
+    "warm_http": {
+      "errors": 0,
+      "operations": {
+        "card": {
+          "first_ms": 22.987,
+          "n": 120,
+          "p50_ms": 4.683,
+          "p95_ms": 7.432,
+          "p99_ms": 12.366,
+          "sha256": "4166e3ba1a5eb9372cea39feba92e0713b110afabc02aae25c156525ecff4515"
+        },
+        "compare": {
+          "first_ms": 8.379,
+          "n": 120,
+          "p50_ms": 7.682,
+          "p95_ms": 12.328,
+          "p99_ms": 16.274,
+          "sha256": "e3ed8378852d6228a8d92b0d69f76d4bfde8aa34e02678d4192a80faa71601f0"
+        },
+        "route": {
+          "first_ms": 4.899,
+          "n": 120,
+          "p50_ms": 4.739,
+          "p95_ms": 8.594,
+          "p99_ms": 10.031,
+          "sha256": "2bfd0c476d0fffccfc8752fb4b4b0514b91d590d86ac577031e8f4d9a1e4d107"
+        },
+        "search": {
+          "first_ms": 6.195,
+          "n": 120,
+          "p50_ms": 4.082,
+          "p95_ms": 6.195,
+          "p99_ms": 9.601,
+          "sha256": "b04300582a81fab921d2b992a7cda15c99b5cc8c46334b90e11393008b59d69d"
+        },
+        "v1_release": {
+          "first_ms": 3.093,
+          "n": 120,
+          "p50_ms": 2.375,
+          "p95_ms": 3.866,
+          "p99_ms": 5.488,
+          "sha256": "1e408777fe11b19521e8912e2cefdc051ce3db7f82bb33069093c17ddc2fe22f"
+        },
+        "v1_search": {
+          "first_ms": 7.77,
+          "n": 120,
+          "p50_ms": 7.569,
+          "p95_ms": 11.156,
+          "p99_ms": 14.556,
+          "sha256": "ed8a8b24496c0b2dc30176bec1bb7ca3b1d0989d52a0ea07bb12f89698d6a1a1"
+        }
+      },
+      "releases": {
+        "v1": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+        "v2": "8b551c94-bfe2-459e-8fd2-201f7838afbe"
+      },
+      "samples_per_operation": 120,
+      "unique_requests": 840
+    },
+    "restored_tables": 217,
+    "verified_seconds_to_answers": 21.003924800024834
+  },
+  "scope": "Installed H11 independent demo. Stopped the HTTP series after the first checkpoint. No aggregate or SQL run. Evidence from this pair is excluded from subsequent acceptance.",
+  "http": {
+    "sha256": {
+      "plan.json": "0167bbd1827c1c417803b56abd612730eef29da6ca48f94662bc9d46d2255f04",
+      "requests.csv.gz": "e25593bfb3f85767209c2c92a951925d597c0cbc6765e72e98e9efa7b8f26601",
+      "resources.json.gz": "f56b34bc0de0d186a12c4ccc7724dbb11ca0a64f69ebdc9e6c1974ac01b1f4e2",
+      "result.json": "8f5e8f8f2edf34d601ac71e64842ccc2947174acc7dc34e6ca575e576435e5ce"
+    },
+    "cell": "r1-u1-q20",
+    "integrity": true,
+    "errors": 0,
+    "warmup": 12000,
+    "window": 6000
+  },
+  "review": [
+    {
+      "file": "requirements/review.md",
+      "input_sha256": "491007ef4adaf15b1f43575e1cd7ac1349f92597a8f6143aafb49a9ee47c83b5",
+      "sha256_lf": "36e5d3728b8d864030f16e2ee35453f5fd6b6f43c9bbe94ba21bb7c49c0fba56"
+    },
+    {
+      "file": "requirements/coordinates.csv",
+      "input_sha256": "eae6af456397caadaac48a30c674fe3b726553e12dd097997d519f55664a0aa9",
+      "sha256_lf": "5b1392ee59b120c16294c5fcd4b413a50ad3d1a3bfae9491352b868d7b72cbb0"
+    },
+    {
+      "file": "app/review.md",
+      "input_sha256": "5569dd18bcbffe277d5a7640d2d2f351b62576c75e6b3828438741d69f2307f7",
+      "sha256_lf": "04f904503195821b371bff8942782dc2cdcc1de98eb950c4ffb687cc533e1824"
+    },
+    {
+      "file": "installation/independent.md",
+      "input_sha256": "46e550db5ddc2427e9d1d3e8d5b92d5bdbe10ec5f723e51674a53127ba8a625b",
+      "sha256_lf": "dc8cf406d0c72937ad5def28aded4e58ea32c80fd09892081897a73d13a52d9a"
+    },
+    {
+      "file": "installation/independent.json",
+      "input_sha256": "1b45d779878d588b14be794756212775872c775203786fd6ee896561379467ed",
+      "sha256_lf": "58d53c64b39de8dff0f86f76921cf1384c7b5ae083d64319bd23858ca7856501"
+    }
+  ],
+  "original": {
+    "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "edition": "nn-rpis-plan-2025",
+    "worksheet": "План",
+    "verified_column": "B",
+    "titles": "C, 8 options",
+    "from_row": 62,
+    "to_row": 72,
+    "covered_by_previous_example": 9,
+    "verified": 11
+  },
+  "reproduction": {
+    "rc11": {
+      "sha256": "59f035a87d909a62ebc1d86a8d73fc77ffcdbe7da82dced2662e30010139fa0c",
+      "witness": {
+        "id": "nn-rpis-2025",
+        "external": 3,
+        "page_errors": 0,
+        "requests": [
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "bbd17f5c-e92f-4893-949c-5332ffcc85d9",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "0512cbce-7d9b-420f-91cc-108d5d727ee4",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "bbd17f5c-e92f-4893-949c-5332ffcc85d9",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "47bcd5be-2982-416a-b93d-dcb53cd2ddf3",
+            "noStore": true
+          },
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025/revoke",
+            "code": 200,
+            "mode": "db2",
+            "release": "a3ec70be-744d-4058-b2d7-cbfc4ec85c37",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "861ab712-2992-42f7-abf5-fcb016636f7e",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+            "code": 409,
+            "mode": "db2",
+            "request": "24887f39-d7e2-480b-83d2-cbf76630176b",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "de5a5651-9360-4ec3-9590-f0d9b4c4571f",
+            "noStore": true
+          }
+        ],
+        "initial": "bbd17f5c-e92f-4893-949c-5332ffcc85d9",
+        "initialGrounds": 1,
+        "withdrawal": "a3ec70be-744d-4058-b2d7-cbfc4ec85c37",
+        "conflict": 409,
+        "beforeReset": {
+          "cards": 1,
+          "grounds": 0,
+          "buttons": 1
+        },
+        "afterReset": {
+          "cards": 1,
+          "grounds": 1,
+          "buttons": 1
+        },
+        "reload": {
+          "cards": 0,
+          "grounds": 0
+        },
+        "status": "FAIL"
+      }
+    },
+    "fix-a": {
+      "sha256": "fa0966d871453b7c232ae60fda3e3581c47193deebf4f93be97e2eebca666a3e",
+      "witness": {
+        "id": "nn-rpis-2025",
+        "external": 3,
+        "page_errors": 0,
+        "requests": [
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "9c52dca0-3a46-4510-b885-c60109359475",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "5dbb91af-209c-4f0b-ba41-d83354d23af9",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "9c52dca0-3a46-4510-b885-c60109359475",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "c8cccf78-8488-46ae-87d5-587891a5a10b",
+            "noStore": true
+          },
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025/revoke",
+            "code": 200,
+            "mode": "db2",
+            "release": "f8e9c687-31b9-47fd-af9a-6a64afa3fcda",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "c439be06-65cc-49a5-ad84-f69d34bd8b01",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+            "code": 409,
+            "mode": "db2",
+            "request": "cb2fb1d2-7606-4ef0-a4cb-ebc84a443fe4",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "5414a1be-e94b-49a3-ab4f-fd671bb1d083",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "50e7d9c1-6f51-4ad5-99df-e007a58f80c3",
+            "noStore": true
+          }
+        ],
+        "initial": "9c52dca0-3a46-4510-b885-c60109359475",
+        "initialGrounds": 1,
+        "withdrawal": "f8e9c687-31b9-47fd-af9a-6a64afa3fcda",
+        "conflict": 409,
+        "beforeReset": {
+          "cards": 0,
+          "grounds": 0,
+          "buttons": 0
+        },
+        "afterReset": {
+          "cards": 0,
+          "grounds": 0,
+          "buttons": 0
+        },
+        "reload": {
+          "cards": 0,
+          "grounds": 0
+        },
+        "status": "FAIL"
+      }
+    },
+    "rc11-b": {
+      "sha256": "e612e549d9414198b4dcfa29d41f5610b336e5d34e9f1e3d8ef74c3040aff78c",
+      "witness": {
+        "id": "nn-rpis-2025",
+        "external": 0,
+        "site_text_requests": 3,
+        "page_errors": 0,
+        "requests": [
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "eb4cbc68-fb56-434f-ac7a-78d9d27b28e2",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "c6e0aac9-7eea-4e88-a9f8-c8a55dcaae31",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "eb4cbc68-fb56-434f-ac7a-78d9d27b28e2",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "42635cff-728a-4a24-bbce-12cd21ee8c34",
+            "noStore": true
+          },
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025/revoke",
+            "code": 200,
+            "mode": "db2",
+            "release": "874cd2f7-471b-45f0-9e48-30dcdb6b8244",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "daddc993-620e-4f5f-98de-60161510cfe8",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+            "code": 409,
+            "mode": "db2",
+            "request": "7944ee47-e0e3-49b1-949d-0e6d8e101b78",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "680ca096-d8a3-462c-af79-41e67d374fb4",
+            "noStore": true
+          }
+        ],
+        "initial": "eb4cbc68-fb56-434f-ac7a-78d9d27b28e2",
+        "initialGrounds": 1,
+        "withdrawal": "874cd2f7-471b-45f0-9e48-30dcdb6b8244",
+        "conflict": 409,
+        "beforeReset": {
+          "cards": 1,
+          "grounds": 0,
+          "buttons": 1
+        },
+        "afterReset": {
+          "cards": 1,
+          "grounds": 1,
+          "buttons": 1
+        },
+        "reload": {
+          "cards": 0,
+          "grounds": 0
+        },
+        "status": "FAIL"
+      }
+    },
+    "fix-b": {
+      "sha256": "d75ee981849f5b6361080ccbba855f04e37e5799f906793e4927347f458a3b15",
+      "witness": {
+        "id": "nn-rpis-2025",
+        "external": 0,
+        "site_text_requests": 3,
+        "page_errors": 0,
+        "requests": [
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "e6a638ea-1026-4808-a3d2-bfe6864a7e5c",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "637a3e58-27fe-47d8-bb80-f611b4515c9b",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 200,
+            "mode": "db2",
+            "release": "e6a638ea-1026-4808-a3d2-bfe6864a7e5c",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "713452b5-d2f9-4390-b376-f79cbb9e5d58",
+            "noStore": true
+          },
+          {
+            "role": "editor",
+            "path": "/api/v2/programs/nn-rpis-2025/revoke",
+            "code": 200,
+            "mode": "db2",
+            "release": "95f9d6de-44fb-4214-be24-a6b6216836ea",
+            "source": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+            "request": "1f8edeba-fd4b-4eb4-ac87-34cb4bc04e48",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025/evaluate",
+            "code": 409,
+            "mode": "db2",
+            "request": "f9f95978-365b-483a-bf59-2ea3c0026b4f",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "c7fe36aa-b50f-4ada-85d8-02387f6aab4d",
+            "noStore": true
+          },
+          {
+            "role": "applicant",
+            "path": "/api/v2/programs/nn-rpis-2025",
+            "code": 404,
+            "mode": "db2",
+            "request": "ef6c1933-aa97-4bdc-92c8-d68917eeb5c3",
+            "noStore": true
+          }
+        ],
+        "initial": "e6a638ea-1026-4808-a3d2-bfe6864a7e5c",
+        "initialGrounds": 1,
+        "withdrawal": "95f9d6de-44fb-4214-be24-a6b6216836ea",
+        "conflict": 409,
+        "beforeReset": {
+          "cards": 0,
+          "grounds": 0,
+          "buttons": 0
+        },
+        "afterReset": {
+          "cards": 0,
+          "grounds": 0,
+          "buttons": 0
+        },
+        "reload": {
+          "cards": 0,
+          "grounds": 0
+        },
+        "status": "PASS"
+      }
+    }
+  },
+  "runner_note": "The first probe denied all /data/ routes, including three local site text requests. The repeat allowed only /data/site-content.json on the sandbox origin. The application still had to ignore unmarked site text and receive all catalog data from the API."
+}

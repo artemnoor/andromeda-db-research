@@ -1,0 +1,41 @@
+kind = "ext_intake_estimate"
+version = 1
+channel = "intake_estimates"
+
+[fields.agreement]
+type = "reference"
+target = "joint_agreement"
+evidence = "row"
+
+[fields.intake]
+type = "reference"
+target = "implementation"
+evidence = "row"
+
+[fields.unit]
+type = "enum"
+values = ["students"]
+
+[fields.meaning]
+type = "enum"
+values = ["planned_estimate"]
+
+[fields.ceiling_per_intake]
+type = "integer"
+min = 1
+
+[fields.programme_self]
+type = "integer"
+min = 0
+
+[fields.programme_emjmd]
+type = "integer"
+min = 0
+
+[fields.partner_self]
+type = "integer"
+min = 0
+
+[fields.partner_emjmd]
+type = "integer"
+min = 0

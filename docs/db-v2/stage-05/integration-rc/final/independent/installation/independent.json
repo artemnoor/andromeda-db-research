@@ -1,0 +1,91 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "node": "v22.13.0",
+  "npm": "10.9.2",
+  "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+  "postgres": "postgres (PostgreSQL) 16.12",
+  "branch": "codex/db2-integration-rc",
+  "python": "3.11.9",
+  "powershell": "7.7.0",
+  "git": "2.45.1.windows.1",
+  "wheel_sha256": "ed5575ba12a61c9b6b1e7b79c50ed2bc45b568b6ff1d33a46926eff901b99889",
+  "wheel_builds": 2,
+  "receipt_sha256": {
+    "installation.json": "d474e183b6ec75f76a8fdb2e4c89fe2bf063543367c4fd3e8e9a4da746e12ea0",
+    "run.json": "e4d033bc0095027456f884f42d25cb6d48c6203cb51264d696bf0e6e7dd9817a",
+    "operations.json": "a1abc11535567b117b8146a270066be7e9d15f6a64d774d77399693eea0c460c"
+  },
+  "revision": "0042_result_seal",
+  "status": "PASS",
+  "mode": "demo",
+  "install_seconds": 84.845,
+  "operations_seconds": 272.61906779999845,
+  "cards": 8,
+  "subjects": 36,
+  "warm_http_unique": 840,
+  "git_checks": [
+    "full clones",
+    "HEAD = ls-remote",
+    "git fsck --full",
+    "clean before and after"
+  ],
+  "browser": {
+    "after": {
+      "checks": 8,
+      "requests": 23,
+      "page_errors": 0,
+      "forbidden": 0
+    },
+    "applicant": {
+      "checks": 22,
+      "requests": 212,
+      "page_errors": 0,
+      "forbidden": 0
+    },
+    "editor": {
+      "checks": 37,
+      "requests": 217,
+      "page_errors": 0,
+      "forbidden": 0
+    },
+    "restored": {
+      "checks": 8,
+      "requests": 23,
+      "page_errors": 0,
+      "forbidden": 0
+    },
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "page_errors": 0,
+      "forbidden": 0
+    }
+  },
+  "withdrawal_consistent_after_restart_and_recovery": true,
+  "run_seconds": 278.197,
+  "exit_codes": {
+    "setup": 0,
+    "demo": 0
+  },
+  "tables_verified": 218,
+  "share_reconciliation": {
+    "changed": 0,
+    "matched": 2,
+    "reopened": true
+  },
+  "browser_checks": 80,
+  "browser_requests": 484,
+  "cleanup": {
+    "listeners_remaining": 0,
+    "lab_processes_remaining": 0,
+    "ports_checked": [
+      4181,
+      8181,
+      55456,
+      57040
+    ]
+  },
+  "scope": "Local demo only. No full regression, load matrix or production tests."
+}

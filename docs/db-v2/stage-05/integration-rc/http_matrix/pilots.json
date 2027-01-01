@@ -1,0 +1,1343 @@
+{
+  "cells": {
+    "114": {
+      "files": {
+        "requests.csv.gz": "9b10ef0bcfc6a335cabee76f1da6caf37cd696380282a763c6497165e25a2149",
+        "resources.json.gz": "4a580fd8e2db2a2fd71fc39a13761a46deb474fe3dfa03fdd0b0e5ffc762b094",
+        "summary.json": "cf5aac1e1bf9c7114975b472e76d517c8cc602f99a366a94ce79a8440ed9206e"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 7.084,
+            "p95_ms": 18.93,
+            "p99_ms": 44.061,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 9.337,
+            "p95_ms": 20.852,
+            "p99_ms": 43.796,
+            "retried_pairs": 0,
+            "served": 0.9998888888888889
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 14.293,
+            "p95_ms": 32.957,
+            "p99_ms": 64.97,
+            "retried_pairs": 1,
+            "served": 0.9998888888888889
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 8.87,
+            "p95_ms": 20.97,
+            "p99_ms": 46.596,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          }
+        },
+        "completed_in_window": 44996,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00487969996175,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 45000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 5.963,
+            "p95_ms": 8.646,
+            "p99_ms": 42.883,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 7.549,
+            "p95_ms": 10.76,
+            "p99_ms": 31.95,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 11.414,
+            "p95_ms": 16.895,
+            "p99_ms": 78.609,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 7.265,
+            "p95_ms": 10.277,
+            "p99_ms": 42.506,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 4000,
+        "editor_errors": [],
+        "edits": 1,
+        "elapsed": 40.000782799965236,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 4000
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 5.746,
+            "p95_ms": 9.273,
+            "p99_ms": 25.488,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 7.283,
+            "p95_ms": 10.638,
+            "p99_ms": 27.662,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 10.756,
+            "p95_ms": 17.646,
+            "p99_ms": 34.274,
+            "retried_pairs": 1,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 7.01,
+            "p95_ms": 10.376,
+            "p99_ms": 25.168,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 9000,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.000341499981,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 9000
+      }
+    },
+    "115": {
+      "files": {
+        "requests.csv.gz": "5a4b5f4b86bdf74701323d6c75fc147e874a3e68de316810d6a3689488b7bd5c",
+        "resources.json.gz": "d05135efe17b70704603215af2529676a8351d8ecbb385c9ecb4475c3dc744f7",
+        "summary.json": "ddc365d7f6811cac878d918f9fffeeaf7f1f5dc7bb0697fe36540ab9996f3ed0"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "TimeoutError": 2,
+              "queue_timeout": 171
+            },
+            "error_rate": 0.012814814814814815,
+            "n": 13500,
+            "p50_ms": 4.485,
+            "p95_ms": 9.655,
+            "p99_ms": 1957.139,
+            "retried_pairs": 0,
+            "served": 0.9871851851851852
+          },
+          "catalog": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 100
+            },
+            "error_rate": 0.011222222222222222,
+            "n": 9000,
+            "p50_ms": 6.99,
+            "p95_ms": 12.976,
+            "p99_ms": 1405.211,
+            "retried_pairs": 0,
+            "served": 0.9886666666666667
+          },
+          "compare": {
+            "error_codes": {
+              "queue_timeout": 125
+            },
+            "error_rate": 0.013888888888888888,
+            "n": 9000,
+            "p50_ms": 8.755,
+            "p95_ms": 19.688,
+            "p99_ms": 2077.524,
+            "retried_pairs": 2,
+            "served": 0.986
+          },
+          "search": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 162
+            },
+            "error_rate": 0.012074074074074074,
+            "n": 13500,
+            "p50_ms": 6.734,
+            "p95_ms": 13.986,
+            "p99_ms": 1677.743,
+            "retried_pairs": 0,
+            "served": 0.9878518518518519
+          }
+        },
+        "completed_in_window": 44435,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00470769993262,
+        "error_codes": {
+          "TimeoutError": 4,
+          "queue_timeout": 558
+        },
+        "errors": 562,
+        "failures": [
+          "card:flow_or_error",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 45000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 37
+            },
+            "error_rate": 0.03166666666666667,
+            "n": 1200,
+            "p50_ms": 5.495,
+            "p95_ms": 55.195,
+            "p99_ms": 3726.686,
+            "retried_pairs": 0,
+            "served": 0.9683333333333334
+          },
+          "catalog": {
+            "error_codes": {
+              "queue_timeout": 18
+            },
+            "error_rate": 0.0225,
+            "n": 800,
+            "p50_ms": 8.691,
+            "p95_ms": 13.333,
+            "p99_ms": 3336.351,
+            "retried_pairs": 0,
+            "served": 0.97625
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 27
+            },
+            "error_rate": 0.035,
+            "n": 800,
+            "p50_ms": 10.324,
+            "p95_ms": 201.931,
+            "p99_ms": 3962.164,
+            "retried_pairs": 1,
+            "served": 0.965
+          },
+          "search": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 33
+            },
+            "error_rate": 0.028333333333333332,
+            "n": 1200,
+            "p50_ms": 8.432,
+            "p95_ms": 18.139,
+            "p99_ms": 3792.666,
+            "retried_pairs": 0,
+            "served": 0.9716666666666667
+          }
+        },
+        "completed_in_window": 3881,
+        "editor_errors": [],
+        "edits": 1,
+        "elapsed": 40.00038309994852,
+        "error_codes": {
+          "TimeoutError": 3,
+          "queue_timeout": 115
+        },
+        "errors": 118,
+        "failures": [
+          "card:flow_or_error",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 4000
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "TimeoutError": 6,
+              "queue_timeout": 153
+            },
+            "error_rate": 0.058888888888888886,
+            "n": 2700,
+            "p50_ms": 4.535,
+            "p95_ms": 1808.977,
+            "p99_ms": 4368.97,
+            "retried_pairs": 0,
+            "served": 0.9411111111111111
+          },
+          "catalog": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 96
+            },
+            "error_rate": 0.05388888888888889,
+            "n": 1800,
+            "p50_ms": 7.054,
+            "p95_ms": 1427.205,
+            "p99_ms": 4365.689,
+            "retried_pairs": 0,
+            "served": 0.9461111111111111
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 5,
+              "queue_timeout": 107
+            },
+            "error_rate": 0.06222222222222222,
+            "n": 1800,
+            "p50_ms": 8.332,
+            "p95_ms": 2048.849,
+            "p99_ms": 4604.126,
+            "retried_pairs": 0,
+            "served": 0.9377777777777778
+          },
+          "search": {
+            "error_codes": {
+              "TimeoutError": 3,
+              "queue_timeout": 152
+            },
+            "error_rate": 0.05740740740740741,
+            "n": 2700,
+            "p50_ms": 6.872,
+            "p95_ms": 1691.132,
+            "p99_ms": 4376.699,
+            "retried_pairs": 0,
+            "served": 0.9425925925925925
+          }
+        },
+        "completed_in_window": 8477,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00016689999029,
+        "error_codes": {
+          "TimeoutError": 15,
+          "queue_timeout": 508
+        },
+        "errors": 523,
+        "failures": [
+          "card:flow_or_error",
+          "card:p95_ms",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p95_ms",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p95_ms",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p95_ms",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 9000
+      }
+    },
+    "116": {
+      "files": {
+        "requests.csv.gz": "f8c2bc64ab89f99ea2a1a7112495fb2664dc1e57ac15410e17ad904a779f7921",
+        "resources.json.gz": "cb3ffa0a7b56a3cdf7e6a2b470aee7575c268dc8aa2ab03d74726845946b56a5",
+        "summary.json": "d4643919606f53e622f6e03456439daae48abea001c6a8ba7f35471e2b50faf6"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 4.315,
+            "p95_ms": 6.372,
+            "p99_ms": 14.857,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 6.931,
+            "p95_ms": 9.972,
+            "p99_ms": 17.697,
+            "retried_pairs": 0,
+            "served": 0.9998888888888889
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 8.253,
+            "p95_ms": 12.583,
+            "p99_ms": 24.413,
+            "retried_pairs": 3,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 6.675,
+            "p95_ms": 9.872,
+            "p99_ms": 17.204,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          }
+        },
+        "completed_in_window": 44998,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00428479997208,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 45000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 4.043,
+            "p95_ms": 5.25,
+            "p99_ms": 12.598,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 6.481,
+            "p95_ms": 8.108,
+            "p99_ms": 13.79,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 7.371,
+            "p95_ms": 9.363,
+            "p99_ms": 42.27,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 6.265,
+            "p95_ms": 7.768,
+            "p99_ms": 23.294,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 4000,
+        "editor_errors": [],
+        "edits": 1,
+        "elapsed": 40.00074729998596,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 4000
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "queue_timeout": 21
+            },
+            "error_rate": 0.0077777777777777776,
+            "n": 2700,
+            "p50_ms": 4.06,
+            "p95_ms": 5.897,
+            "p99_ms": 159.704,
+            "retried_pairs": 0,
+            "served": 0.9922222222222222
+          },
+          "catalog": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 15
+            },
+            "error_rate": 0.008888888888888889,
+            "n": 1800,
+            "p50_ms": 6.514,
+            "p95_ms": 9.07,
+            "p99_ms": 242.087,
+            "retried_pairs": 0,
+            "served": 0.9911111111111112
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 14
+            },
+            "error_rate": 0.008333333333333333,
+            "n": 1800,
+            "p50_ms": 7.404,
+            "p95_ms": 10.548,
+            "p99_ms": 248.738,
+            "retried_pairs": 0,
+            "served": 0.9916666666666667
+          },
+          "search": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 22
+            },
+            "error_rate": 0.008518518518518519,
+            "n": 2700,
+            "p50_ms": 6.303,
+            "p95_ms": 9.043,
+            "p99_ms": 252.898,
+            "retried_pairs": 0,
+            "served": 0.9914814814814815
+          }
+        },
+        "completed_in_window": 8925,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00010739994468,
+        "error_codes": {
+          "TimeoutError": 3,
+          "queue_timeout": 72
+        },
+        "errors": 75,
+        "failures": [
+          "card:flow_or_error",
+          "search:flow_or_error",
+          "catalog:flow_or_error",
+          "compare:flow_or_error"
+        ],
+        "scheduled": 9000
+      }
+    },
+    "117": {
+      "files": {
+        "requests.csv.gz": "ace38074c320254834479e0b34f97c78d93801f171de947ff2e7114511b60a51",
+        "resources.json.gz": "7e29f8d996e20d24887f3acfc242cffbaa44371dbc2f2c30bbef77b2aaf2dabd",
+        "summary.json": "4ebff3d92d8fafd357c7b978437a5d259f934da81fcef2073afe749b4c0380fe"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "queue_timeout": 387
+            },
+            "error_rate": 0.03225,
+            "n": 12000,
+            "p50_ms": 4.377,
+            "p95_ms": 15.047,
+            "p99_ms": 3787.792,
+            "retried_pairs": 0,
+            "served": 0.9676666666666667
+          },
+          "catalog": {
+            "error_codes": {
+              "TimeoutError": 2,
+              "queue_timeout": 272
+            },
+            "error_rate": 0.03425,
+            "n": 8000,
+            "p50_ms": 7.076,
+            "p95_ms": 27.903,
+            "p99_ms": 3893.454,
+            "retried_pairs": 0,
+            "served": 0.965625
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 3,
+              "queue_timeout": 248
+            },
+            "error_rate": 0.031375,
+            "n": 8000,
+            "p50_ms": 8.396,
+            "p95_ms": 23.027,
+            "p99_ms": 3738.137,
+            "retried_pairs": 4,
+            "served": 0.9685
+          },
+          "search": {
+            "error_codes": {
+              "TimeoutError": 2,
+              "queue_timeout": 395
+            },
+            "error_rate": 0.03308333333333333,
+            "n": 12000,
+            "p50_ms": 6.831,
+            "p95_ms": 24.5,
+            "p99_ms": 3793.759,
+            "retried_pairs": 0,
+            "served": 0.9668333333333333
+          }
+        },
+        "completed_in_window": 38687,
+        "editor_errors": [],
+        "edits": 13,
+        "elapsed": 80.0088253999711,
+        "error_codes": {
+          "TimeoutError": 7,
+          "queue_timeout": 1302
+        },
+        "errors": 1309,
+        "failures": [
+          "card:flow_or_error",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 40000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "queue_timeout": 11
+            },
+            "error_rate": 0.024444444444444446,
+            "n": 450,
+            "p50_ms": 4.527,
+            "p95_ms": 123.429,
+            "p99_ms": 3476.587,
+            "retried_pairs": 0,
+            "served": 0.9755555555555555
+          },
+          "catalog": {
+            "error_codes": {
+              "queue_timeout": 4
+            },
+            "error_rate": 0.013333333333333334,
+            "n": 300,
+            "p50_ms": 7.083,
+            "p95_ms": 44.086,
+            "p99_ms": 2516.593,
+            "retried_pairs": 0,
+            "served": 0.9866666666666667
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 9
+            },
+            "error_rate": 0.03333333333333333,
+            "n": 300,
+            "p50_ms": 8.366,
+            "p95_ms": 237.091,
+            "p99_ms": 3828.246,
+            "retried_pairs": 1,
+            "served": 0.9666666666666667
+          },
+          "search": {
+            "error_codes": {
+              "queue_timeout": 10
+            },
+            "error_rate": 0.022222222222222223,
+            "n": 450,
+            "p50_ms": 6.997,
+            "p95_ms": 56.794,
+            "p99_ms": 2868.249,
+            "retried_pairs": 0,
+            "served": 0.9777777777777777
+          }
+        },
+        "completed_in_window": 1465,
+        "editor_errors": [],
+        "edits": 2,
+        "elapsed": 15.000152199936565,
+        "error_codes": {
+          "TimeoutError": 1,
+          "queue_timeout": 34
+        },
+        "errors": 35,
+        "failures": [
+          "card:flow_or_error",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 1500
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 73
+            },
+            "error_rate": 0.030833333333333334,
+            "n": 2400,
+            "p50_ms": 4.333,
+            "p95_ms": 16.193,
+            "p99_ms": 3725.299,
+            "retried_pairs": 0,
+            "served": 0.9691666666666666
+          },
+          "catalog": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 53
+            },
+            "error_rate": 0.03375,
+            "n": 1600,
+            "p50_ms": 6.978,
+            "p95_ms": 30.348,
+            "p99_ms": 3980.313,
+            "retried_pairs": 0,
+            "served": 0.96625
+          },
+          "compare": {
+            "error_codes": {
+              "TimeoutError": 1,
+              "queue_timeout": 48
+            },
+            "error_rate": 0.030625,
+            "n": 1600,
+            "p50_ms": 7.926,
+            "p95_ms": 26.52,
+            "p99_ms": 3934.122,
+            "retried_pairs": 3,
+            "served": 0.969375
+          },
+          "search": {
+            "error_codes": {
+              "queue_timeout": 76
+            },
+            "error_rate": 0.03166666666666667,
+            "n": 2400,
+            "p50_ms": 6.703,
+            "p95_ms": 17.504,
+            "p99_ms": 3905.686,
+            "retried_pairs": 0,
+            "served": 0.9683333333333334
+          }
+        },
+        "completed_in_window": 7747,
+        "editor_errors": [],
+        "edits": 13,
+        "elapsed": 80.00048960000277,
+        "error_codes": {
+          "TimeoutError": 3,
+          "queue_timeout": 250
+        },
+        "errors": 253,
+        "failures": [
+          "card:flow_or_error",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p99_ms",
+          "catalog:flow_or_error",
+          "catalog:p99_ms",
+          "compare:flow_or_error",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 8000
+      }
+    },
+    "118": {
+      "files": {
+        "requests.csv.gz": "9dde64c3572d352618d48837164a9df27c52e6559b337bb15a0b758e035a0ac2",
+        "resources.json.gz": "240e85f9b71f72a902227c746da1a7eb4e6314f8401f98948812ab953ec46923",
+        "summary.json": "3fd0372e9d4519d3e07731f0485f77f066f01e4cce8aeaaec180872803426379"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {
+              "queue_timeout": 667
+            },
+            "error_rate": 0.05558333333333333,
+            "n": 12000,
+            "p50_ms": 79.191,
+            "p95_ms": 1039.746,
+            "p99_ms": 1078.798,
+            "retried_pairs": 0,
+            "served": 0.9429166666666666
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 8000,
+            "p50_ms": 48.615,
+            "p95_ms": 209.164,
+            "p99_ms": 357.733,
+            "retried_pairs": 0,
+            "served": 0.999
+          },
+          "compare": {
+            "error_codes": {
+              "queue_timeout": 213
+            },
+            "error_rate": 0.026625,
+            "n": 8000,
+            "p50_ms": 422.877,
+            "p95_ms": 1100.356,
+            "p99_ms": 1151.521,
+            "retried_pairs": 46,
+            "served": 0.971125
+          },
+          "search": {
+            "error_codes": {
+              "queue_timeout": 599
+            },
+            "error_rate": 0.049916666666666665,
+            "n": 12000,
+            "p50_ms": 54.648,
+            "p95_ms": 1028.829,
+            "p99_ms": 1072.074,
+            "retried_pairs": 0,
+            "served": 0.9488333333333333
+          }
+        },
+        "completed_in_window": 38462,
+        "editor_errors": [],
+        "edits": 13,
+        "elapsed": 80.10814789996948,
+        "error_codes": {
+          "queue_timeout": 1479
+        },
+        "errors": 1479,
+        "failures": [
+          "card:flow_or_error",
+          "card:p95_ms",
+          "card:p99_ms",
+          "search:flow_or_error",
+          "search:p95_ms",
+          "search:p99_ms",
+          "compare:flow_or_error",
+          "compare:p95_ms",
+          "compare:p99_ms",
+          "throughput"
+        ],
+        "scheduled": 40000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 450,
+            "p50_ms": 4.563,
+            "p95_ms": 7.192,
+            "p99_ms": 86.784,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 300,
+            "p50_ms": 7.38,
+            "p95_ms": 10.775,
+            "p99_ms": 58.031,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 300,
+            "p50_ms": 8.602,
+            "p95_ms": 13.497,
+            "p99_ms": 92.228,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 450,
+            "p50_ms": 7.136,
+            "p95_ms": 10.349,
+            "p99_ms": 46.273,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 1500,
+        "editor_errors": [],
+        "edits": 2,
+        "elapsed": 15.000257699983194,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 1500
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2400,
+            "p50_ms": 4.04,
+            "p95_ms": 5.78,
+            "p99_ms": 7.529,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1600,
+            "p50_ms": 6.614,
+            "p95_ms": 9.128,
+            "p99_ms": 12.843,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1600,
+            "p50_ms": 7.639,
+            "p95_ms": 10.509,
+            "p99_ms": 14.956,
+            "retried_pairs": 2,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2400,
+            "p50_ms": 6.514,
+            "p95_ms": 8.874,
+            "p99_ms": 10.973,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 8000,
+        "editor_errors": [],
+        "edits": 13,
+        "elapsed": 80.00014509999892,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 8000
+      }
+    },
+    "119": {
+      "files": {
+        "requests.csv.gz": "6170455b7704f9d786059b208963a7838b26a7a0a6cb0447084af9f2bdacd6d9",
+        "resources.json.gz": "50274e5a1bc3c21e0415e0be64fdc2315ac9f59a18c0c9b3053933def33187d8",
+        "summary.json": "43468465e371d5251e8e73eb3c77f01cf989613d75c778bc0d3fc6a651dcce54"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 5.368,
+            "p95_ms": 78.205,
+            "p99_ms": 339.569,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 7.889,
+            "p95_ms": 55.258,
+            "p99_ms": 96.308,
+            "retried_pairs": 0,
+            "served": 0.9998888888888889
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 10.523,
+            "p95_ms": 132.344,
+            "p99_ms": 403.6,
+            "retried_pairs": 2,
+            "served": 0.9998888888888889
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 8.005,
+            "p95_ms": 66.147,
+            "p99_ms": 209.82,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          }
+        },
+        "completed_in_window": 44997,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00612239999464,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [
+          "card:p99_ms"
+        ],
+        "scheduled": 45000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 3.934,
+            "p95_ms": 5.234,
+            "p99_ms": 9.663,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 6.412,
+            "p95_ms": 8.775,
+            "p99_ms": 19.433,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 7.448,
+            "p95_ms": 9.906,
+            "p99_ms": 26.816,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 6.315,
+            "p95_ms": 8.444,
+            "p99_ms": 17.845,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 4000,
+        "editor_errors": [],
+        "edits": 1,
+        "elapsed": 40.00011470000027,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 4000
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 3.769,
+            "p95_ms": 5.024,
+            "p99_ms": 6.289,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 6.219,
+            "p95_ms": 8.24,
+            "p99_ms": 9.843,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 7.108,
+            "p95_ms": 9.613,
+            "p99_ms": 12.589,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 6.033,
+            "p95_ms": 8.143,
+            "p99_ms": 9.782,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 9000,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00025079998886,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 9000
+      }
+    },
+    "120": {
+      "files": {
+        "requests.csv.gz": "02704a4d9a2ec4aee87776f40b31356b1797ea9f61a4652ce96a75f486e98970",
+        "resources.json.gz": "640a8bf6a155632788713db44e49df4920c670055e16fcab353c1e7342471acf",
+        "summary.json": "7b3ae09a36fddda794cf2ed174e60ee4cd44c4914fc93e5632a490597ccb4a26"
+      },
+      "integrity": true,
+      "step": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 5.634,
+            "p95_ms": 8.491,
+            "p99_ms": 27.607,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 9.449,
+            "p95_ms": 13.296,
+            "p99_ms": 35.437,
+            "retried_pairs": 0,
+            "served": 0.9998888888888889
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 9000,
+            "p50_ms": 10.822,
+            "p95_ms": 15.881,
+            "p99_ms": 42.444,
+            "retried_pairs": 2,
+            "served": 0.9998888888888889
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 13500,
+            "p50_ms": 9.017,
+            "p95_ms": 12.192,
+            "p99_ms": 34.558,
+            "retried_pairs": 0,
+            "served": 0.9999259259259259
+          }
+        },
+        "completed_in_window": 44996,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00651410000864,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 45000
+      },
+      "warmup": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 6.452,
+            "p95_ms": 9.403,
+            "p99_ms": 233.511,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 10.103,
+            "p95_ms": 12.864,
+            "p99_ms": 120.502,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 800,
+            "p50_ms": 11.735,
+            "p95_ms": 15.703,
+            "p99_ms": 206.624,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1200,
+            "p50_ms": 9.872,
+            "p95_ms": 12.438,
+            "p99_ms": 133.54,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 4000,
+        "editor_errors": [],
+        "edits": 1,
+        "elapsed": 40.000314499950036,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 4000
+      },
+      "window": {
+        "by_operation": {
+          "card": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 5.119,
+            "p95_ms": 7.193,
+            "p99_ms": 12.351,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "catalog": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 8.065,
+            "p95_ms": 11.088,
+            "p99_ms": 14.125,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "compare": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 1800,
+            "p50_ms": 9.27,
+            "p95_ms": 12.8,
+            "p99_ms": 19.125,
+            "retried_pairs": 0,
+            "served": 1.0
+          },
+          "search": {
+            "error_codes": {},
+            "error_rate": 0.0,
+            "n": 2700,
+            "p50_ms": 7.802,
+            "p95_ms": 10.762,
+            "p99_ms": 13.156,
+            "retried_pairs": 0,
+            "served": 1.0
+          }
+        },
+        "completed_in_window": 9000,
+        "editor_errors": [],
+        "edits": 3,
+        "elapsed": 90.00011179997819,
+        "error_codes": {},
+        "errors": 0,
+        "failures": [],
+        "scheduled": 9000
+      }
+    }
+  },
+  "clients": 32,
+  "scope": "Private disposable diagnostics only. See PILOTS.md for exact limits.",
+  "synthetic_organizations": 100,
+  "workers": 4
+}

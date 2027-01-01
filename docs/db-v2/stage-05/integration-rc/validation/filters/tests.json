@@ -1,0 +1,59 @@
+{
+  "base_product": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "cwd": "frontend",
+  "data": "synthetic, jsdom, mocked API",
+  "regressions": [
+    {
+      "suite": "tests/db2/editor.test.tsx",
+      "test": "pins a submitted history default to its release when the live card changes",
+      "before": "B",
+      "expected": "A",
+      "after": "A"
+    },
+    {
+      "suite": "tests/db2/facets.test.tsx",
+      "test": "shows the numeric year sent to the API for a bookmarked padded year",
+      "before": "02025 · набор недоступен",
+      "expected": "2025",
+      "after": "2025"
+    }
+  ],
+  "runs": [
+    {
+      "state": "base with two new tests",
+      "command": "node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/db2/editor.test.tsx tests/db2/facets.test.tsx",
+      "status": "FAIL",
+      "passed": 6,
+      "failed": 2,
+      "skipped": 0
+    },
+    {
+      "state": "fixed routes",
+      "command": "node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/db2/editor.test.tsx tests/db2/facets.test.tsx",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "state": "fixed routes plus assertion for unsubmitted default",
+      "command": "node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/db2/editor.test.tsx tests/db2/facets.test.tsx tests/db2/cohorts-visibility.test.tsx tests/db2/cohorts-careers.test.tsx",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "state": "fixed routes plus assertion for unsubmitted default",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "sha256_utf8_lf": {
+    "app/routes/editor.tsx": "e3bbf40eba4c00e164455b09e5fcc4c9bdc2a886ebc63a327f8d6d2429f6aa22",
+    "app/routes/live-programs.tsx": "4b9be4378dd299b3cb97df12b2ba6b546926456489de71b4f382579f1870f680",
+    "tests/db2/editor.test.tsx": "42874c02270d37c09d1bf39d63263f072cbed202ee61568b9bc46fe233a3264d",
+    "tests/db2/facets.test.tsx": "8620618b15b546c01f2d00e35ec71cb3f456e4871adf6b0e85e764b369bc8b05"
+  }
+}

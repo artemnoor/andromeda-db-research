@@ -1,0 +1,66 @@
+{
+  "scope": "T45 ТвГУ 01.03.02 2025–2026",
+  "clock": "UTC elapsed developer-agent session including diagnosis and local runs, excluding independent reviews and separate Product author",
+  "started": "2026-12-26T18:07:16Z",
+  "measured_through": "2026-12-26T18:19:11Z",
+  "wall_seconds_through_first_report": 715,
+  "sample_elapsed_seconds": 17.247,
+  "adapter_python_modules": 3,
+  "adapter_python_lines": 888,
+  "adapter_changes_in_product": 0,
+  "required_product_fixes_by_other_author": [
+    "parsed and program route on same card",
+    "quarantine before organization registration"
+  ],
+  "tested_installed_0025_portal_sql_sha256": "f8e586fc9b22145de27a2d30e2661050e04d12bb7d8203a600b314d26c034f22",
+  "manual_normalization": {
+    "pinned_documents": 5,
+    "pdf_layouts": 1,
+    "control_headings": 5,
+    "semester_column_labels": 13,
+    "exam_aliases_for_catalogue_check": 2,
+    "individual_plan_row_overrides": 0,
+    "individual_exam_score_overrides": 0,
+    "individual_seat_overrides": 0,
+    "admission_statement_templates": 1,
+    "programs": 1
+  },
+  "baseline": [
+    {
+      "case": "parsed + route with first organization",
+      "preflight": false,
+      "same_input_without_route": true,
+      "sdk": "invalid_publication",
+      "sqlstate": "23503",
+      "constraint": "delivery_organization_id_fkey"
+    },
+    {
+      "case": "second isolated delta without rebinding first",
+      "catalog_years": [
+        2026
+      ],
+      "corrected": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "case": "public source equality intermittent refusal",
+      "resolution": "use observation time at second precision for source equality"
+    }
+  ],
+  "final": {
+    "synthetic_first_draft": "invalid_route",
+    "pdf_items_roundtripped": 120,
+    "terms_roundtripped": 196,
+    "controls_roundtripped": 204,
+    "known_quantities_roundtripped": 1130,
+    "exam_rows_roundtripped": 8,
+    "admission_campaigns": 1,
+    "catalog_years": [
+      2025,
+      2026
+    ],
+    "full_application_ui_tested_here": false
+  }
+}

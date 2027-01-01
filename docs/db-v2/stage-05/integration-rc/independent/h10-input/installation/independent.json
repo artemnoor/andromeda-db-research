@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "scope": "H10 independent clean installation and automated demo only",
+  "utc": "2026-12-27T04:56:00.389536+00:00",
+  "git": {
+    "product": "5d173f1bad60d7243102d50a4112d3da2ef0fccb",
+    "research": "81094afedd13708ce04a378cd779f26f5dc62e8d",
+    "branch": "codex/db2-integration-rc",
+    "before_after": {
+      "ls_remote_matches_head": true,
+      "shallow": false,
+      "alternates": false,
+      "promisor": false,
+      "clean": true,
+      "fsck_full": 0
+    }
+  },
+  "setup": {
+    "sdk": "0.4.0rc10",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "seconds": 72.447,
+    "uv_lock_sha256": "2a988ab53c6f780863cbcb74876c48d70975d78fe837e30b79ae6c13a0bc166c",
+    "npm_lock_sha256": "4bc41e6d11018f21f15193b40e683a3b96f97b016011c2195c07ba844854226b",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "wheel": {
+      "wheel": "andromeda_db2-0.4.0rc10-py3-none-any.whl",
+      "builds": 2,
+      "sha256": "986ef00dccb9519d55034c597c31343d83bec2585f28b5b87ebc494871bb00bf"
+    }
+  },
+  "python": "3.11.9",
+  "powershell": "7.7.0",
+  "commands": [
+    "git -c core.autocrlf=false clone --branch codex/db2-integration-rc <Product> product",
+    "git -c core.autocrlf=false clone --branch codex/db2-integration-rc <Research> research",
+    "$env:ANDROMEDA_DB2_PG_BIN = Split-Path (Get-Command postgres.exe).Source",
+    "$env:PYTHONUTF8 = '1'",
+    "$env:PYTHONDONTWRITEBYTECODE = '1'",
+    "python product/backend/db_v2/install_lab.py --research research --out setup",
+    "& ./product/backend/.venv/Scripts/python.exe -B research/docs/db-v2/stage-05/integration-rc/accept.py --product product --setup setup --step demo --out results/demo"
+  ],
+  "exit_codes": {
+    "installation": 0,
+    "demo": 0
+  },
+  "sha256": {
+    "setup/installation.json": "a0c1f2c579a0f70fb9644598c2d092ba8162f98d9d366e219c323d234b390a82",
+    "results/demo/run.json": "b810f24d8e7fae22d3ce9e6eaa6002406619b321d6315c3c8789b526f2c4ff16",
+    "results/demo/demo/after.json": "ae4670a16e46f8fbdffc9af4c7ff53dd75cfea377c07141419f122f9221e7c0f",
+    "results/demo/demo/applicant.json": "62a19e21512be2d004656fcb0ad6277e6710d4217c7b02a192b97d4e1880399b",
+    "results/demo/demo/editor.json": "c1f2f198cd8e51e2e8b60774b65ce449c27e70c2d6537c5509657ed2ac72b591",
+    "results/demo/demo/operations.json": "e7003e49aa7ebd01123399542ab99cdec029a17e0c2c22c158fd597fbf303ec2",
+    "results/demo/demo/restored.json": "737390dd18010fff8e29a728e4f7e6d48cc5b62ca29a6c215ce5bcf77a1a3fa3",
+    "results/demo/demo/sources.json": "9a435b5b921420a46b0fb20b4480dc6d134fcb8ac8547c6794b3549a4e065387",
+    "results/demo/demo/table-hashes.json": "5f26f1ff6a2902a4d4bc0a3cdaff525122b1424417bdcf8c79df3c5ddcb9a124"
+  },
+  "revision": "0036_receipt_contract",
+  "demo_seconds": 221.0586894999724,
+  "browser": {
+    "applicant": {
+      "checks": 22,
+      "requests": 211,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "editor": {
+      "checks": 28,
+      "requests": 201,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "sources": {
+      "checks": 5,
+      "requests": 9,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "after": {
+      "checks": 8,
+      "requests": 21,
+      "pageErrors": 0,
+      "forbidden": 0
+    },
+    "restored": {
+      "checks": 8,
+      "requests": 22,
+      "pageErrors": 0,
+      "forbidden": 0
+    }
+  },
+  "browser_checks": 71,
+  "requests": 464,
+  "http_errors": 0,
+  "http_unique_requests": 840,
+  "example": {
+    "id": "nn-rpis-2025",
+    "old_locator": "Титул, D27:D30",
+    "locator": "План!A63:CY71"
+  },
+  "recovery": {
+    "tables": 217,
+    "post_backup_absent": 1,
+    "original_session_rejected": true,
+    "verified_seconds_to_answers": 21.000041299965233
+  },
+  "cleanup": {
+    "listeners_4181_8181": 0,
+    "demo_postgres": 0
+  },
+  "resupply_tables": 217,
+  "cards": 8,
+  "failures": [],
+  "expected": {
+    "stale_replies": 0,
+    "stopped_get_503": 3,
+    "stopped_post_503": 1
+  },
+  "bundle": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+  "manifest": "44203f882e870c48125fa5004079507cf5840f1b7fba8d468c196cfd22ebd53f"
+}

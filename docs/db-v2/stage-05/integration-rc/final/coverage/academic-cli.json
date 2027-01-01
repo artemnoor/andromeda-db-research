@@ -1,0 +1,54 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "status": "PASS",
+  "scope": "Supplemental H17, isolated environment only, executable academic-data, ANDROMEDA_DATA_MODE=db2, no database configuration, no prior .env. published-bundle = backend/data/bmstu-2026. Other file and release arguments are placeholders.",
+  "results": [
+    {
+      "operation": "db check",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "db upgrade",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "release show",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "release export --active --output output.zip",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "release adopt-bundle --release-id 11111111-2222-4333-a444-555555555555 --input missing",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "release rollback --to 11111111-2222-4333-a444-555555555555 --expected-active-release-id 22222222-3333-4444-a555-666666666666 --reason disabled",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "bundle import --input missing --dry-run",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "bundle import --input missing --commit",
+      "exit": 2,
+      "message": "Legacy operator disabled. Use andromeda-bmstu db2-publish for DB 2.0."
+    },
+    {
+      "operation": "bundle validate --input {published-bundle} --output report.json",
+      "exit": 0,
+      "validated": true,
+      "warnings": 1
+    }
+  ]
+}

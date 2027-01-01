@@ -1,0 +1,524 @@
+{
+  "product": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+  "research": "f7589f5b8cb8c163571c8b4dc0ab78b6f928cfd0",
+  "installation": {
+    "node": "v22.13.0",
+    "npm": "10.9.2",
+    "npm_lock_sha256": "36e053dfe05e22269acafb25da02a091e55211316b7716529f3d9ab7b457da8c",
+    "postgres": "postgres (PostgreSQL) 16.12",
+    "product": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+    "research": "f7589f5b8cb8c163571c8b4dc0ab78b6f928cfd0",
+    "research_lock_sha256": "85e12340dc7035b2c6d46daffbb9736b9c8a8566b9f4e98fa081e272a8f17510",
+    "sdk": "0.4.0rc14",
+    "seconds": 74.731,
+    "steps": {
+      "check": 0.061,
+      "chromium": 0.749,
+      "contracts": 15.979,
+      "install": 0.619,
+      "installed": 0.093,
+      "lab": 0.065,
+      "node": 0.067,
+      "npm": 0.562,
+      "oracle": 1.254,
+      "oracle-check": 0.062,
+      "oracle-sdk": 0.338,
+      "postgres": 0.06,
+      "product": 0.035,
+      "research": 0.04,
+      "server": 8.008,
+      "uv": 0.056,
+      "web": 32.559,
+      "wheel": 13.401
+    },
+    "uv": "uv 0.11.28 (ebf0f43d7 2026-07-07 x86_64-pc-windows-msvc)",
+    "uv_lock_sha256": "54918b44d57f7b5a249b0b64f455eddec2750d317eb5e2897331faca278d4d35",
+    "wheel": {
+      "builds": 2,
+      "bytes": 3087206,
+      "package_files": 233,
+      "sha256": "af662f3ce24b2ad105795f8d1b6f220d856f9941fc504c3f17cea5db86ca26f4",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc14-py3-none-any.whl"
+    }
+  },
+  "ci": {
+    "run": 52093656617,
+    "status": "PASS",
+    "web": {
+      "job": 161078078533,
+      "suites": 40,
+      "passed": 372
+    },
+    "server": {
+      "job": 161078078764,
+      "passed": 398,
+      "skipped": 4,
+      "deselected": 37,
+      "warning": 1
+    },
+    "research_runs_found": 0,
+    "evidence": {
+      "andromeda/pull_request": [
+        {
+          "id": 52093656617,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "andromeda/push": [],
+      "andromeda-db-research/pull_request": [],
+      "andromeda-db-research/push": [],
+      "details": {
+        "run": 52093656617,
+        "commit": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+        "event": "pull_request",
+        "jobs": {
+          "web": {
+            "id": 161078078533,
+            "status": "completed",
+            "conclusion": "success",
+            "results": [
+              "2026-12-27T10:17:54.8005455Z  Test Files  40 passed (40)",
+              "2026-12-27T10:17:54.8010901Z       Tests  372 passed (372)"
+            ]
+          },
+          "server": {
+            "id": 161078078764,
+            "status": "completed",
+            "conclusion": "success",
+            "results": [
+              "2026-12-27T10:20:05.1006003Z 398 passed, 4 skipped, 37 deselected, 1 warning in 157.66s (0:02:37)"
+            ]
+          }
+        }
+      },
+      "skips": [
+        "SKIPPED [1] tests/integration/test_api_read_profile.py:299: requires the isolated PostgreSQL 16 academic-data fixture",
+        "SKIPPED [1] tests/test_bmstu_plan_capture_and_scope.py:172: set ANDROMEDA_LIVE_DAM=1 and ANDROMEDA_PUBLIC_DAM_ID to fetch the public official DAM card",
+        "SKIPPED [1] services/api/tests/test_classification_repair.py:883: the read-only public classification snapshot is not present",
+        "SKIPPED [1] services/api/tests/test_db2_compat_postgres.py:246: set ANDROMEDA_DB2_PG_BIN to PostgreSQL 16.12 to create an isolated cluster"
+      ]
+    }
+  },
+  "steps": [
+    "components"
+  ],
+  "jobs": [
+    {
+      "exit": 0,
+      "name": "lint-python",
+      "seconds": 1.483,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "openapi-v1",
+      "seconds": 2.779,
+      "sha256": "c22d076731ddedc643009b2f1a188306f5a84cc6bc35816762bf415c0a7d573a",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "pytest",
+      "seconds": 273.594,
+      "sha256": "24e2e8ae9a15fbc1f42ab2b4a29bd4cf9b09bbaea86d2403b8a37b42a8c6d07d",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "pytest-reverse",
+      "seconds": 249.655,
+      "sha256": "985d714c1fda63398af403f8266cabdda8a666d83846205c85e95c6bc8324564",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "api-db2-check",
+      "seconds": 10.095,
+      "sha256": "9d4de8cd980345b0e954cd99edbea5691a0968e6f5c76d1dda79ecbb77fb1141",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "lint",
+      "seconds": 15.614,
+      "sha256": "522e6ac27c81c3182841310b792cb450e95a7ad75221e4fcf41dadfd0bb30d2f",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "typecheck",
+      "seconds": 13.153,
+      "sha256": "8112acbfaebe21af348a3e8c81b01a18f44d07f5dabfb0715326523e5774eb63",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-default",
+      "seconds": 49.632,
+      "sha256": "cab9d7ab6ece101caf60937369c41981dadaf388c97530ed9686d6dcc61bc230",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-db2",
+      "seconds": 48.216,
+      "sha256": "0b9aa631816251614c7e75d60bb80b7bb58890fa436cb06a15d896bf4e50ec47",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-db2-shuffled",
+      "seconds": 49.522,
+      "sha256": "f5d8f069bba45814039a2944cd1786e380dc45e3fbf0ba5d0abeb830fcc501f1",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "viewer-unit",
+      "seconds": 1.293,
+      "sha256": "1479cfdd8764c1abb5c780a5605d1076d89cc49f1135050e41306d1ea74ef862",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "sources-unit",
+      "seconds": 0.473,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "adm-wheel",
+      "seconds": 80.371,
+      "sha256": "a9d2d839f6209599ec36d18deeadae0eea78129562da3912ae99d9e402a09aa1",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "adm-controls",
+      "seconds": 1.577,
+      "sha256": "501b92ff58f7bcae6ffa386b1b40fec5c33134b39796773ee56fa07e59fd4c8d",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "parity-check",
+      "seconds": 4.442,
+      "sha256": "d4bf911d4e561f214c702e11fbdb3f5d0d5f740838396a7c891dfb1f34c066a0",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "parity-postgres",
+      "seconds": 24.754,
+      "sha256": "7d4d9521ca776c908d44b0c7b30f57be758cba1ec8f691c71fd7dcd071cec219",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "parity-implementation",
+      "seconds": 0.437,
+      "sha256": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "parity-ranking",
+      "seconds": 0.131,
+      "sha256": "605e7f6c25d64551955fd841e06f4d31658dcd74fb1cf71478a7475a99dc5b45",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "scope-05",
+      "seconds": 0.515,
+      "sha256": "23853567cdb79ec9be3117d2549358ad822446d4493bfd2b775bd1cff3e8a300",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "scope-06",
+      "seconds": 8.548,
+      "sha256": "8224381ed816504ecd9b6b35642580f288a1ae7deed924dc7c5a72be3b55ec64",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "typed-facts",
+      "seconds": 1.297,
+      "sha256": "0cc668878b64551ff097e69cf4a8898ec1b3f8d429f36fe90406da52e52f647e",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "typed-tree",
+      "seconds": 1.275,
+      "sha256": "5f8177349185055902d1a3fc0fad9907f85318bbd5688bc9b538498805cb21d9",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "review-27",
+      "seconds": 47.322,
+      "sha256": "c193b2f27a9cbf186b17efa254563ff824da45c17ef8dbed95acd9b473a1c7a3",
+      "status": "PASS"
+    },
+    {
+      "exit": 1,
+      "name": "profile-attribution",
+      "seconds": 50.108,
+      "sha256": "5fea4d5d768a54275bf294938e838f083740dadd22df955ce313572f6aea5549",
+      "status": "FAIL"
+    }
+  ],
+  "status": "FAIL",
+  "caller": "--step all --groups 2",
+  "run_sha256": "45ccd450d6dfe657b0cfd5c5d3b4febc37b93707ec7dfa0ffe2b7dd903ae2536",
+  "components": {
+    "parameter_ids_redacted": 14,
+    "product": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+    "research": "f7589f5b8cb8c163571c8b4dc0ab78b6f928cfd0",
+    "backend": {
+      "pytest": {
+        "file": "backend.xml",
+        "tests": 402,
+        "passed": 399,
+        "failures": 0,
+        "errors": 0,
+        "skips": [
+          "services.api.tests.test_classification_repair::test_live_snapshot_candidate_has_no_within_plan_conflicts",
+          "tests.integration.test_api_read_profile::test_profile_seeded_catalog_and_curriculum_reads",
+          "tests.test_bmstu_plan_capture_and_scope::test_live_capture_restores_the_exact_official_dam_pdf"
+        ],
+        "identities_sha256": "ca533ea0ee1bd82066e2d5fd4d5995cfffd9b207e8646ecad7d6752cb6a871fe",
+        "file_sha256": "aa6bf5527face740ac619ba956049e05d8a9789fed7697661d9f4c27c61bbc63",
+        "ordered_sha256": "e93b25e1739623cceb6caf38b2347f9f361c9e61a78530be3e25c32850d34d67",
+        "seconds": 273.594,
+        "runner_sha256": "0c02a9cf3ad260d5f332bf09119b40a8a31d07b9a8b7fda0c8bf1ebb41b1a727",
+        "deselected": 37,
+        "warning": "StarletteDeprecationWarning / httpx"
+      },
+      "pytest-reverse": {
+        "file": "backend-reverse.xml",
+        "tests": 402,
+        "passed": 399,
+        "failures": 0,
+        "errors": 0,
+        "skips": [
+          "services.api.tests.test_classification_repair::test_live_snapshot_candidate_has_no_within_plan_conflicts",
+          "tests.integration.test_api_read_profile::test_profile_seeded_catalog_and_curriculum_reads",
+          "tests.test_bmstu_plan_capture_and_scope::test_live_capture_restores_the_exact_official_dam_pdf"
+        ],
+        "identities_sha256": "ca533ea0ee1bd82066e2d5fd4d5995cfffd9b207e8646ecad7d6752cb6a871fe",
+        "file_sha256": "363637d653f097ef55e98b89785eae7b31065a0c9b7dc4af8a0312e1257285d1",
+        "ordered_sha256": "bf2e9169bc61d702902dde4e443e06020baa28868235fce6088f47170540efca",
+        "seconds": 249.655,
+        "runner_sha256": "0c02a9cf3ad260d5f332bf09119b40a8a31d07b9a8b7fda0c8bf1ebb41b1a727",
+        "deselected": 37,
+        "warning": "StarletteDeprecationWarning / httpx"
+      }
+    },
+    "backend_order": {
+      "count": 439,
+      "forward": "7096ce1f4d7ca6916109f81c953267734e85897d668b9dc4d681281fb5a1834e",
+      "reverse": "fd15ee35c9988b91c8db1830fda143fbb15e609241a76622c5a4dbc0a86c84d1"
+    },
+    "web": {
+      "web-default": {
+        "identity_sha256": "b57937a629ee55dd882c7c4917f75874842746c361943297c677a48e8f5fc0c0",
+        "numFailedTests": 0,
+        "numPassedTests": 372,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTests": 372,
+        "files": 40,
+        "unique_names": 372,
+        "file_sha256": "3cfd0fe6e308bf7fc19963ec2db554502f90b9c4d3ee0d00e8390c75098c0d79",
+        "ordered_sha256": "c6d023401ba66a37533fbfe255c8464a2241487e234c1e75644036534fdd0f83",
+        "seconds": 49.632
+      },
+      "web-db2": {
+        "identity_sha256": "b57937a629ee55dd882c7c4917f75874842746c361943297c677a48e8f5fc0c0",
+        "numFailedTests": 0,
+        "numPassedTests": 372,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTests": 372,
+        "files": 40,
+        "unique_names": 372,
+        "file_sha256": "837e6257c0fec73760287be0d1dc4617855fd6dbb7dbf68dab0d8f59fc312472",
+        "ordered_sha256": "c6d023401ba66a37533fbfe255c8464a2241487e234c1e75644036534fdd0f83",
+        "seconds": 48.216
+      },
+      "web-db2-shuffled": {
+        "identity_sha256": "b57937a629ee55dd882c7c4917f75874842746c361943297c677a48e8f5fc0c0",
+        "numFailedTests": 0,
+        "numPassedTests": 372,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTests": 372,
+        "files": 40,
+        "unique_names": 372,
+        "file_sha256": "e8cf8de80e6a867c71e0c44e0cfc58765951dcc41863fd09ed51ff38c32b81cd",
+        "ordered_sha256": "c525b0bb6e1ebc8684ebcaf37d51d5bc795af1bd1b14466e67f331cb33164867",
+        "seconds": 49.522
+      }
+    },
+    "shuffled_seed": 2800532,
+    "app_registry": "c041518c225aaa481bdde78da3cdcd8faa8d2fd514c157112fed5a8b970414ef",
+    "controls": {
+      "lint-python": {
+        "exit": 0,
+        "name": "lint-python",
+        "seconds": 1.483,
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "status": "PASS"
+      },
+      "openapi-v1": {
+        "exit": 0,
+        "name": "openapi-v1",
+        "seconds": 2.779,
+        "sha256": "c22d076731ddedc643009b2f1a188306f5a84cc6bc35816762bf415c0a7d573a",
+        "status": "PASS"
+      },
+      "pytest": {
+        "exit": 0,
+        "name": "pytest",
+        "seconds": 273.594,
+        "sha256": "24e2e8ae9a15fbc1f42ab2b4a29bd4cf9b09bbaea86d2403b8a37b42a8c6d07d",
+        "status": "PASS"
+      },
+      "pytest-reverse": {
+        "exit": 0,
+        "name": "pytest-reverse",
+        "seconds": 249.655,
+        "sha256": "985d714c1fda63398af403f8266cabdda8a666d83846205c85e95c6bc8324564",
+        "status": "PASS"
+      },
+      "api-db2-check": {
+        "exit": 0,
+        "name": "api-db2-check",
+        "seconds": 10.095,
+        "sha256": "9d4de8cd980345b0e954cd99edbea5691a0968e6f5c76d1dda79ecbb77fb1141",
+        "status": "PASS"
+      },
+      "lint": {
+        "exit": 0,
+        "name": "lint",
+        "seconds": 15.614,
+        "sha256": "522e6ac27c81c3182841310b792cb450e95a7ad75221e4fcf41dadfd0bb30d2f",
+        "status": "PASS"
+      },
+      "typecheck": {
+        "exit": 0,
+        "name": "typecheck",
+        "seconds": 13.153,
+        "sha256": "8112acbfaebe21af348a3e8c81b01a18f44d07f5dabfb0715326523e5774eb63",
+        "status": "PASS"
+      },
+      "web-default": {
+        "exit": 0,
+        "name": "web-default",
+        "seconds": 49.632,
+        "sha256": "cab9d7ab6ece101caf60937369c41981dadaf388c97530ed9686d6dcc61bc230",
+        "status": "PASS"
+      },
+      "web-db2": {
+        "exit": 0,
+        "name": "web-db2",
+        "seconds": 48.216,
+        "sha256": "0b9aa631816251614c7e75d60bb80b7bb58890fa436cb06a15d896bf4e50ec47",
+        "status": "PASS"
+      },
+      "web-db2-shuffled": {
+        "exit": 0,
+        "name": "web-db2-shuffled",
+        "seconds": 49.522,
+        "sha256": "f5d8f069bba45814039a2944cd1786e380dc45e3fbf0ba5d0abeb830fcc501f1",
+        "status": "PASS"
+      }
+    },
+    "routes": {
+      "v1": 29,
+      "v2": 10
+    }
+  },
+  "independent_reviews_sha256": {
+    "standards": "bbb2acfb03ca25441fd15ba7fe09a1686cb0a09c2c24c4544dcfb93dc516015c",
+    "spec": "593ff4d53910fb1fbe29b5d8a02d84f69b02c0f45196f2f66bc5df333d091224"
+  },
+  "slow_log": {
+    "product": "3e189f1849e4ff88dfe6d349d368d84875b800c6",
+    "research": "f7589f5b8cb8c163571c8b4dc0ab78b6f928cfd0",
+    "sdk": "0.4.0rc14",
+    "schema": "0041_delivery_deadline",
+    "cases": [
+      {
+        "status": 200,
+        "trace": true,
+        "frames": [
+          "info-begin",
+          "expired-in-handler",
+          "http.response.start"
+        ],
+        "start_after_expiry": true,
+        "closed": true,
+        "zero_body": true,
+        "subsequent": 401
+      },
+      {
+        "status": 200,
+        "trace": true,
+        "frames": [
+          "info-begin",
+          "expired-in-handler",
+          "http.response.start"
+        ],
+        "start_after_expiry": true,
+        "closed": true,
+        "zero_body": true,
+        "subsequent": 401
+      },
+      {
+        "status": 200,
+        "trace": true,
+        "frames": [
+          "info-begin",
+          "expired-in-handler",
+          "http.response.start"
+        ],
+        "start_after_expiry": true,
+        "closed": true,
+        "zero_body": true,
+        "subsequent": 401
+      }
+    ]
+  },
+  "profile_before": {
+    "stopped": true,
+    "sealed": {
+      "blocked_save": 503,
+      "count": 5,
+      "read": {
+        "fresh": 200,
+        "invalid": 200,
+        "late": 200,
+        "legacy": 200
+      }
+    },
+    "failure": {
+      "error": "RuntimeError",
+      "line": 116
+    },
+    "status": "FAIL",
+    "origin": "installed",
+    "sdk": "0.4.0rc14"
+  }
+}

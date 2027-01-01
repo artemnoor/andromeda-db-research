@@ -25,7 +25,8 @@ from product_validation import academic_versions, add_org, demand
 
 def register_taxonomies(db, org, tokens, product, roles, seed_provenance):
     bound = []
-    with db.connect("editor", autocommit=True) as conn:
+    # The published version and its hierarchy commit together from migration 0034.
+    with db.connect("editor", autocommit=False) as conn:
         for record in taxonomy_sources(product):
             key, version = record["id"], record["version"]
             definition = canonical(record).encode()

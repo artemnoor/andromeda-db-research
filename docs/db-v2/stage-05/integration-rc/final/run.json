@@ -1,0 +1,115 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "label": "H17",
+  "wheel_sha256": "ed5575ba12a61c9b6b1e7b79c50ed2bc45b568b6ff1d33a46926eff901b99889",
+  "scope": "Final isolated handover. The file scenarios/all-full.json is the full catalog only. No --step all or S15/S16 rerun.",
+  "execution": "PASS",
+  "acceptance": "PARTIAL",
+  "production": "NO-GO",
+  "runs": {
+    "demo": {
+      "steps": [
+        "demo"
+      ],
+      "execution": "PASS",
+      "status": "PASS",
+      "seconds": 278.197,
+      "run_json_sha256": "e4d033bc0095027456f884f42d25cb6d48c6203cb51264d696bf0e6e7dd9817a",
+      "jobs": {
+        "demo": {
+          "exit": 0,
+          "name": "demo",
+          "seconds": 277.884,
+          "sha256": "854a832872dd397279ea3fe6e54d268000622852d3f62c706664c86b9574a29b",
+          "status": "PASS"
+        }
+      }
+    },
+    "full": {
+      "steps": [
+        "full"
+      ],
+      "execution": "PASS",
+      "status": "PASS",
+      "seconds": 470.109,
+      "run_json_sha256": "548477dd70aeabee556642aad6aae115a89b92a9eebe56acc15bf12156f8fe9f",
+      "jobs": {
+        "full": {
+          "exit": 0,
+          "name": "full",
+          "seconds": 469.884,
+          "sha256": "02377d9c0c628dc028b12a06d04e3485da90a2abde9e206600ecadcaa7ba7f59",
+          "status": "PASS"
+        }
+      }
+    },
+    "upgrade+pitr": {
+      "steps": [
+        "upgrade",
+        "pitr"
+      ],
+      "execution": "PASS",
+      "status": "PASS",
+      "seconds": 439.187,
+      "run_json_sha256": "178731aa50614918fa9f4a96feab62f0338ef78d7dc270eac872a439243e1f82",
+      "jobs": {
+        "upgrade": {
+          "exit": 0,
+          "name": "upgrade",
+          "seconds": 396.588,
+          "sha256": "e0c0cf5963a139178952cc42043a09d37679888954d57a66716b40255bd32267",
+          "status": "PASS"
+        },
+        "verify-upgrade": {
+          "exit": 0,
+          "name": "verify-upgrade",
+          "seconds": 0.235,
+          "sha256": "092d258a6f92922a34a569b3c7b082d3965dcab7edc008987edc4010c7c50a16",
+          "status": "PASS"
+        },
+        "pitr": {
+          "exit": 0,
+          "name": "pitr",
+          "seconds": 41.987,
+          "sha256": "2c39665bfac7faefc58c7191e7ea782ba3e5cf230116ad49416ba2c7d5540430",
+          "status": "PASS"
+        }
+      }
+    }
+  },
+  "sha256": {
+    "coverage/academic-cli.json": "c94ae7bb98d9fdde147208848eb1f7b40a0ec801b4957e19f927efc44f64fa66",
+    "coverage/attributes.csv": "059748aa86ac245eebecc910f7b079934935a251315489fe8d689fac99c801c1",
+    "coverage/ownership-lines.json": "40a5e7610389f63b8f216d67486a3c406584f089c325cf95075378576f976fbf",
+    "coverage/ownership.csv": "74a1a4e176532540da177f7b021694160f040fa2245d883965f617c089792cdb",
+    "coverage/README.md": "982fbd44605c92b9d50e6c06bbcc7dba0ad9bf758e001f50ae32a6003d5b4278",
+    "independent/bm49/control.json": "6d88460661bb09a27972b0f44bb1c917054411d1c69944494697c19056c49d51",
+    "independent/bm49/review.md": "026f16e0994537c5f773f59a61f0c144a296958b2da5040f6a15fd8365529e75",
+    "independent/checksums.json": "ca98a49c12aa76a53407c7ae6e968d9e740e3cc44af8fdbb2f503a6c86b8404f",
+    "independent/installation/independent.json": "36e81a9526742c8247e74b0c1d6803351e3179bd95e7192bd5ee476d6fd786a5",
+    "independent/installation/independent.md": "4a1ae8b551483704522e54ad8ac28bbc1da21b4c27ab6b133bac60aec2b361f0",
+    "migration/0023_adm_disclosure.json": "a7c984e69b94442dda114e6f4bff708614e88bb03cecc6986bbf377bfd831e4f",
+    "migration/0024_curriculum.json": "a9056e91d2053c3120d7123bd5d0481dc7ea3c11b751dd5943a284eb68c1ec27",
+    "migration/upgrade.json": "aed283c8201b44b218a2f1feae47c6502a41919ddb3147a829430ca4883e291c",
+    "quickstart.md": "8d2d3dbeb988703001563ebcde0e1f4a8e8a8f02efaeca64bd31b32786eddc47",
+    "release.json": "2b54683f3b6f9dc1ea2f77c88d8400eadf4d378e630e4a4215d16c75bb517005",
+    "scenarios/all-full.json": "8cfa5749fd0a7649825364932fad587da7b0a0619fa3c5d0c9b414bd15fd2348",
+    "scenarios/demo-demo.json": "7a38f8bc521038faea48251e1a741e4ae28b9f7a8310e00ac9784e505fd234de",
+    "scenarios/local.json": "6977c9dbd235e763a5b3fbfe75146a53c42237d17e6f60b450b5ff1545047ce5",
+    "scenarios/pitr.json": "2920a26948d3c29e318f2335036c47d5ea9517833107ba556722e8590938713e",
+    "scenarios/profile-attribution.json": "a8980bca08e11a3e80bf24bc4da5fae58015155bd90259e41cd62d160c3e581e",
+    "sources/academic-bundle.json": "a63e0d62b39022762eb2ccd73021f753c20f78ae5f75777aacd358566fccd082",
+    "sources/additional.csv": "c3aea0aa6f12fb1aa1a963dbd198d7dba45a706267387a32d1d0a6eb30097926",
+    "sources/bm49.json": "c5c5835219dfc901369d59ed6d7bead778d73410857a73e451bff5aa44a850e2",
+    "sources/bmstu.md": "4a686ffdbea36c0a9552af9074d4e5288bd6a2f27a80081db85c91603596fa6f",
+    "sources/dstu.json": "8b8a09b260dc3fa39484585ef9729a517f789db22d0631eab418bf6a28e75896",
+    "sources/evidence-paths.json": "7032577e8c6a0836f7c866dc32eae7a234a7308bf663953b28cbbd2dcb0200a7",
+    "sources/README.md": "0982cfe76722728f3ff92bb9ca9a68557c82c325cc71367937d83c4f5467cb2c",
+    "sources/snapshots.csv": "be69bb4bd459216036944f52e2befae60b157ba90614e26634fd0a1c94282dca",
+    "sources/transfer-boundary.json": "e8018a11d144c9beb35bb073cfd5668ef5b5f7f7b9e23bc36a819868a807f551",
+    "sources/unavailable-recheck.json": "4d4a769845b1b5969a5eb3f7ce85a202c31a66dc14c829be5dc3162a03562c66"
+  }
+}

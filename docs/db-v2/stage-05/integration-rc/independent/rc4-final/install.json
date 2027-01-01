@@ -1,0 +1,92 @@
+{
+  "scope": "G/H independent clean installation and demo only",
+  "status": "PASS",
+  "platform": "Windows PowerShell 7.7.0; Python 3.11.9; uv 0.11.28; Node 22.13.0; npm 10.9.2; PostgreSQL 16.12",
+  "conditions": "NTFS compression; UV_LINK_MODE=copy; isolated temporary folders, demo TEMP and TMP on separate volume; no PG* settings; loopback ports 4181 and 8181 free before start",
+  "clones": {
+    "product": {
+      "command": "git clone --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda.git product",
+      "seconds": 6.205,
+      "head": "aff895ca4a80d1f86ceda7af2f6695627d1d721d",
+      "origin_matches": true,
+      "shallow": false,
+      "fsck_connectivity_only_exit": 0,
+      "clean_before_and_after": true
+    },
+    "research": {
+      "command": "git clone --branch codex/db2-integration-rc https://github.com/artemnoor/andromeda-db-research.git research",
+      "seconds": 6.304,
+      "head": "df0b230fa989d3afe97d25f50d5e4e1c70a1be55",
+      "origin_matches": true,
+      "shallow": false,
+      "fsck_connectivity_only_exit": 0,
+      "clean_before_and_after": true
+    }
+  },
+  "install": {
+    "guide": "product/backend/db_v2/INTEGRATION.ru.md",
+    "expected": "Clean clones, two identical wheels, installed SDK 0.4.0rc4",
+    "attempts": [
+      {
+        "command": "python product/backend/db_v2/install_lab.py --research research --out setup",
+        "exit": 1,
+        "seconds": 34.311,
+        "status": "BLOCKED",
+        "reason": "setup/web.log npm ci ENOSPC, volume full"
+      },
+      {
+        "command": "python product/backend/db_v2/install_lab.py --research research --out setup --resume",
+        "exit": 0,
+        "seconds": 89.762,
+        "status": "PASS",
+        "free_bytes_before": 1250082816
+      }
+    ],
+    "sdk": "0.4.0rc4",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2910904,
+      "package_files": 206,
+      "sha256": "fded7a7132b0ff1932966aa550a9fff04676cf20ee5059930b656f48a7fb2195",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc4-py3-none-any.whl"
+    },
+    "sha256_verified": true
+  },
+  "demo": {
+    "guide": "research/docs/db-v2/stage-05/integration-rc/README.md",
+    "command": "product/backend/.venv/Scripts/python.exe -B research/docs/db-v2/stage-05/integration-rc/accept.py --product product --setup setup --step demo --out results/demo",
+    "expected": "PASS; 8 programs, 216 tables after replay and recovery, 840 unique HTTP requests without errors",
+    "seconds": 264.777,
+    "exit": 0,
+    "status": "PASS",
+    "execution": "PASS",
+    "steps": [
+      "demo"
+    ],
+    "revision": "0030_registry_gate",
+    "sdk": "0.4.0rc4",
+    "programs": 8,
+    "resupply_tables": 216,
+    "recovery_tables": 216,
+    "pdf": "PASS",
+    "browser": [
+      "after",
+      "applicant",
+      "editor",
+      "sources"
+    ],
+    "unique_requests": 840,
+    "errors": 0
+  },
+  "evidence_sha256": {
+    "setup/installation.json": "77ffd2054c32315e71090d2eff42711f61ab89a123b877589dd087f499f6dfd6",
+    "results/demo/run.json": "77b4a28a47164956e74e5faae80790688e74f6645045520dc85424782871685e",
+    "results/demo/demo/operations.json": "4eef28e683e8c701b7414be344e7a9ac4d849a2885b8bde0f2a5965d183e05c0",
+    "results/demo/demo/table-hashes.json": "d527dcfd32bc675f4b78f5edf55590b97661dd190b38c9d0a8baff76b13b4fd0"
+  }
+}

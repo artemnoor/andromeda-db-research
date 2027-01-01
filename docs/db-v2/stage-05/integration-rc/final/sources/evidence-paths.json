@@ -1,0 +1,55 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "verified": "Structural paths in published BMSTU bundle. Not a validation of every underlying document or an approval of applicability. All keys compared in memory. Data restricted to summaries.",
+  "source_manifest_sha256": "4af88735fdece26f50a54fed7af8a468770ad0ba8d7105abac64b83f62eecf76",
+  "total": 22024,
+  "direct_key_sha_date": 13691,
+  "indirect": {
+    "competition_pools": 104,
+    "curriculum_items": 5267,
+    "relationships": 2912,
+    "study_plans": 50
+  },
+  "paths_sha256": "905dc77abc0b2795481f0bd8c2836739002fa43371129c5762e8df4adb4cfe9e",
+  "plans": {
+    "by_confirmed_link": 50,
+    "distinct_sets": 49,
+    "shared_sets": 1,
+    "dependencies": [
+      "bmstu_profile_specific_study_plan_file",
+      "bmstu_profile_study_plan_link",
+      "bmstu_profile_study_plan_metadata"
+    ],
+    "items_verified": 5267,
+    "matched": [
+      "curriculum_key",
+      "program_key",
+      "study_plan_url",
+      "source_url"
+    ]
+  },
+  "relationships": {
+    "offering_involves_department_as_printed": 135,
+    "offering_competes_in_pool": 2571,
+    "offering_has_direction_exam_requirement": 206
+  },
+  "pools": {
+    "rows": 165,
+    "position_by_quota_zero_based": {
+      "special": 9,
+      "separate": 10
+    },
+    "bound_cells": 254,
+    "matched_offer_edges": 254,
+    "zero_cells": 22,
+    "zero_pools": 8,
+    "values": {
+      "single": 48,
+      "conflicting": 50,
+      "shared_same": 6
+    }
+  }
+}

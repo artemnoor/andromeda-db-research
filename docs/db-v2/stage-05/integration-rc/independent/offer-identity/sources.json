@@ -1,0 +1,25 @@
+{
+  "sdk": "0.4.0rc2",
+  "product_base": "backend/db_v2",
+  "source_sha256": {
+    "andromeda_db2/__init__.py": "d315cfe79926a24982ce582a8f59f008cdb318409088c9f77fd550c9662ba589",
+    "andromeda_db2/sql/0025_portal.sql": "fc5a8089a9104301f2359db817b3360a0a671fd6eda85520efb156c68415a3bd",
+    "andromeda_db2/sql/0028_offer_identity.sql": "62a6825b73e866b60f4291666821cc0d4ca71b5bc692beea2d0b9b3d9a17a1a7",
+    "andromeda_db2/migrations/versions/0028_offer_identity.py": "eaa6421879f00fcbba597815abde982758fdc61bdf4779346fcbbf413f23da51",
+    "andromeda_db2/catalog_intake.py": "379db0c5388ef7fd443277e9f5c32a8c4996d8314b91d8a2a1d4d04715504aed",
+    "andromeda_db2/portal.py": "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea",
+    "tests/test_portal.py": "6a0cd77823b89f2d6322693a52976039ba3c745e41368b4e8b6db82f20a997ec",
+    "tests/test_career_attempt.py": "4a74dd0c86b9e2757c00b0cab878a5ab44112db0f485a6c55bb632f0db1f47d5",
+    "tests/test_compat.py": "37d51c82bf282b4957078c1cbc0ab81a9797ae630aa23c3a286ff1f49d1d9860",
+    "tests/helpers.py": "bd2d0de657a4897891a1cd9337f768efedf2e20eabbb08195bd0a10798705fe5"
+  },
+  "installed_sha256": {
+    "__init__.py": "d315cfe79926a24982ce582a8f59f008cdb318409088c9f77fd550c9662ba589",
+    "sql/0025_portal.sql": "fc5a8089a9104301f2359db817b3360a0a671fd6eda85520efb156c68415a3bd",
+    "sql/0028_offer_identity.sql": "62a6825b73e866b60f4291666821cc0d4ca71b5bc692beea2d0b9b3d9a17a1a7",
+    "migrations/versions/0028_offer_identity.py": "eaa6421879f00fcbba597815abde982758fdc61bdf4779346fcbbf413f23da51",
+    "catalog_intake.py": "379db0c5388ef7fd443277e9f5c32a8c4996d8314b91d8a2a1d4d04715504aed",
+    "portal.py": "1efa896dc27e85c6a6a7c1da3a1ae5338a8850d4144117a758800145ce10daea"
+  },
+  "probe_sha256": "ac2a2a2082c17ed7e4f583152975fde995dee30e46f37f864029bd1854f59a45"
+}

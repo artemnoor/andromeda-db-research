@@ -1,0 +1,40 @@
+method,path,consumer,operation,db2_provider,check
+GET,/api/v1/health,public v1,health_api_v1_health_get,compat.current_release,test_db2_compat_postgres.py
+GET,/api/v1/release,shared/api/client.ts,release_api_v1_release_get,compat.current_release,test_db2_compat_postgres.py
+GET,/api/v1/directions,shared/api/client.ts,directions_api_v1_directions_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/directions/{key},public v1,direction_api_v1_directions__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/departments,shared/api/client.ts,departments_api_v1_departments_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/departments/{key},public v1,department_api_v1_departments__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/programs,shared/api/client.ts,programs_api_v1_programs_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/programs/{key}/study-plans,public v1,program_study_plans_api_v1_programs__key__study_plans_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/programs/{key},public v1,program_api_v1_programs__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/study-plans,shared/api/client.ts,study_plans_api_v1_study_plans_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/study-plans/{key}/items,shared/api/client.ts,study_plan_items_api_v1_study_plans__key__items_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/study-plans/{key},public v1,study_plan_api_v1_study_plans__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/campaigns,shared/api/client.ts,campaigns_api_v1_campaigns_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/campaigns/{key}/offerings,shared/api/client.ts,campaign_offerings_api_v1_campaigns__key__offerings_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/campaigns/{key}/calendar,shared/api/client.ts,campaign_calendar_api_v1_campaigns__key__calendar_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/campaigns/{key},public v1,campaign_api_v1_campaigns__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/requirements,shared/api/client.ts,requirements_api_v1_requirements_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/requirements/{key},public v1,requirement_api_v1_requirements__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/tuition,shared/api/client.ts,tuition_api_v1_tuition_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/statistics,shared/api/client.ts,statistics_api_v1_statistics_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/exams,public v1,exams_api_v1_exams_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/exams/{key},public v1,exam_api_v1_exams__key__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/individual-achievements,public v1,individual_achievements_api_v1_individual_achievements_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/subject-taxonomies/{taxonomy_key}/{taxonomy_version},shared/api/client.ts,subject_taxonomy_api_v1_subject_taxonomies__taxonomy_key___taxonomy_version__get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/competition-pools,shared/api/client.ts,competition_pools_api_v1_competition_pools_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/place-quotas,shared/api/client.ts,place_quotas_api_v1_place_quotas_get,compat.read_records,test_db2_compat_postgres.py
+GET,/api/v1/data-gaps,public v1,data_gaps_api_v1_data_gaps_get,compat.read_records,test_db2_compat_postgres.py
+POST,/api/v1/prof-test/results,features/prof-test/result-share.ts,save_prof_test_result_api_v1_prof_test_results_post,compat.save_result,test_db2_compat_postgres.py
+POST,/api/v1/prof-test/results/resolve,features/prof-test/result-share.ts,resolve_prof_test_result_api_v1_prof_test_results_resolve_post,compat.resolve_result,test_db2_compat_postgres.py
+GET,/api/v2/programs,features/cohorts/api.ts,catalog_api_v2_programs_get,portal.catalog,OpenAPI + portal E2E
+GET,/api/v2/programs/{id},features/cohorts/api.ts,program_api_v2_programs__id__get,portal.card_at,OpenAPI + portal E2E
+POST,/api/v2/programs/{id}/evaluate,features/cohorts/api.ts,evaluate_api_v2_programs__id__evaluate_post,portal.card_at,OpenAPI + portal E2E
+GET,/api/v2/programs/{id}/history/{release_id},features/cohorts/api.ts,history_api_v2_programs__id__history__release_id__get,portal.card_at,OpenAPI + portal E2E
+POST,/api/v2/programs/{id}/history/{release_id}/evaluate,features/cohorts/api.ts,evaluate_history_api_v2_programs__id__history__release_id__evaluate_post,portal.card_at,OpenAPI + portal E2E
+GET,/api/v2/programs/{id}/history/{release_id}/withdrawal,features/cohorts/api.ts,withdrawal_api_v2_programs__id__history__release_id__withdrawal_get,portal.withdrawal_at,OpenAPI + portal E2E + restore
+POST,/api/v2/programs/{id}/publish,features/cohorts/api.ts,publish_api_v2_programs__id__publish_post,portal.activate,OpenAPI + portal E2E
+POST,/api/v2/programs/{id}/revoke,features/cohorts/api.ts,revoke_api_v2_programs__id__revoke_post,portal.activate,OpenAPI + portal E2E
+GET,/api/v2/prof-test/profiles,features/prof-test/api.ts,profiles_api_v2_prof_test_profiles_get,compat.read_records / profiles,test_db2_compat_postgres.py
+POST,/api/v2/admissions/seats,features/catalog/seat-review.ts,seats_api_v2_admissions_seats_post,compat.read_records / adm.details.aggregate_seats,test_db2_seats.py + api/seat_controls.py + browser

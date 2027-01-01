@@ -1,0 +1,1127 @@
+{
+  "mode": "full",
+  "status": "PASS",
+  "seconds": 466.878388800018,
+  "sdk": "0.4.0rc15",
+  "revision": "0042_result_seal",
+  "bootstrap_seconds": 13.399796100042295,
+  "services_seconds": 30.929881000018213,
+  "first_card_ms": 60.57719996897504,
+  "warm_http": {
+    "errors": 0,
+    "operations": {
+      "card": {
+        "first_ms": 24.163,
+        "n": 120,
+        "p50_ms": 10.474,
+        "p95_ms": 13.616,
+        "p99_ms": 42.199,
+        "sha256": "bd75f0e2e515f74204aac73608326dd6b1dee3b31e901f941d84a04f64b9115f"
+      },
+      "compare": {
+        "first_ms": 23.034,
+        "n": 120,
+        "p50_ms": 21.141,
+        "p95_ms": 26.942,
+        "p99_ms": 91.401,
+        "sha256": "c4bdd06b56d99e9dfd84d7f0e6ea35c76b53b66dcd4da589ab1dd2074ec355d7"
+      },
+      "route": {
+        "first_ms": 6.624,
+        "n": 120,
+        "p50_ms": 6.829,
+        "p95_ms": 8.622,
+        "p99_ms": 10.591,
+        "sha256": "7217a4bc8be905c3c2492de109d4319af29a8a1807b96fa91b2a09f277aa0386"
+      },
+      "search": {
+        "first_ms": 6.222,
+        "n": 120,
+        "p50_ms": 5.206,
+        "p95_ms": 6.67,
+        "p99_ms": 7.828,
+        "sha256": "e01bc1a4b53d9e0beb2872cea6b6fb0e7dab716a9b40fa3cf6d4ab14e88d2a15"
+      },
+      "v1_release": {
+        "first_ms": 3.02,
+        "n": 120,
+        "p50_ms": 2.519,
+        "p95_ms": 3.189,
+        "p99_ms": 4.898,
+        "sha256": "df4a9cbecd78e60ad9dd4cdb975943a132267a262d4db3ae34c2a2076a308391"
+      },
+      "v1_search": {
+        "first_ms": 8.151,
+        "n": 120,
+        "p50_ms": 7.733,
+        "p95_ms": 9.956,
+        "p99_ms": 10.465,
+        "sha256": "ed8a8b24496c0b2dc30176bec1bb7ca3b1d0989d52a0ea07bb12f89698d6a1a1"
+      }
+    },
+    "releases": {
+      "v1": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+      "v2": "c851d266-beae-4010-9918-a82679623352"
+    },
+    "samples_per_operation": 120,
+    "unique_requests": 840
+  },
+  "process_tree_rss_bytes": [
+    111288320,
+    105619456
+  ],
+  "initial": {
+    "database_bytes": 115047447,
+    "organizations": 7,
+    "profile_links_sealed": false,
+    "profile_results": 0,
+    "programs": 40,
+    "projection_mismatches": {
+      "facets": 0,
+      "items": 0,
+      "plans": 0
+    },
+    "quarantine": 0,
+    "release_id": "c851d266-beae-4010-9918-a82679623352",
+    "releases": 7,
+    "schema": "0042_result_seal",
+    "v1_records": 17936,
+    "v1_withdrawn": false
+  },
+  "release_log": [
+    [
+      1,
+      "823cd2e0-e5e6-4ae1-9a94-73510095b2e4",
+      "install",
+      "02adb77e4a1bf3e3ccbe7c05cac0f72e3439b2d57b2fc8523bbfe520a24ccccc",
+      "effective"
+    ],
+    [
+      2,
+      "69ff85d3-cd30-4754-9410-3b7ed68731e9",
+      "install",
+      "392490a3cc0be68c46582331bef3f4f456c4c9e4f5051eb255b5a6002a956292",
+      "effective"
+    ],
+    [
+      3,
+      "02623026-574e-46ed-a0eb-274fe10c6fc8",
+      "install",
+      "0c77c26ad66acbad24d1c4938fcfda75f40cc28174e249aa2519304f8be0eaf9",
+      "effective"
+    ],
+    [
+      4,
+      "a489468a-b1da-4e57-9332-bfe7200bb119",
+      "install",
+      "37059419f4f52a78353fee7c4ea3f52eb176a019c4420ee0cd0747df18a72d31",
+      "effective"
+    ],
+    [
+      5,
+      "9e18593c-17c9-4741-b019-d8e67dc70b0c",
+      "install",
+      "03f7f4eca657a0540fd80225d92dfc625f63765e65c122c656ff1a9ae0aefef0",
+      "effective"
+    ],
+    [
+      6,
+      "6291d4b7-dc3b-4abc-88ca-86187f31e61a",
+      "install",
+      "cead38145abd0e8674fef27a6bb2664467931d941af9836ce66daeff3545df14",
+      "effective"
+    ],
+    [
+      7,
+      "c851d266-beae-4010-9918-a82679623352",
+      "install",
+      "afa51b0b6ee8ae0a77d8878f4bf7005b31cd1a8e9408ce5476f09aef0c15d0e6",
+      "effective"
+    ],
+    [
+      8,
+      "22edd69d-ac85-49fe-a12d-770c137bf5b0",
+      "publish",
+      "3047585722dabc1227820b3d5a7bb251719ce44f5d8ff843b68001df2b7c08b1",
+      "effective"
+    ],
+    [
+      9,
+      "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+      "revoke",
+      "533805eb62c48d3281c28bf8200d9674f4deff6d0d3f168e32e9709a2031ba75",
+      "effective"
+    ]
+  ],
+  "before_backup": {
+    "database_bytes": 115325975,
+    "organizations": 7,
+    "profile_links_sealed": false,
+    "profile_results": 2,
+    "programs": 39,
+    "projection_mismatches": {
+      "facets": 0,
+      "items": 0,
+      "plans": 0
+    },
+    "quarantine": 0,
+    "release_id": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+    "releases": 9,
+    "schema": "0042_result_seal",
+    "v1_records": 17936,
+    "v1_withdrawn": false
+  },
+  "backup": {
+    "bytes": 26184127,
+    "seconds": 2.9664821000187658,
+    "sha256": "33ab2b9fb3726bdd8930dd0e8a6a96603d42412962b4d02315f61a895317980c"
+  },
+  "failures": {
+    "activation_lock": "SHARE ROW EXCLUSIVE",
+    "blocked_seconds": 3.0179739999584854,
+    "fresh_checks": {
+      "first_ms": 4.546,
+      "n": 120,
+      "p50_ms": 3.505,
+      "p95_ms": 4.842,
+      "p99_ms": 5.311
+    },
+    "post_withdrawal": {
+      "detail_404": 120,
+      "evaluation_404": 120,
+      "filtered_absent": 120,
+      "unauthenticated_reason_401": 120
+    },
+    "recovery_seconds": 0.5368789000203833,
+    "reservation_read_verified": true,
+    "stale_replies": 0,
+    "stopped_get_503": 3,
+    "stopped_post_503": 1
+  },
+  "resupply": {
+    "release": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+    "seconds": 97.46893129998352,
+    "sha256": "7768da16e78d4b18a6cf05acd8820504cad35bcc4951d9f6ea39fecd3626935f",
+    "tables": 218,
+    "visible": 39
+  },
+  "selections": [
+    {
+      "positive": 1,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A66:CY66"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "sha256": "d05474e327387c32a6c6e9965db98778a66d147828476f89dc3e86ba4c05de38"
+    },
+    {
+      "positive": 0,
+      "selection": {
+        "Б1.В.ДВ.01": [
+          "План!A63:CY63"
+        ],
+        "Б1.В.ДВ.02": [
+          "План!A67:CY67"
+        ],
+        "Б1.В.ДВ.03": [
+          "План!A71:CY71"
+        ]
+      },
+      "sha256": "5057bd76bb6f6c1efa6f69cb3d0b99526bbea7d9c6f5a989a4af9179356b88e5"
+    }
+  ],
+  "withdrawal": {
+    "decision_id": "75fafdeb-479d-48ff-a336-b00b08eced83",
+    "id": "nn-rpis-2024",
+    "previous_release_id": "22edd69d-ac85-49fe-a12d-770c137bf5b0",
+    "reason_status": "recorded",
+    "recorded_at": "2026-12-27T10:56:05.094637Z",
+    "release_id": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+    "source_sha256": "a6d7e29a706f1795b34b3a72fcb9b627d300966ec4256baae7c6c96061c5390f",
+    "reason_sha256": "51109a1ee97247f47513fa33f41f9ed399f66714f277f15dec883884a07ed884",
+    "same_after_restart": true,
+    "same_after_recovery": true,
+    "same_command": true,
+    "second_response_replayed": true
+  },
+  "recovery": {
+    "archive": {
+      "results_sealed": true,
+      "schema": "0042_result_seal",
+      "seconds": 12.652290900005028,
+      "sha256": "33ab2b9fb3726bdd8930dd0e8a6a96603d42412962b4d02315f61a895317980c"
+    },
+    "columns_and_rows": "7768da16e78d4b18a6cf05acd8820504cad35bcc4951d9f6ea39fecd3626935f",
+    "history": "d21d004011e0a2f142934c41442fa9875e99a59ce0f550aa2b490ef9bc33e793",
+    "original_session_rejected": true,
+    "post_backup_absent": 1,
+    "rollback_seconds": 0.24266330001410097,
+    "rotated": [
+      "gov.server_session"
+    ],
+    "pdf": {
+      "checked_cells": 4,
+      "decision": {
+        "decision_id": "c64159a2-a922-4567-abc4-2dc4a8095fa1",
+        "occurred_at": "2026-12-27T10:59:06.617886+00:00",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+        "status": "recorded"
+      },
+      "downloaded_after": 0,
+      "downloaded_before": 1,
+      "forbidden": 0,
+      "hidden_after_refresh": true,
+      "page_errors": 0,
+      "pages": 6,
+      "release_check_after": 503,
+      "seat_queries": 8,
+      "status": "PASS"
+    },
+    "share_reconciliation": {
+      "changed": 0,
+      "matched": 2,
+      "reopened": true
+    },
+    "status": {
+      "database_bytes": 102890519,
+      "organizations": 7,
+      "profile_links_sealed": false,
+      "profile_results": 2,
+      "programs": 39,
+      "projection_mismatches": {
+        "facets": 0,
+        "items": 0,
+        "plans": 0
+      },
+      "quarantine": 0,
+      "release_id": "b2edd4bf-bf10-4d7a-b9ff-d2386110bd2d",
+      "releases": 10,
+      "schema": "0042_result_seal",
+      "v1_records": 17936,
+      "v1_withdrawn": true
+    },
+    "tables": 218,
+    "v1_withdrawal_503": 3,
+    "verified_seconds_to_answers": 25.167690200032666,
+    "seats": {
+      "answered": 6,
+      "kinds": [
+        "accessible_competition_capacity",
+        "aggregate_capacity",
+        "dedicated_allocation",
+        "pool_capacity",
+        "sum_dedicated_allocations"
+      ],
+      "rejected": 13,
+      "withdrawn": 503,
+      "shared_pools": 1,
+      "verified_totals": 0
+    },
+    "withdrawn_restore": {
+      "archive": {
+        "results_sealed": false,
+        "schema": "0042_result_seal",
+        "seconds": 12.505460600019433,
+        "sha256": "24c76ab923a7782cd5dc2b229027a737f72b9f64b94f943a71d58b28e72570ae"
+      },
+      "columns_and_rows": "9cbe912fa81204ffcad4f9b54a13bc1f9981be4180f0ee133707a1813c7cca49",
+      "decision": {
+        "action": "withdraw",
+        "decision_id": "c64159a2-a922-4567-abc4-2dc4a8095fa1",
+        "occurred_at": "2026-12-27T10:59:06.617886+00:00",
+        "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+        "status": "recorded"
+      },
+      "replayed": true,
+      "tables": 218,
+      "unavailable": true
+    }
+  },
+  "compat_decision": {
+    "action": "publish",
+    "decision_id": "cd6eb146-86c5-453c-a6e3-f864bd270137",
+    "occurred_at": "2026-12-27T10:52:58.082076+00:00",
+    "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+    "reason_sha256": "f8b3c717bbc5644b12f548605c127bd788b8aceb9ae1decc63f1e6d75cd61aca",
+    "release_key": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+    "source_bundle_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41",
+    "status": "recorded"
+  },
+  "load": {
+    "academic": {
+      "bundle": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+      "checked": 1096,
+      "counts": {
+        "adapter_version": "bmstu-academic-core-05.1.1-v1",
+        "bundle_digest": "2f69c714eb3374bb15dcb489f5162878348a8dd8d52b9fb62ef975a58d73d3bf",
+        "canonical_total": 389,
+        "external_identifiers": 390,
+        "families": {
+          "departments": {
+            "canonical": 77,
+            "observations": 77,
+            "quarantined": 0,
+            "source_rows": 77
+          },
+          "directions": {
+            "canonical": 53,
+            "observations": 53,
+            "quarantined": 0,
+            "source_rows": 53
+          },
+          "educational_programs": {
+            "canonical": 152,
+            "observations": 152,
+            "quarantined": 0,
+            "source_rows": 152
+          },
+          "program_offerings": {
+            "canonical": 106,
+            "observations": 127,
+            "quarantined": 21,
+            "source_rows": 127
+          },
+          "universities": {
+            "canonical": 1,
+            "observations": 1,
+            "quarantined": 0,
+            "source_rows": 1
+          }
+        },
+        "implementation_campus_links": 106,
+        "implementation_units": 108,
+        "observations_total": 410,
+        "provenance": {
+          "accepted_facts": 1459,
+          "claims": 1459,
+          "evidence_links": 1459
+        },
+        "quarantine_by_family": {
+          "program_offerings": 21
+        },
+        "quarantine_by_reason": {
+          "missing_program_reference": 21
+        },
+        "quarantined_total": 21,
+        "relations": 226,
+        "site_relations": 72,
+        "source_revision": "70d780f3d0c59f3ca2b6b8428136d039af93cfd7",
+        "source_rows_total": 410,
+        "taxonomies": {
+          "bmstu-subject-domain-16": {
+            "category_count": 16,
+            "definition_digest": "d15936465b20051c57655de7755f9f4172e3a54702fa39dcc675e169c1607f8c",
+            "taxonomy_id": "48a3f133-3f31-430a-80d0-33f678b285a8",
+            "version": "v1",
+            "version_id": "bc4c410c-16a4-40c3-8b95-f531006d6dbc"
+          },
+          "taxonomy-22": {
+            "category_count": 22,
+            "definition_digest": "26e19848f6d711d2e558f7d367fd9bbc08b6470e823baf83479a34cb7e1b5059",
+            "taxonomy_id": "f221e77d-9383-4bf5-8018-7d57dccd98fb",
+            "version": "taxonomy-22.v1",
+            "version_id": "3d5c0017-914e-4941-8fe7-db54299d1150"
+          }
+        },
+        "unknown_admin_relations": 77,
+        "unknowns": {
+          "implementation_campus_unknown": 0,
+          "implementation_language_not_stated": 106,
+          "implementation_standard_unverified": 106,
+          "implementation_study_form_not_stated": 53,
+          "unit_campus_unknown": 5
+        }
+      },
+      "replayed": false,
+      "seconds": 18.464951400004793
+    },
+    "cards": 40,
+    "deliveries": {
+      "bm": {
+        "cards": 10,
+        "decision": "4e4932bb-feb1-4322-8a79-87eee7d69e30",
+        "delivery": "e23e283c-752f-5cba-a831-5596d0e6a8d7",
+        "editions": 10,
+        "events": 7,
+        "manifest": "02adb77e4a1bf3e3ccbe7c05cac0f72e3439b2d57b2fc8523bbfe520a24ccccc",
+        "release_id": "823cd2e0-e5e6-4ae1-9a94-73510095b2e4",
+        "replayed": false,
+        "seconds": 1.8613839999889024,
+        "sha256": "077f376bf5365daffada8cce1d00afc298491d6276a8ce77a4d891ece2b34f71"
+      },
+      "it": {
+        "cards": 2,
+        "decision": "603c5527-0697-44ac-b00d-a460b80205d0",
+        "delivery": "2cd2d571-c2af-5f66-9bd7-6a31cc3581fa",
+        "editions": 0,
+        "events": 6,
+        "manifest": "392490a3cc0be68c46582331bef3f4f456c4c9e4f5051eb255b5a6002a956292",
+        "release_id": "69ff85d3-cd30-4754-9410-3b7ed68731e9",
+        "replayed": false,
+        "seconds": 0.1282146999728866,
+        "sha256": "073b89aa77bc5dde9c3066bd80668afa901bf74b78d44c1c19278609135d2477"
+      },
+      "nn": {
+        "cards": 9,
+        "decision": "3b302c12-3853-45de-abc0-d4b9aca391b3",
+        "delivery": "ab06e601-e518-51ce-8be8-25688fb5c531",
+        "editions": 9,
+        "events": 10,
+        "manifest": "0c77c26ad66acbad24d1c4938fcfda75f40cc28174e249aa2519304f8be0eaf9",
+        "release_id": "02623026-574e-46ed-a0eb-274fe10c6fc8",
+        "replayed": false,
+        "seconds": 0.9247315999818966,
+        "sha256": "0b88388f28712ca4a6d21a0a946518fa7aabd36a84c282ad809d46eb0f45f701"
+      },
+      "rudn": {
+        "cards": 3,
+        "decision": "c622b3cb-8d97-4035-9d75-41d66db40f9a",
+        "delivery": "54a90a49-35b9-5126-90ed-35ea78de4968",
+        "editions": 2,
+        "events": 7,
+        "manifest": "37059419f4f52a78353fee7c4ea3f52eb176a019c4420ee0cd0747df18a72d31",
+        "release_id": "a489468a-b1da-4e57-9332-bfe7200bb119",
+        "replayed": false,
+        "seconds": 0.35080899996683,
+        "sha256": "97353702054d8bb1bb38d28b76190d754549008394de903ce4b1734ef5ce38d2"
+      },
+      "spb": {
+        "cards": 9,
+        "decision": "88591c12-1408-4a6f-9ca1-98e5a4ea19ae",
+        "delivery": "9f37ab12-698d-5c23-b433-c52f06d939e0",
+        "editions": 0,
+        "events": 0,
+        "manifest": "03f7f4eca657a0540fd80225d92dfc625f63765e65c122c656ff1a9ae0aefef0",
+        "release_id": "9e18593c-17c9-4741-b019-d8e67dc70b0c",
+        "replayed": false,
+        "seconds": 0.3722565000061877,
+        "sha256": "2daa1c8bc7315cf20a5eb8200c9a44744ccb42645c24f880a37af157dd5e33a7"
+      },
+      "tsu": {
+        "cards": 2,
+        "decision": "100545b7-6855-4b64-a924-b1136e9b504b",
+        "delivery": "0678bc33-daa7-5184-bdc3-ecfdf5418784",
+        "editions": 1,
+        "events": 6,
+        "manifest": "cead38145abd0e8674fef27a6bb2664467931d941af9836ce66daeff3545df14",
+        "release_id": "6291d4b7-dc3b-4abc-88ca-86187f31e61a",
+        "replayed": false,
+        "seconds": 0.1969730999553576,
+        "sha256": "9458e50f0f163829f03943f02f8db091db3104041b97fdfd041f9fb99d6e4059"
+      },
+      "tusur": {
+        "cards": 5,
+        "decision": "7f60c2a0-47bf-4de2-9bd0-68548746f751",
+        "delivery": "dba1a65e-9c6a-5765-a31e-f92a549ee3f7",
+        "editions": 4,
+        "events": 7,
+        "manifest": "afa51b0b6ee8ae0a77d8878f4bf7005b31cd1a8e9408ce5476f09aef0c15d0e6",
+        "release_id": "c851d266-beae-4010-9918-a82679623352",
+        "replayed": false,
+        "seconds": 0.6064987999852747,
+        "sha256": "ecc4f5cfb796f06395933bb8af82d97e131be6585c7735152e42d399d948cf5f"
+      }
+    },
+    "manifest": "91b70a378a5cf341282443275c6c9d38deab437dd71a38a800bb1a0f30ea0564",
+    "parse_seconds": 88.4859469999792,
+    "seconds": 121.8703600000008,
+    "v1_seconds": 9.552221699967049
+  },
+  "origins": {
+    "added": [
+      "spb-evening-spo-2025",
+      "spb-evening-vo-2025",
+      "spb-foreign-2025",
+      "spb-foreign-2026"
+    ],
+    "before_unit_correction": {
+      "bm-ai-2025": "0555ad81f6bd574b9b79270a62b9bb3f5ee8593eab95b6788ec845250870f868",
+      "bm-ai-2026": "71f0089f9001516357da711085477f40b54feebbc9a53bd3f74f29eaf9391215",
+      "bm-ivt-2023": "1807007903b2be5fdf7a1e129f53367e55be03e1aa0b2a91f1d75798b641a3ff",
+      "bm-ivt-2024": "4a65d75ddaeda2fc65eb9726ead7bb493f216795a8f38e9b9c4763577d79ddda",
+      "bm-ivt-2025": "54330674efee93f423883c4ce2e1441d3d7393845c053447bc76cbea5c8ed533",
+      "bm-pe-2023": "91297902063cf90204d198f3d05092e511c399fe7d26f945a024c7b14832b652",
+      "bm-pe-2024": "33d9b865e4cd1025374b544d90299b18823523531689daecb241e894ab4b21b7",
+      "bm-pe-2025": "cf01d0652b37b95ded2af4f8149bc70052e8a71a815a5040ebcf20644411c4fa",
+      "bm-pe-2026": "a9eab81e2b583f76a104411dded7df7f95b05e61feecfa83d313e47eedc20c58",
+      "bm-top-2025": "2bdd99e98e2af6ee818cb342faa3101d58d3df4461961507afeacf7c94c96d36",
+      "it-ai360-2026": "09f382a7caf5846bb738a7dda20961cc1bc744bab961d78c1e42bc0b5784ec6c",
+      "it-ai360-unknown": "4aec2b2950455dc9c1542c479f4a955a589ce796e56c5d342269726f61c447bf",
+      "nn-chem-2025": "559ed3f1e3313fa367a5ac29fc8dba12d5b4d1061a9d257204b666f241f1580e",
+      "nn-chem-2026": "375d23dda82bbd35ba0ef8fb26ab8430e893e4b3dcb64cfbd4fd81d62aef6364",
+      "nn-is-2024": "fb4a207191b038afee69e5015f96371a94033b1dca565d8b7d1b873b9f670a0c",
+      "nn-is-2025": "913b06a176264867f31ae2073faad4f9062c5a59325b6376c238954b2c60c05c",
+      "nn-is-2026": "f23e56308a5668c2e1ab2c0706fd92c475cb063d3189dc9796fd338df5e36d37",
+      "nn-pip-2025": "c273592d2e748b5307e1fae7d75edf1a538199ae37fea36464345bfc2cc7a92d",
+      "nn-pip-2026": "705c644c56b1e2fd3ecd79c7c812331d859c7ca63a2d89d110dd86532b7fcad3",
+      "nn-rpis-2024": "4375d60416ab05a1ff061d3ddf5ff1a3b3f432350f5ab2cbe99decbde9b662fc",
+      "nn-rpis-2025": "d0dee7cab93ab68ca20159a3535bfef65559980e71481f480e8d3a0a3f3b09b0",
+      "rudn-ai-2026": "e93413c661d80cd5b97b62472670f2daa939a65ff1acb0e5ca96e05bb98cc721",
+      "rudn-pi-2025": "850d5e2e6ed1f8b6bf87347a57cd89f3439c9988e873c7dea5c501eebcdf20ca",
+      "rudn-pi-2026": "279bd7a23ac323348c7a7701f68f23fa27c4512999ad4e5728477a40dc4ef628",
+      "spb-evening-spo-2025": "0151756d3b6c465654c9b2594dfc9a3a492724a8865bb2e2780575cb8a81889a",
+      "spb-evening-vo-2025": "f8788ae43ab4e197f1d215a3c16c5b16293a41953dc7047795de237227c5f347",
+      "spb-foreign-2025": "2911d18ea8a2535e40f8635f4f2fc141268c4a4b742f67f9235f1894bd5a71cb",
+      "spb-foreign-2026": "9e586cf906283eaeec37dd580075ac28e55df49f1e615ddb0baff376218064dd",
+      "spb-online-2026": "88ac696fe3c6e85ba0f2353518ebd9c0d78ddda7dc338c4f55da0bd9e39ad547",
+      "spb-se-2025": "d687d6e6a236f05c8d240ca14ddb8b36fb336be80d64f1bcf00bc606170fbe41",
+      "spb-se-2026": "386158dedadf3b7622d8e57fbe2b402b125c6ffd4321afa1120d2767ff6e8f7e",
+      "spb-spo-2026": "02c8e6263dddbbea600f572ebf720377f224e91c08e107a16b98ae9c00347b6e",
+      "spb-vo-2026": "e9865213e48504773e14feb45551c732238df87ed8c4149b6696993d3ceb32ea",
+      "tsu-pe-2025": "e927003d0333eb57165df6a591d5258db8bec063ef31d8abd0fce3f81f34d58e",
+      "tsu-se-ru-2026": "f0a8ceb858d0bc47c6d3cb0cff23bd46e6046a50b395cff62d13e9ded541fc2a",
+      "tusur-econ-2023": "dec4024dd05bb90d7fd4d80f49c73ff7d757bf5e48970192f9a5bfa0de4e7325",
+      "tusur-pe-2020": "38dd2539d61057a81a598380362823824ee1f52698d1d411dfb8c1915c07c126",
+      "tusur-pe-2021": "af2613cd0f91df78bb85e8257bbfcb2d651a97b4cb21200d73ebec4469de0a24",
+      "tusur-pe-2023": "f24e26db13132c566ada611d087fff158cb083e9ebcea5e8cc7803348e38ec98",
+      "tusur-se-2026": "79a5ba54203da1c02dcebd7096fb442a7180d6afbf79251393e1e4195831aadf"
+    },
+    "changed": [
+      "it-ai360-2026",
+      "nn-chem-2025",
+      "nn-chem-2026",
+      "nn-is-2024",
+      "nn-is-2025",
+      "nn-is-2026",
+      "nn-pip-2025",
+      "nn-pip-2026",
+      "nn-rpis-2024",
+      "nn-rpis-2025",
+      "rudn-ai-2026",
+      "rudn-pi-2025",
+      "spb-online-2026",
+      "spb-se-2025",
+      "spb-se-2026",
+      "spb-spo-2026",
+      "spb-vo-2026",
+      "tusur-econ-2023",
+      "tusur-pe-2020",
+      "tusur-pe-2021",
+      "tusur-pe-2023"
+    ],
+    "manifest": "afa51b0b6ee8ae0a77d8878f4bf7005b31cd1a8e9408ce5476f09aef0c15d0e6",
+    "matched": [
+      "bm-ai-2025",
+      "bm-ai-2026",
+      "bm-ivt-2023",
+      "bm-ivt-2024",
+      "bm-ivt-2025",
+      "bm-pe-2023",
+      "bm-pe-2024",
+      "bm-pe-2025",
+      "bm-pe-2026",
+      "bm-top-2025",
+      "it-ai360-unknown",
+      "rudn-pi-2026",
+      "tsu-pe-2025",
+      "tsu-se-ru-2026",
+      "tusur-se-2026"
+    ],
+    "metric_adjustments": [
+      "nn-chem-2025",
+      "nn-chem-2026",
+      "nn-is-2024",
+      "nn-is-2025",
+      "nn-is-2026",
+      "nn-pip-2025",
+      "nn-pip-2026",
+      "nn-rpis-2024",
+      "nn-rpis-2025",
+      "rudn-ai-2026",
+      "rudn-pi-2025",
+      "tusur-econ-2023",
+      "tusur-pe-2020",
+      "tusur-pe-2021",
+      "tusur-pe-2023"
+    ],
+    "normalized": {
+      "bm-ai-2025": "0555ad81f6bd574b9b79270a62b9bb3f5ee8593eab95b6788ec845250870f868",
+      "bm-ai-2026": "71f0089f9001516357da711085477f40b54feebbc9a53bd3f74f29eaf9391215",
+      "bm-ivt-2023": "1807007903b2be5fdf7a1e129f53367e55be03e1aa0b2a91f1d75798b641a3ff",
+      "bm-ivt-2024": "4a65d75ddaeda2fc65eb9726ead7bb493f216795a8f38e9b9c4763577d79ddda",
+      "bm-ivt-2025": "54330674efee93f423883c4ce2e1441d3d7393845c053447bc76cbea5c8ed533",
+      "bm-pe-2023": "91297902063cf90204d198f3d05092e511c399fe7d26f945a024c7b14832b652",
+      "bm-pe-2024": "33d9b865e4cd1025374b544d90299b18823523531689daecb241e894ab4b21b7",
+      "bm-pe-2025": "cf01d0652b37b95ded2af4f8149bc70052e8a71a815a5040ebcf20644411c4fa",
+      "bm-pe-2026": "a9eab81e2b583f76a104411dded7df7f95b05e61feecfa83d313e47eedc20c58",
+      "bm-top-2025": "2bdd99e98e2af6ee818cb342faa3101d58d3df4461961507afeacf7c94c96d36",
+      "it-ai360-2026": "09f382a7caf5846bb738a7dda20961cc1bc744bab961d78c1e42bc0b5784ec6c",
+      "it-ai360-unknown": "4aec2b2950455dc9c1542c479f4a955a589ce796e56c5d342269726f61c447bf",
+      "nn-chem-2025": "303324e5d1a70f04bfb3d8c8f4e5a49abbaa93aa230d62a412f44055cefd2d4b",
+      "nn-chem-2026": "39c0f02e3c5cfa8025c693c570df19ed0021ae7cb3d188accacea9b9f92e16b0",
+      "nn-is-2024": "c4c9273224cff23b7b7f44423428b0212c71da19ea09e8a2627fd76dc1920713",
+      "nn-is-2025": "1ff61b847782885712aa20411a96a9da59458c511a34427b7672076dc26a41e2",
+      "nn-is-2026": "1c8205473c0ef15e8823e6250cf34638c84d988d2d8b23b9d12095e671823144",
+      "nn-pip-2025": "b73b55488dad865a4ebef2c6fafb817014448a32cc3d9bbe8c171d2595847ffd",
+      "nn-pip-2026": "514ad98e32a65756f865b2ba04df90e38eafaf8aa27e86a6c3de1ebb528df3e6",
+      "nn-rpis-2024": "5f27be37e6fd06e1789a0a5ec6bf7eaf9e5acd973f6c1d1615919b2970bb04c3",
+      "nn-rpis-2025": "9f1539631cbab832768b59079cc2b515eb7fa8a0fcd5f9712c0246d9a64d2233",
+      "rudn-ai-2026": "f3ad3f73c91f55e03c3e77b4ea76775800e173205f85857335739c6b4426a2b5",
+      "rudn-pi-2025": "7c19673ffc3cf5d4aee616bbb7db059886fb0cf149d610f8061c10ecf18745ae",
+      "rudn-pi-2026": "279bd7a23ac323348c7a7701f68f23fa27c4512999ad4e5728477a40dc4ef628",
+      "spb-evening-spo-2025": "0151756d3b6c465654c9b2594dfc9a3a492724a8865bb2e2780575cb8a81889a",
+      "spb-evening-vo-2025": "f8788ae43ab4e197f1d215a3c16c5b16293a41953dc7047795de237227c5f347",
+      "spb-foreign-2025": "2911d18ea8a2535e40f8635f4f2fc141268c4a4b742f67f9235f1894bd5a71cb",
+      "spb-foreign-2026": "9e586cf906283eaeec37dd580075ac28e55df49f1e615ddb0baff376218064dd",
+      "spb-online-2026": "88ac696fe3c6e85ba0f2353518ebd9c0d78ddda7dc338c4f55da0bd9e39ad547",
+      "spb-se-2025": "d687d6e6a236f05c8d240ca14ddb8b36fb336be80d64f1bcf00bc606170fbe41",
+      "spb-se-2026": "386158dedadf3b7622d8e57fbe2b402b125c6ffd4321afa1120d2767ff6e8f7e",
+      "spb-spo-2026": "02c8e6263dddbbea600f572ebf720377f224e91c08e107a16b98ae9c00347b6e",
+      "spb-vo-2026": "e9865213e48504773e14feb45551c732238df87ed8c4149b6696993d3ceb32ea",
+      "tsu-pe-2025": "e927003d0333eb57165df6a591d5258db8bec063ef31d8abd0fce3f81f34d58e",
+      "tsu-se-ru-2026": "f0a8ceb858d0bc47c6d3cb0cff23bd46e6046a50b395cff62d13e9ded541fc2a",
+      "tusur-econ-2023": "12ba237695da877d8a97702c35bb48a24a03d0375d5f79e3407e1c7005236991",
+      "tusur-pe-2020": "9dc5c8ef7b5d0468588b9be789d6c8e0a243ca58a5f8fc79872c5735d9019835",
+      "tusur-pe-2021": "952655a3b9a932d33f2efa2f356cf095ff9f1ed58b9eaad8f4792f67c9823191",
+      "tusur-pe-2023": "31c33b4b9a934a819983ca259aeecd1be9bb3477c39206262b761f7fa76260eb",
+      "tusur-se-2026": "79a5ba54203da1c02dcebd7096fb442a7180d6afbf79251393e1e4195831aadf"
+    },
+    "quantity_delta": {
+      "credit_aliases": 1241,
+      "hour_aliases": 800,
+      "observed_source_units": 329,
+      "source_units": 666,
+      "terms": 2436
+    },
+    "release": "c851d266-beae-4010-9918-a82679623352",
+    "subjects": 97,
+    "traced": 40,
+    "v1_release": "bmstu-2026:09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41:bmstu-2026-bundle-v5+db2-profile-1",
+    "v1_sha256": "09ad35d134f4dd109e38605dc6e7fed3808c31bdb30d28a316d67aea69fc0a41"
+  },
+  "later_operation": {
+    "after_dump_seconds": 0.34197980002500117,
+    "answer": "cda89ece1e49ad5b2582445be652177bd69dbc93a4e61f736bfc4b73d102bf4c",
+    "receipt": {
+      "action": "rollback",
+      "id": "nn-rpis-2025",
+      "manifest_sha256": "81d2039036d4d2d93cbf1b381e65653872894d318b9b045c1c0da4cbff3a9dcf",
+      "release_id": "24737ace-14f2-4889-ae6a-1fc55dd3e18e",
+      "replayed": false,
+      "source": {
+        "sha256": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36"
+      }
+    }
+  },
+  "file_sha256": "f13cbf78e4649cf9a1694aa347b83821c93f067d2c2bca13f557dd3c4655927b",
+  "table_hashes_file_sha256": "a29f4eeab33fdef56aa35584c744e9b19895de3d847b791488c404d2359178e5",
+  "example": {
+    "after": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+    "before": "c851d266-beae-4010-9918-a82679623352",
+    "decision": "956db192-2eea-49f1-bdf7-3f45b1413139",
+    "displayed_headings": {},
+    "document": "eb7660e33a812d861a2d0cf455b8cbe14d0d1a4acbaa43e0aead9d4de4818a36",
+    "id": "nn-rpis-2025",
+    "locator": "План!A62:CY72",
+    "note": "Для сверки трёх групп выбора Б1.В.ДВ.01–03 используйте лист «План», строки 62–72.",
+    "old_locator": "Титул, D27:D30",
+    "published": "22edd69d-ac85-49fe-a12d-770c137bf5b0",
+    "verified_groups": {
+      "Б1.В.ДВ.01": [
+        "План!A62:CY62",
+        "План!A63:CY63",
+        "План!A64:CY64"
+      ],
+      "Б1.В.ДВ.02": [
+        "План!A65:CY65",
+        "План!A66:CY66",
+        "План!A67:CY67",
+        "План!A68:CY68",
+        "План!A69:CY69"
+      ],
+      "Б1.В.ДВ.03": [
+        "План!A70:CY70",
+        "План!A71:CY71",
+        "План!A72:CY72"
+      ]
+    },
+    "after_rollback": "b2edd4bf-bf10-4d7a-b9ff-d2386110bd2d",
+    "sha256_original_card": "3111c6f2f7834c802973d60fc0e0503d472b3a04a891d9b8ba8f2cdc07afc236",
+    "sha256_edited_card": "d21d004011e0a2f142934c41442fa9875e99a59ce0f550aa2b490ef9bc33e793"
+  },
+  "browser": {
+    "total_requests": 588,
+    "total_checks": 126,
+    "groups": {
+      "sources": {
+        "sha256": "6ae41641c9514cfe7449870904f0c2a3331f7cea05c01c301fe1cf7ac611c07b",
+        "checks": [
+          "polytechnic-search",
+          "rapid-filters",
+          "polytechnic-admission",
+          "polytechnic-distinct-variants",
+          "polytechnic-paid-and-foreign",
+          "offline-recheck",
+          "all-organizations",
+          "catalog-navigation",
+          "mobile-bm-ai-2025",
+          "mobile-bm-ai-2026",
+          "mobile-bm-ivt-2023",
+          "mobile-bm-ivt-2024",
+          "mobile-bm-ivt-2025",
+          "mobile-bm-pe-2023",
+          "mobile-bm-pe-2024",
+          "mobile-bm-pe-2025",
+          "mobile-bm-pe-2026",
+          "mobile-bm-top-2025",
+          "mobile-it-ai360-2026",
+          "mobile-it-ai360-unknown",
+          "mobile-nn-chem-2025",
+          "mobile-nn-chem-2026",
+          "mobile-nn-is-2024",
+          "mobile-nn-is-2025",
+          "mobile-nn-is-2026",
+          "mobile-nn-pip-2025",
+          "mobile-nn-pip-2026",
+          "mobile-nn-rpis-2024",
+          "mobile-nn-rpis-2025",
+          "mobile-rudn-ai-2026",
+          "mobile-rudn-pi-2025",
+          "mobile-rudn-pi-2026",
+          "mobile-spb-evening-spo-2025",
+          "mobile-spb-evening-vo-2025",
+          "mobile-spb-foreign-2025",
+          "mobile-spb-foreign-2026",
+          "mobile-spb-online-2026",
+          "mobile-spb-se-2025",
+          "mobile-spb-se-2026",
+          "mobile-spb-spo-2026",
+          "mobile-spb-vo-2026",
+          "mobile-tsu-pe-2025",
+          "mobile-tsu-se-ru-2026",
+          "mobile-tusur-econ-2023",
+          "mobile-tusur-pe-2020",
+          "mobile-tusur-pe-2021",
+          "mobile-tusur-pe-2023",
+          "mobile-tusur-se-2026",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 9,
+            "field": "organization",
+            "stage": "complete",
+            "value": "spb"
+          },
+          {
+            "count": 5,
+            "field": "year",
+            "stage": "complete",
+            "value": "2026"
+          },
+          {
+            "count": 5,
+            "field": "pair",
+            "stage": "complete",
+            "value": "organization"
+          },
+          {
+            "count": 5,
+            "field": "pair",
+            "stage": "complete",
+            "value": "year"
+          }
+        ],
+        "exam_rows": 97,
+        "external": 0,
+        "requests": 106,
+        "status_counts": {
+          "200": 106
+        },
+        "no_store": 106,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 20808
+      },
+      "applicant": {
+        "sha256": "55d828fe49e7d314fee31693c693e310ba2f6f297ecea74ff31e9843a98610d3",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "comparison",
+          "bmstu",
+          "bmstu-query-bookmark",
+          "bmstu-code-bookmark",
+          "bmstu-direction-bookmark",
+          "bmstu-program",
+          "profile-load",
+          "profile-answers",
+          "profile-pdf-local",
+          "profile-opt-in",
+          "profile-save",
+          "profile-resolve",
+          "profile-pdf",
+          "compare-recommendations",
+          "return-to-cohort",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 4,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 212,
+        "status_counts": {
+          "200": 212
+        },
+        "no_store": 212,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 12902
+      },
+      "editor": {
+        "sha256": "99bd0ff3c504c77ec8b257d335fb0f1975b6c84fed81d7fc567bf6133eb9c880",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "comparison",
+          "bmstu",
+          "bmstu-query-bookmark",
+          "bmstu-code-bookmark",
+          "bmstu-direction-bookmark",
+          "bmstu-program",
+          "profile-load",
+          "profile-answers",
+          "profile-opt-in",
+          "profile-save",
+          "profile-resolve",
+          "compare-recommendations",
+          "return-to-cohort",
+          "reviewer-denied",
+          "open-continuation",
+          "open-current-history",
+          "other-reader",
+          "editor-publication",
+          "other-reader-conflict",
+          "competing-correction",
+          "restore-conflict",
+          "keep-requested-history",
+          "stale-continuation",
+          "privileged-history",
+          "historical-choice",
+          "reset-history",
+          "clear-history",
+          "lost-revoke-receipt",
+          "revocation",
+          "other-editor-withdrawal",
+          "history-after-withdrawal",
+          "withdrawal-history",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 4,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 222,
+        "status_counts": {
+          "200": 214,
+          "403": 1,
+          "409": 4,
+          "404": 3
+        },
+        "no_store": 222,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 15525
+      },
+      "after": {
+        "sha256": "73d6b00007eeea3dbd3dd766a04fc28494c7db4194abc03f1d368b2bc74f1e4d",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "post-restore",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 3,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 24,
+        "status_counts": {
+          "200": 23,
+          "404": 1
+        },
+        "no_store": 24,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 4129
+      },
+      "restored": {
+        "sha256": "72e2606b4a08051ca23a9cb3c842488d81259287914746b0932dfd8caa6d1aa0",
+        "checks": [
+          "home",
+          "search",
+          "year-bookmark",
+          "admission-card",
+          "exam-alternatives",
+          "choices",
+          "post-restore",
+          "trace"
+        ],
+        "filters": [
+          {
+            "count": 3,
+            "field": "organization",
+            "stage": "complete",
+            "value": "nn"
+          },
+          {
+            "count": 2,
+            "field": "year",
+            "stage": "complete",
+            "value": "2025"
+          }
+        ],
+        "exam_rows": null,
+        "external": 0,
+        "requests": 24,
+        "status_counts": {
+          "200": 23,
+          "404": 1
+        },
+        "no_store": 24,
+        "mode": "db2",
+        "page_errors": 0,
+        "forbidden": 0,
+        "elapsed_ms": 4417
+      }
+    },
+    "example_requests": [
+      {
+        "stage": "after",
+        "release": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "after",
+        "release": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "applicant",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "card",
+        "count": 3
+      },
+      {
+        "stage": "applicant",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "22edd69d-ac85-49fe-a12d-770c137bf5b0",
+        "action": "card",
+        "count": 5
+      },
+      {
+        "stage": "editor",
+        "release": "22edd69d-ac85-49fe-a12d-770c137bf5b0",
+        "action": "publish",
+        "count": 1
+      },
+      {
+        "stage": "editor",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "card",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "editor",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "history",
+        "count": 6
+      },
+      {
+        "stage": "restored",
+        "release": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+        "action": "card",
+        "count": 1
+      },
+      {
+        "stage": "restored",
+        "release": "0b8f3c65-aa53-4d6a-902a-7a9008ee110a",
+        "action": "evaluate",
+        "count": 7
+      },
+      {
+        "stage": "sources",
+        "release": "c851d266-beae-4010-9918-a82679623352",
+        "action": "card",
+        "count": 1
+      }
+    ]
+  }
+}

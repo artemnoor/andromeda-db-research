@@ -1,0 +1,133 @@
+{
+  "after": [
+    4,
+    4,
+    20,
+    4,
+    4,
+    12
+  ],
+  "api": {
+    "count": 5,
+    "fresh": "created",
+    "headers": [
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": false,
+        "status": 200,
+        "version": false
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      },
+      {
+        "dated": true,
+        "status": 200,
+        "version": true
+      }
+    ],
+    "invalid": "created",
+    "late": "created",
+    "legacy": "created",
+    "no_prior_saves": true,
+    "read": {
+      "fresh": 200,
+      "invalid": 200,
+      "late": 200,
+      "legacy": 200
+    },
+    "rejected": {
+      "malformed": 422,
+      "missing_version": 422,
+      "score": 422,
+      "stale": 409
+    },
+    "retry": "existing"
+  },
+  "application": {
+    "application/verified_result.py": "bac0bff85ecefc9b669a660402a98c91da4f5cb1e9f90999eacd20563970241a",
+    "dependencies/db2.py": "f3224bfc47ad6d28be2c8ab509218d7fdaac3d5e1c502d730fa3a64970573468"
+  },
+  "chronology": true,
+  "damaged_restore_rejected": true,
+  "erased": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    12
+  ],
+  "initial": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    12
+  ],
+  "origin": "installed",
+  "package": {
+    "compat.py": "2e6270c9c9e48a65c73f2cb05a79bbdc8142c79867cf1faeb317d2e1b2a913b5",
+    "sandbox/__init__.py": "a033ddb79d8f896bafc0561b10d674cdb63d260e62005e38ae57f366d7c2565f",
+    "sql/0026_compat.sql": "d32e09cd24283fc8a75bbcb952ebd5046419b09f53aaae950bf05e6ddd78738a",
+    "sql/0027_career.sql": "7693b756f606bcaf91f2492e1635ca92940c736c8d9c47d78bcd31e4fa33d841"
+  },
+  "product": "41107364b0f53ff04fd27e89219f76ec60739d49",
+  "reconciled": {
+    "changed": 2,
+    "matched": 4,
+    "reopened": true
+  },
+  "reopened": {
+    "count": 5,
+    "read": {
+      "fresh": 200,
+      "invalid": 200,
+      "late": 404,
+      "legacy": 404
+    }
+  },
+  "sdk": "0.4.0rc1",
+  "sealed": {
+    "blocked_save": 503,
+    "count": 5,
+    "read": {
+      "fresh": 503,
+      "invalid": 503,
+      "late": 503,
+      "legacy": 503
+    }
+  },
+  "starts": [
+    "client_claim",
+    "invalid",
+    "late",
+    "unknown"
+  ],
+  "status": "PASS",
+  "stopped": true,
+  "surviving": [
+    2,
+    2,
+    10,
+    2,
+    4,
+    12
+  ],
+  "verifier": "749712e38c0c66ba0e13b6dffc3e59746d7886548699a71e26545933f653d4ad",
+  "withdrawn": {
+    "blocked": 503
+  }
+}

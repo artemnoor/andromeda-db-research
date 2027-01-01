@@ -1,0 +1,27 @@
+[
+  {
+    "file": "bachelor.html",
+    "sha256": "ced5f9918307adbe5d99fcd6836c56a2e2736746fe80ee7b9a077b9e55a49f1e",
+    "url": "https://tversu.ru/abitur/bachelor/"
+  },
+  {
+    "file": "profile.html",
+    "sha256": "9327f451ee479525a1784a2b8dadd736b63b441ff911bd1cdfa8eb4f08902f16",
+    "url": "https://tversu.ru/sveden/education/programs/iskusstvennyy-intellekt-i-analiz-dannyh-01.03.02.html"
+  },
+  {
+    "file": "catalog.html",
+    "sha256": "11831ae4e09f091a9e0b910defa46c87205b8880e130f5628e3e39f50b107364",
+    "url": "https://tversu.ru/programs/187"
+  },
+  {
+    "file": "plan2025.pdf",
+    "sha256": "5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9",
+    "url": "https://tversu.ru/sveden/files/vir/01.03.02_PMiI_IIiAD_2025.plx(1).pdf"
+  },
+  {
+    "file": "plan2026.pdf",
+    "sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+    "url": "https://tversu.ru/sveden/files/ziq/01.03.02_PMiI_IIiAD_2026.plx.pdf"
+  }
+]

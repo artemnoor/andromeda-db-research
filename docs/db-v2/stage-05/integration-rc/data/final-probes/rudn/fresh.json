@@ -1,0 +1,305 @@
+[
+  {
+    "program": "rudn-ai",
+    "id": "rudn-ai-rpd-31",
+    "url": "https://www.rudn.ru/sveden/files/eiv/Progr_PiRP_ZPIbd02r_2026.pdf",
+    "http": 200,
+    "date": "2026-12-26T21:29:35.633291+00:00",
+    "size": 581201,
+    "sha256": "e37caa8cfe77c4e713bc44cc62f5064310bc35391eaca6978c79261038e681fa",
+    "page": 6,
+    "code": "Б1.О.01.03.04",
+    "observed": {
+      "contact": [
+        51,
+        51
+      ],
+      "lecture": [
+        0,
+        0
+      ],
+      "lab": [
+        0,
+        0
+      ],
+      "practice": [
+        51,
+        51
+      ],
+      "self": [
+        48,
+        48
+      ],
+      "control": [
+        9,
+        9
+      ],
+      "hours": [
+        108,
+        108
+      ],
+      "credits": [
+        3,
+        3
+      ]
+    },
+    "semesters": [
+      "5"
+    ],
+    "status": "matched"
+  },
+  {
+    "id": "rudn-ai-rpd-43",
+    "url": "https://www.rudn.ru/sveden/files/vik/Progr_TViMS_ZPIbd02r_2026.pdf",
+    "program": "rudn-ai",
+    "date": "2026-12-26T21:28:20.489659+00:00",
+    "http": 200,
+    "size": 613340,
+    "sha256": "5a68407d9acfd9a716b8e754530c27def168bec8b1f7b8b4483e37c38c8f124e",
+    "page": 7,
+    "code": "Б1.О.01.02.04",
+    "observed": {
+      "contact": [
+        102,
+        102
+      ],
+      "lecture": [
+        34,
+        34
+      ],
+      "lab": [
+        0,
+        0
+      ],
+      "practice": [
+        68,
+        68
+      ],
+      "self": [
+        6,
+        6
+      ],
+      "control": [
+        0,
+        0
+      ],
+      "hours": [
+        108,
+        108
+      ],
+      "credits": [
+        3,
+        3
+      ]
+    },
+    "semesters": [
+      "3"
+    ],
+    "status": "matched"
+  },
+  {
+    "program": "rudn-pi",
+    "id": "rudn-pi-rpd-104",
+    "url": "https://www.rudn.ru/sveden/files/yad/Progr_IS_09.03.03_PI_2025.pdf",
+    "http": 200,
+    "date": "2026-12-26T21:29:36.039166+00:00",
+    "size": 385837,
+    "sha256": "0a6b48b499862c00f79fe37d01af0aad6d11dfe59efcdbb21bdd5e803503cf34",
+    "page": 7,
+    "code": "Б1.О.02.03.01",
+    "observed": {
+      "contact": [
+        54,
+        54
+      ],
+      "lecture": [
+        18,
+        18
+      ],
+      "lab": [
+        36,
+        36
+      ],
+      "practice": [
+        0,
+        0
+      ],
+      "self": [
+        63,
+        63
+      ],
+      "control": [
+        27,
+        27
+      ],
+      "hours": [
+        144,
+        144
+      ],
+      "credits": [
+        4,
+        4
+      ]
+    },
+    "semesters": [
+      "4"
+    ],
+    "status": "matched"
+  },
+  {
+    "id": "rudn-pi-rpd-140",
+    "url": "https://www.rudn.ru/sveden/files/eim/Progr_S_09.03.03_PI_2025.pdf",
+    "program": "rudn-pi",
+    "date": "2026-12-26T21:28:20.892096+00:00",
+    "http": 200,
+    "size": 354018,
+    "sha256": "24e38f7b44c4157de83f22b9d52338af59c85aecc1ba87dcf525842af915dcde",
+    "page": 4,
+    "code": "Б1.В.ДВ.03.02",
+    "observed": {
+      "contact": [
+        36,
+        36
+      ],
+      "lecture": [
+        18,
+        18
+      ],
+      "lab": [
+        0,
+        0
+      ],
+      "practice": [
+        18,
+        18
+      ],
+      "self": [
+        36,
+        36
+      ],
+      "control": [
+        0,
+        0
+      ],
+      "hours": [
+        72,
+        72
+      ],
+      "credits": [
+        2,
+        2
+      ]
+    },
+    "semesters": [
+      "4"
+    ],
+    "status": "matched"
+  },
+  {
+    "id": "rudn-pi-rpd-148",
+    "url": "https://www.rudn.ru/sveden/files/zib/Progr_TKG_09.03.03_PI_2025.pdf",
+    "program": "rudn-pi",
+    "date": "2026-12-26T21:28:21.257269+00:00",
+    "http": 200,
+    "size": 494622,
+    "sha256": "4e41b86e1ddeedef586b977dcf468d74959ac333b47a50a9eadbb6445074677b",
+    "page": 4,
+    "code": "Б1.О.01.11",
+    "observed": {
+      "contact": [
+        36,
+        36
+      ],
+      "lecture": [
+        18,
+        18
+      ],
+      "lab": [
+        0,
+        0
+      ],
+      "practice": [
+        18,
+        18
+      ],
+      "self": [
+        45,
+        45
+      ],
+      "control": [
+        27,
+        27
+      ],
+      "hours": [
+        108,
+        108
+      ],
+      "credits": [
+        3,
+        3
+      ]
+    },
+    "semesters": [
+      "3"
+    ],
+    "status": "matched"
+  },
+  {
+    "id": "rudn-pi-rpd-152",
+    "url": "https://www.rudn.ru/sveden/files/aim/Progr_FK_09.03.03_PI_2025.pdf",
+    "program": "rudn-pi",
+    "date": "2026-12-26T21:28:21.629331+00:00",
+    "http": 200,
+    "size": 361538,
+    "sha256": "cc2b4d9b9eaf7e037c261bfc3d9c62efc07437dcd1aa33548e568312b805b56b",
+    "page": 4,
+    "code": "Б1.О.01.01",
+    "observed": {
+      "contact": [
+        36,
+        18,
+        18
+      ],
+      "lecture": [
+        0,
+        0,
+        0
+      ],
+      "lab": [
+        0,
+        0,
+        0
+      ],
+      "practice": [
+        36,
+        18,
+        18
+      ],
+      "self": [
+        36,
+        18,
+        18
+      ],
+      "control": [
+        0,
+        0,
+        0
+      ],
+      "hours": [
+        72,
+        36,
+        36
+      ],
+      "credits": [
+        2,
+        1,
+        1
+      ]
+    },
+    "semesters": [
+      "2",
+      "4"
+    ],
+    "status": "matched"
+  }
+]

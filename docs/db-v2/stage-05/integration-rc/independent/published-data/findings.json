@@ -1,0 +1,37 @@
+{
+  "product": "84d457e0e57bba93f033cf54c1feb36d53854f98",
+  "research": "ff6cafa3a028ca71f44575c83d2d13c2ae3b354e",
+  "sdk":"0.4.0rc1",
+  "migration":"0027_review",
+  "postgresql":"16.12",
+  "scope":"Синтетические проверки контрактов записи и публикации, критерии C, D и G",
+  "decision":"NO-GO",
+  "probe_sha256":"c5f4bc1ac08f4b81fbd75c54c0d67813e027e57cd6de8f46a51035627af13957",
+  "probe_exit":0,
+  "cluster_bytes_after_stop":120506174,
+  "findings":[
+    {
+      "id":"CAMPUS-1","status":"FAIL","severity":"P1",
+      "expected":"Одна карточка на вуз, программу, кампус и набор. Снятие сохраняет ключ.",
+      "observed":"Конечный пробел разделил одну площадку на две карточки с минимумами 60 и 75. После снятия первой её источник принят под новым ID с начальным пробелом. Точное имя отклонено с 422.",
+      "evidence":["probe.py:82-111","backend/db_v2/andromeda_db2/sql/0025_portal.sql:946-975","backend/db_v2/tests/test_portal.py:717-746"]
+    },
+    {
+      "id":"BIND-2","status":"FAIL","severity":"P2",
+      "expected":"Обнаружить дубль внутри пакета до регистрации новых академических идентичностей.",
+      "observed":"После отказа install 422 invalid_publication остались регистрация программы и две реализации. Исправленная вторая программа при том же ID получила academic_scope. В каталоге по-прежнему две исходные записи.",
+      "evidence":["probe.py:23-54","backend/db_v2/andromeda_db2/catalog_intake.py:107-149","backend/db_v2/andromeda_db2/catalog_intake.py:202-241","backend/db_v2/andromeda_db2/sql/0025_portal.sql:434-465","backend/db_v2/andromeda_db2/sql/0025_portal.sql:956-965"]
+    },
+    {
+      "id":"EXAM-3","status":"FAIL","severity":"P2",
+      "expected":"Карантин conflicting_exams при различии только форматирования и несовместимых минимумах.",
+      "observed":"U+FE0F оставил 60 и 75 в одной опубликованной карточке. U+200B и U+2007 дали conflicting_exams.",
+      "evidence":["probe.py:55-81","backend/db_v2/andromeda_db2/sql/0025_portal.sql:303-309","backend/db_v2/andromeda_db2/sql/0025_portal.sql:424-432","backend/db_v2/tests/test_portal.py:1361-1376"]
+    }
+  ],
+  "controls":[
+    {"status":"PASS","case":"test_new_joint_owner_requires_a_review_covering_the_partner"},
+    {"status":"PASS","case":"test_concurrent_withdrawal_clears_committed_attempts[repeatable read]"}
+  ],
+  "limitations":["Только синтетические данные и штатный SDK. Без браузера и сверки фактического корпуса.","До итогового повтора в промежуточном варианте probe.py отсутствовал импорт uuid4. Прогон прервался перед отзывом карточки, после восстановления импорта полный повтор завершён."]
+}

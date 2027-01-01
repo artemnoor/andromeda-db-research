@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "adapter": "tver-plx-v2",
+  "observed": [
+    {
+      "year": 2025,
+      "source_sha256": "5696b9439181ac3a4b5051a3453469e9f62e11f676effd5b3f1fa80a81e630b9",
+      "associations_sha256": "d3f5eba9154089ce2dd9fa17635c2b2f7aee9057237e27ddaa25d6ed1e2937bf",
+      "distinct_codes": 84,
+      "rows": 69,
+      "codes": 529,
+      "controls": 192,
+      "leaves": 60,
+      "item_codes": 428,
+      "item_controls": 102
+    },
+    {
+      "year": 2026,
+      "source_sha256": "66d08c60c3ce08812cc8541c1deb5eab6575278898d89f960cacb176331b3d18",
+      "associations_sha256": "821dc617c4e4a4141bce0b0a6aaa7a5d8be7f0eda58b55dbbe78f22a886ec666",
+      "distinct_codes": 84,
+      "rows": 69,
+      "codes": 535,
+      "controls": 192,
+      "leaves": 60,
+      "item_codes": 431,
+      "item_controls": 102
+    }
+  ],
+  "additions": {
+    "Б1.О.03": [
+      "ОПК-5.1",
+      "ОПК-5.2",
+      "ОПК-5.3"
+    ],
+    "Б1.О.03.08": [
+      "ОПК-5.1",
+      "ОПК-5.2",
+      "ОПК-5.3"
+    ]
+  },
+  "synthetic": {
+    "adjacent_fields": 6,
+    "rejected": 3
+  }
+}

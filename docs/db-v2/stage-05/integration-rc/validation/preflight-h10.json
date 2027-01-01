@@ -1,0 +1,113 @@
+{
+  "product": "5d173f1bad60d7243102d50a4112d3da2ef0fccb",
+  "case": "Development checks, independent of the H9 release",
+  "focused": {
+    "before": {
+      "passed": 13,
+      "failed": 1,
+      "sha256": "6172d6df1f5711f7e0d554b63bc011f98638f86ec13a24f5b5546f1fbead4e63"
+    },
+    "after": {
+      "passed": 14,
+      "failed": 0,
+      "sha256": "14df9c5b25db678e211614731569423f0c5621d09560394af9d29f334375948f"
+    }
+  },
+  "s10": "e48983804e52532d81503970462a08cfff4510d864f87ce36b356ff7af8ad6a6",
+  "s13": "89139e42801539c7e2274e38ef7b323d065c577d460a0418ee9a458d5aea12ad",
+  "grid": "2f06809921f69cf1ba8754fa633800c59b4708e04a9fc7dfd8d6d980f2f0c7e4",
+  "tver": "24c47c25d84d09c0ff846eb8503b8a048f46027fefda097c871a327845b7a795",
+  "first_change": {
+    "product": "62270263c8bc7acfe9f577f6405868ea0af980b9",
+    "scenario": {
+      "checks": 71,
+      "browser_responses": 465,
+      "groups": {
+        "applicant": {
+          "checks": 22,
+          "request_count": 211,
+          "sha256": "bceb5bcf1a832fa2fb91c2937d8739257b7b7ceb95618e94510b86f8a803e1a6"
+        },
+        "editor": {
+          "checks": 28,
+          "request_count": 201,
+          "sha256": "3541f67fe9147e7f6b6a9e9ce0c7bc16f93e54b4b119cc69dedeb8e8fdb8aa8f"
+        },
+        "sources": {
+          "checks": 5,
+          "request_count": 9,
+          "sha256": "b92a226ee66a5f8e6d4842ec0c990dab4528d5e63b219e831bf8002fbb463a4c"
+        },
+        "after": {
+          "checks": 8,
+          "request_count": 22,
+          "sha256": "8ee057d3ea0e97ac65556630bd021ae28a481fda28dd9bb8919d457d8fa269d6"
+        },
+        "restored": {
+          "checks": 8,
+          "request_count": 22,
+          "sha256": "fd4861a2fecc7679123f99049827dcabe9021a680260029bdc3d7ffa8e552432"
+        }
+      },
+      "warm_requests": 840,
+      "restored_tables": 217,
+      "sha256": "f7889aa2932bd1b1922ebe5778df153a6a4a7b6c100c967a362c3e2bf93fc216",
+      "seconds": 238.218
+    },
+    "web": {
+      "passed": 337,
+      "sha256": "e851a9d652865831a000b401334c06176c45ab47cf21cd2d558df035af046738"
+    }
+  },
+  "navigation": {
+    "prior": {
+      "passed": 14,
+      "failed": 1,
+      "sha256": "dc138b2af057bc7a9f84977a7d3d5794d32a895947c6b32eb41492a74b9d88c0"
+    },
+    "current": {
+      "passed": 15,
+      "failed": 0,
+      "sha256": "a84121db914786da3eb670e769d6d96781462eb022c1bf74bc7d002ca588faf2"
+    }
+  },
+  "web": {
+    "passed": 338,
+    "sha256": "7a883073591091ef27cc9e116308f6acda5ede8eb26f238409857466f3c0da04"
+  },
+  "scenario": {
+    "checks": 71,
+    "browser_responses": 465,
+    "groups": {
+      "applicant": {
+        "checks": 22,
+        "request_count": 211,
+        "sha256": "faa3309cbf37862b2832f2764bbbbbede2524f30a22bf60b6153e6355459c3aa"
+      },
+      "editor": {
+        "checks": 28,
+        "request_count": 201,
+        "sha256": "c379911863e287d08e87e0c77b7e214e88de91260734d2067f51407a6b8353fe"
+      },
+      "sources": {
+        "checks": 5,
+        "request_count": 9,
+        "sha256": "137d77e95c4e6f6d7a89fc0df7bc66b6e53d19311fd1cc571ee779f255db41ed"
+      },
+      "after": {
+        "checks": 8,
+        "request_count": 22,
+        "sha256": "545b0f6686620daaea5c523e245335b9b4b059a15858d723644ee0770fae9bb8"
+      },
+      "restored": {
+        "checks": 8,
+        "request_count": 22,
+        "sha256": "867928da5017a0ca16168752b0cf9758b655372f5a39b42362082a4f77e1a15e"
+      }
+    },
+    "warm_requests": 840,
+    "restored_tables": 217,
+    "sha256": "39c64dfeafaed9b0cf0cc29f0d48ff81dcf8ea29370520ffd75b5436d40f25b5",
+    "seconds": 232.767
+  }
+}

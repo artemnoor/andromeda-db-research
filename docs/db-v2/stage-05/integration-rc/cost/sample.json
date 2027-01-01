@@ -1,0 +1,486 @@
+{
+  "rates": {
+    "checked": "2026-12-26",
+    "currency": "RUB",
+    "server": "https://timeweb.cloud/services/cloud-servers",
+    "MSK Ultra 50 monthly with 12 months": 4932,
+    "storage": "https://timeweb.cloud/services/s3-storage",
+    "standard_gb_month": [
+      [
+        1,
+        1
+      ],
+      [
+        10,
+        79
+      ],
+      [
+        100,
+        349
+      ],
+      [
+        250,
+        639
+      ]
+    ],
+    "network": "https://timeweb.cloud/docs/s3-storage/tariffication",
+    "standard_outbound_gb": 1.3
+  },
+  "batches_sha256": "3578264aed96a05a79170543ac237ac3f45214581fd857fc49bcf732c4c1393b",
+  "batches": [
+    {
+      "packages": 1,
+      "median_totals": {
+        "provision": {
+          "ms": 140.4843,
+          "client_cpu_ms": 15.625,
+          "wal": 13328
+        },
+        "prepare": {
+          "ms": 0.8501,
+          "client_cpu_ms": 0.0,
+          "wal": 0
+        },
+        "bind": {
+          "ms": 161.0734,
+          "client_cpu_ms": 0.0,
+          "wal": 31568
+        },
+        "plan": {
+          "ms": 80.3413,
+          "client_cpu_ms": 0.0,
+          "wal": 112008
+        },
+        "stage": {
+          "ms": 59.3217,
+          "client_cpu_ms": 0.0,
+          "wal": 6632
+        },
+        "review": {
+          "ms": 42.9891,
+          "client_cpu_ms": 0.0,
+          "wal": 1112
+        },
+        "install": {
+          "ms": 105.7166,
+          "client_cpu_ms": 0.0,
+          "wal": 11360
+        },
+        "repeat": {
+          "ms": 7.1949,
+          "client_cpu_ms": 0.0,
+          "wal": 96
+        },
+        "read": {
+          "ms": 116.3628,
+          "client_cpu_ms": 15.625,
+          "wal": 152
+        },
+        "edit": {
+          "ms": 19.2659,
+          "client_cpu_ms": 0.0,
+          "wal": 4848
+        },
+        "backup": {
+          "ms": 745.2201,
+          "client_cpu_ms": 15.625,
+          "wal": 13064
+        }
+      },
+      "json_reply_bytes": 23642,
+      "history_delta_allocated_bytes": 49152,
+      "max_client_rss_sample": 89624576,
+      "db_bytes": 20577303,
+      "db_fraction_50gb": 0.0004115,
+      "one_archive_bytes": 1943577,
+      "external_source_bytes": 20959,
+      "window_seconds": 1.53133,
+      "window_allocation_rub": 0.00291378,
+      "cases": [
+        {
+          "edits_daily": 1,
+          "retention_days": 7,
+          "source_copies": 1,
+          "passages_per_program": 0,
+          "price_factor": 1,
+          "wal_bytes": 33936,
+          "float_bytes": 0,
+          "object_bytes": 13659934,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0025267,
+          "month_rub": 4933.0025
+        },
+        {
+          "edits_daily": 100,
+          "retention_days": 30,
+          "source_copies": 2,
+          "passages_per_program": 100,
+          "price_factor": 1,
+          "wal_bytes": 14544000,
+          "float_bytes": 153600,
+          "object_bytes": 73046828,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0025267,
+          "month_rub": 4933.0025
+        },
+        {
+          "edits_daily": 100,
+          "retention_days": 30,
+          "source_copies": 2,
+          "passages_per_program": 100,
+          "price_factor": 1.2,
+          "wal_bytes": 14544000,
+          "float_bytes": 153600,
+          "object_bytes": 73046828,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0025267,
+          "month_rub": 5919.603
+        }
+      ]
+    },
+    {
+      "packages": 10,
+      "median_totals": {
+        "provision": {
+          "ms": 223.3502,
+          "client_cpu_ms": 62.5,
+          "wal": 75152
+        },
+        "prepare": {
+          "ms": 7.3541,
+          "client_cpu_ms": 0.0,
+          "wal": 0
+        },
+        "bind": {
+          "ms": 406.55,
+          "client_cpu_ms": 62.5,
+          "wal": 235848
+        },
+        "plan": {
+          "ms": 280.6106,
+          "client_cpu_ms": 0.0,
+          "wal": 1219152
+        },
+        "stage": {
+          "ms": 153.5877,
+          "client_cpu_ms": 15.625,
+          "wal": 53992
+        },
+        "review": {
+          "ms": 108.8302,
+          "client_cpu_ms": 0.0,
+          "wal": 9416
+        },
+        "install": {
+          "ms": 364.8095,
+          "client_cpu_ms": 0.0,
+          "wal": 96736
+        },
+        "repeat": {
+          "ms": 48.4045,
+          "client_cpu_ms": 31.25,
+          "wal": 960
+        },
+        "read": {
+          "ms": 1346.6235,
+          "client_cpu_ms": 78.125,
+          "wal": 1520
+        },
+        "edit": {
+          "ms": 111.4616,
+          "client_cpu_ms": 15.625,
+          "wal": 48384
+        },
+        "backup": {
+          "ms": 773.0583,
+          "client_cpu_ms": 15.625,
+          "wal": 13152
+        }
+      },
+      "json_reply_bytes": 236420,
+      "history_delta_allocated_bytes": 49152,
+      "max_client_rss_sample": 90091520,
+      "db_bytes": 21830679,
+      "db_fraction_50gb": 0.0004366,
+      "one_archive_bytes": 2042049,
+      "external_source_bytes": 209590,
+      "window_seconds": 3.80096,
+      "window_allocation_rub": 0.00723239,
+      "cases": [
+        {
+          "edits_daily": 1,
+          "retention_days": 7,
+          "source_copies": 1,
+          "passages_per_program": 0,
+          "price_factor": 1,
+          "wal_bytes": 33869,
+          "float_bytes": 0,
+          "object_bytes": 14537802,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0026547,
+          "month_rub": 4933.0027
+        },
+        {
+          "edits_daily": 100,
+          "retention_days": 30,
+          "source_copies": 2,
+          "passages_per_program": 100,
+          "price_factor": 1,
+          "wal_bytes": 14515200,
+          "float_bytes": 1536000,
+          "object_bytes": 77731850,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0026547,
+          "month_rub": 4933.0027
+        },
+        {
+          "edits_daily": 100,
+          "retention_days": 30,
+          "source_copies": 2,
+          "passages_per_program": 100,
+          "price_factor": 1.2,
+          "wal_bytes": 14515200,
+          "float_bytes": 1536000,
+          "object_bytes": 77731850,
+          "bucket_gb": 1,
+          "base_month_rub": 1,
+          "one_dump_download_base_rub": 0.0026547,
+          "month_rub": 5919.6032
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "same_quality_scope": "synthetic plan, one publication and an editorial revision per package",
+    "scope": "rental allocation only",
+    "total_cost_status": "PARTIAL",
+    "server_time": {
+      "provision": {
+        "elapsed_per_package_ms": [
+          140.4843,
+          22.33502
+        ],
+        "allocated_server_rub_per_package": [
+          0.00026731040416666665,
+          4.2498579722222225e-05
+        ],
+        "server_time_ratio": 0.15898587956091892,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          13328,
+          7515.2
+        ],
+        "client_cpu_ms_per_package": [
+          15.625,
+          6.25
+        ]
+      },
+      "prepare": {
+        "elapsed_per_package_ms": [
+          0.8501,
+          0.73541
+        ],
+        "allocated_server_rub_per_package": [
+          1.617551388888889e-06,
+          1.3993218055555557e-06
+        ],
+        "server_time_ratio": 0.8650864604164217,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          0,
+          0.0
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          0.0
+        ]
+      },
+      "bind": {
+        "elapsed_per_package_ms": [
+          161.0734,
+          40.655
+        ],
+        "allocated_server_rub_per_package": [
+          0.0003064868861111111,
+          7.735743055555556e-05
+        ],
+        "server_time_ratio": 0.25240045842454434,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          31568,
+          23584.8
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          6.25
+        ]
+      },
+      "plan": {
+        "elapsed_per_package_ms": [
+          80.3413,
+          28.061059999999998
+        ],
+        "allocated_server_rub_per_package": [
+          0.0001528716402777778,
+          5.339396138888888e-05
+        ],
+        "server_time_ratio": 0.3492731633667864,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          112008,
+          121915.2
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          0.0
+        ]
+      },
+      "stage": {
+        "elapsed_per_package_ms": [
+          59.3217,
+          15.358770000000002
+        ],
+        "allocated_server_rub_per_package": [
+          0.0001128760125,
+          2.9224326250000004e-05
+        ],
+        "server_time_ratio": 0.25890643727337553,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          6632,
+          5399.2
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          1.5625
+        ]
+      },
+      "review": {
+        "elapsed_per_package_ms": [
+          42.9891,
+          10.88302
+        ],
+        "allocated_server_rub_per_package": [
+          8.179870416666667e-05,
+          2.070796861111111e-05
+        ],
+        "server_time_ratio": 0.2531576608954363,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          1112,
+          941.6
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          0.0
+        ]
+      },
+      "install": {
+        "elapsed_per_package_ms": [
+          105.7166,
+          36.48095
+        ],
+        "allocated_server_rub_per_package": [
+          0.00020115519722222223,
+          6.941514097222223e-05
+        ],
+        "server_time_ratio": 0.3450825130584979,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          11360,
+          9673.6
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          0.0
+        ]
+      },
+      "repeat": {
+        "elapsed_per_package_ms": [
+          7.1949,
+          4.84045
+        ],
+        "allocated_server_rub_per_package": [
+          1.3690295833333333e-05,
+          9.210300694444445e-06
+        ],
+        "server_time_ratio": 0.672761261449082,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          96,
+          96.0
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          3.125
+        ]
+      },
+      "read": {
+        "elapsed_per_package_ms": [
+          116.3628,
+          134.66235
+        ],
+        "allocated_server_rub_per_package": [
+          0.00022141254999999998,
+          0.00025623252708333337
+        ],
+        "server_time_ratio": 1.1572628881395086,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          152,
+          152.0
+        ],
+        "client_cpu_ms_per_package": [
+          15.625,
+          7.8125
+        ]
+      },
+      "edit": {
+        "elapsed_per_package_ms": [
+          19.2659,
+          11.14616
+        ],
+        "allocated_server_rub_per_package": [
+          3.6658726388888885e-05,
+          2.1208665555555557e-05
+        ],
+        "server_time_ratio": 0.5785434368495632,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          4848,
+          4838.4
+        ],
+        "client_cpu_ms_per_package": [
+          0.0,
+          1.5625
+        ]
+      },
+      "backup": {
+        "elapsed_per_package_ms": [
+          745.2201,
+          77.30583
+        ],
+        "allocated_server_rub_per_package": [
+          0.0014179882458333333,
+          0.00014709581541666667
+        ],
+        "server_time_ratio": 0.10373556751891153,
+        "server_time_120pct": "within",
+        "wal_per_package": [
+          13064,
+          1315.2
+        ],
+        "client_cpu_ms_per_package": [
+          15.625,
+          1.5625
+        ]
+      }
+    }
+  },
+  "scale": {}
+}

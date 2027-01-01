@@ -1,0 +1,247 @@
+{
+  "adm_wheel": {
+    "earlier": 81,
+    "passed": 86,
+    "status": "PASS"
+  },
+  "backend_nonintegration": {
+    "errors": 0,
+    "failures": 0,
+    "skips": [
+      "test_profile_seeded_catalog_and_curriculum_reads",
+      "test_live_capture_restores_the_exact_official_dam_pdf",
+      "test_live_snapshot_candidate_has_no_within_plan_conflicts"
+    ],
+    "total": 364
+  },
+  "builds": 2,
+  "collected": {
+    "modules": 90,
+    "tests": 842
+  },
+  "extension": {
+    "etu": [
+      [
+        4,
+        219,
+        true
+      ],
+      [
+        2,
+        219,
+        true
+      ]
+    ],
+    "joint": {
+      "definition_bindings": 12,
+      "missing_partner_denials": 2,
+      "owner_definitions": 3,
+      "returned_estimates": [
+        15,
+        20,
+        20,
+        20
+      ]
+    },
+    "museum": {
+      "distinct_definition_bindings": 3,
+      "meaning_change_without_new_schema": "rejected",
+      "series_definition_history": [
+        "rejected",
+        "approved",
+        "archived"
+      ],
+      "series_write_denied": [
+        "unreviewed",
+        "rejected",
+        "archived"
+      ]
+    }
+  },
+  "first_use": {
+    "before": {
+      "failures": 2,
+      "museum_write_without_decision": true
+    },
+    "corrected": {
+      "passed": 13
+    },
+    "initial_orm_new_index": {
+      "failed": 1,
+      "passed": 15
+    },
+    "old_modules": {
+      "errors": 0,
+      "failures": 0,
+      "skips": [],
+      "total": 166
+    }
+  },
+  "parity": {
+    "columns": 1763,
+    "components": 101,
+    "components_with_columns": 79,
+    "failures": [],
+    "fields": {
+      "related": 265,
+      "runtime": 103,
+      "same_name": 329,
+      "unmapped": 506
+    },
+    "invariants": {
+      "case": 50
+    },
+    "ob08": "partial",
+    "ob23": "partial",
+    "sdk": "0.4.0rc4",
+    "sdk_cases": 43,
+    "sql": 86,
+    "tables": 216,
+    "test_refs": 67,
+    "unmapped_domain": 247,
+    "unmapped_domain_mandatory": 138,
+    "verified_files": 203
+  },
+  "product_including_fixes": "dbe2783c990086224517d961bb4bdd2cc7682440",
+  "review_sha256": {
+    "before.log": "b8108b33ac8941046bf064a64e466f3a7b080f929622016109ae4e8fc30249a6",
+    "editor30.log": "ed6965b2cbbb718a6fe6f9ee078576a796a7960c4b744c8db71b80c3e59f155a",
+    "etu30.json": "1f9fe73bf8632b62fdf211394a23f6d5376a432a1aa39cd82750f1d8a9b62cce",
+    "ex0930.log": "ef848b111a385565dc51b7e67e403d9f67db60576b3cc66d7c01c9fb13641fd6",
+    "extract30.json": "4e128df2d3d42f9166d5ba15101d21b23aa8d15e7d472f8e3b47f71677ff226a",
+    "joint30.json": "871e81323481ce37116def69ca3263dc1abd711581cdd82c0519c9c69d046cb1",
+    "museum30.json": "5a923df1bd1bf9d2bf631073cf9d524dfdf06392e1b58aeba08c88e5f42f6634",
+    "relations30.log": "abb6f88771c66d580ff772de957bb6ce8cd6ef486cd2f124d0ccffa47fe48497"
+  },
+  "revision": "0030_registry_gate",
+  "scope": {
+    "head": "0030_registry_gate",
+    "installed_inputs": 206,
+    "moved_lines": {
+      "P/backend/db_v2/tests/test_registry_approval.py#L149": 151
+    },
+    "registry_witness": "ext.pre_registry_usage",
+    "same_anchors": 103,
+    "service_delta": [
+      [
+        "P/backend/services/api/src/andromeda_api/application/seat_aggregation.py",
+        [
+          "aggregate_seats",
+          "andromeda_db2.adm.details"
+        ]
+      ]
+    ]
+  },
+  "sdk": "0.4.0rc4",
+  "sha256": {
+    "adm30a.json": "a9d2d839f6209599ec36d18deeadae0eea78129562da3912ae99d9e402a09aa1",
+    "after30a.log": "a1e36030d9efb9f56a94d0fd8f99a20f26075a5e5f9c08e0f0913fdcb4eed69e",
+    "after30b.log": "c1d72b0921775cd4a228ddd010421dc448f48d6fbdff1a0a67b814b09b0badbf",
+    "backend30a.xml": "199ffb65f22182d8aca1d8cc143007bd69d6af84bbe5df6a77c3beedf3c6f2bb",
+    "collect-30a.log": "1c286bf48fec11ae009754860440e78188190be8959f757f41974495a3ba77bc",
+    "parity30-upd.log": "bd25897b994c742c8fecb0fef5a9e28ef562af5d6a229603eecf249686b0464e",
+    "pre30a.log": "190518d1357cfa3636c3ad830e4c7e9a30ad41587fc7efcf29b2d7d18f4227a7",
+    "rel30c-references.json": "d60f6c4a9d31595b1d43f8afdb2e7af4ebdbebc6f73a711a4076c987b61f7f3e",
+    "rel30e-rc2_scope.json": "0e0b1c7618a85dfd42e2ea937675faf92fa3ddb47e32e70c2a4499bf39f10fdb",
+    "upgrade30a/0023_adm_disclosure.json": "54f65427aaa13af733b7c59701da969d861764f0289f8300944de69cfeeb27d4",
+    "upgrade30a/0024_curriculum.json": "aac523d43198754584859c3111022eedb0c09eb0a29637123e494c22d46b2296"
+  },
+  "upgrade": {
+    "0023_adm_disclosure": {
+      "controls_refused": 4,
+      "from_tables": 140,
+      "steps": [
+        {
+          "expected": "Fresh wheel, old SDK head, new PostgreSQL 16.12 cluster",
+          "passed": true,
+          "seconds": 32.655
+        },
+        {
+          "expected": "Real academic publication, synthetic ADM receipt, compatible clients",
+          "passed": true,
+          "seconds": 41.555
+        },
+        {
+          "expected": "Restore into an empty cluster with identical rows, answers and receipts",
+          "passed": true,
+          "seconds": 22.782
+        },
+        {
+          "expected": "Abort after 0025 DDL, restart and retain entire original state",
+          "passed": true,
+          "seconds": 15.026
+        },
+        {
+          "expected": "Retry and repeat upgrade without changing any prior table or client answer",
+          "passed": true,
+          "seconds": 14.737
+        },
+        {
+          "expected": "Publish native catalog and v1 projection, preserve prior receipts and answers",
+          "passed": true,
+          "seconds": 27.851
+        },
+        {
+          "expected": "Read from the unchanged old primary again",
+          "passed": true,
+          "seconds": 12.817
+        },
+        {
+          "expected": "Read from the upgraded shadow again",
+          "passed": true,
+          "seconds": 13.008
+        }
+      ],
+      "to_tables": 218
+    },
+    "0024_curriculum": {
+      "controls_refused": 4,
+      "from_tables": 160,
+      "steps": [
+        {
+          "expected": "Fresh wheel, old SDK head, new PostgreSQL 16.12 cluster",
+          "passed": true,
+          "seconds": 29.455
+        },
+        {
+          "expected": "Real academic publication, synthetic ADM receipt, compatible clients",
+          "passed": true,
+          "seconds": 43.325
+        },
+        {
+          "expected": "Restore into an empty cluster with identical rows, answers and receipts",
+          "passed": true,
+          "seconds": 23.081
+        },
+        {
+          "expected": "Abort after 0025 DDL, restart and retain entire original state",
+          "passed": true,
+          "seconds": 14.978
+        },
+        {
+          "expected": "Retry and repeat upgrade without changing any prior table or client answer",
+          "passed": true,
+          "seconds": 14.297
+        },
+        {
+          "expected": "Publish native catalog and v1 projection, preserve prior receipts and answers",
+          "passed": true,
+          "seconds": 31.911
+        },
+        {
+          "expected": "Read from the unchanged old primary again",
+          "passed": true,
+          "seconds": 13.27
+        },
+        {
+          "expected": "Read from the upgraded shadow again",
+          "passed": true,
+          "seconds": 12.803
+        }
+      ],
+      "to_tables": 218
+    }
+  },
+  "wheel_bytes": 2910904,
+  "wheel_sha256": "fded7a7132b0ff1932966aa550a9fff04676cf20ee5059930b656f48a7fb2195"
+}

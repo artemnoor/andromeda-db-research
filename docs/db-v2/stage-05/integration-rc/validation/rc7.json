@@ -1,0 +1,129 @@
+{
+  "scope": "Development and review on local PostgreSQL 16.12. Overlapping tests on synthetic data. RC7 source probes preceded final LF cleanup of the migration wrapper. Wheel and parity checks are taken after cleanup. Final acceptance must use a clean published pair.",
+  "rc6": {
+    "product": "beca12649d75403afd9dc7bff7387c813008c260",
+    "head": "0032_registry_order",
+    "sdk": "0.4.0rc6",
+    "ci": {
+      "status": "PASS",
+      "run": 52035723504,
+      "web": {
+        "id": 160892556726,
+        "passed": 332
+      },
+      "server": {
+        "id": 160892556464,
+        "passed": 360,
+        "skipped": 4,
+        "deselected": 37
+      }
+    },
+    "tests": {
+      "atomic_publish_and_review": {
+        "status": "FAIL",
+        "passed": 2,
+        "failed": 2,
+        "seconds": 35.95,
+        "log_sha256": "0f0224b837b7fab8476a1e390f64a7929876a8c7552be97f615dd3026f084477"
+      },
+      "retry_identity_changes": {
+        "status": "FAIL",
+        "passed": 1,
+        "failed": 2,
+        "seconds": 26.85,
+        "log_sha256": "ff2f49a5817e053e046202370f5a2b821c77e84b5b882131867283be3d98944a"
+      },
+      "reverse_batch": {
+        "status": "FAIL",
+        "passed": 0,
+        "failed": 1,
+        "seconds": 20.17,
+        "log_sha256": "592fcdd26934438431836645a9fe56e20ea215927b9a47102407898f49499549"
+      },
+      "reverse_replay": {
+        "status": "FAIL",
+        "passed": 0,
+        "failed": 1,
+        "seconds": 18.55,
+        "log_sha256": "2dc4e4d6fdf731995776feab37ce78f5e47e8761d11d562029794a35d93c3bcb"
+      }
+    }
+  },
+  "rc7": {
+    "product": "73ec2ac606fff2e5c7a01e0fcb197f6f4c8f54bf",
+    "head": "0033_vocabulary_order",
+    "sdk": "0.4.0rc7",
+    "wheel": {
+      "builds": 2,
+      "bytes": 2944548,
+      "package_files": 212,
+      "sha256": "789409096d963521018f1920f6e4b7a45f99a78f5d0953bf4dc3da4f1ee28e91",
+      "tooling": {
+        "packaging": "26.3",
+        "setuptools": "80.9.0",
+        "wheel": "0.46.3"
+      },
+      "wheel": "andromeda_db2-0.4.0rc7-py3-none-any.whl"
+    },
+    "tests": {
+      "registry_order_and_related": {
+        "status": "PASS",
+        "passed": 43,
+        "failed": 0,
+        "seconds": 286.21,
+        "log_sha256": "cbecad6e3ff719c5ed828a4c340b3023820145c26ae67513de5e62ad1c7d12b0"
+      },
+      "matrix_a": {
+        "status": "PASS",
+        "passed": 14,
+        "failed": 0,
+        "seconds": 120.96,
+        "log_sha256": "824168b1ffed288edadc3c5ace3af53b91a4e1d26cc2cc45be8aebe53ea08d57"
+      },
+      "matrix_b_with_revise": {
+        "status": "PASS",
+        "passed": 15,
+        "failed": 0,
+        "seconds": 97.94,
+        "log_sha256": "057b3356291881bcd345cac4188d60290e1bbe0dce2601c51ef52ce12472d833"
+      },
+      "batch_and_related": {
+        "status": "PASS",
+        "passed": 49,
+        "failed": 0,
+        "seconds": 87.32,
+        "log_sha256": "74cb124125725f2ad9bf8ad6a91dab0a3d6b742966d76c38be8d38a4e6c99095"
+      },
+      "identity_and_two_independent_probes": {
+        "status": "PASS",
+        "passed": 21,
+        "failed": 0,
+        "seconds": 165.57,
+        "log_sha256": "43c08e062f5b3bc2c0df7bd9b167868f716e68e63cc091af3406e81cf4d7d2c1"
+      },
+      "independent_probes_as_archived": {
+        "status": "PASS",
+        "passed": 2,
+        "failed": 0,
+        "seconds": 31.39,
+        "log_sha256": "3a1bc64254b4f48f6cbe754a13bea9afbf1a559351d20b8caf43b3f0db9fd8c9"
+      }
+    },
+    "parity": {
+      "check": "491a1e2004cfe6ca68e8eea39be56f963d51f3a35961f45642af2f4353435f0e",
+      "references": "d60f6c4a9d31595b1d43f8afdb2e7af4ebdbebc6f73a711a4076c987b61f7f3e",
+      "rc2_scope": "f694885afe939aac90d7ed3f21fcfa1a27b8796dab52817eb7e3a061a2cb46a7",
+      "implementation": "a8dc4ab3f2493a62327845baec1c52b81a5f12f6854942bf349c4da012565f46"
+    },
+    "independent_files": {
+      "review.md": "6e4e9b152ea749ea3dc64dd069de22dee534f252cc92cf39743cbefc3487a290",
+      "test_atomic_replace.py": "9acfab98cc43d5e9bf758eab1891b54d64dcbc0a1e9f318b953b85751057af00"
+    },
+    "expected": {
+      "product": 865,
+      "modules": 94,
+      "research": 37,
+      "sha256": "6c3bb4de4329233b9d784e0277bd6c526e07bcf302ef5c493ac916863ab3c82c"
+    }
+  }
+}

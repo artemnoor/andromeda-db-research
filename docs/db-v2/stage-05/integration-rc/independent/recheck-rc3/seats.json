@@ -1,0 +1,22 @@
+{
+  "scope": ["CMP-07", "CMP-13"],
+  "status": "PASS",
+  "boundary": "Offline FastAPI + installed SDK 0.4.0rc3. In-memory reader with compat_import.project(project_bundle(...)). No database, live activation, revocation or browser exercised here.",
+  "working_base": "d839a5e0364437f04e8b4bcb7b6f295254ab5091",
+  "before": "DB2 OpenAPI lacked POST /api/v2/admissions/seats",
+  "after": "DB2 only. Required kind, targets, campaign, calendar date and release. Refuses stale versions, mixed capacity categories, untrusted numeric inputs and completeness claims. 100 targets maximum, 10 pages of 100 pools.",
+  "bundle": {
+    "input_digest": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+    "pools": 940, "participations": 2571, "zeros": 32, "nulls": 50,
+    "diagnostics_only": {"sum_raw": 7356, "sum_joined": 10758},
+    "limits": "Neither diagnostic is an admission capacity. All 940 pool validity periods absent. No independent proof or verified disjointness. Raw pool counts stay separate, time-specific answers indeterminate, dedicated quantities unknown."
+  },
+  "synthetic": "Foreign campaign, distinct known forms, incomplete page and known validity without proof tested separately.",
+  "iteration": "29/34 initially. Corrected expectation for absent evidence and treatment of unknown alongside a single known study form per Stage 03. Added two synthetic checks. All 36 passed.",
+  "from": "backend",
+  "command": "python -B -m pytest -p no:cacheprovider -q --tb=short services/api/tests/test_db2_api.py services/api/tests/test_db2_seats.py",
+  "tests_passed": 48,
+  "warnings": ["Starlette TestClient deprecation"],
+  "ruff_check": "PASS",
+  "ruff_format": "New files and changed router ranges pass. Existing unrelated source_locator line in routers/v2.py would be wrapped by full file format."
+}

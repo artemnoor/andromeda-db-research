@@ -1,0 +1,43 @@
+{
+  "cases": {
+    "control": {
+      "status": "eligible",
+      "trace": [
+        "A",
+        "B",
+        "X"
+      ]
+    },
+    "invalid_group": {
+      "status": "eligible",
+      "trace": [
+        "A",
+        "B",
+        "X"
+      ]
+    },
+    "missing_both": {
+      "status": "eligible",
+      "trace": [
+        "A",
+        "B",
+        "X"
+      ]
+    },
+    "missing_one": {
+      "status": "eligible",
+      "trace": [
+        "B",
+        "A",
+        "X"
+      ]
+    }
+  },
+  "control": "eligible",
+  "sdk": "0.4.0rc1",
+  "sources": {
+    "andromeda_db2.adm.details": "c565aba564d0581f41c701a203e0e7c45acad331b69d0d7d11f25a6077268fe3",
+    "andromeda_db2.adm.reference.requirement_engine": "82cb4b40d5893ca4933abe6d9dea10e5a48724d18b0f76d7f411170f13f14598"
+  },
+  "status": "FAIL"
+}

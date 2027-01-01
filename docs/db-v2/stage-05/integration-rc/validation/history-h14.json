@@ -1,0 +1,151 @@
+{
+  "scope": "development after H14, not the clean release",
+  "sdk": "0.4.0rc13",
+  "wheel": {
+    "builds": 2,
+    "bytes": 3080763,
+    "package_files": 230,
+    "sha256": "f77977ea6ffe9e2a21828a96c3c548488782c94d56dee6d5dc914dc8b65366d5",
+    "tooling": {
+      "packaging": "26.3",
+      "setuptools": "80.9.0",
+      "wheel": "0.46.3"
+    },
+    "wheel": "andromeda_db2-0.4.0rc13-py3-none-any.whl"
+  },
+  "revision": "0040_compat_decision",
+  "source_cases": {
+    "compat-a": {
+      "tests": 37,
+      "passed": 37,
+      "xml_sha256": "99b4744dbc0a74117402484712dc5f1a415dc24e068431a49ef54169cd279ac5",
+      "case_names_sha256": "d9b1bcb44d8da0a2803edd5eb91b77358f64b5feced94bfb29914058c5f905b7"
+    },
+    "compat-b": {
+      "tests": 45,
+      "passed": 45,
+      "xml_sha256": "e3929a1363da954dae73ea4f83d6ddae3b857b9ffeafd6ef96febf712257c09c",
+      "case_names_sha256": "1fbc201377f49489a851664cc0714f670166e255bf45baadc016e907e3b53a72"
+    }
+  },
+  "package": {
+    "passed": 86,
+    "retained": 81,
+    "graphs": {
+      "check_dag_requirements.py": "PASS 2048 independent DAG variants including independently applicable branches",
+      "test_graphs_standalone.py": "PASS: 4096 directed graphs without self-loops, both partial and complete = 8192 checks"
+    },
+    "output_sha256": "a9d2d839f6209599ec36d18deeadae0eea78129562da3912ae99d9e402a09aa1",
+    "installed_inputs": 230,
+    "added_since_0027": [
+      "migrations/versions/0028_offer_identity.py",
+      "migrations/versions/0029_catalog_coherence.py",
+      "migrations/versions/0030_registry_gate.py",
+      "migrations/versions/0031_catalog_interval.py",
+      "migrations/versions/0032_registry_order.py",
+      "migrations/versions/0033_vocabulary_order.py",
+      "migrations/versions/0034_integrity.py",
+      "migrations/versions/0035_taxonomy_order.py",
+      "migrations/versions/0036_receipt_contract.py",
+      "migrations/versions/0037_evidence_order.py",
+      "migrations/versions/0038_withdrawal_reason.py",
+      "migrations/versions/0039_taxonomy_guard.py",
+      "migrations/versions/0040_compat_decision.py",
+      "receipts.py",
+      "sql/0028_offer_identity.sql",
+      "sql/0029_catalog_coherence.sql",
+      "sql/0030_registry_gate.sql",
+      "sql/0031_catalog_interval.sql",
+      "sql/0032_registry_order.sql",
+      "sql/0033_vocabulary_order.sql",
+      "sql/0034_adm_catalog.sql",
+      "sql/0034_integrity.sql",
+      "sql/0035_taxonomy_order.sql",
+      "sql/0036_receipts.sql",
+      "sql/0036_validation.sql",
+      "sql/0037_curriculum_inputs.sql",
+      "sql/0037_evidence_order.sql",
+      "sql/0038_withdrawal_reason.sql",
+      "sql/0039_taxonomy_guard.sql",
+      "sql/0040_compat_decision.sql"
+    ],
+    "scope_sha256": "e3ed3dc390569257694a158a9aae850f727764844d83ebba985a913042314a90",
+    "collected_only": 1173,
+    "modules": 106
+  },
+  "operations": {
+    "mode": "demo",
+    "programs": 8,
+    "checks": {
+      "after": 8,
+      "applicant": 22,
+      "editor": 37,
+      "restored": 8,
+      "sources": 5
+    },
+    "requests": 840,
+    "errors": 0,
+    "seconds": 238.2149903999525,
+    "status": "PASS",
+    "decision": {
+      "action": "publish",
+      "decision_id": "e93e44ee-2a1a-4547-b1d9-36726437f404",
+      "occurred_at": "2026-12-27T09:33:16.829407+00:00",
+      "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+      "reason_sha256": "f8b3c717bbc5644b12f548605c127bd788b8aceb9ae1decc63f1e6d75cd61aca",
+      "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+      "source_bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+      "status": "recorded"
+    },
+    "resupply_tables": 218,
+    "restore_tables": 218,
+    "pdf": {
+      "checked_cells": 4,
+      "decision": {
+        "decision_id": "b9bebfcd-b943-40d5-a3f3-0d0017956810",
+        "occurred_at": "2026-12-27T09:35:46.830915+00:00",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+        "status": "recorded"
+      },
+      "downloaded_after": 0,
+      "downloaded_before": 1,
+      "forbidden": 0,
+      "hidden_after_refresh": true,
+      "page_errors": 0,
+      "pages": 6,
+      "release_check_after": 503,
+      "seat_queries": 8,
+      "status": "PASS"
+    },
+    "after_withdrawal": {
+      "archive": {
+        "results_sealed": false,
+        "schema": "0040_compat_decision",
+        "seconds": 10.824494900007267,
+        "sha256": "e7fc87ba3cb4baf82e4e4067e0d2eb529fcb181507d8636dc913e0cb1e9ff944"
+      },
+      "columns_and_rows": "c89931bde34d5c03fdcd885f59447d4d98fde1fa2ce7228db0123f39626e84e6",
+      "decision": {
+        "action": "withdraw",
+        "decision_id": "b9bebfcd-b943-40d5-a3f3-0d0017956810",
+        "occurred_at": "2026-12-27T09:35:46.830915+00:00",
+        "projection_sha256": "ebc7570133ec00da4f559c562dc185d517c91d5cc8e808419c4f26f719bde0ad",
+        "reason_sha256": "1b416511d087bb1449882b95c0aac941d8b5a88fa4165ba085686e4eaf00ea1d",
+        "release_key": "bmstu-2026:296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c:bmstu-2026-bundle-v5+db2-profile-1",
+        "source_bundle_sha256": "296d966d921e8640f149b21a317000997084e3858e1704c48bd21cfcd0404f2c",
+        "status": "recorded"
+      },
+      "replayed": true,
+      "tables": 218,
+      "unavailable": true
+    },
+    "sha256": "3d7413cfbe70b41f63f5b66518082d1712db44c1fec2c7233920a4a4baa6689c"
+  },
+  "catalogue": {
+    "post_withdraw_replayed": true,
+    "current_available": false,
+    "log_sha256": "9d52213e5f4868c08a2e541eb7b8b16ee119d6acfa73afb23af1ce353892f1f4"
+  }
+}

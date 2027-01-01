@@ -1,0 +1,59 @@
+{
+  "product": "63b74be465ee54713b29efa3b8408939df0889dd",
+  "research": "437d5d35ad2c0f0640fe3e558949237b89fb9794",
+  "sdk": "0.4.0rc15",
+  "head": "0042_result_seal",
+  "jobs": {
+    "upgrade": {
+      "exit": 0,
+      "name": "upgrade",
+      "seconds": 396.588,
+      "sha256": "e0c0cf5963a139178952cc42043a09d37679888954d57a66716b40255bd32267",
+      "status": "PASS"
+    },
+    "verify-upgrade": {
+      "exit": 0,
+      "name": "verify-upgrade",
+      "seconds": 0.235,
+      "sha256": "092d258a6f92922a34a569b3c7b082d3965dcab7edc008987edc4010c7c50a16",
+      "status": "PASS"
+    }
+  },
+  "versions": {
+    "0023_adm_disclosure": {
+      "status": "PASS",
+      "sdk": "0.3.0.dev10",
+      "tables": 140,
+      "kept": 140,
+      "new": 80,
+      "final": 220,
+      "archive_bytes": 4813781,
+      "backup_seconds": 0.8788571000332013,
+      "restore_seconds": 10.552820999990217,
+      "verified_restore_step": 22.941,
+      "upgrade_step": 15.865,
+      "back_step": 16.453,
+      "control_scenarios": 4,
+      "hashes_checked": 62,
+      "journal_sha256": "700254e784617e2a0b96ac5810879fb4ba774a3fee39429d0145543d09c00445"
+    },
+    "0024_curriculum": {
+      "status": "PASS",
+      "sdk": "0.3.0.dev11",
+      "tables": 160,
+      "kept": 160,
+      "new": 60,
+      "final": 220,
+      "archive_bytes": 4938770,
+      "backup_seconds": 0.8926252000383101,
+      "restore_seconds": 14.757531700015534,
+      "verified_restore_step": 26.11,
+      "upgrade_step": 14.407,
+      "back_step": 11.743,
+      "control_scenarios": 4,
+      "hashes_checked": 62,
+      "journal_sha256": "082b9b1fc594c86ad2928604a7b9863387a7d589c4751e0ef2790dfc4c58efaf"
+    }
+  },
+  "proof": "Raw snapshots of all named table counts and digests before upgrade and added rows afterwards. Four independent mutations of each exported journal rejected by verifier."
+}

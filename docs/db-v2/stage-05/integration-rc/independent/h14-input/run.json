@@ -1,0 +1,186 @@
+{
+  "product": "0c9f46dd5c3b1d38aa3100db58b9b0701a32720e",
+  "research": "a47cd4fab5246862066968e25e2f0fc6d69a6b8b",
+  "sdk": "0.4.0rc12",
+  "wheel_sha256": "6c78edbb145e28eb8cf844d0a6034be03e6f6a3e7412fb5683ad80eb8d56f178",
+  "head": "0039_taxonomy_guard",
+  "ci": {
+    "run": 52085857408,
+    "commit": "0c9f46dd5c3b1d38aa3100db58b9b0701a32720e",
+    "event": "pull_request",
+    "jobs": {
+      "web": {
+        "id": 161053023240,
+        "status": "completed",
+        "conclusion": "success",
+        "results": [
+          "2026-12-27T09:09:19.4981009Z  Test Files  40 passed (40)",
+          "2026-12-27T09:09:19.4982128Z       Tests  372 passed (372)"
+        ]
+      },
+      "server": {
+        "id": 161053023560,
+        "status": "completed",
+        "conclusion": "success",
+        "results": [
+          "2026-12-27T09:12:03.0412628Z 376 passed, 4 skipped, 37 deselected, 1 warning in 200.58s (0:03:20)"
+        ]
+      }
+    }
+  },
+  "jobs": [
+    {
+      "exit": 0,
+      "name": "lint-python",
+      "seconds": 2.163,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "openapi-v1",
+      "seconds": 10.091,
+      "sha256": "ed4c0dc8e7cae2cfa418a7bd85a37b3b1260cffc4e464d1a05f2d15fb2fbbfd8",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "pytest",
+      "seconds": 294.785,
+      "sha256": "a3e26fcf129438c876b375f50d9ff9f6371a109cccdf229fb3b82e2db7646895",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "pytest-reverse",
+      "seconds": 275.406,
+      "sha256": "e352b41a0d431626eafceccf889108a67c743e8f0d87ed870a996fc59b4ed550",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "api-db2-check",
+      "seconds": 12.1,
+      "sha256": "4787802ed79c194022c0379ad02e5ab7f38e57cce77fbd60e95595439137d6a0",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "lint",
+      "seconds": 16.542,
+      "sha256": "522e6ac27c81c3182841310b792cb450e95a7ad75221e4fcf41dadfd0bb30d2f",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "typecheck",
+      "seconds": 12.518,
+      "sha256": "8112acbfaebe21af348a3e8c81b01a18f44d07f5dabfb0715326523e5774eb63",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-default",
+      "seconds": 49.713,
+      "sha256": "5d0766f39920d4f5c1d73d28caa00db77b8c33d65e2ddd7acf84d70558516d6c",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-db2",
+      "seconds": 46.413,
+      "sha256": "82805370ff9925bd74c05fcfd7ce5aea439f433dfc34be5b1017022867735bad",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "web-db2-shuffled",
+      "seconds": 46.035,
+      "sha256": "8d333aa1dbcc597d3839c26152fcb8765f8b0b9ade55e321a6c08a690df9e2ec",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "viewer-unit",
+      "seconds": 1.224,
+      "sha256": "cda0ba5bf78c92d80d211cc92cb993cd928d0d196350eccd7e260823b9802bae",
+      "status": "PASS"
+    },
+    {
+      "exit": 0,
+      "name": "sources-unit",
+      "seconds": 0.465,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "exit": 1,
+      "name": "adm-wheel",
+      "seconds": 2.628,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "FAIL"
+    }
+  ],
+  "pytest": {
+    "error": 0,
+    "failure": 0,
+    "identity_sha256": "dbee3dd8dcc9cf69fed772e6e8233c7350b925abf9555c4ef2244b708375cd08",
+    "skipped": 3,
+    "skips": [
+      "test_live_capture_restores_the_exact_official_dam_pdf",
+      "test_live_snapshot_candidate_has_no_within_plan_conflicts",
+      "test_profile_seeded_catalog_and_curriculum_reads"
+    ],
+    "testcase": 380
+  },
+  "pytest_reverse": {
+    "error": 0,
+    "failure": 0,
+    "identity_sha256": "dbee3dd8dcc9cf69fed772e6e8233c7350b925abf9555c4ef2244b708375cd08",
+    "skipped": 3,
+    "skips": [
+      "test_live_capture_restores_the_exact_official_dam_pdf",
+      "test_live_snapshot_candidate_has_no_within_plan_conflicts",
+      "test_profile_seeded_catalog_and_curriculum_reads"
+    ],
+    "testcase": 380
+  },
+  "failure": {
+    "stderr_sha256": "d2729daa947d9c8196dd6ee1652beff981bb4a76b21a5432c4a922bddd4e1c07",
+    "message": "FileNotFoundError on models/schema-contract.json at tests/helpers.py:28 during collection of adm-wheel"
+  },
+  "independent": {
+    "independent.md": {
+      "input_sha256": "f184545b3cfee41fa13b443eeaafcf07d429147dc7e069471bee3da227b56423",
+      "lf_sha256": "be40c8cc45ad0fff0d8041b5e641dee7db512454d0639c1534c5753075b9104b"
+    },
+    "independent.json": {
+      "input_sha256": "997092858b755e9f1725e9828a3819d683b57ab36838c20256299e0a3056fd7c",
+      "lf_sha256": "f7f426b52333005b3c6b6a3299aae7426106be594434076be0f1b6742e6de1be"
+    },
+    "review.md": {
+      "input_sha256": "e6f39e6779535c84f677ac2dd7ad32af624097816f6d3cb5371644a61ec19691",
+      "lf_sha256": "9c3808b8a04489d16b75c01f30e1c2f2742d2a0e4c58c6c5e4f03be1274a9479"
+    },
+    "withdrawal.txt": {
+      "input_sha256": "9e42e8c5f6771fb15f08a1b7b949e395491cab66c5503ab1f6434054dfb37c76",
+      "lf_sha256": "74255abdaaf16a62046b60ac0ce9437203bfb0e293ab5d6235fc27c1773a3518"
+    }
+  },
+  "repositories": {
+    "product": {
+      "head": "0c9f46dd5c3b1d38aa3100db58b9b0701a32720e",
+      "tree": {
+        "records": 1197,
+        "sha256": "81e64ae01ba7dd91c412e3db486b8a02c60ba514e4f70b07d4e4c6a43bb72f1b"
+      }
+    },
+    "research": {
+      "head": "a47cd4fab5246862066968e25e2f0fc6d69a6b8b",
+      "tree": {
+        "records": 2834,
+        "sha256": "acbe618ee2e4889528e540ff5ecdf652b122b8b5767e701b64c3f96b84703095"
+      }
+    }
+  }
+}
